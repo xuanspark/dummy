@@ -11,45 +11,41 @@
 #include "configurations.h"
 #include <string.h>
 #include <stdlib.h>
+#include "uart_command_parser.hpp"
 
 extern Motor motor;
 
-// UART RX 入口。_data 为 ASCII 缓冲、_len 为长度（含前缀字符）。
+// UART RX 入口。_data 为 DMA 接收缓冲，_len 为本次收到的字节数。
+// 只执行格式完整的一行指令；接收脚噪声等乱码直接丢弃，不回复也不动作。
 void OnUartCmd(uint8_t* _data, uint16_t _len)
 {
-    float cur, pos, vel, time;
-    char *token = NULL;
-    switch (_data[0])
+    char command = 0;
+    float value = 0;
+    if (!UartCommand::Parse(_data, _len, command, value))
+        return;
+    switch (command)
     {
         case 'c':   // 设电流（单位 A）
-            token = strtok((char*) _data, "c");
-            cur = atof(token);
             if (motor.controller->modeRunning != Motor::MODE_COMMAND_CURRENT)
                 motor.controller->SetCtrlMode(Motor::MODE_COMMAND_CURRENT);
-            motor.controller->SetCurrentSetPoint((int32_t) (cur * 1000));
+            motor.controller->SetCurrentSetPoint((int32_t) (value * 1000));
             break;
         case 'v':   // 设速度（单位 r/s）
-            token = strtok((char*) _data, "v");
-            vel = atof(token);
             if (motor.controller->modeRunning != Motor::MODE_COMMAND_VELOCITY)
             {
                 motor.config.motionParams.ratedVelocity = boardConfig.velocityLimit;
                 motor.controller->SetCtrlMode(Motor::MODE_COMMAND_VELOCITY);
             }
             motor.controller->SetVelocitySetPoint(
-                (int32_t) (vel * (float) motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS));
+                (int32_t) (value * (float) motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS));
             break;
         case 'p':   // 设位置（单位 圈）
-            token = strtok((char*) _data, "p");
-            pos = atof(token);
             if (motor.controller->modeRunning != Motor::MODE_COMMAND_POSITION)
                 motor.controller->requestMode = Motor::MODE_COMMAND_POSITION;
-
             motor.controller->SetPositionSetPoint(
-                (int32_t) (pos * (float) motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS));
+                (int32_t) (value * (float) motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS));
             break;
         default:
-            printf("Only support [c] [v] [p] commands!\r\n");
             break;
     }
 }
