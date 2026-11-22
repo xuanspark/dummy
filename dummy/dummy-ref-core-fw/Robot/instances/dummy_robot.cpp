@@ -396,6 +396,11 @@ bool DummyRobot::Startup()
     while (robotState != STATE_NORMAL) osDelay(5);
     if (!CheckAllNodesOnline()) return false;
     while (robotState != STATE_NORMAL) osDelay(5);
+    // 先发送失能清除子板 CAN 安全停机锁存，再重新使能进入运动状态。
+    disableAuthorized = true;
+    const bool safetyLatchCleared = SetEnable(false);
+    disableAuthorized = false;
+    if (!safetyLatchCleared) return false;
     bool enabled = SetEnable(true);
     while (robotState != STATE_NORMAL) osDelay(5);
     if (!enabled && !SetEnable(true)) return false;
