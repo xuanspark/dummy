@@ -32,6 +32,7 @@ add_compile_options(-mcpu=cortex-m3 -mthumb -mthumb-interwork)
 add_compile_options(-ffunction-sections -fdata-sections -fno-common -fmessage-length=0)
 
 if (FIT_64K_FLASH)
+    add_compile_definitions(FIT_64K_FLASH=1)
     add_compile_options(-Os -fno-unwind-tables -fno-asynchronous-unwind-tables)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-rtti -fno-exceptions")
     add_link_options(--specs=nano.specs)
@@ -80,7 +81,11 @@ file(GLOB_RECURSE SOURCES
         "Port/*.*"
         )
 
-set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F103CBTx_FLASH.ld CACHE FILEPATH "Linker script")
+if (FIT_64K_FLASH)
+    set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F103CBTx_64K_FLASH.ld CACHE FILEPATH "Linker script")
+else ()
+    set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F103CBTx_FLASH.ld CACHE FILEPATH "Linker script")
+endif ()
 
 add_link_options(-Wl,-gc-sections,--print-memory-usage,-Map=${PROJECT_BINARY_DIR}/${PROJECT_NAME}.map)
 add_link_options(-mcpu=cortex-m3 -mthumb -mthumb-interwork)

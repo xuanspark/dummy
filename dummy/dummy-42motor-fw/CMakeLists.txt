@@ -32,6 +32,7 @@ add_compile_options(-mcpu=cortex-m3 -mthumb -mthumb-interwork)
 add_compile_options(-ffunction-sections -fdata-sections -fno-common -fmessage-length=0)
 
 if (FIT_64K_FLASH)
+    add_compile_definitions(FIT_64K_FLASH=1)
     add_compile_options(-Os -fno-unwind-tables -fno-asynchronous-unwind-tables)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-rtti -fno-exceptions")
     add_link_options(--specs=nano.specs)

@@ -89,10 +89,18 @@
 #define		STOCKPILE_APP_FIRMWARE_ADDR			(0x08000000) //(0x0800C000)		//起始地址
 #define		STOCKPILE_APP_FIRMWARE_SIZE			(0x0000BC00)		//Flash容量    47K    XDrive(APP_FIRMWARE)
 //APP_CALI
+#if defined(FIT_64K_FLASH)
+#define		STOCKPILE_APP_CALI_ADDR					(0x08007C00)		//64 KiB Flash 的校准区起始地址
+#else
 #define		STOCKPILE_APP_CALI_ADDR					(0x08017C00)		//起始地址
+#endif
 #define		STOCKPILE_APP_CALI_SIZE					(0x00008000)		//Flash容量    32K    XDrive(APP_CALI)(可容纳16K-2byte校准数据-即最大支持14位编码器的校准数据)
 //APP_DATA
+#if defined(FIT_64K_FLASH)
+#define		STOCKPILE_APP_DATA_ADDR					(0x0800FC00)		//64 KiB Flash 的末页数据地址
+#else
 #define		STOCKPILE_APP_DATA_ADDR					(0x0801FC00)		//起始地址
+#endif
 #define		STOCKPILE_APP_DATA_SIZE					(0x00000400)		//Flash容量     1K    XDrive(APP_DATA)
 
 /* RAM sizes */
