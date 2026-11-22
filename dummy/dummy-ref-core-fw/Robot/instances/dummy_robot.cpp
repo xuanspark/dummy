@@ -553,16 +553,18 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
         }
         MoveJoints(targetJoints);
         bool complete = true;
-        uint8_t failedNode = 1;
+        uint8_t failedNode = 0;
         const char* failure = "arm_not_arrived";
         for (int n = 1; n <= 6; ++n) {
             auto* motor = motorJ[n];
             if (motor->angleSequence == sequences[n - 1] || HAL_GetTick() - motor->lastAngleTick > 250 ||
                 fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) > 0.5f || motor->state != CtrlStepMotor::FINISH) {
                 complete = false;
-                failedNode = n;
-                failure = motor->angleSequence == sequences[n - 1] || HAL_GetTick() - motor->lastAngleTick > 250 ?
-                    "arm_feedback_timeout" : "arm_not_arrived";
+                if (failedNode == 0) {
+                    failedNode = n;
+                    failure = motor->angleSequence == sequences[n - 1] || HAL_GetTick() - motor->lastAngleTick > 250 ?
+                        "arm_feedback_timeout" : "arm_not_arrived";
+                }
             }
         }
         if (complete && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP) {
@@ -571,7 +573,7 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             jointSpeed = previousSpeed;
             return true;
         }
-        const bool feedbackTimeout = activeTime >= 500 &&
+        const bool feedbackTimeout = failedNode != 0 && activeTime >= 500 &&
             (motorJ[failedNode]->angleSequence == sequences[failedNode - 1] ||
              HAL_GetTick() - motorJ[failedNode]->lastAngleTick > 500);
         if ((!IsEnabled() || activeTime >= 60000 || feedbackTimeout) &&

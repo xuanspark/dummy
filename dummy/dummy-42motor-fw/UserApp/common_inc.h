@@ -16,6 +16,7 @@ extern "C" {
 void Main();                                            // 主入口（由 CubeMX 主循环调用）
 void OnUartCmd(uint8_t* _data, uint16_t _len);          // UART 协议层入口
 void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len);  // CAN 协议层入口（按 cmd 分发）
+void CanSafetyWatchdogTick(void);                       // CAN 通信丢失后的本地安全停机
 
 #ifdef __cplusplus
 }

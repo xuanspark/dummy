@@ -240,6 +240,7 @@ void HAL_CAN_ErrorCallback(CAN_HandleTypeDef* CanHandle)
 
 void CAN_Service(void)
 {
+    CanSafetyWatchdogTick();
     if (!canRecoveryPending)
         return;
 

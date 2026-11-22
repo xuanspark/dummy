@@ -21,6 +21,14 @@
 extern Motor motor;
 extern EncoderCalibrator encoderCalibrator;
 
+namespace {
+constexpr uint32_t kCanSafetyTimeoutMs = 500;
+volatile uint32_t canLastValidFrameTick = 0;
+volatile bool canValidFrameSeen = false;
+volatile bool canSafetyStopLatched = false;
+bool canWatchdogStarted = false;
+}
+
 CAN_TxHeaderTypeDef txHeader =
     {
         .StdId = 0x00,
@@ -54,6 +62,10 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
         const float minimum = _cmd == 0x14 ? 1.0f / 51200.0f : 0.0f;
         if (!finite(input) || input < minimum || input > maximum) return;
     }
+    canLastValidFrameTick = HAL_GetTick();
+    canValidFrameSeen = true;
+    if (canSafetyStopLatched && _cmd >= 0x03 && _cmd <= 0x07)
+        return;
     float tmpF;
     int32_t tmpI;
 
@@ -68,9 +80,16 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
     {
         // ===== 0x01-0x0F 控制类命令（不写 EEPROM）=====
         case 0x01:  // 使能 / 失能电机（使能进入默认速度模式）
-            motor.controller->requestMode = (*(uint32_t*) (RxData) == 1) ?
-                                            Motor::MODE_COMMAND_VELOCITY : Motor::MODE_STOP;
+        {
+            const bool enable = (*(uint32_t*) (RxData) == 1);
+            if (!enable) {
+                canSafetyStopLatched = false;
+                motor.controller->requestMode = Motor::MODE_STOP;
+            } else if (!canSafetyStopLatched) {
+                motor.controller->requestMode = Motor::MODE_COMMAND_VELOCITY;
+            }
             break;
+        }
         case 0x02:  // 触发编码器校准
             encoderCalibrator.isTriggered = true;
             break;
@@ -394,5 +413,25 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
             break;
     }
 
+}
+
+void CanSafetyWatchdogTick(void)
+{
+    const uint32_t now = HAL_GetTick();
+    if (!canWatchdogStarted) {
+        canLastValidFrameTick = now;
+        canWatchdogStarted = true;
+        return;
+    }
+    if (canSafetyStopLatched) {
+        motor.controller->requestMode = Motor::MODE_STOP;
+        return;
+    }
+    if (motor.controller->modeRunning == Motor::MODE_STOP)
+        return;
+    if (!canValidFrameSeen || now - canLastValidFrameTick > kCanSafetyTimeoutMs) {
+        canSafetyStopLatched = true;
+        motor.controller->requestMode = Motor::MODE_STOP;
+    }
 }
 
