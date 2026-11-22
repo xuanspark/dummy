@@ -849,10 +849,12 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     else if (ok) Respond(output, "%s OK STATE:%s", tag, context->StateName());
     else {
         const auto& fault = context->motionFault;
+        // 排队期间整机已被 CLOSE 等命令失能时，动作直接失败且不记录故障；原因字段明确为未使能。
+        const char* reason = strcmp(fault.reason, "none") == 0 && !context->IsEnabled() ? "not_enabled" : fault.reason;
         char faultError[24];
         FormatFixed(faultError, sizeof(faultError), fault.error, 2);
         Respond(output, "%s Error: task_failed state=%s reason=%s node=%lu age_ms=%lu error_deg=%s finished=%lu stalled=%lu",
-                tag, context->StateName(), fault.reason, fault.node, fault.feedbackAge,
+                tag, context->StateName(), reason, fault.node, fault.feedbackAge,
                 faultError, fault.finished, fault.stalled);
     }
     return GetSpace();

@@ -610,6 +610,17 @@ int main()
                 "close_hand_fault_fails_without_retry");
         Send("!RESUME");
 
+        // CLOSE 失能后，排在其后的 RESET 失败原因应为 not_enabled，而不是 none。
+        Reset();
+        Send("!CLOSE");
+        Send("!RESET");
+        RunOne(); RunOne();
+        Require(usb.text.find("Close OK") != std::string::npos &&
+                usb.text.find("Reset Error: task_failed state=NORMAL reason=not_enabled") != std::string::npos &&
+                std::string(dummy.motionFault.reason) == "none",
+                "queued_action_after_close_reports_not_enabled");
+        Reset();
+
         // !DISABLE 已从固件移除：按未知命令回复 bad_args，不发送失能，不改变使能状态。
         before = disableCount;
         Send("!DISABLE"); ProcessAsciiCommand(0);
