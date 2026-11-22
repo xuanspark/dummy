@@ -126,7 +126,9 @@ void Main()
 
     // 同时按住两键开机 → 进入编码器校准流程
     if (button1.IsPressed() && button2.IsPressed())
+#if !defined(FIT_64K_FLASH)
         encoderCalibrator.isTriggered = true;
+#endif
 //    printf("start motor %d\r\n", defaultNodeID);
 
     for (;;)
@@ -198,7 +200,11 @@ extern "C" void Tim4Callback20kHz()
     __HAL_TIM_CLEAR_IT(&htim4, TIM_IT_UPDATE);
 
     if (encoderCalibrator.isTriggered)
+#if defined(FIT_64K_FLASH)
+        motor.Tick20kHz();
+#else
         encoderCalibrator.Tick20kHz();
+#endif
     else
         motor.Tick20kHz();
 }
@@ -215,9 +221,11 @@ void OnButton1Event(Button::Event _event)
             break;
         case ButtonBase::LONG_PRESS:
             // 长按：进入编码器校准路径（Tick20kHz 会被主控环改向到 calibrator）
+#if !defined(FIT_64K_FLASH)
             encoderCalibrator.isTriggered = true;
             encoderCalibrator.Tick20kHz();
             encoderCalibrator.TickMainLoop();
+#endif
 //            HAL_NVIC_SystemReset();
 //            encoderCalibrator.TestFlash();
             break;

@@ -14,10 +14,15 @@ class MT6816 : public MT6816Base
 public:
     /*
      * _quickCaliDataPtr 是校准数据在 Flash 中的起始地址，
-     * STM32F103CBT6 共 Flash 128 KB (0x08000000 ~ 0x08020000)，本项目使用
-     * 最后 33 KB（32 KB 校准 + 1 KB 用户区），起始地址 0x08017C00。
+     * 128 KiB 构建使用最后 33 KiB（32 KiB 校准 + 1 KiB 用户区）；64 KiB 构建
+     * 不保留片上校准表，改用原始角度直通，避免校准区覆盖程序代码。
      */
-    explicit MT6816() : MT6816Base((uint16_t*) (0x08017C00))
+    explicit MT6816()
+#if defined(FIT_64K_FLASH)
+        : MT6816Base(nullptr)
+#else
+        : MT6816Base((uint16_t*) (0x08017C00))
+#endif
     {}
 
 private:

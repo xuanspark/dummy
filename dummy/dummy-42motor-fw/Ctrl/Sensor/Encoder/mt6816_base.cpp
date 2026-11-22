@@ -5,6 +5,11 @@ bool MT6816Base::Init()
     SpiInit();
     UpdateAngle();
 
+#if defined(FIT_64K_FLASH)
+    angleData.rectifyValid = true;
+    return true;
+#else
+
     // 检查 Flash 中存储的校准数据是否有效
     angleData.rectifyValid = true;
     for (uint32_t i = 0; i < RESOLUTION; i++)
@@ -14,6 +19,7 @@ bool MT6816Base::Init()
     }
 
     return angleData.rectifyValid;
+#endif
 }
 
 
@@ -53,7 +59,11 @@ uint16_t MT6816Base::UpdateAngle()
     }
 
     angleData.rawAngle = spiRawData.rawAngle;
+#if defined(FIT_64K_FLASH)
+    angleData.rectifiedAngle = angleData.rawAngle;
+#else
     angleData.rectifiedAngle = quickCaliDataPtr[angleData.rawAngle];
+#endif
 
     return angleData.rectifiedAngle;
 }
