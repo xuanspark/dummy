@@ -526,6 +526,9 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
     for (int n = 1; n <= 6; ++n) sequences[n - 1] = motorJ[n]->angleSequence;
     SetJointSpeed(speed);
     DOF6Kinematic::Joint6D_t activePose = pose;
+    bool alreadyAtTarget[6] = {};
+    for (int n = 1; n <= 6; ++n)
+        alreadyAtTarget[n - 1] = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 0.5f;
     if (!MoveJ(pose.a[0], pose.a[1], pose.a[2], pose.a[3], pose.a[4], pose.a[5])) {
         jointSpeed = previousSpeed;
         return false;
@@ -540,6 +543,8 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
                 activePose = targetJoints;
                 activeTime = 0;
                 for (int n = 1; n <= 6; ++n) sequences[n - 1] = motorJ[n]->angleSequence;
+                for (int n = 1; n <= 6; ++n)
+                    alreadyAtTarget[n - 1] = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 0.5f;
             }
         }
         if (robotState == STATE_EMERGENCY_STOP || seenStop != stopEpoch) {
@@ -550,6 +555,8 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             SetJointSpeed(speed);
             if (!MoveJ(activePose.a[0], activePose.a[1], activePose.a[2], activePose.a[3], activePose.a[4], activePose.a[5])) break;
             for (int n = 1; n <= 6; ++n) sequences[n - 1] = motorJ[n]->angleSequence;
+            for (int n = 1; n <= 6; ++n)
+                alreadyAtTarget[n - 1] = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 0.5f;
         }
         MoveJoints(targetJoints);
         bool complete = true;
@@ -557,8 +564,10 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
         const char* failure = "arm_not_arrived";
         for (int n = 1; n <= 6; ++n) {
             auto* motor = motorJ[n];
+            const bool atTarget = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 0.5f;
+            const bool finished = motor->state == CtrlStepMotor::FINISH || (alreadyAtTarget[n - 1] && atTarget);
             if (motor->angleSequence == sequences[n - 1] || HAL_GetTick() - motor->lastAngleTick > 250 ||
-                fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) > 0.5f || motor->state != CtrlStepMotor::FINISH) {
+                !atTarget || !finished) {
                 complete = false;
                 if (failedNode == 0) {
                     failedNode = n;
