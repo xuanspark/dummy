@@ -370,6 +370,9 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
 
 void CanSafetyWatchdogTick(void)
 {
+    // 必须先取最近有效帧时刻再取当前时刻：顺序相反时，两次读取之间到来的 CAN 接收中断
+    // 会让帧时刻晚于 now，无符号相减下溢成超大值，被误判为通信超时并锁存停机。
+    const uint32_t lastValidFrameTick = canLastValidFrameTick;
     const uint32_t now = HAL_GetTick();
     if (!canWatchdogStarted) {
         canLastValidFrameTick = now;
@@ -382,7 +385,7 @@ void CanSafetyWatchdogTick(void)
     }
     if (motor.controller->modeRunning == Motor::MODE_STOP)
         return;
-    if (!canValidFrameSeen || now - canLastValidFrameTick > kCanSafetyTimeoutMs) {
+    if (!canValidFrameSeen || now - lastValidFrameTick > kCanSafetyTimeoutMs) {
         canSafetyStopLatched = true;
         motor.controller->requestMode = Motor::MODE_STOP;
     }
