@@ -497,13 +497,23 @@ bool DummyRobot::MoveL(float x, float y, float z, float a, float b, float c)
     auto& target = solutions.config[selected];
     return MoveJ(target.a[0], target.a[1], target.a[2], target.a[3], target.a[4], target.a[5]);
 }
-void DummyRobot::MoveJoints(DOF6Kinematic::Joint6D_t pose)
+bool DummyRobot::MoveJoints(DOF6Kinematic::Joint6D_t pose)
 {
-    if (!IsEnabled() || !armMotionActive || robotState == STATE_EMERGENCY_STOP) return;
+    if (!IsEnabled() || !armMotionActive || robotState == STATE_EMERGENCY_STOP) return false;
     const uint8_t node = motionSendNode;
-    if (robotState == STATE_EMERGENCY_STOP) return;
-    motorJ[node]->SetAngleWithVelocityLimit(pose.a[node - 1] - initPose.a[node - 1], dynamicJointSpeeds.a[node - 1]);
+    if (robotState == STATE_EMERGENCY_STOP) return false;
+    const bool sent = motorJ[node]->SetAngleWithVelocityLimit(
+        pose.a[node - 1] - initPose.a[node - 1], dynamicJointSpeeds.a[node - 1]);
+    if (!sent) {
+        motionFault = {"arm_command_send_failed", node,
+                       motorJ[node]->angleSequence ? HAL_GetTick() - motorJ[node]->lastAngleTick : 0xffffffffu,
+                       pose.a[node - 1] - currentJoints.a[node - 1],
+                       motorJ[node]->state == CtrlStepMotor::FINISH, motorJ[node]->isStalled};
+        RequestEmergencyStop();
+        return false;
+    }
     motionSendNode = node == 6 ? 1 : node + 1;
+    return true;
 }
 bool DummyRobot::TryMotionFault(const char* reason, uint8_t node, float error, uint32_t epoch)
 {
@@ -538,6 +548,9 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
     }
     armMotionActive = true;
     uint32_t activeTime = 0;
+    float lastAngles[6] = {};
+    uint32_t stagnantTime[6] = {};
+    for (int n = 1; n <= 6; ++n) lastAngles[n - 1] = currentJoints.a[n - 1];
     for (;;) {
         if (commandMode == COMMAND_TARGET_POINT_INTERRUPTABLE) {
             bool changed = false;
@@ -547,6 +560,10 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
                 activeTime = 0;
                 for (int n = 1; n <= 6; ++n) sequences[n - 1] = motorJ[n]->angleSequence;
                 for (int n = 1; n <= 6; ++n) targetStableSamples[n - 1] = 0;
+                for (int n = 1; n <= 6; ++n) {
+                    lastAngles[n - 1] = currentJoints.a[n - 1];
+                    stagnantTime[n - 1] = 0;
+                }
             }
         }
         if (robotState == STATE_EMERGENCY_STOP || seenStop != stopEpoch) {
@@ -558,8 +575,12 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             if (!MoveJ(activePose.a[0], activePose.a[1], activePose.a[2], activePose.a[3], activePose.a[4], activePose.a[5])) break;
             for (int n = 1; n <= 6; ++n) sequences[n - 1] = motorJ[n]->angleSequence;
             for (int n = 1; n <= 6; ++n) targetStableSamples[n - 1] = 0;
+            for (int n = 1; n <= 6; ++n) {
+                lastAngles[n - 1] = currentJoints.a[n - 1];
+                stagnantTime[n - 1] = 0;
+            }
         }
-        MoveJoints(targetJoints);
+        if (!MoveJoints(targetJoints)) break;
         bool complete = true;
         uint8_t failedNode = 0;
         const char* failure = "arm_not_arrived";
@@ -567,6 +588,15 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             auto* motor = motorJ[n];
             const bool atTarget = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 0.5f;
             const bool fresh = motor->angleSequence != sequences[n - 1] && HAL_GetTick() - motor->lastAngleTick <= 250;
+            if (fresh && fabsf(currentJoints.a[n - 1] - lastAngles[n - 1]) >= 0.05f) {
+                lastAngles[n - 1] = currentJoints.a[n - 1];
+                stagnantTime[n - 1] = 0;
+            } else if (fresh && !atTarget) {
+                stagnantTime[n - 1] += 10;
+            } else if (atTarget) {
+                stagnantTime[n - 1] = 0;
+            }
+            const bool notMoving = !atTarget && stagnantTime[n - 1] >= 1500;
             if (fresh && atTarget && !motor->isStalled) {
                 if (targetStableSamples[n - 1] < 3) ++targetStableSamples[n - 1];
             } else {
@@ -577,7 +607,8 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
                 complete = false;
                 if (failedNode == 0) {
                     failedNode = n;
-                    failure = !fresh ? "arm_feedback_timeout" : (motor->isStalled ? "arm_stalled" : "arm_not_arrived");
+                    failure = !fresh ? "arm_feedback_timeout" : (motor->isStalled ? "arm_stalled" :
+                        (notMoving ? "arm_not_moving" : "arm_not_arrived"));
                 }
             }
         }

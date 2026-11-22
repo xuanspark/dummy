@@ -69,12 +69,23 @@ void Main()
         };
         eeprom.put(0, boardConfig);
     }
-    if (boardConfig.velocityAcc <= 0)
+    bool configChanged = false;
+    if (boardConfig.currentLimit <= 0 || boardConfig.currentLimit > 3300)
+    {
+        boardConfig.currentLimit = 1000;
+        configChanged = true;
+    }
+    if (boardConfig.velocityLimit <= 0 || boardConfig.velocityLimit > 30 * motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS)
+    {
+        boardConfig.velocityLimit = 30 * motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+        configChanged = true;
+    }
+    if (boardConfig.velocityAcc <= 0 || boardConfig.velocityAcc > 1000 * motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS)
     {
         boardConfig.velocityAcc = 100 * motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
-        boardConfig.configStatus = CONFIG_COMMIT;
-        eeprom.put(0, boardConfig);
+        configChanged = true;
     }
+    if (configChanged) boardConfig.configStatus = CONFIG_COMMIT;
     boardConfig.enableTempWatch=false;
     // 手爪必须检测接触；关节继续使用原有保护配置，PID 和限流不被覆盖。
     if (motor.gripperMode) boardConfig.enableStallProtect = true;
