@@ -61,6 +61,8 @@ bool DOF6Kinematic::SolveIK(const Pose6D_t&, const Joint6D_t&, IKSolves_t& resul
 }
 CAN_context* get_can_ctx(CAN_HandleTypeDef* value) { static CAN_context ctx{value}; return &ctx; }
 static bool frozen = false;
+// 指定节点到达目标后仍回报 finished=0，模拟子板已停机、未在保持。
+static int neverFinishNode = 0;
 static int missingParameter = -1;
 static bool failSave = false;
 static unsigned disableCount = 0;
@@ -99,7 +101,7 @@ bool CanSendMessage(CAN_context*, uint8_t* data, CAN_TxHeaderTypeDef* header)
             float distance = target - motor->angle;
             float next = motor->angle + std::clamp(distance, -5.0f, 5.0f);
             float raw = next / 360 * motor->reduction * (motor->inverseDirection ? -1 : 1);
-            motor->UpdateAngleCallback(raw, fabsf(target - next) < 0.1f, false);
+            motor->UpdateAngleCallback(raw, fabsf(target - next) < 0.1f && node != neverFinishNode, false);
         }
     }
     if (command == 3 && node == 7) {
@@ -558,6 +560,35 @@ int main()
         Send("#STATUS"); ProcessAsciiCommand(0);
         Require(usb.text.find("STATE:NORMAL") != std::string::npos,
                 "query_works_after_target_replacement");
+
+        // 关节到达目标但子板不报 finished：1.5 秒后以 arm_joint_not_holding 急停，不再等 60 秒超时。
+        Reset();
+        neverFinishNode = 2;
+        uint32_t notHoldingStart = tick;
+        Send("!HOME"); RunOne();
+        neverFinishNode = 0;
+        Require(usb.text.find("reason=arm_joint_not_holding node=2") != std::string::npos &&
+                dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP && tick - notHoldingStart < 10000,
+                "joint_not_holding_fails_fast");
+
+        // 空闲保持监视：全部关节 finished 时不误报；任务执行中不介入；空闲时持续 1 秒不报 finished 即急停。
+        Reset();
+        Send("!HOME"); RunOne();
+        Require(usb.text.find("Home OK") != std::string::npos, "home_completes_before_idle_monitor");
+        for (int n = 0; n < 400; ++n) { tick += 5; dummy.PollJointAngle(); dummy.MonitorIdleHolding(); }
+        Require(dummy.robotState == DummyRobot::STATE_NORMAL, "idle_monitor_no_false_fault");
+        dummy.motorJ[3]->state = CtrlStepMotor::RUNNING;
+        dummy.taskActive = true;
+        for (int n = 0; n < 400; ++n) { tick += 5; dummy.PollJointAngle(); dummy.MonitorIdleHolding(); }
+        Require(dummy.robotState == DummyRobot::STATE_NORMAL, "idle_monitor_ignores_active_task");
+        dummy.taskActive = false;
+        for (int n = 0; n < 150; ++n) { tick += 5; dummy.PollJointAngle(); dummy.MonitorIdleHolding(); }
+        Require(dummy.robotState == DummyRobot::STATE_NORMAL, "idle_monitor_waits_one_second");
+        for (int n = 0; n < 100; ++n) { tick += 5; dummy.PollJointAngle(); dummy.MonitorIdleHolding(); }
+        Require(dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP &&
+                std::string(dummy.motionFault.reason) == "arm_idle_joint_not_holding" &&
+                dummy.motionFault.node == 3, "idle_monitor_reports_joint_not_holding");
+        Reset();
         std::cout << "firmware runtime scenarios passed\n";
         return 0;
     } catch (const std::exception& error) {

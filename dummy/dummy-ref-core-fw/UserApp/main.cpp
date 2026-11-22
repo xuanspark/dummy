@@ -42,6 +42,7 @@ void ThreadControlLoopFixUpdate(void* argument)
             //   - NORMAL：常规分发命令；
             //   - PAUSED：让当前未完成的动作自然继续到目标点；新命令在 ParseCommand 入口阻塞。
             dummy.PollJointAngle();
+            dummy.MonitorIdleHolding();
             if (dummy.IsMoving())
                 dummy.UpdateJointPose6D();
         } else if (dummy.IsEnabled() && dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP)

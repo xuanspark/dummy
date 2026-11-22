@@ -548,6 +548,8 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
     uint32_t activeTime = 0;
     float lastAngles[6] = {};
     uint32_t stagnantTime[6] = {};
+    // 关节已在目标范围内却持续不报 finished 的累计时间，用于识别子板已停机、未在保持。
+    uint32_t notHoldingTime[6] = {};
     for (int n = 1; n <= 6; ++n) lastAngles[n - 1] = currentJoints.a[n - 1];
     for (;;) {
         if (commandMode == COMMAND_TARGET_POINT_INTERRUPTABLE) {
@@ -560,6 +562,7 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
                 for (int n = 1; n <= 6; ++n) {
                     lastAngles[n - 1] = currentJoints.a[n - 1];
                     stagnantTime[n - 1] = 0;
+                    notHoldingTime[n - 1] = 0;
                 }
             }
         }
@@ -574,18 +577,31 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             for (int n = 1; n <= 6; ++n) {
                 lastAngles[n - 1] = currentJoints.a[n - 1];
                 stagnantTime[n - 1] = 0;
+                notHoldingTime[n - 1] = 0;
             }
         }
         if (!MoveJoints(targetJoints)) break;
         bool complete = true;
         uint8_t failedNode = 0;
+        uint8_t notHoldingNode = 0;
         const char* failure = "arm_not_arrived";
         for (int n = 1; n <= 6; ++n) {
             auto* motor = motorJ[n];
-            // 实机反馈存在约 1° 级静态偏差，完成判定不能再绑定序列号变化或 0.5° 阈值。
-            const bool atTarget = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 1.5f;
+            // 到位判定：反馈新鲜、误差在 0.5° 内、子板回报 finished 且未堵转。
+            // 子板被停机后固定回报 finished=0，所以 finished 是判断关节是否仍在保持的唯一依据。
+            const bool atTarget = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 0.5f;
             const bool fresh = HAL_GetTick() - motor->lastAngleTick <= 250;
-            if (fresh && fabsf(currentJoints.a[n - 1] - lastAngles[n - 1]) >= 0.05f) {
+            const bool holding = motor->state == CtrlStepMotor::FINISH;
+            const bool moved = fresh && fabsf(currentJoints.a[n - 1] - lastAngles[n - 1]) >= 0.05f;
+            // 已在目标范围内、位置不再变化却仍不报 finished，才计入未保持时间；
+            // 低速收尾时位置仍在变化，不算未保持。
+            if (fresh && atTarget && !holding && !motor->isStalled && !moved) {
+                notHoldingTime[n - 1] += 10;
+            } else {
+                notHoldingTime[n - 1] = 0;
+            }
+            if (notHoldingNode == 0 && notHoldingTime[n - 1] >= 1500) notHoldingNode = n;
+            if (moved) {
                 lastAngles[n - 1] = currentJoints.a[n - 1];
                 stagnantTime[n - 1] = 0;
             } else if (fresh && !atTarget) {
@@ -594,7 +610,7 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
                 stagnantTime[n - 1] = 0;
             }
             const bool notMoving = !atTarget && stagnantTime[n - 1] >= 1500;
-            if (fresh && atTarget && !motor->isStalled) {
+            if (fresh && atTarget && holding && !motor->isStalled) {
                 if (targetStableSamples[n - 1] < 3) ++targetStableSamples[n - 1];
             } else {
                 targetStableSamples[n - 1] = 0;
@@ -615,9 +631,14 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             jointSpeed = previousSpeed;
             return true;
         }
+        // 未保持的关节优先上报，不必等到 60 秒动作超时。
+        if (notHoldingNode != 0) {
+            failedNode = notHoldingNode;
+            failure = "arm_joint_not_holding";
+        }
         const bool feedbackTimeout = failedNode != 0 && activeTime >= 500 &&
             HAL_GetTick() - motorJ[failedNode]->lastAngleTick > 500;
-        if ((!IsEnabled() || activeTime >= 60000 || feedbackTimeout) &&
+        if ((!IsEnabled() || activeTime >= 60000 || feedbackTimeout || notHoldingNode != 0) &&
             TryMotionFault(IsEnabled() ? failure : "arm_disabled", failedNode,
                            activePose.a[failedNode - 1] - currentJoints.a[failedNode - 1], seenStop)) break;
         osDelay(10);
@@ -874,6 +895,32 @@ void DummyRobot::PollJointAngle()
     // 定向轮询避免六个子板同时应答广播，低优先级节点因仲裁丢失反馈。
     motorJ[feedbackNode]->UpdateAngle();
     feedbackNode = feedbackNode == 6 ? 1 : feedbackNode + 1;
+}
+void DummyRobot::MonitorIdleHolding()
+{
+    // 只在使能、正常状态且没有任何任务、维护或使能切换进行时监视；
+    // 运动过程由 RunPose 自行判定，示教、急停、暂停和调参模式下关节本来就可能不在保持。
+    const bool idle = isEnabled && robotState == STATE_NORMAL && !taskActive && !armMotionActive &&
+        !maintenanceActive && !enableTransitionActive && !pauseRequested &&
+        commandMode != COMMAND_MOTOR_TUNING;
+    const uint32_t now = HAL_GetTick();
+    for (int n = 1; n <= 6; ++n) {
+        auto* motor = motorJ[n];
+        // 反馈过期时无法判断保持状态，不在这里处理。
+        const bool fresh = motor->angleSequence != 0 && now - motor->lastAngleTick <= 250;
+        if (!idle || !fresh || motor->state == CtrlStepMotor::FINISH) {
+            idleNotHoldingSince[n - 1] = 0;
+            continue;
+        }
+        if (idleNotHoldingSince[n - 1] == 0) {
+            idleNotHoldingSince[n - 1] = now ? now : 1;
+            continue;
+        }
+        if (now - idleNotHoldingSince[n - 1] <= 1000) continue;
+        idleNotHoldingSince[n - 1] = 0;
+        if (TryMotionFault("arm_idle_joint_not_holding", n,
+                           targetJoints.a[n - 1] - currentJoints.a[n - 1], stopEpoch)) return;
+    }
 }
 void DummyRobot::UpdateJointAngles()
 {

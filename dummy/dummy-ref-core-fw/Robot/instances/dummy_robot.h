@@ -322,6 +322,8 @@ public:
     } motionFault;
     bool TryMotionFault(const char* reason, uint8_t node, float error, uint32_t epoch);
     void PollJointAngle();
+    // 空闲保持监视：使能且空闲时，关节持续不报 finished 说明子板已停机，触发急停并记录故障。
+    void MonitorIdleHolding();
     void RequestEmergencyStop();
     void RequestEmergencyStopFromISR();
     void ApplyEmergencyBrake();
@@ -420,6 +422,8 @@ public:
 private:
     CAN_HandleTypeDef* hcan;
     uint8_t feedbackNode = 1;
+    // 各关节在空闲状态下开始不报 finished 的时刻，0 表示当前正常。
+    uint32_t idleNotHoldingSince[6] = {};
     uint8_t motionSendNode = 1;
     float jointSpeed = DEFAULT_JOINT_SPEED;
     float jointSpeedRatio = 1;
