@@ -37,7 +37,7 @@ public:
     bool inverseDirection;
     uint8_t reduction;
     State state = STOP;
-    // 子板最近一次回调上报的堵转标志（35hand 在 0x23 回包 byte[5] 填，老 35motor/42motor 该位为 0）
+    // 子板最近一次回调上报的堵转标志（35motor 的手爪拨码节点在 0x23 回包 byte[5] 填）
     volatile bool isStalled = false;
 
     void SetAngle(float _angle);

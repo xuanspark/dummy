@@ -28,7 +28,7 @@
 
 ## Architecture Overview
 
-主控固件位于 `dummy/dummy-ref-core-fw`，通过 ASCII 串口协议接收查询、设置、运动、急停、暂停、示教和 RGB 等命令，再经 CAN 与 35/42 电机板及 35hand 手爪板通信。上位机位于 `host-pc`，后端负责串口和动作队列，前端提供运动、状态和示教接口。35motor、35hand、42motor 和 REF 四套 STM32 工程分别编译；当前 35 电机板固件按拨码兼容关节和手爪节点。CAN 层已增加自动 Bus-Off 恢复、自动重发和错误诊断。
+主控固件位于 `dummy/dummy-ref-core-fw`，通过 ASCII 串口协议接收查询、设置、运动、急停、暂停、示教和 RGB 等命令，再经 CAN 与 35/42 电机板通信。上位机位于 `host-pc`，后端负责串口和动作队列，前端提供运动、状态和示教接口。当前保留 REF、35motor、42motor 三个 STM32 工程；35motor 按拨码兼容关节和手爪节点。CAN 层已增加自动 Bus-Off 恢复、自动重发和错误诊断。
 
 ## Critical Files
 
@@ -40,13 +40,12 @@
 | `dummy/dummy-ref-core-fw/UserApp/protocols/ascii_protocol.cpp` | 主控 ASCII 命令、状态机和示教协议 | 排查命令拒绝、状态切换、示教和设置持久化 |
 | `dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.cpp` | 主控运动、位置同步和执行状态 | 排查队列、暂停、急停、恢复和示教退出同步 |
 | `dummy/dummy-35motor-fw/UserApp/protocols/interface_can.cpp` | 35 电机板 CAN 协议和节点反馈 | 排查在线查询、CAN 重试和节点状态 |
-| `dummy/dummy-35hand-fw/UserApp/protocols/interface_can.cpp` | 手爪板 CAN 协议和在线反馈 | 重点排查手爪偶发掉线和行程完成判定 |
 | `host-pc/backend` | 上位机串口、动作队列和示教 API | 与硬件协议保持一致 |
 | `host-pc/frontend` | 上位机界面和示教状态显示 | 后续上位机论证与功能验收 |
 
 ## Key Patterns Discovered
 
-固件改动后需要四类 STM32 分别 Release 编译；没有实际改动的子板也要确认使用的冻结归档。编译产物按 `out/ref/`、`out/35/hand/`、`out/35/motor/`、`out/42/` 归档，目录名使用版本或时间编号。实机运动判定必须同时看现场实际运动、协议完成回包、位置回读和状态字段，不能只凭 `OK` 或 `CAN_DROP:0` 判定通过。所有实机测试结束后保持急停或按安全状态收尾，释放串口。
+固件改动后需要三个 STM32 分别 Release 编译；编译产物按 `out/ref/`、`out/35/motor/`、`out/42/` 归档，目录名使用版本或时间编号。实机运动判定必须同时看现场实际运动、协议完成回包、位置回读和状态字段，不能只凭 `OK` 或 `CAN_DROP:0` 判定通过。所有实机测试结束后保持急停或按安全状态收尾，释放串口。
 
 ## Work Completed
 
@@ -107,7 +106,7 @@
 
 示教协议已在主控源码中实现，但完整拖动示教的安全验收仍未完成。示教状态应保持电机失能、保留编码器反馈；退出时必须读取当前位置并同步保持点，避免重新使能瞬间回弹。测试中必须先确认急停、机械臂周围无障碍，再人工拖动。
 
-当前工作区有 8 个未跟踪的构建目录：`dummy/dummy-35hand-fw/build-can-recovery-v1.1/`、`build-freeze3-20261122-ninja/`、`build-full-20261122-ninja/`，`dummy-35motor-fw/build-freeze-20261122-ninja/`、`build-full-20261122-ninja/`，`dummy-42motor-fw/build-freeze-20261122-ninja/`、`build-full-20261122-ninja/`，`dummy-ref-core-fw/build-freeze-20261122-ninja/`、`build-full-20261122-ninja/`；不要删除或直接 `git add .`。
+当前工作区保留 35motor、42motor 和 REF 的未跟踪构建目录；35hand 目录已按统一工程决策删除，不要直接 `git add .`。
 
 ## Assumptions Made
 

@@ -57,7 +57,7 @@ void OnCanMessage(CAN_context* canCtx, CAN_RxHeaderTypeDef* rxHeader, uint8_t* d
                     dummy.hand2->ConfigSavedCallback(data[0] != 0);
                     break;
                 case 0x23:
-                    // 35hand 在 data[5] 填 isStalled；老 35motor 该字节恒为 0，向后兼容
+                    // 35motor 的手爪拨码节点在 data[5] 填 isStalled，关节节点该字节恒为 0
                     dummy.hand2->UpdateAngleCallback(*(float*) (data), data[4], data[5]);
                     dummy.hand2->OnlineCallback();
                     break;
