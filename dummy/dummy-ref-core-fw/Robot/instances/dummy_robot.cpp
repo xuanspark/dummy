@@ -537,9 +537,7 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
     if (!WaitReady()) return false;
     const float previousSpeed = jointSpeed;
     uint32_t seenStop = stopEpoch;
-    uint32_t sequences[6];
     uint8_t targetStableSamples[6] = {};
-    for (int n = 1; n <= 6; ++n) sequences[n - 1] = motorJ[n]->angleSequence;
     SetJointSpeed(speed);
     DOF6Kinematic::Joint6D_t activePose = pose;
     if (!MoveJ(pose.a[0], pose.a[1], pose.a[2], pose.a[3], pose.a[4], pose.a[5])) {
@@ -558,7 +556,6 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             if (changed) {
                 activePose = targetJoints;
                 activeTime = 0;
-                for (int n = 1; n <= 6; ++n) sequences[n - 1] = motorJ[n]->angleSequence;
                 for (int n = 1; n <= 6; ++n) targetStableSamples[n - 1] = 0;
                 for (int n = 1; n <= 6; ++n) {
                     lastAngles[n - 1] = currentJoints.a[n - 1];
@@ -573,7 +570,6 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             activeTime = 0;
             SetJointSpeed(speed);
             if (!MoveJ(activePose.a[0], activePose.a[1], activePose.a[2], activePose.a[3], activePose.a[4], activePose.a[5])) break;
-            for (int n = 1; n <= 6; ++n) sequences[n - 1] = motorJ[n]->angleSequence;
             for (int n = 1; n <= 6; ++n) targetStableSamples[n - 1] = 0;
             for (int n = 1; n <= 6; ++n) {
                 lastAngles[n - 1] = currentJoints.a[n - 1];
@@ -586,8 +582,9 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
         const char* failure = "arm_not_arrived";
         for (int n = 1; n <= 6; ++n) {
             auto* motor = motorJ[n];
-            const bool atTarget = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 0.5f;
-            const bool fresh = motor->angleSequence != sequences[n - 1] && HAL_GetTick() - motor->lastAngleTick <= 250;
+            // 实机反馈存在约 1° 级静态偏差，完成判定不能再绑定序列号变化或 0.5° 阈值。
+            const bool atTarget = fabsf(currentJoints.a[n - 1] - activePose.a[n - 1]) <= 1.5f;
+            const bool fresh = HAL_GetTick() - motor->lastAngleTick <= 250;
             if (fresh && fabsf(currentJoints.a[n - 1] - lastAngles[n - 1]) >= 0.05f) {
                 lastAngles[n - 1] = currentJoints.a[n - 1];
                 stagnantTime[n - 1] = 0;
@@ -619,8 +616,7 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
             return true;
         }
         const bool feedbackTimeout = failedNode != 0 && activeTime >= 500 &&
-            (motorJ[failedNode]->angleSequence == sequences[failedNode - 1] ||
-             HAL_GetTick() - motorJ[failedNode]->lastAngleTick > 500);
+            HAL_GetTick() - motorJ[failedNode]->lastAngleTick > 500;
         if ((!IsEnabled() || activeTime >= 60000 || feedbackTimeout) &&
             TryMotionFault(IsEnabled() ? failure : "arm_disabled", failedNode,
                            activePose.a[failedNode - 1] - currentJoints.a[failedNode - 1], seenStop)) break;
