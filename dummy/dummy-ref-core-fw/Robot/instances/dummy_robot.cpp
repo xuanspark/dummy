@@ -418,6 +418,8 @@ bool DummyRobot::Shutdown()
         // 回零完成后再闭合手爪；手爪失能时先恢复使能，确保 CLOSE 的安全收拢动作可执行。
         if (!hand2->isEnabled() && !SetHandEnable(true)) return false;
         if (!RunHand("!HD_C", false)) {
+            // 手爪故障本身触发的急停不能重试，否则每次恢复后都会再次失败，CLOSE 永远无法结束。
+            if (strcmp(motionFault.reason, "none") != 0) return false;
             if (epoch != stopEpoch || robotState != STATE_NORMAL) continue;
             return false;
         }
@@ -892,9 +894,10 @@ void DummyRobot::ApplyModeAcceleration()
 }
 void DummyRobot::PollJointAngle()
 {
-    // 定向轮询避免六个子板同时应答广播，低优先级节点因仲裁丢失反馈。
+    // 定向轮询避免子板同时应答广播，低优先级节点因仲裁丢失反馈。
+    // 手爪（节点 7）也必须轮询：子板 CAN 安全看门狗在使能后 500 ms 收不到帧就会锁存停机。
     motorJ[feedbackNode]->UpdateAngle();
-    feedbackNode = feedbackNode == 6 ? 1 : feedbackNode + 1;
+    feedbackNode = feedbackNode == 7 ? 1 : feedbackNode + 1;
 }
 void DummyRobot::MonitorIdleHolding()
 {

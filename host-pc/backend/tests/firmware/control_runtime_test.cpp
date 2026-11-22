@@ -458,9 +458,9 @@ int main()
 
         Reset();
         angleQueries.clear();
-        for (int n = 0; n < 12; ++n) dummy.PollJointAngle();
-        for (int n = 0; n < 12; ++n)
-            Require(angleQueries[n] == n % 6 + 1, "idle_feedback_round_robin_no_broadcast");
+        for (int n = 0; n < 14; ++n) dummy.PollJointAngle();
+        for (int n = 0; n < 14; ++n)
+            Require(angleQueries[n] == n % 7 + 1, "idle_feedback_round_robin_includes_hand");
         angleQueries.clear();
         dummy.UpdateJointAngles();
         Require(angleQueries == std::vector<int>({1, 2, 3, 4, 5, 6}), "joint_query_is_addressed");
@@ -589,6 +589,26 @@ int main()
                 std::string(dummy.motionFault.reason) == "arm_idle_joint_not_holding" &&
                 dummy.motionFault.node == 3, "idle_monitor_reports_joint_not_holding");
         Reset();
+
+        // CLOSE 闭合手爪时手爪故障触发急停：直接返回 Close Error，不在恢复后无限重试，也不失能。
+        Reset();
+        currentFinishedWithoutContact = true;
+        before = disableCount;
+        unsigned closeResumes = 0;
+        delayHook = [&] {
+            if (dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP && closeResumes < 3) {
+                ++closeResumes;
+                Send("!RESUME");
+            }
+        };
+        Send("!CLOSE"); RunOne();
+        delayHook = {};
+        currentFinishedWithoutContact = false;
+        Require(usb.text.find("Close Error: task_failed") != std::string::npos &&
+                usb.text.find("reason=hand_contact_not_reported") != std::string::npos &&
+                disableCount == before && dummy.IsEnabled() && closeResumes <= 1,
+                "close_hand_fault_fails_without_retry");
+        Send("!RESUME");
 
         // !DISABLE 已从固件移除：按未知命令回复 bad_args，不发送失能，不改变使能状态。
         before = disableCount;
