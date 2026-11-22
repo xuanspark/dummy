@@ -521,8 +521,6 @@ class Robot:
         if cmd in {"!STOP", "!PAUSE", "!RESUME"}:
             response = await self._send_priority(cmd, timeout)
             return replace(response, warning=warning, applied_command=applied_command)
-        if cmd in {"!DISABLE"}:
-            raise RobotError("请使用 START 或 CLOSE 管理使能状态", P.ErrorCategory.STATE_BLOCKED)
         response = await self._exec(cmd, timeout=timeout or (300 if cmd.startswith(("&", "@", ">", "!START", "!CLOSE", "!HOME", "!RESET", "!HD_")) else None))
         return replace(response, warning=warning, applied_command=applied_command)
 

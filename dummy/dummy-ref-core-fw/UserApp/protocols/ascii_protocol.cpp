@@ -410,9 +410,6 @@ void Execute(const Message& message)
             dummy.SetRGBMode(8); Respond(output, "RGB_CUSTOM OK"); return;
         }
     }
-    if (!strcmp(command, "!DISABLE")) {
-        Respond(output, "%s Error: use !START or !CLOSE", tag); return;
-    }
     struct MaintenanceGuard {
         bool owned = false;
         ~MaintenanceGuard() { if (owned) dummy.maintenanceActive = false; }

@@ -289,7 +289,7 @@ async def test_motion_command_rejects_offline_node_without_using_old_limits(corr
     assert robot._motion_limits == {}
 
 
-@pytest.mark.parametrize("command", ["!HOME\n!CLOSE", "#GETSPEED\r!STOP", "!DISABLE"])
+@pytest.mark.parametrize("command", ["!HOME\n!CLOSE", "#GETSPEED\r!STOP"])
 async def test_bypass_commands_never_sent(correlated_pair, command):
     robot, transport = correlated_pair
     with pytest.raises(RobotError):

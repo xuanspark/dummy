@@ -589,6 +589,13 @@ int main()
                 std::string(dummy.motionFault.reason) == "arm_idle_joint_not_holding" &&
                 dummy.motionFault.node == 3, "idle_monitor_reports_joint_not_holding");
         Reset();
+
+        // !DISABLE 已从固件移除：按未知命令回复 bad_args，不发送失能，不改变使能状态。
+        before = disableCount;
+        Send("!DISABLE"); ProcessAsciiCommand(0);
+        Require(usb.text.find("Error: bad_args") != std::string::npos && disableCount == before &&
+                dummy.IsEnabled() && dummy.robotState == DummyRobot::STATE_NORMAL,
+                "removed_disable_command_is_rejected");
         std::cout << "firmware runtime scenarios passed\n";
         return 0;
     } catch (const std::exception& error) {
