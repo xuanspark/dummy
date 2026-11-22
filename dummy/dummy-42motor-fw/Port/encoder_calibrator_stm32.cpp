@@ -9,33 +9,23 @@
 
 void EncoderCalibrator::BeginWriteFlash()
 {
-#if !defined(FIT_64K_FLASH)
     Stockpile_Flash_Data_Begin(&stockpile_quick_cali);
-#endif
 }
 
 
 void EncoderCalibrator::EndWriteFlash()
 {
-#if !defined(FIT_64K_FLASH)
     Stockpile_Flash_Data_End(&stockpile_quick_cali);
-#endif
 }
 
 
 void EncoderCalibrator::ClearFlash()
 {
-#if !defined(FIT_64K_FLASH)
     Stockpile_Flash_Data_Empty(&stockpile_quick_cali);
-#endif
 }
 
 
 void EncoderCalibrator::WriteFlash16bitsAppend(uint16_t _data)
 {
-#if !defined(FIT_64K_FLASH)
     Stockpile_Flash_Data_Write_Data16(&stockpile_quick_cali, &_data, 1);
-#else
-    (void)_data;
-#endif
 }
