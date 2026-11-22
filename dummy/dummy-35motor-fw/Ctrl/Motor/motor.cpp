@@ -42,6 +42,12 @@ void Motor::CloseLoopControlTick()
     static bool isFirstCalled = true;
     if (isFirstCalled)
     {
+        // 关节零点只需要单圈偏移；手爪保留完整行程偏移，兼容跨多圈的旧标定数据。
+        if (!gripperMode) {
+            config.motionParams.encoderHomeOffset %= MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+            if (config.motionParams.encoderHomeOffset < 0)
+                config.motionParams.encoderHomeOffset += MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+        }
         int32_t angle;
         if (config.motionParams.encoderHomeOffset < MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS / 2)
         {
@@ -103,7 +109,8 @@ void Motor::CloseLoopControlTick()
     controller->estError = controller->softPosition - controller->estPosition;
 
     /************************************ 控制环 ************************************/
-    if (controller->isStalled ||
+    // 手爪接触后保持夹持电流；关节继续执行堵转停机保护。
+    if ((!gripperMode && controller->isStalled) ||
         controller->softDisable ||
         !encoder->IsCalibrated())
     {
@@ -281,7 +288,7 @@ void Motor::CloseLoopControlTick()
         {
             if (abs(controller->estVelocity) < MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS / 5)
             {
-                if (controller->stalledTime >= 1000 * 1000)
+                if (controller->stalledTime >= (gripperMode ? 300u : 1000u) * 1000u)
                     controller->isStalled = true;
                 else
                     controller->stalledTime += motionPlanner.CONTROL_PERIOD;
@@ -289,6 +296,7 @@ void Motor::CloseLoopControlTick()
         } else // can ONLY clear stall flag  MANUALLY
         {
             controller->stalledTime = 0;
+            if (gripperMode) controller->isStalled = false;
         }
     }
 
@@ -312,7 +320,8 @@ void Motor::CloseLoopControlTick()
         controller->state = STATE_NO_CALIB;
     else if (controller->modeRunning == MODE_STOP)
         controller->state = STATE_STOP;
-    else if (controller->isStalled)
+    else if (controller->isStalled && !(gripperMode &&
+             (controller->modeRunning == MODE_COMMAND_CURRENT || controller->modeRunning == MODE_PWM_CURRENT)))
         controller->state = STATE_STALL;
     else if (controller->overloadFlag)
         controller->state = STATE_OVERLOAD;
@@ -624,8 +633,19 @@ void Motor::Controller::Init()
 
 void Motor::Controller::ApplyPosAsHomeOffset()
 {
-    context->config.motionParams.encoderHomeOffset = realPosition %
-                                                     context->MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+    // 同时重建运行坐标与保持目标，不能只改变 EEPROM 偏移而留下整数圈误差。
+    const uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    const int32_t steps = context->MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+    const int32_t origin = (realPosition % steps + steps) % steps;
+    context->config.motionParams.encoderHomeOffset = origin;
+    realPosition = realPositionLast = estPosition = goalPosition = softPosition = origin;
+    estVelocity = estVelocityIntegral = estLeadPosition = estError = 0;
+    goalVelocity = softVelocity = 0;
+    focPosition = origin;
+    ClearIntegral();
+    softNewCurve = true;
+    __set_PRIMASK(mask);
 }
 
 

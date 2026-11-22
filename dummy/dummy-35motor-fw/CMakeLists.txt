@@ -14,7 +14,10 @@ set(SIZE arm-none-eabi-size)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
 # project settings
-project(Ctrl-Step-STM32-fw C CXX ASM)
+if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_LIST_DIR)
+    project(Ctrl-Step-STM32-fw C CXX ASM)
+endif ()
+set(FW_ROOT "${CMAKE_CURRENT_LIST_DIR}")
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_C_STANDARD 11)
 
@@ -47,32 +50,32 @@ else ()
 endif ()
 
 include_directories(
-        Core/Inc
-        Drivers/STM32F1xx_HAL_Driver/Inc
-        Drivers/STM32F1xx_HAL_Driver/Inc/Legacy
-        Drivers/CMSIS/Device/ST/STM32F1xx/Include
-        Drivers/CMSIS/Include
-        Ctrl
-        Ctrl/Sensor
-        Ctrl/Signal
-        Ctrl/LowLevel
-        Ctrl/MotorControl
-        UserApp
-        Port
+        ${FW_ROOT}/Core/Inc
+        ${FW_ROOT}/Drivers/STM32F1xx_HAL_Driver/Inc
+        ${FW_ROOT}/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy
+        ${FW_ROOT}/Drivers/CMSIS/Device/ST/STM32F1xx/Include
+        ${FW_ROOT}/Drivers/CMSIS/Include
+        ${FW_ROOT}/Ctrl
+        ${FW_ROOT}/Ctrl/Sensor
+        ${FW_ROOT}/Ctrl/Signal
+        ${FW_ROOT}/Ctrl/LowLevel
+        ${FW_ROOT}/Ctrl/MotorControl
+        ${FW_ROOT}/UserApp
+        ${FW_ROOT}/Port
 )
 
 add_definitions(-DUSE_HAL_DRIVER -D__MICROLIB -DSTM32F1 -DSTM32F1xx -DSTM32F103xB)
 
 file(GLOB_RECURSE SOURCES
-        "startup/*.*"
-        "Drivers/*.*"
-        "Core/*.*"
-        "Ctrl/*.*"
-        "UserApp/*.*"
-        "Port/*.*"
+        "${FW_ROOT}/startup/*.*"
+        "${FW_ROOT}/Drivers/*.*"
+        "${FW_ROOT}/Core/*.*"
+        "${FW_ROOT}/Ctrl/*.*"
+        "${FW_ROOT}/UserApp/*.*"
+        "${FW_ROOT}/Port/*.*"
         )
 
-set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F103CBTx_FLASH.ld)
+set(LINKER_SCRIPT ${FW_ROOT}/STM32F103CBTx_FLASH.ld)
 
 add_link_options(-Wl,-gc-sections,--print-memory-usage,-Map=${PROJECT_BINARY_DIR}/${PROJECT_NAME}.map)
 add_link_options(-mcpu=cortex-m3 -mthumb -mthumb-interwork)

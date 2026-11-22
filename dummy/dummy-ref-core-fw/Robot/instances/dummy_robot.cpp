@@ -10,6 +10,26 @@ extern RGB rgb;
 static EEPROMClass eeprom;
 static osThreadId_t emergencyTask;
 
+namespace {
+struct HandCalibrationRecord {
+    uint32_t magic;
+    float closed;
+    float opened;
+    uint32_t checksum;
+};
+
+constexpr uint32_t HAND_CALIBRATION_MAGIC = 0x48414e44u;
+
+uint32_t HandCalibrationChecksum(const HandCalibrationRecord& record)
+{
+    const auto* bytes = reinterpret_cast<const uint8_t*>(&record);
+    uint32_t value = 2166136261u;
+    for (size_t i = 0; i < sizeof(record) - sizeof(record.checksum); ++i)
+        value = (value ^ bytes[i]) * 16777619u;
+    return value;
+}
+}
+
 static StreamSink& Output(uint8_t channel)
 {
     if (channel == StreamSink::CHANNEL_TYPE_USB) return *usbStreamOutputPtr;
@@ -43,6 +63,7 @@ void DummyRobot::Init()
     }
     SetCommandMode(DEFAULT_COMMAND_MODE);
     SetJointSpeed(DEFAULT_JOINT_SPEED);
+    LoadHandCalibrationFromEEPROM();
 }
 const char* DummyRobot::StateName() const
 {
@@ -572,6 +593,11 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
     const bool closing = strcmp(command, "!HD_C") == 0;
     const bool positionMode = strncmp(command, "!HD_POS ", 8) == 0;
     if (!opening && !closing && !positionMode) return false;
+    if (positionMode && !handCalibrationValid) {
+        motionFault.reason = "hand_calibration_required";
+        motionFault.node = 7;
+        return false;
+    }
     if (positionMode && !MotionParser::ParsePercent(command + 8, percent)) return false;
     uint32_t seenStop = stopEpoch;
     uint32_t sequence = hand2->angleSequence;
@@ -711,7 +737,11 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     else if (strcmp(command, "!RESET") == 0) { tag = "Reset"; ok = context->Resting(); }
     else if (strcmp(command, "!CLOSE") == 0) { tag = "Close"; ok = context->Shutdown(); }
     else if (strcmp(command, "!CALIBRATION") == 0) { tag = "Calibration"; ok = context->CalibrateHomeOffset(); }
-    else if (strcmp(command, "!HD_ZERO") == 0) { tag = "HD_ZERO"; ok = context->CalibrateHand(); }
+    else if (strcmp(command, "!HD_ZERO") == 0) {
+        tag = "HD_ZERO";
+        context->InvalidateHandCalibration();
+        ok = context->CalibrateHand();
+    }
     else if (strcmp(command, "!HD_EN") == 0) { tag = "HD_EN"; ok = context->SetHandEnable(true); }
     else if (strcmp(command, "!HD_DIS") == 0) { tag = "HD_DIS"; ok = context->SetHandEnable(false); }
     else if (strncmp(command, "!HD_", 4) == 0) {
@@ -838,7 +868,14 @@ bool DummyRobot::SaveNodeOffset(uint8_t node)
         if (!WaitReady()) return false;
         motorJ[node]->QueryConfigSaved();
         for (int wait = 0; wait < 10 && !motorJ[node]->configQueryDone; ++wait) osDelay(5);
-        if (motorJ[node]->configQueryDone && motorJ[node]->configSaved) return true;
+        if (motorJ[node]->configQueryDone && motorJ[node]->configSaved) {
+            const uint32_t sequence = motorJ[node]->angleSequence;
+            motorJ[node]->UpdateAngle();
+            for (int wait = 0; wait < 10 && motorJ[node]->angleSequence == sequence; ++wait) osDelay(5);
+            if (motorJ[node]->angleSequence != sequence &&
+                std::isfinite(motorJ[node]->angle) && fabsf(motorJ[node]->angle) <= 0.5f)
+                return true;
+        }
         osDelay(10);
     }
     return false;
@@ -861,6 +898,9 @@ bool DummyRobot::CalibrateHomeOffset()
 }
 bool DummyRobot::CalibrateHand()
 {
+    handCalibrationValid = false;
+    HandCalibrationRecord invalid = {};
+    eeprom.put(EEPROM_ADDR_HAND_CALIBRATION, invalid);
     // 用可抢占的电流动作确认两端限位；结束保持使能，不调用旧的阻塞失能函数。
     if (!RunHand("!HD_O") || !RunHand("!HD_C") || !SaveNodeOffset(7)) return false;
     hand2->UpdateAngle();
@@ -872,7 +912,31 @@ bool DummyRobot::CalibrateHand()
         commandHandler.EmergencyStop();
         return false;
     }
+    HandCalibrationRecord record{
+        HAND_CALIBRATION_MAGIC,
+        hand2->ClosedAngle,
+        hand2->OpenedAngle,
+        0
+    };
+    record.checksum = HandCalibrationChecksum(record);
+    eeprom.put(EEPROM_ADDR_HAND_CALIBRATION, record);
+    HandCalibrationRecord verify = {};
+    eeprom.get(EEPROM_ADDR_HAND_CALIBRATION, verify);
+    if (verify.magic != HAND_CALIBRATION_MAGIC ||
+        !std::isfinite(verify.closed) || !std::isfinite(verify.opened) ||
+        fabsf(verify.opened - verify.closed) < 1 ||
+        verify.checksum != HandCalibrationChecksum(verify)) {
+        commandHandler.EmergencyStop();
+        return false;
+    }
+    handCalibrationValid = true;
     return RunHand("!HD_C");
+}
+void DummyRobot::InvalidateHandCalibration()
+{
+    handCalibrationValid = false;
+    HandCalibrationRecord invalid = {};
+    eeprom.put(EEPROM_ADDR_HAND_CALIBRATION, invalid);
 }
 bool DummyRobot::CheckNodeOnline(uint8_t node)
 {
@@ -902,7 +966,25 @@ bool DummyRobot::GetRGBEnabled() { return isRGBEnabled; }
 void DummyRobot::SetRGBMode(uint32_t mode) { if (mode <= 11) { rgbMode = mode; SaveRGBModeToEEPROM(); } }
 uint32_t DummyRobot::GetRGBMode() { return rgbMode; }
 void DummyRobot::LoadRGBModeFromEEPROM() { uint8_t mode = eeprom.read(EEPROM_ADDR_RGB_MODE); rgbMode = mode <= 11 ? mode : 11; }
-void DummyRobot::SaveRGBModeToEEPROM() { eeprom.write(EEPROM_ADDR_RGB_MODE, static_cast<uint8_t>(rgbMode)); }
+void DummyRobot::LoadHandCalibrationFromEEPROM()
+{
+    HandCalibrationRecord record = {};
+    eeprom.get(EEPROM_ADDR_HAND_CALIBRATION, record);
+    const bool valid = record.magic == HAND_CALIBRATION_MAGIC &&
+        std::isfinite(record.closed) && std::isfinite(record.opened) &&
+        fabsf(record.opened - record.closed) >= 1 &&
+        record.checksum == HandCalibrationChecksum(record);
+    handCalibrationValid = valid;
+    if (valid) {
+        hand2->ClosedAngle = record.closed;
+        hand2->OpenedAngle = record.opened;
+    }
+}
+void DummyRobot::SaveRGBModeToEEPROM()
+{
+    eeprom.write(EEPROM_ADDR_RGB_MODE, static_cast<uint8_t>(rgbMode));
+    eeprom.commit();
+}
 void DummyRobot::SetRGBAutoSubState(uint8_t state)
 {
     // 动画计步只由 RGB 线程读写，其他线程仅发布状态。

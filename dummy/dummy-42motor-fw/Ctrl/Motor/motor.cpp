@@ -43,6 +43,10 @@ void Motor::CloseLoopControlTick()
     static bool isFirstCalled = true;
     if (isFirstCalled)
     {
+        // 将历史偏移规范到单圈范围，运行中的多圈归零由控制器同步处理。
+        config.motionParams.encoderHomeOffset %= MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+        if (config.motionParams.encoderHomeOffset < 0)
+            config.motionParams.encoderHomeOffset += MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
         int32_t angle;
         if (config.motionParams.encoderHomeOffset < MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS / 2)
         {
@@ -639,8 +643,19 @@ void Motor::Controller::Init()
 // ApplyPosAsHomeOffset: 将当前位置设为零点。后续位置 = 实际 - offset。
 void Motor::Controller::ApplyPosAsHomeOffset()
 {
-    context->config.motionParams.encoderHomeOffset = realPosition %
-                                                     context->MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+    // 重建多圈运行坐标和当前位置保持目标，避免主控标定后坐标跳变。
+    const uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    const int32_t steps = context->MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+    const int32_t origin = (realPosition % steps + steps) % steps;
+    context->config.motionParams.encoderHomeOffset = origin;
+    realPosition = realPositionLast = estPosition = goalPosition = softPosition = origin;
+    estVelocity = estVelocityIntegral = estLeadPosition = estError = 0;
+    goalVelocity = softVelocity = 0;
+    focPosition = origin;
+    ClearIntegral();
+    softNewCurve = true;
+    __set_PRIMASK(mask);
 }
 
 

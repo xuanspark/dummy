@@ -40,7 +40,7 @@ static uint32_t canLastRecoveryTick;
 CAN_HandleTypeDef hcan;
 
 /* CAN init function */
-void MX_CAN_Init(void)
+HAL_StatusTypeDef MX_CAN_Init(void)
 {
 
   /* USER CODE BEGIN CAN_Init 0 */
@@ -64,7 +64,7 @@ void MX_CAN_Init(void)
   hcan.Init.TransmitFifoPriority = DISABLE;
   if (HAL_CAN_Init(&hcan) != HAL_OK)
   {
-    Error_Handler();
+    return HAL_ERROR;
   }
   /* USER CODE BEGIN CAN_Init 2 */
     CAN_FilterTypeDef sFilterConfig;
@@ -81,13 +81,12 @@ void MX_CAN_Init(void)
     sFilterConfig.SlaveStartFilterBank = 14;
     if (HAL_CAN_ConfigFilter(&hcan, &sFilterConfig) != HAL_OK)
     {
-        /* Filter configuration Error */
-        Error_Handler();
+        return HAL_ERROR;
     }
 
     if (HAL_CAN_Start(&hcan) != HAL_OK)
     {
-        Error_Handler();
+        return HAL_ERROR;
     }
 
     if (HAL_CAN_ActivateNotification(&hcan,
@@ -100,7 +99,7 @@ void MX_CAN_Init(void)
                                      CAN_IT_BUSOFF | CAN_IT_LAST_ERROR_CODE |
                                      CAN_IT_ERROR) != HAL_OK)
     {
-        Error_Handler();
+        return HAL_ERROR;
     }
 
 /* Configure Transmission process */
@@ -112,6 +111,8 @@ void MX_CAN_Init(void)
     TxHeader.TransmitGlobalTime = DISABLE;
 
   /* USER CODE END CAN_Init 2 */
+
+  return HAL_OK;
 
 }
 
@@ -254,8 +255,7 @@ void CAN_Service(void)
     HAL_NVIC_DisableIRQ(CAN1_SCE_IRQn);
 
     (void)HAL_CAN_DeInit(&hcan);
-    MX_CAN_Init();
-    canRecoveryPending = 0U;
+    if (MX_CAN_Init() == HAL_OK) canRecoveryPending = 0U;
 }
 /* USER CODE END 1 */
 

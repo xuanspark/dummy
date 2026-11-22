@@ -41,6 +41,7 @@ void Main()
     nodeID |= !HAL_GPIO_ReadPin(GPIOA, ID1_Pin) << 1;
     nodeID |= !HAL_GPIO_ReadPin(GPIOA, ID2_Pin) << 2;
     defaultNodeID = nodeID;
+    motor.ConfigureNodeRole(nodeID);
 
     /*---------- 从 EEPROM 读取配置 ----------*/
     // 优先顺序：EEPROM 内容 > Motor.h 默认值
@@ -52,7 +53,7 @@ void Main()
             .configStatus = CONFIG_OK,
 //            .canNodeId = defaultNodeID,
             .encoderHomeOffset = 0,
-            .defaultMode = Motor::MODE_COMMAND_POSITION,
+            .defaultMode = motor.gripperMode ? Motor::MODE_STOP : Motor::MODE_COMMAND_POSITION,
             .currentLimit = 1 * 1000,    // A
             .velocityLimit = 30 * motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS, // r/s
             .velocityAcc = 100 * motor.MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS,   // r/s^2
@@ -63,7 +64,7 @@ void Main()
             .dce_kd = 250,
             .motor_temperature = 0.0,
             .enableMotorOnBoot=false,
-            .enableStallProtect=false,
+            .enableStallProtect=motor.gripperMode,
             .enableTempWatch=false,
         };
         eeprom.put(0, boardConfig);
@@ -75,6 +76,8 @@ void Main()
         eeprom.put(0, boardConfig);
     }
     boardConfig.enableTempWatch=false;
+    // 手爪必须检测接触；关节继续使用原有保护配置，PID 和限流不被覆盖。
+    if (motor.gripperMode) boardConfig.enableStallProtect = true;
     // 节点 ID 不从 EEPROM 读，始终以 3 位拨码开关为准
     boardConfig.canNodeId = defaultNodeID;
     motor.config.motionParams.encoderHomeOffset = boardConfig.encoderHomeOffset;

@@ -312,7 +312,9 @@ void Execute(const Message& message)
         } else if (!strcmp(command, "#STATUS")) {
             // 状态查询必须先主动探测全部节点，避免把上次探测结果当作实时在线状态。
             dummy.CheckAllNodesOnline();
-            Respond(output, "Status OK STATE:%s CAN_RX:%lu CAN_DROP:%lu", dummy.StateName(), dummy.canRxTotal, dummy.canDroppedFrames);
+            Respond(output, "Status OK STATE:%s CAN_RX:%lu CAN_DROP:%lu HAND_CAL:%u CLOSED:%.2f OPENED:%.2f",
+                    dummy.StateName(), dummy.canRxTotal, dummy.canDroppedFrames,
+                    dummy.IsHandCalibrationValid(), dummy.hand2->ClosedAngle, dummy.hand2->OpenedAngle);
 #if defined(STM32F4)
             Respond(output, "CAN_TX TRY:%lu SENT:%lu TIMEOUT:%lu ADD_FAIL:%lu POLICY:%lu COMPLETE:%lu ABORT:%lu ERROR:%lu LAST_ERR:%lu LAST_NODE:%u LAST_CMD:%u",
                     can1Ctx.tx_attempt_cnt, can1Ctx.tx_msg_cnt, can1Ctx.tx_semaphore_timeout_cnt,
@@ -499,6 +501,7 @@ void Execute(const Message& message)
         bool all = !strcmp(arguments[1], "all") || !strcmp(arguments[1], "ALL");
         if (!all && (node < 1 || node > 7)) { Respond(output, "OffsetJ Error: bad_args"); return; }
         dummy.InvalidateHome();
+        if (all || node == 7) dummy.InvalidateHandCalibration();
         for (uint32_t n = all ? 1 : node; n <= (all ? 7 : node); ++n) {
             if (dummy.robotState != DummyRobot::STATE_NORMAL) { Respond(output, "OffsetJ Error: state=%s", dummy.StateName()); return; }
             if (!dummy.motorJ[n]->ApplyPositionAsHome()) {

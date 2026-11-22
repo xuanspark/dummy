@@ -18,6 +18,7 @@
 
 // EEPROM 地址分配
 #define EEPROM_ADDR_RGB_MODE   0x00   // 1 byte: rgbMode (0~11)
+#define EEPROM_ADDR_HAND_CALIBRATION 0x20 // 手爪标定记录：magic、端点和校验值
 
 /*
   |   PARAMS   | `current_limit` | `acceleration` | `dce_kp` | `dce_kv` | `dce_ki` | `dce_kd` |
@@ -281,6 +282,7 @@ public:
     uint32_t GetRGBMode();
     void LoadRGBModeFromEEPROM();
     void SaveRGBModeToEEPROM();
+    void LoadHandCalibrationFromEEPROM();
     // 自动模式子状态驱动
     void SetRGBAutoSubState(uint8_t subState);
     void NotifyWorkStart();
@@ -335,6 +337,8 @@ public:
     bool IsMoving();
     bool IsEnabled();
     bool IsTeaching() const { return teachMode; }
+    bool IsHandCalibrationValid() const { return handCalibrationValid; }
+    void InvalidateHandCalibration();
     bool IsHomed() const { return isHomed; }
     bool IsPausePending() const { return pauseRequested; }
     void InvalidateHome() { isHomed = false; }
@@ -438,6 +442,7 @@ private:
     // 运动和手爪命令在未 HOME 时先静默归位。
     volatile bool isHomed = false;
     bool isRGBEnabled = true;
+    bool handCalibrationValid = false;
     uint32_t rgbMode = 11;          // 默认自动模式
     uint32_t autoIdleTickMs = 0;     // 空闲计时（ms），5秒无指令回待机
     static constexpr uint32_t AUTO_IDLE_THRESHOLD_MS = 5000;

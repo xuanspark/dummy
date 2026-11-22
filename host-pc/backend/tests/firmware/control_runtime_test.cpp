@@ -385,6 +385,14 @@ int main()
         RunOne();
         Require(dummy.IsEnabled() && dummy.hand2->isEnabled() && disableCount == before &&
                 usb.text.find("HD_ZERO OK MIN:") != std::string::npos, "hand_calibration_keeps_enabled");
+        const float savedClosed = dummy.hand2->ClosedAngle;
+        const float savedOpened = dummy.hand2->OpenedAngle;
+        dummy.hand2->ClosedAngle = 12;
+        dummy.hand2->OpenedAngle = 34;
+        dummy.LoadHandCalibrationFromEEPROM();
+        Require(dummy.IsHandCalibrationValid() && fabsf(dummy.hand2->ClosedAngle - savedClosed) < 0.01f &&
+                fabsf(dummy.hand2->OpenedAngle - savedOpened) < 0.01f,
+                "hand_calibration_restores_from_eeprom");
 
         Reset();
         currentFinishedWithoutContact = true;

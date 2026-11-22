@@ -191,6 +191,10 @@ public:
     };
     Config_t config;
 
+    // 角色由上电拨码确定，不写入 EEPROM，避免旧配置改变夹持与保护行为。
+    bool gripperMode = false;
+    void ConfigureNodeRole(uint16_t node) { gripperMode = node == 7; }
+
     MotionPlanner motionPlanner;
     Controller* controller = nullptr;
     EncoderBase* encoder = nullptr;
