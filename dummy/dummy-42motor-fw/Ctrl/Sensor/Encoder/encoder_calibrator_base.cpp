@@ -263,11 +263,6 @@ void EncoderCalibratorBase::TestFlash() {
 
 void EncoderCalibratorBase::TickMainLoop()
 {
-#if defined(FIT_64K_FLASH)
-    isTriggered = false;
-    return;
-#endif
-
     int32_t dataI32;
     uint16_t dataU16;
 

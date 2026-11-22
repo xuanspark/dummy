@@ -79,9 +79,7 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
             break;
         }
         case 0x02:  // Do Calibration
-#if !defined(FIT_64K_FLASH)
             encoderCalibrator.isTriggered = true;
-#endif
             break;
         case 0x03:  // Set Current SetPoint
             if (motor.controller->modeRunning != Motor::MODE_COMMAND_CURRENT)
