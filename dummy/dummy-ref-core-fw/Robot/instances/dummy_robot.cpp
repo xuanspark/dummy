@@ -220,6 +220,9 @@ void DummyRobot::CommandHandler::Resume()
     context->pauseRequested = false;
     context->robotState = context->teachMode ? STATE_TEACHING : STATE_NORMAL;
     context->latchClearUntil = HAL_GetTick() + 500;
+    // 恢复即表示故障已处理：清空故障快照，#STATUS 不再显示上一次的故障。
+    // 动作失败的回复在故障发生时已经发出，清空不会丢失失败原因。
+    context->motionFault = {};
     context->emergencyHoldActive = false;
     context->emergencyBrakeEpoch = 0xffffffffu;
     __set_PRIMASK(mask);

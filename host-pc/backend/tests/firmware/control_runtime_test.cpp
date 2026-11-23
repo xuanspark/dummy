@@ -671,6 +671,11 @@ int main()
         dummy.MonitorSafetyLatch();
         Require(dummy.robotState == DummyRobot::STATE_NORMAL && disableCount == before + 1 &&
                 dummy.IsEnabled(), "resume_clears_latched_node");
+        // !RESUME 同时清空故障快照，#STATUS 不再显示上一次的故障。
+        usb.text.clear();
+        Send("#STATUS"); ProcessAsciiCommand(0);
+        Require(usb.text.find("FAULT:none NODE:0") != std::string::npos &&
+                std::string(dummy.motionFault.reason) == "none", "resume_clears_fault_snapshot");
         dummy.motorJ[3]->StatusFlagsCallback(0xA0);
         // 清除窗口过后再次锁存，仍按故障急停。
         dummy.motorJ[3]->StatusFlagsCallback(0xA1);
