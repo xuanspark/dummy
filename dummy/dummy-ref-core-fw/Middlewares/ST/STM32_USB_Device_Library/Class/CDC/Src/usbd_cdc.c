@@ -569,6 +569,24 @@ static uint8_t  USBD_CDC_DataIn (USBD_HandleTypeDef *pdev, uint8_t epnum)
     {
         // 底层回调可能传入去掉方向位的端点号，也可能保留地址，统一按端点号比较。
         uint8_t endpoint = epnum & 0x7FU;
+        USBD_CDC_EP_HandleTypeDef* hEP_Tx = NULL;
+        uint8_t in_ep = 0;
+        if (endpoint == (CDC_OUT_EP & 0x7FU)) {
+            hEP_Tx = &hcdc->CDC_Tx;
+            in_ep = CDC_IN_EP;
+        } else if (endpoint == (ODRIVE_OUT_EP & 0x7FU)) {
+            hEP_Tx = &hcdc->REF_Tx;
+            in_ep = ODRIVE_IN_EP;
+        }
+        // 批量传输长度恰好是最大包长（64 字节）的整数倍时，主机要等到短包才认为传输结束；
+        // 不补发零长度包，这一包数据会卡在主机驱动里，直到下一次发送才一起交给上位机。
+        if (hEP_Tx != NULL && hEP_Tx->Length > 0U &&
+            (hEP_Tx->Length % CDC_DATA_FS_IN_PACKET_SIZE) == 0U)
+        {
+            hEP_Tx->Length = 0U;
+            USBD_LL_Transmit(pdev, in_ep, NULL, 0U);
+            return USBD_OK;   // 零长度包发完会再次进入本回调，那时再释放发送信号量
+        }
         if (endpoint == (CDC_OUT_EP & 0x7FU))
             hcdc->CDC_Tx.State = 0;
         if (endpoint == (ODRIVE_OUT_EP & 0x7FU))
