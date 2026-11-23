@@ -22,6 +22,13 @@ volatile uint32_t canLastValidFrameTick = 0;
 volatile bool canValidFrameSeen = false;
 volatile bool canSafetyStopLatched = false;
 bool canWatchdogStarted = false;
+
+// 0x23 类应答第 8 字节：高 4 位固定 0xA 作为有效标记（旧固件此字节为请求残留数据），
+// bit0 = CAN 安全看门狗已锁存停机。第 6、7 字节置 0，不再残留请求数据。
+uint8_t CanStatusFlags()
+{
+    return canSafetyStopLatched ? 0xA1 : 0xA0;
+}
 }
 
 CAN_TxHeaderTypeDef txHeader =
@@ -111,6 +118,9 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
                 for (int i = 0; i < 4; i++)
                     _data[i] = *(b + i);
                 _data[4] = motor.controller->state == Motor::STATE_FINISH ? 1 : 0;
+                _data[5] = 0;
+                _data[6] = 0;
+                _data[7] = CanStatusFlags();  // 状态标志，见 CanStatusFlags()
                 txHeader.StdId = (boardConfig.canNodeId << 7) | 0x23;
                 CAN_Send(&txHeader, _data);
             }
@@ -128,6 +138,9 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
                 for (int i = 0; i < 4; i++)
                     _data[i] = *(b + i);
                 _data[4] = motor.controller->state == Motor::STATE_FINISH ? 1 : 0;
+                _data[5] = 0;
+                _data[6] = 0;
+                _data[7] = CanStatusFlags();  // 状态标志，见 CanStatusFlags()
                 txHeader.StdId = (boardConfig.canNodeId << 7) | 0x23;
                 CAN_Send(&txHeader, _data);
             }
@@ -149,6 +162,9 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
             for (int i = 0; i < 4; i++)
                 _data[i] = *(b + i);
             _data[4] = motor.controller->state == Motor::STATE_FINISH ? 1 : 0;
+            _data[5] = 0;
+            _data[6] = 0;
+            _data[7] = CanStatusFlags();  // 状态标志，见 CanStatusFlags()
             txHeader.StdId = (boardConfig.canNodeId << 7) | 0x23;
             CAN_Send(&txHeader, _data);
         }
@@ -265,6 +281,9 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
                 _data[i] = *(b + i);
             // Finished ACK
             _data[4] = motor.controller->state == Motor::STATE_FINISH ? 1 : 0;
+            _data[5] = 0;
+            _data[6] = 0;
+            _data[7] = CanStatusFlags();  // 状态标志，见 CanStatusFlags()
             txHeader.StdId = (boardConfig.canNodeId << 7) | 0x23;
             CAN_Send(&txHeader, _data);
         }

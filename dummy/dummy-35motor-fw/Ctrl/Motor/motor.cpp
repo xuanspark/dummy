@@ -279,17 +279,25 @@ void Motor::CloseLoopControlTick()
     // 堆转检测
     if (controller->config->stallProtectSwitch)
     {
+        const bool currentMode = controller->modeRunning == MODE_COMMAND_CURRENT ||
+            controller->modeRunning == MODE_PWM_CURRENT;
+        // 手爪换向时软电流要从反向值爬升到目标，期间电流仍在反方向、手爪不动；
+        // 只有爬升完成后才开始计堵转，否则会在动作开始前就误报到位。
+        const bool currentRampDone = !gripperMode || controller->softCurrent == controller->goalCurrent;
         if (// Current Mode
-            ((controller->modeRunning == MODE_COMMAND_CURRENT ||
-              controller->modeRunning == MODE_PWM_CURRENT) &&
-             (current != 0))
+            (currentMode && current != 0 && currentRampDone)
             || // Other Mode
             current == config.motionParams.ratedCurrent)
         {
             if (abs(controller->estVelocity) < MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS / 5)
             {
                 if (controller->stalledTime >= (gripperMode ? 300u : 1000u) * 1000u)
+                {
                     controller->isStalled = true;
+                    // 张开方向（负电流）顶到硬限位：此时位置可作为手爪的绝对参考。
+                    if (gripperMode && currentMode && controller->goalCurrent < 0)
+                        positionReferenced = true;
+                }
                 else
                     controller->stalledTime += motionPlanner.CONTROL_PERIOD;
             }

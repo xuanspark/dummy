@@ -194,6 +194,8 @@ public:
     // 角色由上电拨码确定，不写入 EEPROM，避免旧配置改变夹持与保护行为。
     bool gripperMode = false;
     void ConfigureNodeRole(uint16_t node) { gripperMode = node == 7; }
+    // 手爪行程约 4 圈，上电只能确定单圈内位置；张开方向电流顶到硬限位后才算重新定位。
+    volatile bool positionReferenced = false;
 
     MotionPlanner motionPlanner;
     Controller* controller = nullptr;

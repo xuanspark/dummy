@@ -27,6 +27,16 @@ volatile uint32_t canLastValidFrameTick = 0;
 volatile bool canValidFrameSeen = false;
 volatile bool canSafetyStopLatched = false;
 bool canWatchdogStarted = false;
+
+// 0x23 类应答第 8 字节：高 4 位固定 0xA 作为有效标记（旧固件此字节为 0 或残留数据），
+// bit0 = CAN 安全看门狗已锁存停机，bit1 = 手爪上电后尚未在张开限位重新定位。
+uint8_t CanStatusFlags()
+{
+    uint8_t flags = 0xA0;
+    if (canSafetyStopLatched) flags |= 0x01;
+    if (motor.gripperMode && !motor.positionReferenced) flags |= 0x02;
+    return flags;
+}
 }
 
 CAN_TxHeaderTypeDef txHeader =
@@ -133,7 +143,7 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
                 // 手爪固件扩展：未用字节携带堆转与完整状态枚举，老 ref 不读不受影响
                 _data[5] = motor.controller->isStalled ? 1 : 0;
                 _data[6] = (uint8_t) motor.controller->state;
-                _data[7] = 0;
+                _data[7] = CanStatusFlags();
                 txHeader.StdId = (boardConfig.canNodeId << 7) | 0x23;
                 CAN_Send(&txHeader, _data);
             }
@@ -155,7 +165,7 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
                 _data[4] = motor.controller->state == Motor::STATE_FINISH ? 1 : 0;
                 _data[5] = motor.controller->isStalled ? 1 : 0;
                 _data[6] = (uint8_t) motor.controller->state;
-                _data[7] = 0;
+                _data[7] = CanStatusFlags();
                 txHeader.StdId = (boardConfig.canNodeId << 7) | 0x23;
                 CAN_Send(&txHeader, _data);
             }
@@ -181,7 +191,7 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
             _data[4] = motor.controller->state == Motor::STATE_FINISH ? 1 : 0;
             _data[5] = motor.controller->isStalled ? 1 : 0;
             _data[6] = (uint8_t) motor.controller->state;
-            _data[7] = 0;
+            _data[7] = CanStatusFlags();
             txHeader.StdId = (boardConfig.canNodeId << 7) | 0x23;
             CAN_Send(&txHeader, _data);
         }
@@ -304,7 +314,7 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
             // 手爪固件扩展：_data[5] = isStalled (0/1)，_data[6] = state 枚举
             _data[5] = motor.controller->isStalled ? 1 : 0;
             _data[6] = (uint8_t) motor.controller->state;
-            _data[7] = 0;
+            _data[7] = CanStatusFlags();
             txHeader.StdId = (boardConfig.canNodeId << 7) | 0x23;
             CAN_Send(&txHeader, _data);
 //            printf("CAN SEND BACK to NODE[%d]\n", boardConfig.canNodeId );

@@ -115,6 +115,7 @@ void DummyRobot::ApplyEmergencyBrake()
 {
     if (robotState != STATE_EMERGENCY_STOP) return;
     if (restoreEnablePending && motorJ[ALL]->SetEnable(true)) {
+        MarkNodesEnabled(1, 7);
         isEnabled = true;
         hand2->enabledFlag = true;
         restoreEnablePending = false;
@@ -248,6 +249,7 @@ bool DummyRobot::SetEnable(bool enabled)
         (robotState == STATE_TEACHING && (enabled || disableAuthorized));
     bool accepted = sent && epoch == stopEpoch && stateStillAllowsEnable;
     if (accepted) {
+        if (enabled) MarkNodesEnabled(1, 7);
         isEnabled = enabled;
         hand2->enabledFlag = enabled;
         if (!enabled) isHomed = false;
@@ -372,10 +374,17 @@ bool DummyRobot::SetHandEnable(bool enabled)
 {
     if (robotState != STATE_NORMAL || !IsEnabled() || armMotionActive) return false;
     if (enabled) {
-        if (hand2->isEnabled()) return true;
+        if (hand2->isEnabled() && !hand2->safetyLatched) return true;
+        // 子板安全看门狗锁存只能由失能指令清除：已锁存时先失能再使能。
+        if (hand2->safetyLatched) {
+            handDisableAuthorized = true;
+            hand2->CtrlStepMotor::SetEnable(false);
+            handDisableAuthorized = false;
+        }
         const bool result = hand2->SetEnable(true);
         if (result) {
             hand2->enabledFlag = true;
+            MarkNodesEnabled(7, 7);
             SetRGBAutoSubState(RGB::AUTO_WORKING);
         }
         return result;
@@ -664,6 +673,12 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
         motionFault.node = 7;
         return false;
     }
+    // 手爪子板重启后尚未在张开限位重新定位，标定角度可能差整圈，需先执行一次 !HD_O。
+    if (positionMode && hand2->positionUnreferenced) {
+        motionFault.reason = "hand_reference_required";
+        motionFault.node = 7;
+        return false;
+    }
     if (positionMode && !MotionParser::ParsePercent(command + 8, percent)) return false;
     uint32_t seenStop = stopEpoch;
     uint32_t sequence = hand2->angleSequence;
@@ -697,8 +712,15 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
             hand2->isStalled;
         // 电流模式的 FINISH 只表示电流爬升完成，不能当成机械动作已经结束。
         if (fresh && arrived && settlingTime >= 350 && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP) {
-            // 动作结束切换到当前位置保持，避免持续堵转电流。
-            hand2->SetAngleWithVelocityLimit(hand2->angle, 1);
+            if (positionMode) {
+                // 中间开度：位置模式保持当前位置。
+                hand2->SetAngleWithVelocityLimit(hand2->angle, 1);
+            } else {
+                // 张合到硬限位或夹住物体：改为小电流保持，不再用位置模式以额定电流顶限位。
+                hand2->HoldWithCurrent(!opening);
+                // 张开限位是固定的机械参考，借此修正子板重启后的整圈角度偏差。
+                if (opening && handCalibrationValid) ReReferenceHandAtOpenLimit();
+            }
             return true;
         }
         if (activeTime >= 10000 || !IsEnabled()) {
@@ -901,6 +923,29 @@ void DummyRobot::PollJointAngle()
     motorJ[feedbackNode]->UpdateAngle();
     feedbackNode = feedbackNode == 7 ? 1 : feedbackNode + 1;
 }
+void DummyRobot::MarkNodesEnabled(uint8_t first, uint8_t last)
+{
+    const uint32_t now = HAL_GetTick();
+    for (uint8_t n = first; n <= last; ++n) motorJ[n]->enableTick = now;
+    safetyLatchReported = false;
+}
+void DummyRobot::MonitorSafetyLatch()
+{
+    // 子板锁存后电机停机但仍应答查询，REF 不处理就会出现“整机使能、某个电机已失能”。
+    if (!isEnabled || enableTransitionActive || safetyLatchReported ||
+        (robotState != STATE_NORMAL && robotState != STATE_PAUSED)) return;
+    const uint32_t now = HAL_GetTick();
+    for (int n = 1; n <= 7; ++n) {
+        auto* motor = motorJ[n];
+        if (n == 7 && !hand2->enabledFlag) continue;
+        const bool fresh = motor->angleSequence != 0 && now - motor->lastAngleTick <= 250;
+        // 只信任使能指令发出 50 ms 后收到的状态，避免使能前的旧锁存状态误报。
+        const bool afterEnable = static_cast<int32_t>(motor->lastAngleTick - motor->enableTick) > 50;
+        if (!fresh || !afterEnable || !motor->safetyLatched) continue;
+        if (TryMotionFault("node_safety_latched", n, 0, stopEpoch)) safetyLatchReported = true;
+        return;
+    }
+}
 void DummyRobot::MonitorIdleHolding()
 {
     // 只在使能、正常状态且没有任何任务、维护或使能切换进行时监视；
@@ -1003,10 +1048,15 @@ bool DummyRobot::CalibrateHand()
     hand2->ClosedAngle = hand2->angle;
     if (!RunHand("!HD_O")) return false;
     hand2->OpenedAngle = hand2->angle;
-    if (fabsf(hand2->OpenedAngle - hand2->ClosedAngle) < 1) {
+    if (fabsf(hand2->OpenedAngle - hand2->ClosedAngle) < 1 || !StoreHandCalibration()) {
         commandHandler.EmergencyStop();
         return false;
     }
+    handCalibrationValid = true;
+    return RunHand("!HD_C");
+}
+bool DummyRobot::StoreHandCalibration()
+{
     HandCalibrationRecord record{
         HAND_CALIBRATION_MAGIC,
         hand2->ClosedAngle,
@@ -1017,15 +1067,21 @@ bool DummyRobot::CalibrateHand()
     eeprom.put(EEPROM_ADDR_HAND_CALIBRATION, record);
     HandCalibrationRecord verify = {};
     eeprom.get(EEPROM_ADDR_HAND_CALIBRATION, verify);
-    if (verify.magic != HAND_CALIBRATION_MAGIC ||
-        !std::isfinite(verify.closed) || !std::isfinite(verify.opened) ||
-        fabsf(verify.opened - verify.closed) < 1 ||
-        verify.checksum != HandCalibrationChecksum(verify)) {
-        commandHandler.EmergencyStop();
-        return false;
-    }
-    handCalibrationValid = true;
-    return RunHand("!HD_C");
+    return verify.magic == HAND_CALIBRATION_MAGIC &&
+        std::isfinite(verify.closed) && std::isfinite(verify.opened) &&
+        fabsf(verify.opened - verify.closed) >= 1 &&
+        verify.checksum == HandCalibrationChecksum(verify);
+}
+void DummyRobot::ReReferenceHandAtOpenLimit()
+{
+    // 手爪行程约 4 圈电机，子板重启后只能确定单圈内位置，角度读数会差整圈。
+    // 张开限位是固定的机械位置，每次张开到位后按标定行程平移两端角度，使 HD_POS 始终对得上。
+    const float stroke = hand2->OpenedAngle - hand2->ClosedAngle;
+    const float opened = hand2->angle;
+    if (!std::isfinite(opened) || fabsf(opened - hand2->OpenedAngle) <= 1) return;
+    hand2->OpenedAngle = opened;
+    hand2->ClosedAngle = opened - stroke;
+    if (!StoreHandCalibration()) handCalibrationValid = false;
 }
 void DummyRobot::InvalidateHandCalibration()
 {

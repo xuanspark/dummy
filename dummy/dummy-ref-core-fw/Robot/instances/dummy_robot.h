@@ -51,6 +51,14 @@ public:
     }
 
     float current=0.7;
+    // 张合到硬限位后的保持电流（A）：保持夹紧/贴住限位，避免位置模式以额定电流顶限位发热。
+    float holdCurrent=0.2;
+
+    void HoldWithCurrent(bool closing)
+    {
+        const float hold = holdCurrent < current ? holdCurrent : current;
+        SetCurrentSetPoint(closing ? hold : -hold);
+    }
 
     float OpenedAngle=-115;
     float ClosedAngle=115;
@@ -324,6 +332,8 @@ public:
     void PollJointAngle();
     // 空闲保持监视：使能且空闲时，关节持续不报 finished 说明子板已停机，触发急停并记录故障。
     void MonitorIdleHolding();
+    // 子板 CAN 安全看门狗锁存监视：整机使能时任一节点（含已使能的手爪）报告锁存即急停。
+    void MonitorSafetyLatch();
     void RequestEmergencyStop();
     void RequestEmergencyStopFromISR();
     void ApplyEmergencyBrake();
@@ -424,6 +434,11 @@ private:
     uint8_t feedbackNode = 1;
     // 各关节在空闲状态下开始不报 finished 的时刻，0 表示当前正常。
     uint32_t idleNotHoldingSince[6] = {};
+    // 本次使能后已上报过锁存故障，避免恢复后反复急停；重新使能时清除。
+    bool safetyLatchReported = false;
+    void MarkNodesEnabled(uint8_t first, uint8_t last);
+    bool StoreHandCalibration();
+    void ReReferenceHandAtOpenLimit();
     uint8_t motionSendNode = 1;
     float jointSpeed = DEFAULT_JOINT_SPEED;
     float jointSpeedRatio = 1;

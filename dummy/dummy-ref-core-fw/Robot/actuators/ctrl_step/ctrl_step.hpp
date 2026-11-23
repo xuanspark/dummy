@@ -39,6 +39,17 @@ public:
     State state = STOP;
     // 子板最近一次回调上报的堵转标志（35motor 的手爪拨码节点在 0x23 回包 byte[5] 填）
     volatile bool isStalled = false;
+    // 0x23 回包第 8 字节（高 4 位为 0xA 时有效）：子板 CAN 安全看门狗锁存、手爪尚未重新定位。
+    volatile bool safetyLatched = false;
+    volatile bool positionUnreferenced = false;
+    void StatusFlagsCallback(uint8_t flags)
+    {
+        if ((flags & 0xF0) != 0xA0) return;   // 旧固件没有该字节，保持默认值
+        safetyLatched = (flags & 0x01) != 0;
+        positionUnreferenced = (flags & 0x02) != 0;
+    }
+    // 最近一次整机/手爪使能指令发出的时刻；只信任此后收到的锁存状态，避免使能前的旧状态误报。
+    volatile uint32_t enableTick = 0;
 
     void SetAngle(float _angle);
     bool SetAngleWithVelocityLimit(float _angle, float _vel);

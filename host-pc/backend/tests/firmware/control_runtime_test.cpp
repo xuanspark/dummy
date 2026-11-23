@@ -72,6 +72,11 @@ static bool stopOnDisableSend = false;
 static bool failOffsetSend = false;
 static bool currentFinishedWithoutContact = false;
 static float handPosition = 0;
+// 模拟手爪子板重启后整圈偏差：叠加到所有手爪位置反馈上。
+static float handShift = 0;
+// 最近一次发给手爪的指令与数值，用于检查动作完成后的保持方式。
+static uint8_t lastHandCommand = 0;
+static float lastHandValue = 0;
 static int32_t gains[8][4] = {};
 static float limits[8][3] = {};
 static std::vector<float> j1Targets;
@@ -87,10 +92,11 @@ bool CanSendMessage(CAN_context*, uint8_t* data, CAN_TxHeaderTypeDef* header)
     }
     if (!dummy.CanTransmit(command, data)) return false;
     if (command == 0x15 && failOffsetSend) return false;
-    if (command == 0x15 && node == 7) handPosition = 0;
+    if (command == 0x15 && node == 7) { handPosition = 0; handShift = 0; }
     if (command == 0x15 && node >= 1 && node <= 7) dummy.motorJ[node]->UpdateAngleCallback(0, true);
     if (command == 1 && !data[0]) ++disableCount;
     if (command == 4) ++brakeCount;
+    if (command == 7 && node == 7) lastHandCommand = 7;
     if (command == 7 && node >= 1 && node <= 7) {
         auto* motor = dummy.motorJ[node];
         float turns;
@@ -106,8 +112,10 @@ bool CanSendMessage(CAN_context*, uint8_t* data, CAN_TxHeaderTypeDef* header)
     }
     if (command == 3 && node == 7) {
         float current; memcpy(&current, data, 4);
+        lastHandCommand = 3;
+        lastHandValue = current;
         if (!currentFinishedWithoutContact) handPosition = current < 0 ? -5.0f : 0;
-        dummy.hand2->UpdateAngleCallback(handPosition, true, !currentFinishedWithoutContact);
+        dummy.hand2->UpdateAngleCallback(handPosition + handShift, true, !currentFinishedWithoutContact);
     }
     if (command == 0x23) {
         angleQueries.push_back(node);
@@ -619,6 +627,71 @@ int main()
                 usb.text.find("Reset Error: task_failed state=NORMAL reason=not_enabled") != std::string::npos &&
                 std::string(dummy.motionFault.reason) == "none",
                 "queued_action_after_close_reports_not_enabled");
+        Reset();
+
+        // 手爪张合完成后用小电流保持，不再发送位置保持。
+        Reset();
+        Send("!HD_C"); RunOne();
+        Require(usb.text.find("HD_C OK") != std::string::npos && lastHandCommand == 3 &&
+                lastHandValue > 0.19f && lastHandValue < 0.21f, "hand_close_holds_with_small_current");
+        Send("!HD_O"); RunOne();
+        Require(usb.text.find("HD_O OK") != std::string::npos && lastHandCommand == 3 &&
+                lastHandValue < -0.19f && lastHandValue > -0.21f, "hand_open_holds_with_small_current");
+
+        // 子板锁存上报：使能 50 ms 后收到的锁存状态才触发急停；只上报一次，重新使能后恢复监视。
+        Reset();
+        dummy.motorJ[3]->StatusFlagsCallback(0x3F);   // 旧固件残留字节：无 0xA 标记，忽略
+        Require(!dummy.motorJ[3]->safetyLatched, "status_flags_ignore_old_firmware");
+        dummy.motorJ[3]->StatusFlagsCallback(0xA1);
+        for (int n = 0; n < 7; ++n) dummy.PollJointAngle();
+        dummy.MonitorSafetyLatch();
+        Require(dummy.robotState == DummyRobot::STATE_NORMAL, "latch_before_enable_window_ignored");
+        tick += 100;
+        for (int n = 0; n < 7; ++n) dummy.PollJointAngle();
+        dummy.MonitorSafetyLatch();
+        Require(dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP &&
+                std::string(dummy.motionFault.reason) == "node_safety_latched" && dummy.motionFault.node == 3,
+                "latched_joint_triggers_estop");
+        Send("!RESUME");
+        tick += 100;
+        for (int n = 0; n < 7; ++n) dummy.PollJointAngle();
+        dummy.MonitorSafetyLatch();
+        Require(dummy.robotState == DummyRobot::STATE_NORMAL, "latch_reported_once_until_reenable");
+        dummy.motorJ[3]->StatusFlagsCallback(0xA0);
+
+        // 手爪锁存：手爪使能时同样急停。
+        Reset();
+        dummy.hand2->StatusFlagsCallback(0xA1);
+        tick += 100;
+        for (int n = 0; n < 7; ++n) dummy.PollJointAngle();
+        dummy.MonitorSafetyLatch();
+        Require(dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP && dummy.motionFault.node == 7,
+                "latched_hand_triggers_estop");
+        Send("!RESUME");
+        dummy.hand2->StatusFlagsCallback(0xA0);
+
+        // 手爪重启后未重新定位：HD_POS 拒绝；HD_O 到张开限位后按行程平移标定角度并恢复 HD_POS。
+        Reset();
+        if (!dummy.IsHandCalibrationValid()) { Send("!HD_ZERO"); RunOne(); }
+        Require(dummy.IsHandCalibrationValid(), "hand_calibrated_for_reference_test");
+        const float stroke = dummy.hand2->OpenedAngle - dummy.hand2->ClosedAngle;
+        const float openedBefore = dummy.hand2->OpenedAngle;
+        dummy.hand2->StatusFlagsCallback(0xA2);
+        Send("!HD_POS 50"); RunOne();
+        Require(usb.text.find("reason=hand_reference_required") != std::string::npos,
+                "hand_position_requires_reference");
+        Send("!RESUME");
+        handShift = 1;   // 子板重启后读数差一整圈电机
+        dummy.hand2->StatusFlagsCallback(0xA0);
+        Send("!HD_O"); RunOne();
+        Require(usb.text.find("HD_O OK") != std::string::npos &&
+                fabsf(dummy.hand2->OpenedAngle - (openedBefore + 45)) < 0.1f &&
+                fabsf(dummy.hand2->OpenedAngle - dummy.hand2->ClosedAngle - stroke) < 0.01f,
+                "hand_open_rereferences_calibration");
+        dummy.hand2->ClosedAngle = 0; dummy.hand2->OpenedAngle = 1;
+        dummy.LoadHandCalibrationFromEEPROM();
+        Require(fabsf(dummy.hand2->OpenedAngle - (openedBefore + 45)) < 0.1f, "hand_rereference_persisted");
+        handShift = 0;
         Reset();
 
         // !DISABLE 已从固件移除：按未知命令回复 bad_args，不发送失能，不改变使能状态。
