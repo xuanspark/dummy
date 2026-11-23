@@ -217,6 +217,9 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef* CanHandle)
         {
             canRecoveryPending = 1U;
         }
+        /* 读取失败时直接释放这一帧：否则 FIFO 一直非空，接收中断无限重进，主循环被饿死。 */
+        if ((CanHandle->Instance->RF0R & CAN_RF0R_FMP0) != 0U)
+            SET_BIT(CanHandle->Instance->RF0R, CAN_RF0R_RFOM0);
         return;
     }
 
@@ -256,6 +259,10 @@ void CAN_Service(void)
     HAL_NVIC_DisableIRQ(CAN1_SCE_IRQn);
 
     (void)HAL_CAN_DeInit(&hcan);
+    /* HAL_CAN_DeInit 先关时钟再写 MCR 复位，复位不生效，中断使能和 FIFO 中的帧会残留；
+       用 RCC 强制复位整个外设，清掉全部寄存器后再重新初始化。 */
+    __HAL_RCC_CAN1_FORCE_RESET();
+    __HAL_RCC_CAN1_RELEASE_RESET();
     if (MX_CAN_Init() == HAL_OK) canRecoveryPending = 0U;
 }
 /* USER CODE END 1 */

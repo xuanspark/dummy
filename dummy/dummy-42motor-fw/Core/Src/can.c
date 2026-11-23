@@ -40,7 +40,7 @@ static uint32_t canLastRecoveryTick;
 CAN_HandleTypeDef hcan;
 
 /* CAN init function */
-void MX_CAN_Init(void)
+HAL_StatusTypeDef MX_CAN_Init(void)
 {
 
   /* USER CODE BEGIN CAN_Init 0 */
@@ -64,7 +64,7 @@ void MX_CAN_Init(void)
   hcan.Init.TransmitFifoPriority = DISABLE;
   if (HAL_CAN_Init(&hcan) != HAL_OK)
   {
-    Error_Handler();
+    return HAL_ERROR;
   }
   /* USER CODE BEGIN CAN_Init 2 */
     CAN_FilterTypeDef sFilterConfig;
@@ -82,12 +82,12 @@ void MX_CAN_Init(void)
     if (HAL_CAN_ConfigFilter(&hcan, &sFilterConfig) != HAL_OK)
     {
         /* Filter configuration Error */
-        Error_Handler();
+        return HAL_ERROR;
     }
 
     if (HAL_CAN_Start(&hcan) != HAL_OK)
     {
-        Error_Handler();
+        return HAL_ERROR;
     }
 
     if (HAL_CAN_ActivateNotification(&hcan,
@@ -100,7 +100,7 @@ void MX_CAN_Init(void)
                                      CAN_IT_BUSOFF | CAN_IT_LAST_ERROR_CODE |
                                      CAN_IT_ERROR) != HAL_OK)
     {
-        Error_Handler();
+        return HAL_ERROR;
     }
 
 /* Configure Transmission process */
@@ -113,6 +113,7 @@ void MX_CAN_Init(void)
 
   /* USER CODE END CAN_Init 2 */
 
+  return HAL_OK;
 }
 
 void HAL_CAN_MspInit(CAN_HandleTypeDef* canHandle)
@@ -216,6 +217,9 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef* CanHandle)
         {
             canRecoveryPending = 1U;
         }
+        /* 读取失败时直接释放这一帧：否则 FIFO 一直非空，接收中断无限重进，主循环被饿死。 */
+        if ((CanHandle->Instance->RF0R & CAN_RF0R_FMP0) != 0U)
+            SET_BIT(CanHandle->Instance->RF0R, CAN_RF0R_RFOM0);
         return;
     }
 
@@ -255,8 +259,12 @@ void CAN_Service(void)
     HAL_NVIC_DisableIRQ(CAN1_SCE_IRQn);
 
     (void)HAL_CAN_DeInit(&hcan);
-    MX_CAN_Init();
-    canRecoveryPending = 0U;
+    /* HAL_CAN_DeInit 先关时钟再写 MCR 复位，复位不生效，中断使能和 FIFO 中的帧会残留；
+       用 RCC 强制复位整个外设，清掉全部寄存器后再重新初始化。 */
+    __HAL_RCC_CAN1_FORCE_RESET();
+    __HAL_RCC_CAN1_RELEASE_RESET();
+    /* 初始化失败时保留恢复标志，100 ms 后重试。 */
+    if (MX_CAN_Init() == HAL_OK) canRecoveryPending = 0U;
 }
 /* USER CODE END 1 */
 
