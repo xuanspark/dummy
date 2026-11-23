@@ -380,12 +380,10 @@ bool DummyRobot::SetHandEnable(bool enabled)
     if (robotState != STATE_NORMAL || !IsEnabled() || armMotionActive) return false;
     if (enabled) {
         if (hand2->isEnabled() && !hand2->safetyLatched) return true;
-        // 子板安全看门狗锁存只能由失能指令清除：已锁存时先失能再使能。
-        if (hand2->safetyLatched) {
-            handDisableAuthorized = true;
-            hand2->CtrlStepMotor::SetEnable(false);
-            handDisableAuthorized = false;
-        }
+        // 子板安全看门狗锁存只能由失能指令清除，且 REF 不一定知道子板已锁存：总是先失能再使能。
+        handDisableAuthorized = true;
+        hand2->CtrlStepMotor::SetEnable(false);
+        handDisableAuthorized = false;
         const bool result = hand2->SetEnable(true);
         if (result) {
             hand2->enabledFlag = true;
@@ -1073,6 +1071,11 @@ bool DummyRobot::CalibrateHand()
     }
     InvalidateHandCalibration();
     handReferenced = false;
+    // 子板看门狗锁存只能由失能指令清除，REF 重启也不会清除；锁存时使能指令会被忽略，
+    // 所以先发失能再使能（与 !START 相同）。
+    handDisableAuthorized = true;
+    hand2->CtrlStepMotor::SetEnable(false);
+    handDisableAuthorized = false;
     if (!hand2->SetEnable(true)) return false;
     MarkNodesEnabled(7, 7);
     handCalibrationActive = true;

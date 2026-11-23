@@ -404,7 +404,8 @@ int main()
         before = disableCount;
         int flashWrites = eepromCommitCount;
         Send("!HD_ZERO"); RunOne();
-        Require(!dummy.IsEnabled() && !dummy.hand2->isEnabled() && disableCount == before + 1 &&
+        // 两次失能：标定前先失能以清除子板可能残留的锁存，标定结束再失能。
+        Require(!dummy.IsEnabled() && !dummy.hand2->isEnabled() && disableCount == before + 2 &&
                 eepromCommitCount == flashWrites + 2 &&
                 usb.text.find("HD_ZERO OK MIN:") != std::string::npos, "hand_calibration_while_disabled");
         const float savedClosed = dummy.hand2->ClosedAngle;
