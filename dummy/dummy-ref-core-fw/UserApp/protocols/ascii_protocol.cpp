@@ -395,6 +395,14 @@ void Execute(const Message& message)
         return;
     }
 
+    // 灯效、手爪标定作废会立即擦写 REF Flash（约 1～2 秒，期间 CAN 暂停，子板看门狗会锁存停机），
+    // 只允许在整机和手爪都失能、没有任务时执行。
+    const bool offsetAll = count == 2 && (!strcmp(arguments[1], "all") || !strcmp(arguments[1], "ALL"));
+    const bool writesRefFlash = !strcmp(command, "!RGB_MODE") || !strcmp(command, "!RGB_CUSTOM") ||
+        (!strcmp(command, "#OFFSET_J") && count == 2 && (offsetAll || node == 7));
+    if (writesRefFlash && (dummy.IsEnabled() || dummy.hand2->isEnabled() || dummy.TaskActive())) {
+        Respond(output, "%s Error: disable_first", tag); return;
+    }
     // RGB 不进入运动队列，也不触发 HOME。
     if (!strcmp(command, "!RGB_ON") && count == 1) { dummy.SetRGBEnable(true); Respond(output, "RGB_ON OK"); return; }
     if (!strcmp(command, "!RGB_OFF") && count == 1) { dummy.SetRGBEnable(false); Respond(output, "RGB_OFF OK"); return; }
@@ -602,6 +610,10 @@ void Receive(const char* input, size_t length, StreamSink& baseOutput)
     message.channel = output.channelType;
     if (Action(command)) {
         if (!ValidAction(command)) { Respond(output, "%s Error: bad_args", tag); return; }
+        // 手爪标定结束时写 REF Flash，必须在整机失能时执行（标定期间只使能手爪）。
+        if (!strcmp(command, "!HD_ZERO") && dummy.IsEnabled()) {
+            Respond(output, "%s Error: disable_first", tag); return;
+        }
         uint32_t space = dummy.commandHandler.Push(command, output.channelType, message.request);
         if (space == 0xfd) Respond(output, "%s Error: not_enabled", tag);
         else if (space == 0xfc) Respond(output, "%s Error: busy", tag);

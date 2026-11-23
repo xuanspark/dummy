@@ -121,7 +121,11 @@ void DummyRobot::ApplyEmergencyBrake()
         restoreEnablePending = false;
     }
     // 未启动或已正常关闭时不切换电机模式，避免零速度报文把失能电机重新唤醒。
-    if (!isEnabled) return;
+    // 手爪标定期间只有手爪使能：只让手爪速度归零。
+    if (!isEnabled) {
+        if (handCalibrationActive && hand2->isEnabled()) hand2->SetVelocitySetPoint(0);
+        return;
+    }
     // 广播速度零覆盖关节和手爪；保持原有使能，不改写待恢复目标。
     motorJ[ALL]->SetVelocitySetPoint(0);
     if (emergencyBrakeEpoch == stopEpoch) return;
@@ -215,6 +219,7 @@ void DummyRobot::CommandHandler::Resume()
     __disable_irq();
     context->pauseRequested = false;
     context->robotState = context->teachMode ? STATE_TEACHING : STATE_NORMAL;
+    context->latchClearUntil = HAL_GetTick() + 500;
     context->emergencyHoldActive = false;
     context->emergencyBrakeEpoch = 0xffffffffu;
     __set_PRIMASK(mask);
@@ -662,7 +667,7 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
 
 bool DummyRobot::RunHand(const char* command, bool ensureHomed)
 {
-    if ((ensureHomed && !EnsureHomed()) || !WaitReady() || !hand2->isEnabled()) return false;
+    if ((ensureHomed && !EnsureHomed()) || !MotionReady() || !hand2->isEnabled()) return false;
     float percent = 0;
     const bool opening = strcmp(command, "!HD_O") == 0;
     const bool closing = strcmp(command, "!HD_C") == 0;
@@ -674,7 +679,8 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
         return false;
     }
     // 手爪子板重启后尚未在张开限位重新定位，标定角度可能差整圈，需先执行一次 !HD_O。
-    if (positionMode && hand2->positionUnreferenced) {
+    if (hand2->positionUnreferenced) handReferenced = false;
+    if (positionMode && !handReferenced) {
         motionFault.reason = "hand_reference_required";
         motionFault.node = 7;
         return false;
@@ -719,12 +725,16 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
                 // 张合到硬限位或夹住物体：改为小电流保持，不再用位置模式以额定电流顶限位。
                 hand2->HoldWithCurrent(!opening);
                 // 张开限位是固定的机械参考，借此修正子板重启后的整圈角度偏差。
-                if (opening && handCalibrationValid) ReReferenceHandAtOpenLimit();
+                if (opening) {
+                    if (handCalibrationValid) ReReferenceHandAtOpenLimit();
+                    handReferenced = true;
+                }
             }
             return true;
         }
-        if (activeTime >= 10000 || !IsEnabled()) {
-            const char* reason = !IsEnabled() ? "hand_disabled" : !fresh ? "hand_feedback_timeout" :
+        const bool enabledNow = handCalibrationActive ? hand2->isEnabled() : IsEnabled();
+        if (activeTime >= 10000 || !enabledNow) {
+            const char* reason = !enabledNow ? "hand_disabled" : !fresh ? "hand_feedback_timeout" :
                 positionMode ? "hand_not_arrived" : "hand_contact_not_reported";
             if (TryMotionFault(reason, 7, positionMode ? target - hand2->angle : 0, seenStop)) return false;
         }
@@ -737,7 +747,8 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     const bool teachExit = strcmp(command, "!TEACH_OFF") == 0;
     if ((context->robotState != STATE_NORMAL &&
          !(teachExit && context->robotState == STATE_TEACHING)) || context->pauseRequested) return 0xfe;
-    if (strcmp(command, "!START") != 0 && !teachExit && !context->IsEnabled()) return 0xfd;
+    const bool handZero = strcmp(command, "!HD_ZERO") == 0;
+    if (strcmp(command, "!START") != 0 && !teachExit && !handZero && !context->IsEnabled()) return 0xfd;
     const size_t length = strnlen(command, sizeof(CommandMessage::text));
     if (length == 0 || length >= sizeof(CommandMessage::text)) return 0xfb;
     CommandMessage message{};
@@ -827,7 +838,6 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     else if (strcmp(command, "!CALIBRATION") == 0) { tag = "Calibration"; ok = context->CalibrateHomeOffset(); }
     else if (strcmp(command, "!HD_ZERO") == 0) {
         tag = "HD_ZERO";
-        context->InvalidateHandCalibration();
         ok = context->CalibrateHand();
     }
     else if (strcmp(command, "!HD_EN") == 0) { tag = "HD_EN"; ok = context->SetHandEnable(true); }
@@ -927,14 +937,15 @@ void DummyRobot::MarkNodesEnabled(uint8_t first, uint8_t last)
 {
     const uint32_t now = HAL_GetTick();
     for (uint8_t n = first; n <= last; ++n) motorJ[n]->enableTick = now;
-    safetyLatchReported = false;
 }
 void DummyRobot::MonitorSafetyLatch()
 {
     // 子板锁存后电机停机但仍应答查询，REF 不处理就会出现“整机使能、某个电机已失能”。
-    if (!isEnabled || enableTransitionActive || safetyLatchReported ||
+    if (!isEnabled || enableTransitionActive ||
         (robotState != STATE_NORMAL && robotState != STATE_PAUSED)) return;
     const uint32_t now = HAL_GetTick();
+    // 用户已执行 !RESUME：整机本来就是使能状态，直接清除锁存，不需要再 !START。
+    const bool clearing = static_cast<int32_t>(latchClearUntil - now) > 0;
     for (int n = 1; n <= 7; ++n) {
         auto* motor = motorJ[n];
         if (n == 7 && !hand2->enabledFlag) continue;
@@ -942,7 +953,17 @@ void DummyRobot::MonitorSafetyLatch()
         // 只信任使能指令发出 50 ms 后收到的状态，避免使能前的旧锁存状态误报。
         const bool afterEnable = static_cast<int32_t>(motor->lastAngleTick - motor->enableTick) > 50;
         if (!fresh || !afterEnable || !motor->safetyLatched) continue;
-        if (TryMotionFault("node_safety_latched", n, 0, stopEpoch)) safetyLatchReported = true;
+        if (clearing) {
+            // 锁存只能由失能指令清除：对该节点先失能再使能，恢复原有使能状态。
+            if (n == 7) handDisableAuthorized = true; else disableAuthorized = true;
+            motor->CtrlStepMotor::SetEnable(false);
+            handDisableAuthorized = false;
+            disableAuthorized = false;
+            motor->CtrlStepMotor::SetEnable(true);
+            MarkNodesEnabled(static_cast<uint8_t>(n), static_cast<uint8_t>(n));
+            continue;
+        }
+        TryMotionFault("node_safety_latched", n, 0, stopEpoch);
         return;
     }
 }
@@ -995,17 +1016,22 @@ void DummyRobot::UpdateJointPose6D()
 bool DummyRobot::IsMoving() { return armMotionActive; }
 bool DummyRobot::IsEnabled() { return isEnabled; }
 void DummyRobot::Reboot() { if (robotState == STATE_NORMAL && !taskActive) { motorJ[ALL]->Reboot(); osDelay(500); HAL_NVIC_SystemReset(); } }
+bool DummyRobot::MotionReady()
+{
+    const bool armEnabled = WaitReady();
+    return handCalibrationActive ? hand2->isEnabled() : armEnabled;
+}
 bool DummyRobot::SaveNodeOffset(uint8_t node)
 {
-    if (!WaitReady()) return false;
+    if (!MotionReady()) return false;
     bool sent = motorJ[node]->ApplyPositionAsHome();
     if (!sent && robotState == STATE_EMERGENCY_STOP) {
-        if (!WaitReady()) return false;
+        if (!MotionReady()) return false;
         sent = motorJ[node]->ApplyPositionAsHome();
     }
     if (!sent) return false;
     for (int attempt = 0; attempt < 40; ++attempt) {
-        if (!WaitReady()) return false;
+        if (!MotionReady()) return false;
         motorJ[node]->QueryConfigSaved();
         for (int wait = 0; wait < 10 && !motorJ[node]->configQueryDone; ++wait) osDelay(5);
         if (motorJ[node]->configQueryDone && motorJ[node]->configSaved) {
@@ -1038,22 +1064,48 @@ bool DummyRobot::CalibrateHomeOffset()
 }
 bool DummyRobot::CalibrateHand()
 {
-    handCalibrationValid = false;
-    HandCalibrationRecord invalid = {};
-    eeprom.put(EEPROM_ADDR_HAND_CALIBRATION, invalid);
-    // 用可抢占的电流动作确认两端限位；结束保持使能，不调用旧的阻塞失能函数。
-    if (!RunHand("!HD_O") || !RunHand("!HD_C") || !SaveNodeOffset(7)) return false;
-    hand2->UpdateAngle();
-    osDelay(30);
-    hand2->ClosedAngle = hand2->angle;
-    if (!RunHand("!HD_O")) return false;
-    hand2->OpenedAngle = hand2->angle;
-    if (fabsf(hand2->OpenedAngle - hand2->ClosedAngle) < 1 || !StoreHandCalibration()) {
-        commandHandler.EmergencyStop();
+    // 标定结束要写 REF Flash：只能在整机失能时执行，标定期间只使能手爪，写入前再失能手爪，
+    // 保证擦写 Flash 时所有子板都处于停止状态，CAN 暂停不会触发看门狗。
+    if (isEnabled) {
+        motionFault.reason = "disable_first";
+        motionFault.node = 7;
+        return false;
+    }
+    InvalidateHandCalibration();
+    handReferenced = false;
+    if (!hand2->SetEnable(true)) return false;
+    MarkNodesEnabled(7, 7);
+    handCalibrationActive = true;
+    // 用可抢占的电流动作确认两端限位；在闭合限位处把子板零点设为 0。
+    bool ok = RunHand("!HD_O", false) && RunHand("!HD_C", false) && SaveNodeOffset(7);
+    if (ok) {
+        hand2->UpdateAngle();
+        osDelay(30);
+        hand2->ClosedAngle = hand2->angle;
+        ok = RunHand("!HD_O", false);
+    }
+    if (ok) {
+        hand2->OpenedAngle = hand2->angle;
+        if (fabsf(hand2->OpenedAngle - hand2->ClosedAngle) < 1) {
+            motionFault.reason = "hand_stroke_too_small";
+            motionFault.node = 7;
+            ok = false;
+        }
+    }
+    if (ok) ok = RunHand("!HD_C", false);
+    handDisableAuthorized = true;
+    const bool disabled = hand2->SetEnable(false);
+    handDisableAuthorized = false;
+    handCalibrationActive = false;
+    if (!ok || !disabled) return false;
+    if (!StoreHandCalibration()) {
+        motionFault.reason = "hand_calibration_save_failed";
+        motionFault.node = 7;
         return false;
     }
     handCalibrationValid = true;
-    return RunHand("!HD_C");
+    handReferenced = true;
+    return true;
 }
 bool DummyRobot::StoreHandCalibration()
 {
@@ -1076,12 +1128,13 @@ void DummyRobot::ReReferenceHandAtOpenLimit()
 {
     // 手爪行程约 4 圈电机，子板重启后只能确定单圈内位置，角度读数会差整圈。
     // 张开限位是固定的机械位置，每次张开到位后按标定行程平移两端角度，使 HD_POS 始终对得上。
+    // 只修正内存，不写 Flash：使能期间擦写 Flash 会让子板看门狗锁存；标定保存的行程不变，
+    // REF 重启后首次 !HD_O 会再次修正。
     const float stroke = hand2->OpenedAngle - hand2->ClosedAngle;
     const float opened = hand2->angle;
     if (!std::isfinite(opened) || fabsf(opened - hand2->OpenedAngle) <= 1) return;
     hand2->OpenedAngle = opened;
     hand2->ClosedAngle = opened - stroke;
-    if (!StoreHandCalibration()) handCalibrationValid = false;
 }
 void DummyRobot::InvalidateHandCalibration()
 {

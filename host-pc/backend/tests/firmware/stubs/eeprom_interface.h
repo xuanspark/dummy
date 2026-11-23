@@ -1,6 +1,9 @@
 #pragma once
 #include <cstdint>
 #include <cstring>
+// 记录写入 Flash 的次数（put 立即写入、commit 写入），用于检查使能期间不写 Flash。
+inline int eepromCommitCount = 0;
+
 class EEPROMClass {
 public:
     EEPROMClass() : initialized(false) {}
@@ -15,9 +18,10 @@ public:
         ensure();
         std::memcpy(buffer + address, &value, sizeof(T));
         dirty = false;
+        ++eepromCommitCount;
         return value;
     }
-    void commit() { dirty = false; }
+    void commit() { dirty = false; ++eepromCommitCount; }
 private:
     void ensure() {
         if (!initialized) {

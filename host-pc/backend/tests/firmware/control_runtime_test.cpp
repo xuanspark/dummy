@@ -1,5 +1,6 @@
 #include "common_inc.h"
 #include "motion_parser.hpp"
+#include "eeprom_interface.h"
 #include <deque>
 #include <vector>
 #include <string>
@@ -330,6 +331,11 @@ int main()
         usb.text.clear(); Send("#GETPID 7"); ProcessAsciiCommand(0);
         Require(usb.text.find("J7  NL:") != std::string::npos && usb.text.find("KI:") == std::string::npos, "missing_pid_not_reported_from_cache");
         missingParameter = -1;
+        // #OFFSET_J all 会作废手爪标定（写 REF Flash）：使能时拒绝，失能后执行。
+        Send("#OFFSET_J all"); ProcessAsciiCommand(0);
+        Require(usb.text.find("OffsetJ Error: disable_first") != std::string::npos, "offset_all_requires_disable");
+        Send("!CLOSE"); RunOne();
+        Require(!dummy.IsEnabled(), "offset_test_disabled");
         unsigned priorResets = resets;
         Send("#OFFSET_J all"); ProcessAsciiCommand(0);
         Require(resets == priorResets + 1, "offset_all_reboots_after_save");
@@ -348,7 +354,7 @@ int main()
             if (!stoppedDuringSave) { stoppedDuringSave = true; Send("!STOP"); }
         };
         Send("#OFFSET_J all"); ProcessAsciiCommand(0); delayHook = {};
-        Require(stoppedDuringSave && resets == priorResets + 1 && dummy.IsEnabled(),
+        Require(stoppedDuringSave && resets == priorResets + 1 && !dummy.IsEnabled(),
                 "stop_during_offset_prevents_reboot");
         Send("!RESUME");
 
@@ -389,12 +395,18 @@ int main()
         Require(stoppedHand && dummy.IsEnabled() && usb.text.find("HD_O OK") != std::string::npos,
                 "hand_action_resumes_without_disabling");
 
+        // 手爪标定：整机使能时拒绝；失能后只使能手爪完成标定，结束时失能手爪再写 Flash。
         Reset();
         Send("!HD_ZERO");
+        Require(usb.text.find("HD_ZERO Error: disable_first") != std::string::npos &&
+                dummy.commandHandler.GetSpace() == 16, "hand_calibration_requires_disable");
+        Send("!CLOSE"); RunOne();
         before = disableCount;
-        RunOne();
-        Require(dummy.IsEnabled() && dummy.hand2->isEnabled() && disableCount == before &&
-                usb.text.find("HD_ZERO OK MIN:") != std::string::npos, "hand_calibration_keeps_enabled");
+        int flashWrites = eepromCommitCount;
+        Send("!HD_ZERO"); RunOne();
+        Require(!dummy.IsEnabled() && !dummy.hand2->isEnabled() && disableCount == before + 1 &&
+                eepromCommitCount == flashWrites + 2 &&
+                usb.text.find("HD_ZERO OK MIN:") != std::string::npos, "hand_calibration_while_disabled");
         const float savedClosed = dummy.hand2->ClosedAngle;
         const float savedOpened = dummy.hand2->OpenedAngle;
         dummy.hand2->ClosedAngle = 12;
@@ -633,7 +645,7 @@ int main()
         Reset();
         Send("!HD_C"); RunOne();
         Require(usb.text.find("HD_C OK") != std::string::npos && lastHandCommand == 3 &&
-                lastHandValue > 0.19f && lastHandValue < 0.21f, "hand_close_holds_with_small_current");
+                lastHandValue > 0.69f && lastHandValue < 0.71f, "hand_close_holds_with_grip_current");
         Send("!HD_O"); RunOne();
         Require(usb.text.find("HD_O OK") != std::string::npos && lastHandCommand == 3 &&
                 lastHandValue < -0.19f && lastHandValue > -0.21f, "hand_open_holds_with_small_current");
@@ -652,17 +664,26 @@ int main()
         Require(dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP &&
                 std::string(dummy.motionFault.reason) == "node_safety_latched" && dummy.motionFault.node == 3,
                 "latched_joint_triggers_estop");
+        // !RESUME 后锁存节点被直接失能再使能清除，不再急停，也不需要 !START。
+        before = disableCount;
         Send("!RESUME");
-        tick += 100;
+        dummy.MonitorSafetyLatch();
+        Require(dummy.robotState == DummyRobot::STATE_NORMAL && disableCount == before + 1 &&
+                dummy.IsEnabled(), "resume_clears_latched_node");
+        dummy.motorJ[3]->StatusFlagsCallback(0xA0);
+        // 清除窗口过后再次锁存，仍按故障急停。
+        dummy.motorJ[3]->StatusFlagsCallback(0xA1);
+        tick += 600;
         for (int n = 0; n < 7; ++n) dummy.PollJointAngle();
         dummy.MonitorSafetyLatch();
-        Require(dummy.robotState == DummyRobot::STATE_NORMAL, "latch_reported_once_until_reenable");
+        Require(dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP, "latch_after_window_triggers_estop");
         dummy.motorJ[3]->StatusFlagsCallback(0xA0);
+        Send("!RESUME");
 
         // 手爪锁存：手爪使能时同样急停。
         Reset();
         dummy.hand2->StatusFlagsCallback(0xA1);
-        tick += 100;
+        tick += 600;   // 越过上一用例 !RESUME 留下的锁存清除窗口
         for (int n = 0; n < 7; ++n) dummy.PollJointAngle();
         dummy.MonitorSafetyLatch();
         Require(dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP && dummy.motionFault.node == 7,
@@ -672,7 +693,6 @@ int main()
 
         // 手爪重启后未重新定位：HD_POS 拒绝；HD_O 到张开限位后按行程平移标定角度并恢复 HD_POS。
         Reset();
-        if (!dummy.IsHandCalibrationValid()) { Send("!HD_ZERO"); RunOne(); }
         Require(dummy.IsHandCalibrationValid(), "hand_calibrated_for_reference_test");
         const float stroke = dummy.hand2->OpenedAngle - dummy.hand2->ClosedAngle;
         const float openedBefore = dummy.hand2->OpenedAngle;
@@ -690,8 +710,27 @@ int main()
                 "hand_open_rereferences_calibration");
         dummy.hand2->ClosedAngle = 0; dummy.hand2->OpenedAngle = 1;
         dummy.LoadHandCalibrationFromEEPROM();
-        Require(fabsf(dummy.hand2->OpenedAngle - (openedBefore + 45)) < 0.1f, "hand_rereference_persisted");
+        Require(fabsf(dummy.hand2->OpenedAngle - openedBefore) < 0.01f, "hand_rereference_not_written_to_flash");
         handShift = 0;
+        Reset();
+
+        // 写 REF Flash 的命令只允许在整机失能时执行，失能时立即写入。
+        Reset();
+        int commits = eepromCommitCount;
+        Send("!RGB_MODE 3"); ProcessAsciiCommand(0);
+        Send("!RGB_CUSTOM 1 2 3"); ProcessAsciiCommand(0);
+        Send("#OFFSET_J 7"); ProcessAsciiCommand(0);
+        Require(usb.text.find("RGB_MODE Error: disable_first") != std::string::npos &&
+                usb.text.find("RGB_CUSTOM Error: disable_first") != std::string::npos &&
+                usb.text.find("OffsetJ Error: disable_first") != std::string::npos &&
+                eepromCommitCount == commits && dummy.IsHandCalibrationValid(), "ref_flash_write_requires_disable");
+        Send("#OFFSET_J 3"); ProcessAsciiCommand(0);
+        Require(usb.text.find("OffsetJ OK saved") != std::string::npos && eepromCommitCount == commits,
+                "joint_offset_allowed_while_enabled");
+        Send("!CLOSE"); RunOne();
+        Send("!RGB_MODE 11"); ProcessAsciiCommand(0);
+        Require(usb.text.find("RGB_MODE OK mode=11") != std::string::npos && eepromCommitCount == commits + 1,
+                "ref_flash_written_immediately_when_disabled");
         Reset();
 
         // !DISABLE 已从固件移除：按未知命令回复 bad_args，不发送失能，不改变使能状态。

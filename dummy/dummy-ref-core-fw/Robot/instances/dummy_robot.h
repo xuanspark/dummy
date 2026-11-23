@@ -51,13 +51,14 @@ public:
     }
 
     float current=0.7;
-    // 张合到硬限位后的保持电流（A）：保持夹紧/贴住限位，避免位置模式以额定电流顶限位发热。
+    // 张开到限位后的保持电流（A）：轻贴限位即可，避免以额定电流顶限位发热。
     float holdCurrent=0.2;
 
+    // 动作完成后的电流保持：闭合保持动作电流（与原版一致，防止夹持物掉落），张开只保持小电流。
     void HoldWithCurrent(bool closing)
     {
         const float hold = holdCurrent < current ? holdCurrent : current;
-        SetCurrentSetPoint(closing ? hold : -hold);
+        SetCurrentSetPoint(closing ? current : -hold);
     }
 
     float OpenedAngle=-115;
@@ -334,6 +335,8 @@ public:
     void MonitorIdleHolding();
     // 子板 CAN 安全看门狗锁存监视：整机使能时任一节点（含已使能的手爪）报告锁存即急停。
     void MonitorSafetyLatch();
+    // 急停/暂停恢复时置位：之后 500 ms 内发现锁存的节点直接失能再使能清除，不再报故障。
+    volatile uint32_t latchClearUntil = 0;
     void RequestEmergencyStop();
     void RequestEmergencyStopFromISR();
     void ApplyEmergencyBrake();
@@ -434,11 +437,14 @@ private:
     uint8_t feedbackNode = 1;
     // 各关节在空闲状态下开始不报 finished 的时刻，0 表示当前正常。
     uint32_t idleNotHoldingSince[6] = {};
-    // 本次使能后已上报过锁存故障，避免恢复后反复急停；重新使能时清除。
-    bool safetyLatchReported = false;
     void MarkNodesEnabled(uint8_t first, uint8_t last);
     bool StoreHandCalibration();
     void ReReferenceHandAtOpenLimit();
+    // 手爪标定期间整机失能、只使能手爪；动作判定改为检查手爪使能。
+    volatile bool handCalibrationActive = false;
+    // 本次 REF 上电后手爪已在张开限位定位过；HD_POS 需要该条件。
+    bool handReferenced = false;
+    bool MotionReady();
     uint8_t motionSendNode = 1;
     float jointSpeed = DEFAULT_JOINT_SPEED;
     float jointSpeedRatio = 1;
