@@ -1,0 +1,56 @@
+.teach-table-wrap {
+  min-width: 0;
+  background: rgba(15, 23, 42, 0.32);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.table-title {
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.table-tip {
+  flex: 1;
+  color: var(--fg-dim);
+  font-size: 0.8rem;
+}
+
+.teach-table-wrap :deep(.el-table) {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: rgba(30, 41, 59, 0.8);
+  --el-table-row-hover-bg-color: rgba(59, 130, 246, 0.12);
+}
+
+.teach-table-wrap :deep(.el-input-number),
+.teach-table-wrap :deep(.el-select),
+.teach-table-wrap :deep(.el-input) {
+  width: 100%;
+}
+
+.teach-table-wrap :deep(.limit-error .el-input__wrapper),
+.teach-table-wrap :deep(.limit-error .el-input-number__decrease),
+.teach-table-wrap :deep(.limit-error .el-input-number__increase) {
+  box-shadow: 0 0 0 1px var(--err) inset;
+}
+
+.teach-table-wrap :deep(.active-teach-row td) {
+  background: rgba(34, 197, 94, 0.16) !important;
+}
+
+.hand-readout {
+  display: block;
+  color: var(--fg-dim);
+  font-size: 0.72rem;
+  text-align: center;
+}

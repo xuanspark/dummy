@@ -72,6 +72,68 @@ export interface DceResult {
   raw: string[]
 }
 
+export type TeachMode = 'idle' | 'edit' | 'drag' | 'playback'
+export type TeachPointKind = 'edit' | 'manual' | 'move' | 'still_start' | 'still_end'
+export type TeachHandAction = 'none' | 'open' | 'close' | 'percent'
+
+export interface TeachPoint {
+  id?: number
+  seq: number
+  j1: number
+  j2: number
+  j3: number
+  j4: number
+  j5: number
+  j6: number
+  hand_action: TeachHandAction
+  hand_percent?: number | null
+  speed: number
+  dwell_ms: number
+  time_ms: number
+  kind: TeachPointKind
+  note: string
+}
+
+export interface TeachProgramSummary {
+  id: number
+  name: string
+  point_count: number
+  updated_at: string
+}
+
+export interface TeachProgram extends TeachProgramSummary {
+  note: string
+  created_at: string
+  points: TeachPoint[]
+}
+
+export interface TeachConfig {
+  joint_limits: Record<string, { min: number; max: number }>
+  speed_min: number
+  speed_max: number
+  drag_default_speed: number
+  edit_speed_limit: number
+  record_interval_ms: number
+  still_threshold_deg: number
+}
+
+export interface TeachSession {
+  mode: TeachMode
+  recording: boolean
+  connected: boolean
+  message: string
+}
+
+export interface TeachPlayback {
+  status: 'idle' | 'running' | 'paused' | 'waiting_step' | 'estop' | 'completed' | 'failed' | 'stopped'
+  current_seq: number | null
+  current_loop: number
+  total_points: number
+  elapsed_ms: number
+  remaining_wait_ms: number
+  error: string
+}
+
 // ---------- connection ----------
 
 export const api = {
@@ -178,6 +240,39 @@ export const api = {
     http.post<{ ok: boolean; tag: string; rest: string; error: string; raw: string; warning?: string; applied_command?: string }>(
       '/api/raw', { command, timeout }, { timeout: 0 },
     ).then((r) => r.data),
+
+  // ---------- teaching ----------
+  teachConfig: () => http.get<TeachConfig>('/api/teach/config').then((r) => r.data),
+  updateTeachConfig: (payload: Partial<Pick<TeachConfig, 'edit_speed_limit' | 'record_interval_ms' | 'still_threshold_deg'>>) =>
+    http.put<TeachConfig>('/api/teach/config', payload).then((r) => r.data),
+  teachPrograms: () => http.get<{ programs: TeachProgramSummary[] }>('/api/teach/programs').then((r) => r.data.programs),
+  teachProgram: (id: number) => http.get<TeachProgram>(`/api/teach/programs/${id}`).then((r) => r.data),
+  createTeachProgram: (name: string, note = '') =>
+    http.post<TeachProgram>('/api/teach/programs', { name, note }).then((r) => r.data),
+  saveTeachProgram: (id: number, payload: { name: string; note: string; points: TeachPoint[] }) =>
+    http.put<TeachProgram>(`/api/teach/programs/${id}`, payload).then((r) => r.data),
+  copyTeachProgram: (id: number, name: string) =>
+    http.post<TeachProgram>(`/api/teach/programs/${id}/copy`, { name }).then((r) => r.data),
+  deleteTeachProgram: (id: number) => http.delete(`/api/teach/programs/${id}`).then((r) => r.data),
+  teachSession: () => http.get<TeachSession>('/api/teach/session').then((r) => r.data),
+  startTeachEdit: () => http.post<TeachSession>('/api/teach/edit/start', {}, { timeout: 0 }).then((r) => r.data),
+  stopTeachEdit: () => http.post<TeachSession>('/api/teach/edit/stop', {}, { timeout: 0 }).then((r) => r.data),
+  startTeachDrag: () => http.post<TeachSession>('/api/teach/drag/start').then((r) => r.data),
+  stopTeachDrag: () => http.post<TeachSession>('/api/teach/drag/stop').then((r) => r.data),
+  teachEditMove: (payload: Omit<TeachPoint, 'seq' | 'time_ms' | 'kind' | 'note'>) =>
+    http.post('/api/teach/edit/move', payload, { timeout: 0 }).then((r) => r.data),
+  teachEditJog: (joint: number, step: number) =>
+    http.post('/api/teach/edit/jog', { joint, step }, { timeout: 0 }).then((r) => r.data),
+  teachEditRecord: () => http.post<TeachPoint>('/api/teach/edit/record').then((r) => r.data),
+  teachDragRecord: () => http.post<TeachPoint>('/api/teach/drag/record').then((r) => r.data),
+  teachDragRecordingStart: () => http.post('/api/teach/drag/recording/start').then((r) => r.data),
+  teachDragRecordingStop: () => http.post('/api/teach/drag/recording/stop').then((r) => r.data),
+  teachPlayStart: (payload: { program_id: number; start_seq?: number; single_step?: boolean; loops?: number; speed_factor?: number; skip_recorded_time?: boolean }) =>
+    http.post<TeachPlayback>('/api/teach/play/start', payload, { timeout: 0 }).then((r) => r.data),
+  teachPlayStep: () => http.post<TeachPlayback>('/api/teach/play/step', {}, { timeout: 0 }).then((r) => r.data),
+  teachPlayPause: () => http.post<TeachPlayback>('/api/teach/play/pause').then((r) => r.data),
+  teachPlayResume: () => http.post<TeachPlayback>('/api/teach/play/resume').then((r) => r.data),
+  teachPlayStop: () => http.post<TeachPlayback>('/api/teach/play/stop').then((r) => r.data),
 }
 
 // ---------- WebSocket ----------
@@ -189,6 +284,10 @@ export type WsMessage =
   | { type: 'log'; line: string; noise?: boolean }
   | { type: 'response'; tag: string; ok: boolean; rest: string; error: string; warning?: string; applied_command?: string }
   | { type: 'command_result'; tag: string; ok: boolean; rest: string; error: string; raw: string; warning?: string; applied_command?: string }
+  | { type: 'teach_session'; mode: TeachMode; recording: boolean; message?: string }
+  | { type: 'teach_jpos'; j1: number; j2: number; j3: number; j4: number; j5: number; j6: number; hand?: number; elapsed_ms: number }
+  | { type: 'teach_point'; point: TeachPoint }
+  | { type: 'teach_play'; playback: TeachPlayback }
   | { type: 'pong' }
   | { type: 'error'; reason: string }
 
