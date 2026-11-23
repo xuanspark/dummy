@@ -72,3 +72,39 @@ test/
 dummy-backup/
 dummy.bak.*/
 __pycache__/
+
+# ===== 子项目统一规则 =====
+**/TEST/
+**/results/
+**/.vite/
+**/.cache/
+**/*.local
+
+# ===== host-pc 前端本地文件 =====
+host-pc/frontend/.vscode/*
+!host-pc/frontend/.vscode/settings.json
+host-pc/frontend/.vite/
+host-pc/frontend/*.local
+host-pc/frontend/npm-debug.log*
+host-pc/frontend/yarn-debug.log*
+host-pc/frontend/yarn-error.log*
+
+# ===== experiments 临时结果 =====
+experiments/j1-sound-retest/results/
+
+# ===== recovered/DummyTOOL 本地运行数据 =====
+recovered/DummyTOOL_20251028/bytecode/
+recovered/DummyTOOL_20251028/evidence/*.dis.txt
+recovered/DummyTOOL_20251028/evidence/*.png
+recovered/DummyTOOL_20251028/evidence/fixtures/
+recovered/DummyTOOL_20251028/runtime/
+recovered/DummyTOOL_20251028/config/
+recovered/DummyTOOL_20251028/activation.key
+recovered/DummyTOOL_20251028/src/config/
+recovered/DummyTOOL_20251028/src/activation.key
+
+# ===== CLI-Tool 本地构建和打包文件 =====
+3.Software/CLI-Tool/*.manifest
+3.Software/CLI-Tool/*.spec
+3.Software/CLI-Tool/*.egg-info/
+3.Software/CLI-Tool/MANIFEST
