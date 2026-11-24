@@ -7,6 +7,157 @@
   white-space: nowrap;
 }
 
+/* 小窗口保留整行控件，通过紧凑排版释放高度，不缩放文字。 */
+body[data-page="BasicSettings"] #app {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+body[data-page="BasicSettings"] .workbench {
+  height: min(831px, 100dvh);
+}
+
+@media (max-height: 800px) {
+  body[data-page="BasicSettings"] .design-switcher {
+    height: 22px;
+  }
+
+  body[data-page="BasicSettings"] .app-header {
+    height: 36px;
+  }
+
+  body[data-page="BasicSettings"] main {
+    padding-top: 4px;
+    gap: 4px;
+  }
+
+  body[data-page="BasicSettings"] .page-heading,
+  body[data-page="BasicSettings"] .panel-heading {
+    display: none;
+  }
+
+  body[data-page="BasicSettings"] .connection-bar {
+    padding: 4px 8px;
+  }
+
+  body[data-page="BasicSettings"] .connection-field {
+    gap: 2px;
+  }
+
+  body[data-page="BasicSettings"] .settings-layout {
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  body[data-page="BasicSettings"] .settings-layout > .panel {
+    padding: 3px 8px;
+    align-content: center;
+  }
+
+  body[data-page="BasicSettings"] .field {
+    gap: 2px;
+  }
+
+  body[data-page="BasicSettings"] .parameter-panel .field,
+  body[data-page="BasicSettings"] .query-group .field {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+
+  body[data-page="BasicSettings"] .parameter-panel .field > span,
+  body[data-page="BasicSettings"] .query-group .field > span {
+    flex-shrink: 0;
+  }
+
+  body[data-page="BasicSettings"] .parameter-panel .field input,
+  body[data-page="BasicSettings"] .parameter-panel .field select,
+  body[data-page="BasicSettings"] .query-group .field select {
+    flex: 1;
+    width: 0;
+  }
+
+  body[data-page="BasicSettings"] .limit-panel {
+    grid-template-columns: 108px 1fr 1.1fr 1.05fr 1.4fr 78px;
+    gap: 6px;
+  }
+
+  body[data-page="BasicSettings"] .pid-panel {
+    grid-template-columns: 108px 1.2fr repeat(4, 1fr) 78px;
+    gap: 6px;
+  }
+
+  body[data-page="BasicSettings"] .group-label {
+    gap: 2px;
+  }
+
+  body[data-page="BasicSettings"] input:not([type="range"]):not([type="checkbox"]),
+  body[data-page="BasicSettings"] select {
+    height: 26px;
+  }
+
+  body[data-page="BasicSettings"] .button {
+    min-height: 26px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  body[data-page="BasicSettings"] .query-line .command,
+  body[data-page="BasicSettings"] .maintenance-line > .command {
+    min-height: 38px;
+  }
+
+  body[data-page="BasicSettings"] .command {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  body[data-page="BasicSettings"] .console-panel {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+  }
+
+  body[data-page="BasicSettings"] .console-heading {
+    grid-column: 1;
+    grid-row: 1;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+  }
+
+  body[data-page="BasicSettings"] .console-heading small {
+    display: none;
+  }
+
+  body[data-page="BasicSettings"] .console-form {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 4px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  body[data-page="BasicSettings"] .console-lines {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 42px;
+    padding: 0 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  body[data-page="BasicSettings"] .console-lines p {
+    margin: 2px 0;
+  }
+
+  body[data-page="BasicSettings"] .console-panel.collapsed .console-heading {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="BasicSettings"] footer {
+    height: 14px;
+  }
+}
+
 body[data-page="Teach"] .teach-layout {
   grid-template-rows: 34px minmax(0, 1fr) 27px;
 }
