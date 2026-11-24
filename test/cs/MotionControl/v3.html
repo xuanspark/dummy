@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN" class="theme-orange">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运动控制 · 回放控制</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a href="../BasicSettings/v3.html">基础设置</a><a class="active" href="v3.html">运动控制</a><a href="../Teach/v3.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>回放待机</div></header>
+    <div class="page-head"><div><p class="eyebrow">02 / 运动控制</p><h1>回放控制台</h1><p>回放前检查状态，逐点发送命令并处理暂停、急停和失败恢复。</p></div><span class="variant-chip">版本 3 · 回放控制</span></div>
+
+    <main class="grid two">
+      <section class="panel"><div class="panel-header"><h2>回放前检查</h2><span class="status-pill">通过</span></div><div class="checklist"><label><input type="checkbox" checked> 机械臂已使能</label><label><input type="checkbox" checked> 已回零（HOMED）</label><label><input type="checkbox" checked> 状态为 NORMAL</label><label><input type="checkbox" checked> 所有点位不超限</label><label><input type="checkbox" checked> 手爪已标定（含开度动作）</label></div><div class="notice" style="margin-top:12px;">回放使用命令模式 1，结束后恢复回放前的命令模式。</div></section>
+      <section class="panel"><div class="panel-header"><h2>回放参数</h2><span class="muted small">程序：抓取并放置</span></div><div class="field-grid two"><label>起始序号<input value="1" type="number"></label><label>循环次数<input value="1" type="number" min="1" max="999"></label><label>速度倍率<input type="range" min="0.1" max="3" step="0.1" value="1" data-range-value="#play-v3"><strong id="play-v3">1.0</strong></label><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox"> 跳过录制时长</label><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" checked> 单步执行</label></div><div class="button-row" style="margin-top:14px;"><button class="btn success" data-demo-action="回放已开始">开始</button><button class="btn primary" data-demo-action="已执行下一步">下一步</button><button class="btn warning" data-demo-action="回放已暂停">暂停</button><button class="btn ghost" data-demo-action="回放已继续">继续</button><button class="btn danger" data-demo-action="回放已结束">结束</button></div></section>
+      <section class="panel" style="grid-column:1 / -1;"><div class="panel-header"><h2>执行进度</h2><span class="status-pill warning">等待单步</span></div><div class="grid four"><div class="metric"><small>当前点位</small><strong>3 / 6</strong></div><div class="metric"><small>当前循环</small><strong>1 / 1</strong></div><div class="metric"><small>已用时间</small><strong>12.4 s</strong></div><div class="metric"><small>剩余等待时间</small><strong>1.8 s</strong></div></div><div class="progress-track" style="margin-top:14px;"><span style="width:50%;"></span></div><div class="timeline" style="margin-top:14px;"><div class="timeline-item"><strong>01</strong><span>编辑记录 · HOME 起点</span><span>已完成</span></div><div class="timeline-item"><strong>02</strong><span>编辑记录 · 夹取</span><span>已完成</span></div><div class="timeline-item current"><strong>03</strong><span>静止开始 · 静止 1.8 s</span><span>等待单步</span></div><div class="timeline-item"><strong>04</strong><span>静止结束</span><span>等待</span></div></div></section>
+      <section class="panel" style="grid-column:1 / -1;"><div class="record-banner"><span><strong>急停恢复：</strong>当前点位 3 已停止，用户可选择继续或结束。</span><div class="button-row"><button class="btn primary" data-demo-action="将从当前点继续回放">从当前点继续</button><button class="btn danger" data-demo-action="回放已结束">结束回放</button></div></div></section>
+    </main>
+  </div>
+  <script src="../assets/common.js"></script>
+</body>
+</html>

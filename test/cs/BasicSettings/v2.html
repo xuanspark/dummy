@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" class="theme-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基础设置 · 示教参数表单</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a class="active" href="v2.html">基础设置</a><a href="../MotionControl/v2.html">运动控制</a><a href="../Teach/v2.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>配置中心</div></header>
+    <div class="page-head"><div><p class="eyebrow">01 / 基础设置</p><h1>示教参数表单</h1><p>维护示教录制、编辑限速、静止判断和手爪动作的默认值。</p></div><span class="variant-chip">版本 2 · 浅色表单</span></div>
+
+    <main class="settings-layout">
+      <aside class="panel side-nav"><a class="active" href="#teach">示教参数</a><a href="#limits">关节限位</a><a href="#connection">设备连接</a><a href="#safety">安全规则</a><a href="#database">数据库</a></aside>
+      <section class="settings-main">
+        <article class="panel" id="teach"><div class="panel-header"><h2>示教参数</h2><span class="muted small">修改后点击保存</span></div><div class="field-grid two"><label>编辑示教限速<input value="5" type="number" min="1" max="100"></label><label>拖动示教默认速度<input value="5" type="number" min="1" max="100"></label><label>录制间隔（ms）<input value="200" type="number" min="20"></label><label>静止阈值（°）<input value="0.5" type="number" step="0.1" min="0.1"></label></div><div class="notice" style="margin-top:14px;">连续录制按间隔查询 #GETJPOS；静止采样不会全部写入点位表。</div><div class="button-row" style="margin-top:14px;"><button class="btn primary" data-demo-action="示教参数已保存到 teach_setting">保存设置</button><button class="btn ghost" data-demo-action="已恢复默认参数">恢复默认</button></div></article>
+        <article class="panel" id="limits"><div class="panel-header"><h2>关节限位</h2><span class="muted small">超限时保存和运动均禁用</span></div><div class="grid two"><label>J1 限位<input value="-170 ～ 170°"></label><label>J2 限位<input value="-75 ～ 90°"></label><label>J3 限位<input value="35 ～ 180°"></label><label>J4 限位<input value="-180 ～ 180°"></label><label>J5 限位<input value="-100 ～ 100°"></label><label>J6 限位<input value="-180 ～ 180°"></label></div></article>
+        <article class="panel" id="connection"><div class="panel-header"><h2>设备连接</h2><span class="status-pill">NORMAL / 已失能</span></div><div class="field-grid three"><label>设备名称<input value="示教机械臂 01"></label><label>串口<select><option>COM3</option><option>COM4</option></select></label><label>波特率<select><option>115200</option></select></label></div></article>
+        <article class="panel" id="safety"><div class="panel-header"><h2>安全规则</h2><span class="muted small">进入模式前由后端再次校验</span></div><div class="checklist"><label><input type="checkbox" checked> 进入示教要求整机失能</label><label><input type="checkbox" checked> 编辑示教自动执行 START → HOME</label><label><input type="checkbox" checked> 拖动示教不发送任何运动命令</label><label><input type="checkbox" checked> 串口断开自动停止录制和回放</label></div></article>
+        <article class="panel" id="database"><div class="panel-header"><h2>数据库状态</h2><span class="status-pill">SQLite</span></div><div class="setting-line"><strong>数据库文件</strong><span>data/teach.db</span></div><div class="setting-line"><strong>程序表</strong><span>teach_program</span></div><div class="setting-line"><strong>点位表</strong><span>teach_point</span></div><div class="setting-line"><strong>设置表</strong><span>teach_setting</span></div></article>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基础设置 · 示教配置总览</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">机械臂示教工作台</div>
+      <nav class="nav"><a class="active" href="v1.html">基础设置</a><a href="../MotionControl/v1.html">运动控制</a><a href="../Teach/v1.html">示教</a></nav>
+      <div class="spacer"></div>
+      <div class="status"><span class="status-dot"></span>设置已加载</div>
+    </header>
+    <div class="page-head"><div><p class="eyebrow">01 / 基础设置</p><h1>示教配置总览</h1><p>先确认设备状态和示教默认参数，再进入编辑、拖动或回放流程。</p></div><span class="variant-chip">版本 1 · 总览控制台</span></div>
+
+    <main class="grid">
+      <section class="kpi-strip">
+        <div class="metric panel"><small>设备状态</small><strong style="color:var(--success);">NORMAL</strong></div>
+        <div class="metric panel"><small>使能状态</small><strong>已失能</strong></div>
+        <div class="metric panel"><small>任务队列</small><strong>0</strong></div>
+        <div class="metric panel"><small>命令模式</small><strong>1</strong></div>
+        <div class="metric panel"><small>模拟模式</small><strong>关闭</strong></div>
+      </section>
+
+      <section class="grid two">
+        <article class="panel"><div class="panel-header"><h2>示教默认参数</h2><span class="status-pill">来自设置表</span></div><div class="field-grid four"><label>编辑示教限速<input value="5" type="number"></label><label>拖动默认速度<input value="5" type="number"></label><label>录制间隔（ms）<input value="200" type="number"></label><label>静止阈值（°）<input value="0.5" type="number" step="0.1"></label></div><div class="button-row" style="margin-top:14px;"><button class="btn primary" data-demo-action="示教参数已保存">保存示教参数</button><button class="btn ghost" data-demo-action="示教参数已恢复默认">恢复默认</button></div></article>
+        <article class="panel"><div class="panel-header"><h2>进入示教前置条件</h2><span class="status-pill">可进入</span></div><div class="checklist"><label><input type="checkbox" checked> 整机已失能（ENABLED:0）</label><label><input type="checkbox" checked> 控制器状态为 NORMAL</label><label><input type="checkbox" checked> 当前没有运动任务</label><label><input type="checkbox" checked> 命令队列为空（QUEUE:0）</label></div><div class="notice warning" style="margin-top:12px;">已使能时不能进入示教，请先执行 CLOSE 失能。</div></article>
+      </section>
+
+      <section class="panel"><div class="panel-header"><h2>关节限位</h2><span class="muted small">后端统一提供，前端只做展示和预校验</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>关节</th><th>最小角度</th><th>最大角度</th><th>当前角度</th><th>状态</th></tr></thead><tbody><tr><td>J1</td><td>-170°</td><td>170°</td><td>0.00°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J2</td><td>-75°</td><td>90°</td><td>0.00°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J3</td><td>35°</td><td>180°</td><td>90.00°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J4</td><td>-180°</td><td>180°</td><td>0.00°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J5</td><td>-100°</td><td>100°</td><td>0.00°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J6</td><td>-180°</td><td>180°</td><td>0.00°</td><td><span class="status-pill">正常</span></td></tr></tbody></table></div></section>
+
+      <section class="grid three"><article class="panel"><div class="panel-header"><h2>串口连接</h2><span class="status-pill">已连接</span></div><div class="setting-line"><strong>端口</strong><span>COM3</span></div><div class="setting-line"><strong>波特率</strong><span>115200</span></div><div class="setting-line"><strong>协议</strong><span>HD</span></div></article><article class="panel"><div class="panel-header"><h2>数据库</h2><span class="status-pill">可用</span></div><div class="setting-line"><strong>文件</strong><span>teach.db</span></div><div class="setting-line"><strong>点位保存</strong><span>事务整体替换</span></div><div class="setting-line"><strong>外键级联</strong><span>已启用</span></div></article><article class="panel"><div class="panel-header"><h2>模拟模式</h2><span class="status-pill warning">关闭</span></div><p class="muted">打开后示教运动、录制和回放按钮全部禁用。</p><button class="btn ghost" data-demo-action="模拟模式开关已打开">打开模拟模式</button></article></section>
+    </main>
+  </div>
+  <script src="../assets/common.js"></script>
+</body>
+</html>

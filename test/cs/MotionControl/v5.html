@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" class="theme-purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运动控制 · 模式与安全</title>
+  <link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a href="../BasicSettings/v5.html">基础设置</a><a class="active" href="v5.html">运动控制</a><a href="../Teach/v5.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>安全控制</div></header>
+    <div class="page-head"><div><p class="eyebrow">02 / 运动控制</p><h1>模式与安全控制</h1><p>统一查看空闲、编辑、拖动、回放四种状态和急停恢复路径。</p></div><span class="variant-chip">版本 5 · 紧凑工控屏</span></div>
+
+    <main class="grid two">
+      <section class="panel"><div class="panel-header"><h2>示教会话状态</h2><span class="status-pill warning">空闲</span></div><div class="grid two"><div class="metric"><small>当前模式</small><strong>空闲</strong></div><div class="metric"><small>是否录制</small><strong>否</strong></div><div class="metric"><small>当前程序</small><strong>抓取并放置</strong></div><div class="metric"><small>当前点位</small><strong>第 2 点</strong></div></div><div class="button-row" style="margin-top:14px;"><button class="btn primary" data-demo-action="已打开示教页面">进入示教</button><button class="btn ghost" data-demo-action="已刷新会话状态">刷新状态</button></div></section>
+      <section class="panel"><div class="panel-header"><h2>模拟模式</h2><span class="status-pill">关闭</span></div><p class="muted">打开后运动、录制和回放按钮禁用，只用于审查页面流程。</p><label style="display:flex;align-items:center;gap:9px;"><input type="checkbox"> 打开模拟模式</label><div class="notice" style="margin-top:12px;">模拟模式状态显示在顶部，后续前端会从 stores/robot.ts 统一读取。</div></section>
+      <section class="panel"><div class="panel-header"><h2>安全控制</h2><span class="muted small">急停优先级最高</span></div><div class="action-grid"><button class="btn success big-action" data-demo-action="机械臂已使能">使能</button><button class="btn ghost big-action" data-demo-action="机械臂已失能">失能</button><button class="btn warning big-action" data-demo-action="机械臂已暂停">暂停</button><button class="btn danger big-action" data-demo-action="已执行急停">急停</button><button class="btn primary big-action" data-demo-action="已执行 RESUME">继续</button><button class="btn ghost big-action" data-demo-action="已执行 HOME">HOME</button></div></section>
+      <section class="panel"><div class="panel-header"><h2>当前关节角</h2><span class="muted small">实时读数</span></div><div class="grid three"><div class="metric"><small>J1</small><strong>0.00°</strong></div><div class="metric"><small>J2</small><strong>0.00°</strong></div><div class="metric"><small>J3</small><strong>90.00°</strong></div><div class="metric"><small>J4</small><strong>0.00°</strong></div><div class="metric"><small>J5</small><strong>0.00°</strong></div><div class="metric"><small>J6</small><strong>0.00°</strong></div></div></section>
+      <section class="panel" style="grid-column:1 / -1;"><div class="panel-header"><h2>错误与恢复</h2><span class="status-pill">无错误</span></div><div class="setting-line"><strong>最近一次错误</strong><span>无</span></div><div class="setting-line"><strong>串口断开处理</strong><span>停止录制和回放，回到空闲</span></div><div class="setting-line"><strong>回放失败处理</strong><span>显示序号、命令和固件原因</span></div></section>
+    </main>
+  </div>
+  <script src="../assets/common.js"></script>
+</body>
+</html>
