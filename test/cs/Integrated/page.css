@@ -8,39 +8,39 @@
 }
 
 /* 小窗口保留整行控件，通过紧凑排版释放高度，不缩放文字。 */
-body[data-page="BasicSettings"] #app {
+body:is([data-page="BasicSettings"], [data-page="MotionControl"]) #app {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body[data-page="BasicSettings"] .workbench {
+body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .workbench {
   height: min(831px, 100dvh);
 }
 
-@media (max-height: 800px) {
-  body[data-page="BasicSettings"] .design-switcher {
+@media (max-height: 830px) {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .design-switcher {
     height: 22px;
   }
 
-  body[data-page="BasicSettings"] .app-header {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .app-header {
     height: 36px;
   }
 
-  body[data-page="BasicSettings"] main {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) main {
     padding-top: 4px;
     gap: 4px;
   }
 
-  body[data-page="BasicSettings"] .page-heading,
-  body[data-page="BasicSettings"] .panel-heading {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .page-heading,
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .panel-heading {
     display: none;
   }
 
-  body[data-page="BasicSettings"] .connection-bar {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .connection-bar {
     padding: 4px 8px;
   }
 
-  body[data-page="BasicSettings"] .connection-field {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .connection-field {
     gap: 2px;
   }
 
@@ -54,7 +54,7 @@ body[data-page="BasicSettings"] .workbench {
     align-content: center;
   }
 
-  body[data-page="BasicSettings"] .field {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .field {
     gap: 2px;
   }
 
@@ -91,12 +91,12 @@ body[data-page="BasicSettings"] .workbench {
     gap: 2px;
   }
 
-  body[data-page="BasicSettings"] input:not([type="range"]):not([type="checkbox"]),
-  body[data-page="BasicSettings"] select {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) input:not([type="range"]):not([type="checkbox"]),
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) select {
     height: 26px;
   }
 
-  body[data-page="BasicSettings"] .button {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .button {
     min-height: 26px;
     padding-top: 3px;
     padding-bottom: 3px;
@@ -107,17 +107,17 @@ body[data-page="BasicSettings"] .workbench {
     min-height: 38px;
   }
 
-  body[data-page="BasicSettings"] .command {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .command {
     padding-top: 3px;
     padding-bottom: 3px;
   }
 
-  body[data-page="BasicSettings"] .console-panel {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .console-panel {
     display: grid;
     grid-template-columns: 255px minmax(0, 1fr);
   }
 
-  body[data-page="BasicSettings"] .console-heading {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .console-heading {
     grid-column: 1;
     grid-row: 1;
     height: 28px;
@@ -125,11 +125,11 @@ body[data-page="BasicSettings"] .workbench {
     border: 0;
   }
 
-  body[data-page="BasicSettings"] .console-heading small {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .console-heading small {
     display: none;
   }
 
-  body[data-page="BasicSettings"] .console-form {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .console-form {
     grid-column: 2;
     grid-row: 1;
     padding: 0 4px;
@@ -137,7 +137,7 @@ body[data-page="BasicSettings"] .workbench {
     border-left: 1px solid var(--line);
   }
 
-  body[data-page="BasicSettings"] .console-lines {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .console-lines {
     grid-column: 1 / -1;
     grid-row: 2;
     height: 42px;
@@ -145,16 +145,51 @@ body[data-page="BasicSettings"] .workbench {
     border-top: 1px solid var(--line);
   }
 
-  body[data-page="BasicSettings"] .console-lines p {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .console-lines p {
     margin: 2px 0;
   }
 
-  body[data-page="BasicSettings"] .console-panel.collapsed .console-heading {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) .console-panel.collapsed .console-heading {
     grid-column: 1 / -1;
   }
 
-  body[data-page="BasicSettings"] footer {
+  body:is([data-page="BasicSettings"], [data-page="MotionControl"]) footer {
     height: 14px;
+  }
+
+  body[data-page="MotionControl"] .motion-layout {
+    gap: 4px;
+  }
+
+  body[data-page="MotionControl"] .motion-layout > .panel {
+    padding: 3px 8px;
+  }
+
+  body[data-page="MotionControl"] .motion-command-line > .command {
+    min-height: 38px;
+  }
+
+  body[data-page="MotionControl"] .joint-column-labels {
+    display: none;
+  }
+
+  body[data-page="MotionControl"] .joint-row {
+    padding-top: 1px;
+    padding-bottom: 1px;
+  }
+
+  body[data-page="MotionControl"] .joint-id {
+    width: 24px;
+    height: 24px;
+  }
+
+  body[data-page="MotionControl"] .joint-name > div {
+    gap: 0;
+  }
+
+  body[data-page="MotionControl"] .joint-footer {
+    flex-shrink: 0;
+    padding-top: 3px;
   }
 }
 

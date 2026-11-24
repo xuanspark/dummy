@@ -35,7 +35,7 @@
   const nav = pages.map((item) => `<a class="nav-item ${item.id === page ? 'active' : ''}" data-view="${item.id}" ${item.id === page ? 'aria-current="page"' : ''} href="${integrated ? '#' + item.id : '../' + item.id + '/v' + variant + '.html'}">${U.icon(item.icon)}${item.name}</a>`).join('')
   const versions = U.styles.map((item, index) => `<a href="v${index + 1}.html" class="${index + 1 === variant ? 'active' : ''}"><small>0${index + 1}</small>${item.name}</a>`).join('')
   const switcher = integrated
-    ? `<div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><span class="integration-status">整合预览 · 布局优化中</span><span>v2.3.1</span></div>`
+    ? `<div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><span class="integration-status">整合预览 · 布局优化中</span><span>v2.3.2</span></div>`
     : `<div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><div>${versions}</div><span>v2.2.1 · ${page === 'Teach' ? '941 × 535' : '883 × 831'}</span></div>`
   document.querySelector('#app').innerHTML = `
     <div class="workbench">
@@ -59,7 +59,7 @@
         <div class="console-lines" role="log" aria-live="polite"><p><time>就绪</time><span class="log-kind">系统</span><span>本地预览已准备就绪，未连接真实设备。</span></p></div>
         <form class="console-form"><span>›</span><input aria-label="终端命令" placeholder="输入命令，例如 #STATUS"><button type="submit" class="button soft">发送 ${U.icon('arrow')}</button></form>
       </section>
-      <footer><span>${integrated ? 'T3 · 整合预览 / v2.3.1' : 'T3 · ' + theme.name + ' / ' + theme.detail}</span><span>本地交互预览 · 未连接真实设备</span></footer>
+      <footer><span>${integrated ? 'T3 · 整合预览 / v2.3.2' : 'T3 · ' + theme.name + ' / ' + theme.detail}</span><span>本地交互预览 · 未连接真实设备</span></footer>
     </main>
     </div>
     <div class="toast" role="status"></div>`
