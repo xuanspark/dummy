@@ -10,11 +10,15 @@
 | Topic | `/robot/status` | `robot_interfaces/msg/RobotStatus` | 驱动发布模拟标识、连接、使能、示教、位置与手爪开度 |
 | Topic | `/task/status` | `robot_interfaces/msg/TaskStatus` | 调度发布任务进度和周期心跳 |
 | Service | `/robot/get_limits` | `robot_interfaces/srv/GetLimits` | 查询软件关节限位 |
+| Service | `/robot/set_parameter` | `robot_interfaces/srv/SetParameter` | 设置节点 ACC、SPEED、CURRENT、KP、KI、KD、KV 参数；节点 0 表示全部节点 |
 | Service | `/robot/set_teach_mode` | `robot_interfaces/srv/SetTeachMode` | 调度检查互斥后调用驱动切换示教 |
 | Service | `/driver/set_teach_mode` | `robot_interfaces/srv/SetTeachMode` | 驱动内部接口，业务客户端不得绕过调度调用 |
 | Service | `/task/control` | `robot_interfaces/srv/ControlTask` | 指定任务的 pause、resume、stop |
+| Service | `/bridge/task_control` | `robot_interfaces/srv/ControlTask` | ROS 2 桥接节点调用 FastAPI 控制任务 |
 | Action | `/robot/execute_step` | `robot_interfaces/action/ExecuteStep` | 单点动作与手爪，内部接口，由调度调用 |
 | Action | `/task/execute_program` | `robot_interfaces/action/ExecuteProgram` | 程序执行、循环、进度与最终结果 |
+| Topic | `/bridge/fastapi_health` | `std_msgs/msg/String` | ROS 2 桥接节点发布 FastAPI 健康状态 |
+| Topic | `/bridge/robot_status` | `robot_interfaces/msg/RobotStatus` | ROS 2 桥接节点转发 FastAPI 设备状态 |
 
 停止通过控制 Service 请求，Action 最终状态为 ABORTED，业务结果为 stopped；取消使用 ROS 2 Action 的取消接口，最终状态为 CANCELED。接收请求只说明已接受，完成以 Action Result 为准。当前设备为软件模拟器，此语义不代表真实固件已经具有同样的取消能力。
 
@@ -48,6 +52,8 @@
 | WebSocket | `/ws/status` | 每 200 ms 推送设备状态与当前任务 |
 
 当前页面每 500 ms 轮询 HTTP 获取状态；WebSocket 接口已提供并经过软件接口测试，页面尚未切换为 WebSocket 订阅。
+
+`fastapi_bridge` 使用标准库 HTTP 客户端调用 `/api/health` 和 `/api/status`，用于验证 ROS 2 节点到 FastAPI 的通信链路。桥接节点通过 `base_url` 参数配置后端地址。
 
 错误：参数或状态不允许返回 422，不存在的记录返回 404，ROS 2 请求超时返回 503。程序更新必须带最新的 `expected_revision`，旧版本保存会被拒绝。
 

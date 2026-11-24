@@ -1,4 +1,4 @@
-"""启动 ROS 2 模拟驱动与调度；网关按文档另行启动。"""
+"""启动 ROS 2 模拟驱动与调度；网关和 FastAPI 桥接按文档另行启动。"""
 
 from launch import LaunchDescription
 from launch_ros.actions import Node

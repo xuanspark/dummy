@@ -14,6 +14,7 @@ setup(
     entry_points={"console_scripts": [
         "robot_driver = robot_nodes.driver:main",
         "task_manager = robot_nodes.task_manager:main",
+        "fastapi_bridge = robot_nodes.fastapi_bridge:main",
     ]},
     tests_require=["pytest"],
     license="Proprietary",

@@ -10,6 +10,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/RobotStatus.msg"
   "msg/TaskStatus.msg"
   "srv/GetLimits.srv"
+  "srv/SetParameter.srv"
   "srv/SetTeachMode.srv"
   "srv/ControlTask.srv"
   "action/ExecuteStep.action"

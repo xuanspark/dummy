@@ -18,7 +18,7 @@ from sensor_msgs.msg import JointState
 
 from robot_interfaces.action import ExecuteProgram
 from robot_interfaces.msg import RobotStatus, TeachPoint
-from robot_interfaces.srv import ControlTask, GetLimits, SetTeachMode
+from robot_interfaces.srv import ControlTask, GetLimits, SetParameter, SetTeachMode
 
 
 def generate_test_description():
@@ -88,6 +88,10 @@ class TestCommunication(unittest.TestCase):
     def test_02_limits_and_teach_service(self):
         result = self.service(GetLimits, "/robot/get_limits", GetLimits.Request())
         self.assertEqual(list(result.lower_deg), [-170.0, -75.0, 35.0, -180.0, -100.0, -180.0])
+        parameter = SetParameter.Request(node=0, name="SPEED", value=30.0)
+        result = self.service(SetParameter, "/robot/set_parameter", parameter)
+        self.assertTrue(result.success)
+        self.assertIn("全部节点", result.message)
         try:
             result = self.service(SetTeachMode, "/robot/set_teach_mode", SetTeachMode.Request(enabled=True))
             self.assertTrue(result.success)

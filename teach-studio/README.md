@@ -88,9 +88,14 @@ ros2 topic list
 ros2 service list
 ros2 action list
 ros2 topic echo /robot/status
+
+# 终端四：ROS 2 调用 FastAPI 的桥接节点
+ros2 launch robot_nodes fastapi_bridge.launch.py base_url:=http://127.0.0.1:8016
 ```
 
 基础版只允许一个网关工作进程和一个数据库写入入口，不要使用 `--workers 2` 或同时启动两个指向同一数据库的网关。
+
+独立节点方式下，FastAPI 使用 `TEACH_RUNTIME=ros2`，由 `simulation.launch.py` 提供驱动和调度节点；`fastapi_bridge` 通过 `/api/health`、`/api/status` 和 `/api/tasks/{id}/control` 验证 ROS 2 到 FastAPI 的通信链路。若后端运行在虚拟机中，将 `base_url` 改为虚拟机可达地址。
 
 ## 前端开发与热更新
 

@@ -15,7 +15,7 @@ from robot_core.models import JOINT_LIMITS, finite_number
 from robot_core.simulator import SimulatedRobot
 from robot_interfaces.action import ExecuteStep
 from robot_interfaces.msg import RobotStatus
-from robot_interfaces.srv import GetLimits, SetTeachMode
+from robot_interfaces.srv import GetLimits, SetParameter, SetTeachMode
 
 from .common import point_from_message, spin_node
 
@@ -31,10 +31,13 @@ class DriverNode(Node):
         self.busy = False
         self.goal_handle = None
         self.control = None
+        self.parameters = {node: {} for node in range(1, 8)}
+        self.parameter_names = {"ACC", "SPEED", "CURRENT", "KP", "KI", "KD", "KV"}
         self.group = ReentrantCallbackGroup()
         self.status_pub = self.create_publisher(RobotStatus, "/robot/status", 10)
         self.joint_pub = self.create_publisher(JointState, "/joint_states", qos_profile_sensor_data)
         self.create_service(GetLimits, "/robot/get_limits", self.get_limits, callback_group=self.group)
+        self.create_service(SetParameter, "/robot/set_parameter", self.set_parameter, callback_group=self.group)
         self.create_service(SetTeachMode, "/driver/set_teach_mode", self.set_teach, callback_group=self.group)
         self.server = ActionServer(
             self, ExecuteStep, "/robot/execute_step", self.execute,
@@ -110,6 +113,26 @@ class DriverNode(Node):
         response.lower_deg = [float(value[0]) for value in JOINT_LIMITS]
         response.upper_deg = [float(value[1]) for value in JOINT_LIMITS]
         response.source = "software"
+        return response
+
+    def set_parameter(self, request, response):
+        try:
+            node = int(request.node)
+            name = request.name.strip().upper()
+            value = finite_number(request.value, "参数值", -1_000_000.0, 1_000_000.0)
+            if not 0 <= node <= 7:
+                raise ValueError("节点必须为 0～7，0 表示全部节点")
+            if name not in self.parameter_names:
+                raise ValueError("参数名必须为 ACC、SPEED、CURRENT、KP、KI、KD 或 KV")
+            targets = range(1, 8) if node == 0 else (node,)
+            with self.lock:
+                for target in targets:
+                    self.parameters[target][name] = value
+            scope = "全部节点" if node == 0 else f"节点 {node}"
+            response.success = True
+            response.message = f"{scope}参数 {name} 已设置为 {value:g}"
+        except (TypeError, ValueError) as exc:
+            response.message = str(exc)
         return response
 
     def set_teach(self, request, response):
