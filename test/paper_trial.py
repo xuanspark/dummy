@@ -1,0 +1,236 @@
+"""现场双模态实验控制台；仅执行经过限制的三点两循环任务。"""
+
+import argparse
+from datetime import datetime
+import json
+from pathlib import Path
+import threading
+import time
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+from live_session import Session
+
+
+HOME = [0, 0, 90, 0, 0, 0]
+TARGETS = [2, 4, 0]
+
+
+class TrialApp:
+    def __init__(self, root, folder):
+        self.root = root
+        self.folder = folder
+        self.session = Session("COM3", folder / "serial")
+        self.lock = threading.RLock()
+        self.trial = None
+        self.running = False
+        self.polling = False
+        self.feedback = HOME[:]
+        self.output = (folder / "trials.jsonl").open("a", encoding="utf-8", buffering=1)
+        self.mode = tk.StringVar(value="GUI")
+        self.ready = tk.BooleanVar()
+        self.released = tk.BooleanVar()
+        self.message = tk.StringVar(value="准备开始：每组录入三点，再执行两轮。")
+        self.position = tk.StringVar(value="正在读取位置")
+        self.entries = [tk.StringVar(value=str(value)) for value in HOME]
+        self.rating = tk.StringVar()
+        root.title("论文现场双模态计时实验")
+        root.geometry("980x640")
+        frame = ttk.Frame(root, padding=22)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text="同一任务：J1依次 2° → 4° → 0°，其余轴保持HOME，两轮回放", font=("Microsoft YaHei", 14)).pack(anchor="w")
+        ttk.Label(frame, text="这是串口实机实验工具，结果单独标注，不属于ROS到实机链路。", foreground="#555555").pack(anchor="w", pady=8)
+        ttk.Label(frame, textvariable=self.position, font=("Consolas", 14)).pack(anchor="w", pady=8)
+        modes = ttk.Frame(frame)
+        modes.pack(fill="x", pady=10)
+        for value, text in [("GUI", "图形界面数值输入"), ("TEACH", "实体拖动采点")]:
+            ttk.Radiobutton(modes, text=text, variable=self.mode, value=value).pack(side="left", padx=10)
+        ttk.Checkbutton(frame, text="开始前已准备好：示教模式已扶稳；数值输入模式运动区已清空", variable=self.ready).pack(anchor="w")
+        ttk.Button(frame, text="开始本组计时", command=self.start).pack(anchor="w", pady=8)
+        fields = ttk.Frame(frame)
+        fields.pack(fill="x", pady=10)
+        for index, value in enumerate(self.entries):
+            ttk.Label(fields, text=f"J{index+1}（°）").grid(row=0, column=index, padx=8)
+            ttk.Entry(fields, textvariable=value, width=11).grid(row=1, column=index, padx=8)
+        ttk.Button(frame, text="记录本点（数值输入读取上方输入框；示教读取真实位置）", command=self.record).pack(anchor="w", pady=5)
+        ttk.Button(frame, text="撤回最后一个点并修改", command=self.undo).pack(anchor="w", pady=5)
+        ttk.Checkbutton(frame, text="三点录入完成，已松手并保持稳定，机械臂和手爪运动区域无人接触", variable=self.released).pack(anchor="w", pady=8)
+        ttk.Button(frame, text="结束录入并执行两轮", command=self.execute).pack(anchor="w", pady=5)
+        ttk.Label(frame, textvariable=self.message, wraplength=910, font=("Microsoft YaHei", 11)).pack(anchor="w", pady=12)
+        rating = ttk.Frame(frame)
+        rating.pack(fill="x")
+        ttk.Label(rating, text="本组主观评价（顺手程度、困难等）：").pack(side="left")
+        ttk.Entry(rating, textvariable=self.rating, width=48).pack(side="left")
+        ttk.Button(rating, text="保存评价", command=self.review).pack(side="left", padx=8)
+        ttk.Label(frame, text="交替完成 GUI、示教，各5组。出现异常先使用实体急停，不要继续点击。所有原始数据自动保存。", wraplength=900).pack(anchor="w", pady=15)
+        root.protocol("WM_DELETE_WINDOW", self.close)
+        self.poll()
+
+    def send(self, command, timeout=30):
+        with self.lock:
+            request = self.session.send(command)
+            result = self.session.wait(request, timeout)
+            if " Error:" in result:
+                raise RuntimeError(result)
+            return result
+
+    def read(self):
+        result = self.send("#GETJPOS", 5)
+        return [float(value) for value in result.split()[2:8]]
+
+    def log(self, event, **values):
+        record = dict(event=event, timestamp=datetime.now().astimezone().isoformat(), **values)
+        self.output.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    def worker(self, action):
+        if self.running:
+            return
+        self.running = True
+        def run():
+            try:
+                action()
+            except Exception as error:
+                if self.trial and self.trial["state"] in {"recording", "executing"}:
+                    self.trial["errors"] += 1
+                self.log("error", error=str(error), trial=self.trial)
+                self.root.after(0, self.message.set, "未完成：" + str(error))
+            finally:
+                self.running = False
+        threading.Thread(target=run, daemon=True).start()
+
+    def poll(self):
+        if not self.running and not self.polling:
+            self.polling = True
+            def read():
+                try:
+                    self.feedback = self.read()
+                    self.root.after(0, self.position.set, "当前位置：" + "  ".join(f"J{i+1} {v:.2f}°" for i, v in enumerate(self.feedback)))
+                except Exception as error:
+                    self.root.after(0, self.message.set, "读取位置失败：" + str(error))
+                finally:
+                    self.polling = False
+            threading.Thread(target=read, daemon=True).start()
+        self.root.after(500, self.poll)
+
+    def start(self):
+        if not self.ready.get():
+            messagebox.showinfo("准备确认", "请先确认现场准备状态")
+            return
+        if self.trial and self.trial["state"] in {"recording", "executing", "failed"}:
+            messagebox.showinfo("尚未完成", "当前试验未完成；异常时请联系测试人员核对")
+            return
+        mode = self.mode.get()
+        self.released.set(False)
+        def begin():
+            current = self.read()
+            if max(abs(a-b) for a, b in zip(current, HOME)) > 0.7:
+                raise ValueError("开始前需位于HOME附近，请联系测试人员复位")
+            with self.lock:
+                self.send("#STATUS")
+                lines = self.session.items[self.session.counter]["lines"]
+                if not any("STATE:NORMAL" in line for line in lines) or not any(
+                    "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0" in line for line in lines
+                ):
+                    raise ValueError("设备未处于空闲已使能工作状态")
+            self.trial = dict(id=time.time_ns(), mode=mode, points=[], state="recording",
+                              started_monotonic=time.perf_counter(), started_at=datetime.now().astimezone().isoformat(),
+                              errors=0, modifications=0, button_steps=1, target_j1=TARGETS,
+                              source="现场实验控制台", loops=2, speed=5, dwell_ms=0)
+            if mode == "TEACH":
+                self.send("!TEACH_ON")
+            self.log("start", trial=self.trial)
+            self.root.after(0, self.message.set, f"计时已开始：第1点 J1={TARGETS[0]}°，其余轴保持HOME。")
+        self.worker(begin)
+
+    def record(self):
+        if not self.trial or self.trial["state"] != "recording":
+            return
+        values = [value.get() for value in self.entries]
+        def capture():
+            index = len(self.trial["points"])
+            if index >= 3:
+                raise ValueError("三点已齐，可以执行")
+            self.trial["button_steps"] += 1
+            samples = [self.read() for _ in range(5)] if self.trial["mode"] == "TEACH" else []
+            point = samples[-1] if samples else [float(value) for value in values]
+            if samples and any(max(row[axis] for row in samples)-min(row[axis] for row in samples) > 0.1 for axis in range(6)):
+                raise ValueError("姿态仍在移动，请保持不动后记录")
+            target = [TARGETS[index], 0, 90, 0, 0, 0]
+            if len(point) != 6 or any(not abs(a-b) <= 0.7 for a, b in zip(point, target)):
+                raise ValueError(f"本点需接近 {target}，各轴偏差不能超过0.7°")
+            self.trial["points"].append(point)
+            self.log("point", trial_id=self.trial["id"], index=index, joints_deg=point, samples=samples,
+                     elapsed_s=time.perf_counter()-self.trial["started_monotonic"])
+            text = f"第{index+1}点已保存。" + (f"下一点 J1={TARGETS[index+1]}°。" if index < 2 else "请松手并确认，再执行两轮。")
+            self.root.after(0, self.message.set, text)
+        self.worker(capture)
+
+    def undo(self):
+        if not self.running and self.trial and self.trial["state"] == "recording" and self.trial["points"]:
+            self.trial["points"].pop()
+            self.trial["modifications"] += 1
+            self.trial["button_steps"] += 1
+            self.log("undo", trial_id=self.trial["id"])
+            self.message.set("已撤回最后一点，请重新录入")
+
+    def execute(self):
+        if not self.trial or self.trial["state"] != "recording" or len(self.trial["points"]) != 3:
+            return
+        if not self.released.get():
+            messagebox.showinfo("执行前确认", "请松手并确认运动区域无人接触")
+            return
+        def playback():
+            trial = self.trial
+            trial["entry_s"] = time.perf_counter()-trial["started_monotonic"]
+            trial["button_steps"] += 1
+            trial["state"] = "executing"
+            self.root.after(0, self.message.set, "正在执行两轮，请勿触碰机械臂")
+            try:
+                if trial["mode"] == "TEACH":
+                    self.send("!TEACH_OFF")
+                for loop in range(2):
+                    for index, point in enumerate(trial["points"]):
+                        started = time.perf_counter()
+                        self.send("&" + ",".join(str(value) for value in point) + ",5")
+                        actual = self.read()
+                        error = max(abs(a-b) for a, b in zip(point, actual))
+                        self.log("execute_point", trial_id=trial["id"], loop=loop+1, index=index,
+                                 target=point, actual=actual, max_error_deg=error,
+                                 elapsed_s=time.perf_counter()-started)
+                        if error > 0.5:
+                            raise ValueError("到位反馈误差超过0.5°，已停止后续发送")
+                trial["state"] = "succeeded"
+            except Exception:
+                trial["state"] = "failed"
+                raise
+            finally:
+                trial["total_s"] = time.perf_counter()-trial["started_monotonic"]
+                trial["execution_s"] = trial["total_s"]-trial["entry_s"]
+                self.log("result", trial=trial)
+            self.root.after(0, self.message.set,
+                            f"本组完成：录入 {trial['entry_s']:.2f} 秒，总计 {trial['total_s']:.2f} 秒。请填写评价，再切换方式开始下一组。")
+        self.worker(playback)
+
+    def review(self):
+        if self.trial and self.trial["state"] == "succeeded" and self.rating.get().strip():
+            self.log("review", trial_id=self.trial["id"], review=self.rating.get().strip())
+            self.rating.set("")
+            self.message.set("评价已保存，可以开始下一组")
+
+    def close(self):
+        if self.running or self.polling or self.trial and self.trial["state"] in {"recording", "executing", "failed"}:
+            messagebox.showinfo("保持会话", "当前仍在采集或需核对，请先联系测试人员结束")
+            return
+        self.session.close()
+        self.output.close()
+        self.root.destroy()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--folder", type=Path, required=True)
+    args = parser.parse_args()
+    args.folder.mkdir(parents=True, exist_ok=True)
+    root = tk.Tk()
+    app = TrialApp(root, args.folder)
+    root.mainloop()
