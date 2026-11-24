@@ -1,45 +1,51 @@
 <script src="./App.js"></script>
 
 <template>
-  <div class="workbench">
-    <aside class="sidebar">
-      <div class="brand-mark">臂</div>
-      <h1>机械臂工作台</h1>
-      <p class="edition">{{ edition }}</p>
-      <nav aria-label="主要页面">
-        <button v-for="page in pages" :key="page.key" :class="{ selected: state.page === page.key }" @click="state.page = page.key">
-          <span>{{ page.number }}</span>{{ page.name }}
-        </button>
-      </nav>
-      <div class="sidebar-note">六轴运动 · 手爪控制<br>示教存储 · 任务调度</div>
-    </aside>
-    <div class="workspace">
-      <header class="topbar">
-        <div>
-          <span class="eyebrow">设备工作空间</span>
-          <h2>{{ pages.find(page => page.key === state.page).name }}</h2>
-        </div>
-        <div class="connection">
-          <span class="status-dot" :class="{ online: state.status.connected }"></span>
-          {{ state.status.connected ? '设备已连接' : '设备未连接' }}
-          <span v-if="state.status.simulation" class="badge">模拟设备</span>
-          <button class="danger" :disabled="!state.status.active_task_id || state.busy" @click="control('stop')">停止任务</button>
-        </div>
+  <div class="app-viewport">
+    <div class="page-switcher" role="tablist" aria-label="页面切换">
+      <button
+        v-for="page in pages"
+        :key="page.key"
+        class="page-tab"
+        :class="{ active: state.page === page.key }"
+        type="button"
+        role="tab"
+        :aria-selected="state.page === page.key"
+        @click="state.page = page.key"
+      >
+        {{ page.name }}
+      </button>
+    </div>
+
+    <div class="screen-panel">
+      <header class="page-title">
+        <h1>{{ currentPage.name }}</h1>
+        <span class="edition-label">{{ edition }}</span>
       </header>
-      <main>
-        <div v-if="state.error" class="alert error" role="alert">{{ state.error }}</div>
-        <div v-if="state.notice" class="alert notice" role="status">{{ state.notice }}</div>
-        <div v-if="state.status.simulation" class="simulation-note">当前连接软件模拟设备，运动结果不代表真实机械臂性能。</div>
-        <KeepAlive>
-          <BasicSettings v-if="state.page === 'settings'" />
-          <MotionControl v-else-if="state.page === 'motion'" />
-          <Teach v-else />
-        </KeepAlive>
+
+      <ControlToolbar
+        :status="state.status"
+        :endpoint="connection.endpoint"
+        :baud-rate="connection.baudRate"
+        @update:endpoint="connection.endpoint = $event"
+        @update:baud-rate="connection.baudRate = $event"
+        @command="executeCommand"
+      />
+
+      <div v-if="state.error" class="page-alert error" role="alert">{{ state.error }}</div>
+      <div v-if="state.notice" class="page-alert notice" role="status">{{ state.notice }}</div>
+
+      <main class="page-content">
+        <BasicSettings v-if="state.page === 'settings'" :execute-command="executeCommand" />
+        <MotionControl v-else-if="state.page === 'motion'" :execute-command="executeCommand" />
+        <Teach v-else :execute-command="executeCommand" />
       </main>
-      <footer>
-        <span>版本 {{ state.health.version || '1.0.0' }}</span>
-        <span>{{ state.task ? stateNames[state.task.state] || '状态待核对' : '当前没有任务' }}</span>
-        <span>程序与执行记录保存在本机</span>
+
+      <footer class="terminal-panel">
+        <div class="terminal-title">终端，信息显示</div>
+        <div class="terminal-output" aria-live="polite">
+          <div v-for="(line, index) in terminalLines" :key="`${index}-${line}`">{{ line }}</div>
+        </div>
       </footer>
     </div>
   </div>
