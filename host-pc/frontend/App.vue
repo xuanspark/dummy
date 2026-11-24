@@ -9,6 +9,7 @@
         class="page-tab"
         :class="{ active: state.page === page.key }"
         type="button"
+        :disabled="state.busy"
         role="tab"
         :aria-selected="state.page === page.key"
         @click="state.page = page.key"
@@ -20,7 +21,7 @@
     <div class="screen-panel">
       <header class="page-title">
         <h1>{{ currentPage.name }}</h1>
-        <span class="edition-label">{{ edition }}</span>
+        <span class="edition-label">{{ edition }} · v1.1.0 · {{ state.status.simulation ? '本地模拟' : '等待连接' }}</span>
       </header>
 
       <ControlToolbar
@@ -36,16 +37,24 @@
       <div v-if="state.notice" class="page-alert notice" role="status">{{ state.notice }}</div>
 
       <main class="page-content">
-        <BasicSettings v-if="state.page === 'settings'" :execute-command="executeCommand" />
-        <MotionControl v-else-if="state.page === 'motion'" :execute-command="executeCommand" />
-        <Teach v-else :execute-command="executeCommand" />
+        <KeepAlive>
+          <component :is="currentPage.component" :execute-command="executeCommand" />
+        </KeepAlive>
       </main>
 
       <footer class="terminal-panel">
-        <div class="terminal-title">终端，信息显示</div>
-        <div class="terminal-output" aria-live="polite">
-          <div v-for="(line, index) in terminalLines" :key="`${index}-${line}`">{{ line }}</div>
+        <div class="terminal-title">
+          <span>终端 · 信息显示</span>
+          <button type="button" @click="state.logs = []">清空显示</button>
         </div>
+        <div ref="terminalOutput" class="terminal-output" role="log" aria-live="polite">
+          <div v-for="(line, index) in state.logs" :key="index" :class="line.type">{{ line.time }}　{{ line.message }}</div>
+        </div>
+        <form class="terminal-input" @submit.prevent="submitTerminal">
+          <span aria-hidden="true">&gt;&gt;&gt;</span>
+          <input v-model="terminalCommand" aria-label="终端命令" placeholder="输入命令，例如 #STATUS；固件专属命令仅预览" @keydown.up.prevent="recall(-1)" @keydown.down.prevent="recall(1)">
+          <button type="submit" :disabled="!terminalCommand.trim() || state.busy">发送命令</button>
+        </form>
       </footer>
     </div>
   </div>

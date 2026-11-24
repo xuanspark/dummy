@@ -1,29 +1,43 @@
-.settings-grid {
+.settings-matrix {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
-.wide {
-  grid-column: 1 / -1;
+.settings-matrix > * {
+  min-height: 78px;
 }
 
-.limit-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 12px;
+.span-two {
+  grid-column: span 2;
 }
 
-.limit-item {
-  display: grid;
-  gap: 14px;
-  background: #f7f9fb;
-  border: 1px solid #e7edf3;
-  border-radius: 7px;
-  padding: 17px 12px;
-}
-
-.limit-item span {
+.quiet-cell {
+  color: #69856d;
   font-size: 12px;
-  color: #728497;
+}
+
+.preferences {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  font-size: 13px;
+}
+
+.preferences summary {
+  cursor: pointer;
+}
+
+.preferences-form {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  padding-top: 15px;
+}
+
+.limit-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
 }

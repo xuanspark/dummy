@@ -15,8 +15,8 @@
       </select>
     </label>
     <div class="toolbar-cell toolbar-action">
-      <span>链接</span>
-      <button type="button" @click="send('#CONNECT')">{{ status.connected ? '已连接' : '连接' }}</button>
+      <span>连接</span>
+      <button type="button" @click="send('#CONNECT')">{{ status.connected ? '检查连接' : '连接' }}</button>
     </div>
     <div class="toolbar-cell toolbar-action">
       <span>急停</span>
@@ -32,11 +32,11 @@
     </div>
     <div class="toolbar-cell status-cell">
       <span>连接状态</span>
-      <strong :class="status.connected ? 'status-online' : 'status-offline'">{{ status.connected ? '已连接' : '未连接' }}</strong>
+      <strong :class="status.connected ? 'status-online' : 'status-offline'">{{ status.connected ? (status.simulation ? '模拟已连接' : '已连接') : '未连接' }}</strong>
     </div>
     <div class="toolbar-cell status-cell">
       <span>机械臂状态</span>
-      <strong>{{ status.teaching ? '示教中' : status.active ? '运动中' : '待机' }}</strong>
+      <strong>{{ !status.connected ? '未知' : status.teaching ? '示教中' : status.active_task_id ? '任务执行中' : '待机' }}</strong>
     </div>
   </section>
 </template>

@@ -1,18 +1,18 @@
 .control-toolbar {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  border-bottom: 2px solid #111;
+  border-bottom: 1px solid var(--line);
 }
 
 .toolbar-cell {
-  min-height: 84px;
-  padding: 12px 10px;
+  min-height: 80px;
+  padding: 10px;
   display: grid;
   align-content: center;
   gap: 8px;
-  border-right: 1px solid #111;
+  border-right: 1px solid var(--line);
   text-align: center;
-  font-size: 17px;
+  font-size: 14px;
 }
 
 .toolbar-cell:last-child {
@@ -20,7 +20,7 @@
 }
 
 .toolbar-cell > span {
-  font-size: 18px;
+  font-size: 15px;
 }
 
 .toolbar-cell input,
@@ -42,7 +42,7 @@
   color: #111;
   padding: 6px 8px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 13px;
 }
 
 .toolbar-action button:hover {
@@ -62,7 +62,7 @@
 }
 
 .status-cell strong {
-  font-size: 17px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -72,14 +72,4 @@
 
 .status-offline {
   color: #8a2b20;
-}
-
-@media (max-width: 1100px) {
-  .control-toolbar {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .toolbar-cell:nth-child(4n) {
-    border-right: 0;
-  }
 }

@@ -9,7 +9,13 @@ export const state = reactive({
   error: '',
   notice: '',
   busy: false,
+  logs: [{ time: '', message: '普通版工作台已准备就绪；当前为本地模拟，设备专属命令仅预览。', type: 'received' }],
 })
+
+export function logMessage(message, type = 'received') {
+  state.logs.push({ time: new Date().toLocaleTimeString('zh-CN', { hour12: false }), message, type })
+  if (state.logs.length > 200) state.logs.splice(0, state.logs.length - 200)
+}
 
 export const stateNames = {
   accepted: '等待接收',
@@ -60,10 +66,12 @@ export async function perform(operation, message) {
     const result = await operation()
     if (result?.task_id) state.task = await request(`/tasks/${result.task_id}`)
     state.notice = message || result?.message || '操作完成'
+    logMessage(state.notice)
     await refresh()
     return result
   } catch (error) {
     state.error = error.message
+    logMessage(error.message, 'error')
   } finally {
     state.busy = false
   }
