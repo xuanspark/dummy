@@ -1,326 +1,56 @@
-/* 素纸：顶部导航、暖白留白与纵向仪器面板。 */
+/* 素纸：暖白底色、铜色重点和清晰细线。 */
 :root {
-  --accent: #b8673b;
-  --accent-deep: #734323;
-  --accent-soft: #f4ebe1;
-  --accent-line: #dfc7b1;
-  --accent-faint: #b8673b08;
-  --ink: #3c3b35;
-  --muted: #969084;
-  --surface: #fffefa;
-  --well: #f8f6ef;
-  --line: #e8e3d9;
-  --green: #81966b;
-  --radius: 5px;
-  --button-radius: 4px;
-  background: #f4f1e9;
+  --accent: #ad592f;
+  --accent-deep: #884320;
+  --accent-soft: #fbefe5;
+  --accent-line: #e8cbb6;
+  --ink: #423b35;
+  --muted: #84786d;
+  --surface: #fffefb;
+  --well: #f8f5ee;
+  --canvas: #f2eee6;
+  --line: #e2dcd0;
+  --green: #6a8d72;
+  --radius: 4px;
+  --button-radius: 3px;
+  --row-height: 51px;
 }
 
-.workspace {
-  display: block;
+.design-switcher {
+  background: #413a32;
 }
 
-.horizontal-nav {
-  padding: 18px 50px;
+.panel, .connection-bar {
+  box-shadow: 0 2px 0 #e8e0d6;
 }
 
-.brand-mark {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent-line);
-  border-radius: 50%;
-}
-
-.horizontal-nav .nav-item {
-  border-radius: 0;
-  background: transparent;
-  border-bottom: 2px solid transparent;
-}
-
-.horizontal-nav .nav-item.active {
-  border-bottom-color: var(--accent);
-}
-
-.workspace-header {
-  display: none;
-}
-
-main {
-  max-width: 1380px;
-  padding: 42px 50px 10px;
-}
-
-.page-heading {
-  margin-bottom: 32px;
-}
-
-h1 {
-  font-family: "SimSun", "Songti SC", serif;
-  font-size: 34px;
-  font-weight: 400;
-  letter-spacing: 3px;
-  margin: 15px 0;
-}
-
-.heading-meta {
-  border-left: 1px solid var(--accent-line);
-  padding-left: 28px;
-  font-family: "SimSun", serif;
-  font-size: 25px;
-}
-
-.connection-bar {
-  background: transparent;
-  border-left: 0;
-  border-right: 0;
-  border-radius: 0;
-  padding: 16px 0;
-  margin-bottom: 32px;
-}
-
-.panel {
-  padding: 28px;
-}
-
-.panel-heading h2 {
-  font-size: 14px;
-  font-weight: 500;
+.panel-heading {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
 .section-number {
-  color: var(--accent);
-  padding-right: 8px;
-}
-
-.settings-layout {
-  grid-template-columns: 170px minmax(0, 1fr) minmax(280px, .85fr);
-  grid-template-areas: "overview overview overview" "index queries device" "index limit device" "index pid lighting" "index maintenance lighting";
-  gap: 24px;
-}
-
-.section-index {
-  display: block;
-  border-right: 1px solid var(--line);
-  padding-right: 16px;
-}
-
-.section-index a {
-  padding: 18px 8px;
-}
-
-.overview-panel {
-  padding: 0 0 30px;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  overflow: visible;
-}
-
-.overview-panel h2 {
-  font-family: "SimSun", serif;
-  font-weight: 400;
-  font-size: 27px;
-}
-
-.overview-panel h2 br {
-  display: none;
-}
-
-.overview-panel h2 span {
-  margin-left: 12px;
-}
-
-.overview-emblem {
-  height: 90px;
-  width: 90px;
-  margin-right: 40px;
-  box-shadow: 0 0 0 12px var(--accent-faint);
-}
-
-.overview-emblem .icon {
-  width: 50px;
-  height: 50px;
-}
-
-.overview-badges {
-  margin-top: 15px;
-}
-
-.query-grid {
-  grid-template-columns: 1fr 1fr;
-}
-
-.command {
-  background: transparent;
-  border-color: transparent;
-  border-bottom-color: var(--line);
-  border-radius: 0;
-  padding: 16px 4px;
-}
-
-.command-symbol {
-  background: transparent;
-}
-
-.device-panel .robot {
-  min-height: 390px;
-}
-
-.motion-layout {
-  grid-template-columns: 240px minmax(0, 1fr) 320px;
-  grid-template-areas: "actions scene mode" "hand scene telemetry" "joints joints joints";
-  gap: 24px;
-}
-
-.motion-scene {
-  display: flex;
-  flex-direction: column;
-}
-
-.motion-scene .scene {
-  flex: 1;
-}
-
-.motion-scene .robot {
-  min-height: 420px;
-}
-
-.action-grid, .hand-actions {
-  grid-template-columns: 1fr;
-}
-
-.action-grid .command {
-  padding: 12px 0;
-}
-
-.hand-visual {
-  gap: 10px;
-}
-
-.hand-visual > .icon {
-  width: 46px;
-  height: 46px;
-}
-
-.joint-cards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.joint-control {
-  padding: 20px 24px;
-  border-top: 3px solid var(--accent-line);
-  background: var(--surface);
+  opacity: 1;
 }
 
 .joint-id {
+  border-radius: 3px;
   background: transparent;
   border: 1px solid var(--accent-line);
-  border-radius: 50%;
 }
 
-.joint-value input {
-  font-size: 40px;
-  width: 115px;
-  height: 50px;
-  font-weight: 300;
+.program-item, .joint-column-labels {
+  border-radius: 3px;
 }
 
-.telemetry-panel {
-  background: #eae7db;
-  grid-template-columns: 1fr 1fr;
-  padding: 25px;
+.program-item.selected {
+  border-left: 3px solid var(--accent);
 }
 
-.telemetry-panel b {
-  font-size: 18px;
+.console-heading {
+  background: var(--well);
 }
 
-.teach-layout {
-  grid-template-columns: 220px minmax(0, 1fr) 360px;
-  grid-template-areas: "library toolbar toolbar" "library sequence inspector" "library sequence monitor" "library playback playback";
-  gap: 24px;
-}
-
-.program-library {
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--line);
-  border-radius: 0;
-  padding-left: 0;
-}
-
-.sequence-panel {
-  padding: 32px;
-}
-
-.sequence-track {
-  position: relative;
-  gap: 30px;
-  padding: 8px 0 8px 15px;
-  border-left: 1px solid var(--accent-line);
-  margin-left: 12px;
-}
-
-.sequence-point {
-  padding: 22px 14px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.sequence-point.selected {
+.nav-item.active {
   background: var(--accent-soft);
-}
-
-.point-step {
-  margin-left: -45px;
-  border: 1px solid var(--accent-line);
-}
-
-.point-time {
-  color: var(--accent);
-}
-
-.sequence-bottom {
-  padding-top: 30px;
-}
-
-.playback-panel {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 12px 30px;
-}
-
-.playback-panel > div:first-child {
-  grid-row: span 2;
-}
-
-.playback-progress {
-  margin: 0;
-}
-
-.playback-panel p {
-  grid-column: span 2;
-  margin-top: 5px;
-}
-
-.console-panel {
-  margin-top: 32px;
-}
-
-@media (max-width: 1250px) {
-  main {
-    padding: 32px;
-  }
-
-  .motion-layout {
-    grid-template-columns: 220px minmax(0, 1fr) 280px;
-  }
-
-  .teach-layout {
-    grid-template-columns: 180px minmax(0, 1fr) 320px;
-  }
 }

@@ -2,106 +2,60 @@ window.PreviewPage = {
   render(state) {
     const U = window.UI
     const program = state.programs[state.programIndex]
-    const point = program.points[state.pointIndex]
-    const library = `<aside class="program-library panel">
-      <div class="library-head">
-      <span>程序库</span>${U.button('新建', 'new-program', 'plus', 'quiet')}</div>
-      <div class="library-search">${U.icon('folder')}<span>我的示教程序</span>
-      <b>${String(state.programs.length).padStart(2, '0')}</b>
-      </div>
-      <div class="program-list">${state.programs.map((item, index) => `<button class="program-item ${index === state.programIndex ? 'selected' : ''}" data-action="select-program" data-index="${index}">
-      <span class="program-icon">${U.icon('layers')}</span>
-      <span>
-      <b>${U.escape(item.name)}</b>
-      <small>${item.points.length} 个点位 · 本地程序</small>
-      </span>${U.icon('chevron')}</button>`).join('')}</div>
-      <div class="library-bottom">
-      <span class="library-count">${String(state.programs.length).padStart(2, '0')}<small>个程序</small>
-      </span>
-      <p>把复杂动作，<br>变成可重复的流程。</p>${U.icon('layers')}</div>
-      </aside>`
-    const toolbar = `<section class="teach-toolbar panel">
-      <div>
-      <span class="mode-indicator ${state.teaching ? 'recording' : ''}">
-      </span>
-      <div>
-      <b>${state.teaching ? '拖动示教已开启' : '编辑示教'}</b>
-      <span>${state.teaching ? '采集模拟位置，记录你的动作' : '手动编排点位与动作顺序'}</span>
-      </div>
-      </div>
-      <div class="teach-mode-buttons">${U.button('进入示教', 'teach-on', 'hand', state.teaching ? 'quiet' : 'primary', state.teaching ? 'disabled' : '')}${U.button('退出示教', 'teach-off', '', 'quiet', !state.teaching ? 'disabled' : '')}${U.button('记录位置', 'record-point', 'target', 'quiet', !state.teaching ? 'disabled' : '')}</div>
-      </section>`
-    const sequence = `<section class="sequence-panel panel">
-      <div class="sequence-heading">
-      <div class="eyebrow">程序编排 <span>/</span> ${String(program.points.length).padStart(2, '0')} 个点位</div>
-      <span class="mini-badge">${state.dirty ? '未保存' : '本地草稿'}</span>
-      </div>
-      <label class="program-name">
-      <input id="program-name" value="${U.escape(program.name)}" maxlength="60" aria-label="程序名称" ${state.playing ? 'disabled' : ''}>${U.icon('layers')}</label>
-      <p class="sequence-description">选择一个点位，编辑关节位置与手爪动作。</p>
-      <div class="sequence-track">${program.points.map((item, index) => `<button class="sequence-point ${index === state.pointIndex ? 'selected' : ''} ${state.playing && index === state.pointIndex ? 'playing' : ''}" data-action="select-point" data-index="${index}" ${state.playing ? 'disabled' : ''}>
-      <span class="point-step">${String(index + 1).padStart(2, '0')}</span>
-      <span class="point-description">
-      <b>${['起始姿态', '抓取位置', '放置位置'][index] || `示教点 ${index + 1}`}</b>
-      <small>${item.joints.slice(0, 3).map((value) => value ?? '—').join('° / ')}°</small>
-      </span>
-      <span class="point-time">${Number(item.duration).toFixed(1)} <small>s</small>
-      </span>${U.icon('chevron')}</button>`).join('')}<button class="add-point" data-action="add-point" ${state.playing ? 'disabled' : ''}>${U.icon('plus')} 添加示教点</button>
-      </div>
-      <div class="sequence-bottom">
-      <span>${U.icon('clock')} 预计 ${program.points.reduce((sum, item) => sum + Number(item.duration || 0), 0).toFixed(1)} 秒</span>
-      <span>${U.icon('layers')} ${program.points.length} 个动作</span>
-      </div>
-      <div class="sequence-actions">${U.button('保存程序', 'save-program', 'save', 'quiet', state.playing ? 'disabled' : '')}${U.button(state.playing ? '正在回放' : '回放程序', 'play-program', 'play', 'primary', state.playing || state.teaching ? 'disabled' : '')}</div>
-      </section>`
-    const inspector = `<section class="point-inspector panel">
-      <div class="inspector-heading">
-      <span class="point-emblem">${String(state.pointIndex + 1).padStart(2, '0')}</span>
-      <div>
-      <span class="eyebrow">点位详情</span>
-      <h2>编辑示教点 ${state.pointIndex + 1}</h2>
-      </div>
-      <span class="mini-badge">${state.playing ? '回放中' : '可编辑'}</span>
-      </div>
-      <fieldset ${state.playing ? 'disabled' : ''}>
-      <div class="point-axis-grid">${U.limits.map((limit, index) => `<label class="point-axis">
-      <span>
-      <b>J${index + 1}</b>${U.names[index]}</span>
-      <div>
-      <input data-point-axis="${index}" aria-label="示教 J${index + 1}" type="number" min="${limit[0]}" max="${limit[1]}" step="0.1" required value="${point.joints[index] ?? ''}">
-      <small>°</small>
-      </div>
-      </label>`).join('')}</div>
-      <div class="point-extra">${U.field('J7 · 手爪开度 %', 'point-hand', point.hand, 0, 100)}${U.field('运行时间 / 秒', 'point-duration', point.duration, .1, 60, .1)}</div>
-      </fieldset>
-      <div class="point-inspector-footer">
-      <span>${U.icon('target')} 绝对关节位置</span>${U.button('预览此点位', 'run-point', 'play', 'quiet', state.playing || state.teaching ? 'disabled' : '')}</div>
-      </section>`
-    const monitor = `<section class="teach-monitor">${U.scene('点位空间预览', true)}<div class="monitor-caption">
-      <span>${U.icon('target')} 当前选中</span>
-      <b>点位 ${String(state.pointIndex + 1).padStart(2, '0')}</b>
-      </div>
-      </section>`
-    const playback = `<section class="playback-panel panel">
-      <div>
-      <span class="eyebrow">流程预览</span>
-      <strong>${String(state.pointIndex + 1).padStart(2, '0')}<small> / ${String(program.points.length).padStart(2, '0')}</small>
-      </strong>
-      </div>
-      <div class="playback-progress">
-      <span style="width:${(state.pointIndex + 1) / program.points.length * 100}%">
-      </span>
-      </div>
-      <div class="playback-controls">${U.button('暂停', 'pause', 'pause', 'quiet')}${U.button('继续', 'resume', 'play', 'quiet')}${U.button('停止', 'stop', 'stop', 'quiet')}</div>
-      <p>本地动画演示，未连接真实设备。</p>
-      </section>`
-    const order = {
-      1: `${toolbar}${library}${sequence}${inspector}${monitor}${playback}`,
-      2: `${toolbar}${monitor}${playback}${library}${sequence}${inspector}`,
-      3: `${toolbar}${library}${sequence}${inspector}${monitor}${playback}`,
-      4: `${toolbar}${monitor}${sequence}${library}${inspector}${playback}`,
-      5: `${toolbar}${library}${sequence}${monitor}${inspector}${playback}`,
-    }
-    return `<div class="teach-layout">${order[state.variant]}</div>`
+    const duration = program.points.reduce((sum, point) => sum + (Number(point.duration) || 0), 0)
+    return `
+      <div class="teach-layout">
+        <section class="panel teach-toolbar">
+          <div class="teach-actions">
+            ${U.button('进入示教', 'teach-on', 'hand', state.teaching ? 'quiet' : 'primary', state.teaching || state.playing ? 'disabled' : '')}
+            ${U.button('退出示教', 'teach-off', '', 'quiet', !state.teaching ? 'disabled' : '')}
+            ${U.button('新建示教程序', 'new-program', 'plus', 'quiet', state.playing ? 'disabled' : '')}
+          </div>
+          <div class="teach-mode"><span class="mode-indicator ${state.teaching ? 'recording' : ''}"></span><div><b>${state.teaching ? '拖动示教' : '编辑示教'}</b><small>${state.teaching ? '采集当前模拟位置，追加点位' : '直接编辑各行的关节、手爪和时间'}</small></div></div>
+          ${U.button('记录当前位置', 'record-point', 'target', 'soft', !state.teaching || state.playing ? 'disabled' : '')}
+        </section>
+        <section class="panel program-workspace">
+          <aside class="program-library">
+            <div class="library-heading">${U.icon('folder')}<b>示教程序</b><span>${String(state.programs.length).padStart(2, '0')}</span></div>
+            <div class="program-list">
+              ${state.programs.map((item, index) => `
+                <button class="program-item ${index === state.programIndex ? 'selected' : ''}" data-action="select-program" data-index="${index}" ${state.playing ? 'disabled' : ''}>
+                  <span class="program-index">${String(index + 1).padStart(2, '0')}</span><span><b>${U.escape(item.name)}</b><small>${item.points.length} 个示教点</small></span>${U.icon('chevron')}
+                </button>`).join('')}
+            </div>
+            <div class="library-note">${U.icon('save')} 保存在当前浏览器</div>
+          </aside>
+          <div class="program-editor">
+            <div class="program-heading">
+              <label class="program-name"><span>编辑示教程序</span><input id="program-name" value="${U.escape(program.name)}" maxlength="60" aria-label="程序名称" ${state.playing ? 'disabled' : ''}></label>
+              <span class="save-state">${state.dirty ? '未保存' : '本地程序'}</span>
+              ${U.button('保存程序', 'save-program', 'save', 'quiet', state.playing ? 'disabled' : '')}
+            </div>
+            <div class="point-sheet">
+              <table class="point-table" aria-label="示教点位编辑">
+                <colgroup><col class="index-col">${Array.from({length: 7}, () => '<col class="axis-col">').join('')}<col class="duration-col"><col class="run-col"></colgroup>
+                <thead><tr><th scope="col">序号</th>${Array.from({length: 6}, (_, i) => `<th scope="col">J${i + 1}<small>角度 °</small></th>`).join('')}<th scope="col">J7<small>开度 %</small></th><th scope="col">运行时间<small>秒</small></th><th scope="col">执行</th></tr></thead>
+                <tbody>
+                  ${program.points.map((point, row) => `
+                    <tr class="point-row ${row === state.pointIndex ? 'selected' : ''} ${state.playing && row === state.pointIndex ? 'playing' : ''}" data-row="${row}">
+                      <td><button class="row-index" data-action="select-point" data-index="${row}" aria-label="选择点位 ${row + 1}" ${state.playing ? 'disabled' : ''}>${String(row + 1).padStart(2, '0')}</button></td>
+                      ${U.limits.map((limit, axis) => `<td><input type="number" data-point-axis="${axis}" data-row="${row}" aria-label="点位 ${row + 1} J${axis + 1}" min="${limit[0]}" max="${limit[1]}" step=".1" required value="${point.joints[axis] ?? ''}" ${state.playing ? 'disabled' : ''}></td>`).join('')}
+                      <td><input type="number" data-point-field="hand" data-row="${row}" aria-label="点位 ${row + 1} J7" min="0" max="100" step="1" required value="${point.hand ?? ''}" ${state.playing ? 'disabled' : ''}></td>
+                      <td><input type="number" data-point-field="duration" data-row="${row}" aria-label="点位 ${row + 1} 运行时间" min=".1" max="60" step=".1" required value="${point.duration ?? ''}" ${state.playing ? 'disabled' : ''}></td>
+                      <td>${U.button('执行', 'run-point', 'play', 'point-go', `data-index="${row}" ${state.playing || state.teaching ? 'disabled' : ''}`)}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+              <button class="add-point" data-action="add-point" ${state.playing ? 'disabled' : ''}>${U.icon('plus')} 添加示教点</button>
+              <div class="editor-space"><span>按行编排动作，直接修改对应参数</span></div>
+            </div>
+            <div class="program-footer">
+              <div class="program-summary"><span><b data-point-count>${program.points.length}</b> 个点位</span><span>总时长 <b data-duration>${duration.toFixed(1)}</b> 秒</span><label><input type="checkbox" id="loop-playback" ${state.loop ? 'checked' : ''} ${state.playing ? 'disabled' : ''}> 循环</label></div>
+              <div>${U.button(state.playing ? '回放中' : '运行程序', 'play-program', 'play', 'primary', state.playing || state.teaching ? 'disabled' : '')}</div>
+            </div>
+          </div>
+        </section>
+        <div class="playback-bar"><span><i class="status-dot"></i><b data-playback-state>${state.playing ? state.paused ? '已暂停' : '运行中' : '待执行'}</b><small>当前点位 ${String(state.pointIndex + 1).padStart(2, '0')} / ${String(program.points.length).padStart(2, '0')}</small></span><div>${U.button('暂停', 'pause', 'pause', 'quiet')}${U.button('恢复', 'resume', 'play', 'quiet')}${U.button('停止', 'stop', 'stop', 'quiet')}</div></div>
+      </div>`
   },
 }

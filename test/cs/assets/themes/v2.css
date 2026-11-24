@@ -1,361 +1,61 @@
-/* 深空：窄轨导航、中央设备舞台与横向状态仪表。 */
+/* 深空：深色仪器界面，保留图片中的全部分组位置。 */
 :root {
   color-scheme: dark;
-  --accent: #4dd8c5;
-  --accent-deep: #18756e;
-  --accent-soft: #173a3c;
-  --accent-line: #305852;
-  --accent-faint: #4dd8c510;
-  --ink: #e1e9ec;
-  --muted: #83959d;
-  --surface: #17242d;
-  --well: #132029;
-  --line: #2a3942;
-  --green: #4dd8c5;
-  --radius: 12px;
-  --button-radius: 6px;
-  background: #0f1a23;
+  --accent: #66d9c8;
+  --accent-deep: #3cae9e;
+  --accent-soft: #203c40;
+  --accent-line: #356169;
+  --ink: #e0e8ef;
+  --muted: #9aaebf;
+  --surface: #1b2735;
+  --well: #15212e;
+  --canvas: #101a26;
+  --line: #304051;
+  --green: #66d9c8;
+  --radius: 8px;
+  --button-radius: 5px;
+  --row-height: 52px;
 }
 
 .design-switcher {
-  background: #091119;
+  background: #0b131e;
 }
 
-.sidebar {
-  flex-basis: 88px;
-  width: 88px;
-  padding: 30px 12px;
-  background: #101b24;
+.panel, .connection-bar {
+  box-shadow: 0 6px 18px #00000012;
 }
 
-.brand {
-  padding: 0;
-  justify-content: center;
-}
-
-.sidebar .brand > span:last-child,
-.nav-label, .sidebar-device, .sidebar-footer,
-.sidebar .back-link span, .sidebar .nav-item small {
-  display: none;
-}
-
-.sidebar nav {
-  margin-top: 55px;
-  gap: 18px;
-}
-
-.sidebar .nav-item {
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px 0;
-  font-size: 9px;
-  font-weight: 400;
-}
-
-.sidebar .back-link {
-  margin-top: auto;
-  justify-content: center;
-}
-
-.brand-mark {
-  color: #102625;
-  border-radius: 10px;
-}
-
-.workspace-header {
-  height: 54px;
-  background: #101b24;
-}
-
-main {
-  padding: 26px 30px 10px;
-}
-
-.page-heading {
-  margin-bottom: 22px;
-}
-
-h1 {
-  font-size: 27px;
-  font-weight: 500;
-}
-
-.heading-meta {
-  letter-spacing: 5px;
-}
-
-.connection-bar {
-  border-radius: 8px;
-  background: #13212a;
-}
-
-.primary {
-  color: #103632;
-  font-weight: 600;
+.primary, .brand-mark {
+  color: #112d30;
 }
 
 .danger {
-  background: #482d2d;
-  color: #ff9985;
-  border-color: #71443c;
+  color: #ffb6ba;
+  background: #442b37;
+  border-color: #6f3e4c;
 }
 
-.panel {
-  padding: 22px;
-}
-
-.panel-heading {
-  margin-bottom: 20px;
-}
-
-.section-number {
-  color: var(--accent);
-}
-
-.scene {
-  background: radial-gradient(ellipse at 50% 55%, #244a4a55, #11202a 70%);
-}
-
-.robot-annotations {
+.command-symbol {
   opacity: .85;
 }
 
-.robot-orbits {
-  opacity: .45;
-}
-
-.settings-layout {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
-  grid-template-areas: "overview overview overview" "limit device queries" "pid device lighting" "maintenance maintenance lighting";
-  gap: 16px;
-}
-
-.overview-panel {
-  padding: 22px 28px;
-  background: linear-gradient(100deg, #183c3c, #14232c);
-  border-color: #2b5451;
-  justify-content: space-between;
-}
-
-.overview-panel h2 {
-  font-size: 21px;
-  margin: 8px 0;
-}
-
-.overview-panel h2 br, .overview-panel p,
-.overview-badges, .overview-emblem {
-  display: none;
-}
-
-.overview-panel h2 span {
-  margin-left: 12px;
-  font-size: 16px;
-  color: var(--muted);
-}
-
-.overview-numbers {
-  display: flex;
-  gap: 50px;
-}
-
-.overview-numbers > div {
-  display: grid;
-  gap: 5px;
-}
-
-.overview-numbers strong {
-  color: var(--accent);
-  font: 26px Consolas, monospace;
-}
-
-.overview-numbers small {
-  font-size: 10px;
-  margin-left: 5px;
-}
-
-.overview-numbers span {
-  font-size: 9px;
-  color: var(--muted);
-}
-
-.device-panel {
-  display: flex;
-  flex-direction: column;
-}
-
-.device-panel .scene {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.device-panel .robot {
-  flex: 1;
-}
-
-.query-grid {
-  grid-template-columns: 1fr 1fr;
-}
-
-.query-grid .command {
-  padding: 14px 9px;
-  gap: 8px;
-}
-
-.query-grid .command-chevron {
-  display: none;
-}
-
-.motion-layout {
-  grid-template-columns: minmax(240px, .75fr) minmax(0, 1.5fr) minmax(260px, .85fr);
-  grid-template-areas: "telemetry telemetry telemetry" "actions scene hand" "mode scene hand" "joints joints joints";
-  gap: 16px;
-}
-
-.telemetry-panel {
-  display: flex;
-  justify-content: space-between;
-  padding: 18px 24px;
-  background: #163132;
-  border: 1px solid #2b5451;
-}
-
-.telemetry-panel > div {
-  gap: 8px;
-  min-width: 18%;
-}
-
-.telemetry-panel b {
-  font: 21px Consolas, "Microsoft YaHei", monospace;
-}
-
-.telemetry-line {
-  width: 20%;
-}
-
-.motion-scene {
-  display: flex;
-  flex-direction: column;
-}
-
-.motion-scene .scene {
-  flex: 1;
-}
-
-.motion-scene .robot {
-  min-height: 350px;
-}
-
-.joint-cards {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.joint-control {
-  padding: 15px 12px;
-}
-
-.joint-head {
-  gap: 8px;
+.panel-heading .section-number {
+  opacity: 1;
 }
 
 .joint-id {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-}
-
-.joint-head b {
-  font-size: 10px;
-}
-
-.joint-head > div > span {
-  font-size: 9px;
-}
-
-.joint-indicator {
-  display: none;
-}
-
-.joint-value input {
-  color: var(--accent);
-  font-family: Consolas, monospace;
-}
-
-.joint-bottom > span {
-  font-size: 8px;
-}
-
-.action-grid {
-  grid-template-columns: 1fr;
-}
-
-.action-grid .command {
-  padding: 10px;
-}
-
-.hand-actions {
-  grid-template-columns: 1fr;
-}
-
-.hand-visual {
-  padding: 30px 0;
-}
-
-.teach-layout {
-  grid-template-columns: 240px minmax(0, 1fr) 320px;
-  grid-template-areas: "toolbar toolbar toolbar" "library monitor inspector" "playback monitor inspector" "sequence sequence sequence";
-  gap: 16px;
-}
-
-.teach-monitor .robot {
-  max-height: none;
-  height: 390px;
-}
-
-.library-bottom {
-  display: none;
-}
-
-.sequence-track {
-  display: flex;
-  overflow-x: auto;
-  padding: 5px 3px 15px;
-}
-
-.sequence-point {
-  flex: 1 0 230px;
-  border-left: 3px solid var(--line);
+  border: 1px solid var(--accent-line);
   border-radius: 5px;
-  position: relative;
 }
 
-.sequence-point.selected {
-  border-left-color: var(--accent);
+.console-heading {
+  background: #172331;
 }
 
-.add-point {
-  flex: 0 0 135px;
+.console-lines {
+  background: #101b28;
 }
 
-.sequence-actions {
-  justify-content: flex-end;
-}
-
-.sequence-actions > .button {
-  flex: 0 0 180px;
-}
-
-.playback-panel strong {
-  color: var(--accent);
-  font-family: Consolas, monospace;
-  font-size: 40px;
-}
-
-.playback-controls {
-  flex-wrap: wrap;
-}
-
-.console-panel {
-  background: #0d171f;
+.point-table th {
+  background: #15212e;
 }

@@ -1,47 +1,24 @@
-/* 澄白：侧栏导航、卡片化操作与紫色视觉重点。 */
-.panel, .motion-scene, .device-panel, .teach-monitor {
-  box-shadow: 0 4px 20px #24213c03;
+/* 澄白：同一参考布局，使用柔和紫色与轻阴影。 */
+:root {
+  --muted: #70788b;
 }
 
-.overview-panel {
-  background: linear-gradient(115deg, #f1edff, #faf9ff);
-  min-height: 240px;
-  padding: 30px;
+.panel, .connection-bar {
+  box-shadow: 0 3px 14px #34305e06;
 }
 
-.motion-scene .robot {
-  min-height: 275px;
+.panel-heading h2 {
+  letter-spacing: .5px;
 }
 
-.joint-control {
-  background: linear-gradient(145deg, #faf9ff, #fff);
+.joint-id {
+  border: 1px solid var(--accent-line);
 }
 
-.playback-panel {
-  background: linear-gradient(130deg, #f0edfc, #faf9ff);
+.program-item.selected {
+  box-shadow: 0 3px 10px #6b5bd212;
 }
 
-.teach-layout {
-  grid-template-columns: 210px minmax(0, 1.1fr) minmax(310px, 1fr);
-}
-
-@media (max-width: 1250px) {
-  .settings-layout {
-    grid-template-columns: 1fr 1fr 270px;
-  }
-
-  .overview-emblem {
-    width: 90px;
-    height: 90px;
-  }
-
-  .teach-layout {
-    grid-template-columns: 180px minmax(0, 1fr) 290px;
-    gap: 14px;
-  }
-
-  .motion-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 230px;
-    gap: 14px;
-  }
+.console-heading {
+  background: #faf9fe;
 }

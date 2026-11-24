@@ -35,11 +35,11 @@ window.UI = (() => {
   const limits = [[-170, 170], [-75, 90], [35, 180], [-180, 180], [-100, 100], [-180, 180]]
   const names = ['底座旋转', '肩部俯仰', '肘部运动', '腕部旋转', '腕部俯仰', '末端旋转']
   const styles = [
-    { name: '澄白', english: 'CLARITY', detail: '清晰、从容的操作空间', color: '#7160e8' },
-    { name: '深空', english: 'ORBIT', detail: '每一个动作，尽在掌握', color: '#44d7cb' },
-    { name: '素纸', english: 'ATELIER', detail: '精密控制，也可以很安静', color: '#c96b3b' },
-    { name: '极光', english: 'AURORA', detail: '让复杂的操作轻盈起来', color: '#356bec' },
-    { name: '钛灰', english: 'STUDIO', detail: '为连续工作而设计', color: '#3469e9' },
+    { name: '澄白', english: 'CLARITY', detail: '柔和紫色、轻阴影与清晰分组', color: '#6b5bd2' },
+    { name: '深空', english: 'ORBIT', detail: '深色面板与青色操作反馈', color: '#66d9c8' },
+    { name: '素纸', english: 'ATELIER', detail: '暖白底色、铜色重点与细线', color: '#ad592f' },
+    { name: '极光', english: 'AURORA', detail: '浅蓝层次与圆润控件', color: '#2872c4' },
+    { name: '钛灰', english: 'STUDIO', detail: '灰蓝分组标题与紧凑操作', color: '#456586' },
   ]
   const robot = () => `
     <svg class="robot" viewBox="0 0 520 400" role="img" aria-label="六轴机械臂工作姿态示意">

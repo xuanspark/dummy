@@ -129,3 +129,7 @@ host-pc/backend/data/
 /test/*
 !/test/cs/
 /test/cs/验收截图/
+
+# 恢复资料移至 recovered 根目录后，继续保留原始字节码与反汇编为本地资料。
+/recovered/bytecode/
+/recovered/evidence/*.dis.txt

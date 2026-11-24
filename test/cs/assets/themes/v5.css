@@ -1,400 +1,72 @@
-/* 钛灰：固定工作侧栏、多栏编辑区与细线分区。 */
+/* 钛灰：紧凑工业控制台，使用分组标题与沉稳灰蓝。 */
 :root {
-  --accent: #386be1;
-  --accent-deep: #264593;
-  --accent-soft: #eaf0fc;
-  --accent-line: #c7d5f5;
-  --accent-faint: #386be108;
-  --ink: #30363e;
-  --muted: #8a919b;
-  --surface: #fff;
-  --well: #f6f7f9;
-  --line: #e3e6eb;
-  --green: #58a78b;
-  --radius: 8px;
-  --button-radius: 5px;
-  background: #edeff2;
+  --accent: #456586;
+  --accent-deep: #304c69;
+  --accent-soft: #e8eef4;
+  --accent-line: #bcccdc;
+  --ink: #303e4d;
+  --muted: #6b7b8d;
+  --surface: #ffffff;
+  --well: #f0f3f6;
+  --canvas: #e8edf1;
+  --line: #d5dde5;
+  --green: #45846e;
+  --radius: 5px;
+  --button-radius: 4px;
+  --row-height: 49px;
 }
 
-.sidebar {
-  flex-basis: 188px;
-  width: 188px;
-  background: #292e37;
-  color: #e5e8ed;
-  border: 0;
-  padding: 28px 14px;
-}
-
-.sidebar .brand-mark {
-  background: #fff;
-  color: #343b47;
-  border-radius: 9px;
-}
-
-.sidebar .brand-sub, .sidebar .nav-label,
-.sidebar .nav-item, .sidebar .back-link,
-.sidebar .sidebar-device > span,
-.sidebar .device-ready, .sidebar .sidebar-footer small {
-  color: #8f99a9;
-}
-
-.sidebar .nav-item {
-  border-radius: 5px;
-  gap: 10px;
-}
-
-.sidebar .nav-item.active {
-  background: #414957;
-  color: #fff;
-  box-shadow: inset 3px 0 #91b1ff;
-}
-
-.sidebar .sidebar-device {
-  border-color: #434a55;
-  border-radius: 8px;
-}
-
-.sidebar .device-avatar {
-  background: #373e49;
-}
-
-.sidebar-footer .avatar {
-  background: #454c57;
-  color: #d8deea;
-}
-
-.workspace-header {
-  background: #f9fafb;
-  height: 54px;
-  padding: 0 26px;
-}
-
-main {
-  padding: 24px 24px 8px;
-}
-
-.page-heading {
-  margin-bottom: 22px;
-}
-
-.page-heading .eyebrow {
-  display: none;
-}
-
-h1 {
-  font-size: 24px;
-  margin: 0 0 9px;
-}
-
-.heading-meta {
-  font-size: 17px;
-}
-
-.connection-bar {
-  padding: 10px 15px;
-  margin-bottom: 18px;
-  border-radius: 6px;
+.design-switcher {
+  background: #293746;
 }
 
 .panel {
-  padding: 22px;
+  padding: 16px 20px;
 }
 
 .panel-heading {
-  margin-bottom: 22px;
-}
-
-.panel-heading h2 {
-  font-weight: 600;
-}
-
-.settings-layout {
-  grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "index overview overview" "index queries queries" "index limit pid" "index maintenance lighting" "index device device";
-  gap: 16px;
-}
-
-.section-index {
-  display: block;
-  padding: 0 12px 0 0;
-}
-
-.section-index a {
-  padding: 16px 8px;
-  font-size: 11px;
-}
-
-.section-index a:first-of-type {
-  background: #fff;
-  box-shadow: 0 3px 10px #1c2a4406;
-}
-
-.overview-panel {
-  padding: 22px 28px;
-  background: #fff;
-  border-left: 4px solid var(--accent);
-}
-
-.overview-panel h2 {
-  font-size: 23px;
-}
-
-.overview-panel h2 br {
-  display: none;
-}
-
-.overview-panel h2 span {
-  margin-left: 10px;
-  font-size: 19px;
-}
-
-.overview-emblem {
-  width: 80px;
-  height: 80px;
-  border-radius: 16px;
-  box-shadow: none;
-  transform: none;
+  padding: 10px 14px;
+  margin: -16px -20px 16px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 5px 5px 0 0;
   background: var(--well);
 }
 
-.overview-emblem .icon {
-  width: 48px;
-  height: 48px;
+.program-workspace {
+  padding: 0;
 }
 
-.overview-badges {
-  margin-top: 12px;
+.parameter-panel {
+  border-left: 3px solid var(--accent-line);
 }
 
 .command {
-  border: 0;
-  background: var(--well);
+  padding: 10px 8px;
 }
 
-.device-panel {
-  display: flex;
-  align-items: center;
-  padding: 0 20px;
-}
-
-.device-panel .scene {
-  width: 45%;
-}
-
-.device-panel .robot {
-  height: 170px;
-  min-height: 0;
-}
-
-.device-details {
-  flex: 1;
-  padding: 20px 35px;
-}
-
-.motion-layout {
-  grid-template-columns: 330px minmax(0, 1fr) 260px;
-  grid-template-areas: "joints scene hand" "joints actions mode" "telemetry telemetry telemetry";
-  gap: 16px;
-}
-
-.joint-cards {
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-.joint-control {
-  display: grid;
-  grid-template-columns: 1fr 80px;
-  gap: 6px 10px;
-  padding: 13px 15px;
-  background: var(--surface);
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-}
-
-.joint-head {
-  gap: 9px;
+.button, input:not([type="range"]):not([type="checkbox"]), select {
+  box-shadow: inset 0 1px 0 #ffffff50;
 }
 
 .joint-id {
-  background: var(--well);
-  color: var(--muted);
-}
-
-.joint-value {
-  margin: 0;
-}
-
-.joint-value input {
-  width: 68px;
-  font-size: 25px;
-  letter-spacing: -1px;
-}
-
-.joint-range, .joint-bottom {
-  grid-column: span 2;
-}
-
-.joint-bottom {
-  margin-top: 0;
-}
-
-.joint-actions {
-  flex-wrap: wrap;
-}
-
-.joint-actions .button {
-  flex: 1;
-}
-
-.joints-panel {
-  padding: 20px 15px;
-}
-
-.motion-scene {
-  display: flex;
-  flex-direction: column;
-}
-
-.motion-scene .scene {
-  flex: 1;
-}
-
-.motion-scene .robot {
-  min-height: 390px;
-}
-
-.action-grid {
-  gap: 12px;
-}
-
-.action-grid .command {
-  flex-direction: column;
-  text-align: center;
-  padding: 16px 10px;
-}
-
-.action-grid .command-chevron {
-  display: none;
-}
-
-.hand-actions {
-  grid-template-columns: 1fr;
-}
-
-.hand-visual {
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 25px 0;
-}
-
-.hand-visual .mini-badge {
-  display: none;
-}
-
-.telemetry-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #dfe5ee;
-  padding: 20px 28px;
-}
-
-.telemetry-panel > div {
-  width: 20%;
-}
-
-.telemetry-panel b {
-  font-size: 20px;
-}
-
-.teach-layout {
-  grid-template-columns: 200px minmax(0, 1fr) 310px;
-  grid-template-areas: "toolbar toolbar toolbar" "library monitor inspector" "library sequence inspector" "library sequence playback";
-  gap: 14px;
-}
-
-.teach-toolbar {
-  padding: 16px 22px;
-}
-
-.program-library {
-  padding: 22px 10px;
-}
-
-.teach-monitor .robot {
-  max-height: 260px;
-  height: 260px;
-}
-
-.point-axis-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.point-axis {
-  padding: 12px 9px;
-}
-
-.point-axis > span {
-  display: grid;
-  gap: 7px;
-}
-
-.point-axis input {
-  font-size: 21px;
-}
-
-.point-extra {
-  grid-template-columns: 1fr;
-}
-
-.sequence-point {
-  border: 0;
-  border-left: 3px solid var(--line);
   border-radius: 4px;
-  padding: 14px;
+  background: #e5ecf3;
 }
 
-.sequence-point.selected {
-  border-left-color: var(--accent);
+.joint-column-labels {
+  border-radius: 3px;
 }
 
-.point-step {
-  border-radius: 5px;
+.console-heading {
+  background: var(--well);
 }
 
-.playback-panel strong {
-  font-size: 40px;
+.program-item.selected {
+  border-left: 3px solid var(--accent);
 }
 
-.library-bottom {
-  padding-left: 10px;
-}
-
-.console-panel {
-  border-radius: 6px;
-  margin-top: 18px;
-}
-
-@media (max-width: 1350px) {
-  .sidebar {
-    flex-basis: 165px;
-    width: 165px;
-    padding: 26px 10px;
-  }
-
-  .motion-layout {
-    grid-template-columns: 290px minmax(0, 1fr) 235px;
-    gap: 12px;
-  }
-
-  .teach-layout {
-    grid-template-columns: 180px minmax(0, 1fr) 290px;
-  }
-
-  .panel {
-    padding: 18px;
+@media (max-width: 1200px) {
+  .panel-heading {
+    margin: -16px -20px 16px;
   }
 }
