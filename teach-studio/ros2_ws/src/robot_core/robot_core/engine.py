@@ -35,7 +35,7 @@ class RunControl:
             if self.terminal:
                 raise RunInterrupted(self.terminal)
 
-    def wait(self, seconds=0.0, on_pause=None):
+    def wait(self, seconds=0.0, on_pause=None, on_resume=None):
         remaining = seconds
         announced = False
         with self.condition:
@@ -47,6 +47,9 @@ class RunControl:
                     announced = True
                     self.condition.wait(0.05)
                     continue
+                if announced and on_resume:
+                    on_resume()
+                    announced = False
                 if remaining <= 0:
                     return
                 started = time.monotonic()
@@ -85,6 +88,7 @@ def run_program(device, points, control, emit, loops=1, speed_scale=1.0, start_i
                 control.wait(
                     points[current_index].dwell_ms / 1000,
                     on_pause=lambda: report("paused", "停留计时已暂停"),
+                    on_resume=lambda: report("dwelling", "继续点位停留"),
                 )
                 completed += 1
         control.check()

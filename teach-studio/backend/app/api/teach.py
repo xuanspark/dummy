@@ -68,6 +68,11 @@ def get_task(task_id: str, request: Request):
     return request.app.state.store.get_task(task_id)
 
 
+@router.get("/tasks")
+def list_tasks(request: Request):
+    return request.app.state.store.list_tasks()
+
+
 @router.post("/tasks/{task_id}/control")
 def control(task_id: str, body: ControlBody, request: Request):
     return request.app.state.runtime.control(task_id, body.command)

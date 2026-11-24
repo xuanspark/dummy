@@ -184,6 +184,7 @@ class Store:
 
     def event(self, task_id, payload):
         with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT state FROM tasks WHERE id=?", (task_id,)).fetchone()
             if row is None:
                 raise KeyError("任务不存在")
@@ -214,3 +215,12 @@ class Store:
                 )
             ]
             return result
+
+    def list_tasks(self):
+        with self.connection() as db:
+            return [
+                {**dict(row), "progress": json.loads(row["progress"])}
+                for row in db.execute(
+                    "SELECT id,state,runtime,created_at,updated_at,progress FROM tasks ORDER BY created_at DESC LIMIT 100"
+                )
+            ]

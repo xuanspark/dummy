@@ -62,8 +62,8 @@ class RosStepDevice:
 
 
 class TaskManagerNode(Node):
-    def __init__(self):
-        super().__init__("task_manager")
+    def __init__(self, context=None):
+        super().__init__("task_manager", context=context)
         self.lock = threading.RLock()
         self.busy = False
         self.faulted = False

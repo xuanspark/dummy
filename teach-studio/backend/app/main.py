@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 
 from app.api.settings import router as settings_router
+from app.api.motion import router as motion_router
 from app.api.teach import router as teach_router
 from app.config import Settings
 from app.core.runtime import LocalRuntime
@@ -19,13 +20,16 @@ def create_app(settings=None):
     @asynccontextmanager
     async def lifespan(application):
         store = Store(settings.database_path)
-        if settings.runtime == "local_simulation":
+        if settings.runtime == "local_simulation" and settings.allow_test_runtime:
             runtime = LocalRuntime(store)
-        elif settings.runtime == "ros2":
-            from app.core.ros_gateway import RosRuntime
-            runtime = RosRuntime(store)
+        elif settings.runtime in ("ros2", "ros2_embedded"):
+            try:
+                from app.core.ros_gateway import RosRuntime
+            except ModuleNotFoundError as exc:
+                raise RuntimeError("论文版需要 ROS 2 运行库及已编译的消息接口，请按启动说明配置环境") from exc
+            runtime = RosRuntime(store, embedded=settings.runtime == "ros2_embedded")
         else:
-            raise ValueError("TEACH_RUNTIME 仅支持 local_simulation 或 ros2")
+            raise ValueError("论文版正式入口仅支持 ros2 或 ros2_embedded；本地模拟仅供自动化测试注入")
         store.recover()
         application.state.store = store
         application.state.runtime = runtime
@@ -37,6 +41,7 @@ def create_app(settings=None):
     application = FastAPI(title="机械臂示教工作台", version="0.2.0", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
+    application.include_router(motion_router)
 
     @application.exception_handler(ValueError)
     async def invalid_request(request, exc):

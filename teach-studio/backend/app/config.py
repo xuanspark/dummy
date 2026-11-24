@@ -9,11 +9,12 @@ from pathlib import Path
 class Settings:
     database_path: Path
     runtime: str
+    allow_test_runtime: bool = False
 
     @classmethod
     def from_environment(cls):
         default_path = Path(__file__).resolve().parents[1] / "data" / "teach.db"
         return cls(
             Path(os.environ.get("TEACH_DB_PATH", str(default_path))),
-            os.environ.get("TEACH_RUNTIME", "local_simulation"),
+            os.environ.get("TEACH_RUNTIME", "ros2_embedded"),
         )

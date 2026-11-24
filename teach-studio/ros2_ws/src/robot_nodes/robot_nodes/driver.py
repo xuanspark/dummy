@@ -21,8 +21,8 @@ from .common import point_from_message, spin_node
 
 
 class DriverNode(Node):
-    def __init__(self):
-        super().__init__("robot_driver")
+    def __init__(self, context=None):
+        super().__init__("robot_driver", context=context)
         mode = self.declare_parameter("mode", "simulation").value
         if mode != "simulation":
             raise ValueError("基础版仅实现模拟设备，真实串口适配尚未实现")

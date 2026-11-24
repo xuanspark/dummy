@@ -23,7 +23,7 @@ from app.core.store import TERMINAL_STATES
 class RosRuntime(Node):
     mode = "ros2"
 
-    def __init__(self, store):
+    def __init__(self, store, embedded=False):
         self.owned_context = Context()
         rclpy.init(context=self.owned_context)
         super().__init__("web_gateway", context=self.owned_context)
@@ -42,8 +42,19 @@ class RosRuntime(Node):
         self.teach_client = self.create_client(SetTeachMode, "/robot/set_teach_mode", callback_group=self.group)
         self.create_subscription(RobotStatus, "/robot/status", self.receive_status, 10, callback_group=self.group)
         self.create_timer(0.5, self.watchdog, callback_group=self.group)
-        self.executor = MultiThreadedExecutor(num_threads=4, context=self.owned_context)
+        self.mode = "ros2_embedded" if embedded else "ros2"
+        self.embedded_nodes = []
+        if embedded:
+            from robot_nodes.driver import DriverNode
+            from robot_nodes.task_manager import TaskManagerNode
+            self.embedded_nodes = [
+                DriverNode(context=self.owned_context),
+                TaskManagerNode(context=self.owned_context),
+            ]
+        self.executor = MultiThreadedExecutor(num_threads=8, context=self.owned_context)
         self.executor.add_node(self)
+        for node in self.embedded_nodes:
+            self.executor.add_node(node)
         self.thread = threading.Thread(target=self.executor.spin, daemon=True, name="ros-gateway")
         self.thread.start()
 
@@ -211,7 +222,11 @@ class RosRuntime(Node):
                     await_future(result, 3)
             except (TimeoutError, RuntimeError):
                 pass
-        self.executor.shutdown(timeout_sec=5)
+        for node in self.embedded_nodes:
+            node.prepare_shutdown()
+        self.executor.shutdown(timeout_sec=10)
         self.thread.join(timeout=5)
+        for node in self.embedded_nodes:
+            node.destroy_node()
         self.destroy_node()
         self.owned_context.try_shutdown()

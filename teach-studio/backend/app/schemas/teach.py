@@ -28,7 +28,7 @@ class ProgramBody(StrictModel):
 
 class RunBody(StrictModel):
     loops: int = Field(default=1, ge=1, le=999, strict=True)
-    speed_scale: float = Field(default=1, ge=0.1, le=3)
+    speed_scale: float = Field(default=1.0, ge=0.1, le=3)
     start_index: int = Field(default=0, ge=0, strict=True)
 
 
