@@ -123,3 +123,9 @@ host-pc/backend/data/
 # ROS 2 集成测试源码需要提交，覆盖上方通用测试目录忽略规则。
 !teach-studio/ros2_ws/src/robot_tests/test/
 !teach-studio/ros2_ws/src/robot_tests/test/test_communication.py
+
+# 仅提交用户指定的十五页视觉方案，其他本地测试文件仍然排除。
+!/test/
+/test/*
+!/test/cs/
+/test/cs/验收截图/

@@ -1,0 +1,315 @@
+/* 极光：悬浮导航、大面积空间预览与柔和玻璃卡片。 */
+:root {
+  --accent: #4774e8;
+  --accent-deep: #29429a;
+  --accent-soft: #eaf0ff;
+  --accent-line: #ccd9fb;
+  --accent-faint: #4774e808;
+  --ink: #263755;
+  --muted: #8492ab;
+  --surface: #ffffff;
+  --well: #f5f8ff;
+  --line: #e5ecf8;
+  --green: #54bca3;
+  --radius: 26px;
+  --button-radius: 12px;
+  background: #edf3fd;
+}
+
+body {
+  background: radial-gradient(ellipse at 5% 10%, #dbdffb88, transparent 45%), radial-gradient(ellipse at 90% 50%, #c7e9ef77, transparent 45%);
+}
+
+.workspace {
+  display: block;
+  padding-top: 22px;
+}
+
+.horizontal-nav {
+  max-width: 1320px;
+  margin: 0 auto;
+  border: 1px solid #ffffff;
+  border-radius: 22px;
+  background: #ffffffa6;
+  padding: 14px 25px;
+  box-shadow: 0 12px 35px #3c548209;
+  backdrop-filter: blur(16px);
+}
+
+.brand-mark {
+  border-radius: 15px;
+  background: linear-gradient(145deg, #78a0ff, #4160cd);
+  box-shadow: 0 5px 15px #4774e825;
+}
+
+.horizontal-nav .nav-item {
+  border-radius: 13px;
+}
+
+.horizontal-nav .nav-item.active {
+  background: #fff;
+  box-shadow: 0 3px 12px #4774e810;
+}
+
+.workspace-header {
+  display: none;
+}
+
+main {
+  max-width: 1380px;
+  padding: 32px 30px 10px;
+}
+
+.page-heading {
+  padding: 8px 10px;
+}
+
+h1 {
+  font-size: 31px;
+}
+
+.heading-meta {
+  font-size: 22px;
+  letter-spacing: 4px;
+}
+
+.connection-bar {
+  background: #ffffffa8;
+  border-color: #ffffff;
+  box-shadow: 0 8px 30px #5474b205;
+  border-radius: 18px;
+  padding: 14px 22px;
+}
+
+.panel, .device-panel, .motion-scene, .teach-monitor {
+  border-color: #ffffff;
+  background: #ffffffc9;
+  box-shadow: 0 12px 34px #45618d07;
+}
+
+.panel {
+  padding: 28px;
+}
+
+.primary {
+  background: linear-gradient(120deg, #628cf4, #426de0);
+  box-shadow: 0 5px 12px #4774e81c;
+}
+
+.settings-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "device overview overview" "device queries queries" "lighting limit pid" "lighting maintenance maintenance";
+  gap: 22px;
+}
+
+.overview-panel {
+  background: linear-gradient(110deg, #ffffffc9, #eff3ffcc);
+  padding: 30px;
+}
+
+.overview-emblem {
+  background: #ffffff8a;
+  border-color: #ffffff;
+  color: #8aa4e7;
+  box-shadow: 0 0 0 18px #ffffff48, 0 0 0 38px #ffffff28;
+}
+
+.device-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.device-panel .scene {
+  flex: 1;
+}
+
+.device-panel .robot {
+  min-height: 310px;
+}
+
+.device-details {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+.command {
+  border-color: #eef2fb;
+  background: #f8faff;
+  padding: 16px;
+}
+
+.light-preview {
+  flex-direction: column;
+  text-align: center;
+  gap: 25px;
+  padding: 30px 0;
+}
+
+.rgb-swatch {
+  height: 105px;
+  width: 105px;
+}
+
+.light-preview .mini-actions {
+  justify-content: center;
+}
+
+.motion-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(280px, .85fr);
+  grid-template-areas: "scene scene actions" "scene scene hand" "joints joints mode" "joints joints telemetry";
+  gap: 22px;
+}
+
+.motion-scene {
+  display: flex;
+  flex-direction: column;
+}
+
+.motion-scene .scene {
+  flex: 1;
+}
+
+.scene {
+  background: radial-gradient(ellipse at 50% 50%, #e5edff66, transparent 70%);
+}
+
+.motion-scene .robot {
+  height: 440px;
+  min-height: 0;
+}
+
+.scene-metrics {
+  padding: 22px 35px;
+  margin: 0 20px;
+}
+
+.joint-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.joint-control {
+  padding: 20px;
+  background: #f5f8fe;
+  border: 1px solid #eaf0fc;
+}
+
+.joint-id {
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 7px #4774e810;
+}
+
+.action-grid {
+  grid-template-columns: 1fr;
+}
+
+.action-grid .command {
+  padding: 10px 14px;
+}
+
+.telemetry-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: linear-gradient(120deg, #dfe9ff, #e0f0f5);
+  padding: 28px;
+}
+
+.telemetry-panel b {
+  font-size: 19px;
+}
+
+.teach-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 350px;
+  grid-template-areas: "toolbar toolbar toolbar" "monitor monitor library" "sequence sequence inspector" "playback playback inspector";
+  gap: 22px;
+}
+
+.teach-monitor .robot {
+  height: 280px;
+  max-height: none;
+}
+
+.teach-monitor .scene {
+  padding-bottom: 20px;
+}
+
+.program-library {
+  padding: 24px 18px;
+}
+
+.library-bottom {
+  display: none;
+}
+
+.sequence-track {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sequence-point {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+  position: relative;
+  gap: 17px;
+}
+
+.point-step {
+  width: 40px;
+  height: 40px;
+}
+
+.point-time {
+  margin: 5px 0 0;
+}
+
+.sequence-point > .icon {
+  position: absolute;
+  right: 18px;
+  bottom: 25px;
+}
+
+.add-point {
+  grid-column: 1 / -1;
+}
+
+.sequence-actions {
+  justify-content: flex-end;
+}
+
+.sequence-actions > .button {
+  flex: 0 0 160px;
+}
+
+.playback-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 10px 30px;
+  align-items: center;
+  background: linear-gradient(120deg, #dee8fc, #e4effa);
+}
+
+.playback-panel > div:first-child {
+  grid-row: span 2;
+}
+
+.playback-progress {
+  margin: 0;
+}
+
+.playback-panel p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.console-panel {
+  background: #ffffff95;
+  border-color: #fff;
+  border-radius: 18px;
+}
+
+@media (max-width: 1400px) {
+  .horizontal-nav {
+    margin: 0 30px;
+  }
+}

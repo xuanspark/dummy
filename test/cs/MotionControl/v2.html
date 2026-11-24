@@ -1,22 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" class="theme-light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>运动控制 · 拖动示教</title>
-  <link rel="stylesheet" href="../assets/common.css">
+  <meta name="color-scheme" content="dark">
+  <title>运动控制 · 方案 02 · T3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assets/themes/v2.css">
+  <script src="../assets/ui.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="../assets/app.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a href="../BasicSettings/v2.html">基础设置</a><a class="active" href="v2.html">运动控制</a><a href="../Teach/v2.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>拖动示教</div></header>
-    <div class="page-head"><div><p class="eyebrow">02 / 运动控制</p><h1>拖动示教控制台</h1><p>机械臂保持失能，按间隔读取 #GETJPOS，支持单点记录和连续录制。</p></div><span class="variant-chip">版本 2 · 拖动示教</span></div>
-
-    <main class="grid">
-      <section class="record-banner"><div><strong>机械臂已失能，请扶住机械臂</strong><span class="muted">拖动示教不发送 !TEACH_ON、!TEACH_OFF 或运动命令。</span></div><div class="button-row"><button class="btn success" data-demo-action="已进入拖动示教">开始拖动示教</button><button class="btn danger" data-demo-action="已停止拖动示教">结束拖动示教</button></div></section>
-      <section class="grid two"><article class="panel"><div class="panel-header"><h2>实时关节角</h2><span class="status-pill">每 200 ms 查询</span></div><div class="grid three"><div class="metric"><small>J1</small><strong>20.00°</strong></div><div class="metric"><small>J2</small><strong>10.00°</strong></div><div class="metric"><small>J3</small><strong>80.00°</strong></div><div class="metric"><small>J4</small><strong>0.00°</strong></div><div class="metric"><small>J5</small><strong>15.00°</strong></div><div class="metric"><small>J6</small><strong>0.00°</strong></div><div class="metric"><small>手爪角度</small><strong>0.00°</strong></div><div class="metric"><small>距录制开始</small><strong>1800 ms</strong></div><div class="metric"><small>已录制点数</small><strong>4</strong></div></div></article><article class="panel"><div class="panel-header"><h2>录制设置</h2><span class="muted small">录制中不可修改</span></div><div class="field-grid two"><label>录制间隔（ms）<input value="200" type="number"></label><label>静止阈值（°）<input value="0.5" type="number" step="0.1"></label><label>录制默认速度<input value="5" readonly></label><label>默认手爪动作<select><option>不动作</option></select></label></div><div class="button-row" style="margin-top:14px;"><button class="btn success" data-demo-action="连续录制已开始">开始录制</button><button class="btn danger" data-demo-action="连续录制已停止">停止录制</button><button class="btn ghost" data-demo-action="已记录一个手动点">记录一个点</button></div></article></section>
-      <section class="panel"><div class="panel-header"><h2>录制规则预览</h2><span class="muted small">静止采样自动过滤</span></div><div class="timeline"><div class="timeline-item"><strong>00:00.000</strong><span>运动点 · J1 20.00° / J2 10.00°</span><span>点 1</span></div><div class="timeline-item"><strong>00:00.200</strong><span>静止开始 · 坐标保持</span><span>点 2</span></div><div class="timeline-item current"><strong>00:02.000</strong><span>静止结束 · 静止 1.8 s</span><span>点 3</span></div><div class="timeline-item"><strong>00:02.200</strong><span>运动点 · 恢复运动</span><span>点 4</span></div></div><div class="notice" style="margin-top:12px;">停止录制时如果仍处于静止，会自动补记“静止结束”点。</div></section>
-    </main>
-  </div>
-  <script src="../assets/common.js"></script>
+<body data-page="MotionControl" data-variant="2">
+  <div id="app"></div>
+  <noscript>请启用 JavaScript，以查看交互式页面预览。</noscript>
 </body>
 </html>

@@ -1,22 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" class="theme-purple">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>示教 · 程序与点位库</title>
-  <link rel="stylesheet" href="../assets/common.css">
+  <meta name="color-scheme" content="light">
+  <title>示教控制 · 方案 05 · T3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assets/themes/v5.css">
+  <script src="../assets/ui.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="../assets/app.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a href="../BasicSettings/v5.html">基础设置</a><a href="../MotionControl/v5.html">运动控制</a><a class="active" href="v5.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>程序管理</div></header>
-    <div class="page-head"><div><p class="eyebrow">03 / 示教</p><h1>程序与点位库</h1><p>用程序卡片管理名称、创建时间、修改时间和备注，打开后进入统一点位表。</p></div><span class="variant-chip">版本 5 · 卡片库</span></div>
-
-    <main class="grid">
-      <section class="program-cards"><article class="panel program-card"><div class="panel-header"><h2>抓取并放置</h2><span class="status-pill">当前</span></div><p class="muted">标准抓取流程，编辑和拖动点位混合。</p><div class="grid three"><div class="metric"><small>点位</small><strong>6</strong></div><div class="metric"><small>创建时间</small><strong>11-24</strong></div><div class="metric"><small>修改时间</small><strong>刚刚</strong></div></div><div class="button-row" style="margin-top:12px;"><button class="btn primary" data-demo-action="已打开抓取并放置">打开</button><button class="btn success" data-demo-action="回放已开始">回放</button><button class="btn ghost" data-demo-action="程序已复制">另存为</button></div></article><article class="panel program-card"><div class="panel-header"><h2>回零演示</h2><span class="status-pill">可回放</span></div><p class="muted">HOME、停留和结束点。</p><div class="grid three"><div class="metric"><small>点位</small><strong>3</strong></div><div class="metric"><small>创建时间</small><strong>11-20</strong></div><div class="metric"><small>修改时间</small><strong>昨天</strong></div></div><div class="button-row" style="margin-top:12px;"><button class="btn primary" data-demo-action="已打开回零演示">打开</button><button class="btn success" data-demo-action="回放已开始">回放</button><button class="btn ghost" data-demo-action="程序已复制">另存为</button></div></article><article class="panel program-card"><div class="panel-header"><h2>手爪测试</h2><span class="status-pill">可编辑</span></div><p class="muted">J7 不动作、张开、闭合和开度测试。</p><div class="grid three"><div class="metric"><small>点位</small><strong>4</strong></div><div class="metric"><small>创建时间</small><strong>11-22</strong></div><div class="metric"><small>修改时间</small><strong>11-22</strong></div></div><div class="button-row" style="margin-top:12px;"><button class="btn primary" data-demo-action="已打开手爪测试">打开</button><button class="btn success" data-demo-action="回放已开始">回放</button><button class="btn ghost" data-demo-action="程序已复制">另存为</button></div></article></section>
-      <section class="panel"><div class="panel-header"><h2>当前程序：抓取并放置</h2><div class="toolbar"><button class="btn primary" data-demo-action="已进入编辑示教">编辑示教</button><button class="btn ghost" data-demo-action="已进入拖动示教">拖动示教</button><button class="btn danger" data-demo-action="程序已删除">删除</button><button class="btn success" data-demo-action="程序已保存">保存</button></div></div><div class="field-grid three"><label>程序名称<input value="抓取并放置"></label><label>创建时间<input value="2026-11-24 09:10" readonly></label><label>修改时间<input value="2026-11-24 10:20" readonly></label></div><label style="margin-top:12px;">备注<textarea>标准抓取流程，包含编辑记录、静止时长和手爪闭合动作。</textarea></label><div class="table-scroll" style="margin-top:14px;"><table class="point-table"><thead><tr><th>序号</th><th>J1～J6 摘要</th><th>J7</th><th>速度</th><th>停留(ms)</th><th>时间(ms)</th><th>类型</th><th>备注</th></tr></thead><tbody><tr><td>1</td><td>0.00 / 0.00 / 90.00 / 0.00 / 0.00 / 0.00</td><td>张开</td><td>20</td><td>0</td><td>0</td><td>编辑记录</td><td>HOME</td></tr><tr class="current"><td>2</td><td>20.00 / 10.00 / 80.00 / 0.00 / 15.00 / 0.00</td><td>闭合</td><td>10</td><td>500</td><td>4300</td><td>编辑记录</td><td>夹取</td></tr><tr><td>3</td><td>20.00 / 10.00 / 80.00 / 0.00 / 15.00 / 0.00</td><td>不动作</td><td>5</td><td>0</td><td>0</td><td>静止开始</td><td></td></tr><tr><td>4</td><td>20.00 / 10.00 / 80.00 / 0.00 / 15.00 / 0.00</td><td>不动作</td><td>5</td><td>0</td><td>1800</td><td>静止结束</td><td>静止 1.8 s</td></tr><tr><td>5</td><td>28.42 / 13.10 / 78.75 / 0.00 / 15.00 / 0.00</td><td>不动作</td><td>5</td><td>0</td><td>2000</td><td>运动点</td><td></td></tr><tr><td>6</td><td>36.90 / 16.02 / 77.30 / 0.00 / 15.00 / 0.00</td><td>张开</td><td>5</td><td>0</td><td>2200</td><td>静止开始</td><td>放下</td></tr></tbody></table></div></section>
-      <section class="grid two"><article class="panel"><div class="panel-header"><h2>回放参数</h2><span class="muted small">支持全部、单步和从选中点开始</span></div><div class="field-grid four"><label>起始序号<input value="2"></label><label>循环次数<input value="1" min="1" max="999"></label><label>速度倍率<input value="1.0"></label><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox"> 跳过录制时长</label></div><div class="button-row" style="margin-top:12px;"><button class="btn success" data-demo-action="回放已开始">开始</button><button class="btn primary" data-demo-action="已执行下一步">下一步</button><button class="btn warning" data-demo-action="回放已暂停">暂停</button><button class="btn danger" data-demo-action="回放已结束">结束</button></div></article><article class="panel"><div class="panel-header"><h2>未保存修改</h2><span class="status-pill warning">需要保存</span></div><p class="muted">切换程序、新建程序或离开页面前，应先保存当前点位。</p><div class="button-row"><button class="btn success" data-demo-action="程序已保存">立即保存</button><button class="btn ghost" data-demo-action="已放弃修改">放弃修改</button></div></article></section>
-    </main>
-  </div>
-  <script src="../assets/common.js"></script>
+<body data-page="Teach" data-variant="5">
+  <div id="app"></div>
+  <noscript>请启用 JavaScript，以查看交互式页面预览。</noscript>
 </body>
 </html>

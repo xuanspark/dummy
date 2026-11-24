@@ -3,90 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>机械臂示教工作台 · 静态预览</title>
-  <link rel="stylesheet" href="assets/common.css">
+  <title>T3 机械臂工作台 · 五套设计方案</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="index.css">
+  <script src="assets/ui.js" defer></script>
+  <script src="index.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">机械臂示教工作台</div>
-      <nav class="nav">
-        <a class="active" href="index.html">版本总览</a>
-        <a href="BasicSettings/v1.html">基础设置</a>
-        <a href="MotionControl/v1.html">运动控制</a>
-        <a href="Teach/v1.html">示教</a>
-      </nav>
-      <div class="spacer"></div>
-      <div class="status"><span class="status-dot"></span>静态界面审定中</div>
-    </header>
-
-    <div class="page-head">
+  <header class="gallery-header">
+    <a class="gallery-brand" href="index.html"><span class="gallery-mark">T3</span><span>机械臂工作台<small>界面设计探索</small></span></a>
+    <div class="gallery-meta"><span class="live-dot"></span> 普通版本 <span class="meta-divider">/</span> 设计预览 v2.0.0</div>
+  </header>
+  <main>
+    <section class="gallery-intro">
       <div>
-        <p class="eyebrow">界面审定 / 静态预览</p>
-        <h1>机械臂控制工作台</h1>
-        <p>三大业务页面各准备五种完整布局，先审定视觉和操作流程，再转换为 Vue。</p>
+        <p class="eyebrow">DESIGN COLLECTION / 2026</p>
+        <h1>精确控制，<br><span>也值得精心设计。</span></h1>
+        <p class="intro-copy">五种设计语言，同一个机械臂工作空间。<br>从设备配置到动作编排，探索更清晰、更从容的操作体验。</p>
       </div>
-      <span class="variant-chip">共 15 个版本</span>
-    </div>
-
-    <main class="home-grid">
-      <section class="card home-card">
-        <div>
-          <p class="eyebrow">01 / SETTINGS</p>
-          <h2>基础设置</h2>
-          <p>连接端口、设备信息、关节限位、示教参数、安全策略和恢复默认值。</p>
-        </div>
-        <div class="version-list">
-          <a href="BasicSettings/v1.html">版本 1：示教配置总览</a>
-          <a href="BasicSettings/v2.html">版本 2：示教参数表单</a>
-          <a href="BasicSettings/v3.html">版本 3：数据与限位</a>
-          <a href="BasicSettings/v4.html">版本 4：安全状态监控</a>
-          <a href="BasicSettings/v5.html">版本 5：示教准备向导</a>
-        </div>
-      </section>
-
-      <section class="card home-card">
-        <div>
-          <p class="eyebrow">02 / MOTION</p>
-          <h2>运动控制</h2>
-          <p>关节角度输入、单关节微调、手爪控制、HOME、急停、失能和实时状态。</p>
-        </div>
-        <div class="version-list">
-          <a href="MotionControl/v1.html">版本 1：编辑示教</a>
-          <a href="MotionControl/v2.html">版本 2：拖动示教</a>
-          <a href="MotionControl/v3.html">版本 3：回放控制</a>
-          <a href="MotionControl/v4.html">版本 4：点位与命令</a>
-          <a href="MotionControl/v5.html">版本 5：模式与安全</a>
-        </div>
-      </section>
-
-      <section class="card home-card">
-        <div>
-          <p class="eyebrow">03 / TEACH</p>
-          <h2>示教</h2>
-          <p>程序管理、编辑示教、拖动示教、点位表格、回放参数和失败恢复。</p>
-        </div>
-        <div class="version-list">
-          <a href="Teach/v1.html">版本 1：点位表格优先</a>
-          <a href="Teach/v2.html">版本 2：拖动时间线</a>
-          <a href="Teach/v3.html">版本 3：三栏工作台</a>
-          <a href="Teach/v4.html">版本 4：回放监控中心</a>
-          <a href="Teach/v5.html">版本 5：程序卡片库</a>
-        </div>
-      </section>
-    </main>
-
-    <section class="panel" style="margin-top: 14px;">
-      <div class="panel-header">
-        <h2>本轮审定重点</h2>
-        <span class="muted small">所有页面均为静态交互示意</span>
-      </div>
-      <div class="grid three">
-        <div class="metric"><small>示教点字段</small><strong>J1～J6 + J7</strong></div>
-        <div class="metric"><small>默认录制间隔</small><strong>200 ms</strong></div>
-        <div class="metric"><small>静止判断阈值</small><strong>0.5°</strong></div>
+      <div class="collection-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-center">T3<span>CONTROL STUDIO</span></div>
+        <span class="art-dot dot-one"></span>
+        <span class="art-dot dot-two"></span>
+        <div class="art-label">05 <span>套方案</span> <i></i> 15 <span>个页面</span></div>
       </div>
     </section>
-  </div>
+    <section class="gallery-toolbar" aria-label="预览分类">
+      <div><h2>选择你的工作空间</h2><p>点击页面名称，进入可操作的完整预览</p></div>
+      <div class="preview-tabs" role="group" aria-label="切换缩略图内容">
+        <button data-page="BasicSettings">基础配置</button>
+        <button data-page="MotionControl" class="active" aria-pressed="true">运动控制</button>
+        <button data-page="Teach">示教程序</button>
+      </div>
+    </section>
+    <div id="design-gallery" class="design-gallery"></div>
+    <section class="gallery-note"><span>关于这组设计</span><p>保留参考页面的功能内容与操作关系，重新组织导航、控件和视觉层级。页面均由真实 HTML 控件构成，支持本地演示；示教程序可保存在浏览器中。</p><span>仅界面预览，不连接真实设备</span></section>
+  </main>
+  <footer><span>T3 / 机械臂工作台</span><span>五套风格 · 三类页面 · 十五个独立入口</span></footer>
 </body>
 </html>

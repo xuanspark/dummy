@@ -1,24 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" class="theme-orange">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>基础设置 · 数据与限位</title>
-  <link rel="stylesheet" href="../assets/common.css">
+  <meta name="color-scheme" content="light">
+  <title>基础信息配置 · 方案 03 · T3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assets/themes/v3.css">
+  <script src="../assets/ui.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="../assets/app.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a class="active" href="v3.html">基础设置</a><a href="../MotionControl/v3.html">运动控制</a><a href="../Teach/v3.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>配置已校验</div></header>
-    <div class="page-head"><div><p class="eyebrow">01 / 基础设置</p><h1>数据与限位</h1><p>突出展示数据库字段、点位校验和错误提示，便于审查数据结构。</p></div><span class="variant-chip">版本 3 · 数据分区</span></div>
-
-    <main class="grid two">
-      <section class="panel"><div class="panel-header"><h2>程序表 teach_program</h2><span class="status-pill">已建表</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td><td>自增主键</td></tr><tr><td>name</td><td>TEXT UNIQUE</td><td>程序名称不能为空且不能重复</td></tr><tr><td>note</td><td>TEXT</td><td>程序备注</td></tr><tr><td>created_at</td><td>TEXT</td><td>创建时间</td></tr><tr><td>updated_at</td><td>TEXT</td><td>修改时间</td></tr></tbody></table></div></section>
-      <section class="panel"><div class="panel-header"><h2>点位表 teach_point</h2><span class="status-pill">事务保存</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>j1～j6</td><td>REAL</td><td>关节角度</td></tr><tr><td>hand_action</td><td>TEXT</td><td>none / open / close / percent</td></tr><tr><td>speed</td><td>REAL</td><td>范围（0,100]</td></tr><tr><td>dwell_ms</td><td>INTEGER</td><td>独立停留时间</td></tr><tr><td>time_ms</td><td>INTEGER</td><td>编辑或录制时间</td></tr><tr><td>kind</td><td>TEXT</td><td>五种点位类型</td></tr></tbody></table></div></section>
-      <section class="panel" style="grid-column:1 / -1;"><div class="panel-header"><h2>六轴限位校验</h2><span class="muted small">示例：所有点位均在范围内</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>关节</th><th>允许范围</th><th>测试值</th><th>校验结果</th></tr></thead><tbody><tr><td>J1</td><td>-170° ～ 170°</td><td>-171.00°</td><td><span class="status-pill danger">超限，禁止保存</span></td></tr><tr><td>J2</td><td>-75° ～ 90°</td><td>35.10°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J3</td><td>35° ～ 180°</td><td>76.40°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J4</td><td>-180° ～ 180°</td><td>8.80°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J5</td><td>-100° ～ 100°</td><td>6.00°</td><td><span class="status-pill">正常</span></td></tr><tr><td>J6</td><td>-180° ～ 180°</td><td>42.40°</td><td><span class="status-pill">正常</span></td></tr></tbody></table></div><div class="notice danger" style="margin-top:12px;">第 1 点 J1 超出允许范围，后端返回 422，保存事务整体回滚。</div></section>
-      <section class="panel"><div class="panel-header"><h2>示教设置</h2><span class="muted small">teach_setting</span></div><div class="field-grid three"><label>edit_speed_limit<input value="5"></label><label>record_interval_ms<input value="200"></label><label>still_threshold_deg<input value="0.5"></label></div><button class="btn primary" style="margin-top:14px;" data-demo-action="设置项已保存">保存设置</button></section>
-      <section class="panel"><div class="panel-header"><h2>保存策略</h2><span class="status-pill">安全</span></div><p class="muted">保存程序时删除旧点位并写入新点位，任一点校验失败时事务回滚。</p><button class="btn ghost" data-demo-action="已执行数据库完整性检查">检查数据库</button></section>
-    </main>
-  </div>
-  <script src="../assets/common.js"></script>
+<body data-page="BasicSettings" data-variant="3">
+  <div id="app"></div>
+  <noscript>请启用 JavaScript，以查看交互式页面预览。</noscript>
 </body>
 </html>

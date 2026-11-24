@@ -3,24 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>示教 · 完整点位编辑</title>
-  <link rel="stylesheet" href="../assets/common.css">
+  <meta name="color-scheme" content="light">
+  <title>示教控制 · 方案 01 · T3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assets/themes/v1.css">
+  <script src="../assets/ui.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="../assets/app.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a href="../BasicSettings/v1.html">基础设置</a><a href="../MotionControl/v1.html">运动控制</a><a class="active" href="v1.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>空闲 · 程序已打开</div></header>
-    <div class="page-head"><div><p class="eyebrow">03 / 示教</p><h1>完整点位编辑器</h1><p>编辑示教和拖动示教共用一张点位表，支持保存、校验、回放和恢复。</p></div><span class="variant-chip">版本 1 · 表格优先</span></div>
-
-    <main class="teach-layout">
-      <aside class="panel program-list"><div class="panel-header"><h2>程序管理</h2><button class="btn primary" data-demo-action="已新建程序">新建</button></div><label>当前程序<select><option>抓取并放置</option><option>回零演示</option><option>手爪测试</option></select></label><div class="program-item active"><strong>抓取并放置</strong><small>6 个点位 · 修改于刚刚</small></div><div class="program-item"><strong>回零演示</strong><small>3 个点位 · 2026-11-23</small></div><div class="program-item"><strong>手爪测试</strong><small>4 个点位 · 2026-11-22</small></div><label>程序名称<input value="抓取并放置"></label><label>程序备注<textarea>标准抓取流程，编辑示教和拖动示教点位混合。</textarea></label><div class="button-row"><button class="btn success" data-demo-action="程序已保存">保存</button><button class="btn ghost" data-demo-action="已另存为新程序">另存为</button><button class="btn danger" data-demo-action="程序已删除">删除</button><button class="btn ghost" data-demo-action="程序列表已刷新">刷新</button></div></aside>
-      <section class="teach-main">
-        <article class="panel"><div class="panel-header"><div><h2>抓取并放置</h2><span class="muted small">创建：2026-11-24 09:10 · 修改：刚刚 · 未保存修改</span></div><span class="status-pill warning">编辑示教未开始</span></div><div class="mode-tabs"><button class="btn primary" data-demo-action="开始编辑示教">进入编辑示教</button><button class="btn" data-demo-action="开始拖动示教">进入拖动示教</button><button class="btn danger" data-demo-action="结束当前模式">结束当前模式</button></div></article>
-        <article class="panel"><div class="panel-header"><h2>点位列表</h2><span class="muted small">共 6 个点位 · 当前选择第 2 点</span></div><div class="toolbar"><button class="btn ghost" data-demo-action="已在上方插入点位">上方插入</button><button class="btn ghost" data-demo-action="已在下方插入点位">下方插入</button><button class="btn ghost" data-demo-action="点位已复制">复制</button><button class="btn danger" data-demo-action="点位已删除">删除</button><button class="btn ghost" data-demo-action="点位已上移">上移</button><button class="btn ghost" data-demo-action="点位已下移">下移</button><button class="btn ghost" data-demo-action="已批量删除选中点">批量删除</button><button class="btn ghost" data-demo-action="已批量修改选中点速度">批量改速度</button><button class="btn ghost" data-demo-action="全部点位速度已更新">全部改速度</button></div><div class="table-scroll" style="margin-top:12px;"><table class="point-table"><thead><tr><th>选择</th><th>序号</th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th><th>J6</th><th>J7</th><th>速度</th><th>停留(ms)</th><th>时间(ms)</th><th>类型</th><th>备注</th></tr></thead><tbody><tr><td><input type="checkbox"></td><td>1</td><td>0.00</td><td>0.00</td><td>90.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>张开</td><td>20</td><td>0</td><td>0</td><td>编辑记录</td><td>起点（HOME 处直接记录，未运动）</td></tr><tr class="current" data-select-row><td><input type="checkbox" checked></td><td>2</td><td><input value="20.00"></td><td><input value="10.00"></td><td><input value="80.00"></td><td><input value="0.00"></td><td><input value="15.00"></td><td><input value="0.00"></td><td><select><option>闭合</option><option>不动作</option><option>张开</option></select></td><td><input value="10"></td><td><input value="500"></td><td>4300</td><td>编辑记录</td><td><input value="夹取"></td></tr><tr><td><input type="checkbox"></td><td>3</td><td>20.00</td><td>10.00</td><td>80.00</td><td>0.00</td><td>15.00</td><td>0.00</td><td>不动作</td><td>5</td><td>0</td><td>0</td><td>静止开始</td><td></td></tr><tr><td><input type="checkbox"></td><td>4</td><td>20.00</td><td>10.00</td><td>80.00</td><td>0.00</td><td>15.00</td><td>0.00</td><td>不动作</td><td>5</td><td>0</td><td>1800</td><td>静止结束</td><td>静止 1.8 s</td></tr><tr><td><input type="checkbox"></td><td>5</td><td>28.42</td><td>13.10</td><td>78.75</td><td>0.00</td><td>15.00</td><td>0.00</td><td>不动作</td><td>5</td><td>0</td><td>2000</td><td>运动点</td><td></td></tr><tr><td><input type="checkbox"></td><td>6</td><td>36.90</td><td>16.02</td><td>77.30</td><td>0.00</td><td>15.00</td><td>0.00</td><td>张开</td><td>5</td><td>0</td><td>2200</td><td>静止开始</td><td>放下</td></tr></tbody></table></div><div class="button-row" style="margin-top:14px;"><button class="btn success" data-demo-action="点位事务保存成功">保存程序</button><button class="btn primary" data-demo-action="正在运动到第 2 点">运动到选中点</button><button class="btn ghost" data-demo-action="已覆盖第 2 点">覆盖选中点</button></div></article>
-        <article class="grid two"><div class="point-editor"><div class="panel-header"><h2>编辑示教</h2><span class="muted small">机械臂使能，速度不超过 5</span></div><div class="field-grid three"><label>J1<input value="20.00"></label><label>J2<input value="10.00"></label><label>J3<input value="80.00"></label><label>J4<input value="0.00"></label><label>J5<input value="15.00"></label><label>J6<input value="0.00"></label><label>J7<select><option>闭合</option><option>张开</option><option>不动作</option></select></label><label>速度<input value="10"></label></div><div class="button-row"><button class="btn primary" data-demo-action="已确认编辑示教运动">确认运动</button><button class="btn success" data-demo-action="当前位置已记录">记录</button></div></div><div class="point-editor"><div class="panel-header"><h2>拖动示教</h2><span class="muted small">机械臂失能</span></div><div class="notice warning">机械臂已失能，请扶住机械臂。</div><div class="grid three"><div class="metric"><small>录制已用时间</small><strong>1800 ms</strong></div><div class="metric"><small>已录制点数</small><strong>4</strong></div><div class="metric"><small>默认速度</small><strong>5</strong></div></div><div class="button-row"><button class="btn success" data-demo-action="已开始连续录制">开始录制</button><button class="btn ghost" data-demo-action="已记录一个手动点">记录一个点</button></div></div></article>
-      </section>
-      <section class="panel"><div class="panel-header"><h2>J7 手爪动作编辑</h2><span class="muted small">不动作 / 张开 / 闭合 / 开度 0～100%</span></div><div class="field-grid three"><label>动作<select><option>开度</option><option>不动作</option><option>张开</option><option>闭合</option></select></label><label>开度（%）<input value="50" type="number" min="0" max="100"></label><label>执行时机<select><option>到达点位后</option><option>仅记录不执行</option></select></label></div></section>
-    </main>
-  </div>
-  <script src="../assets/common.js"></script>
+<body data-page="Teach" data-variant="1">
+  <div id="app"></div>
+  <noscript>请启用 JavaScript，以查看交互式页面预览。</noscript>
 </body>
 </html>

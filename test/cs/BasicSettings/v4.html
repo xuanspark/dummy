@@ -1,23 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" class="theme-cyan">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>基础设置 · 安全状态监控</title>
-  <link rel="stylesheet" href="../assets/common.css">
+  <meta name="color-scheme" content="light">
+  <title>基础信息配置 · 方案 04 · T3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assets/themes/v4.css">
+  <script src="../assets/ui.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="../assets/app.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a class="active" href="v4.html">基础设置</a><a href="../MotionControl/v4.html">运动控制</a><a href="../Teach/v4.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>安全状态正常</div></header>
-    <div class="page-head"><div><p class="eyebrow">01 / 基础设置</p><h1>安全状态监控</h1><p>进入示教和回放前，先用状态卡确认所有前置条件。</p></div><span class="variant-chip">版本 4 · 工业仪表盘</span></div>
-
-    <main class="grid">
-      <section class="kpi-strip"><div class="metric panel"><small>ENABLED</small><strong>0</strong></div><div class="metric panel"><small>STATE</small><strong>NORMAL</strong></div><div class="metric panel"><small>ACTIVE</small><strong>0</strong></div><div class="metric panel"><small>QUEUE</small><strong>0</strong></div><div class="metric panel"><small>HOMED</small><strong style="color:var(--success);">1</strong></div></section>
-      <section class="grid two"><article class="panel"><div class="panel-header"><h2>进入示教检查</h2><span class="status-pill">允许进入</span></div><div class="checklist"><label><input type="checkbox" checked> 整机失能</label><label><input type="checkbox" checked> 状态 NORMAL</label><label><input type="checkbox" checked> 没有活动任务</label><label><input type="checkbox" checked> 没有排队命令</label></div><div class="notice warning" style="margin-top:12px;">编辑示教进入后会自动执行 !START → !HOME；拖动示教不发送命令。</div></article><article class="panel"><div class="panel-header"><h2>断开与退出规则</h2><span class="status-pill">已启用</span></div><div class="setting-line"><strong>串口断开</strong><span>停止录制和回放</span></div><div class="setting-line"><strong>结束拖动示教</strong><span>保持机械臂失能</span></div><div class="setting-line"><strong>结束编辑示教</strong><span>保持当前位置并取消限速</span></div><div class="setting-line"><strong>回放完成或失败</strong><span>恢复原命令模式</span></div></article></section>
-      <section class="panel"><div class="panel-header"><h2>示教参数监控</h2><span class="muted small">单位：毫秒 / 度 / 速度百分比</span></div><div class="grid four"><div class="metric"><small>编辑限速</small><strong>5</strong></div><div class="metric"><small>拖动默认速度</small><strong>5</strong></div><div class="metric"><small>录制间隔</small><strong>200</strong></div><div class="metric"><small>静止阈值</small><strong>0.5</strong></div></div></section>
-      <section class="panel"><div class="panel-header"><h2>命令模式</h2><span class="muted small">回放前切换，结束后恢复</span></div><div class="field-grid three"><label>当前模式<input value="1" readonly></label><label>回放目标模式<input value="1" readonly></label><label>模拟模式<select><option>关闭</option><option>打开</option></select></label></div><div class="button-row" style="margin-top:14px;"><button class="btn primary" data-demo-action="配置已保存">保存仪表盘设置</button><button class="btn danger" data-demo-action="安全确认已打开">打开安全确认</button></div></section>
-    </main>
-  </div>
-  <script src="../assets/common.js"></script>
+<body data-page="BasicSettings" data-variant="4">
+  <div id="app"></div>
+  <noscript>请启用 JavaScript，以查看交互式页面预览。</noscript>
 </body>
 </html>

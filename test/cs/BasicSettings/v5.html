@@ -1,23 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" class="theme-purple">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>基础设置 · 示教准备向导</title>
-  <link rel="stylesheet" href="../assets/common.css">
+  <meta name="color-scheme" content="light">
+  <title>基础信息配置 · 方案 05 · T3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assets/themes/v5.css">
+  <script src="../assets/ui.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="../assets/app.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a class="active" href="v5.html">基础设置</a><a href="../MotionControl/v5.html">运动控制</a><a href="../Teach/v5.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>准备进入示教</div></header>
-    <div class="page-head"><div><p class="eyebrow">01 / 基础设置</p><h1>示教准备向导</h1><p>完成四步检查后，才能安全进入编辑示教、拖动示教或回放。</p></div><span class="variant-chip">版本 5 · 向导流程</span></div>
-
-    <main class="hero-grid">
-      <section class="panel hero-panel"><div><p class="eyebrow">步骤 1 / 4</p><h2>连接与状态</h2><p class="muted">确认控制器在线，并读取 ENABLED、STATE、ACTIVE、QUEUE。</p></div><div class="grid two"><div class="metric"><small>串口</small><strong>COM3</strong></div><div class="metric"><small>状态</small><strong>NORMAL</strong></div><div class="metric"><small>使能</small><strong>0</strong></div><div class="metric"><small>队列</small><strong>0</strong></div></div><button class="btn primary" data-demo-action="设备状态读取完成">重新读取状态</button></section>
-      <section class="panel"><div class="panel-header"><h2>配置进度</h2><span class="screen-number">01</span></div><div class="progress-track"><span style="width:25%;"></span></div><div class="timeline" style="margin-top:16px;"><div class="timeline-item current"><strong>01</strong><span>连接与状态</span><span>完成</span></div><div class="timeline-item"><strong>02</strong><span>示教默认参数</span><span>待确认</span></div><div class="timeline-item"><strong>03</strong><span>六轴限位</span><span>待确认</span></div><div class="timeline-item"><strong>04</strong><span>安全规则</span><span>待确认</span></div></div></section>
-      <section class="panel" style="grid-column:1 / -1;"><div class="panel-header"><h2>默认参数确认</h2><span class="muted small">后续可在设置页修改</span></div><div class="field-grid four"><label>编辑限速<input value="5"></label><label>拖动速度<input value="5"></label><label>录制间隔（ms）<input value="200"></label><label>静止阈值（°）<input value="0.5"></label></div></section>
-      <section class="panel" style="grid-column:1 / -1;"><div class="panel-header"><h2>安全确认</h2><span class="muted small">所有项目通过后允许进入</span></div><div class="checklist"><label><input type="checkbox" checked> 我已确认机械臂处于失能状态</label><label><input type="checkbox" checked> 我已确认现场没有障碍物</label><label><input type="checkbox"> 我已确认关节限位和手爪标定状态</label></div><div class="button-row" style="margin-top:14px;"><button class="btn success" data-demo-action="基础配置完成，可以进入示教">完成准备</button><button class="btn ghost" data-demo-action="状态已刷新">刷新状态</button></div></section>
-    </main>
-  </div>
-  <script src="../assets/common.js"></script>
+<body data-page="BasicSettings" data-variant="5">
+  <div id="app"></div>
+  <noscript>请启用 JavaScript，以查看交互式页面预览。</noscript>
 </body>
 </html>

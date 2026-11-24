@@ -1,0 +1,47 @@
+/* 澄白：侧栏导航、卡片化操作与紫色视觉重点。 */
+.panel, .motion-scene, .device-panel, .teach-monitor {
+  box-shadow: 0 4px 20px #24213c03;
+}
+
+.overview-panel {
+  background: linear-gradient(115deg, #f1edff, #faf9ff);
+  min-height: 240px;
+  padding: 30px;
+}
+
+.motion-scene .robot {
+  min-height: 275px;
+}
+
+.joint-control {
+  background: linear-gradient(145deg, #faf9ff, #fff);
+}
+
+.playback-panel {
+  background: linear-gradient(130deg, #f0edfc, #faf9ff);
+}
+
+.teach-layout {
+  grid-template-columns: 210px minmax(0, 1.1fr) minmax(310px, 1fr);
+}
+
+@media (max-width: 1250px) {
+  .settings-layout {
+    grid-template-columns: 1fr 1fr 270px;
+  }
+
+  .overview-emblem {
+    width: 90px;
+    height: 90px;
+  }
+
+  .teach-layout {
+    grid-template-columns: 180px minmax(0, 1fr) 290px;
+    gap: 14px;
+  }
+
+  .motion-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 230px;
+    gap: 14px;
+  }
+}

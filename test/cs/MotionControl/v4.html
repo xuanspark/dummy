@@ -1,21 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" class="theme-cyan">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>运动控制 · 点位与命令</title>
-  <link rel="stylesheet" href="../assets/common.css">
+  <meta name="color-scheme" content="light">
+  <title>运动控制 · 方案 04 · T3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assets/themes/v4.css">
+  <script src="../assets/ui.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="../assets/app.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a href="../BasicSettings/v4.html">基础设置</a><a class="active" href="v4.html">运动控制</a><a href="../Teach/v4.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>点位检查</div></header>
-    <div class="page-head"><div><p class="eyebrow">02 / 运动控制</p><h1>点位与命令</h1><p>运动控制页直接查看当前点位，并执行编辑示教和回放相关动作。</p></div><span class="variant-chip">版本 4 · 点位工作台</span></div>
-
-    <main class="grid">
-      <section class="panel"><div class="panel-header"><h2>当前点位</h2><div class="button-row"><button class="btn ghost" data-demo-action="已运动到当前点">运动到当前点</button><button class="btn success" data-demo-action="当前位置已记录">记录当前点</button></div></div><div class="table-scroll"><table class="point-table"><thead><tr><th>序号</th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th><th>J6</th><th>J7</th><th>速度</th><th>停留</th><th>时间</th><th>类型</th></tr></thead><tbody><tr data-select-row><td>1</td><td>0.00</td><td>0.00</td><td>90.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>张开</td><td>20</td><td>0</td><td>0</td><td>编辑记录</td></tr><tr class="current" data-select-row><td>2</td><td>20.00</td><td>10.00</td><td>80.00</td><td>0.00</td><td>15.00</td><td>0.00</td><td>闭合</td><td>10</td><td>500</td><td>4300</td><td>编辑记录</td></tr><tr data-select-row><td>3</td><td>20.00</td><td>10.00</td><td>80.00</td><td>0.00</td><td>15.00</td><td>0.00</td><td>不动作</td><td>5</td><td>0</td><td>0</td><td>静止开始</td></tr><tr data-select-row><td>4</td><td>20.00</td><td>10.00</td><td>80.00</td><td>0.00</td><td>15.00</td><td>0.00</td><td>不动作</td><td>5</td><td>0</td><td>1800</td><td>静止结束</td></tr></tbody></table></div></section>
-      <section class="grid three"><article class="panel"><div class="panel-header"><h2>输入坐标</h2><span class="muted small">编辑限速 5</span></div><div class="field-grid two"><label>J1<input value="20.00"></label><label>J2<input value="10.00"></label><label>J3<input value="80.00"></label><label>J4<input value="0.00"></label><label>J5<input value="15.00"></label><label>J6<input value="0.00"></label></div><button class="btn primary" style="margin-top:12px;" data-demo-action="已确认坐标运动">确认运动</button></article><article class="panel"><div class="panel-header"><h2>手爪动作</h2><span class="muted small">J7</span></div><select><option>不动作</option><option>张开</option><option>闭合</option><option>开度 50%</option></select><div class="button-row" style="margin-top:12px;"><button class="btn ghost" data-demo-action="已执行手爪动作">执行手爪动作</button></div></article><article class="panel"><div class="panel-header"><h2>安全动作</h2><span class="muted small">实时控制</span></div><div class="action-grid"><button class="btn success" data-demo-action="机械臂已启动">启动</button><button class="btn warning" data-demo-action="机械臂已暂停">暂停</button><button class="btn danger" data-demo-action="已执行急停">急停</button><button class="btn ghost" data-demo-action="已执行 HOME">HOME</button></div></article></section>
-    </main>
-  </div>
-  <script src="../assets/common.js"></script>
+<body data-page="MotionControl" data-variant="4">
+  <div id="app"></div>
+  <noscript>请启用 JavaScript，以查看交互式页面预览。</noscript>
 </body>
 </html>

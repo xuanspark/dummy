@@ -1,22 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" class="theme-orange">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>示教 · 三栏完整工作台</title>
-  <link rel="stylesheet" href="../assets/common.css">
+  <meta name="color-scheme" content="light">
+  <title>示教控制 · 方案 03 · T3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assets/themes/v3.css">
+  <script src="../assets/ui.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="../assets/app.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar"><div class="brand">机械臂示教工作台</div><nav class="nav"><a href="../BasicSettings/v3.html">基础设置</a><a href="../MotionControl/v3.html">运动控制</a><a class="active" href="v3.html">示教</a></nav><div class="spacer"></div><div class="status"><span class="status-dot"></span>编辑示教</div></header>
-    <div class="page-head"><div><p class="eyebrow">03 / 示教</p><h1>三栏完整工作台</h1><p>左侧管理程序，中间编辑同一张点位表，右侧执行示教和回放控制。</p></div><span class="variant-chip">版本 3 · 三栏工作台</span></div>
-
-    <main class="grid" style="grid-template-columns:220px minmax(0,1fr) 290px;align-items:start;">
-      <aside class="panel program-list"><div class="panel-header"><h2>程序</h2><button class="btn primary" data-demo-action="已新建程序">新建</button></div><div class="program-item active"><strong>抓取并放置</strong><small>6 点 · 2026-11-24 09:10</small></div><div class="program-item"><strong>回零演示</strong><small>3 点 · 昨天</small></div><div class="program-item"><strong>手爪测试</strong><small>4 点 · 11-22</small></div><label>名称<input value="抓取并放置"></label><label>备注<textarea>编辑和拖动示教点位混合。</textarea></label><button class="btn success" data-demo-action="程序已保存">保存程序</button></aside>
-      <section class="panel"><div class="panel-header"><div><h2>点位表</h2><span class="muted small">第 2 点 · 编辑记录</span></div><div class="toolbar"><button class="btn ghost" data-demo-action="已在上方插入">上方插入</button><button class="btn ghost" data-demo-action="已复制点位">复制</button><button class="btn danger" data-demo-action="已删除点位">删除</button></div></div><div class="table-scroll"><table class="point-table"><thead><tr><th>序号</th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th><th>J6</th><th>J7</th><th>速度</th><th>停留</th><th>时间</th><th>类型</th><th>备注</th></tr></thead><tbody><tr><td>1</td><td>0.00</td><td>0.00</td><td>90.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>张开</td><td>20</td><td>0</td><td>0</td><td>编辑记录</td><td>HOME</td></tr><tr class="current"><td>2</td><td><input value="20.00"></td><td><input value="10.00"></td><td><input value="80.00"></td><td><input value="0.00"></td><td><input value="15.00"></td><td><input value="0.00"></td><td><select><option>闭合</option><option>张开</option><option>不动作</option></select></td><td><input value="10"></td><td><input value="500"></td><td>4300</td><td>编辑记录</td><td><input value="夹取"></td></tr><tr><td>3</td><td>20.00</td><td>10.00</td><td>80.00</td><td>0.00</td><td>15.00</td><td>0.00</td><td>不动作</td><td>5</td><td>0</td><td>0</td><td>静止开始</td><td></td></tr><tr><td>4</td><td>20.00</td><td>10.00</td><td>80.00</td><td>0.00</td><td>15.00</td><td>0.00</td><td>不动作</td><td>5</td><td>0</td><td>1800</td><td>静止结束</td><td>静止 1.8 s</td></tr><tr><td>5</td><td>28.42</td><td>13.10</td><td>78.75</td><td>0.00</td><td>15.00</td><td>0.00</td><td>不动作</td><td>5</td><td>0</td><td>2000</td><td>运动点</td><td></td></tr><tr><td>6</td><td>36.90</td><td>16.02</td><td>77.30</td><td>0.00</td><td>15.00</td><td>0.00</td><td>张开</td><td>5</td><td>0</td><td>2200</td><td>静止开始</td><td>放下</td></tr></tbody></table></div><div class="button-row" style="margin-top:12px;"><button class="btn success" data-demo-action="点位已保存">保存</button><button class="btn ghost" data-demo-action="全部点位速度已更新">全部改速度</button></div></section>
-      <aside class="control-stack sticky-panel"><section class="panel"><div class="panel-header"><h2>编辑示教</h2><span class="status-pill warning">未开始</span></div><div class="notice warning">编辑示教会执行 !START → !HOME，并限制运动速度不超过 5。</div><div class="field-grid two" style="margin-top:12px;"><label>编辑限速<input value="5"></label><label>累计用时<input value="4300 ms" readonly></label></div><div class="button-row" style="margin-top:12px;"><button class="btn primary" data-demo-action="已开始编辑示教">开始</button><button class="btn success" data-demo-action="已确认运动">确认运动</button><button class="btn ghost" data-demo-action="已记录当前点">记录</button><button class="btn danger" data-demo-action="已结束编辑示教">结束</button></div></section><section class="panel"><div class="panel-header"><h2>拖动示教</h2><span class="status-pill warning">失能</span></div><p class="muted">机械臂已失能，请扶住机械臂。</p><div class="grid two"><div class="metric"><small>录制间隔</small><strong>200 ms</strong></div><div class="metric"><small>点数</small><strong>6</strong></div></div><button class="btn success" style="margin-top:12px;" data-demo-action="拖动录制已开始">开始录制</button></section><section class="panel"><div class="panel-header"><h2>回放</h2><span class="muted small">命令模式 1</span></div><div class="field-grid two"><label>起始序号<input value="2"></label><label>循环次数<input value="1"></label></div><div class="button-row" style="margin-top:12px;"><button class="btn success" data-demo-action="回放已开始">开始</button><button class="btn warning" data-demo-action="回放已暂停">暂停</button><button class="btn danger" data-demo-action="回放已结束">结束</button></div></section></aside>
-    </main>
-  </div>
-  <script src="../assets/common.js"></script>
+<body data-page="Teach" data-variant="3">
+  <div id="app"></div>
+  <noscript>请启用 JavaScript，以查看交互式页面预览。</noscript>
 </body>
 </html>

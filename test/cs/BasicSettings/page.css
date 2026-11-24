@@ -1,0 +1,264 @@
+.settings-layout {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 300px;
+  grid-template-areas: "overview overview device" "queries queries device" "limit pid lighting" "maintenance maintenance lighting";
+}
+
+.overview-panel {
+  grid-area: overview;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+
+.overview-panel h2 {
+  font-size: 26px;
+  line-height: 1.5;
+  margin: 12px 0;
+  letter-spacing: -1px;
+}
+
+.overview-panel h2 > span {
+  font-weight: 400;
+}
+
+.overview-panel p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.overview-badges {
+  display: flex;
+  gap: 18px;
+  margin-top: 24px;
+  font-size: 11px;
+}
+
+.overview-badges span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.overview-badges .icon {
+  width: 15px;
+  color: var(--accent);
+}
+
+.overview-emblem {
+  margin-left: auto;
+  width: 126px;
+  height: 126px;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 18px var(--accent-faint), 0 0 0 38px var(--accent-faint);
+  transform: rotate(-8deg);
+}
+
+.overview-emblem .icon {
+  width: 68px;
+  height: 68px;
+  stroke-width: 1;
+}
+
+.overview-numbers {
+  display: none;
+}
+
+.queries-panel {
+  grid-area: queries;
+}
+
+.query-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.limit-panel {
+  grid-area: limit;
+}
+
+.query-node {
+  justify-content: flex-end;
+  padding-top: 16px;
+}
+
+.query-node select {
+  height: 32px;
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.pid-panel {
+  grid-area: pid;
+}
+
+.lighting-panel {
+  grid-area: lighting;
+}
+
+.maintenance-panel {
+  grid-area: maintenance;
+}
+
+.parameter-top,
+.maintenance-controls,
+.current-controls,
+.rgb-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.parameter-top {
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+
+.parameter-top select {
+  max-width: 130px;
+}
+
+.inline-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.light-preview {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0 24px;
+}
+
+.light-preview b {
+  font-size: 13px;
+}
+
+.light-preview p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rgb-swatch {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 32% 25%, white, var(--light) 60%, #36466d);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--light) 40%, transparent), inset 0 0 0 1px #ffffff55;
+}
+
+.rgb-controls {
+  margin-top: 18px;
+  margin-bottom: 12px;
+  gap: 6px;
+}
+
+.rgb-controls select {
+  width: 100%;
+  min-width: 0;
+}
+
+.maintenance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.maintenance-controls,
+.current-controls {
+  margin: 16px 0 0;
+  flex-wrap: wrap;
+}
+
+.current-controls .field {
+  flex: 1;
+}
+
+.device-panel {
+  grid-area: device;
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.device-panel .scene {
+  border: 0;
+  border-radius: 0;
+}
+
+.device-details {
+  padding: 0 22px 20px;
+}
+
+.device-details > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.device-details span {
+  color: var(--muted);
+}
+
+.section-index {
+  display: none;
+  grid-area: index;
+}
+
+.section-index > p {
+  font-size: 10px;
+  color: var(--muted);
+  padding: 12px;
+}
+
+.section-index a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 12px;
+  font-size: 12px;
+}
+
+.section-index a:first-of-type {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: var(--button-radius);
+}
+
+.section-index a span {
+  font: 11px Consolas, monospace;
+  opacity: .5;
+}
+
+.section-index a .icon {
+  margin-left: auto;
+  width: 13px;
+}
+
+.index-note {
+  padding: 30px 12px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+}
