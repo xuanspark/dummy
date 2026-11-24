@@ -13,7 +13,7 @@ from rclpy.node import Node
 
 from robot_core.models import Point, validate_program
 from robot_interfaces.action import ExecuteProgram
-from robot_interfaces.msg import RobotStatus
+from robot_interfaces.msg import RobotStatus, TaskStatus
 from robot_interfaces.srv import ControlTask, SetTeachMode
 from robot_nodes.common import await_future, point_to_message
 
@@ -31,8 +31,9 @@ class RosRuntime(Node):
         self.lock = threading.RLock()
         self.latest = {}
         self.last_status = 0.0
+        self.last_task_status = 0.0
         self.active_id = None
-        self.handle = None
+        self.program_handle = None
         self.result_future = None
         self.sent_at = 0.0
         self.faulted = False
@@ -41,6 +42,7 @@ class RosRuntime(Node):
         self.control_client = self.create_client(ControlTask, "/task/control", callback_group=self.group)
         self.teach_client = self.create_client(SetTeachMode, "/robot/set_teach_mode", callback_group=self.group)
         self.create_subscription(RobotStatus, "/robot/status", self.receive_status, 10, callback_group=self.group)
+        self.create_subscription(TaskStatus, "/task/status", self.receive_task_status, 10, callback_group=self.group)
         self.create_timer(0.5, self.watchdog, callback_group=self.group)
         self.mode = "ros2_embedded" if embedded else "ros2"
         self.embedded_nodes = []
@@ -51,11 +53,11 @@ class RosRuntime(Node):
                 DriverNode(context=self.owned_context),
                 TaskManagerNode(context=self.owned_context),
             ]
-        self.executor = MultiThreadedExecutor(num_threads=8, context=self.owned_context)
-        self.executor.add_node(self)
+        self.ros_executor = MultiThreadedExecutor(num_threads=8, context=self.owned_context)
+        self.ros_executor.add_node(self)
         for node in self.embedded_nodes:
-            self.executor.add_node(node)
-        self.thread = threading.Thread(target=self.executor.spin, daemon=True, name="ros-gateway")
+            self.ros_executor.add_node(node)
+        self.thread = threading.Thread(target=self.ros_executor.spin, daemon=True, name="ros-gateway")
         self.thread.start()
 
     def receive_status(self, message):
@@ -83,6 +85,11 @@ class RosRuntime(Node):
                 "status_age_ms": int(age * 1000) if self.last_status else None,
                 "requires_review": self.faulted,
             }
+
+    def receive_task_status(self, message):
+        with self.lock:
+            if message.task_id == self.active_id:
+                self.last_task_status = time.monotonic()
 
     def set_teach(self, enabled):
         with self.lock:
@@ -116,6 +123,7 @@ class RosRuntime(Node):
             task_id = self.store.create_task(snapshot, self.mode)
             self.active_id = task_id
             self.sent_at = time.monotonic()
+            self.last_task_status = self.sent_at
             request = ExecuteProgram.Goal(
                 task_id=task_id, points=[point_to_message(point) for point in points], **options,
             )
@@ -147,7 +155,7 @@ class RosRuntime(Node):
             with self.lock:
                 if self.faulted or task_id != self.active_id:
                     handle.cancel_goal_async()
-                self.handle = handle
+                self.program_handle = handle
                 self.result_future = handle.get_result_async()
                 self.result_future.add_done_callback(lambda result: self.completed(task_id, result))
         except Exception as exc:
@@ -178,14 +186,14 @@ class RosRuntime(Node):
             })
             if self.active_id == task_id:
                 self.active_id = None
-                self.handle = None
+                self.program_handle = None
                 self.result_future = None
 
     def control(self, task_id, command):
         with self.lock:
-            if task_id != self.active_id or self.handle is None:
+            if task_id != self.active_id or self.program_handle is None:
                 raise ValueError("任务尚未被调度节点接收或已经结束")
-            handle = self.handle
+            handle = self.program_handle
         if command == "cancel":
             response = await_future(handle.cancel_goal_async())
             accepted = bool(response.goals_canceling)
@@ -202,18 +210,19 @@ class RosRuntime(Node):
             if not self.active_id or self.faulted:
                 return
             lost_status = time.monotonic() - self.last_status > 2
-            lost_acceptance = self.handle is None and time.monotonic() - self.sent_at > 5
-            if lost_status or lost_acceptance:
+            lost_acceptance = self.program_handle is None and time.monotonic() - self.sent_at > 5
+            lost_scheduler = self.program_handle is not None and time.monotonic() - self.last_task_status > 3
+            if lost_status or lost_acceptance or lost_scheduler:
                 self.faulted = True
                 self.store.event(self.active_id, {
                     "state": "interrupted", "message": "ROS 2 状态或接收应答超时，执行结果待核对",
                 })
-                if self.handle:
-                    self.handle.cancel_goal_async()
+                if self.program_handle:
+                    self.program_handle.cancel_goal_async()
 
     def close(self):
         with self.lock:
-            handle = self.handle
+            handle = self.program_handle
             result = self.result_future
         if handle:
             try:
@@ -224,7 +233,7 @@ class RosRuntime(Node):
                 pass
         for node in self.embedded_nodes:
             node.prepare_shutdown()
-        self.executor.shutdown(timeout_sec=10)
+        self.ros_executor.shutdown(timeout_sec=10)
         self.thread.join(timeout=5)
         for node in self.embedded_nodes:
             node.destroy_node()

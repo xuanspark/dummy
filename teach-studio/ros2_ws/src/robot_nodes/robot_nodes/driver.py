@@ -64,21 +64,24 @@ class DriverNode(Node):
         result = ExecuteStep.Result()
         try:
             self.robot.execute(point_from_message(goal_handle.request.point), goal_handle.request.speed_scale, control)
-            if goal_handle.is_cancel_requested:
-                goal_handle.canceled()
-                result.message = "单点动作已取消"
-            else:
-                goal_handle.succeed()
-                result.success = True
-                result.message = "模拟单点动作完成"
+            with self.lock:
+                if goal_handle.is_cancel_requested:
+                    goal_handle.canceled()
+                    result.message = "单点动作已取消"
+                else:
+                    goal_handle.succeed()
+                    result.success = True
+                    result.message = "模拟单点动作完成"
         except RunInterrupted:
-            if goal_handle.is_cancel_requested:
-                goal_handle.canceled()
-            else:
-                goal_handle.abort()
+            with self.lock:
+                if goal_handle.is_cancel_requested:
+                    goal_handle.canceled()
+                else:
+                    goal_handle.abort()
             result.message = "单点动作已终止"
         except Exception as exc:
-            goal_handle.abort()
+            with self.lock:
+                goal_handle.abort()
             result.message = str(exc)
         finally:
             with self.lock:

@@ -70,6 +70,7 @@ class TaskManagerNode(Node):
         self.goal_handle = None
         self.control = None
         self.active_id = None
+        self.last_event = {"task_id": "", "state": "idle", "message": "调度节点已就绪"}
         self.group = ReentrantCallbackGroup()
         self.publisher = self.create_publisher(TaskStatus, "/task/status", 10)
         self.step_client = ActionClient(self, ExecuteStep, "/robot/execute_step", callback_group=self.group)
@@ -82,6 +83,7 @@ class TaskManagerNode(Node):
         self.create_service(ControlTask, "/task/control", self.control_task, callback_group=self.group)
         self.create_service(SetTeachMode, "/robot/set_teach_mode", self.set_teach, callback_group=self.group)
         self.create_timer(0.02, self.observe_cancel, callback_group=self.group)
+        self.create_timer(0.5, self.publish_heartbeat, callback_group=self.group)
 
     def accept(self, request):
         try:
@@ -105,6 +107,7 @@ class TaskManagerNode(Node):
             control = self.control
 
         def emit(event):
+            self.last_event = {"task_id": handle.request.task_id, **event}
             self.publisher.publish(TaskStatus(
                 stamp=self.get_clock().now().to_msg(), task_id=handle.request.task_id, **event,
             ))
@@ -123,6 +126,11 @@ class TaskManagerNode(Node):
                 handle.succeed()
             else:
                 handle.abort()
+            self.last_event = {
+                **self.last_event, "state": state,
+                "completed_points": completed, "message": message,
+            }
+            self.publish_heartbeat()
             return ExecuteProgram.Result(state=state, completed_points=completed, message=message)
         finally:
             with self.lock:
@@ -130,6 +138,9 @@ class TaskManagerNode(Node):
                 self.goal_handle = None
                 self.control = None
                 self.active_id = None
+
+    def publish_heartbeat(self):
+        self.publisher.publish(TaskStatus(stamp=self.get_clock().now().to_msg(), **self.last_event))
 
     def observe_cancel(self):
         with self.lock:

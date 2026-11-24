@@ -1,1 +1,29 @@
-.page-placeholder { padding: 24px; }
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.limit-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.limit-item {
+  display: grid;
+  gap: 14px;
+  background: #f7f9fb;
+  border: 1px solid #e7edf3;
+  border-radius: 7px;
+  padding: 17px 12px;
+}
+
+.limit-item span {
+  font-size: 12px;
+  color: #728497;
+}

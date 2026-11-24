@@ -2,9 +2,11 @@
 
 import asyncio
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.settings import router as settings_router
 from app.api.motion import router as motion_router
@@ -76,6 +78,9 @@ def create_app(settings=None):
         except WebSocketDisconnect:
             pass
 
+    frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    if frontend_dist.is_dir():
+        application.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
     return application
 
 

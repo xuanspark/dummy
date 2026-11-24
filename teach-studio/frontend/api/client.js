@@ -8,7 +8,9 @@ export async function request(path, method = 'GET', body) {
   const result = await response.json()
   if (!response.ok) {
     const detail = typeof result.detail === 'string' ? result.detail : '参数不符合要求，请检查输入值和范围'
-    throw new Error(detail)
+    const error = new Error(detail)
+    error.status = response.status
+    throw error
   }
   return result
 }

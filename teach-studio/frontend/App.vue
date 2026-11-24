@@ -30,6 +30,7 @@
         <div v-if="state.error" class="alert error" role="alert">{{ state.error }}</div>
         <div v-if="state.notice" class="alert notice" role="status">{{ state.notice }}</div>
         <div v-if="state.status.simulation" class="simulation-note">当前连接软件模拟设备，运动结果不代表真实机械臂性能。</div>
+        <div v-if="state.health.runtime === 'local_simulation'" class="simulation-note">页面验收夹具：本会话未启动 ROS 2 节点，不能作为 ROS 2 联调结果。</div>
         <KeepAlive>
           <BasicSettings v-if="state.page === 'settings'" />
           <MotionControl v-else-if="state.page === 'motion'" />

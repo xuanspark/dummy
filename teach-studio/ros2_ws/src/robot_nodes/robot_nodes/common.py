@@ -3,7 +3,7 @@
 import threading
 
 import rclpy
-from rclpy.executors import MultiThreadedExecutor
+from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
 
 from robot_core.models import Point
 from robot_interfaces.msg import TeachPoint
@@ -39,7 +39,7 @@ def spin_node(node_type, args=None):
     executor.add_node(node)
     try:
         executor.spin()
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.prepare_shutdown()

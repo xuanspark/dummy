@@ -32,8 +32,17 @@ export async function refresh() {
     const [status, health] = await Promise.all([request('/status'), request('/health')])
     state.status = status
     state.health = health
+    if (state.error.startsWith('连接失败：')) state.error = ''
     const taskId = status.active_task_id || state.task?.id
-    if (taskId) state.task = await request(`/tasks/${taskId}`)
+    if (taskId) {
+      try {
+        state.task = await request(`/tasks/${taskId}`)
+      } catch (error) {
+        if (error.status !== 404) throw error
+        state.task = null
+        state.notice = '当前数据库中没有该任务记录，已清除页面中的旧任务状态'
+      }
+    }
   } catch (error) {
     state.status = { ...state.status, connected: false }
     state.error = `连接失败：${error.message}`
