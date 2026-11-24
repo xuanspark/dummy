@@ -36,9 +36,9 @@ window.UI = (() => {
   const names = ['底座旋转', '肩部俯仰', '肘部运动', '腕部旋转', '腕部俯仰', '末端旋转']
   const styles = [
     { name: '澄白', english: 'CLARITY', detail: '参考图布局', color: '#6b5bd2' },
-    { name: '深空', english: 'ORBIT', detail: '左右操作分区', color: '#66d9c8' },
-    { name: '素纸', english: 'ATELIER', detail: '成组卡片操作', color: '#ad592f' },
-    { name: '极光', english: 'AURORA', detail: '右侧辅助控制', color: '#2872c4' },
+    { name: '深空', english: 'ORBIT', detail: '参数分区与顶部程序栏', color: '#66d9c8' },
+    { name: '素纸', english: 'ATELIER', detail: '连续参数带与底部手爪条', color: '#ad592f' },
+    { name: '极光', english: 'AURORA', detail: '手爪前置与右侧程序栏', color: '#2872c4' },
     { name: '钛灰', english: 'STUDIO', detail: '紧凑工具工作台', color: '#456586' },
   ]
   const robot = () => `

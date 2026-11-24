@@ -35,7 +35,7 @@
   const versions = U.styles.map((item, index) => `<a href="v${index + 1}.html" class="${index + 1 === variant ? 'active' : ''}"><small>0${index + 1}</small>${item.name}</a>`).join('')
   document.querySelector('#app').innerHTML = `
     <div class="workbench">
-    <div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><div>${versions}</div><span>v2.2.0 · ${page === 'Teach' ? '941 × 535' : '883 × 831'}</span></div>
+    <div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><div>${versions}</div><span>v2.2.1 · ${page === 'Teach' ? '941 × 535' : '883 × 831'}</span></div>
     <header class="app-header"><a class="brand" href="../index.html"><span class="brand-mark">${U.icon('arm')}</span><b>T3</b><span>机械臂控制台</span></a><nav>${nav}</nav><span class="edition-chip">普通版 <i></i> 本地演示</span></header>
     <main>
       <div class="page-heading"><div><h1>${current.name}</h1><span>${current.subtitle}</span></div><span class="theme-label">${theme.name}<small>方案 0${variant}</small></span></div>
@@ -71,23 +71,12 @@
     if (playback) playback.textContent = state.playing ? state.paused ? '已暂停' : '运行中' : '待执行'
   }
   const arrange = () => {
-    if (page === 'MotionControl' && variant === 4) {
+    if (page === 'MotionControl' && (variant === 3 || variant === 4)) {
       const hand = document.createElement('section')
       hand.className = 'panel hand-panel'
       hand.innerHTML = U.heading('03', '手爪控制', 'J7')
       hand.append(document.querySelector('.hand-control-line'))
       document.querySelector('.motion-layout').append(hand)
-    }
-    if (page === 'Teach' && variant === 5) {
-      const library = document.querySelector('.program-library')
-      library.prepend(document.querySelector('.teach-toolbar'))
-    }
-    if (page === 'Teach' && variant === 3) {
-      document.querySelectorAll('.point-row').forEach((row) => {
-        row.querySelectorAll('td').forEach((cell, index) => {
-          if (index > 0 && index < 9) cell.dataset.label = index < 8 ? 'J' + index : '时间 / 秒'
-        })
-      })
     }
   }
   arrange()

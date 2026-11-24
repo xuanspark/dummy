@@ -1,4 +1,4 @@
-/* 极光：维护与手爪独立右栏，示教程序右置。 */
+/* 极光：手爪完整横条前置，程序右置，示教工具整行下置。 */
 :root {
   --accent: #2872c4;
   --accent-deep: #1d5594;
@@ -19,189 +19,72 @@
   background: #1d3751;
 }
 
-.settings-layout {
-  grid-template-columns: minmax(0, 1fr) 245px;
-  grid-template-rows: 1.2fr 1fr 1fr 1fr;
-  grid-template-areas: "query maintenance" "parameters maintenance" "limits rgb" "pid rgb";
-}
 
+.settings-layout {
+  grid-template-rows: 1fr 1fr auto auto auto 1fr;
+  grid-template-areas: "maintenance" "query" "parameters" "limits" "pid" "rgb";
+}
 .query-panel {
   grid-area: query;
 }
-
-.query-line {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) 80px;
-}
-
-.query-line > .field {
-  grid-column: 4;
-  grid-row: 1 / 3;
-  align-self: stretch;
-  justify-content: center;
-}
-
 .query-parameters {
   grid-area: parameters;
-  gap: 10px;
 }
-
-.query-group {
-  grid-template-columns: 1fr 1fr auto;
-  gap: 5px;
+.limit-panel {
+  grid-area: limits;
 }
-
-.query-group .group-label {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
+.pid-panel {
+  grid-area: pid;
 }
-
-.query-group:first-child, .query-group:last-child {
-  padding: 0;
-  border: 0;
-}
-
 .maintenance-panel {
   grid-area: maintenance;
 }
-
-.maintenance-line {
-  grid-template-columns: 1fr;
-  gap: 5px;
-}
-
-.maintenance-line > .command {
-  min-height: 28px;
-  padding: 4px 6px;
-  flex-direction: row;
-  justify-content: flex-start;
-}
-
-.maintenance-line .command > span:nth-child(2) {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.limit-panel {
-  grid-area: limits;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.pid-panel {
-  grid-area: pid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.parameter-panel .group-label {
-  grid-column: 1 / -2;
-}
-
-.parameter-panel .field > span {
-  white-space: normal;
-}
-
-.parameter-panel .button {
-  white-space: normal;
-  padding: 4px;
-}
-
 .rgb-panel {
   grid-area: rgb;
 }
-
-.rgb-panel .subtle {
-  display: none;
+.panel {
+  border-left: 3px solid var(--accent-line);
 }
-
-.lighting-line {
-  grid-template-columns: 1fr;
-  gap: 9px;
-}
-
-.custom-light {
-  grid-template-columns: 16px repeat(3, minmax(0, 1fr));
-}
-
-.custom-light > .button {
-  grid-column: 1 / -1;
-}
-
 .motion-layout {
-  grid-template-columns: minmax(0, 1fr) 190px;
-  grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: "actions actions" "joints hand";
+  grid-template-rows: auto auto minmax(0, 1fr);
 }
-
-.motion-actions {
-  grid-area: actions;
-}
-
-.joints-panel {
-  grid-area: joints;
-}
-
 .hand-panel {
-  grid-area: hand;
+  grid-row: 1;
 }
-
+.motion-actions {
+  grid-row: 2;
+}
+.joints-panel {
+  grid-row: 3;
+}
 .hand-control-line {
-  grid-template-columns: 1fr 1fr;
-  border: 0;
   margin: 0;
-  padding: 10px 0 0;
-  gap: 12px;
+  padding: 0;
+  border: 0;
 }
-
-.hand-buttons, .hand-label, .hand-control-line > input {
-  grid-column: 1 / -1;
-}
-
-.hand-label {
-  padding: 12px 0 0;
-}
-
-.joint-column-labels, .joint-row {
-  grid-template-columns: 105px minmax(0, 1fr) 70px 55px;
-  gap: 7px;
-}
-
-.joint-slider > span {
+.hand-panel .panel-heading {
   display: none;
 }
-
 .joint-id {
   border-radius: 50%;
 }
-
-.joint-footer small {
-  display: none;
-}
-
 .program-workspace {
   grid-template-columns: minmax(0, 1fr) 150px;
+  grid-row: 1;
 }
-
 .program-library {
   grid-column: 2;
   grid-row: 1;
   border-right: 0;
   border-left: 1px solid var(--line);
 }
-
 .program-editor {
   grid-column: 1;
   grid-row: 1;
 }
-
 .teach-layout {
   grid-template-rows: minmax(0, 1fr) 34px 27px;
 }
-
-.program-workspace {
-  grid-row: 1;
-}
-
 .teach-toolbar {
   grid-row: 2;
 }

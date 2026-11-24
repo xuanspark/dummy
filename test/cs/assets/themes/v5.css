@@ -1,4 +1,4 @@
-/* 钛灰：查询左置、运动操作下置、示教工具并入程序栏。 */
+/* 钛灰：设置优先，设备操作下置，程序索引在编辑区下方。 */
 :root {
   --accent: #456586;
   --accent-deep: #304c69;
@@ -24,180 +24,83 @@
   border-left: 2px solid var(--accent);
 }
 
-.settings-layout {
-  grid-template-columns: 230px minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto 1fr;
-  grid-template-areas: "query maintenance" "query limits" "parameters pid" "parameters rgb";
-}
 
+.settings-layout {
+  grid-template-rows: auto auto 1fr auto 1fr 1fr;
+  grid-template-areas: "limits" "pid" "query" "parameters" "maintenance" "rgb";
+}
 .query-panel {
   grid-area: query;
 }
-
-.query-panel .subtle {
-  display: none;
-}
-
-.query-line {
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-}
-
-.query-line > .field {
-  grid-column: 1 / -1;
-}
-
 .query-parameters {
   grid-area: parameters;
-  grid-template-columns: 1fr;
-  align-content: start;
-  gap: 14px;
 }
-
-.query-group {
-  grid-template-columns: 1fr 1fr auto;
-  gap: 6px;
+.limit-panel {
+  grid-area: limits;
 }
-
-.query-group .group-label {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
+.pid-panel {
+  grid-area: pid;
 }
-
-.query-group:first-child, .query-group:last-child {
-  padding: 0;
-  border: 0;
-}
-
 .maintenance-panel {
   grid-area: maintenance;
 }
-
-.maintenance-line {
-  grid-template-columns: 90px minmax(0, 1fr) 100px;
-}
-
-.maintenance-group:nth-child(4) {
-  grid-column: 1 / 2;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.maintenance-group:nth-child(5) {
-  grid-column: 2 / 4;
-}
-
-.limit-panel {
-  grid-area: limits;
-  grid-template-columns: 100px repeat(4, minmax(0, 1fr)) 75px;
-  gap: 5px;
-}
-
-.pid-panel {
-  grid-area: pid;
-  grid-template-columns: 100px repeat(5, minmax(0, 1fr)) 75px;
-  gap: 5px;
-}
-
-.parameter-panel .field > span {
-  white-space: normal;
-  line-height: 12px;
-}
-
-.parameter-panel .button {
-  white-space: normal;
-  padding: 4px;
-}
-
 .rgb-panel {
   grid-area: rgb;
 }
-
-.lighting-line {
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.custom-light {
-  grid-column: 1 / -1;
-}
-
 .motion-layout {
   grid-template-rows: minmax(0, 1fr) auto;
 }
-
 .motion-actions {
   grid-row: 2;
 }
-
 .joints-panel {
   grid-row: 1;
 }
-
 .motion-actions .panel-heading {
   display: none;
 }
-
 .joint-column-labels {
   background: var(--accent-soft);
 }
-
 .joint-id {
   border-radius: 3px;
 }
-
-.teach-layout {
-  grid-template-rows: minmax(0, 1fr) 27px;
-}
-
 .program-workspace {
-  grid-template-columns: 168px minmax(0, 1fr);
-}
-
-.program-library .teach-toolbar {
-  display: grid;
   grid-template-columns: 1fr;
-  padding: 0 0 7px;
-  margin-bottom: 7px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: transparent;
-  gap: 5px;
+  grid-template-rows: minmax(0, 1fr) 40px;
 }
-
-.program-library .teach-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
+.program-library {
+  grid-row: 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 8px;
+  border-right: 0;
+  border-top: 1px solid var(--line);
 }
-
-.teach-actions > .button:last-child {
-  grid-column: 1 / -1;
+.program-editor {
+  grid-row: 1;
 }
-
-.program-library .teach-mode {
-  margin: 0;
-  padding: 3px;
+.library-heading {
+  padding: 0;
+  white-space: nowrap;
 }
-
-.program-library .teach-toolbar .button {
-  padding: 4px;
-  font-size: 10px;
-}
-
-.program-library .teach-toolbar .button .icon {
+.library-heading > span, .library-note, .program-item small {
   display: none;
 }
-
-.library-note {
-  display: none;
+.program-list {
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 }
-
 .program-item {
-  padding: 5px;
+  padding: 4px 8px;
 }
-
-.program-item small {
-  display: none;
+.program-heading, .program-footer {
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
