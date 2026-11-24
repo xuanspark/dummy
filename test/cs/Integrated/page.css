@@ -1,0 +1,56 @@
+/* 基础与运动直接沿用 04；示教仅覆盖为 03 的布局和点位行样式。 */
+.integration-status {
+  color: #d4e7fa;
+}
+
+.nav-item {
+  white-space: nowrap;
+}
+
+body[data-page="Teach"] .teach-layout {
+  grid-template-rows: 34px minmax(0, 1fr) 27px;
+}
+
+body[data-page="Teach"] .teach-toolbar {
+  grid-row: 1;
+}
+
+body[data-page="Teach"] .program-workspace {
+  grid-template-columns: 132px minmax(0, 1fr);
+  grid-row: 2;
+}
+
+body[data-page="Teach"] .program-library {
+  grid-column: 1;
+  grid-row: 1;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+}
+
+body[data-page="Teach"] .program-editor {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+body[data-page="Teach"] .panel {
+  border-left: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+body[data-page="Teach"] .program-item.selected {
+  border-left: 3px solid var(--accent);
+}
+
+body[data-page="Teach"] .point-table {
+  border-collapse: separate;
+  border-spacing: 0 3px;
+}
+
+body[data-page="Teach"] .point-row td {
+  background: var(--well);
+  border-top: 1px solid var(--line);
+}
+
+body[data-page="Teach"] .point-row.selected td {
+  background: var(--accent-soft);
+}

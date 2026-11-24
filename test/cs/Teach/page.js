@@ -59,3 +59,6 @@ window.PreviewPage = {
       </div>`
   },
 }
+
+window.PreviewPages ??= {}
+window.PreviewPages.Teach = window.PreviewPage

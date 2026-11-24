@@ -86,3 +86,6 @@ window.PreviewPage = {
       </div>`
   },
 }
+
+window.PreviewPages ??= {}
+window.PreviewPages.BasicSettings = window.PreviewPage

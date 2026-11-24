@@ -1,16 +1,17 @@
 /* 本地界面演示：不打开串口，不调用设备接口。 */
 (() => {
   const U = window.UI
-  const variant = Number(document.body.dataset.variant)
-  const page = document.body.dataset.page
+  const integrated = window.IntegratedPreview
+  let variant = Number(document.body.dataset.variant)
+  let page = document.body.dataset.page
   const theme = U.styles[variant - 1]
   const pages = [
-    { id: 'BasicSettings', name: '基础信息配置', icon: 'sliders', subtitle: '状态查询、节点参数与设备维护' },
+    { id: 'BasicSettings', name: integrated ? '基础控制' : '基础信息配置', icon: 'sliders', subtitle: '状态查询、节点参数与设备维护' },
     { id: 'MotionControl', name: '运动控制', icon: 'arm', subtitle: '设备操作、手爪与六轴关节控制' },
     { id: 'Teach', name: '示教控制', icon: 'layers', subtitle: '程序管理、点位编辑与动作执行' },
   ]
   const current = pages.find((item) => item.id === page)
-  const storageKey = `t3-design-v2-${variant}`
+  const storageKey = integrated ? 't3-integrated-v1' : `t3-design-v2-${variant}`
   const defaultPoint = (index = 0) => ({ joints: [index * 12, 0, 90 - index * 5, 0, 0, 0], hand: index === 1 ? 80 : 20, duration: 2.5 })
   const validPoint = (point) => point && Array.isArray(point.joints) && point.joints.length === 6 &&
     point.joints.every((value, index) => Number.isFinite(value) && value >= U.limits[index][0] && value <= U.limits[index][1]) &&
@@ -31,14 +32,17 @@
   }
   let playbackTimer
   let toastTimer
-  const nav = pages.map((item) => `<a class="nav-item ${item.id === page ? 'active' : ''}" href="../${item.id}/v${variant}.html">${U.icon(item.icon)}${item.name}</a>`).join('')
+  const nav = pages.map((item) => `<a class="nav-item ${item.id === page ? 'active' : ''}" data-view="${item.id}" ${item.id === page ? 'aria-current="page"' : ''} href="${integrated ? '#' + item.id : '../' + item.id + '/v' + variant + '.html'}">${U.icon(item.icon)}${item.name}</a>`).join('')
   const versions = U.styles.map((item, index) => `<a href="v${index + 1}.html" class="${index + 1 === variant ? 'active' : ''}"><small>0${index + 1}</small>${item.name}</a>`).join('')
+  const switcher = integrated
+    ? `<div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><span class="integration-status">整合预览 · 布局优化中</span><span>v2.3.0</span></div>`
+    : `<div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><div>${versions}</div><span>v2.2.1 · ${page === 'Teach' ? '941 × 535' : '883 × 831'}</span></div>`
   document.querySelector('#app').innerHTML = `
     <div class="workbench">
-    <div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><div>${versions}</div><span>v2.2.1 · ${page === 'Teach' ? '941 × 535' : '883 × 831'}</span></div>
+    ${switcher}
     <header class="app-header"><a class="brand" href="../index.html"><span class="brand-mark">${U.icon('arm')}</span><b>T3</b><span>机械臂控制台</span></a><nav>${nav}</nav><span class="edition-chip">普通版 <i></i> 本地演示</span></header>
     <main>
-      <div class="page-heading"><div><h1>${current.name}</h1><span>${current.subtitle}</span></div><span class="theme-label">${theme.name}<small>方案 0${variant}</small></span></div>
+      <div class="page-heading"><div><h1>${current.name}</h1><span>${current.subtitle}</span></div><span class="theme-label">${integrated ? '整合预览' : theme.name}<small>${integrated ? '布局优化中' : '方案 0' + variant}</small></span></div>
       <section class="connection-bar" aria-label="连接与快捷控制">
         <label class="connection-field"><span>端口</span><select aria-label="端口"><option>COM3</option><option>COM4</option><option>COM5</option></select></label>
         <label class="connection-field"><span>波特率</span><select aria-label="波特率"><option>115200</option><option>57600</option><option>38400</option></select></label>
@@ -55,7 +59,7 @@
         <div class="console-lines" role="log" aria-live="polite"><p><time>就绪</time><span class="log-kind">系统</span><span>本地预览已准备就绪，未连接真实设备。</span></p></div>
         <form class="console-form"><span>›</span><input aria-label="终端命令" placeholder="输入命令，例如 #STATUS"><button type="submit" class="button soft">发送 ${U.icon('arrow')}</button></form>
       </section>
-      <footer><span>T3 · ${theme.name} / ${theme.detail}</span><span>本地交互预览 · 未连接真实设备</span></footer>
+      <footer><span>${integrated ? 'T3 · 整合预览 / v2.3.0' : 'T3 · ' + theme.name + ' / ' + theme.detail}</span><span>本地交互预览 · 未连接真实设备</span></footer>
     </main>
     </div>
     <div class="toast" role="status"></div>`
@@ -67,6 +71,9 @@
   const validInputs = (container) => container && [...container.querySelectorAll('input[type="number"]:not(:disabled)')].every((input) => input.reportValidity())
   const syncStatus = () => {
     document.querySelector('[data-robot-state]').textContent = !state.connected ? '未连接' : state.paused ? '已暂停' : state.teaching ? '拖动示教' : state.playing ? '程序运行中' : state.robot
+    document.querySelectorAll('[data-current]').forEach((element) => {
+      element.textContent = state.joints[Number(element.dataset.current)].toFixed(1) + '°'
+    })
     const playback = document.querySelector('[data-playback-state]')
     if (playback) playback.textContent = state.playing ? state.paused ? '已暂停' : '运行中' : '待执行'
   }
@@ -128,6 +135,54 @@
     state.dirty = true
     document.querySelector('.save-state').textContent = '未保存'
     document.querySelector('[data-duration]').textContent = program().points.reduce((sum, point) => sum + (Number(point.duration) || 0), 0).toFixed(1)
+  }
+  if (integrated) {
+    const drafts = new Map()
+    const consoles = new Map()
+    const switchPage = () => {
+      const requested = location.hash.slice(1) || 'BasicSettings'
+      const next = pages.find((item) => item.id === requested)
+      if (!next || next.id === page) return
+
+      // 保存尚未应用的配置；关节和示教内容由共享状态维护。
+      const fields = page === 'BasicSettings'
+        ? [...document.querySelectorAll('#page-content input[id], #page-content select[id]')]
+        : [...document.querySelectorAll('#command-mode')]
+      drafts.set(page, fields.map((input) => [input.id, input.value]))
+      consoles.set(page, document.querySelector('.console-panel').classList.contains('collapsed'))
+
+      page = next.id
+      variant = integrated.layouts[page]
+      state.page = page
+      state.variant = variant
+      document.body.dataset.page = page
+      document.body.dataset.variant = variant
+      window.PreviewPage = window.PreviewPages[page]
+      document.title = `${next.name} · T3 整合预览`
+      document.querySelector('h1').textContent = next.name
+      document.querySelector('.page-heading > div > span').textContent = next.subtitle
+      document.querySelectorAll('[data-view]').forEach((link) => {
+        const active = link.dataset.view === page
+        link.classList.toggle('active', active)
+        if (active) link.setAttribute('aria-current', 'page')
+        else link.removeAttribute('aria-current')
+      })
+      const collapsed = consoles.get(page) ?? page === 'Teach'
+      document.querySelector('.console-panel').classList.toggle('collapsed', collapsed)
+      const toggle = document.querySelector('[data-action="toggle-console"]')
+      toggle.textContent = collapsed ? '展开' : '收起'
+      toggle.setAttribute('aria-expanded', String(!collapsed))
+      repaint()
+      for (const [id, value] of drafts.get(page) || []) {
+        const input = document.getElementById(id)
+        if (input) input.value = value
+      }
+      if (page === 'BasicSettings') {
+        document.querySelector('.rgb-swatch').style.setProperty('--light', `rgb(${number('rgb-r')},${number('rgb-g')},${number('rgb-b')})`)
+      }
+    }
+    window.addEventListener('hashchange', switchPage)
+    document.title = `${current.name} · T3 整合预览`
   }
   document.addEventListener('click', (event) => {
     const target = event.target.closest('button')
@@ -264,7 +319,8 @@
           state.joints = [...program().points[state.pointIndex].joints]
           state.hand = program().points[state.pointIndex].hand
         }
-        repaint()
+        if (page === 'Teach') repaint()
+        else syncStatus()
       }, 100)
     }
   })

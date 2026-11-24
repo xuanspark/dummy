@@ -44,3 +44,6 @@ window.PreviewPage = {
       </div>`
   },
 }
+
+window.PreviewPages ??= {}
+window.PreviewPages.MotionControl = window.PreviewPage
