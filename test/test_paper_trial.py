@@ -64,6 +64,39 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(len(app.sent), 1)
         self.assertEqual(app.trial["state"], "failed")
 
+    def test_cancel_gui_preserves_points_without_motion(self):
+        app = self.app()
+        app.trial["points"] = [HOME[:]]
+        events = []
+        app.log = lambda event, **values: events.append(event)
+        app.cancel()
+        self.assertEqual(app.sent, [])
+        self.assertEqual(app.trial["state"], "cancelled")
+        self.assertEqual(app.trial["points"], [HOME])
+        self.assertEqual(events, ["cancelled"])
+
+    def test_cancel_teach_requires_release(self):
+        app = self.app()
+        app.trial["mode"] = "TEACH"
+        with patch("paper_trial.messagebox.showinfo"):
+            app.cancel()
+        self.assertEqual(app.sent, [])
+        self.assertEqual(app.trial["state"], "recording")
+
+    def test_cancel_cannot_interrupt_execution(self):
+        app = self.app()
+        app.trial["state"] = "executing"
+        app.cancel()
+        self.assertEqual(app.trial["state"], "executing")
+        self.assertEqual(app.sent, [])
+
+    def test_record_valid_gui_point_does_not_move(self):
+        app = self.app()
+        app.entries[0].set("2")
+        app.record()
+        self.assertEqual(app.trial["points"], [[2, 0, 90, 0, 0, 0]])
+        self.assertEqual(app.sent, [])
+
 
 if __name__ == "__main__":
     unittest.main()
