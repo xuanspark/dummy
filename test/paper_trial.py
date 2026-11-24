@@ -14,7 +14,7 @@ from live_session import Session
 
 HOME = [0, 0, 90, 0, 0, 0]
 TARGETS = [2, 4, 0]
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 class TrialApp:
@@ -32,7 +32,7 @@ class TrialApp:
         self.ready = tk.BooleanVar()
         self.released = tk.BooleanVar()
         self.practice = tk.BooleanVar(value=True)
-        self.message = tk.StringVar(value="准备开始：每组录入三点，再执行两轮。")
+        self.message = tk.StringVar(value="尚未开始：先勾选现场准备确认，再点【① 开始本组计时】，之后才能保存点位。")
         self.position = tk.StringVar(value="正在读取位置")
         self.entries = [tk.StringVar(value=str(value)) for value in HOME]
         self.rating = tk.StringVar()
@@ -50,18 +50,18 @@ class TrialApp:
             ttk.Radiobutton(modes, text=text, variable=self.mode, value=value).pack(side="left", padx=10)
         ttk.Checkbutton(frame, text="开始前已准备好：示教模式已扶稳；数值输入模式运动区已清空", variable=self.ready).pack(anchor="w")
         ttk.Checkbutton(frame, text="练习组（不计入正式效率统计；熟悉流程后取消勾选，再开始正式组）", variable=self.practice).pack(anchor="w")
-        ttk.Button(frame, text="开始本组计时", command=self.start).pack(anchor="w", pady=8)
+        ttk.Button(frame, text="① 开始本组计时（必须先点击）", command=self.start).pack(anchor="w", pady=8)
         fields = ttk.Frame(frame)
         fields.pack(fill="x", pady=10)
         for index, value in enumerate(self.entries):
             ttk.Label(fields, text=f"J{index+1}（°）").grid(row=0, column=index, padx=8)
             ttk.Entry(fields, textvariable=value, width=11, state="normal" if index == 0 else "readonly").grid(row=1, column=index, padx=8)
         ttk.Label(frame, text="本任务仅调整 J1；其余轴固定为上方 HOME 数值。示教模式按真实反馈采点。输入角度只写数字，例如 2。", wraplength=910).pack(anchor="w")
-        ttk.Button(frame, text="保存本点（不运动；GUI读取输入值，示教读取实机）", command=self.record).pack(anchor="w", pady=5)
+        ttk.Button(frame, text="② 保存本点（不运动；按 2、4、0 分别保存一次）", command=self.record).pack(anchor="w", pady=5)
         ttk.Button(frame, text="撤回最后一个点并修改", command=self.undo).pack(anchor="w", pady=5)
         ttk.Button(frame, text="取消本组 / 结束练习（保留记录，再点开始重新计时）", command=self.cancel).pack(anchor="w", pady=5)
         ttk.Checkbutton(frame, text="三点录入完成，已松手并保持稳定，机械臂和手爪运动区域无人接触", variable=self.released).pack(anchor="w", pady=8)
-        ttk.Button(frame, text="结束录入并执行两轮", command=self.execute).pack(anchor="w", pady=5)
+        ttk.Button(frame, text="③ 结束录入并执行两轮（开始运动）", command=self.execute).pack(anchor="w", pady=5)
         ttk.Label(frame, textvariable=self.message, wraplength=910, font=("Microsoft YaHei", 11)).pack(anchor="w", pady=12)
         rating = ttk.Frame(frame)
         rating.pack(fill="x")
@@ -90,6 +90,7 @@ class TrialApp:
 
     def worker(self, action):
         if self.running:
+            self.message.set("上一操作仍在处理，请等待完成后继续。")
             return
         self.running = True
         def run():
@@ -154,6 +155,10 @@ class TrialApp:
 
     def record(self):
         if not self.trial or self.trial["state"] != "recording":
+            text = "本次没有保存：请先勾选现场准备确认，再点【① 开始本组计时】。看到计时已开始后，再输入 J1 并保存。"
+            self.message.set(text)
+            self.log("record_rejected", reason="当前未处于点位录入阶段")
+            messagebox.showinfo("尚未开始录入", text)
             return
         values = [value.get() for value in self.entries]
         def capture():
@@ -188,7 +193,11 @@ class TrialApp:
 
     def execute(self):
         if not self.trial or self.trial["state"] != "recording" or len(self.trial["points"]) != 3:
-            self.message.set("尚未保存三点：请依次将 J1 设为 2、4、0，每次点击保存本点。")
+            count = len(self.trial["points"]) if self.trial and self.trial["state"] == "recording" else 0
+            text = f"本次没有执行：当前已保存 {count}/3 点。请先点【① 开始本组计时】，再依次输入 2、4、0，每次点【② 保存本点】。" if not count else f"本次没有执行：当前已保存 {count}/3 点，请继续保存剩余点位。"
+            self.message.set(text)
+            self.log("execute_rejected", reason="当前未完成三点录入", saved_points=count)
+            messagebox.showinfo("尚未完成录入", text)
             return
         if not self.released.get():
             messagebox.showinfo("执行前确认", "请松手并确认运动区域无人接触")

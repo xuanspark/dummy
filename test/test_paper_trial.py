@@ -97,6 +97,24 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(app.trial["points"], [[2, 0, 90, 0, 0, 0]])
         self.assertEqual(app.sent, [])
 
+    def test_record_before_start_explains_without_motion(self):
+        app = self.app()
+        app.trial = None
+        with patch("paper_trial.messagebox.showinfo") as dialog:
+            app.record()
+        dialog.assert_called_once()
+        self.assertIn("本次没有保存", app.message.get())
+        self.assertEqual(app.sent, [])
+
+    def test_execute_before_start_explains_without_motion(self):
+        app = self.app()
+        app.trial = None
+        with patch("paper_trial.messagebox.showinfo") as dialog:
+            app.execute()
+        dialog.assert_called_once()
+        self.assertIn("当前已保存 0/3 点", app.message.get())
+        self.assertEqual(app.sent, [])
+
 
 if __name__ == "__main__":
     unittest.main()
