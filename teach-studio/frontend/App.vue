@@ -38,7 +38,7 @@
         </KeepAlive>
       </main>
       <footer>
-        <span>版本 {{ state.health.version || '0.3.1' }}</span>
+        <span>版本 {{ state.health.version || '0.3.2' }}</span>
         <span>{{ state.task ? stateNames[state.task.state] || '状态待核对' : '当前没有任务' }}</span>
         <span>程序与执行记录保存在本机</span>
       </footer>

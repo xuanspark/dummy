@@ -51,6 +51,26 @@ def test_limit_validation_and_missing_records(client, point_data):
     assert client.get('/api/programs').json() == []
 
 
+def test_recorded_hand_position_is_restored_on_replay(client, point_data):
+    """采点后改变手爪，再回放必须恢复采集时的开度。"""
+    move = client.post('/api/motion', json={
+        **point_data, "hand_action": "percent", "hand_percent": 37,
+    }).json()
+    wait_task(client, move["task_id"], {"succeeded"})
+    program = client.post('/api/programs', json={"name": "手爪采集回放", "points": []}).json()
+    client.post('/api/teach/mode', json={"enabled": True})
+    recorded = client.post(f'/api/programs/{program["id"]}/record').json()
+    assert recorded["points"][0]["hand_action"] == "percent"
+    assert recorded["points"][0]["hand_percent"] == 37
+    client.post('/api/teach/mode', json={"enabled": False})
+    move = client.post('/api/motion', json={**point_data, "hand_action": "open"}).json()
+    wait_task(client, move["task_id"], {"succeeded"})
+    assert client.get('/api/status').json()["hand_percent"] == 100
+    run = client.post(f'/api/programs/{program["id"]}/run', json={}).json()
+    wait_task(client, run["task_id"], {"succeeded"})
+    assert client.get('/api/status').json()["hand_percent"] == 37
+
+
 def test_concurrent_submission_and_cancel(client, point_data):
     point = {**point_data, "dwell_ms": 2000}
     first = client.post('/api/motion', json=point).json()["task_id"]

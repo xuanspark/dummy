@@ -46,7 +46,13 @@ def record_point(program_id: int, request: Request):
         raise ValueError("仅允许在有效示教状态下采集当前位置")
     store = request.app.state.store
     program = store.get_program(program_id)
-    point = {"joints_deg": status["joints_deg"], "kind": "manual", "speed": 5.0}
+    point = {
+        "joints_deg": status["joints_deg"],
+        "hand_action": "percent",
+        "hand_percent": status["hand_percent"],
+        "kind": "manual",
+        "speed": 5.0,
+    }
     return store.save_program(
         program["name"], program["note"], [*program["points"], point],
         program_id, program["revision"],
