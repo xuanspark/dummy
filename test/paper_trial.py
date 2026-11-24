@@ -10,17 +10,19 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 from live_session import Session
+from paper_history import load_progress
 
 
 HOME = [0, 0, 90, 0, 0, 0]
 TARGETS = [2, 4, 0]
-VERSION = "1.0.2"
+VERSION = "1.1.1"
 
 
 class TrialApp:
-    def __init__(self, root, folder):
+    def __init__(self, root, folder, history=None):
         self.root = root
         self.folder = folder
+        self.history = history or folder
         self.session = Session("COM3", folder / "serial")
         self.lock = threading.RLock()
         self.trial = None
@@ -36,6 +38,7 @@ class TrialApp:
         self.position = tk.StringVar(value="正在读取位置")
         self.entries = [tk.StringVar(value=str(value)) for value in HOME]
         self.rating = tk.StringVar()
+        self.progress = tk.StringVar()
         root.title(f"论文现场双模态计时实验 v{VERSION}")
         root.geometry("980x760")
         frame = ttk.Frame(root, padding=22)
@@ -43,6 +46,7 @@ class TrialApp:
         ttk.Label(frame, text="同一任务：J1依次 2° → 4° → 0°，其余轴保持HOME，两轮回放", font=("Microsoft YaHei", 14)).pack(anchor="w")
         ttk.Label(frame, text="这是串口实机实验工具，结果单独标注，不属于ROS到实机链路。", foreground="#555555").pack(anchor="w", pady=8)
         ttk.Label(frame, text="输入数值、保存点位均不会立即运动。保存三点 → 勾选已松手 → 点击执行两轮，机械臂才开始运动。", foreground="#a34400", wraplength=910).pack(anchor="w")
+        ttk.Label(frame, textvariable=self.progress, foreground="#175e8c", wraplength=910).pack(anchor="w", pady=5)
         ttk.Label(frame, textvariable=self.position, font=("Consolas", 14)).pack(anchor="w", pady=8)
         modes = ttk.Frame(frame)
         modes.pack(fill="x", pady=10)
@@ -70,7 +74,23 @@ class TrialApp:
         ttk.Button(rating, text="保存评价", command=self.review).pack(side="left", padx=8)
         ttk.Label(frame, text="交替完成 GUI、示教，各5组。出现异常先使用实体急停，不要继续点击。所有原始数据自动保存。", wraplength=900).pack(anchor="w", pady=15)
         root.protocol("WM_DELETE_WINDOW", self.close)
+        counts, pending = self.refresh_progress()
+        if any(count["executed"] for count in counts.values()):
+            self.practice.set(False)
+        if pending:
+            self.trial = dict(pending[0])
+            self.message.set("已恢复上一组成功记录，请先填写并保存该组评价，再继续下一组；不会重复执行运动。")
         self.poll()
+
+    def refresh_progress(self):
+        counts, pending = load_progress(self.history)
+        gui, teach = counts["GUI"], counts["TEACH"]
+        complete = gui["reviewed"] + teach["reviewed"]
+        self.progress.set(
+            f"正式进度：GUI 执行 {gui['executed']}/5，已评价 {gui['reviewed']}/5；"
+            f"实体示教 执行 {teach['executed']}/5，已评价 {teach['reviewed']}/5；有效完成 {complete}/10。练习不计入。"
+        )
+        return counts, pending
 
     def send(self, command, timeout=30):
         with self.lock:
@@ -120,6 +140,14 @@ class TrialApp:
         self.root.after(500, self.poll)
 
     def start(self):
+        counts, pending = self.refresh_progress()
+        if pending:
+            self.trial = dict(pending[0])
+            messagebox.showinfo("请先保存评价", "上一组已执行成功，请填写并保存评价后再开始下一组。")
+            return
+        if not self.practice.get() and counts[self.mode.get()]["reviewed"] >= 5:
+            messagebox.showinfo("该方式已完成", "该方式正式5组已完成，请切换另一种方式；两种均完成后可结束实验。")
+            return
         if not self.ready.get():
             messagebox.showinfo("准备确认", "请先确认现场准备状态")
             return
@@ -230,6 +258,7 @@ class TrialApp:
                 trial["total_s"] = time.perf_counter()-trial["started_monotonic"]
                 trial["execution_s"] = trial["total_s"]-trial["entry_s"]
                 self.log("result", trial=trial)
+                self.root.after(0, self.refresh_progress)
             self.root.after(0, self.message.set,
                             f"本组完成：录入 {trial['entry_s']:.2f} 秒，总计 {trial['total_s']:.2f} 秒。请填写评价，再切换方式开始下一组。")
         self.worker(playback)
@@ -253,7 +282,18 @@ class TrialApp:
         if self.trial and self.trial["state"] == "succeeded" and self.rating.get().strip():
             self.log("review", trial_id=self.trial["id"], review=self.rating.get().strip())
             self.rating.set("")
-            self.message.set("评价已保存，可以开始下一组")
+            counts, pending = self.refresh_progress()
+            if pending:
+                self.trial = dict(pending[0])
+                self.message.set("评价已保存，还有历史成功组待补评价。当前已载入下一条。")
+            elif all(count["reviewed"] >= 5 for count in counts.values()):
+                self.message.set("正式10组已完成：GUI与实体示教各5组，回放和评价记录已保存。")
+                messagebox.showinfo("正式10组已完成", "两种方式各5组均已完成并保存评价，可以结束实验。")
+            else:
+                next_mode = "实体示教" if counts["GUI"]["reviewed"] > counts["TEACH"]["reviewed"] else "GUI数值输入"
+                self.message.set(f"评价已保存。下一组建议选择{next_mode}，准备好后点击①开始本组计时。")
+        else:
+            messagebox.showinfo("评价尚未保存", "请先完成本组回放，并输入评价文字。")
 
     def close(self):
         if self.running or self.polling or self.trial and self.trial["state"] in {"recording", "executing", "failed"}:
@@ -267,8 +307,9 @@ class TrialApp:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder", type=Path, required=True)
+    parser.add_argument("--history", type=Path)
     args = parser.parse_args()
     args.folder.mkdir(parents=True, exist_ok=True)
     root = tk.Tk()
-    app = TrialApp(root, args.folder)
+    app = TrialApp(root, args.folder, args.history)
     root.mainloop()

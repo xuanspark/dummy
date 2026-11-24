@@ -38,6 +38,7 @@ class TrialTests(unittest.TestCase):
         app.sent = []
         app.send = lambda command: app.sent.append(command)
         app.read = lambda: HOME[:]
+        app.refresh_progress = lambda: ({mode: {"executed": 0, "reviewed": 0} for mode in ("GUI", "TEACH")}, [])
         return app
 
     def test_outside_target_is_rejected_without_motion(self):
