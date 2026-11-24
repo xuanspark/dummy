@@ -1,0 +1,444 @@
+{
+  "gui_passed": 20,
+  "software_passed": 49,
+  "software_total": 50,
+  "faults_passed": 6,
+  "fixed": [
+    {
+      "case": "S04-fixed",
+      "category": "采点修复复测",
+      "expected": "保存37%开度",
+      "actual": {
+        "joints_deg": [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hand_action": "percent",
+        "hand_percent": 37.0,
+        "speed": 5.0,
+        "dwell_ms": 0,
+        "time_ms": 0,
+        "kind": "manual",
+        "note": ""
+      },
+      "passed": true,
+      "timestamp": "2026-11-24T17:33:42.933229+00:00"
+    },
+    {
+      "case": "S05-fixed",
+      "category": "采点回放复测",
+      "expected": "先100%再回放恢复37%",
+      "actual": {
+        "simulation": true,
+        "connected": true,
+        "enabled": true,
+        "homed": true,
+        "teaching": false,
+        "active": false,
+        "joints_deg": [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hand_percent": 37.0,
+        "runtime": "ros2",
+        "active_task_id": null,
+        "status_age_ms": 15,
+        "requires_review": false
+      },
+      "passed": true,
+      "timestamp": "2026-11-24T17:33:43.990189+00:00",
+      "before": {
+        "simulation": true,
+        "connected": true,
+        "enabled": true,
+        "homed": true,
+        "teaching": false,
+        "active": false,
+        "joints_deg": [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hand_percent": 100.0,
+        "runtime": "ros2",
+        "active_task_id": null,
+        "status_age_ms": 1,
+        "requires_review": false
+      },
+      "task": {
+        "id": "be5eb8ed4957450bb2a2896497a6103e",
+        "snapshot": {
+          "program": {
+            "id": 44,
+            "name": "修复后手爪采点",
+            "note": "论文补测隔离数据",
+            "revision": 2,
+            "created_at": "2026-11-24T17:33:41.265097+00:00",
+            "updated_at": "2026-11-24T17:33:41.919908+00:00",
+            "points": [
+              {
+                "joints_deg": [
+                  0.0,
+                  0.0,
+                  90.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "hand_action": "percent",
+                "hand_percent": 37.0,
+                "speed": 5.0,
+                "dwell_ms": 0,
+                "time_ms": 0,
+                "kind": "manual",
+                "note": ""
+              }
+            ]
+          },
+          "options": {
+            "loops": 1,
+            "speed_scale": 1.0,
+            "start_index": 0
+          }
+        },
+        "state": "succeeded",
+        "runtime": "ros2",
+        "created_at": "2026-11-24T17:33:42.477773+00:00",
+        "updated_at": "2026-11-24T17:33:42.704030+00:00",
+        "progress": {
+          "state": "succeeded",
+          "message": "程序执行完成",
+          "completed_points": 1
+        },
+        "events": [
+          {
+            "id": 149,
+            "created_at": "2026-11-24T17:33:42.478071+00:00",
+            "state": "accepted",
+            "message": "任务已保存，等待执行"
+          },
+          {
+            "id": 150,
+            "created_at": "2026-11-24T17:33:42.490855+00:00",
+            "state": "running",
+            "point_index": 0,
+            "loop_index": 1,
+            "completed_points": 0,
+            "elapsed_ms": 0,
+            "message": "正在执行点位"
+          },
+          {
+            "id": 151,
+            "created_at": "2026-11-24T17:33:42.696253+00:00",
+            "state": "dwelling",
+            "point_index": 0,
+            "loop_index": 1,
+            "completed_points": 0,
+            "elapsed_ms": 111,
+            "message": "正在执行点位停留"
+          },
+          {
+            "id": 152,
+            "created_at": "2026-11-24T17:33:42.704130+00:00",
+            "state": "succeeded",
+            "message": "程序执行完成",
+            "completed_points": 1
+          }
+        ]
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "case": "T01",
+      "points": 1,
+      "loops": 1,
+      "speed": 5,
+      "dwell_ms": [
+        0
+      ],
+      "started_at": "2026-11-24T17:19:53.075388+00:00",
+      "ended_at": "2026-11-24T17:19:53.324862+00:00",
+      "elapsed_s": 0.24947089998750016,
+      "state": "succeeded",
+      "order": [
+        [
+          1,
+          0
+        ]
+      ],
+      "order_passed": true,
+      "scope": "真实ROS节点和模拟设备"
+    },
+    {
+      "case": "T02",
+      "points": 3,
+      "loops": 1,
+      "speed": 30,
+      "dwell_ms": [
+        500,
+        500,
+        500
+      ],
+      "started_at": "2026-11-24T17:19:53.344599+00:00",
+      "ended_at": "2026-11-24T17:19:55.239929+00:00",
+      "elapsed_s": 1.8953286000178196,
+      "state": "succeeded",
+      "order": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "order_passed": true,
+      "scope": "真实ROS节点和模拟设备"
+    },
+    {
+      "case": "T03",
+      "points": 5,
+      "loops": 3,
+      "speed": 30,
+      "dwell_ms": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "started_at": "2026-11-24T17:19:55.276579+00:00",
+      "ended_at": "2026-11-24T17:20:12.054115+00:00",
+      "elapsed_s": 16.777534799999557,
+      "state": "succeeded",
+      "order": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "order_passed": true,
+      "scope": "真实ROS节点和模拟设备"
+    },
+    {
+      "case": "T04",
+      "points": 10,
+      "loops": 1,
+      "speed": 80,
+      "dwell_ms": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "started_at": "2026-11-24T17:20:12.077131+00:00",
+      "ended_at": "2026-11-24T17:20:13.333811+00:00",
+      "elapsed_s": 1.2566795999882743,
+      "state": "succeeded",
+      "order": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "order_passed": true,
+      "scope": "真实ROS节点和模拟设备"
+    },
+    {
+      "case": "T05",
+      "points": 3,
+      "loops": 2,
+      "speed": 30,
+      "dwell_ms": [
+        0,
+        200,
+        700
+      ],
+      "started_at": "2026-11-24T17:20:13.345946+00:00",
+      "ended_at": "2026-11-24T17:20:15.946437+00:00",
+      "elapsed_s": 2.600488799973391,
+      "state": "succeeded",
+      "order": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "order_passed": true,
+      "scope": "真实ROS节点和模拟设备"
+    }
+  ],
+  "motion_count": 36,
+  "motion_max_error_deg": 0.0,
+  "motion_mean_s": 0.6223055555555556,
+  "teaching_points": 10,
+  "gripper_count": 9,
+  "topics": {
+    "/robot/status": {
+      "count": 1271,
+      "mean_latency_ms": 9.31982606530291,
+      "max_latency_ms": 51.25201,
+      "min_latency_ms": 0.880479,
+      "observed_hz": 19.999485437805983,
+      "max_receive_gap_ms": 98.502365,
+      "lost_messages": null,
+      "loss_reason": "消息未提供发送端序号或总发送计数"
+    },
+    "/joint_states": {
+      "count": 1271,
+      "mean_latency_ms": 9.204400738001574,
+      "max_latency_ms": 50.982828,
+      "min_latency_ms": 0.785795,
+      "observed_hz": 19.991344947433284,
+      "max_receive_gap_ms": 98.519717,
+      "lost_messages": null,
+      "loss_reason": "消息未提供发送端序号或总发送计数"
+    },
+    "/task/status": {
+      "count": 139,
+      "mean_latency_ms": 9.77110290647482,
+      "max_latency_ms": 41.923588,
+      "min_latency_ms": 0.880169,
+      "observed_hz": 2.190848030315041,
+      "max_receive_gap_ms": 534.959705,
+      "lost_messages": null,
+      "loss_reason": "消息未提供发送端序号或总发送计数"
+    }
+  },
+  "services_count": 19
+}
