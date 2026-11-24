@@ -4,7 +4,7 @@ from setuptools import find_packages, setup
 
 setup(
     name="robot_nodes",
-    version="0.2.0",
+    version="0.3.0",
     packages=find_packages(),
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/robot_nodes"]),

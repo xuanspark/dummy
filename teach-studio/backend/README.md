@@ -1,6 +1,6 @@
 # Teach Studio Backend
 
-ROS 2 论文版后端，版本 0.2.0。实现 SQLite 存储、程序管理、运动任务、示教采点、执行记录和 ROS 2 网关。
+ROS 2 论文版后端，版本 0.3.0。实现 SQLite 存储、程序管理、运动任务、示教采点、执行记录和 ROS 2 网关。
 
 完整启动流程见上一级 `README.md`，接口契约见 `../docs/API.md`。
 
