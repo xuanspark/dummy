@@ -1,4 +1,4 @@
-/* 深空：深色仪器界面，保留图片中的全部分组位置。 */
+/* 深空：基础双栏分组，运动工具左置，示教程序横向排列。 */
 :root {
   color-scheme: dark;
   --accent: #66d9c8;
@@ -12,20 +12,11 @@
   --canvas: #101a26;
   --line: #304051;
   --green: #66d9c8;
-  --radius: 8px;
-  --button-radius: 5px;
-  --row-height: 52px;
+  --radius: 6px;
+  --button-radius: 4px;
 }
 
-.design-switcher {
-  background: #0b131e;
-}
-
-.panel, .connection-bar {
-  box-shadow: 0 6px 18px #00000012;
-}
-
-.primary, .brand-mark {
+.primary, .brand-mark, .selected .row-index {
   color: #112d30;
 }
 
@@ -35,27 +26,191 @@
   border-color: #6f3e4c;
 }
 
-.command-symbol {
-  opacity: .85;
+.design-switcher {
+  background: #0b131e;
 }
 
-.panel-heading .section-number {
-  opacity: 1;
+.settings-layout {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas: "query query" "parameters maintenance" "limits pid" "rgb rgb";
 }
 
-.joint-id {
-  border: 1px solid var(--accent-line);
-  border-radius: 5px;
+.query-panel {
+  grid-area: query;
 }
 
-.console-heading {
-  background: #172331;
+.query-parameters {
+  grid-area: parameters;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-content: center;
 }
 
-.console-lines {
-  background: #101b28;
+.query-group:first-child, .query-group:last-child {
+  padding: 0;
+  border: 0;
 }
 
-.point-table th {
-  background: #15212e;
+.query-group {
+  grid-template-columns: 90px 1fr 1fr auto;
+}
+
+.maintenance-panel {
+  grid-area: maintenance;
+}
+
+.maintenance-line {
+  grid-template-columns: 95px 1fr;
+}
+
+.maintenance-group:last-child {
+  grid-column: 1 / -1;
+}
+
+.limit-panel {
+  grid-area: limits;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pid-panel {
+  grid-area: pid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.parameter-panel {
+  gap: 6px;
+}
+
+.parameter-panel .group-label {
+  grid-column: 1 / -2;
+}
+
+.parameter-panel .field > span {
+  white-space: normal;
+  line-height: 12px;
+}
+
+.parameter-panel .button {
+  padding: 4px;
+  white-space: normal;
+  min-height: 28px;
+}
+
+.rgb-panel {
+  grid-area: rgb;
+}
+
+.motion-layout {
+  grid-template-columns: 225px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+}
+
+.motion-actions .subtle {
+  display: none;
+}
+
+.motion-command-line {
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.motion-command-line > .command {
+  min-height: 45px;
+}
+
+.command-mode {
+  grid-column: 1 / -1;
+  margin-top: 7px;
+}
+
+.hand-control-line {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.hand-buttons, .hand-control-line > input {
+  grid-column: 1 / -1;
+}
+
+.hand-label {
+  grid-column: 1 / -1;
+}
+
+.joint-column-labels, .joint-row {
+  grid-template-columns: 95px minmax(0, 1fr) 65px 52px;
+  gap: 8px;
+}
+
+.joint-name {
+  gap: 5px;
+}
+
+.joint-name b {
+  font-size: 10px;
+}
+
+.joint-slider {
+  gap: 4px;
+}
+
+.joint-slider > span {
+  display: none;
+}
+
+.joint-footer {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.joint-footer > span {
+  width: 100%;
+}
+
+.program-workspace {
+  grid-template-columns: 1fr;
+  grid-template-rows: 44px minmax(0, 1fr);
+}
+
+.program-library {
+  flex-direction: row;
+  align-items: center;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 3px 6px;
+  gap: 10px;
+}
+
+.library-heading {
+  padding: 0;
+  white-space: nowrap;
+}
+
+.library-heading > span, .library-note {
+  display: none;
+}
+
+.program-list {
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.program-item {
+  padding: 5px 9px;
+}
+
+.program-item small {
+  display: none;
+}
+
+.program-heading, .program-footer {
+  padding-top: 2px;
+  padding-bottom: 2px;
 }

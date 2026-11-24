@@ -1,5 +1,5 @@
 window.PreviewPage = {
-  render() {
+  render(state) {
     const U = window.UI
     const commands = [
       ['系统状态', '#STATUS', 'grid'],
@@ -58,13 +58,13 @@ window.PreviewPage = {
           ${U.field('加速度 · ACC', 'limit-acc', 10, .01, 500, .01)}
           ${U.field('速度 · SPEED', 'limit-speed', 5, .1, 100, .1)}
           ${U.field('电流 · CURRENT / A', 'limit-current', .5, .01, 2, .01)}
-          ${U.button('设置运动限制', 'write-limit', 'check', 'primary')}
+          ${U.button(state.variant === 1 ? '设置运动限制' : '应用参数', 'write-limit', 'check', 'primary', 'aria-label="设置运动限制"')}
         </section>
         <section class="panel parameter-panel pid-panel">
           <div class="group-label"><span class="section-number">04</span><b>设置控制参数</b><code>#SETPID</code></div>
           <label class="field"><span>目标节点</span>${U.nodeSelect('pid-node')}</label>
           ${['KP', 'KI', 'KD', 'KV'].map((key, i) => U.field(key, 'pid-' + key.toLowerCase(), [30, 0, 20, 0][i], 0, 10000, .1)).join('')}
-          ${U.button('设置控制参数', 'write-pid', 'check', 'primary')}
+          ${U.button(state.variant === 1 ? '设置控制参数' : '应用参数', 'write-pid', 'check', 'primary', 'aria-label="设置控制参数"')}
         </section>
         <section class="panel rgb-panel">
           ${U.heading('05', '灯光控制', 'RGB 状态反馈')}

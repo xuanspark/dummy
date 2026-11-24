@@ -34,7 +34,8 @@
   const nav = pages.map((item) => `<a class="nav-item ${item.id === page ? 'active' : ''}" href="../${item.id}/v${variant}.html">${U.icon(item.icon)}${item.name}</a>`).join('')
   const versions = U.styles.map((item, index) => `<a href="v${index + 1}.html" class="${index + 1 === variant ? 'active' : ''}"><small>0${index + 1}</small>${item.name}</a>`).join('')
   document.querySelector('#app').innerHTML = `
-    <div class="design-switcher"><a href="../index.html">${U.icon('grid')} 五套界面方案</a><div>${versions}</div><span>图片布局修订版 · v2.1.0</span></div>
+    <div class="workbench">
+    <div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><div>${versions}</div><span>v2.2.0 · ${page === 'Teach' ? '941 × 535' : '883 × 831'}</span></div>
     <header class="app-header"><a class="brand" href="../index.html"><span class="brand-mark">${U.icon('arm')}</span><b>T3</b><span>机械臂控制台</span></a><nav>${nav}</nav><span class="edition-chip">普通版 <i></i> 本地演示</span></header>
     <main>
       <div class="page-heading"><div><h1>${current.name}</h1><span>${current.subtitle}</span></div><span class="theme-label">${theme.name}<small>方案 0${variant}</small></span></div>
@@ -50,13 +51,15 @@
       </section>
       <div id="page-content">${window.PreviewPage.render(state)}</div>
       <section class="console-panel">
-        <div class="console-heading"><span>${U.icon('terminal')} 终端 · 信息显示 <small>指令与返回信息</small></span><button class="text-button" data-action="clear-log">清空信息</button></div>
+        <div class="console-heading"><span>${U.icon('terminal')} 终端 · 信息显示 <small>指令与返回信息</small></span><div><button class="text-button" data-action="clear-log">清空</button><button class="text-button" data-action="toggle-console" aria-expanded="${page !== 'Teach'}">${page === 'Teach' ? '展开' : '收起'}</button></div></div>
         <div class="console-lines" role="log" aria-live="polite"><p><time>就绪</time><span class="log-kind">系统</span><span>本地预览已准备就绪，未连接真实设备。</span></p></div>
         <form class="console-form"><span>›</span><input aria-label="终端命令" placeholder="输入命令，例如 #STATUS"><button type="submit" class="button soft">发送 ${U.icon('arrow')}</button></form>
       </section>
-      <footer><span>T3 · ${theme.name}方案</span><span>参考图片布局 / DummyTOOL 操作细节</span></footer>
+      <footer><span>T3 · ${theme.name} / ${theme.detail}</span><span>本地交互预览 · 未连接真实设备</span></footer>
     </main>
+    </div>
     <div class="toast" role="status"></div>`
+  if (page === 'Teach') document.querySelector('.console-panel').classList.add('collapsed')
   if (new URLSearchParams(location.search).has('thumbnail')) document.body.classList.add('thumbnail')
   const program = () => state.programs[state.programIndex]
   const text = (id) => document.getElementById(id)?.value || ''
@@ -67,8 +70,34 @@
     const playback = document.querySelector('[data-playback-state]')
     if (playback) playback.textContent = state.playing ? state.paused ? '已暂停' : '运行中' : '待执行'
   }
+  const arrange = () => {
+    if (page === 'MotionControl' && variant === 4) {
+      const hand = document.createElement('section')
+      hand.className = 'panel hand-panel'
+      hand.innerHTML = U.heading('03', '手爪控制', 'J7')
+      hand.append(document.querySelector('.hand-control-line'))
+      document.querySelector('.motion-layout').append(hand)
+    }
+    if (page === 'Teach' && variant === 5) {
+      const library = document.querySelector('.program-library')
+      library.prepend(document.querySelector('.teach-toolbar'))
+    }
+    if (page === 'Teach' && variant === 3) {
+      document.querySelectorAll('.point-row').forEach((row) => {
+        row.querySelectorAll('td').forEach((cell, index) => {
+          if (index > 0 && index < 9) cell.dataset.label = index < 8 ? 'J' + index : '时间 / 秒'
+        })
+      })
+    }
+  }
+  arrange()
   const repaint = () => {
     document.querySelector('#page-content').innerHTML = window.PreviewPage.render(state)
+    arrange()
+    if (page === 'Teach') {
+      document.querySelector('.program-item.selected')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      document.querySelector('.point-row.selected')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
     syncStatus()
   }
   const notify = (message) => {
@@ -142,6 +171,11 @@
       notify(state.paused ? '演示已暂停 · !PAUSE' : '演示已恢复 · !RESUME')
     } else if (action === 'clear-log') {
       document.querySelector('.console-lines').replaceChildren()
+    } else if (action === 'toggle-console') {
+      const panel = document.querySelector('.console-panel')
+      const collapsed = panel.classList.toggle('collapsed')
+      target.textContent = collapsed ? '展开' : '收起'
+      target.setAttribute('aria-expanded', String(!collapsed))
     } else if (action === 'query-limit' || action === 'query-pid') {
       const prefix = action === 'query-limit' ? 'limit' : 'pid'
       const node = text(`query-${prefix}-node`)

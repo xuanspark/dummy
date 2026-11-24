@@ -1,13 +1,13 @@
 (() => {
   const U = window.UI
   const descriptions = [
-    '柔和紫色强调操作重点，轻阴影分隔分组，保持参考图的按钮顺序。',
-    '深蓝面板搭配青色控件，降低背景亮度，保留完整的横向控制行。',
-    '暖白底色、铜色重点与细线边界，以克制的视觉呈现相同操作布局。',
-    '浅蓝层次、圆润按钮与柔和反馈，让原图中的密集控件更易辨认。',
-    '灰蓝分组标题、紧凑行高与清晰边框，适合连续参数编辑。',
+    '保留参考图的纵向分组、六行滑条与左侧程序列表，作为对照方案。',
+    '基础参数双栏，运动工具放到左侧，示教程序改为顶部横向列表。',
+    '基础读写成组，关节排成两列三行，示教点位使用可编辑参数卡片。',
+    '维护与灯光独立右栏，手爪集中右置，示教程序也置于编辑区右侧。',
+    '查询集中左侧，运动操作放在关节区下方，示教工具合并进程序栏。',
   ]
-  const tags = ['柔和紫白 / 轻阴影', '深蓝青色 / 暗色控件', '暖白铜色 / 细线边界', '浅蓝层次 / 圆润控件', '灰蓝分组 / 紧凑行高']
+  const tags = ['参考图布局 / 对照版', '左右分区 / 顶部程序栏', '两列关节 / 点位卡片', '右侧辅助 / 右侧程序栏', '下置操作 / 合并工具栏']
   const pages = [
     ['BasicSettings', '基础信息配置', 'sliders'],
     ['MotionControl', '运动控制', 'arm'],
@@ -27,9 +27,15 @@
   `).join('')
   const resize = () => {
     document.querySelectorAll('.preview-frame').forEach((frame) => {
-      const scale = frame.clientWidth / 1440
-      frame.querySelector('iframe').style.transform = `scale(${scale})`
-      frame.style.height = `${1040 * scale}px`
+      const iframe = frame.querySelector('iframe')
+      const isTeach = iframe.getAttribute('src').startsWith('Teach/')
+      const width = isTeach ? 941 : 883
+      const height = isTeach ? 535 : 831
+      const scale = frame.clientWidth / width
+      iframe.style.width = width + 'px'
+      iframe.style.height = height + 'px'
+      iframe.style.transform = `scale(${scale})`
+      frame.style.height = `${height * scale}px`
     })
   }
   new ResizeObserver(resize).observe(document.querySelector('#design-gallery'))
@@ -46,6 +52,7 @@
         card.querySelector('.preview-link').href = path
         card.querySelector('.preview-link').setAttribute('aria-label', `打开${U.styles[index].name}${button.textContent}预览`)
       })
+      resize()
     })
   })
 })()
