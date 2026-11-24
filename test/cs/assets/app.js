@@ -35,7 +35,7 @@
   const nav = pages.map((item) => `<a class="nav-item ${item.id === page ? 'active' : ''}" data-view="${item.id}" ${item.id === page ? 'aria-current="page"' : ''} href="${integrated ? '#' + item.id : '../' + item.id + '/v' + variant + '.html'}">${U.icon(item.icon)}${item.name}</a>`).join('')
   const versions = U.styles.map((item, index) => `<a href="v${index + 1}.html" class="${index + 1 === variant ? 'active' : ''}"><small>0${index + 1}</small>${item.name}</a>`).join('')
   const switcher = integrated
-    ? `<div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><span class="integration-status">整合预览 · 布局优化中</span><span>v2.3.2</span></div>`
+    ? `<div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><span class="integration-status">整合预览 · 布局优化中</span><span>v2.4.0</span></div>`
     : `<div class="design-switcher"><a href="../index.html">${U.icon('grid')} 方案总览</a><div>${versions}</div><span>v2.2.1 · ${page === 'Teach' ? '941 × 535' : '883 × 831'}</span></div>`
   document.querySelector('#app').innerHTML = `
     <div class="workbench">
@@ -55,15 +55,15 @@
       </section>
       <div id="page-content">${window.PreviewPage.render(state)}</div>
       <section class="console-panel">
-        <div class="console-heading"><span>${U.icon('terminal')} 终端 · 信息显示 <small>指令与返回信息</small></span><div><button class="text-button" data-action="clear-log">清空</button><button class="text-button" data-action="toggle-console" aria-expanded="${page !== 'Teach'}">${page === 'Teach' ? '展开' : '收起'}</button></div></div>
+        <div class="console-heading"><span>${U.icon('terminal')} 终端 · 信息显示 <small>指令与返回信息</small></span><div><button class="text-button" data-action="clear-log">清空</button>${integrated ? '' : `<button class="text-button" data-action="toggle-console" aria-expanded="${page !== 'Teach'}">${page === 'Teach' ? '展开' : '收起'}</button>`}</div></div>
         <div class="console-lines" role="log" aria-live="polite"><p><time>就绪</time><span class="log-kind">系统</span><span>本地预览已准备就绪，未连接真实设备。</span></p></div>
         <form class="console-form"><span>›</span><input aria-label="终端命令" placeholder="输入命令，例如 #STATUS"><button type="submit" class="button soft">发送 ${U.icon('arrow')}</button></form>
       </section>
-      <footer><span>${integrated ? 'T3 · 整合预览 / v2.3.2' : 'T3 · ' + theme.name + ' / ' + theme.detail}</span><span>本地交互预览 · 未连接真实设备</span></footer>
+      <footer><span>${integrated ? 'T3 · 整合预览 / v2.4.0' : 'T3 · ' + theme.name + ' / ' + theme.detail}</span><span>本地交互预览 · 未连接真实设备</span></footer>
     </main>
     </div>
     <div class="toast" role="status"></div>`
-  if (page === 'Teach') document.querySelector('.console-panel').classList.add('collapsed')
+  if (page === 'Teach' && !integrated) document.querySelector('.console-panel').classList.add('collapsed')
   if (new URLSearchParams(location.search).has('thumbnail')) document.body.classList.add('thumbnail')
   const program = () => state.programs[state.programIndex]
   const text = (id) => document.getElementById(id)?.value || ''
@@ -138,7 +138,6 @@
   }
   if (integrated) {
     const drafts = new Map()
-    const consoles = new Map()
     const switchPage = () => {
       const requested = location.hash.slice(1) || 'BasicSettings'
       const next = pages.find((item) => item.id === requested)
@@ -149,7 +148,6 @@
         ? [...document.querySelectorAll('#page-content input[id], #page-content select[id]')]
         : [...document.querySelectorAll('#command-mode')]
       drafts.set(page, fields.map((input) => [input.id, input.value]))
-      consoles.set(page, document.querySelector('.console-panel').classList.contains('collapsed'))
 
       page = next.id
       variant = integrated.layouts[page]
@@ -167,11 +165,6 @@
         if (active) link.setAttribute('aria-current', 'page')
         else link.removeAttribute('aria-current')
       })
-      const collapsed = consoles.get(page) ?? page === 'Teach'
-      document.querySelector('.console-panel').classList.toggle('collapsed', collapsed)
-      const toggle = document.querySelector('[data-action="toggle-console"]')
-      toggle.textContent = collapsed ? '展开' : '收起'
-      toggle.setAttribute('aria-expanded', String(!collapsed))
       repaint()
       for (const [id, value] of drafts.get(page) || []) {
         const input = document.getElementById(id)
