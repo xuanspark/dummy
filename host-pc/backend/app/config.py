@@ -1,19 +1,19 @@
-"""Runtime settings loaded from environment / .env."""
-from pydantic_settings import BaseSettings, SettingsConfigDict
+"""普通版后端配置。"""
+
+from dataclasses import dataclass
+import os
+from pathlib import Path
 
 
-class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="ROBOT_", env_file=".env", extra="ignore")
+@dataclass(frozen=True)
+class Settings:
+    database_path: Path
+    runtime: str = "local_simulation"
 
-    # Default values for the connect dialog. The backend never auto-connects;
-    # the user picks a port via /api/ports and POSTs /api/connect.
-    default_port: str = ""             # empty => "let the user pick"
-    default_baud: int = 115200
-
-    http_host: str = "0.0.0.0"
-    http_port: int = 8000
-
-    cmd_timeout: float = 5.0
-
-
-settings = Settings()
+    @classmethod
+    def from_environment(cls):
+        default_path = Path(__file__).resolve().parents[1] / "data" / "teach.db"
+        return cls(
+            Path(os.environ.get("TEACH_DB_PATH", str(default_path))),
+            os.environ.get("TEACH_RUNTIME", "local_simulation"),
+        )

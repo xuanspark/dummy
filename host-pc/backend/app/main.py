@@ -1,148 +1,80 @@
-"""FastAPI entry point. Run with:
+"""普通版示教工作台入口；单工作进程运行，防止重复拥有任务执行权。"""
 
-    uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-
-Or simply:  python -m app.main
-
-When bundled as a PyInstaller one-file exe, the frontend static build
-(``frontend_dist``) is embedded and auto-served; a browser tab is opened
-to http://127.0.0.1:<port>/ on startup.
-"""
-from __future__ import annotations
-
-import logging
-import os
-import sys
+import asyncio
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api.connection import router as connection_router
-from app.api.hardware import router as hardware_router
-from app.api.robot import router as robot_router
-from app.api.ws import router as ws_router
-from app.config import settings
-from app.core.connection import ConnectionManager
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    datefmt="%H:%M:%S",
-)
-log = logging.getLogger("app")
+from app.api.settings import router as settings_router
+from app.api.motion import router as motion_router
+from app.api.teach import router as teach_router
+from app.config import Settings
+from app.core.runtime import LocalRuntime
+from app.core.store import Store
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    """Start with NO active connection. The user picks a port via
-    GET /api/ports and POSTs /api/connect to bring it up."""
-    app.state.manager = ConnectionManager(default_timeout=settings.cmd_timeout)
-    log.info("backend ready (not connected). open /docs and POST /api/connect")
-    try:
-        yield
-    finally:
+def create_app(settings=None):
+    settings = settings or Settings.from_environment()
+
+    @asynccontextmanager
+    async def lifespan(application):
+        store = Store(settings.database_path)
+        if settings.runtime != "local_simulation":
+            raise ValueError("普通版仅支持 local_simulation 运行模式")
+        runtime = LocalRuntime(store)
+        store.recover()
+        application.state.store = store
+        application.state.runtime = runtime
         try:
-            await app.state.manager.disconnect()
-        except Exception as exc:  # noqa: BLE001
-            log.warning("error during shutdown: %s", exc)
+            yield
+        finally:
+            await asyncio.to_thread(runtime.close)
 
+    application = FastAPI(title="机械臂普通版工作台", version="1.0.0", lifespan=lifespan)
+    application.include_router(teach_router)
+    application.include_router(settings_router)
+    application.include_router(motion_router)
 
-def _resolve_frontend_dist() -> Path | None:
-    """Locate the bundled ``frontend_dist`` directory.
+    @application.exception_handler(ValueError)
+    async def invalid_request(request, exc):
+        return JSONResponse(status_code=422, content={"detail": str(exc)})
 
-    Search order:
-      1. ``sys._MEIPASS/frontend_dist``       (PyInstaller one-file runtime)
-      2. ``<exe-dir>/frontend_dist``          (PyInstaller one-dir or sibling)
-      3. ``<repo>/host-pc/frontend/dist``     (dev: run from source)
-    """
-    candidates: list[Path] = []
-    meipass = getattr(sys, "_MEIPASS", None)
-    if meipass:
-        candidates.append(Path(meipass) / "frontend_dist")
-    exe_dir = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else None
-    if exe_dir:
-        candidates.append(exe_dir / "frontend_dist")
-    here = Path(__file__).resolve().parent
-    candidates.append(here.parent.parent / "frontend" / "dist")  # host-pc/frontend/dist
-    for p in candidates:
-        if p.is_dir() and (p / "index.html").is_file():
-            return p
-    return None
+    @application.exception_handler(KeyError)
+    async def missing_record(request, exc):
+        return JSONResponse(status_code=404, content={"detail": str(exc.args[0])})
 
+    @application.exception_handler(TimeoutError)
+    async def timeout(request, exc):
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
 
-app = FastAPI(title="Dummy Robot Backend", version="0.2.0", lifespan=lifespan)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-app.include_router(connection_router)
-app.include_router(hardware_router)
-app.include_router(robot_router)
-app.include_router(ws_router)
+    @application.get("/api/health")
+    def health(request: Request):
+        return {"ok": True, "version": "1.0.0", "runtime": request.app.state.runtime.mode}
 
+    @application.get("/api/status")
+    def status(request: Request):
+        return request.app.state.runtime.status()
 
-_FRONTEND_DIST = _resolve_frontend_dist()
-if _FRONTEND_DIST is not None:
-    log.info("serving frontend from %s", _FRONTEND_DIST)
-    # assets / js / css / images
-    app.mount(
-        "/assets",
-        StaticFiles(directory=str(_FRONTEND_DIST / "assets")),
-        name="assets",
-    )
-
-    @app.get("/")
-    async def _index():
-        return FileResponse(_FRONTEND_DIST / "index.html")
-
-    # Serve other top-level static files (favicon.ico, vite.svg, robots.txt, ...)
-    @app.get("/{fname:path}")
-    async def _spa_fallback(fname: str):
-        # never shadow API / WS / docs routes (they're registered before this mount)
-        candidate = _FRONTEND_DIST / fname
-        if candidate.is_file():
-            return FileResponse(candidate)
-        # Fallback to SPA entry for client-side routes
-        return FileResponse(_FRONTEND_DIST / "index.html")
-else:
-    @app.get("/")
-    async def root():
-        return {"name": "dummy-robot-backend", "docs": "/docs", "ws": "/ws"}
-
-
-def _open_browser_soon(url: str, delay: float = 1.0) -> None:
-    import threading
-    import webbrowser
-
-    def _go() -> None:
+    @application.websocket("/ws/status")
+    async def status_stream(socket: WebSocket):
+        await socket.accept()
         try:
-            webbrowser.open(url)
-        except Exception as exc:  # noqa: BLE001
-            log.warning("could not open browser: %s", exc)
+            while True:
+                status = socket.app.state.runtime.status()
+                task_id = status.get("active_task_id")
+                task = await asyncio.to_thread(socket.app.state.store.get_task, task_id) if task_id else None
+                await socket.send_json({"type": "status", "robot": status, "task": task})
+                await asyncio.sleep(0.2)
+        except WebSocketDisconnect:
+            pass
 
-    threading.Timer(delay, _go).start()
-
-
-def main() -> None:
-    import uvicorn
-
-    host = settings.http_host
-    port = settings.http_port
-    # When frozen (exe), bind to loopback and pop the browser automatically.
-    if getattr(sys, "frozen", False) and os.environ.get("ROBOT_NO_BROWSER") != "1":
-        if host in ("0.0.0.0", ""):
-            host = "127.0.0.1"
-        _open_browser_soon(f"http://127.0.0.1:{port}/")
-
-    # Import-string reload=False works both from source and inside PyInstaller.
-    uvicorn.run(app, host=host, port=port, log_level="info")
+    frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    if frontend_dist.is_dir():
+        application.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
+    return application
 
 
-if __name__ == "__main__":
-    main()
+app = create_app()
