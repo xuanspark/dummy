@@ -1,0 +1,9 @@
+builtin_interfaces/Time stamp
+bool simulation
+bool connected
+bool enabled
+bool homed
+bool teaching
+bool active
+float64[6] joints_deg
+float64 hand_percent

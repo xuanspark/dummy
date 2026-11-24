@@ -1,0 +1,217 @@
+"""真实 ROS 2 网关客户端；设备可以是 ROS 2 模拟驱动，状态会明确标识。"""
+
+import threading
+import time
+
+import rclpy
+from action_msgs.msg import GoalStatus
+from rclpy.action import ActionClient
+from rclpy.callback_groups import ReentrantCallbackGroup
+from rclpy.context import Context
+from rclpy.executors import MultiThreadedExecutor
+from rclpy.node import Node
+
+from robot_core.models import Point, validate_program
+from robot_interfaces.action import ExecuteProgram
+from robot_interfaces.msg import RobotStatus
+from robot_interfaces.srv import ControlTask, SetTeachMode
+from robot_nodes.common import await_future, point_to_message
+
+from app.core.store import TERMINAL_STATES
+
+
+class RosRuntime(Node):
+    mode = "ros2"
+
+    def __init__(self, store):
+        self.owned_context = Context()
+        rclpy.init(context=self.owned_context)
+        super().__init__("web_gateway", context=self.owned_context)
+        self.store = store
+        self.lock = threading.RLock()
+        self.latest = {}
+        self.last_status = 0.0
+        self.active_id = None
+        self.handle = None
+        self.result_future = None
+        self.sent_at = 0.0
+        self.faulted = False
+        self.group = ReentrantCallbackGroup()
+        self.client = ActionClient(self, ExecuteProgram, "/task/execute_program", callback_group=self.group)
+        self.control_client = self.create_client(ControlTask, "/task/control", callback_group=self.group)
+        self.teach_client = self.create_client(SetTeachMode, "/robot/set_teach_mode", callback_group=self.group)
+        self.create_subscription(RobotStatus, "/robot/status", self.receive_status, 10, callback_group=self.group)
+        self.create_timer(0.5, self.watchdog, callback_group=self.group)
+        self.executor = MultiThreadedExecutor(num_threads=4, context=self.owned_context)
+        self.executor.add_node(self)
+        self.thread = threading.Thread(target=self.executor.spin, daemon=True, name="ros-gateway")
+        self.thread.start()
+
+    def receive_status(self, message):
+        with self.lock:
+            self.latest = {
+                "simulation": message.simulation,
+                "connected": message.connected,
+                "enabled": message.enabled,
+                "homed": message.homed,
+                "teaching": message.teaching,
+                "active": message.active,
+                "joints_deg": list(message.joints_deg),
+                "hand_percent": message.hand_percent,
+            }
+            self.last_status = time.monotonic()
+
+    def status(self):
+        with self.lock:
+            age = time.monotonic() - self.last_status
+            return {
+                **self.latest,
+                "connected": bool(self.latest.get("connected")) and age < 2,
+                "runtime": self.mode,
+                "active_task_id": self.active_id,
+                "status_age_ms": int(age * 1000) if self.last_status else None,
+                "requires_review": self.faulted,
+            }
+
+    def set_teach(self, enabled):
+        with self.lock:
+            if self.active_id or self.faulted:
+                raise ValueError("任务运行或执行结果未核对时不能切换模式")
+        if not self.teach_client.wait_for_service(timeout_sec=2):
+            raise TimeoutError("ROS 2 示教服务不可用")
+        response = await_future(self.teach_client.call_async(SetTeachMode.Request(enabled=enabled)))
+        if not response.success:
+            raise ValueError(response.message)
+        deadline = time.monotonic() + 2
+        while time.monotonic() < deadline:
+            status = self.status()
+            if status["connected"] and status.get("teaching") == enabled:
+                return status
+            time.sleep(0.02)
+        raise TimeoutError("示教请求已处理，但尚未获得匹配的设备状态")
+
+    def submit(self, snapshot):
+        points = [Point(**point) for point in snapshot["program"]["points"]]
+        options = snapshot["options"]
+        validate_program(points, **options)
+        if not self.client.wait_for_server(timeout_sec=2):
+            raise TimeoutError("ROS 2 调度节点不可用")
+        with self.lock:
+            state = self.status()
+            if self.active_id or self.faulted:
+                raise ValueError("已有任务执行或结果未核对，不能提交新任务")
+            if not state["connected"] or state.get("teaching"):
+                raise ValueError("设备状态过期或尚未退出示教模式")
+            task_id = self.store.create_task(snapshot, self.mode)
+            self.active_id = task_id
+            self.sent_at = time.monotonic()
+            request = ExecuteProgram.Goal(
+                task_id=task_id, points=[point_to_message(point) for point in points], **options,
+            )
+            try:
+                future = self.client.send_goal_async(
+                    request, feedback_callback=lambda message: self.feedback(task_id, message.feedback),
+                )
+                future.add_done_callback(lambda result: self.accepted(task_id, result))
+            except Exception as exc:
+                self.finish(task_id, "failed", str(exc))
+            return task_id
+
+    def feedback(self, task_id, message):
+        # 最终状态只由 Action Result 确认，避免反馈和取消竞态覆盖结果。
+        if message.state in TERMINAL_STATES:
+            return
+        self.store.event(task_id, {
+            "state": message.state, "point_index": message.point_index,
+            "loop_index": message.loop_index, "completed_points": message.completed_points,
+            "elapsed_ms": message.elapsed_ms, "message": message.message,
+        })
+
+    def accepted(self, task_id, future):
+        try:
+            handle = future.result()
+            if not handle.accepted:
+                self.finish(task_id, "failed", "调度节点拒绝任务")
+                return
+            with self.lock:
+                if self.faulted or task_id != self.active_id:
+                    handle.cancel_goal_async()
+                self.handle = handle
+                self.result_future = handle.get_result_async()
+                self.result_future.add_done_callback(lambda result: self.completed(task_id, result))
+        except Exception as exc:
+            self.faulted = True
+            self.finish(task_id, "interrupted", f"任务接收结果不确定：{exc}")
+
+    def completed(self, task_id, future):
+        try:
+            response = future.result()
+            result = response.result
+            if response.status == GoalStatus.STATUS_CANCELED:
+                state = "canceled"
+            elif response.status == GoalStatus.STATUS_SUCCEEDED and result.state == "succeeded":
+                state = "succeeded"
+            elif result.state == "stopped":
+                state = "stopped"
+            else:
+                state = "failed"
+            self.finish(task_id, state, result.message, result.completed_points)
+        except Exception as exc:
+            self.faulted = True
+            self.finish(task_id, "interrupted", str(exc))
+
+    def finish(self, task_id, state, message, completed=0):
+        with self.lock:
+            self.store.event(task_id, {
+                "state": state, "message": message, "completed_points": completed,
+            })
+            if self.active_id == task_id:
+                self.active_id = None
+                self.handle = None
+                self.result_future = None
+
+    def control(self, task_id, command):
+        with self.lock:
+            if task_id != self.active_id or self.handle is None:
+                raise ValueError("任务尚未被调度节点接收或已经结束")
+            handle = self.handle
+        if command == "cancel":
+            response = await_future(handle.cancel_goal_async())
+            accepted = bool(response.goals_canceling)
+            return {"accepted": accepted, "message": "取消请求已接收" if accepted else "取消被拒绝，需查询任务状态"}
+        if not self.control_client.wait_for_service(timeout_sec=2):
+            raise TimeoutError("任务控制服务不可用")
+        response = await_future(self.control_client.call_async(ControlTask.Request(task_id=task_id, command=command)))
+        if not response.accepted:
+            raise ValueError(response.message)
+        return {"accepted": True, "message": response.message}
+
+    def watchdog(self):
+        with self.lock:
+            if not self.active_id or self.faulted:
+                return
+            lost_status = time.monotonic() - self.last_status > 2
+            lost_acceptance = self.handle is None and time.monotonic() - self.sent_at > 5
+            if lost_status or lost_acceptance:
+                self.faulted = True
+                self.store.event(self.active_id, {
+                    "state": "interrupted", "message": "ROS 2 状态或接收应答超时，执行结果待核对",
+                })
+                if self.handle:
+                    self.handle.cancel_goal_async()
+
+    def close(self):
+        with self.lock:
+            handle = self.handle
+            result = self.result_future
+        if handle:
+            try:
+                await_future(handle.cancel_goal_async(), 2)
+                if result:
+                    await_future(result, 3)
+            except (TimeoutError, RuntimeError):
+                pass
+        self.executor.shutdown(timeout_sec=5)
+        self.thread.join(timeout=5)
+        self.destroy_node()
+        self.owned_context.try_shutdown()
