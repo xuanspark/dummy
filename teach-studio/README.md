@@ -1,8 +1,8 @@
 # ROS 2 机械臂示教工作台
 
-版本：0.3.0。论文范围：ROS 2 通信与调度。
+版本：0.3.1。论文范围：ROS 2 通信与调度。
 
-本目录为提交 Git 的论文版。`../teach-studio-local/` 预留给独立非 ROS 2 版，已由根目录 `.gitignore` 排除；本轮尚未实现该本地版本。
+本目录为 ROS 2 版；`../host-pc/` 为普通版。独立 HTML 原型位于 `../test/cs/Integrated/`，由用户继续修改，不在本轮 ROS 2 开发中调整。
 
 ## 当前实现与边界
 
@@ -13,7 +13,22 @@
 - 单程序独占、逐点执行、循环、起始点、速度倍率、点位停留、暂停、恢复、停止与取消。
 - 单点录制使用 `!TEACH_ON` / `!TEACH_OFF` 对应的示教状态语义；连续录制、静止过滤暂未实现。
 - **设备驱动目前只有软件模拟实现，没有串口适配器，不会连接真实机械臂。** 模拟运动时间固定，不用于评价真实速度、误差或通信时延。
-- **本机已通过业务与接口测试，ROS 2 编译、DDS 通信和实际节点运行尚未在本机验证。** 不能将模拟结果写成 ROS 2 实机测试结果。
+- **Ubuntu 22.04 / ROS 2 Humble 虚拟机已完成工作区构建、实际节点通信和 HTTP 桥接测试。** 设备仍是软件模拟器，不能将这些结果写成机械臂实机测试结果。
+
+## 虚拟机运行入口
+
+当前虚拟机：`192.168.2.5`；项目：`/opt/t3/teach-studio`；Web 服务：`http://192.168.2.5:8016/`。
+
+详细步骤见 `docs/虚拟机部署说明.md`。构建与启动脚本默认使用 Humble，默认 ROS 域为 26，测试使用域 27；DDS 通信限制在虚拟机本机，宿主机通过 HTTP / WebSocket 访问。
+
+```bash
+cd /opt/t3/teach-studio
+bash scripts/build.sh
+bash scripts/verify.sh
+TEACH_HOST=0.0.0.0 bash scripts/run.sh
+```
+
+已由 systemd 管理时使用 `systemctl status teach-studio`、`systemctl restart teach-studio`，不要再同时手动启动一份。
 
 ## 目录
 
@@ -40,27 +55,18 @@ teach-studio/
 
 ## 正式运行：统一启动三节点
 
-目标环境为 ROS 2 Jazzy。需要先具有可用的 `ros2`、`colcon`、对应 Python 版本和 C++ 构建工具。ROS 2 二进制使用的 Python 必须与启动后端的 Python 一致，不能直接使用当前电脑的 Python 3.13 虚拟环境代替。
+已验证环境为 Ubuntu 22.04.5 / ROS 2 Humble / 系统 Python 3.10。Jazzy 仍是原设计目标，本轮未在 Jazzy 上运行验证。ROS 2 二进制使用的 Python 必须与启动后端的 Python 一致，不能直接使用当前电脑的 Python 3.13 虚拟环境代替。
 
 下面的 Linux 命令在 `teach-studio/` 下执行。需要 Node.js 22.12+ 或兼容的 24.x；前端锁文件已提交。
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-cd ros2_ws
-rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install
-source install/setup.bash
-cd ..
-
-python3 -m venv --system-site-packages .venv
-source .venv/bin/activate
-python -m pip install -e ros2_ws/src/robot_core -e backend
+bash scripts/build.sh
 
 cd frontend
 npm ci
 npm run build
-cd ../backend
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8016 --workers 1
+cd ..
+bash scripts/run.sh
 ```
 
 浏览器访问 `http://127.0.0.1:8016/`。默认 `TEACH_RUNTIME=ros2_embedded`，后端创建并管理三个 ROS 2 节点，节点之间仍通过真实 Topic、Service、Action 通信。缺少 ROS 2 或消息接口时明确报错，不会自动退回本地模拟。

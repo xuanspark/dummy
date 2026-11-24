@@ -12,6 +12,69 @@ from app.config import Settings
 from app.main import create_app
 
 
+def wait_for(predicate, timeout=8):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        value = predicate()
+        if value:
+            return value
+        time.sleep(0.02)
+    raise AssertionError("未在时限内收到预期的 ROS 2 状态")
+
+
+@pytest.fixture
+def ros_client(tmp_path):
+    with TestClient(create_app(Settings(tmp_path / "gateway.db", "ros2_embedded"))) as client:
+        wait_for(lambda: client.get('/api/status').json().get("connected"))
+        yield client
+
+
+def wait_task(client, task_id, state):
+    return wait_for(lambda: (
+        task if (task := client.get(f'/api/tasks/{task_id}').json())["state"] == state else None
+    ))
+
+
+def test_ros_program_record_and_replay(ros_client):
+    client = ros_client
+    program = client.post('/api/programs', json={"name": "虚拟机示教验收", "points": []}).json()
+    assert client.post('/api/teach/mode', json={"enabled": True}).status_code == 200
+    recorded = client.post(f'/api/programs/{program["id"]}/record')
+    assert recorded.status_code == 200
+    point = recorded.json()["points"][0]
+    assert point["joints_deg"] == [0, 0, 90, 0, 0, 0]
+    assert client.post('/api/teach/mode', json={"enabled": False}).status_code == 200
+    result = client.post(f'/api/programs/{program["id"]}/run', json={"loops": 2})
+    assert result.status_code == 202
+    task = wait_task(client, result.json()["task_id"], "succeeded")
+    assert task["progress"]["completed_points"] == 2
+    assert task["runtime"] == "ros2_embedded"
+    with client.websocket_connect('/ws/status') as socket:
+        packet = socket.receive_json()
+        assert packet["robot"]["runtime"] == "ros2_embedded"
+        assert packet["robot"]["simulation"] is True
+
+
+@pytest.mark.parametrize("command, state", [("stop", "stopped"), ("cancel", "canceled")])
+def test_ros_task_control_and_exclusion(ros_client, command, state):
+    client = ros_client
+    motion = {"joints_deg": [12, 0, 90, 0, 0, 0], "dwell_ms": 3000}
+    result = client.post('/api/motion', json=motion)
+    assert result.status_code == 202
+    task_id = result.json()["task_id"]
+    wait_task(client, task_id, "dwelling")
+    assert client.post('/api/motion', json=motion).status_code == 422
+    assert client.post('/api/teach/mode', json={"enabled": True}).status_code == 422
+    control_url = f'/api/tasks/{task_id}/control'
+    assert client.post(control_url, json={"command": "pause"}).json()["accepted"]
+    wait_task(client, task_id, "paused")
+    assert client.post(control_url, json={"command": "resume"}).json()["accepted"]
+    wait_task(client, task_id, "dwelling")
+    assert client.post(control_url, json={"command": command}).json()["accepted"]
+    wait_task(client, task_id, state)
+    wait_for(lambda: client.get('/api/status').json()["active_task_id"] is None)
+
+
 def test_embedded_ros_gateway(tmp_path):
     with TestClient(create_app(Settings(tmp_path / "ros.db", "ros2_embedded"))) as client:
         deadline = time.monotonic() + 8

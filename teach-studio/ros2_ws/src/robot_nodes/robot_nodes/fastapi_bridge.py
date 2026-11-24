@@ -14,9 +14,9 @@ from .common import spin_node
 class FastApiBridgeNode(Node):
     """周期调用 FastAPI，并将返回状态转换为 ROS 2 消息。"""
 
-    def __init__(self, context=None):
+    def __init__(self, context=None, base_url=None):
         super().__init__("fastapi_bridge", context=context)
-        base_url = self.declare_parameter("base_url", "http://127.0.0.1:8016").value
+        base_url = self.declare_parameter("base_url", base_url or "http://127.0.0.1:8016").value
         timeout = self.declare_parameter("timeout", 2.0).value
         period = self.declare_parameter("poll_period", 0.5).value
         self.client = FastApiClient(base_url, timeout)
