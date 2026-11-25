@@ -55,6 +55,22 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(app.sent, [])
         self.assertEqual(app.trial["points"], [])
 
+    def test_joint_limit_is_rejected_before_save(self):
+        app = self.app()
+        app.entries[1].set("98")
+        with self.assertRaisesRegex(ValueError, "J2超出范围"):
+            app.record()
+        self.assertEqual(app.sent, [])
+        self.assertEqual(app.trial["points"], [])
+
+    def test_hand_limit_is_rejected_before_save(self):
+        app = self.app()
+        app.entries[6].set("1")
+        with self.assertRaisesRegex(ValueError, "手爪原始角度超出范围"):
+            app.record()
+        self.assertEqual(app.sent, [])
+        self.assertEqual(app.trial["points"], [])
+
     def test_playback_requires_operator_release(self):
         app = self.app()
         app.trial["points"] = [HOME[:] + [0.0]]*3

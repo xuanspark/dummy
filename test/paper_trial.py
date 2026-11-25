@@ -18,10 +18,19 @@ from paper_history import load_progress
 HOME = [0, 0, 90, 0, 0, 0]
 REST = [0, -75, 180, 0, 0, 0]
 TARGETS = [2, 4, 0]
+JOINT_LIMITS = (
+    (-170.0, 170.0),
+    (-75.0, 90.0),
+    (35.0, 180.0),
+    (-180.0, 180.0),
+    (-100.0, 100.0),
+    (-180.0, 180.0),
+)
+HAND_DEFAULT_LIMITS = (-194.38, 0.0)
 TASK_SCHEME = "UNIFIED_J1_2_4_0_V1"
 TEACH_TASK_SCHEME = "TEACHER_DEFINED_POINTS_V2"
 GUI_TASK_SCHEME = "GUI_USER_DEFINED_POINTS_V2"
-VERSION = "1.5.1"
+VERSION = "1.6.0"
 
 
 class TrialApp:
@@ -81,7 +90,18 @@ class TrialApp:
         labels = [f"J{index + 1}（°）" for index in range(6)] + ["手爪原始角度（°）"]
         for index, value in enumerate(self.entries):
             ttk.Label(fields, text=labels[index]).grid(row=0, column=index, padx=6)
-            entry = ttk.Entry(fields, textvariable=value, width=11)
+            if index < 6:
+                minimum, maximum = JOINT_LIMITS[index]
+                entry = ttk.Spinbox(
+                    fields,
+                    from_=minimum,
+                    to=maximum,
+                    increment=0.1,
+                    width=11,
+                    textvariable=value,
+                )
+            else:
+                entry = ttk.Entry(fields, textvariable=value, width=11)
             entry.grid(row=1, column=index, padx=8)
             self.entry_widgets.append(entry)
         ttk.Label(frame, textvariable=self.entry_hint, wraplength=910).pack(anchor="w")
@@ -123,7 +143,11 @@ class TrialApp:
                 entry.configure(state="readonly")
         else:
             self.task_hint.set(f"图形界面任务：输入{self.point_target.get()}个自定义七通道点位，两轮回放")
-            self.entry_hint.set("GUI模式可输入J1～J6和手爪原始角度；每次保存只记录当前输入，不自动改写机械臂位置。")
+            self.entry_hint.set(
+                "GUI模式可输入J1～J6和手爪原始角度；每次保存只记录当前输入，不自动改写机械臂位置。"
+                "范围：J1[-170,170]、J2[-75,90]、J3[35,180]、J4[-180,180]、J5[-100,100]、J6[-180,180]。"
+                "手爪范围按当前标定的OPENED～CLOSED限制。"
+            )
             self.record_hint.set("② 保存当前输入点（不运动；保存一次）")
             for entry in self.entry_widgets:
                 entry.configure(state="normal")
@@ -187,6 +211,23 @@ class TrialApp:
     def hand_tolerance(cls, status):
         closed_angle, opened_angle = cls.hand_calibration(status)
         return max(0.5, abs(opened_angle - closed_angle) / 100.0 + 0.1)
+
+    @classmethod
+    def validate_point(cls, point, status=None):
+        if len(point) != 7 or any(not math.isfinite(value) for value in point):
+            raise ValueError("当前点必须包含J1～J6和手爪原始角度共7个有限数字")
+        for index, (minimum, maximum) in enumerate(JOINT_LIMITS):
+            value = point[index]
+            if value < minimum or value > maximum:
+                raise ValueError(f"J{index + 1}超出范围：{minimum:g}°～{maximum:g}°，当前为{value:g}°")
+        if status is not None:
+            closed, opened = cls.hand_calibration(status)
+            minimum, maximum = sorted((closed, opened))
+        else:
+            minimum, maximum = HAND_DEFAULT_LIMITS
+        if point[6] < minimum or point[6] > maximum:
+            raise ValueError(f"手爪原始角度超出范围：{minimum:g}°～{maximum:g}°，当前为{point[6]:g}°")
+        return point
 
     def read_status(self):
         with self.lock:
@@ -391,6 +432,8 @@ class TrialApp:
                     raise ValueError("J1～J6和手爪原始角度都请输入数字，不要输入度数符号") from None
                 if len(point) != 7 or any(not math.isfinite(value) for value in point):
                     raise ValueError("当前点必须包含J1～J6和手爪原始角度共7个数字")
+            status = self.read_status()
+            self.validate_point(point, status)
             self.trial["points"].append(point)
             self.log("point", trial_id=self.trial["id"], index=index, joints_deg=point[:6], hand_raw_deg=point[6], point_deg=point, samples=samples,
                      elapsed_s=time.perf_counter()-self.trial["started_monotonic"])
