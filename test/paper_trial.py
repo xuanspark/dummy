@@ -43,6 +43,7 @@ class TrialApp:
         self.practice = tk.BooleanVar(value=True)
         self.group_target = tk.IntVar(value=5)
         self.point_target = tk.IntVar(value=3)
+        self.session_group_counts = {"GUI": 0, "TEACH": 0}
         self.message = tk.StringVar(value="尚未开始：先勾选现场准备确认，再点【① 开始本组计时】，之后才能保存点位。")
         self.position = tk.StringVar(value="正在读取位置")
         self.entries = [tk.StringVar(value=str(value)) for value in HOME] + [tk.StringVar(value="0")]
@@ -134,7 +135,8 @@ class TrialApp:
         self.progress.set(
             f"正式进度：GUI 执行 {gui['executed']}，已评价 {gui['reviewed']}；"
             f"实体示教执行 {teach['executed']}，已评价 {teach['reviewed']}；"
-            f"有效完成 {complete}。当前目标组数 {self.group_target.get()}，本组目标点数 {self.point_target.get()}。练习不计入。"
+            f"有效完成 {complete}。本次新增 {self.session_group_counts['GUI']} / {self.group_target.get()} 组 GUI，"
+            f"{self.session_group_counts['TEACH']} / {self.group_target.get()} 组实体示教；本组目标点数 {self.point_target.get()}。练习不计入。"
         )
         return counts, pending
 
@@ -309,8 +311,8 @@ class TrialApp:
         if group_target < 1 or point_target < 1:
             messagebox.showinfo("参数无效", "目标组数和点数必须是正整数")
             return
-        if not self.practice.get() and counts[self.mode.get()]["reviewed"] >= group_target:
-            messagebox.showinfo("该方式已达到目标组数", f"当前方式已完成 {counts[self.mode.get()]['reviewed']} 组")
+        if not self.practice.get() and self.session_group_counts[self.mode.get()] >= group_target:
+            messagebox.showinfo("本次测试已达到目标组数", f"本次已开始 {self.session_group_counts[self.mode.get()]} 组")
             return
         if not self.ready.get():
             messagebox.showinfo("准备确认", "请先确认现场准备状态")
@@ -339,6 +341,8 @@ class TrialApp:
                               practice=practice, tool_version=VERSION,
                               task_scheme=GUI_TASK_SCHEME if mode == "GUI" else TEACH_TASK_SCHEME,
                               point_count=point_target, planned_groups=group_target)
+            if not practice:
+                self.session_group_counts[mode] += 1
             if mode == "TEACH" and practice:
                 self.trial["target_j1"] = None
                 self.trial["point_policy"] = "custom_feedback"
