@@ -18,7 +18,8 @@ HOME = [0, 0, 90, 0, 0, 0]
 REST = [0, -75, 180, 0, 0, 0]
 TARGETS = [2, 4, 0]
 TASK_SCHEME = "UNIFIED_J1_2_4_0_V1"
-VERSION = "1.3.1"
+TEACH_TASK_SCHEME = "TEACHER_DEFINED_POINTS_V2"
+VERSION = "1.4.1"
 
 
 class TrialApp:
@@ -103,8 +104,8 @@ class TrialApp:
                 self.task_hint.set("实体示教练习：自由拖动到3个安全姿态，停稳后逐点保存，两轮回放")
                 self.entry_hint.set("练习组允许自定义姿态。扶稳并保持姿态不动后保存；执行或取消前再松手确认。")
             else:
-                self.task_hint.set("统一正式任务：实体拖动 J1 依次 2° → 4° → 0°，其余轴保持HOME，两轮回放")
-                self.entry_hint.set("正式实体示教仍由操作者拖动采点，但三点需分别接近 J1=2°、4°、0°，其余轴接近HOME；每点误差不超过0.7°。")
+                self.task_hint.set("正式实体示教任务：操作者自由拖动到3个安全姿态，两轮回放")
+                self.entry_hint.set("正式实体示教按现场实际拖动数据记录；每个姿态停稳后保存，系统不再强制对准固定角度。")
             self.record_hint.set("② 保存当前示教点（不运动；停稳后保存一次）")
             for entry in self.entry_widgets:
                 entry.configure(state="readonly")
@@ -280,13 +281,14 @@ class TrialApp:
                               started_monotonic=time.perf_counter(), started_at=datetime.now().astimezone().isoformat(),
                               errors=0, modifications=0, button_steps=1, target_j1=TARGETS,
                               source="现场实验控制台", loops=2, speed=5, dwell_ms=0,
-                              practice=practice, tool_version=VERSION, task_scheme=TASK_SCHEME)
+                              practice=practice, tool_version=VERSION,
+                              task_scheme=TASK_SCHEME if mode == "GUI" else TEACH_TASK_SCHEME)
             if mode == "TEACH" and practice:
                 self.trial["target_j1"] = None
                 self.trial["point_policy"] = "custom_feedback"
             elif mode == "TEACH":
-                self.trial["target_j1"] = TARGETS
-                self.trial["point_policy"] = "unified_fixed_targets"
+                self.trial["target_j1"] = None
+                self.trial["point_policy"] = "teacher_defined_feedback"
             else:
                 self.trial["point_policy"] = "fixed_j1_targets"
             if mode == "TEACH":
@@ -295,7 +297,7 @@ class TrialApp:
             if mode == "TEACH" and practice:
                 message = "练习实体示教已开始：自由拖动到第1个安全姿态，停稳后点击保存当前示教点。"
             elif mode == "TEACH":
-                message = "正式实体示教已开始：请拖动J1到2°附近、其余轴回到HOME附近，停稳后保存第1点。"
+                message = "正式实体示教已开始：自由拖动到第1个安全姿态，停稳后保存实际反馈点。"
             else:
                 message = f"{'练习' if practice else '正式'}GUI计时已开始：第1点 J1={TARGETS[0]}°，点击保存本点；保存时不运动。"
             self.root.after(0, self.message.set, message)
@@ -321,10 +323,6 @@ class TrialApp:
                 point = samples[-1]
                 if len(point) != 6 or any(not math.isfinite(value) for value in point):
                     raise ValueError("读取到的示教姿态无效，请保持稳定后重试")
-                if self.trial["mode"] == "TEACH" and not self.trial.get("practice", True):
-                    target = [TARGETS[index], 0, 90, 0, 0, 0]
-                    if any(abs(a-b) > 0.7 for a, b in zip(point, target)):
-                        raise ValueError(f"正式统一任务第{index + 1}点需接近 {target}，请重新拖动后保存")
             else:
                 try:
                     point = [float(value) for value in values]

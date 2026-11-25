@@ -5,12 +5,16 @@ import json
 
 TARGETS = [2, 4, 0]
 TASK_SCHEME = "UNIFIED_J1_2_4_0_V1"
+TEACH_TASK_SCHEME = "TEACHER_DEFINED_POINTS_V2"
 
 
 def is_unified_trial(trial):
     if trial.get("mode") == "GUI":
         return trial.get("target_j1") == TARGETS and trial.get("point_policy", "fixed_j1_targets") == "fixed_j1_targets"
-    return trial.get("task_scheme") == TASK_SCHEME and trial.get("point_policy") == "unified_fixed_targets"
+    return trial.get("task_scheme") in {TASK_SCHEME, TEACH_TASK_SCHEME} and trial.get("point_policy") in {
+        "unified_fixed_targets",
+        "teacher_defined_feedback",
+    }
 
 
 def load_progress(folder):

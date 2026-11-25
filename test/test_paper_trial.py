@@ -98,14 +98,13 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(app.trial["points"], [[2, 0, 90, 0, 0, 0]])
         self.assertEqual(app.sent, [])
 
-    def test_formal_teach_requires_unified_target(self):
+    def test_formal_teach_accepts_actual_dragged_target(self):
         app = self.app()
         app.trial["mode"] = "TEACH"
         app.trial["practice"] = False
         app.read = lambda: [5, 0, 90, 0, 0, 0]
-        with self.assertRaises(ValueError):
-            app.record()
-        self.assertEqual(app.trial["points"], [])
+        app.record()
+        self.assertEqual(app.trial["points"], [[5, 0, 90, 0, 0, 0]])
 
     def test_formal_teach_records_dragged_target(self):
         app = self.app()
