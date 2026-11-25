@@ -1,0 +1,34 @@
+﻿case_id,input,expected,motion,message
+J1-LOW,-170,accepted,allowed,boundary accepted
+J1-HIGH,170,accepted,allowed,boundary accepted
+J1-BELOW,-170.1,rejected,blocked,below minimum
+J1-ABOVE,170.1,rejected,blocked,above maximum
+J2-LOW,-75,accepted,allowed,boundary accepted
+J2-HIGH,90,accepted,allowed,boundary accepted
+J2-BELOW,-75.1,rejected,blocked,below minimum
+J2-ABOVE,90.1,rejected,blocked,above maximum
+J3-LOW,35,accepted,allowed,boundary accepted
+J3-HIGH,180,accepted,allowed,boundary accepted
+J3-BELOW,34.9,rejected,blocked,below minimum
+J3-ABOVE,180.1,rejected,blocked,above maximum
+J4-LOW,-180,accepted,allowed,boundary accepted
+J4-HIGH,180,accepted,allowed,boundary accepted
+J4-BELOW,-180.1,rejected,blocked,below minimum
+J4-ABOVE,180.1,rejected,blocked,above maximum
+J5-LOW,-100,accepted,allowed,boundary accepted
+J5-HIGH,100,accepted,allowed,boundary accepted
+J5-BELOW,-100.1,rejected,blocked,below minimum
+J5-ABOVE,100.1,rejected,blocked,above maximum
+J6-LOW,-180,accepted,allowed,boundary accepted
+J6-HIGH,180,accepted,allowed,boundary accepted
+J6-BELOW,-180.1,rejected,blocked,below minimum
+J6-ABOVE,180.1,rejected,blocked,above maximum
+HAND-LOW,-194.38,accepted,allowed,boundary accepted
+HAND-HIGH,0,accepted,allowed,boundary accepted
+HAND-BELOW,-194.39,rejected,blocked,below hand minimum
+HAND-ABOVE,0.1,rejected,blocked,above hand maximum
+EMPTY,,rejected,blocked,empty
+TEXT,abc,rejected,blocked,not numeric
+NAN,NaN,rejected,blocked,not finite
+INF,Infinity,rejected,blocked,not finite
+HAND-CAL-MISSING,-97.07,rejected,blocked,calibration missing
