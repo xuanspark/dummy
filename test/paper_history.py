@@ -10,10 +10,12 @@ TEACH_TASK_SCHEME = "TEACHER_DEFINED_POINTS_V2"
 
 def is_unified_trial(trial):
     if trial.get("mode") == "GUI":
-        return trial.get("target_j1") == TARGETS and trial.get("point_policy", "fixed_j1_targets") == "fixed_j1_targets"
+        policy = trial.get("point_policy", "fixed_j1_targets")
+        return (policy == "fixed_j1_targets" and trial.get("target_j1") == TARGETS) or policy == "gui_defined_feedback"
     return trial.get("task_scheme") in {TASK_SCHEME, TEACH_TASK_SCHEME} and trial.get("point_policy") in {
         "unified_fixed_targets",
         "teacher_defined_feedback",
+        "custom_feedback",
     }
 
 
@@ -41,16 +43,22 @@ def load_progress(folder):
                 motions.setdefault(event["trial_id"], []).append(event)
     counts = {mode: {"executed": 0, "reviewed": 0} for mode in ("GUI", "TEACH")}
     pending = []
-    expected = [(loop, index) for loop in (1, 2) for index in range(3)]
     for identifier, trial in results.items():
         if trial.get("practice") is not False or trial["state"] != "succeeded":
             continue
         if not is_unified_trial(trial):
             continue
         steps = motions.get(identifier, [])
+        loops = int(trial.get("loops", 2))
+        point_count = int(trial.get("point_count", 3))
+        if loops < 1 or point_count < 1:
+            continue
+        expected = [(loop, index) for loop in range(1, loops + 1) for index in range(point_count)]
         if [(step["loop"], step["index"]) for step in steps] != expected:
             continue
-        if any(step["max_error_deg"] > 0.5 for step in steps):
+        if any(step.get("joints_max_error_deg", step.get("max_error_deg", 999)) > 0.5 for step in steps):
+            continue
+        if any(step.get("hand_error_deg", 0) > step.get("hand_tolerance_deg", 0.5) for step in steps):
             continue
         counts[trial["mode"]]["executed"] += 1
         if identifier in reviews:

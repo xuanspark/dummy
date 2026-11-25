@@ -47,6 +47,24 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(counts["GUI"]["executed"], 0)
         self.assertEqual(pending, [])
 
+    def test_user_defined_point_count_and_loop_count(self):
+        events = [
+            {"event": "execute_point", "trial_id": 2, "loop": loop, "index": index,
+             "max_error_deg": 0, "joints_max_error_deg": 0, "hand_error_deg": 0,
+             "hand_tolerance_deg": 2}
+            for loop in (1, 2, 3) for index in range(2)
+        ]
+        events.extend([
+            {"event": "result", "trial": {"id": 2, "mode": "TEACH", "practice": False,
+                       "state": "succeeded", "task_scheme": "TEACHER_DEFINED_POINTS_V2",
+                       "point_policy": "teacher_defined_feedback", "point_count": 2,
+                       "loops": 3, "started_at": "2026-11-25T02:00:00+08:00"}},
+            {"event": "review", "trial_id": 2, "review": "通过"},
+        ])
+        counts, pending = self.read(events)
+        self.assertEqual(counts["TEACH"], {"executed": 1, "reviewed": 1})
+        self.assertEqual(pending, [])
+
 
 if __name__ == "__main__":
     unittest.main()

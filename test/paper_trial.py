@@ -1,4 +1,4 @@
-"""现场双模态实验控制台；仅执行经过限制的三点两循环任务。"""
+"""现场双模态实验控制台；按操作者设置的点数执行双循环任务。"""
 
 import argparse
 from datetime import datetime
@@ -148,13 +148,43 @@ class TrialApp:
 
     def read(self):
         result = self.send("#GETJPOS", 5)
-        axes = [float(value) for value in result.split()[2:8]]
+        tokens = result.split()
+        if len(tokens) < 8:
+            raise ValueError("未读取到六轴位置")
+        try:
+            axes = [float(value) for value in tokens[2:8]]
+        except ValueError as error:
+            raise ValueError("六轴位置反馈格式无效") from error
         status = self.read_status()
         hand_line = next((line for line in status if line.startswith("HD[7]")), "")
         match = re.search(r"angle=([-+]?\d+(?:\.\d+)?)", hand_line)
         if not match:
             raise ValueError("未读取到手爪原始角度")
         return axes + [float(match.group(1))]
+
+    @staticmethod
+    def hand_calibration(status):
+        header = next((line for line in status if line.startswith("Status OK")), "")
+        closed = re.search(r"CLOSED(?:=|:)([-+]?\d+(?:\.\d+)?)", header)
+        opened = re.search(r"OPENED(?:=|:)([-+]?\d+(?:\.\d+)?)", header)
+        if not closed or not opened:
+            raise ValueError("未读取到手爪开合标定角度")
+        closed_angle = float(closed.group(1))
+        opened_angle = float(opened.group(1))
+        if not math.isfinite(closed_angle) or not math.isfinite(opened_angle) or abs(opened_angle - closed_angle) < 1e-6:
+            raise ValueError("手爪开合标定角度无效")
+        return closed_angle, opened_angle
+
+    @classmethod
+    def hand_percent(cls, raw_angle, status):
+        closed_angle, opened_angle = cls.hand_calibration(status)
+        percent = (raw_angle - closed_angle) / (opened_angle - closed_angle) * 100.0
+        return max(0, min(100, int(round(percent))))
+
+    @classmethod
+    def hand_tolerance(cls, status):
+        closed_angle, opened_angle = cls.hand_calibration(status)
+        return max(0.5, abs(opened_angle - closed_angle) / 100.0 + 0.1)
 
     def read_status(self):
         with self.lock:
@@ -165,7 +195,7 @@ class TrialApp:
     def check_pose(actual, target):
         if len(actual) < 6 or any(not math.isfinite(value) for value in actual[:6]):
             raise ValueError("位置反馈无效，停止后续动作")
-        if max(abs(a-b) for a, b in zip(actual, target)) > 0.5:
+        if max(abs(a-b) for a, b in zip(actual[:6], target[:6])) > 0.5:
             raise ValueError("收尾或准备位置未到位，停止后续动作")
 
     def finish_teach(self):
@@ -378,7 +408,7 @@ class TrialApp:
             self.message.set("已撤回最后一点，请重新录入")
 
     def execute(self):
-        point_count = self.trial.get("point_count", 3) if self.trial else 0
+        point_count = self.trial.get("point_count", 3) if self.trial else int(self.point_target.get())
         if not self.trial or self.trial["state"] != "recording" or len(self.trial["points"]) != point_count:
             count = len(self.trial["points"]) if self.trial and self.trial["state"] == "recording" else 0
             if self.trial and self.trial.get("mode") == "TEACH":
@@ -401,19 +431,28 @@ class TrialApp:
             try:
                 if trial["mode"] == "TEACH":
                     self.send("!TEACH_OFF")
-                for loop in range(2):
+                for loop in range(trial.get("loops", 2)):
                     for index, point in enumerate(trial["points"]):
                         started = time.perf_counter()
-                        self.send("&" + ",".join(str(value) for value in point) + ",5")
+                        self.send("&" + ",".join(str(value) for value in point[:6]) + ",5")
+                        status = self.read_status()
+                        hand_percent = self.hand_percent(point[6], status)
+                        self.send(f"!HD_POS {hand_percent}", timeout=30)
                         actual = self.read()
-                        error = max(abs(a-b) for a, b in zip(point, actual))
+                        if len(actual) != 7 or any(not math.isfinite(value) for value in actual):
+                            raise ValueError("到位反馈无效，已停止后续发送")
+                        joints_error = max(abs(a - b) for a, b in zip(point[:6], actual[:6]))
+                        hand_error = abs(point[6] - actual[6])
+                        hand_limit = self.hand_tolerance(status)
+                        error = max(joints_error, hand_error)
                         self.log("execute_point", trial_id=trial["id"], loop=loop+1, index=index,
                                  target=point, actual=actual, joints_target=point[:6], joints_actual=actual[:6],
-                                 hand_target=point[6], hand_actual=actual[6], hand_error_deg=abs(point[6]-actual[6]),
-                                 max_error_deg=error,
+                                 hand_target=point[6], hand_actual=actual[6], hand_percent_target=hand_percent,
+                                 hand_error_deg=hand_error, hand_tolerance_deg=hand_limit,
+                                 joints_max_error_deg=joints_error, max_error_deg=error,
                                  elapsed_s=time.perf_counter()-started)
-                        if len(actual) != 7 or any(not math.isfinite(value) for value in actual) or error > 0.5:
-                            raise ValueError("到位反馈误差超过0.5°，已停止后续发送")
+                        if joints_error > 0.5 or hand_error > hand_limit:
+                            raise ValueError("到位反馈误差超过允许范围，已停止后续发送")
                 trial["playback_state"] = "succeeded"
                 trial["total_s"] = time.perf_counter()-trial["started_monotonic"]
                 trial["execution_s"] = trial["total_s"]-trial["entry_s"]
