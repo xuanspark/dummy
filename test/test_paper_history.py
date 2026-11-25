@@ -13,7 +13,8 @@ class HistoryTests(unittest.TestCase):
         events = [{"event": "execute_point", "trial_id": 1, "loop": loop, "index": index,
                    "max_error_deg": 0} for loop in (1, 2) for index in range(3)]
         events.append({"event": "result", "trial": {"id": 1, "mode": "GUI", "practice": practice,
-                       "state": "succeeded", "started_at": "2026-11-25T02:00:00+08:00"}})
+                       "state": "succeeded", "target_j1": [2, 4, 0], "point_policy": "fixed_j1_targets",
+                       "started_at": "2026-11-25T02:00:00+08:00"}})
         if reviewed:
             events.append({"event": "review", "trial_id": 1, "review": "通过"})
         return events

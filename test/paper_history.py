@@ -3,6 +3,16 @@
 import json
 
 
+TARGETS = [2, 4, 0]
+TASK_SCHEME = "UNIFIED_J1_2_4_0_V1"
+
+
+def is_unified_trial(trial):
+    if trial.get("mode") == "GUI":
+        return trial.get("target_j1") == TARGETS and trial.get("point_policy", "fixed_j1_targets") == "fixed_j1_targets"
+    return trial.get("task_scheme") == TASK_SCHEME and trial.get("point_policy") == "unified_fixed_targets"
+
+
 def load_progress(folder):
     results = {}
     reviews = set()
@@ -30,6 +40,8 @@ def load_progress(folder):
     expected = [(loop, index) for loop in (1, 2) for index in range(3)]
     for identifier, trial in results.items():
         if trial.get("practice") is not False or trial["state"] != "succeeded":
+            continue
+        if not is_unified_trial(trial):
             continue
         steps = motions.get(identifier, [])
         if [(step["loop"], step["index"]) for step in steps] != expected:
