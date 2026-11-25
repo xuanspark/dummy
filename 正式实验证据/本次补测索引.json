@@ -1,0 +1,56 @@
+﻿{
+    "generated_at":  "2026-11-26T01:30:00+08:00",
+    "software_tests":  {
+                           "passed":  29,
+                           "raw_output":  "软件单元测试输出.txt",
+                           "failed":  0,
+                           "total":  29,
+                           "command":  "python -m unittest -v test_paper_trial test_paper_history",
+                           "status":  "passed"
+                       },
+    "syntax_check":  {
+                         "raw_output":  "Python语法检查输出.txt",
+                         "status":  "passed",
+                         "command":  "python -m py_compile paper_trial.py paper_history.py live_session.py test_paper_trial.py test_paper_history.py"
+                     },
+    "hardware_status":  {
+                            "action_required":  "已完成现场功能确认；定量七通道数据和对应session_id仍待关联",
+                            "hand_feedback":  "NL",
+                            "evidence":  "serial/transactions.jsonl and trials.jsonl",
+                            "formal_gui_sample":  "historical v1.6.1 attempt failed; field acceptance later confirmed pass without trial_id",
+                            "node":  7,
+                            "last_status":  "STATE:EMERGENCY_STOP",
+                            "formal_teach_sample":  "historical v1.2.1/v1.4.1 successes found; v1.6.1 quantitative trial_id not found",
+                            "source_folder":  "teach-studio/artifacts/paper-20261125/human/resume-20261126-2",
+                            "fault":  "node_safety_latched",
+                            "historical_failure_status":  "2026-11-26T01:23:39+08:00 STATE:EMERGENCY_STOP FAULT:node_safety_latched NODE:7"
+                        },
+    "formal_evidence":  {
+                            "formal_attempts":  13,
+                            "formal_succeeded":  11,
+                            "formal_failed":  2,
+                            "gui_succeeded":  5,
+                            "gui_failed":  2,
+                            "teach_succeeded":  6,
+                            "teach_failed":  0,
+                            "seven_channel_success":  0,
+                            "six_channel_success":  11,
+                            "inventory":  "正式实验证据/formal_trial_inventory.csv",
+                            "point_feedback":  "正式实验证据/formal_point_feedback.csv",
+                            "statistics":  "正式实验证据/formal_statistics_by_version.csv"
+                        },
+    "field_confirmation":  {
+                               "date":  "2026-11-26",
+                               "result":  "实体示教、回放和手爪动作通过",
+                               "record":  "现场确认补充.md",
+                               "quantitative_linked_session_id":  false
+                           },
+    "remaining_evidence":  [
+                               "v1.6.1七通道逐点逐轮反馈",
+                               "现场确认对应session_id与原始日志路径",
+                               "同任务GUI/实体示教配对计时",
+                               "取消和下一组准备实机记录",
+                               "ROS2到真实机械臂端到端",
+                               "一致数据库备份恢复"
+                           ]
+}
