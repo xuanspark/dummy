@@ -30,7 +30,7 @@ HAND_DEFAULT_LIMITS = (-194.38, 0.0)
 TASK_SCHEME = "UNIFIED_J1_2_4_0_V1"
 TEACH_TASK_SCHEME = "TEACHER_DEFINED_POINTS_V2"
 GUI_TASK_SCHEME = "GUI_USER_DEFINED_POINTS_V2"
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 
 
 class TrialApp:
@@ -101,7 +101,14 @@ class TrialApp:
                     textvariable=value,
                 )
             else:
-                entry = ttk.Entry(fields, textvariable=value, width=11)
+                entry = ttk.Spinbox(
+                    fields,
+                    from_=HAND_DEFAULT_LIMITS[0],
+                    to=HAND_DEFAULT_LIMITS[1],
+                    increment=0.1,
+                    width=11,
+                    textvariable=value,
+                )
             entry.grid(row=1, column=index, padx=8)
             self.entry_widgets.append(entry)
         ttk.Label(frame, textvariable=self.entry_hint, wraplength=910).pack(anchor="w")
