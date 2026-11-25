@@ -1,0 +1,6 @@
+﻿case_id,groups,points,loops,expected_execute_points,observed_execute_points,state
+COUNT-1X1,1,1,1,1,1,succeeded
+COUNT-2X3,2,3,2,12,12,succeeded
+COUNT-1X5,1,5,1,5,5,succeeded
+CANCEL-3X2,1,3,2,6,2,cancelled
+RESTART-3X2,1,3,2,6,6,succeeded_after_restore
