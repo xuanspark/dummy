@@ -4,7 +4,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from paper_trial import TrialApp, HOME
+from paper_trial import TrialApp, HOME, REST
 
 
 class Value:
@@ -36,7 +36,7 @@ class TrialTests(unittest.TestCase):
         app.worker = lambda action: action()
         app.log = lambda *args, **kwargs: None
         app.sent = []
-        app.send = lambda command: app.sent.append(command)
+        app.send = lambda command, **kwargs: app.sent.append(command)
         app.read = lambda: HOME[:]
         app.refresh_progress = lambda: ({mode: {"executed": 0, "reviewed": 0} for mode in ("GUI", "TEACH")}, [])
         return app
@@ -115,6 +115,107 @@ class TrialTests(unittest.TestCase):
         dialog.assert_called_once()
         self.assertIn("当前已保存 0/3 点", app.message.get())
         self.assertEqual(app.sent, [])
+
+    def teach_playback(self):
+        app = self.app()
+        app.trial["mode"] = "TEACH"
+        app.trial["points"] = [HOME[:]] * 3
+        app.released.set(True)
+        app.read = lambda: REST[:] if "!CLOSE" in app.sent else HOME[:]
+        app.read_status = lambda: ["STATE:NORMAL", "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0", "FAULT:none"]
+        return app
+
+    def test_teach_closes_after_six_moves_and_verifies_rest(self):
+        app = self.teach_playback()
+        app.execute()
+        self.assertEqual(app.sent[0], "!TEACH_OFF")
+        self.assertEqual(len([command for command in app.sent if command.startswith("&")]), 6)
+        self.assertEqual(app.sent[-1], "!CLOSE")
+        self.assertEqual(app.trial["state"], "succeeded")
+        self.assertEqual(app.trial["cleanup_state"], "succeeded")
+        self.assertGreaterEqual(app.trial["session_total_s"], app.trial["total_s"] + app.trial["cleanup_s"])
+
+    def test_close_error_keeps_playback_evidence_and_fails_group(self):
+        app = self.teach_playback()
+        def send(command, **kwargs):
+            app.sent.append(command)
+            if command == "!CLOSE":
+                raise RuntimeError("Close Error: task_failed")
+        app.send = send
+        with self.assertRaises(RuntimeError):
+            app.execute()
+        self.assertEqual(app.trial["state"], "failed")
+        self.assertEqual(app.trial["playback_state"], "succeeded")
+        self.assertEqual(app.trial["cleanup_state"], "failed")
+        self.assertEqual(app.sent.count("!CLOSE"), 1)
+
+    def test_enabled_or_wrong_rest_feedback_rejects_cleanup(self):
+        for invalid in ("enabled", "pose", "nan", "fault"):
+            with self.subTest(invalid=invalid):
+                app = self.teach_playback()
+                if invalid == "enabled":
+                    app.read_status = lambda: ["STATE:NORMAL", "ENABLED:1 HOMED:0 ACTIVE:0 QUEUE:0", "FAULT:none"]
+                elif invalid == "fault":
+                    app.read_status = lambda: ["STATE:NORMAL", "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0", "FAULT:hand_contact_not_reported"]
+                else:
+                    app.read = lambda: ([float("nan")]*6 if invalid == "nan" else HOME[:]) if "!CLOSE" in app.sent else HOME[:]
+                with self.assertRaises(ValueError):
+                    app.execute()
+                self.assertEqual(app.trial["state"], "failed")
+
+    def test_motion_failure_does_not_trigger_shutdown(self):
+        app = self.teach_playback()
+        app.read = lambda: REST[:]
+        with self.assertRaises(ValueError):
+            app.execute()
+        self.assertNotIn("!CLOSE", app.sent)
+
+    def test_gui_success_does_not_shutdown(self):
+        app = self.app()
+        app.trial["points"] = [HOME[:]]*3
+        app.released.set(True)
+        app.execute()
+        self.assertEqual(len(app.sent), 6)
+        self.assertNotIn("!CLOSE", app.sent)
+
+    def test_cancel_teach_closes_and_preserves_points(self):
+        app = self.teach_playback()
+        app.cancel()
+        self.assertEqual(app.sent, ["!TEACH_OFF", "!CLOSE"])
+        self.assertEqual(app.trial["state"], "cancelled")
+        self.assertEqual(len(app.trial["points"]), 3)
+
+    def test_prepare_requires_new_release_confirmation(self):
+        app = self.app()
+        app.trial = None
+        with patch("paper_trial.messagebox.askyesno", return_value=False):
+            app.prepare()
+        self.assertEqual(app.sent, [])
+
+    def test_prepare_does_not_home_after_start_failure(self):
+        app = self.app()
+        app.trial = None
+        app.ready = Value(True)
+        app.read_status = lambda: ["STATE:NORMAL", "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0", "FAULT:none"]
+        def send(command, **kwargs):
+            app.sent.append(command)
+            raise RuntimeError("Started Error: task_failed")
+        app.send = send
+        with patch("paper_trial.messagebox.askyesno", return_value=True):
+            with self.assertRaises(RuntimeError):
+                app.prepare()
+        self.assertEqual(app.sent, ["!START"])
+
+    def test_prepare_disabled_robot_returns_home_without_starting_trial(self):
+        app = self.app()
+        app.trial = None
+        app.ready = Value(True)
+        app.read_status = lambda: ["STATE:NORMAL", "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0" if "!HOME" in app.sent else "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0"]
+        with patch("paper_trial.messagebox.askyesno", return_value=True):
+            app.prepare()
+        self.assertEqual(app.sent, ["!START", "!HOME"])
+        self.assertIsNone(app.trial)
+        self.assertFalse(app.ready.get())
 
 
 if __name__ == "__main__":

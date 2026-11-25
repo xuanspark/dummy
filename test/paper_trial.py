@@ -15,8 +15,9 @@ from paper_history import load_progress
 
 
 HOME = [0, 0, 90, 0, 0, 0]
+REST = [0, -75, 180, 0, 0, 0]
 TARGETS = [2, 4, 0]
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 
 
 class TrialApp:
@@ -51,13 +52,14 @@ class TrialApp:
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, textvariable=self.task_hint, font=("Microsoft YaHei", 14)).pack(anchor="w")
         ttk.Label(frame, text="这是串口实机实验工具，结果单独标注，不属于ROS到实机链路。", foreground="#555555").pack(anchor="w", pady=8)
-        ttk.Label(frame, text="输入数值、保存点位均不会立即运动。保存三点 → 勾选已松手 → 点击执行两轮，机械臂才开始运动。", foreground="#a34400", wraplength=910).pack(anchor="w")
+        ttk.Label(frame, text="保存点位不运动。实体示教回放或取消后：回REST → 闭合手爪 → 整机失能；下一组先准备回HOME。", foreground="#a34400", wraplength=910).pack(anchor="w")
         ttk.Label(frame, textvariable=self.progress, foreground="#175e8c", wraplength=910).pack(anchor="w", pady=5)
         ttk.Label(frame, textvariable=self.position, font=("Consolas", 14)).pack(anchor="w", pady=8)
         modes = ttk.Frame(frame)
         modes.pack(fill="x", pady=10)
         for value, text in [("GUI", "图形界面数值输入"), ("TEACH", "实体拖动采点")]:
             ttk.Radiobutton(modes, text=text, variable=self.mode, value=value).pack(side="left", padx=10)
+        ttk.Button(modes, text="准备下一组：使能并回HOME", command=self.prepare).pack(side="left", padx=10)
         ttk.Checkbutton(frame, text="开始前已准备好：示教模式已扶稳；数值输入模式运动区已清空", variable=self.ready).pack(anchor="w")
         ttk.Checkbutton(frame, text="练习组（不计入正式效率统计；熟悉流程后取消勾选，再开始正式组）", variable=self.practice).pack(anchor="w")
         ttk.Button(frame, text="① 开始本组计时（必须先点击）", command=self.start).pack(anchor="w", pady=8)
@@ -73,7 +75,7 @@ class TrialApp:
         self.record_button.pack(anchor="w", pady=5)
         ttk.Button(frame, text="撤回最后一个点并修改", command=self.undo).pack(anchor="w", pady=5)
         ttk.Button(frame, text="取消本组 / 结束练习（保留记录，再点开始重新计时）", command=self.cancel).pack(anchor="w", pady=5)
-        ttk.Checkbutton(frame, text="三点录入完成，已松手并保持稳定，机械臂和手爪运动区域无人接触", variable=self.released).pack(anchor="w", pady=8)
+        ttk.Checkbutton(frame, text="已松手、姿态稳定，回放及回REST、手爪闭合全过程区域无人接触", variable=self.released).pack(anchor="w", pady=8)
         ttk.Button(frame, text="③ 结束录入并执行两轮（开始运动）", command=self.execute).pack(anchor="w", pady=5)
         ttk.Label(frame, textvariable=self.message, wraplength=910, font=("Microsoft YaHei", 11)).pack(anchor="w", pady=12)
         rating = ttk.Frame(frame)
@@ -96,7 +98,7 @@ class TrialApp:
     def update_mode_view(self):
         if self.mode.get() == "TEACH":
             self.task_hint.set("实体示教任务：自由拖动到3个安全姿态，停稳后逐点保存，两轮回放")
-            self.entry_hint.set("实体示教按当前真实六轴反馈采点，不要求固定角度。拖动到安全姿态后松手，等待姿态稳定，再点击保存当前示教点。")
+            self.entry_hint.set("实体示教按真实六轴反馈采点，不要求固定角度。扶稳并保持姿态不动后保存；执行或取消前再松手确认。")
             self.record_hint.set("② 保存当前示教点（不运动；停稳后保存一次）")
             for entry in self.entry_widgets:
                 entry.configure(state="readonly")
@@ -128,6 +130,72 @@ class TrialApp:
     def read(self):
         result = self.send("#GETJPOS", 5)
         return [float(value) for value in result.split()[2:8]]
+
+    def read_status(self):
+        with self.lock:
+            self.send("#STATUS")
+            return list(self.session.items[self.session.counter]["lines"])
+
+    @staticmethod
+    def check_pose(actual, target):
+        if len(actual) != 6 or any(not math.isfinite(value) for value in actual):
+            raise ValueError("位置反馈无效，停止后续动作")
+        if max(abs(a-b) for a, b in zip(actual, target)) > 0.5:
+            raise ValueError("收尾或准备位置未到位，停止后续动作")
+
+    def finish_teach(self):
+        trial = self.trial
+        started = time.perf_counter()
+        trial["cleanup_state"] = "running"
+        self.log("cleanup_start", trial_id=trial["id"], target=REST, command="!CLOSE")
+        self.root.after(0, self.message.set, "正在回REST、闭合手爪并失能，请勿接触机械臂和手爪")
+        try:
+            self.send("!CLOSE", timeout=90)
+            status = self.read_status()
+            actual = self.read()
+            self.check_pose(actual, REST)
+            if not all(any(token in line for line in status) for token in (
+                "STATE:NORMAL", "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0", "FAULT:none"
+            )):
+                raise ValueError("收尾状态未通过：需普通状态、整机失能、无任务及无故障")
+            trial["cleanup_state"] = "succeeded"
+            self.log("cleanup_verified", trial_id=trial["id"], actual=actual, status=status)
+        except Exception as error:
+            trial["cleanup_state"] = "failed"
+            self.log("cleanup_error", trial_id=trial["id"], error=str(error))
+            raise
+        finally:
+            trial["cleanup_s"] = time.perf_counter()-started
+
+    def prepare(self):
+        if self.running or self.trial and self.trial["state"] in {"recording", "executing", "failed"}:
+            messagebox.showinfo("暂不能准备", "当前组尚未结束或存在异常，请先核对处理。")
+            return
+        if not messagebox.askyesno("准备下一组", "即将使能并回HOME工作位；失能时会先回REST。请确认已松手，全部运动区域无人接触。是否执行？"):
+            return
+        self.ready.set(False)
+        self.released.set(False)
+        def prepare_work():
+            status = self.read_status()
+            if not all(any(token in line for line in status) for token in (
+                "STATE:NORMAL", "ACTIVE:0 QUEUE:0", "FAULT:none"
+            )):
+                raise ValueError("设备有故障、活动任务或非普通状态，不能自动准备")
+            if any("ENABLED:0" in line for line in status):
+                self.send("!START", timeout=90)
+            elif not any("ENABLED:1" in line for line in status):
+                raise ValueError("无法确认使能状态，停止准备")
+            self.send("!HOME", timeout=90)
+            actual = self.read()
+            self.check_pose(actual, HOME)
+            status = self.read_status()
+            if not all(any(token in line for line in status) for token in (
+                "STATE:NORMAL", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0", "FAULT:none"
+            )):
+                raise ValueError("准备后状态未通过，请核对设备")
+            self.log("prepared", actual=actual, status=status)
+            self.root.after(0, self.message.set, "已到HOME并保持使能。示教组请重新扶稳，勾选准备确认后再开始计时。")
+        self.worker(prepare_work)
 
     def log(self, event, **values):
         record = dict(event=event, timestamp=datetime.now().astimezone().isoformat(), **values)
@@ -194,7 +262,7 @@ class TrialApp:
         def begin():
             current = self.read()
             if max(abs(a-b) for a, b in zip(current, HOME)) > 0.7:
-                raise ValueError("开始前需位于HOME附近，请联系测试人员复位")
+                raise ValueError("开始前需位于HOME附近，请先使用【准备下一组：使能并回HOME】")
             with self.lock:
                 self.send("#STATUS")
                 lines = self.session.items[self.session.counter]["lines"]
@@ -301,19 +369,26 @@ class TrialApp:
                         self.log("execute_point", trial_id=trial["id"], loop=loop+1, index=index,
                                  target=point, actual=actual, max_error_deg=error,
                                  elapsed_s=time.perf_counter()-started)
-                        if error > 0.5:
+                        if len(actual) != 6 or any(not math.isfinite(value) for value in actual) or error > 0.5:
                             raise ValueError("到位反馈误差超过0.5°，已停止后续发送")
+                trial["playback_state"] = "succeeded"
+                trial["total_s"] = time.perf_counter()-trial["started_monotonic"]
+                trial["execution_s"] = trial["total_s"]-trial["entry_s"]
+                if trial["mode"] == "TEACH":
+                    self.finish_teach()
                 trial["state"] = "succeeded"
             except Exception:
                 trial["state"] = "failed"
                 raise
             finally:
-                trial["total_s"] = time.perf_counter()-trial["started_monotonic"]
-                trial["execution_s"] = trial["total_s"]-trial["entry_s"]
+                trial.setdefault("total_s", time.perf_counter()-trial["started_monotonic"])
+                trial.setdefault("execution_s", trial["total_s"]-trial["entry_s"])
+                trial["session_total_s"] = time.perf_counter()-trial["started_monotonic"]
                 self.log("result", trial=trial)
                 self.root.after(0, self.refresh_progress)
+            ending = "已回REST、闭合手爪并失能；下一组先点击准备回HOME。" if trial["mode"] == "TEACH" else "可切换方式开始下一组。"
             self.root.after(0, self.message.set,
-                            f"本组完成：录入 {trial['entry_s']:.2f} 秒，总计 {trial['total_s']:.2f} 秒。请填写评价，再切换方式开始下一组。")
+                            f"本组完成：录入 {trial['entry_s']:.2f} 秒，录入与回放 {trial['total_s']:.2f} 秒。{ending}请保存评价。")
         self.worker(playback)
 
     def cancel(self):
@@ -324,11 +399,18 @@ class TrialApp:
             return
         def abort():
             if self.trial["mode"] == "TEACH":
-                self.send("!TEACH_OFF")
+                try:
+                    self.send("!TEACH_OFF")
+                    self.finish_teach()
+                except Exception:
+                    self.trial["state"] = "failed"
+                    self.log("result", trial=self.trial)
+                    raise
             self.trial["state"] = "cancelled"
             self.trial["total_s"] = time.perf_counter()-self.trial["started_monotonic"]
             self.log("cancelled", trial=self.trial, reason="操作者取消本组，原始数据保留，不计入完成组")
-            self.root.after(0, self.message.set, "本组已取消并保留记录。在HOME附近可点击开始重新计时；正式实验前取消勾选练习组。")
+            ending = "已回REST并失能；下一组先点击准备回HOME。" if self.trial["mode"] == "TEACH" else "在HOME附近可重新开始计时。"
+            self.root.after(0, self.message.set, "本组已取消，记录保留。" + ending)
         self.worker(abort)
 
     def review(self):
@@ -344,7 +426,8 @@ class TrialApp:
                 messagebox.showinfo("正式10组已完成", "两种方式各5组均已完成并保存评价，可以结束实验。")
             else:
                 next_mode = "实体示教" if counts["GUI"]["reviewed"] > counts["TEACH"]["reviewed"] else "GUI数值输入"
-                self.message.set(f"评价已保存。下一组建议选择{next_mode}，准备好后点击①开始本组计时。")
+                ending = "当前已回REST并失能，先点击准备回HOME，再重新确认准备状态。" if self.trial.get("cleanup_state") == "succeeded" else "准备好后点击①开始本组计时。"
+                self.message.set(f"评价已保存。下一组建议选择{next_mode}。{ending}")
         else:
             messagebox.showinfo("评价尚未保存", "请先完成本组回放，并输入评价文字。")
 
