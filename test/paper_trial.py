@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime
 import json
+import math
 from pathlib import Path
 import threading
 import time
@@ -15,7 +16,7 @@ from paper_history import load_progress
 
 HOME = [0, 0, 90, 0, 0, 0]
 TARGETS = [2, 4, 0]
-VERSION = "1.1.1"
+VERSION = "1.2.1"
 
 
 class TrialApp:
@@ -29,6 +30,7 @@ class TrialApp:
         self.running = False
         self.polling = False
         self.feedback = HOME[:]
+        self.last_read_error = None
         self.output = (folder / "trials.jsonl").open("a", encoding="utf-8", buffering=1)
         self.mode = tk.StringVar(value="GUI")
         self.ready = tk.BooleanVar()
@@ -37,13 +39,17 @@ class TrialApp:
         self.message = tk.StringVar(value="尚未开始：先勾选现场准备确认，再点【① 开始本组计时】，之后才能保存点位。")
         self.position = tk.StringVar(value="正在读取位置")
         self.entries = [tk.StringVar(value=str(value)) for value in HOME]
+        self.entry_widgets = []
         self.rating = tk.StringVar()
         self.progress = tk.StringVar()
+        self.task_hint = tk.StringVar()
+        self.entry_hint = tk.StringVar()
+        self.record_hint = tk.StringVar()
         root.title(f"论文现场双模态计时实验 v{VERSION}")
         root.geometry("980x760")
         frame = ttk.Frame(root, padding=22)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="同一任务：J1依次 2° → 4° → 0°，其余轴保持HOME，两轮回放", font=("Microsoft YaHei", 14)).pack(anchor="w")
+        ttk.Label(frame, textvariable=self.task_hint, font=("Microsoft YaHei", 14)).pack(anchor="w")
         ttk.Label(frame, text="这是串口实机实验工具，结果单独标注，不属于ROS到实机链路。", foreground="#555555").pack(anchor="w", pady=8)
         ttk.Label(frame, text="输入数值、保存点位均不会立即运动。保存三点 → 勾选已松手 → 点击执行两轮，机械臂才开始运动。", foreground="#a34400", wraplength=910).pack(anchor="w")
         ttk.Label(frame, textvariable=self.progress, foreground="#175e8c", wraplength=910).pack(anchor="w", pady=5)
@@ -59,9 +65,12 @@ class TrialApp:
         fields.pack(fill="x", pady=10)
         for index, value in enumerate(self.entries):
             ttk.Label(fields, text=f"J{index+1}（°）").grid(row=0, column=index, padx=8)
-            ttk.Entry(fields, textvariable=value, width=11, state="normal" if index == 0 else "readonly").grid(row=1, column=index, padx=8)
-        ttk.Label(frame, text="本任务仅调整 J1；其余轴固定为上方 HOME 数值。示教模式按真实反馈采点。输入角度只写数字，例如 2。", wraplength=910).pack(anchor="w")
-        ttk.Button(frame, text="② 保存本点（不运动；按 2、4、0 分别保存一次）", command=self.record).pack(anchor="w", pady=5)
+            entry = ttk.Entry(fields, textvariable=value, width=11, state="normal" if index == 0 else "readonly")
+            entry.grid(row=1, column=index, padx=8)
+            self.entry_widgets.append(entry)
+        ttk.Label(frame, textvariable=self.entry_hint, wraplength=910).pack(anchor="w")
+        self.record_button = ttk.Button(frame, textvariable=self.record_hint, command=self.record)
+        self.record_button.pack(anchor="w", pady=5)
         ttk.Button(frame, text="撤回最后一个点并修改", command=self.undo).pack(anchor="w", pady=5)
         ttk.Button(frame, text="取消本组 / 结束练习（保留记录，再点开始重新计时）", command=self.cancel).pack(anchor="w", pady=5)
         ttk.Checkbutton(frame, text="三点录入完成，已松手并保持稳定，机械臂和手爪运动区域无人接触", variable=self.released).pack(anchor="w", pady=8)
@@ -74,6 +83,8 @@ class TrialApp:
         ttk.Button(rating, text="保存评价", command=self.review).pack(side="left", padx=8)
         ttk.Label(frame, text="交替完成 GUI、示教，各5组。出现异常先使用实体急停，不要继续点击。所有原始数据自动保存。", wraplength=900).pack(anchor="w", pady=15)
         root.protocol("WM_DELETE_WINDOW", self.close)
+        self.mode.trace_add("write", lambda *_: self.update_mode_view())
+        self.update_mode_view()
         counts, pending = self.refresh_progress()
         if any(count["executed"] for count in counts.values()):
             self.practice.set(False)
@@ -81,6 +92,20 @@ class TrialApp:
             self.trial = dict(pending[0])
             self.message.set("已恢复上一组成功记录，请先填写并保存该组评价，再继续下一组；不会重复执行运动。")
         self.poll()
+
+    def update_mode_view(self):
+        if self.mode.get() == "TEACH":
+            self.task_hint.set("实体示教任务：自由拖动到3个安全姿态，停稳后逐点保存，两轮回放")
+            self.entry_hint.set("实体示教按当前真实六轴反馈采点，不要求固定角度。拖动到安全姿态后松手，等待姿态稳定，再点击保存当前示教点。")
+            self.record_hint.set("② 保存当前示教点（不运动；停稳后保存一次）")
+            for entry in self.entry_widgets:
+                entry.configure(state="readonly")
+        else:
+            self.task_hint.set("图形界面任务：J1依次 2° → 4° → 0°，其余轴保持HOME，两轮回放")
+            self.entry_hint.set("GUI模式仅调整J1；其余轴固定为HOME数值。输入角度只写数字，例如 2。")
+            self.record_hint.set("② 保存本点（不运动；按 2、4、0 分别保存一次）")
+            for index, entry in enumerate(self.entry_widgets):
+                entry.configure(state="normal" if index == 0 else "readonly")
 
     def refresh_progress(self):
         counts, pending = load_progress(self.history)
@@ -131,9 +156,16 @@ class TrialApp:
             def read():
                 try:
                     self.feedback = self.read()
+                    self.last_read_error = None
+                    if self.mode.get() == "TEACH":
+                        for field, value in zip(self.entries, self.feedback):
+                            field.set(f"{value:g}")
                     self.root.after(0, self.position.set, "当前位置：" + "  ".join(f"J{i+1} {v:.2f}°" for i, v in enumerate(self.feedback)))
                 except Exception as error:
-                    self.root.after(0, self.message.set, "读取位置失败：" + str(error))
+                    text = str(error)
+                    if text != self.last_read_error:
+                        self.last_read_error = text
+                        self.root.after(0, self.message.set, "读取位置失败：" + text)
                 finally:
                     self.polling = False
             threading.Thread(target=read, daemon=True).start()
@@ -176,9 +208,18 @@ class TrialApp:
                               source="现场实验控制台", loops=2, speed=5, dwell_ms=0,
                               practice=practice, tool_version=VERSION)
             if mode == "TEACH":
+                self.trial["target_j1"] = None
+                self.trial["point_policy"] = "custom_feedback"
+            else:
+                self.trial["point_policy"] = "fixed_j1_targets"
+            if mode == "TEACH":
                 self.send("!TEACH_ON")
             self.log("start", trial=self.trial)
-            self.root.after(0, self.message.set, f"{'练习' if practice else '正式'}计时已开始：第1点 J1={TARGETS[0]}°，点击保存本点；保存时不运动。")
+            if mode == "TEACH":
+                message = f"{'练习' if practice else '正式'}实体示教已开始：自由拖动到第1个安全姿态，停稳后点击保存当前示教点。"
+            else:
+                message = f"{'练习' if practice else '正式'}GUI计时已开始：第1点 J1={TARGETS[0]}°，点击保存本点；保存时不运动。"
+            self.root.after(0, self.message.set, message)
         self.worker(begin)
 
     def record(self):
@@ -195,19 +236,28 @@ class TrialApp:
                 raise ValueError("三点已齐，可以执行")
             self.trial["button_steps"] += 1
             samples = [self.read() for _ in range(5)] if self.trial["mode"] == "TEACH" else []
-            try:
-                point = samples[-1] if samples else [float(value) for value in values]
-            except ValueError:
-                raise ValueError(f"J1请输入数字 {TARGETS[index]}，不要输入度数符号或其他字符") from None
             if samples and any(max(row[axis] for row in samples)-min(row[axis] for row in samples) > 0.1 for axis in range(6)):
                 raise ValueError("姿态仍在移动，请保持不动后记录")
-            target = [TARGETS[index], 0, 90, 0, 0, 0]
-            if len(point) != 6 or any(not abs(a-b) <= 0.7 for a, b in zip(point, target)):
-                raise ValueError(f"本点需接近 {target}，各轴偏差不能超过0.7°")
+            if samples:
+                point = samples[-1]
+                if len(point) != 6 or any(not math.isfinite(value) for value in point):
+                    raise ValueError("读取到的示教姿态无效，请保持稳定后重试")
+            else:
+                try:
+                    point = [float(value) for value in values]
+                except ValueError:
+                    raise ValueError(f"J1请输入数字 {TARGETS[index]}，不要输入度数符号或其他字符") from None
+                target = [TARGETS[index], 0, 90, 0, 0, 0]
+                if len(point) != 6 or any(not abs(a-b) <= 0.7 for a, b in zip(point, target)):
+                    raise ValueError(f"本点需接近 {target}，各轴偏差不能超过0.7°")
             self.trial["points"].append(point)
             self.log("point", trial_id=self.trial["id"], index=index, joints_deg=point, samples=samples,
                      elapsed_s=time.perf_counter()-self.trial["started_monotonic"])
-            text = f"已保存 {index+1}/3 点（尚未运动）。" + (f"将 J1 改为 {TARGETS[index+1]}，再点保存本点。" if index < 2 else "勾选已松手，再点结束录入并执行两轮，开始运动。")
+            if self.trial["mode"] == "TEACH":
+                next_text = "继续拖动到下一个安全姿态，停稳后再保存。" if index < 2 else "三点示教已保存，勾选已松手，再点结束录入并执行两轮。"
+            else:
+                next_text = f"将 J1 改为 {TARGETS[index+1]}，再点保存本点。" if index < 2 else "勾选已松手，再点结束录入并执行两轮，开始运动。"
+            text = f"已保存 {index+1}/3 点（尚未运动）。" + next_text
             self.root.after(0, self.message.set, text)
         self.worker(capture)
 
@@ -222,7 +272,10 @@ class TrialApp:
     def execute(self):
         if not self.trial or self.trial["state"] != "recording" or len(self.trial["points"]) != 3:
             count = len(self.trial["points"]) if self.trial and self.trial["state"] == "recording" else 0
-            text = f"本次没有执行：当前已保存 {count}/3 点。请先点【① 开始本组计时】，再依次输入 2、4、0，每次点【② 保存本点】。" if not count else f"本次没有执行：当前已保存 {count}/3 点，请继续保存剩余点位。"
+            if self.trial and self.trial.get("mode") == "TEACH":
+                text = f"本次没有执行：当前已保存 {count}/3 点。请先开始实体示教，拖动到安全姿态并保存三点。" if not count else f"本次没有执行：当前已保存 {count}/3 点，请继续保存剩余示教点。"
+            else:
+                text = f"本次没有执行：当前已保存 {count}/3 点。请先点【① 开始本组计时】，再依次输入 2、4、0，每次点【② 保存本点】。" if not count else f"本次没有执行：当前已保存 {count}/3 点，请继续保存剩余点位。"
             self.message.set(text)
             self.log("execute_rejected", reason="当前未完成三点录入", saved_points=count)
             messagebox.showinfo("尚未完成录入", text)
