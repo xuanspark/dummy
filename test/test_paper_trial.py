@@ -169,6 +169,7 @@ class TrialTests(unittest.TestCase):
         app = self.teach_playback()
         app.execute()
         self.assertEqual(app.sent[0], "!TEACH_OFF")
+        self.assertEqual(app.sent.count("!HD_O"), 1)
         self.assertEqual(len([command for command in app.sent if command.startswith("&")]), 6)
         self.assertEqual(app.sent[-1], "!CLOSE")
         self.assertEqual(app.trial["state"], "succeeded")
@@ -217,6 +218,7 @@ class TrialTests(unittest.TestCase):
         app.execute()
         self.assertEqual(len([command for command in app.sent if command.startswith("&")]), 6)
         self.assertEqual(len([command for command in app.sent if command.startswith("!HD_POS")]), 6)
+        self.assertEqual(app.sent.count("!HD_O"), 1)
         self.assertNotIn("!CLOSE", app.sent)
 
     def test_cancel_teach_closes_and_preserves_points(self):

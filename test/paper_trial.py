@@ -435,6 +435,9 @@ class TrialApp:
             try:
                 if trial["mode"] == "TEACH":
                     self.send("!TEACH_OFF")
+                self.send("!HD_O", timeout=30)
+                trial["hand_reference_state"] = "succeeded"
+                self.log("hand_reference", trial_id=trial["id"], command="!HD_O")
                 for loop in range(trial.get("loops", 2)):
                     for index, point in enumerate(trial["points"]):
                         started = time.perf_counter()
