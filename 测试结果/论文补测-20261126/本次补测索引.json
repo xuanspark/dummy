@@ -52,7 +52,9 @@
                   "point_feedback":  "正式实验证据/formal_point_feedback.csv",
                   "pairing":  "正式实验证据/配对可比性.csv",
                   "anomaly_mapping":  "正式实验证据/异常复测对应关系.csv",
-                  "database_verification":  "测试结果/论文补测-20261126/数据库归档/database_backup_verification.json"
+                  "database_verification":  "测试结果/论文补测-20261126/数据库归档/database_backup_verification.json",
+                  "merged_seven_channel_details":  "测试结果/论文补测-20261126/正式提交包/七通道合并明细.csv",
+                  "merged_seven_channel_notes":  "测试结果/论文补测-20261126/正式提交包/七通道数据说明.md"
               },
     "hardware_retest":  {
                             "session_id":  "session_20261126_1430",
@@ -72,5 +74,52 @@
                             "cancel_while_recording_tested":  false,
                             "paired_timing_tested":  false,
                             "formal_human_trials_added":  0
-                        }
+                        },
+    "merged_teaching_and_playback": {
+        "total_rows": 175,
+        "historical_teaching_frames": 173,
+        "serial_playback_feedback_rows": 2,
+        "historical_hand_field": "开合状态码，0为关、1为开；不含原始角度",
+        "serial_playback_hand_field": "手爪目标和实际原始角度",
+        "formal_trials_added": 0,
+        "recordings": [
+            {
+                "recording_id": "TEACH-20260503-01",
+                "archive": "测试结果/论文补测-20261126/正式提交包/历史示教原始数据/teach_20260503_004542.json",
+                "original_local_path": "test/teach_20260503_004542.json",
+                "sha256": "c4f37e37921c7be9cccda97257307e13f85118f6b4c9ce50b0a4094ec0018a6c",
+                "saved_at": "2026-05-03T00:45:42.432419",
+                "duration_s": 138.05,
+                "sample_attempts": 205,
+                "saved_frames": 71,
+                "first_frame_s": 0.051,
+                "last_frame_s": 19.315,
+                "nominal_hz": 10,
+                "joint_change_threshold_deg": 0.1,
+                "effective_saved_hz": 0.5,
+                "hand_state_counts": {
+                    "0": 71
+                }
+            },
+            {
+                "recording_id": "TEACH-20260503-02",
+                "archive": "测试结果/论文补测-20261126/正式提交包/历史示教原始数据/t1.json",
+                "original_local_path": "test/t1.json",
+                "sha256": "acb1034bde71d944e112d532f4996a6eaa3f72a0cd9c53440cf85eacbdd25750",
+                "saved_at": "2026-05-03T00:46:34.397745",
+                "duration_s": 34.19,
+                "sample_attempts": 339,
+                "saved_frames": 102,
+                "first_frame_s": 0.052,
+                "last_frame_s": 31.924,
+                "nominal_hz": 10,
+                "joint_change_threshold_deg": 0.5,
+                "effective_saved_hz": 3.0,
+                "hand_state_counts": {
+                    "0": 89,
+                    "1": 13
+                }
+            }
+        ]
+    }
 }
