@@ -38,14 +38,7 @@
                      "backup_restore":  "通过",
                      "verification":  "数据库归档/database_backup_verification.json"
                  },
-    "remaining_high_priority":  [
-                                    "v1.6.1 GUI七通道正式成功样本",
-                                    "v1.6.1实体示教七通道正式成功样本",
-                                    "同任务GUI与实体示教配对计时",
-                                    "节点7具体现场恢复操作及时间未记录",
-                                    "实体示教录入中取消的独立实机快照",
-                                    "ROS 2到真实机械臂端到端日志"
-                                ],
+    "remaining_high_priority": ["同任务GUI与实体示教配对计时", "实体示教录入中取消的独立实机快照", "ROS 2到真实机械臂端到端日志"],
     "files":  {
                   "report":  "测试结果/论文补测-20261126/实机补测总报告.md",
                   "status_matrix":  "测试结果/论文补测-20261126/正式提交包/正式数据状态矩阵.csv",
@@ -166,5 +159,26 @@
         "historical_playback_outcome_documented": false,
         "other_four_point_failed_attempts_reported_separately": 1,
         "total_including_separate_four_point_attempt": 16
-    }
+    },
+    "current_field_session": {
+        "session_id": "session_20261126_152943_formal",
+        "tool_version": "1.6.1",
+        "report": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/现场记录.md",
+        "formal_trials": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/正式试次.csv",
+        "feedback": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/七通道逐点反馈.csv",
+        "verification": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/会话核对.json",
+        "playback_successes_by_mode": {
+            "GUI": 2,
+            "TEACH": 1
+        },
+        "reviewed_successes_by_mode": {
+            "GUI": 2
+        },
+        "closed_formal_trials": 3,
+        "feedback_rows": 18,
+        "cancel_while_recording_verified": false,
+        "paired_timing_verified": false,
+        "pairing_audit": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/同任务配对核对.csv"
+    },
+    "hand_node_recovery_explanation": "测试结果/论文补测-20261126/正式提交包/节点7恢复过程说明.md"
 }
