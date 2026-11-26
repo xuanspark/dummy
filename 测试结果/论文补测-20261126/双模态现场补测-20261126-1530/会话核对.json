@@ -1,8 +1,8 @@
 {
   "session_id": "session_20261126_152943_formal",
   "tool_version": "1.6.1",
-  "snapshot_at": "2026-11-26T15:39:54+08:00",
-  "last_trial_event_at": "2026-11-26T15:38:45.219577+08:00",
+  "snapshot_at": "2026-11-26T15:54:51+08:00",
+  "last_trial_event_at": "2026-11-26T15:51:45.049147+08:00",
   "closed_formal_trials": [
     {
       "trial_id": "1795678222449606100",
@@ -76,21 +76,53 @@
       "verified_feedback_rows": 6,
       "max_joint_readback_error_deg": 0.0,
       "max_hand_error_deg": 0.77,
-      "review": "",
+      "review": "很流畅",
+      "verified_playback": true
+    },
+    {
+      "trial_id": "1795679171324083300",
+      "mode": "TEACH",
+      "version": "1.6.1",
+      "state": "succeeded",
+      "started_at": "2026-11-26T15:46:11.324086+08:00",
+      "finished_at": "2026-11-26T15:48:16.502897+08:00",
+      "point_count": 3,
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "entry_s": 48.175817000097595,
+      "execution_s": 63.007326099905185,
+      "total_s": 111.18314310000278,
+      "cleanup_s": 13.995659600012004,
+      "session_total_s": 125.17881010007113,
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 5,
+      "verified_feedback_rows": 6,
+      "max_joint_readback_error_deg": 0.01,
+      "max_hand_error_deg": 1.0,
+      "review": "很流畅",
       "verified_playback": true
     }
   ],
-  "open_attempts": [],
+  "open_attempts": [
+    {
+      "trial_id": "1795679476235923400",
+      "mode": "TEACH",
+      "verified_result": false
+    }
+  ],
   "reviewed_successes_by_mode": {
-    "GUI": 2
+    "GUI": 2,
+    "TEACH": 2
   },
   "cancel_tests": [],
   "paired_timing_verified": false,
   "pairing_limit": "缺少经现场确认的共同参考点、预先约定的容差和操作者对应信息，或缺另一模式成功组；不直接将不同任务的耗时配对。",
   "source_sha256": {
-    "trials.jsonl": "3702c01f8b6e0fd5814cce0cf637967682f55caf5070b1b3f18183199df2bfd6",
-    "transactions.jsonl": "3e866abc7a0d487c30f67f6b4ae137ad8de394bc50c2897ecdcd7c813a31c9a4",
-    "串口原始日志.txt": "d318c3cbfbe3793b36ab9972f1822f0cf33c4def8f8e85ad62e23f19e2389213"
+    "trials.jsonl": "84c75421e20f965fcdd0e05cffb48ad7a9476fb502db5a81a06288dc11a62984",
+    "transactions.jsonl": "11f8640ccfaf13f074b1efd03a5ee0b2499ba729af78e2e296de5bd8ba441de8",
+    "串口原始日志.txt": "84ad9c2b9bc177128a72fd57a4fad8fc489ae4775bb0d0d81b3e8aa5e7f975a1"
   },
   "cancel_while_recording_verified": false
 }
