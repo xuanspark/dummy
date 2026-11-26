@@ -3,6 +3,7 @@
     "generated_at":  "2026-11-26",
     "submission_scope":  "历史正式实验、现场功能验收、串口实机复测、软件验证、ROS模拟链路和数据库归档",
     "formal_experiment":  {
+                              "scope":  "三点两轮人工回放实验；历史示教录制另见正式样本清单",
                               "attempts":  13,
                               "succeeded":  11,
                               "failed":  2,
@@ -81,7 +82,8 @@
         "serial_playback_feedback_rows": 2,
         "historical_hand_field": "开合状态码，0为关、1为开；不含原始角度",
         "serial_playback_hand_field": "手爪目标和实际原始角度",
-        "formal_trials_added": 0,
+        "formal_teaching_recording_groups": 2,
+        "formal_playback_trials_added": 0,
         "recordings": [
             {
                 "recording_id": "TEACH-20260503-01",
@@ -147,5 +149,22 @@
             "serial_excerpt": "测试结果/论文补测-20261126/正式实验证据/补充异常-20261126-0046/关键事务摘录.jsonl",
             "serial_request": 95625499
         }
+    },
+    "formal_sample_registry": {
+        "ledger": "测试结果/论文补测-20261126/正式提交包/正式样本清单.csv",
+        "main_groups": 15,
+        "three_point_playback_attempts": 13,
+        "three_point_playback_succeeded": 11,
+        "three_point_playback_failed": 2,
+        "historical_teaching_recordings": 2,
+        "historical_teaching_frames": 173,
+        "historical_recording_ids": [
+            "TEACH-20260503-01",
+            "TEACH-20260503-02"
+        ],
+        "historical_classification_basis": "据操作者确认纳入正式实机录制；两个归档编号对应两份原始录制文件",
+        "historical_playback_outcome_documented": false,
+        "other_four_point_failed_attempts_reported_separately": 1,
+        "total_including_separate_four_point_attempt": 16
     }
 }
