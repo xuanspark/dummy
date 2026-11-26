@@ -1,57 +1,76 @@
 ﻿{
-  "title": "2026年11月26日论文补测正式提交索引",
-  "generated_at": "2026-11-26",
-  "submission_scope": "历史正式实验、现场功能验收、软件验证、ROS模拟链路和数据库归档",
-  "formal_experiment": {
-    "attempts": 13,
-    "succeeded": 11,
-    "failed": 2,
-    "gui_succeeded": 5,
-    "gui_failed": 2,
-    "teach_succeeded": 6,
-    "point_feedback_records": 66,
-    "point_feedback_channels": 6,
-    "joint_max_error_deg": 0.0,
-    "version_scope": "历史版本v1.0.2至v1.4.1为成功样本，v1.5.0和v1.6.1为失败记录"
-  },
-  "field_acceptance": {
-    "teaching": "通过",
-    "playback": "通过",
-    "gripper": "通过",
-    "evidence_type": "现场功能确认",
-    "session_id": "未记录",
-    "trial_id": "未记录",
-    "quantitative_seven_channel": false
-  },
-  "software": {
-    "unit_tests": "29/29通过",
-    "syntax_check": "通过",
-    "scope": "软件逻辑验证，不替代新版实机边界验收"
-  },
-  "ros2": {
-    "simulation_chain": "已有记录",
-    "real_robot_end_to_end": "缺少同一task_id贯通证据",
-    "packet_loss": "无法计算，缺发送端序号"
-  },
-  "database": {
-    "backup_restore": "通过",
-    "verification": "数据库归档/database_backup_verification.json"
-  },
-  "remaining_high_priority": [
-    "v1.6.1 GUI七通道正式成功样本",
-    "v1.6.1实体示教七通道正式成功样本",
-    "同任务GUI与实体示教配对计时",
-    "节点7异常复测的独立session_id和原始日志",
-    "取消回REST失能重新HOME下一组准备的独立实机状态快照",
-    "ROS 2到真实机械臂端到端日志"
-  ],
-  "files": {
-    "report": "测试结果/论文补测-20261126/实机补测总报告.md",
-    "status_matrix": "测试结果/论文补测-20261126/正式提交包/正式数据状态矩阵.csv",
-    "trial_inventory": "正式实验证据/formal_trial_inventory.csv",
-    "point_feedback": "正式实验证据/formal_point_feedback.csv",
-    "pairing": "正式实验证据/配对可比性.csv",
-    "anomaly_mapping": "正式实验证据/异常复测对应关系.csv",
-    "database_verification": "测试结果/论文补测-20261126/数据库归档/database_backup_verification.json"
-  }
+    "title":  "2026年11月26日论文补测正式提交索引",
+    "generated_at":  "2026-11-26",
+    "submission_scope":  "历史正式实验、现场功能验收、串口实机复测、软件验证、ROS模拟链路和数据库归档",
+    "formal_experiment":  {
+                              "attempts":  13,
+                              "succeeded":  11,
+                              "failed":  2,
+                              "gui_succeeded":  5,
+                              "gui_failed":  2,
+                              "teach_succeeded":  6,
+                              "point_feedback_records":  66,
+                              "point_feedback_channels":  6,
+                              "joint_max_error_deg":  0.0,
+                              "version_scope":  "历史版本v1.0.2至v1.4.1为成功样本，v1.5.0和v1.6.1为失败记录"
+                          },
+    "field_acceptance":  {
+                             "teaching":  "通过",
+                             "playback":  "通过",
+                             "gripper":  "通过",
+                             "evidence_type":  "现场功能确认",
+                             "session_id":  "未记录",
+                             "trial_id":  "未记录",
+                             "quantitative_seven_channel":  false
+                         },
+    "software":  {
+                     "unit_tests":  "29/29通过",
+                     "syntax_check":  "通过",
+                     "scope":  "软件逻辑验证，不替代新版实机边界验收"
+                 },
+    "ros2":  {
+                 "simulation_chain":  "已有记录",
+                 "real_robot_end_to_end":  "缺少同一task_id贯通证据",
+                 "packet_loss":  "无法计算，缺发送端序号"
+             },
+    "database":  {
+                     "backup_restore":  "通过",
+                     "verification":  "数据库归档/database_backup_verification.json"
+                 },
+    "remaining_high_priority":  [
+                                    "v1.6.1 GUI七通道正式成功样本",
+                                    "v1.6.1实体示教七通道正式成功样本",
+                                    "同任务GUI与实体示教配对计时",
+                                    "节点7具体现场恢复操作及时间未记录",
+                                    "实体示教录入中取消的独立实机快照",
+                                    "ROS 2到真实机械臂端到端日志"
+                                ],
+    "files":  {
+                  "report":  "测试结果/论文补测-20261126/实机补测总报告.md",
+                  "status_matrix":  "测试结果/论文补测-20261126/正式提交包/正式数据状态矩阵.csv",
+                  "trial_inventory":  "正式实验证据/formal_trial_inventory.csv",
+                  "point_feedback":  "正式实验证据/formal_point_feedback.csv",
+                  "pairing":  "正式实验证据/配对可比性.csv",
+                  "anomaly_mapping":  "正式实验证据/异常复测对应关系.csv",
+                  "database_verification":  "测试结果/论文补测-20261126/数据库归档/database_backup_verification.json"
+              },
+    "hardware_retest":  {
+                            "session_id":  "session_20261126_1430",
+                            "evidence":  "测试结果/论文补测-20261126/实机复测-20261126-1430",
+                            "status":  "节点恢复在线；七通道单点两轮、收尾与重新准备均通过",
+                            "firmware":  "1.6.4",
+                            "hand_node":  "OL",
+                            "previous_offline_session":  "session_20261126_1415",
+                            "previous_offline_evidence":  "测试结果/论文补测-20261126/实机复测-20261126-1415",
+                            "recovery_intervention_documented":  false,
+                            "channel_feedback_records":  2,
+                            "hand_max_error_deg":  0.71,
+                            "joints_max_reported_error_deg":  0,
+                            "home_verified":  true,
+                            "cleanup_to_rest_and_disabled_verified":  true,
+                            "next_group_home_verified":  true,
+                            "cancel_while_recording_tested":  false,
+                            "paired_timing_tested":  false,
+                            "formal_human_trials_added":  0
+                        }
 }

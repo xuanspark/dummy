@@ -1,0 +1,259 @@
+﻿{
+    "session_id":  "session_20261126_1430",
+    "data_scope":  "串口实机功能复测；无人工实验组号、无配对计时",
+    "firmware":  "1.6.4",
+    "session_started_at":  "2026-11-26T14:28:10.405+08:00",
+    "session_closed_at":  "2026-11-26T14:35:10.416+08:00",
+    "comparison_session":  "session_20261126_1415",
+    "recovery_intervention_documented":  false,
+    "online_request":  95674491,
+    "initial_status":  {
+                           "request":  95674492,
+                           "timestamp":  "2026-11-26T14:28:40.585+08:00",
+                           "state":  "NORMAL",
+                           "fault":  "none",
+                           "enabled":  false,
+                           "homed":  false,
+                           "active":  false,
+                           "queue":  0,
+                           "hand_node":  "OL",
+                           "hand_raw_deg":  -7.11,
+                           "hand_age_ms":  7,
+                           "hand_finished":  false,
+                           "hand_stalled":  false
+                       },
+    "start_requests":  [
+                           95674493,
+                           95674513
+                       ],
+    "next_group_start_elapsed_s":  0.078,
+    "next_group_start_status":  {
+                                    "request":  95674514,
+                                    "timestamp":  "2026-11-26T14:34:03.796+08:00",
+                                    "state":  "NORMAL",
+                                    "fault":  "none",
+                                    "enabled":  true,
+                                    "homed":  false,
+                                    "active":  false,
+                                    "queue":  0,
+                                    "hand_node":  "OL",
+                                    "hand_raw_deg":  -0.83,
+                                    "hand_age_ms":  12,
+                                    "hand_finished":  true,
+                                    "hand_stalled":  false
+                                },
+    "hand_reference":  {
+                           "request":  95674498,
+                           "timestamp":  "2026-11-26T14:32:09.040+08:00",
+                           "seconds":  0.724,
+                           "terminal":  "HD_O OK STATE:NORMAL",
+                           "immediate_status":  {
+                                                    "request":  95674499,
+                                                    "timestamp":  "2026-11-26T14:32:09.776+08:00",
+                                                    "state":  "NORMAL",
+                                                    "fault":  "none",
+                                                    "enabled":  true,
+                                                    "homed":  true,
+                                                    "active":  false,
+                                                    "queue":  0,
+                                                    "hand_node":  "OL",
+                                                    "hand_raw_deg":  -194.98,
+                                                    "hand_age_ms":  7,
+                                                    "hand_finished":  false,
+                                                    "hand_stalled":  false
+                                                },
+                           "limit_status":  {
+                                                "request":  95674501,
+                                                "timestamp":  "2026-11-26T14:32:18.868+08:00",
+                                                "state":  "NORMAL",
+                                                "fault":  "none",
+                                                "enabled":  true,
+                                                "homed":  true,
+                                                "active":  false,
+                                                "queue":  0,
+                                                "hand_node":  "OL",
+                                                "hand_raw_deg":  -194.33,
+                                                "hand_age_ms":  6,
+                                                "hand_finished":  true,
+                                                "hand_stalled":  true
+                                            },
+                           "closed_deg":  0,
+                           "opened_deg":  -194.38
+                       },
+    "playback":  {
+                     "points":  1,
+                     "loops":  2,
+                     "speed_parameter":  5,
+                     "completed_records":  2,
+                     "evidence":  "七通道逐轮反馈.csv",
+                     "passed":  true
+                 },
+    "stages":  {
+                   "initial_home":  {
+                                        "request":  95674495,
+                                        "timestamp":  "2026-11-26T14:30:59.072+08:00",
+                                        "terminal":  "Home OK STATE:NORMAL",
+                                        "command_seconds":  12.656,
+                                        "position_request":  95674496,
+                                        "target_joints_deg":  [
+                                                                  0,
+                                                                  0,
+                                                                  90,
+                                                                  0,
+                                                                  0,
+                                                                  0
+                                                              ],
+                                        "actual_joints_deg":  [
+                                                                  0,
+                                                                  0,
+                                                                  90,
+                                                                  0,
+                                                                  0,
+                                                                  0
+                                                              ],
+                                        "joint_max_error_deg":  0,
+                                        "status":  {
+                                                       "request":  95674497,
+                                                       "timestamp":  "2026-11-26T14:31:38.297+08:00",
+                                                       "state":  "NORMAL",
+                                                       "fault":  "none",
+                                                       "enabled":  true,
+                                                       "homed":  true,
+                                                       "active":  false,
+                                                       "queue":  0,
+                                                       "hand_node":  "OL",
+                                                       "hand_raw_deg":  -7.11,
+                                                       "hand_age_ms":  6,
+                                                       "hand_finished":  true,
+                                                       "hand_stalled":  false
+                                                   },
+                                        "passed":  true
+                                    },
+                   "playback_cleanup":  {
+                                            "request":  95674510,
+                                            "timestamp":  "2026-11-26T14:33:29.168+08:00",
+                                            "terminal":  "Close OK STATE:NORMAL",
+                                            "command_seconds":  13.141,
+                                            "position_request":  95674511,
+                                            "target_joints_deg":  [
+                                                                      0,
+                                                                      -75,
+                                                                      180,
+                                                                      0,
+                                                                      0,
+                                                                      0
+                                                                  ],
+                                            "actual_joints_deg":  [
+                                                                      0,
+                                                                      -75,
+                                                                      180,
+                                                                      0,
+                                                                      0,
+                                                                      0
+                                                                  ],
+                                            "joint_max_error_deg":  0,
+                                            "status":  {
+                                                           "request":  95674512,
+                                                           "timestamp":  "2026-11-26T14:33:42.337+08:00",
+                                                           "state":  "NORMAL",
+                                                           "fault":  "none",
+                                                           "enabled":  false,
+                                                           "homed":  false,
+                                                           "active":  false,
+                                                           "queue":  0,
+                                                           "hand_node":  "OL",
+                                                           "hand_raw_deg":  -0.83,
+                                                           "hand_age_ms":  7,
+                                                           "hand_finished":  false,
+                                                           "hand_stalled":  false
+                                                       },
+                                            "passed":  true
+                                        },
+                   "next_group_home":  {
+                                           "request":  95674515,
+                                           "timestamp":  "2026-11-26T14:34:12.702+08:00",
+                                           "terminal":  "Home OK STATE:NORMAL",
+                                           "command_seconds":  12.643,
+                                           "position_request":  95674516,
+                                           "target_joints_deg":  [
+                                                                     0,
+                                                                     0,
+                                                                     90,
+                                                                     0,
+                                                                     0,
+                                                                     0
+                                                                 ],
+                                           "actual_joints_deg":  [
+                                                                     0,
+                                                                     0,
+                                                                     90,
+                                                                     0,
+                                                                     0,
+                                                                     0
+                                                                 ],
+                                           "joint_max_error_deg":  0,
+                                           "status":  {
+                                                          "request":  95674517,
+                                                          "timestamp":  "2026-11-26T14:34:25.368+08:00",
+                                                          "state":  "NORMAL",
+                                                          "fault":  "none",
+                                                          "enabled":  true,
+                                                          "homed":  true,
+                                                          "active":  false,
+                                                          "queue":  0,
+                                                          "hand_node":  "OL",
+                                                          "hand_raw_deg":  -0.83,
+                                                          "hand_age_ms":  6,
+                                                          "hand_finished":  true,
+                                                          "hand_stalled":  false
+                                                      },
+                                           "passed":  true
+                                       },
+                   "final_rest":  {
+                                      "request":  95674518,
+                                      "timestamp":  "2026-11-26T14:34:38.257+08:00",
+                                      "terminal":  "Close OK STATE:NORMAL",
+                                      "command_seconds":  13.361,
+                                      "position_request":  95674519,
+                                      "target_joints_deg":  [
+                                                                0,
+                                                                -75,
+                                                                180,
+                                                                0,
+                                                                0,
+                                                                0
+                                                            ],
+                                      "actual_joints_deg":  [
+                                                                0,
+                                                                -74.99,
+                                                                180,
+                                                                0,
+                                                                0,
+                                                                0
+                                                            ],
+                                      "joint_max_error_deg":  0.01,
+                                      "status":  {
+                                                     "request":  95674520,
+                                                     "timestamp":  "2026-11-26T14:34:51.659+08:00",
+                                                     "state":  "NORMAL",
+                                                     "fault":  "none",
+                                                     "enabled":  false,
+                                                     "homed":  false,
+                                                     "active":  false,
+                                                     "queue":  0,
+                                                     "hand_node":  "OL",
+                                                     "hand_raw_deg":  -0.82,
+                                                     "hand_age_ms":  8,
+                                                     "hand_finished":  false,
+                                                     "hand_stalled":  false
+                                                 },
+                                      "passed":  true
+                                  }
+               },
+    "cancel_while_recording_tested":  false,
+    "paired_timing_tested":  false,
+    "raw_evidence":  [
+                         "transactions.jsonl",
+                         "串口原始日志.txt"
+                     ]
+}

@@ -1,3 +1,5 @@
-﻿record_id,event_time,version,session_id,event,command_or_state,treatment,final_state,raw_log_path,followup_log_path,notes
-E001,2026-11-26T01:23:39+08:00,1.6.1,resume-20261126-2,历史异常,!HD_O -> node_safety_latched,记录中未写明处理措施,失败,teach-studio/artifacts/paper-20261125/human/resume-20261126-2/serial/transactions.jsonl,,手爪节点7反馈NL并进入急停
-E002,2026-11-26,1.6.1,现场确认补充.md,现场验收,实体示教与回放通过,现场操作者确认通过,通过,teach-studio/artifacts/paper-20261126/现场确认补充.md,,当前文件未记录具体复测命令和独立session_id
+﻿"record_id","event_time","version","session_id","event","command_or_state","treatment","final_state","raw_log_path","followup_log_path","notes"
+"E001","2026-11-26T01:23:39+08:00","1.6.1","resume-20261126-2","历史异常","!HD_O -> node_safety_latched","记录中未写明处理措施","失败","teach-studio/artifacts/paper-20261125/human/resume-20261126-2/serial/transactions.jsonl","","手爪节点7反馈NL并进入急停"
+"E002","2026-11-26","","","现场验收","实体示教与回放通过","现场操作者确认通过","通过","测试结果/论文补测-20261126/现场确认补充.md","","人工功能确认；没有复测指令、版本、独立会话或逐点日志"
+"E003","2026-11-26T14:14:34+08:00","","session_20261126_1415","独立状态复测","#STATUS/#ONLINE/!START","安全确认后读取状态；!START返回not_enabled","STATE:NORMAL FAULT:none ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0 HAND[7] NL","测试结果/论文补测-20261126/实机复测-20261126-1415/transactions.jsonl","测试结果/论文补测-20261126/实机复测-20261126-1430/transactions.jsonl","串口直连、固件1.6.4；节点离线期间未执行HOME和七通道回放"
+"E004","2026-11-26T14:28:40+08:00","","session_20261126_1430","节点恢复后独立复测","#ONLINE、!START、!HOME、!HD_O、七通道单点两轮、!CLOSE","现场通知恢复在线后进行串口验证；具体恢复操作未记录","七通道最小回放通过；回放后收尾及重新准备通过；最终REST失能","测试结果/论文补测-20261126/实机复测-20261126-1430/transactions.jsonl","","串口直连、固件1.6.4；不是v1.6.1 GUI或实体示教正式样本"
