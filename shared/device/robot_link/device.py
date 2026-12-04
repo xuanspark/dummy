@@ -74,7 +74,8 @@ def validate_command(command):
                 if name == "#SETPID" and not number.is_integer():
                     raise ValueError("PID 参数必须为非负整数")
     elif name in {"#OFFSET_J", "#REBOOT"}:
-        if len(arguments) != 1 or not finite(arguments[0], 0 if name == "#REBOOT" else 1, 7).is_integer():
+        valid_all = (name == "#REBOOT" and not arguments) or (name == "#OFFSET_J" and arguments == ["all"])
+        if not valid_all and (len(arguments) != 1 or not finite(arguments[0], 0 if name == "#REBOOT" else 1, 7).is_integer()):
             raise ValueError("节点编号不正确")
     else:
         raise ValueError("此命令尚未开放，请使用界面提供的指令")
@@ -100,7 +101,7 @@ class SerialRobot:
     def snapshot(self):
         with self.lock:
             age = time.monotonic() - self.last_update if self.last_update else None
-            return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required}
+            return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "port_open": bool(self.link), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required}
 
     @staticmethod
     def ports():
@@ -131,7 +132,7 @@ class SerialRobot:
     def disconnect(self):
         with self.operation_lock:
             state = self.snapshot()
-            if state["teaching"] or state["active"] or state.get("queue"):
+            if state["connected"] and (state["teaching"] or state["active"] or state.get("queue")):
                 raise ValueError("设备仍在示教或执行任务，请先完成收尾再断开")
             if self.link:
                 with self.refresh_lock:
@@ -200,6 +201,17 @@ class SerialRobot:
         if not self.link:
             raise ConnectionError("请先连接机械臂")
         name = command.split()[0]
+        if name == "!RESUME" and self.review_required:
+            state = self.refresh()
+            if state["active"] or state["queue"] or state["teaching"]:
+                raise ValueError("急停保留了动作或示教状态，不能自动恢复；请在现场处理残留任务后重新连接")
+            result = self.link.request(command, timeout=8)
+            state = self.refresh()
+            if state["state"] != "NORMAL" or state["fault"] != "none" or state["active"] or state["queue"]:
+                raise ValueError("恢复指令已返回，但设备状态尚未通过核验")
+            self.review_required = False
+            self.reference = False
+            return {**result, "message": "设备已恢复正常；请重新核对姿态并建立手爪参考"}
         if self.review_required and name not in QUERIES | {"!STOP", "!CLOSE"}:
             raise ValueError("上次运动结果待核对，请先核对设备状态并重新连接")
         if name == "!HD_POS" and not self.reference:

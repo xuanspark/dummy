@@ -10,6 +10,7 @@ export function useWorkbench(edition) {
   let timer
   let cursor = 0
   let polling = false
+  let noticeTimer
   const ready = computed(() => state.status.connected && !state.busy && !state.status.active_task_id)
   const canMove = computed(() => ready.value && state.status.enabled && !state.status.teaching && !state.status.requires_review)
   const robotName = computed(() => {
@@ -60,6 +61,8 @@ export function useWorkbench(edition) {
       const result = await action()
       if (result?.task_id) state.task = await request(`/tasks/${result.task_id}`)
       state.notice = message || result?.message || '操作完成'
+      clearTimeout(noticeTimer)
+      noticeTimer = setTimeout(() => { state.notice = '' }, 4500)
       log(state.notice)
       await refresh()
       return result
@@ -90,7 +93,8 @@ export function useWorkbench(edition) {
     })
   }
   async function connect() {
-    const disconnecting = state.status.connected && !state.status.simulation
+    const disconnecting = (state.status.port_open || state.status.connected) && !state.status.simulation
+    if (disconnecting && !state.status.connected && !await confirm('断开异常连接', '当前设备状态已过期。断开串口不会证明机械臂已经停止，请先在现场核对状态，再重新连接。')) return
     const result = await perform(() => request(`/device/${disconnecting ? 'disconnect' : 'connect'}`, 'POST', disconnecting ? undefined : {
       port: connection.port, baudrate: Number(connection.baudrate),
     }))
@@ -137,6 +141,6 @@ export function useWorkbench(edition) {
     scan()
     timer = setInterval(refresh, 650)
   })
-  onUnmounted(() => { clearInterval(timer); finishConfirm(false) })
+  onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); finishConfirm(false) })
   return { state, connection, dialog, confirmed, ready, canMove, robotName, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs }
 }

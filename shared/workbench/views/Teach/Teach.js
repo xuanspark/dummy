@@ -66,9 +66,13 @@ export default defineComponent({
     async function finish() {
       if (!await props.bench.confirm('结束录入并休息', '已存点位会保留。请松手并清空运动区域，机械臂将退出示教、回 REST 并失能。')) return
       return props.bench.perform(async () => {
-        await saveData()
+        let saveError
+        try { await saveData() }
+        catch (error) { saveError = error }
         if (props.bench.state.status.teaching) await request('/teach/mode', 'POST', { enabled: false })
-        return request('/device/command', 'POST', { command: '!CLOSE', confirmed: true })
+        const result = await request('/device/command', 'POST', { command: '!CLOSE', confirmed: true })
+        if (saveError) throw new Error(`设备已完成休息指令，但程序未能保存：${saveError.message}。当前编辑内容仍保留，请修正后保存。`)
+        return result
       }, '录入结束，程序已保存；请以 REST 与失能回读为准')
     }
     async function run(point) {

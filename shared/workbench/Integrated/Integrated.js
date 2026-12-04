@@ -1,0 +1,44 @@
+import { computed, defineComponent, nextTick, ref, watch } from 'vue'
+import { useWorkbench } from '../useWorkbench.js'
+import Icon from '../components/Icon.vue'
+import BasicSettings from './BasicSettings/BasicSettings.vue'
+import MotionControl from './MotionControl/MotionControl.vue'
+import Teach from './Teach/Teach.vue'
+
+export default defineComponent({
+  components: { Icon, BasicSettings, MotionControl, Teach },
+  props: { edition: { type: String, default: 'local' }, version: { type: String, required: true } },
+  setup(props) {
+    const bench = useWorkbench(props.edition)
+    const pages = [
+      { key: 'settings', name: '基础控制', component: 'BasicSettings', icon: 'sliders' },
+      { key: 'motion', name: '运动控制', component: 'MotionControl', icon: 'motion' },
+      { key: 'teach', name: '示教控制', component: 'Teach', icon: 'teach' },
+    ]
+    const page = ref('settings')
+    const current = computed(() => pages.find(item => item.key === page.value))
+    const input = ref('')
+    const terminal = ref(null)
+    const filter = ref('all')
+    const history = []
+    let historyIndex = 0
+    const lines = computed(() => bench.state.logs.filter(item => filter.value === 'all' || item.direction === filter.value))
+    watch(() => bench.state.logs.length, async () => {
+      await nextTick()
+      terminal.value?.scrollTo({ top: terminal.value.scrollHeight })
+    })
+    function submit() {
+      const value = input.value.trim()
+      if (!value) return
+      history.push(value)
+      historyIndex = history.length
+      input.value = ''
+      bench.command(value)
+    }
+    function recall(step) {
+      historyIndex = Math.max(0, Math.min(history.length, historyIndex + step))
+      input.value = history[historyIndex] || ''
+    }
+    return { bench, state: bench.state, connection: bench.connection, pages, page, current, input, terminal, filter, lines, submit, recall }
+  },
+})
