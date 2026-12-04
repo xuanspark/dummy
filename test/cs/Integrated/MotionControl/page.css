@@ -40,7 +40,7 @@
 
 .hand-control-line {
   display: grid;
-  grid-template-columns: 193px 80px minmax(0, 1fr) 68px 86px;
+  grid-template-columns: 193px 1px 86px 68px minmax(0, 1fr) 112px;
   gap: 10px;
   align-items: center;
   margin-top: 8px;
@@ -56,17 +56,6 @@
 
 .hand-buttons .command-symbol {
   display: none;
-}
-
-.hand-label {
-  display: grid;
-  gap: 3px;
-  font-size: 11px;
-}
-
-.hand-label small {
-  color: var(--muted);
-  font-size: 9px;
 }
 
 .joints-panel {

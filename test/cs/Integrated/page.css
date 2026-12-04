@@ -1,20 +1,29 @@
-/* 三页共享自适应画布，终端行始终占工作区高度的百分之三十。 */
+/* 三页共用显示宽度；示教页加高后允许纵向滚动，避免缩窄或裁切。 */
 body[data-integrated="true"] #app {
   width: 100%;
   height: 100dvh;
-  padding: 0;
-  display: block;
+  padding: 8px;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 
 body[data-integrated="true"] .workbench {
-  width: 100%;
-  height: 100%;
+  width: 790px;
+  height: 535px;
+  flex: 0 0 auto;
+  zoom: var(--fit-scale, 1);
   display: grid;
-  grid-template-rows: 20px 32px 36px minmax(0, 1fr) 30%;
-  gap: 4px;
+  grid-template-rows: 20px 32px 44px auto minmax(0, 1fr);
+  gap: 3px;
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  overflow: visible;
 }
 
 body[data-integrated="true"] main {
@@ -45,52 +54,13 @@ body[data-integrated="true"] footer {
   display: none;
 }
 
-.connection-bar {
-  grid-row: 3;
-  margin: 0 8px;
-  padding: 3px 8px;
-  align-items: center;
-}
-
-.connection-field {
-  flex-direction: row;
-  align-items: center;
-  gap: 4px;
-}
-
-.connection-field > span {
-  flex-shrink: 0;
-}
-
-.connection-field > select {
-  width: 0;
-  flex: 1;
-}
-
-.connection-field:has(> .button) > span {
-  display: none;
-}
-
-.connection-field > .button {
-  width: 100%;
-}
-
-.connection-status,
-.robot-status {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-}
-
-.connection-field > b {
-  min-height: 12px;
-  line-height: 12px;
-}
-
 #page-content {
   grid-row: 4;
-  margin: 0 8px;
+  margin: -3px 8px 0;
   min-height: 0;
+  background: var(--surface);
+  border-radius: 0 0 8px 8px;
+  padding-bottom: 6px;
 }
 
 .field {
@@ -109,13 +79,19 @@ select {
 }
 
 .command {
-  min-height: 30px;
+  min-height: 40px;
   padding: 2px 5px;
 }
 
 .command > span:nth-child(2),
 .group-label {
   gap: 1px;
+}
+
+/* 示教页单独增加设计高度：左侧八条程序仍完整可见，日志可同时显示多行。 */
+body[data-integrated="true"][data-page="Teach"] .workbench {
+  height: 650px;
+  grid-template-rows: 20px 32px 44px minmax(0, 1fr) 160px;
 }
 
 /* 终端参与正常布局，示教页也不再使用覆盖面板。 */
@@ -162,16 +138,236 @@ body[data-integrated="true"] .console-panel:not(.collapsed) .console-lines {
   bottom: 32%;
 }
 
-/* 基础页维持六条完整操作带，标签与输入在同一水平线上对齐。 */
+/* 无参数命令色块：英文大写 + 中文双行，语义配色，尺寸贴合原命令按钮。 */
+.quick {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 2px;
+  border: 1px solid #ffffff2e;
+  border-radius: 5px;
+  background: var(--quick-blue);
+  color: #fff;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: filter .15s, box-shadow .15s, background-color .15s;
+}
+.quick b {
+  max-width: 100%;
+  font: 600 10px/12px "Segoe UI", sans-serif;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quick span {
+  max-width: 100%;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quick.tone-green { background: var(--quick-green); }
+.quick.tone-blue { background: var(--quick-blue); }
+.quick.tone-red { background: var(--quick-red); }
+.quick.tone-orange { background: var(--quick-orange); }
+.quick.tone-teal { background: var(--quick-teal); }
+.quick.tone-purple { background: var(--quick-purple); }
+.quick.tone-gray { background: var(--quick-gray); }
+.quick:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 1px 5px #10203038; }
+.quick:active:not(:disabled) { filter: brightness(.93); }
+.quick:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.quick:disabled { filter: saturate(.3); opacity: .5; cursor: default; }
+
+/* ── 按钮边界强化（只调整描边与投影，不改变任何控件的宽高） ── */
+
+/* 1. 彩色色块：边缘加深并加一道顶部微高光，色块与白卡之间一眼可分。 */
+.quick {
+  border-color: rgba(9, 26, 43, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+.quick:hover:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 2px 7px rgba(24, 41, 63, .24);
+}
+.quick:active:not(:disabled) {
+  box-shadow: inset 0 2px 4px rgba(9, 26, 43, .24);
+}
+
+/* 2. 分段控件外框：描边更实 + 极轻投影，段间白色分隔更利落。 */
+.cmd-field,
+.set-cmd,
+.light-bar {
+  box-shadow: 0 1px 2px rgba(36, 49, 73, .09);
+}
+.cmd-field-label,
+.set-cmd-label,
+.light-block {
+  border-right-color: rgba(255, 255, 255, .6);
+}
+
+/* 3. 中性描边按钮：默认边界更明确，悬停/聚焦状态更清晰。 */
+.button {
+  border-color: #c6dbef;
+}
+.button:hover:not(:disabled) {
+  box-shadow: 0 2px 6px rgba(36, 49, 73, .16);
+}
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.primary { border-color: var(--accent-deep); }
+.soft { border-color: var(--accent-line); }
+
+/* 各页色块按所在容器的行高与列宽贴合，不改变原有网格比例。 */
+.query-line > .quick, .motion-command-line > .quick,
+.hand-buttons .quick { width: 100%; height: 100%; }
+.settings-layout .quick { min-height: 40px; }
+.hand-buttons .quick { min-height: 40px; }
+.query-line > .quick { min-height: 40px; }
+.query-line > .quick b { font-size: 12px; line-height: 14px; }
+.query-line > .quick span { font-size: 11px; }
+.motion-command-line > .quick { min-height: 40px; }
+.teach-toolbar .quick, .playback-bar .quick, .program-heading .quick {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 1px 8px;
+}
+.teach-toolbar .quick b, .teach-toolbar .quick span,
+.playback-bar .quick b, .playback-bar .quick span,
+.program-heading .quick b, .program-heading .quick span {
+  font-size: 9px;
+  line-height: 10px;
+}
+
+/* 色块替换命令按钮后，补齐与原 .command 一致的对齐与高度。 */
+.query-line, .motion-command-line, .maintenance-line, .lighting-line, .hand-control-line { align-items: center; }
+.joint-footer .quick, .program-footer .quick { min-height: 40px; padding: 1px 8px; }
+
+/* 三页共用基础控制页连接行：覆盖示教独立页在 base.css 中的专属内边距。 */
+body[data-integrated="true"] .connection-bar {
+  grid-row: 3;
+  margin: 0 8px;
+  padding: 2px 20px;
+  align-items: center;
+  background: var(--surface);
+  border: none;
+  border-radius: 8px 8px 0 0;
+  grid-template-columns: 1.25fr 1.35fr 1.15fr .7fr .7fr .7fr .95fr .95fr;
+}
+.connection-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+.connection-field > span { flex-shrink: 0; }
+.connection-field > .cselect { width: 0; flex: 1; }
+.connection-field:has(> .button) > span,
+.connection-field:has(> .quick) > span { display: none; }
+.connection-field > .button { width: 100%; }
+.connection-field > .quick { width: 100%; min-height: 40px; padding: 1px 3px; }
+.connection-field > .quick b { font: 600 11px/1.15 "Segoe UI", sans-serif; }
+.connection-field > .quick span { font-size: 10px; }
+.connection-field > span { font-size: 11px; }
+.connection-bar .connection-field > .button { min-height: 40px; font-size: 11px; }
+.connection-bar select { height: 40px; font-size: 11px; }
+/* 波特率等下拉留出箭头空间，避免 115200 被截断。 */
+.connection-bar .connection-field > .cselect > select { padding-right: 16px; }
+.connection-status,
+.robot-status {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.connection-field > b { min-height: 12px; line-height: 12px; }
+
+/* 连接状态 / 机械臂状态：小标签 + 加粗数值 + 状态圆点，两列结构一致。 */
+.connection-bar .connection-status > span,
+.connection-bar .robot-status > span {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 13px;
+  letter-spacing: .04em;
+}
+.connection-bar .connection-status > b,
+.connection-bar .robot-status > b {
+  min-height: 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--ink);
+}
+.connection-bar .robot-status b { color: var(--ink); }
+.connection-bar .status-dot {
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  box-shadow: 0 0 0 3px #2ecc7126;
+}
+.connection-bar .robot-dot { background: var(--accent); box-shadow: 0 0 0 3px #2f6fb826; }
+.connection-bar .robot-status.offline .robot-dot { background: var(--muted); box-shadow: none; }
+/* 急停状态：圆点与数值同时转红。 */
+.connection-bar .robot-status.estop .robot-dot { background: var(--quick-red); box-shadow: 0 0 0 3px #e0525266; }
+.connection-bar .robot-status.estop b { color: var(--quick-red); }
+/* 断开状态时“连接”按钮给出可点击提示；急停按下时高亮。 */
+.connection-bar .button.can-connect { border-color: var(--green); color: var(--green); font-weight: 600; }
+.connection-bar .quick.is-active { box-shadow: 0 0 0 2px #ffffffb3 inset; filter: brightness(1.06); }
+
+/* 端口 / 波特率沿用零点漂移（OFFSET）的命令字段样式：蓝色标签块 + 内嵌下拉。 */
+.connection-bar .cmd-field { width: fit-content; }
+.connection-bar .cmd-field .cmd-field-label {
+  min-width: 56px;
+  min-height: 38px;
+  height: 40px;
+  padding: 2px 10px;
+  color: #fff;
+}
+.connection-bar .cmd-field .cmd-field-label b { font: 600 11px/1.15 "Segoe UI", sans-serif; letter-spacing: .03em; }
+.connection-bar .cmd-field .cmd-field-label span { font-size: 10px; color: #fff; opacity: .92; }
+.connection-bar .cmd-field > .cselect { width: auto; flex: 0 0 auto; }
+.connection-bar .cmd-field select {
+  width: 54px;
+  height: 40px;
+  font-size: 12px;
+  padding: 0 14px 0 5px;
+}
+.connection-bar .baud-field select { width: 62px; }
+
+/* 基础页四条操作带：状态查询在首行，维护行（含参数查询）随后。 */
 .settings-layout {
-  grid-template-rows: repeat(6, minmax(0, 1fr));
-  gap: 3px;
+  grid-template-rows: repeat(4, auto);
+  grid-template-areas: "query" "maintenance" "limits" "rgb";
+  gap: 2px;
+  align-content: start;
+}
+.settings-layout > .set-row-panel {
+  grid-area: limits;
 }
 
 .settings-layout > .panel {
-  padding: 2px 8px;
+  padding: 1px 8px;
   align-content: center;
   border-radius: 6px;
+  background: transparent;
+  border: none;
+}
+
+/* 四行操作带标签字号统一：英文 11px / 中文 10px，各行一致。 */
+.settings-layout :is(.quick, .cmd-field-label, .set-cmd-label, .light-block) b {
+  font-size: 11px;
+  line-height: 1.15;
+}
+.settings-layout :is(.quick, .cmd-field-label, .set-cmd-label, .light-block) span {
+  font-size: 10px;
 }
 
 .settings-layout .field {
@@ -191,7 +387,8 @@ body[data-integrated="true"] .console-panel:not(.collapsed) .console-lines {
 }
 
 .query-line {
-  grid-template-columns: repeat(6, minmax(0, 1fr)) 124px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0 12px;
 }
 
 .query-line .command,
@@ -199,20 +396,193 @@ body[data-integrated="true"] .console-panel:not(.collapsed) .console-lines {
   min-height: 30px;
 }
 
-.maintenance-line {
-  grid-template-columns: 77px 1.5fr 90px 1.4fr 1.4fr;
-  gap: 6px;
+/* 灯光控制行：同一行内分两组——灯条（开关 + 模式）与自定义颜色条，组间留 10px 间距。 */
+.lighting-line {
+  display: flex;
   align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding-left: 12px;
+  padding-right: 12px;
 }
+.lighting-line .color-bar { flex: 0 0 auto; }
+
+/* 灯光条撑满剩余宽度，内部模式下拉与 RGB 数值框吸收多余宽度。 */
+.light-bar { flex: 1 1 auto; min-width: 0; }
+.light-bar .light-mode { flex: 0 0 auto; }
+.light-bar .light-mode select { flex: 0 1 auto; width: auto; min-width: 76px; }
+.light-bar .light-colors { flex: 1 1 auto; }
+.light-bar .light-colors input[type="number"] { flex: 1 1 0; width: auto; min-width: 20px; }
+
+/* 灯光行：左侧灯条按内容宽度，节点状态查询靠右。 */
+.lighting-line .light-bar { flex: 0 0 auto; }
+.lighting-line .light-online { flex: 0 1 auto; min-width: 0; margin-left: auto; }
+
+/* 节点状态查询：独立于灯光条之外的自包含控件。 */
+.light-online {
+  display: inline-flex;
+  align-items: stretch;
+  height: 40px;
+  flex: 0 0 auto;
+  border: 1px solid var(--quick-green);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.light-online > :first-child { border-radius: 4px 0 0 4px; }
+
+/* 通用命令行式控件：命令与参数合成一个控件，外层一个框，内部无嵌套框。 */
+.cmd-field {
+  --cmd-field-color: var(--accent);
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  width: fit-content;
+  min-width: 0;
+  border: 1px solid var(--cmd-field-color);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.cmd-field > :first-child { border-radius: 4px 0 0 4px; }
+.cmd-field.tone-green { --cmd-field-color: var(--quick-green); }
+.cmd-field.tone-teal { --cmd-field-color: var(--quick-teal); }
+.cmd-field.tone-orange { --cmd-field-color: var(--quick-orange); }
+.cmd-field-label {
+  display: grid;
+  gap: 1px;
+  place-items: center;
+  align-content: center;
+  flex-shrink: 0;
+  min-width: 76px;
+  min-height: 38px;
+  padding: 2px 10px;
+  border: 0;
+  border-right: 1px solid #ffffff4d;
+  background: var(--cmd-field-color);
+  color: #fff;
+  line-height: 1.1;
+  text-align: center;
+}
+.cmd-field-label b { font: 600 12px/1.15 "Segoe UI", sans-serif; text-transform: uppercase; white-space: nowrap; }
+.cmd-field-label span { font-size: 11px; white-space: nowrap; }
+.cmd-field-label:hover:not(:disabled) { filter: brightness(.92); }
+.cmd-field-label:active:not(:disabled) { filter: brightness(.86); }
+.cmd-field select,
+.cmd-field input[type="number"] {
+  align-self: stretch;
+  width: 44px;
+  min-width: 0;
+  height: 38px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 10px;
+}
+.cmd-field select {
+  width: 36px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 24 24' fill='none' stroke='%23657f99' stroke-width='3'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 9px 0 5px;
+}
+.cmd-field input[type="number"] {
+  padding: 0 4px;
+  line-height: 38px;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.cmd-field input::-webkit-outer-spin-button,
+.cmd-field input::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+.cmd-field-param {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  background: var(--surface);
+}
+.cmd-field-param input[type="number"] {
+  width: 28px;
+  padding: 0 1px 0 3px;
+  text-align: right;
+}
+.cmd-field-unit {
+  flex-shrink: 0;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--muted);
+}
+.cmd-field :is(button, input, select):focus,
+.cmd-field :is(button, input, select):focus-visible { outline: none; }
 
 .query-parameters {
   background: var(--well);
 }
 
+/* 查询参数区：第 5 版全合并命令控件（收窄版），保留 quick 双行色块。 */
 .query-group {
-  grid-template-columns: 90px 1fr 1fr auto;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 0;
 }
+.query-cmd {
+  display: inline-flex;
+  align-items: stretch;
+  height: 34px;
+  width: fit-content;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.query-cmd > :first-child { border-radius: 4px 0 0 4px; }
+.query-cmd > .quick {
+  flex: 0 0 auto;
+  min-width: 72px;
+  min-height: 0;
+  height: 100%;
+  padding: 2px 6px;
+  border: 0;
+  border-right: 1px solid #ffffff4d;
+  border-radius: 0;
+}
+.query-cmd > .quick b { font-size: 11px; }
+.query-cmd > .quick span { font-size: 10px; }
+.query-cmd select {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 24 24' fill='none' stroke='%23657f99' stroke-width='3'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 3px center;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 14px 0 14px;
+  color: var(--ink);
+  font-size: 10px;
+  text-align: center;
+  text-align-last: center;
+  text-indent: 0;
+}
+.query-cmd > .cselect + .cselect { border-left: 1px solid var(--line); }
+/* 节点下拉：GETLIMIT 节点更窄，GETPID 节点窄 */
+.query-cmd select#query-limit-node { width: 42px; padding: 0 11px; }
+.query-cmd select#query-pid-node { width: 44px; padding: 0 11px; }
+.query-cmd select.query-param {
+  width: 60px;
+  padding: 0 14px;
+}
+.query-cmd select#pid-parameter {
+  width: 42px;
+  padding: 0 10px;
+}
+.query-cmd :is(button, select):focus,
+.query-cmd :is(button, select):focus-visible { outline: none; }
 
 .limit-panel {
   grid-template-columns: 108px 1fr 1.1fr 1.05fr 1.4fr 78px;
@@ -224,34 +594,402 @@ body[data-integrated="true"] .console-panel:not(.collapsed) .console-lines {
   gap: 6px;
 }
 
+/* 设置面板：命令块 + 节点 + 多数值参数合成整体控件（窄版，命令块即执行）。 */
+.set-row-panel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.set-cmd {
+  display: inline-flex;
+  align-items: stretch;
+  height: 40px;
+  flex: 0 0 auto;
+  max-width: 100%;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.set-cmd > :first-child { border-radius: 4px 0 0 4px; }
+.set-cmd-label {
+  display: grid;
+  gap: 1px;
+  place-items: center;
+  align-content: center;
+  flex: 0 0 auto;
+  min-width: 72px;
+  padding: 2px 8px;
+  border: 0;
+  border-right: 1px solid #ffffff4d;
+  background: var(--accent);
+  color: #fff;
+  line-height: 1.1;
+  text-align: center;
+}
+.set-cmd-label b { font: 600 11px/1.15 "Segoe UI", sans-serif; text-transform: uppercase; white-space: nowrap; }
+.set-cmd-label span { font-size: 9px; white-space: nowrap; }
+.set-cmd-label:hover:not(:disabled) { filter: brightness(.92); }
+.set-cmd-label:active:not(:disabled) { filter: brightness(.86); }
+.set-node {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-right: 1px solid var(--line);
+}
+.set-node select {
+  width: 36px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 24 24' fill='none' stroke='%23657f99' stroke-width='3'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 10px 0 2px;
+  color: var(--ink);
+  font-size: 10px;
+}
+.set-param {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-right: 1px solid var(--line);
+}
+.set-param:last-of-type { border-right: 0; padding-right: 8px; }
+.set-plabel { flex-shrink: 0; font-size: 9px; color: var(--muted); white-space: nowrap; }
+.set-unit { flex-shrink: 0; font-size: 9px; color: var(--muted); white-space: nowrap; }
+.set-param input[type="number"] {
+  width: 36px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--well);
+  color: var(--ink);
+  font-size: 11px;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.set-param input[type="number"]::-webkit-outer-spin-button,
+.set-param input[type="number"]::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+.set-cmd :is(button, select, input):focus,
+.set-cmd :is(button, select, input):focus-visible { outline: none; }
+
 .parameter-panel {
   align-items: center;
 }
 
-.lighting-line {
-  grid-template-columns: 176px 240px minmax(0, 1fr);
+/* 灯光控制行：单条外框四段（RGB ON/OFF + 模式 + 自定义颜色），彩色命令块即执行。 */
+/* 维护行：五个维护控件 + 两个参数查询控件并作一行，竖线分隔两组。 */
+.maintenance-line {
+  display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding-left: 12px;
+  padding-right: 12px;
 }
 
-.light-mode,
-.custom-light,
-.maintenance-group {
-  align-items: center;
+/* 收窄对齐：行内文字禁止换行防塌陷，间隙与标签/下拉内边距压缩腾出收窄空间。 */
+.maintenance-line :is(.quick, .cmd-field-label) :is(b, span) { white-space: nowrap; }
+.maintenance-line .cmd-field-label { min-width: 60px; padding: 2px 3px; }
+.maintenance-line .cmd-field select { width: 30px; padding: 0 8px 0 4px; }
+.maintenance-line .query-cmd > .quick { min-width: 62px; }
+.maintenance-line .query-cmd select { padding: 0 6px; width: 33px; }
+.maintenance-line .query-cmd select#query-limit-node,
+.maintenance-line .query-cmd select#query-pid-node,
+.maintenance-line .query-cmd select#pid-parameter { width: 33px; padding: 0 6px; }
+
+.line-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 22px;
+  background: var(--line);
 }
 
-.rgb-swatch {
-  margin: 0;
+/* 合并行内控件不收缩（内容经压缩后自然宽度与设置行右缘齐平），与 cmd-field 等高。 */
+.maintenance-line > * { flex: 0 0 auto; }
+.maintenance-line > .quick {
+  width: auto;
+  min-height: 0;
+  align-self: stretch;
+}
+.maintenance-line .query-cmd {
+  align-self: stretch;
+  height: auto;
+}
+
+.light-bar {
+  display: inline-flex;
+  align-items: stretch;
+  height: 40px;
+  max-width: 100%;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.light-bar > .light-block:first-child { border-radius: 4px 0 0 4px; }
+.light-bar > .light-colors:last-child { border-radius: 0 4px 4px 0; }
+
+.light-bar :is(button, select, input):focus,
+.light-bar :is(button, select, input):focus-visible { outline: none; }
+
+.light-block {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  min-width: 58px;
+  min-height: 0;
+  padding: 2px 8px;
+  border: 0;
+  border-right: 1px solid #ffffff4d;
+  background: var(--lcolor, var(--accent));
+  color: #fff;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+}
+
+.light-block b {
+  font: 600 10px/1.15 "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.light-block span { font-size: 9px; white-space: nowrap; }
+.light-block.tone-green { --lcolor: var(--quick-green); }
+.light-block.tone-gray { --lcolor: var(--quick-gray); }
+.light-block.tone-purple { --lcolor: var(--quick-purple); }
+.light-block.tone-blue { --lcolor: var(--quick-blue); }
+
+.light-sep { flex: 0 0 auto; width: 1px; background: var(--line); }
+
+.light-mode { display: flex; align-items: center; padding: 0 8px; }
+
+.light-mode select {
+  width: 76px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 24 24' fill='none' stroke='%23657f99' stroke-width='3'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 10px;
+  color: var(--ink);
+  font-size: 10px;
+  text-align: center;
+  text-align-last: center;
+}
+
+.light-mode select option {
+  text-align: center;
+  text-align-last: center;
+}
+
+.light-node { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; padding: 0 4px; }
+
+.light-node select {
+  flex: 0 1 auto;
+  min-width: 28px;
+  width: 40px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 24 24' fill='none' stroke='%23657f99' stroke-width='3'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 12px 0 4px;
+  color: var(--ink);
+  font-size: 10px;
+  text-align: center;
+  text-align-last: center;
+}
+
+.light-node select option {
+  text-align: center;
+  text-align-last: center;
+}
+
+/* 自绘居中下拉：原生 option 弹层在 Chromium 上无法居中，统一用透明覆盖层 + 自绘列表；
+   select 本体保留作显示层，各容器原有样式零改动。 */
+.cselect { position: relative; display: inline-flex; }
+
+.cselect-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cselect-pop {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  width: max-content;
+  min-width: 48px;
+  max-height: 288px;
+  overflow-y: auto;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px #16223526;
+}
+
+.cselect[data-popup-up] .cselect-pop { top: auto; bottom: calc(100% + 5px); }
+.cselect-pop.open { display: flex; }
+
+.cselect-opt {
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: 4px 12px;
+  color: var(--ink);
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cselect-opt:hover { background: var(--well); }
+.cselect-opt.active { background: var(--accent); color: #fff; }
+.cselect-overlay:focus,
+.cselect-overlay:focus-visible,
+.cselect-opt:focus,
+.cselect-opt:focus-visible { outline: none; }
+
+/* 包裹层接管原 select 的弹性占位与相邻分隔线。 */
+.command-mode .cselect { width: 0; flex: 1; }
+.command-mode .cselect > select { width: 100%; }
+.query-cmd > .cselect + .cselect { border-left: 1px solid var(--line); }
+
+.light-colors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 8px;
+}
+
+.light-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  color: #fff;
+  font: 700 9px/1 "Segoe UI", sans-serif;
+  flex-shrink: 0;
+}
+.light-chip.r { background: #e0604a; }
+.light-chip.g { background: #2aa66a; }
+.light-chip.b { background: #3d84d6; }
+
+.light-colors input[type="number"] {
+  width: 34px;
+  height: 26px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.light-colors input[type="number"]::-webkit-outer-spin-button,
+.light-colors input[type="number"]::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+
+.light-bar .rgb-swatch {
+  width: 24px;
+  height: 24px;
+  margin: 0 2px 0 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+  flex-shrink: 0;
+}
+
+.maintenance-group { align-items: center; }
+
+/* 运动页沿用基础控制页的卡片式背景：上组（连接 + 命令 + 手爪）一张卡、关节区一张卡，
+   删除原先逐块面板的边框与背景。 */
+body[data-page="MotionControl"] #page-content {
+  background: transparent;
+  border-radius: 0;
+  padding-bottom: 0;
+}
+
+body[data-page="MotionControl"] .motion-layout {
+  gap: 6px;
+}
+
+body[data-page="MotionControl"] .motion-actions,
+body[data-page="MotionControl"] .hand-panel {
+  background: var(--surface);
+  border: none;
+  border-radius: 7px;
+}
+
+body[data-page="MotionControl"] .hand-panel {
+  border-radius: 7px;
+}
+
+body[data-page="MotionControl"] .joints-panel {
+  background: var(--surface);
+  border: none;
+  border-radius: 8px;
+  margin-top: 0;
 }
 
 /* 运动页保留手爪、设备操作和六个完整关节行。 */
 .motion-layout {
-  grid-template-rows: 36px 36px minmax(0, 1fr);
+  grid-template-rows: 44px 44px minmax(0, 1fr);
   gap: 3px;
 }
 
 .motion-layout > .panel {
   padding: 2px 8px;
+}
+
+/* 运动页各行与基础控制页行宽对齐：内容左右统一对齐到基础控制页的 322–1056。
+   左侧补偿面板 3px 强调边框，故左右内边距不等（9 / 11）。 */
+.motion-command-line,
+.hand-control-line,
+.joint-rows {
+  padding: 0 11px 0 9px;
 }
 
 .motion-command-line {
@@ -260,7 +998,7 @@ body[data-integrated="true"] .console-panel:not(.collapsed) .console-lines {
 }
 
 .motion-command-line > .command {
-  min-height: 30px;
+  min-height: 40px;
 }
 
 .command-mode,
@@ -281,13 +1019,35 @@ body[data-integrated="true"] .console-panel:not(.collapsed) .console-lines {
   flex: 1;
 }
 
+/* 命令模式沿用连接行端口字段的命令字段样式：蓝色标签块 + 内嵌下拉（取消“设置”按钮后填满列宽）。 */
+.motion-command-line .command-mode { width: 100%; }
+.motion-command-line .command-mode .cmd-field { flex: 1 1 auto; }
+.motion-command-line .command-mode .cmd-field > .cselect { width: auto; flex: 1 1 auto; }
+.motion-command-line .command-mode .button { flex: 0 0 auto; }
+.motion-command-line .command-mode .cmd-field .cmd-field-label {
+  min-width: 58px;
+  height: 40px;
+  padding: 2px 10px;
+}
+.motion-command-line .command-mode .cmd-field .cmd-field-label b {
+  font: 600 11px/1.15 "Segoe UI", sans-serif;
+  letter-spacing: .03em;
+}
+.motion-command-line .command-mode .cmd-field .cmd-field-label span { font-size: 10px; }
+.motion-command-line .command-mode .cmd-field select {
+  width: 100%;
+  height: 40px;
+  font-size: 11px;
+  padding: 0 16px 0 6px;
+}
+
 .hand-control-line {
   height: 100%;
 }
 
-.hand-label {
-  gap: 0;
-}
+/* 手爪行内的 READ 色块与同行控件同高（40px）。 */
+.hand-control-line > .quick { min-height: 40px; height: 40px; }
+.hand-control-line .button { min-height: 40px; padding: 0 12px; }
 
 .joint-column-labels {
   display: none;
@@ -295,7 +1055,7 @@ body[data-integrated="true"] .console-panel:not(.collapsed) .console-lines {
 
 .joint-row {
   grid-template-columns: 205px minmax(0, 1fr) 83px 62px;
-  padding: 0 6px;
+  padding: 0;
   gap: 10px;
 }
 
@@ -322,18 +1082,186 @@ body[data-integrated="true"] .console-panel:not(.collapsed) .console-lines {
 
 /* 示教沿用 03 的左侧程序列表与完整点位行。 */
 body[data-page="Teach"] .teach-layout {
-  grid-template-rows: 28px minmax(0, 1fr) 24px;
-  gap: 3px;
+  grid-template-rows: 44px minmax(0, 1fr) 44px;
+  min-height: 0;
+  gap: 6px;
 }
 
+/* 示教页两条操作带采用统一的内边距、40px 控件高度和清晰分组。 */
 body[data-page="Teach"] .teach-toolbar {
+  display: flex;
   grid-row: 1;
-  padding: 1px 7px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1px 12px;
+  border-top: 1px solid #e5edf3;
+}
+body[data-page="Teach"] .teach-actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+body[data-page="Teach"] .teach-mode-switch {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin-left: 0;
+}
+body[data-page="Teach"] .teach-actions > .quick {
+  flex: 0 0 94px;
+  height: 40px;
+  border-radius: 7px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .24), 0 1px 3px rgba(37, 75, 109, .11);
+}
+body[data-page="Teach"] .teach-actions > .quick b {
+  font-size: 11px;
+  line-height: 12px;
+}
+body[data-page="Teach"] .teach-actions > .quick span {
+  font-size: 10px;
+  line-height: 12px;
+}
+/* 示教工具配色：保留操作语义，降低高饱和色块与浅蓝工作区的反差。 */
+body[data-page="Teach"] .teach-actions > .quick.tone-green {
+  background: #318e70;
+  border-color: #287b60;
+}
+body[data-page="Teach"] .teach-actions > .quick.tone-blue {
+  background: #397fae;
+  border-color: #306f99;
+}
+body[data-page="Teach"] .teach-actions > .quick.tone-gray {
+  background: #71889a;
+  border-color: #63798a;
+}
+body[data-page="Teach"] .teach-actions > .quick.tone-gray:disabled {
+  opacity: .65;
+  filter: saturate(.65);
+}
+body[data-page="Teach"] .teach-mode-button {
+  display: inline-flex;
+  flex: 0 0 112px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  min-height: 40px;
+  padding: 1px 8px;
+  border: 1px solid #bdcfdd;
+  border-radius: 7px;
+  background: #f1f6fa;
+  color: #536f85;
+  box-shadow: 0 1px 3px rgba(34, 66, 98, .09);
+  text-align: center;
+}
+body[data-page="Teach"] .teach-mode-button b,
+body[data-page="Teach"] .teach-mode-button span {
+  display: block;
+  white-space: nowrap;
+}
+body[data-page="Teach"] .teach-mode-button b {
+  font: 600 11px/12px "Segoe UI", sans-serif;
+  letter-spacing: .03em;
+}
+body[data-page="Teach"] .teach-mode-button span {
+  font-size: 10px;
+  line-height: 12px;
+}
+body[data-page="Teach"] .teach-mode-button.active {
+  border-color: #5b96c1;
+  background: #deecf7;
+  color: #24618d;
+  box-shadow: inset 0 0 0 1px #a5c9df, 0 2px 4px rgba(37, 75, 109, .1);
+}
+body[data-page="Teach"] .teach-mode-button[data-action="teach-drag"].active {
+  border-color: #70aa94;
+  background: #e1f1e9;
+  color: #28765a;
+  box-shadow: inset 0 0 0 1px #a8cfbc, 0 2px 4px rgba(35, 123, 89, .1);
+}
+body[data-page="Teach"] .teach-mode-button:disabled { opacity: .5; cursor: not-allowed; }
+body[data-page="Teach"] .teach-mode {
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-left: auto;
+  padding-left: 10px;
+  border-left: 1px solid #e3ebf1;
+  white-space: nowrap;
+}
+
+/* 示教页各行右侧与基础控制页对齐到 1056（编辑器列右边界 1075 − 19px 内缩）。 */
+body[data-page="Teach"] .program-heading,
+body[data-page="Teach"] .program-footer {
+  padding-right: 19px;
+}
+
+body[data-page="Teach"] .point-sheet {
+  padding-right: 19px;
 }
 
 body[data-page="Teach"] .program-workspace {
-  grid-template-columns: 132px minmax(0, 1fr);
+  grid-template-columns: 116px minmax(0, 1fr);
   grid-row: 2;
+}
+
+body[data-page="Teach"] .program-library {
+  background: #edf4f8;
+  border-right-color: #cbdde9;
+  padding-bottom: 4px;
+}
+
+body[data-page="Teach"] .program-list {
+  height: 226px;
+  max-height: 226px;
+  box-sizing: border-box;
+  gap: 0;
+  background: #eaf3ed;
+  border: 1px solid #9bb9a8;
+  border-radius: 3px;
+  padding: 0;
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: #9fb7aa #eaf3ed;
+}
+
+body[data-page="Teach"] .program-item-wrap {
+  flex: 0 0 28px;
+  min-height: 28px;
+  border: 0;
+  border-bottom: 1px solid #a5c0af;
+  border-radius: 0;
+}
+
+body[data-page="Teach"] .program-item-wrap:hover {
+  background: #dcebdd;
+}
+
+body[data-page="Teach"] .program-item-wrap .program-item {
+  min-height: 0;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #294c3e;
+}
+
+body[data-page="Teach"] .program-item-wrap .program-item.selected {
+  border: 0;
+  background: #c9e2d0;
+  box-shadow: inset 3px 0 #439569;
+  color: #205c40;
+}
+
+body[data-page="Teach"] .program-item-wrap .program-index {
+  color: #638575;
+}
+
+body[data-page="Teach"] .program-item-wrap .program-item.selected .program-index {
+  color: #397054;
 }
 
 body[data-page="Teach"] .program-library {
@@ -360,8 +1288,17 @@ body[data-page="Teach"] .panel {
   padding: 1px 8px;
 }
 
+.program-list {
+  gap: 2px;
+}
+
 .program-item {
-  padding: 5px 6px;
+  padding: 3px 6px;
+  min-height: 34px;
+}
+
+.program-item > span:nth-child(2) {
+  gap: 1px;
 }
 
 .program-item.selected {
@@ -369,11 +1306,11 @@ body[data-page="Teach"] .panel {
 }
 
 .library-heading {
-  padding-bottom: 4px;
+  padding-bottom: 3px;
 }
 
 .library-note {
-  padding-top: 4px;
+  padding-top: 3px;
 }
 
 .point-table {
@@ -409,4 +1346,982 @@ body[data-page="Teach"] .panel {
   min-height: 23px;
   padding-top: 1px;
   padding-bottom: 1px;
+}
+
+/* 基础控制：维持原四行与控件顺序，仅整理同一张白卡内的呼吸感和视觉边界。 */
+body[data-page="BasicSettings"] .settings-layout {
+  gap: 5px;
+}
+body[data-page="BasicSettings"] .settings-layout > .panel {
+  position: relative;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+body[data-page="BasicSettings"] .settings-layout > .panel + .panel::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: var(--line);
+}
+body[data-page="BasicSettings"] .maintenance-line {
+  gap: 5px;
+}
+body[data-page="BasicSettings"] .maintenance-line .line-sep {
+  height: 26px;
+  margin: 0 1px;
+  background: #c8d9e8;
+}
+body[data-page="BasicSettings"] .settings-layout :is(.quick, .cmd-field, .query-cmd, .set-cmd, .light-bar, .light-online) {
+  box-shadow: 0 1px 2px rgba(34, 66, 98, .08);
+}
+body[data-page="BasicSettings"] .settings-layout .quick:hover:not(:disabled) {
+  box-shadow: 0 2px 7px rgba(34, 66, 98, .18);
+}
+
+/* 基础控制页视觉整理：四行结构、控件尺寸和操作顺序保持不变。 */
+body[data-page="BasicSettings"] .settings-layout {
+  --basic-blue: #397fb5;
+  --basic-teal: #318a80;
+  --basic-green: #398b6b;
+  --basic-amber: #bb793c;
+  --basic-violet: #7768a8;
+  --basic-slate: #778c9f;
+  gap: 6px;
+}
+body[data-page="BasicSettings"] .settings-layout > .panel {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+body[data-page="BasicSettings"] .query-line > .quick {
+  background: var(--basic-blue);
+}
+body[data-page="BasicSettings"] .maintenance-line > .quick,
+body[data-page="BasicSettings"] .maintenance-line .cmd-field-label {
+  background: var(--basic-teal);
+}
+body[data-page="BasicSettings"] .maintenance-line .cmd-field {
+  --cmd-field-color: var(--basic-teal);
+}
+body[data-page="BasicSettings"] .maintenance-line .cmd-field.tone-orange {
+  --cmd-field-color: var(--basic-amber);
+}
+body[data-page="BasicSettings"] .maintenance-line .cmd-field.tone-orange .cmd-field-label {
+  background: var(--basic-amber);
+}
+body[data-page="BasicSettings"] .maintenance-line .query-cmd {
+  border-color: var(--basic-blue);
+}
+body[data-page="BasicSettings"] .maintenance-line .query-cmd .quick,
+body[data-page="BasicSettings"] .set-cmd-label {
+  background: var(--basic-blue);
+}
+body[data-page="BasicSettings"] .set-cmd {
+  border-color: var(--basic-blue);
+}
+body[data-page="BasicSettings"] .light-bar {
+  border-color: #b8cddd;
+}
+body[data-page="BasicSettings"] .light-block.tone-green {
+  background: var(--basic-green);
+}
+body[data-page="BasicSettings"] .light-block.tone-gray {
+  background: var(--basic-slate);
+}
+body[data-page="BasicSettings"] .light-block.tone-purple {
+  background: var(--basic-violet);
+}
+body[data-page="BasicSettings"] .light-block.tone-blue {
+  background: var(--basic-blue);
+}
+body[data-page="BasicSettings"] .light-online {
+  border-color: var(--basic-green);
+}
+body[data-page="BasicSettings"] .settings-layout :is(.quick, .cmd-field, .query-cmd, .set-cmd, .light-bar, .light-online) {
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(34, 66, 98, .08);
+}
+body[data-page="BasicSettings"] .settings-layout :is(.quick, .cmd-field-label, .set-cmd-label, .light-block) {
+  letter-spacing: .01em;
+}
+body[data-page="BasicSettings"] .settings-layout :is(.query-cmd, .set-cmd, .cmd-field, .light-bar, .light-online):focus-within {
+  box-shadow: 0 0 0 2px rgba(57, 127, 181, .17);
+}
+
+/* 基础控制页边线与转角：外框和首段使用同一圆角，分隔线轻量化。 */
+body[data-page="BasicSettings"] .settings-layout :is(.quick, .cmd-field, .query-cmd, .set-cmd, .light-bar, .light-online) {
+  border-radius: 7px;
+  box-shadow: 0 1px 3px rgba(34, 66, 98, .09);
+}
+body[data-page="BasicSettings"] .settings-layout :is(.cmd-field, .query-cmd, .set-cmd, .light-bar, .light-online) {
+  border-color: #b9cfdf;
+}
+body[data-page="BasicSettings"] .settings-layout :is(.cmd-field, .query-cmd, .set-cmd, .light-bar, .light-online) > :first-child {
+  border-radius: 6px 0 0 6px;
+}
+body[data-page="BasicSettings"] .settings-layout .light-online > :first-child {
+  border-radius: 6px 0 0 6px;
+}
+body[data-page="BasicSettings"] .settings-layout .quick {
+  border-color: rgba(27, 59, 86, .12);
+}
+body[data-page="BasicSettings"] .settings-layout :is(.cmd-field-label, .set-cmd-label, .light-block) {
+  border-right-color: rgba(255, 255, 255, .28);
+}
+body[data-page="BasicSettings"] .settings-layout :is(.set-node, .set-param, .query-cmd > .cselect + .cselect) {
+  border-right-color: #e6edf3;
+  border-left-color: #e6edf3;
+}
+body[data-page="BasicSettings"] .settings-layout .light-bar > .light-colors:last-child {
+  border-radius: 0 6px 6px 0;
+}
+body[data-page="BasicSettings"] .settings-layout > .panel + .panel::before {
+  background: #e8eff5;
+}
+
+/* 分段控件尾端圆角必须落在实际的白色输入/下拉层上；不裁剪父容器，避免裁掉弹出菜单。 */
+body[data-integrated="true"] :is(.connection-bar .cmd-field, .settings-layout .cmd-field, .settings-layout .query-cmd, .settings-layout .set-cmd, .settings-layout .light-bar, .settings-layout .light-online) {
+  background: var(--surface);
+  border-radius: 7px;
+}
+body[data-integrated="true"] :is(.connection-bar .cmd-field, .settings-layout .cmd-field, .settings-layout .query-cmd, .settings-layout .set-cmd, .settings-layout .light-bar, .settings-layout .light-online) > :first-child {
+  border-radius: 6px 0 0 6px;
+}
+body[data-integrated="true"] :is(.connection-bar .cmd-field, .settings-layout .cmd-field, .settings-layout .query-cmd, .settings-layout .light-online) > .cselect:last-child,
+body[data-integrated="true"] :is(.connection-bar .cmd-field, .settings-layout .cmd-field, .settings-layout .query-cmd, .settings-layout .light-online) > .cselect:last-child > select,
+body[data-integrated="true"] .settings-layout .cmd-field > .cmd-field-param:last-child,
+body[data-integrated="true"] .settings-layout .set-cmd > .set-param:last-child,
+body[data-integrated="true"] .settings-layout .light-bar > .light-colors:last-child {
+  border-radius: 0 6px 6px 0;
+}
+body[data-integrated="true"] .settings-layout .cmd-field > .cmd-field-param:last-child > input,
+body[data-integrated="true"] .settings-layout .set-cmd > .set-param:last-child > input {
+  border-radius: 0 6px 6px 0;
+}
+body[data-integrated="true"] .connection-bar .cmd-field {
+  border-color: #b9cfdf;
+  box-shadow: 0 1px 3px rgba(34, 66, 98, .09);
+}
+body[data-integrated="true"] .connection-bar .connection-status {
+  border-left-color: #e8eff5;
+}
+
+/* 连接/断开按钮收窄并在原列居中，高度仍为 40px。 */
+.connection-bar .connection-field > .button[data-action="connect"] {
+  width: 78px;
+  margin-inline: auto;
+}
+
+/* 连接行状态胶囊：标签和值仍分两行，颜色/文字联动保持原逻辑。 */
+.connection-bar :is(.connection-status, .robot-status) {
+  box-sizing: border-box;
+  justify-content: center;
+  align-self: center;
+  height: 40px;
+  padding: 2px 8px;
+  border: 1px solid #dce9f2;
+  border-radius: 20px;
+  background: #f6fafc;
+}
+.connection-bar .connection-status { border-left: 1px solid #dce9f2; }
+.connection-bar .robot-status {
+  border-color: #d9e7f5;
+  background: #f4f8fe;
+}
+.connection-bar .robot-status.estop {
+  border-color: #f2d4d1;
+  background: #fff4f2;
+}
+.connection-bar .robot-status.offline {
+  border-color: #e2e8ed;
+  background: #f7f9fa;
+}
+
+/* 状态样式采用用户选定的 05「语义线条」：去掉胶囊外框，以语义色左线区分状态。 */
+.connection-bar :is(.connection-status, .robot-status) {
+  box-sizing: border-box;
+  justify-content: center;
+  align-self: center;
+  height: 40px;
+  min-width: 88px;
+  padding: 4px 10px;
+  border: 0;
+  border-left: 3px solid var(--green);
+  border-radius: 0 6px 6px 0;
+  background: #f9fcfa;
+}
+.connection-bar .connection-status {
+  border-left-color: var(--green);
+}
+.connection-bar .robot-status {
+  border-left-color: var(--accent);
+  background: #f7faff;
+}
+.connection-bar .robot-status.estop {
+  border-left-color: var(--quick-red);
+  background: #fff8f7;
+}
+.connection-bar .robot-status.offline {
+  border-left-color: var(--muted);
+  background: #fafbfc;
+}
+
+/* 基础控制页：强化按钮与参数区边界，不改变布局、顺序和控件尺寸。 */
+body[data-page="BasicSettings"] .settings-layout :is(.cmd-field, .query-cmd, .set-cmd, .light-bar, .light-online) {
+  border-color: #abc5d8;
+  box-shadow: 0 1px 0 rgba(255,255,255,.9), 0 2px 4px rgba(37,75,109,.1);
+}
+body[data-page="BasicSettings"] .settings-layout :is(.cmd-field, .query-cmd, .set-cmd, .light-bar, .light-online) :is(select, input[type="number"], .set-node, .set-param, .cmd-field-param, .light-mode, .light-colors, .light-node) {
+  background-color: #f7fafc;
+}
+body[data-page="BasicSettings"] .settings-layout :is(.cmd-field, .query-cmd, .set-cmd, .light-bar, .light-online) :is(select, input[type="number"], .set-node, .set-param, .cmd-field-param, .light-mode, .light-colors, .light-node) {
+  box-shadow: inset 1px 0 0 #d4e2ec;
+}
+body[data-page="BasicSettings"] .settings-layout .query-cmd > .cselect + .cselect,
+body[data-page="BasicSettings"] .settings-layout .set-node,
+body[data-page="BasicSettings"] .settings-layout .set-param,
+body[data-page="BasicSettings"] .settings-layout .light-mode,
+body[data-page="BasicSettings"] .settings-layout .light-colors,
+body[data-page="BasicSettings"] .settings-layout .light-node {
+  border-left: 1px solid #d0e0eb;
+}
+body[data-page="BasicSettings"] .settings-layout :is(.cmd-field-label, .set-cmd-label, .light-block, .query-cmd > .quick) {
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.18);
+}
+body[data-page="BasicSettings"] .settings-layout :is(.set-plabel, .set-unit, .cmd-field-unit) {
+  color: #6d879d;
+}
+body[data-page="BasicSettings"] .settings-layout :is(.query-cmd, .set-cmd, .cmd-field, .light-bar, .light-online):focus-within {
+  border-color: #79a9cc;
+  box-shadow: 0 0 0 2px rgba(57,127,181,.14), 0 2px 4px rgba(37,75,109,.1);
+}
+
+/* 设置参数行：强化 SETLIMIT / SETPID 各段边界，保持原有尺寸与排列。 */
+body[data-page="BasicSettings"] .settings-layout .set-cmd {
+  border: 1px solid #8fb1c9;
+  background: #eef5fa;
+  box-shadow: 0 1px 0 rgba(255,255,255,.9), 0 2px 4px rgba(37,75,109,.12);
+}
+body[data-page="BasicSettings"] .settings-layout .set-cmd-label {
+  border-right: 2px solid rgba(255,255,255,.68);
+  box-shadow: inset -1px 0 0 rgba(31,83,130,.16), inset 0 1px 0 rgba(255,255,255,.2);
+}
+body[data-page="BasicSettings"] .settings-layout .set-node,
+body[data-page="BasicSettings"] .settings-layout .set-param {
+  background: #f8fbfd;
+  border-left: 1px solid #c3d5e2;
+  border-right: 1px solid #d7e4ed;
+}
+body[data-page="BasicSettings"] .settings-layout .set-node {
+  background: #edf5fa;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param:nth-of-type(odd) {
+  background: #f3f8fb;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param:nth-of-type(even) {
+  background: #eaf3f8;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param input[type="number"] {
+  background: #e7f0f6;
+  border: 1px solid #c4d8e5;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(31,83,130,.07);
+}
+body[data-page="BasicSettings"] .settings-layout .set-param input[type="number"]:focus {
+  border-color: #6e9fc3;
+  box-shadow: 0 0 0 2px rgba(57,127,181,.14);
+}
+body[data-page="BasicSettings"] .settings-layout .set-plabel {
+  color: #52738d;
+  font-weight: 600;
+}
+body[data-page="BasicSettings"] .settings-layout .set-unit {
+  color: #52738d;
+  font-weight: 600;
+}
+
+/* 设置参数行重设计：整体浅底 + 主命令块 + 轻分隔参数段，避免碎片化色块。 */
+body[data-page="BasicSettings"] .settings-layout .set-cmd {
+  overflow: visible;
+  border: 1px solid #b6cddd;
+  border-radius: 8px;
+  background: #f5f9fc;
+  box-shadow: 0 1px 2px rgba(37,75,109,.08);
+}
+body[data-page="BasicSettings"] .settings-layout .set-cmd-label {
+  border: 0;
+  border-right: 1px solid rgba(255,255,255,.52);
+  background: #3b83b9;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+}
+body[data-page="BasicSettings"] .settings-layout .set-node,
+body[data-page="BasicSettings"] .settings-layout .set-param {
+  background: #f8fbfd;
+  border: 0;
+  border-left: 1px solid #d4e2ec;
+}
+body[data-page="BasicSettings"] .settings-layout .set-node {
+  background: #f1f7fb;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param:nth-of-type(odd),
+body[data-page="BasicSettings"] .settings-layout .set-param:nth-of-type(even) {
+  background: #f8fbfd;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param input[type="number"] {
+  height: 27px;
+  background: #eaf3f8;
+  border: 1px solid #c9dce8;
+  border-radius: 5px;
+  box-shadow: none;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param input[type="number"]:focus {
+  background: #fff;
+  border-color: #79a9cc;
+  box-shadow: 0 0 0 2px rgba(57,127,181,.13);
+}
+body[data-page="BasicSettings"] .settings-layout .set-plabel,
+body[data-page="BasicSettings"] .settings-layout .set-unit {
+  color: #648098;
+  font-weight: 600;
+}
+
+/* 参数段重排：左侧固定参数名灰底，右侧无底色数值输入，左右各占约一半。 */
+body[data-page="BasicSettings"] .settings-layout .set-param {
+  display: grid;
+  grid-template-columns: 39px 33px;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  flex: 0 1 auto;
+  padding: 0;
+  background: #f8fbfd;
+  border-left: 1px solid #d4e2ec;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param .set-plabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0 4px;
+  background: #e3e9ee;
+  color: #607384;
+  font-size: 9px;
+  font-weight: 600;
+  text-align: center;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  height: 27px;
+  padding: 0 3px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--ink);
+  text-align: center;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param input[type="number"]:focus {
+  background: transparent;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #79a9cc;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param .set-unit {
+  display: none;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param:has(.set-unit) {
+  grid-template-columns: 42px 42px;
+}
+body[data-page="BasicSettings"] .settings-layout .set-param:has(.set-unit) input[type="number"] {
+  width: 100%;
+}
+body[data-page="BasicSettings"] .settings-layout .set-row { justify-content: space-between; }
+/* 参数段按文案定宽；输入占满右格，整组宽度不由默认 input 宽度撑开。 */
+body[data-page="BasicSettings"] .settings-layout .set-cmd .set-param {
+  flex: 0 0 auto;
+  grid-template-columns: 30px 28px;
+}
+body[data-page="BasicSettings"] .settings-layout .set-cmd .set-param:has(.set-plabel) .set-plabel { padding: 0 2px; }
+body[data-page="BasicSettings"] .settings-layout .set-cmd .set-param:has(#limit-speed) { grid-template-columns: 38px 28px; }
+body[data-page="BasicSettings"] .settings-layout .set-cmd .set-param:has(#limit-current) { grid-template-columns: 48px 30px; }
+body[data-page="BasicSettings"] .settings-layout .set-cmd:last-child .set-param { grid-template-columns: 28px 28px; }
+body[data-page="BasicSettings"] .settings-layout .set-cmd .set-param input[type="number"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 1px 0 0 #d4e2ec;
+}
+body[data-page="BasicSettings"] .settings-layout .set-cmd > .set-param:last-child { border-radius: 0 7px 7px 0; }
+body[data-page="BasicSettings"] .settings-layout .set-cmd > .set-param:last-child input { border-radius: 0 7px 7px 0; }
+
+/* 运动页：关节列表只保留 J1–J6 标识，释放名称/当前值占用的空间给滑条。 */
+body[data-page="MotionControl"] .joint-row {
+  grid-template-columns: 48px minmax(0, 1fr) 83px 62px;
+  gap: 10px;
+}
+body[data-page="MotionControl"] .joint-name {
+  justify-content: center;
+}
+body[data-page="MotionControl"] .joint-rows {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+body[data-page="MotionControl"] .joint-row:last-child {
+  border-bottom: 0;
+}
+
+/* 运动页沿用基础控制的清晰边界：只调整颜色、描边、圆角与反馈，不改变尺寸。 */
+body[data-page="MotionControl"] .motion-layout {
+  --motion-edge: #b9cfdf;
+  --motion-shadow: 0 1px 3px rgba(34, 66, 98, .1);
+}
+body[data-page="MotionControl"] .motion-layout :is(.motion-command-line > .quick, .hand-buttons .quick) {
+  border: 1px solid rgba(27, 59, 86, .2);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), var(--motion-shadow);
+}
+body[data-page="MotionControl"] .motion-layout :is(.motion-command-line > .quick, .hand-buttons .quick):hover:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 2px 7px rgba(34, 66, 98, .2);
+}
+body[data-page="MotionControl"] .motion-layout :is(.motion-command-line > .quick, .hand-buttons .quick):active:not(:disabled) {
+  box-shadow: inset 0 2px 4px rgba(9, 26, 43, .2);
+}
+body[data-page="MotionControl"] .motion-layout .command-mode .cmd-field {
+  border-color: var(--motion-edge);
+  border-radius: 7px;
+  box-shadow: var(--motion-shadow);
+}
+body[data-page="MotionControl"] .motion-layout .command-mode .cmd-field-label {
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .38);
+}
+body[data-page="MotionControl"] .motion-layout .command-mode .cselect,
+body[data-page="MotionControl"] .motion-layout .command-mode .cselect > select {
+  border-radius: 0 6px 6px 0;
+  background-color: #f7fafc;
+}
+body[data-page="MotionControl"] .motion-layout .command-mode .cmd-field:focus-within {
+  border-color: #79a9cc;
+  box-shadow: 0 0 0 2px rgba(57, 127, 181, .16);
+}
+body[data-page="MotionControl"] .motion-layout :is(.hand-control-line > .button, .joint-go) {
+  border: 1px solid #b9cfdf;
+  border-radius: 7px;
+  box-shadow: var(--motion-shadow);
+}
+body[data-page="MotionControl"] .motion-layout :is(.hand-control-line > .button, .joint-go):hover:not(:disabled) {
+  border-color: #79a9cc;
+  box-shadow: 0 2px 7px rgba(34, 66, 98, .18);
+}
+body[data-page="MotionControl"] .motion-layout :is(.hand-control-line > .button, .joint-go):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* 手爪控制：拆出清晰的独立控件边界，不改变原列宽与控件高度。 */
+body[data-page="MotionControl"] .hand-control-line {
+  column-gap: 10px;
+}
+body[data-page="MotionControl"] .hand-control-line {
+  grid-template-columns: 193px 1px minmax(0, 1fr) 112px;
+}
+body[data-page="MotionControl"] .hand-setting-group {
+  display: grid;
+  grid-template-columns: 86px 58px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #b9cfdf;
+  border-radius: 8px;
+  background: #f5f9fc;
+  box-shadow: 0 1px 3px rgba(34,66,98,.08);
+  overflow: hidden;
+}
+body[data-page="MotionControl"] .hand-setting-group > .button,
+body[data-page="MotionControl"] .hand-setting-group > .unit-input,
+body[data-page="MotionControl"] .hand-setting-group > input[type="range"] {
+  position: relative;
+  z-index: 1;
+}
+body[data-page="MotionControl"] .hand-setting-group > .button {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset -1px 0 0 #d3e2ec;
+}
+body[data-page="MotionControl"] .hand-setting-group > .hand-position-button {
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  line-height: 1.05;
+}
+body[data-page="MotionControl"] .hand-setting-group > .hand-position-button b {
+  font: 600 10px/11px "Segoe UI", sans-serif;
+  letter-spacing: .03em;
+}
+body[data-page="MotionControl"] .hand-setting-group > .hand-position-button span {
+  font-size: 10px;
+}
+body[data-page="MotionControl"] .hand-setting-group > .unit-input {
+  display: flex;
+  align-items: stretch;
+  height: 40px;
+  min-width: 0;
+  border: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: inset -1px 0 0 #c2d7e5, inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(194,215,229,.7);
+}
+body[data-page="MotionControl"] .hand-setting-group > .unit-input input[type="number"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 0 18px 0 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+body[data-page="MotionControl"] .hand-setting-group > .unit-input input[type="number"]::-webkit-outer-spin-button,
+body[data-page="MotionControl"] .hand-setting-group > .unit-input input[type="number"]::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+body[data-page="MotionControl"] .hand-setting-group > .unit-input > span {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 16px;
+  margin-left: -20px;
+  padding: 0 4px 0 0;
+  color: var(--muted);
+  background: transparent;
+  border-left: 0;
+  pointer-events: none;
+}
+body[data-page="MotionControl"] .hand-setting-group > input[type="range"] {
+  display: block;
+  align-self: center;
+  width: calc(100% - 20px);
+  height: 4px;
+  min-height: 4px;
+  margin: 0 10px;
+  padding: 0;
+  background: linear-gradient(to right, var(--accent) var(--progress, 50%), var(--line) var(--progress, 50%));
+}
+body[data-page="MotionControl"] .hand-control-line > .line-sep {
+  width: 1px;
+  height: 26px;
+  background: #c8d9e8;
+}
+body[data-page="MotionControl"] .hand-control-line > .button[data-action="hand-position"],
+body[data-page="MotionControl"] .hand-control-line > .unit-input,
+body[data-page="MotionControl"] .hand-control-line > input[type="range"],
+body[data-page="MotionControl"] .hand-control-line > .button[data-action="move-all"] {
+  position: relative;
+  z-index: 1;
+}
+body[data-page="MotionControl"] .hand-control-line > .button[data-action="hand-position"] {
+  border-color: #a9c4d9;
+  background: #f1f7fb;
+}
+body[data-page="MotionControl"] .hand-control-line > .unit-input {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border: 1px solid #c9dce8;
+  border-radius: 7px;
+  background: #f7fafc;
+  box-shadow: 0 1px 3px rgba(34,66,98,.08);
+}
+body[data-page="MotionControl"] .hand-control-line > .unit-input input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  text-align: center;
+}
+body[data-page="MotionControl"] .hand-control-line > input[type="range"] {
+  min-width: 0;
+  padding: 0 2px;
+}
+body[data-page="MotionControl"] .hand-control-line > .button[data-action="move-all"] {
+  border-color: #80aacc;
+  box-shadow: 0 1px 3px rgba(34,66,98,.1);
+}
+
+/* 灯光行边角连续：三组外框统一半径与高度，内部段只保留竖向分隔。 */
+body[data-page="BasicSettings"] .lighting-line {
+  align-items: stretch;
+  gap: 8px;
+}
+body[data-page="BasicSettings"] .lighting-line .light-bar,
+body[data-page="BasicSettings"] .lighting-line .light-online {
+  height: 40px;
+  border: 1px solid #abc5d8;
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: 0 1px 3px rgba(34,66,98,.1);
+  background: #f7fafc;
+}
+body[data-page="BasicSettings"] .lighting-line .light-bar > .light-block:first-child,
+body[data-page="BasicSettings"] .lighting-line .light-online > .light-block:first-child {
+  border-radius: 7px 0 0 7px;
+}
+body[data-page="BasicSettings"] .lighting-line .light-bar > .light-colors:last-child,
+body[data-page="BasicSettings"] .lighting-line .light-online > .light-node:last-child {
+  border-radius: 0 7px 7px 0;
+}
+body[data-page="BasicSettings"] .lighting-line .light-bar > .light-block,
+body[data-page="BasicSettings"] .lighting-line .light-bar > .light-mode,
+body[data-page="BasicSettings"] .lighting-line .light-bar > .light-colors,
+body[data-page="BasicSettings"] .lighting-line .light-online > .light-block,
+body[data-page="BasicSettings"] .lighting-line .light-online > .light-node {
+  align-self: stretch;
+}
+body[data-page="BasicSettings"] .lighting-line .light-mode,
+body[data-page="BasicSettings"] .lighting-line .light-colors,
+body[data-page="BasicSettings"] .lighting-line .light-node {
+  background: #f7fafc;
+  border-left: 1px solid #d0e0eb;
+}
+body[data-page="BasicSettings"] .lighting-line .light-mode select,
+body[data-page="BasicSettings"] .lighting-line .light-node select {
+  background-color: transparent;
+}
+/* 自绘下拉的三层（容器、select、透明点击层）同步右端圆角，避免红框处直角露出。 */
+body[data-page="BasicSettings"] .lighting-line .light-mode .cselect,
+body[data-page="BasicSettings"] .lighting-line .light-mode .cselect > select,
+body[data-page="BasicSettings"] .lighting-line .light-mode .cselect > .cselect-overlay,
+body[data-page="BasicSettings"] .lighting-line .light-node .cselect,
+body[data-page="BasicSettings"] .lighting-line .light-node .cselect > select,
+body[data-page="BasicSettings"] .lighting-line .light-node .cselect > .cselect-overlay {
+  border-radius: 0 7px 7px 0;
+}
+body[data-page="BasicSettings"] .lighting-line .light-mode .cselect,
+body[data-page="BasicSettings"] .lighting-line .light-node .cselect {
+  align-self: stretch;
+  overflow: hidden;
+}
+body[data-page="BasicSettings"] .lighting-line .light-mode .cselect > select,
+body[data-page="BasicSettings"] .lighting-line .light-node .cselect > select {
+  height: 100%;
+}
+body[data-page="BasicSettings"] .lighting-line .light-mode .cselect > .cselect-overlay,
+body[data-page="BasicSettings"] .lighting-line .light-node .cselect > .cselect-overlay {
+  border: 0;
+  background: transparent;
+}
+body[data-page="BasicSettings"] .lighting-line .color-bar {
+  border-color: #abc5d8;
+}
+body[data-page="BasicSettings"] .lighting-line .light-online {
+  border-color: #9bc5b5;
+}
+
+/* 运动控制页字号与基础控制页统一：英文 11px，中文 10px。 */
+body[data-page="MotionControl"] .motion-layout :is(.quick, .cmd-field-label, .button) b {
+  font-size: 11px;
+  line-height: 1.15;
+}
+body[data-page="MotionControl"] .motion-layout :is(.quick, .cmd-field-label, .button) span {
+  font-size: 10px;
+}
+body[data-page="MotionControl"] .motion-command-line > .quick b,
+body[data-page="MotionControl"] .hand-buttons .quick b,
+body[data-page="MotionControl"] .hand-position-button b {
+  font: 600 11px/1.15 "Segoe UI", sans-serif;
+}
+body[data-page="MotionControl"] .motion-command-line > .quick span,
+body[data-page="MotionControl"] .hand-buttons .quick span,
+body[data-page="MotionControl"] .hand-position-button span {
+  font-size: 10px;
+}
+body[data-page="MotionControl"] .motion-layout .cmd-field-label b {
+  font: 600 11px/1.15 "Segoe UI", sans-serif;
+}
+body[data-page="MotionControl"] .motion-layout .cmd-field-label span {
+  font-size: 10px;
+}
+
+/* 参考配色：只调整画布、卡片、表格及信息区域，不覆盖命令按钮和模式按钮。 */
+body[data-integrated="true"] {
+  background: #e5edf4;
+}
+body[data-integrated="true"] .workbench {
+  background: #eaf2f8;
+}
+body[data-integrated="true"] .design-switcher {
+  background: #1d3751;
+  color: #d9e9f7;
+}
+body[data-integrated="true"] .app-header {
+  background: #fff;
+  border-bottom-color: #d8e7f2;
+}
+body[data-integrated="true"] .connection-bar,
+body[data-integrated="true"] #page-content {
+  background: #fff;
+}
+body[data-integrated="true"] .console-panel:not(.collapsed) {
+  border-color: #d6e5f0;
+  background: #fff;
+}
+body[data-integrated="true"] .console-heading {
+  border-bottom-color: #d6e5f0;
+  background: #f0f6fb;
+}
+body[data-integrated="true"] .console-form {
+  border-top-color: #dce9f2;
+  background: #fff;
+}
+body[data-page="Teach"][data-integrated="true"] .program-library {
+  background: #f1f6fa;
+  border-right-color: #d5e3ed;
+}
+body[data-page="Teach"][data-integrated="true"] .program-list {
+  border-color: #bad0e0;
+  background: #f7fafc;
+  scrollbar-color: #a5bfd2 #f0f6fa;
+}
+body[data-page="Teach"][data-integrated="true"] .program-item-wrap {
+  border-bottom-color: #d9e6ee;
+}
+body[data-page="Teach"][data-integrated="true"] .program-item-wrap:hover {
+  background: #eaf3fb;
+}
+body[data-page="Teach"][data-integrated="true"] .program-item-wrap .program-item {
+  color: #415b73;
+}
+body[data-page="Teach"][data-integrated="true"] .program-item-wrap .program-index {
+  color: #8299ac;
+}
+body[data-page="Teach"][data-integrated="true"] .program-item-wrap .program-item.selected {
+  background: #dcecfb;
+  color: #205d95;
+  box-shadow: inset 3px 0 #3683c3;
+}
+body[data-page="Teach"][data-integrated="true"] .program-item-wrap .program-item.selected .program-index {
+  color: #3675a9;
+}
+body[data-page="Teach"][data-integrated="true"] .program-heading,
+body[data-page="Teach"][data-integrated="true"] .program-footer {
+  border-color: #dbe8f1;
+  background: #fafdff;
+}
+body[data-page="Teach"][data-integrated="true"] .point-table th {
+  border-bottom-color: #cddfea;
+  background: #eef5fb;
+}
+body[data-page="Teach"][data-integrated="true"] .point-table td {
+  background: #f4f9fd;
+}
+body[data-page="Teach"][data-integrated="true"] .point-row.selected td {
+  background: #e8f3fd;
+}
+body[data-page="Teach"][data-integrated="true"] .playback-bar {
+  background: #fff;
+}
+
+/* 示教页各操作行与工作区同宽，文字保持单行；较长日志横向滚动而不折行。 */
+body[data-integrated="true"][data-page="Teach"] :is(.teach-toolbar, .program-workspace, .playback-bar) {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+body[data-integrated="true"][data-page="Teach"] :is(.teach-actions, .teach-mode-switch, .teach-mode, .program-heading, .program-summary, .playback-bar, .playback-bar > span, .playback-bar > div) {
+  white-space: nowrap;
+}
+body[data-integrated="true"][data-page="Teach"] :is(.teach-actions > .quick b, .teach-actions > .quick span, .program-name > span, .program-summary span, .playback-bar .quick b, .playback-bar .quick span) {
+  white-space: nowrap;
+}
+body[data-integrated="true"][data-page="Teach"] .point-table :is(th, td) {
+  white-space: nowrap;
+}
+body[data-integrated="true"][data-page="Teach"] .console-lines {
+  overflow-x: auto;
+}
+body[data-integrated="true"][data-page="Teach"] .console-lines p {
+  width: max-content;
+  min-width: 100%;
+  white-space: nowrap;
+}
+
+/* 操作带沿用基础页的 40px 双行按钮、6px 间隔及组内等宽节奏。 */
+body[data-integrated="true"][data-page="MotionControl"] .motion-layout {
+  grid-template-rows: 44px 44px minmax(0, 1fr);
+}
+body[data-integrated="true"][data-page="MotionControl"] :is(.motion-actions, .hand-panel, .joints-panel) {
+  padding-inline: 0;
+}
+body[data-integrated="true"][data-page="MotionControl"] .motion-command-line {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) 190px;
+  gap: 6px;
+  padding-inline: 20px;
+  height: 40px;
+}
+body[data-integrated="true"][data-page="MotionControl"] .hand-control-line {
+  padding-inline: 20px;
+  height: 40px;
+}
+body[data-integrated="true"][data-page="MotionControl"] .joint-rows,
+body[data-integrated="true"][data-page="MotionControl"] .joints-panel > .panel-heading {
+  padding-inline: 20px;
+}
+body[data-integrated="true"][data-page="MotionControl"] .motion-command-line > .quick,
+body[data-integrated="true"][data-page="MotionControl"] .hand-buttons .quick {
+  height: 40px;
+  min-height: 40px;
+}
+body[data-integrated="true"][data-page="Teach"] .teach-toolbar {
+  padding-inline: 20px;
+}
+body[data-integrated="true"][data-page="Teach"] .teach-actions {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+body[data-integrated="true"][data-page="Teach"] .teach-mode-switch {
+  display: contents;
+}
+body[data-integrated="true"][data-page="Teach"] .teach-actions > .quick,
+body[data-integrated="true"][data-page="Teach"] .teach-mode-button {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+}
+body[data-integrated="true"][data-page="Teach"] .teach-mode {
+  flex: 0 0 74px;
+  padding-left: 8px;
+}
+body[data-integrated="true"][data-page="Teach"] .playback-bar {
+  gap: 12px;
+  padding-inline: 20px;
+}
+body[data-integrated="true"][data-page="Teach"] .playback-bar > div {
+  flex: 0 0 376px;
+  gap: 6px;
+}
+body[data-integrated="true"][data-page="Teach"] .playback-bar .quick {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+}
+
+/* 基础页按钮行也使用连接栏的外沿与 20px 内侧基准。 */
+body[data-integrated="true"][data-page="BasicSettings"] .settings-layout > .panel {
+  padding-inline: 0;
+}
+body[data-integrated="true"][data-page="BasicSettings"] .settings-layout
+  :is(.query-line, .maintenance-line, .lighting-line) {
+  padding-inline: 20px;
+}
+body[data-integrated="true"][data-page="BasicSettings"] .set-row-panel {
+  padding-inline: 0;
+}
+body[data-integrated="true"][data-page="BasicSettings"] .set-row {
+  width: 100%;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+/* 运动／示教页以第一行连接栏的外沿为准：内容各行及终端左右齐平。 */
+body[data-integrated="true"]:is([data-page="MotionControl"], [data-page="Teach"])
+  :is(.connection-bar, #page-content, .console-panel:not(.collapsed)) {
+  /* 统一采用同一父级的 8px 外边距，避免 calc 宽度与 grid 发生二次扣减。 */
+  width: auto;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-left: 8px;
+  margin-right: 8px;
+}
+body[data-integrated="true"]:is([data-page="MotionControl"], [data-page="Teach"])
+  #page-content > :is(.motion-layout, .teach-layout) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+body[data-integrated="true"][data-page="MotionControl"] .motion-layout > .panel,
+body[data-integrated="true"][data-page="Teach"] .teach-layout > :is(.panel, .playback-bar) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* 基础页命令色彩分层：五种明确色相，维护操作相邻项也避免同色。 */
+body[data-page="BasicSettings"] .query-line > .quick[data-command="#STATUS"] {
+  background: #526679;
+}
+body[data-page="BasicSettings"] .query-line > .quick[data-command="#GETJPOS"] {
+  background: #286eae;
+}
+body[data-page="BasicSettings"] .query-line > .quick[data-command="#GETLPOS"] {
+  background: #96609b;
+}
+body[data-page="BasicSettings"] .query-line > .quick[data-command="#GETSPEED"] {
+  background: #358254;
+}
+body[data-page="BasicSettings"] .query-line > .quick[data-command="#GETCMDMODE"] {
+  background: #b46c31;
+}
+body[data-page="BasicSettings"] .maintenance-line > .quick[data-command="!CALIBRATION"] {
+  background: #358254;
+}
+body[data-page="BasicSettings"] .maintenance-line .cmd-field:has([data-action="offset"]) .cmd-field-label {
+  background: #96609b;
+}
+body[data-page="BasicSettings"] .maintenance-line > .quick[data-command="!HD_ZERO"] {
+  background: #286eae;
+}
+body[data-page="BasicSettings"] .maintenance-line .cmd-field:has([data-action="hand-current"]) .cmd-field-label {
+  background: #377f8b;
+}
+body[data-page="BasicSettings"] .maintenance-line .cmd-field:has([data-action="reboot"]) .cmd-field-label {
+  background: #b46c31;
+}
+body[data-page="BasicSettings"] .maintenance-line .query-cmd:has([data-action="query-limit"]) > .quick {
+  background: #397fb5;
+}
+body[data-page="BasicSettings"] .maintenance-line .query-cmd:has([data-action="query-pid"]) > .quick {
+  background: #736eaa;
+}
+body[data-page="BasicSettings"] .maintenance-line .query-cmd:has([data-action="query-pid"]),
+body[data-page="BasicSettings"] .set-cmd:has([data-action="write-pid"]) {
+  border-color: #a6a0cb;
+}
+body[data-page="BasicSettings"] .set-cmd:has([data-action="write-limit"]) .set-cmd-label {
+  background: #397fb5;
+}
+body[data-page="BasicSettings"] .set-cmd:has([data-action="write-pid"]) .set-cmd-label {
+  background: #736eaa;
+}
+
+/* 所有下拉的展开选项统一居中显示。 */
+select option {
+  text-align: center;
+  text-align-last: center;
 }

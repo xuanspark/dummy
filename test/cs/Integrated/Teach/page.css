@@ -83,25 +83,67 @@
 }
 
 .library-heading > span {
-  margin-left: auto;
+  margin-left: 0;
   font-size: 9px;
   color: var(--muted);
+}
+
+.library-heading .delete-selected-program {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #728b9c;
+  cursor: pointer;
+}
+
+.library-heading .delete-selected-program svg {
+  width: 13px;
+  height: 13px;
+}
+
+.library-heading .delete-selected-program:hover:not(:disabled),
+.library-heading .delete-selected-program:focus-visible {
+  border-color: #e9c0c0;
+  background: #fff0f0;
+  color: #bd5252;
+}
+
+.library-heading .delete-selected-program:disabled {
+  opacity: .35;
+  cursor: not-allowed;
 }
 
 .program-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   min-height: 0;
-  overflow: auto;
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.program-item-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
 }
 
 .program-item {
   display: flex;
+  flex: 1;
   flex-shrink: 0;
   align-items: center;
-  gap: 6px;
-  padding: 8px 6px;
+  gap: 5px;
+  padding: 4px 6px;
+  min-height: 28px;
   min-width: 0;
   background: transparent;
   color: var(--ink);
@@ -129,6 +171,7 @@
 
 .program-item b {
   font-size: 10px;
+  line-height: 1.1;
   font-weight: 500;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -142,6 +185,44 @@
 
 .program-item > .icon {
   display: none;
+}
+
+.program-item-tools {
+  display: none;
+  align-items: center;
+  gap: 1px;
+  padding-right: 3px;
+}
+
+.program-item-wrap:hover .program-item-tools,
+.program-item-wrap:focus-within .program-item-tools {
+  display: flex;
+}
+
+.program-item-tools button {
+  width: 17px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.program-item-tools button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.program-item-tools button:last-child:hover:not(:disabled) {
+  background: #fff0f0;
+  color: #d65c6c;
+}
+
+.program-item-tools button:disabled {
+  opacity: .35;
 }
 
 .library-note {

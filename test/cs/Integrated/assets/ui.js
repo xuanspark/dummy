@@ -29,9 +29,14 @@ window.UI = (() => {
   const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
   const button = (label, action, symbol = '', style = '', extra = '') => `<button type="button" class="button ${style}" data-action="${action}" ${extra}>${symbol ? icon(symbol) : ''}<span>${label}</span></button>`
   const command = (label, value, symbol = 'arrow', style = '') => `<button type="button" class="command ${style}" data-command="${value}"><span class="command-symbol">${icon(symbol)}</span><span><b>${label}</b><code>${value.split(' ')[0]}</code></span>${icon('chevron', 'command-chevron')}</button>`
+  const quick = (english, label, trigger, tone = 'blue', extra = '') => {
+    const isCommand = trigger.startsWith('!') || trigger.startsWith('#')
+    const binding = isCommand ? `data-command="${trigger}"` : `data-action="${trigger}"`
+    return `<button type="button" class="quick tone-${tone}" ${binding} ${extra} aria-label="${label}" title="${trigger}"><b>${english}</b><span>${label}</span></button>`
+  }
   const heading = (number, title, meta = '') => `<div class="panel-heading"><div><span class="section-number">${number}</span><h2>${title}</h2></div>${meta ? `<span class="subtle">${meta}</span>` : ''}</div>`
   const field = (label, id, value, min = '', max = '', step = '1') => `<label class="field"><span>${label}</span><input id="${id}" name="${id}" type="number" value="${value}" min="${min}" max="${max}" step="${step}" required></label>`
-  const nodeSelect = (id, all = false) => `<select id="${id}" aria-label="节点选择">${all ? '<option value="all">全部节点</option>' : ''}${Array.from({ length: 7 }, (_, n) => `<option value="${n + 1}">节点 ${n + 1}${n === 6 ? ' · 手爪' : ''}</option>`).join('')}</select>`
+  const nodeSelect = (id, all = false) => `<select id="${id}" aria-label="节点选择">${all ? '<option value="all">ALL</option>' : ''}${Array.from({ length: 7 }, (_, n) => `<option value="${n + 1}">J${n + 1}</option>`).join('')}</select>`
   const limits = [[-170, 170], [-75, 90], [35, 180], [-180, 180], [-100, 100], [-180, 180]]
   const names = ['底座旋转', '肩部俯仰', '肘部运动', '腕部旋转', '腕部俯仰', '末端旋转']
   const styles = [
@@ -89,5 +94,5 @@ window.UI = (() => {
       </g>
     </svg>`
   const scene = (label = '机械臂工作空间', compact = false) => `<section class="scene ${compact ? 'scene-compact' : ''}"><div class="scene-top"><span class="live-tag"><i></i> ${label}</span><span class="scene-code">T3 / 06 AXIS</span></div>${robot()}<div class="scene-bottom"><span><i class="status-dot"></i> <span data-robot-status>工作姿态</span></span><span>示意视图 · 本地演示</span></div></section>`
-  return { icon, escape, button, command, heading, field, nodeSelect, limits, names, styles, scene }
+  return { icon, escape, button, command, quick, heading, field, nodeSelect, limits, names, styles, scene }
 })()

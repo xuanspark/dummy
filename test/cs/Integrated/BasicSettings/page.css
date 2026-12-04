@@ -85,17 +85,9 @@
 }
 
 .parameter-panel {
-  display: grid;
-  align-items: end;
-  gap: 8px;
-}
-
-.limit-panel {
-  grid-template-columns: 110px 1fr 1fr 1fr 1fr 100px;
-}
-
-.pid-panel {
-  grid-template-columns: 110px 1fr 1fr 1fr 1fr 1fr 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .parameter-panel .group-label {
