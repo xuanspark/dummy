@@ -36,9 +36,12 @@ class LocalRuntime:
                 return {"entries": [], "cursor": 0}
             raise ValueError("当前为软件模拟，设备指令未发送；请以串口模式启动")
         with self.lock:
+            if self.active_id and operation == "command" and payload.get("command") == "!STOP":
+                if self.control_state and not self.control_state.terminal:
+                    self.control_state.command("stop")
             if self.active_id and operation in {"connect", "disconnect", "command"}:
                 command = payload.get("command", "")
-                if operation != "command" or not command.startswith(("#STATUS", "#GET", "#ONLINE")):
+                if operation != "command" or not (command == "!STOP" or command.startswith(("#STATUS", "#GET", "#ONLINE"))):
                     raise ValueError("程序执行中请使用任务控制栏，不能插入设备操作")
         return self.device.operation(operation, payload)
 
@@ -46,8 +49,8 @@ class LocalRuntime:
         with self.lock:
             if self.active_id:
                 raise ValueError("任务执行期间不能切换示教模式")
-            self.device.set_teach(enabled)
-            return self.status()
+        self.device.set_teach(enabled)
+        return self.status()
 
     def submit(self, snapshot):
         points = [Point(**value) for value in snapshot["program"]["points"]]

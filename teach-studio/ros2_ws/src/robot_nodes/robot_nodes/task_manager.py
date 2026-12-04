@@ -27,7 +27,7 @@ class RosStepDevice:
             raise TimeoutError("驱动 Action 不可用")
         control.check()
         future = client.send_goal_async(ExecuteStep.Goal(
-            point=point_to_message(point), speed_scale=float(speed_scale),
+            point=point_to_message(point), speed_scale=float(speed_scale), task_id=self.node.active_id,
         ))
         try:
             handle = await_future(future)
@@ -51,6 +51,8 @@ class RosStepDevice:
                     self.node.faulted = True
                     raise TimeoutError("驱动取消未确认，调度已锁定，需核对后重启")
                 raise
+            if control.paused:
+                deadline = time.monotonic() + 190
             if time.monotonic() > deadline:
                 handle.cancel_goal_async()
                 self.node.faulted = True
@@ -75,6 +77,7 @@ class TaskManagerNode(Node):
         self.publisher = self.create_publisher(TaskStatus, "/task/status", 10)
         self.step_client = ActionClient(self, ExecuteStep, "/robot/execute_step", callback_group=self.group)
         self.teach_client = self.create_client(SetTeachMode, "/driver/set_teach_mode", callback_group=self.group)
+        self.step_control_client = self.create_client(ControlTask, "/driver/control_step", callback_group=self.group)
         self.server = ActionServer(
             self, ExecuteProgram, "/task/execute_program", self.execute,
             goal_callback=self.accept, cancel_callback=lambda _: CancelResponse.ACCEPT,
@@ -156,10 +159,23 @@ class TaskManagerNode(Node):
                 if request.command == "cancel":
                     raise ValueError("ROS 2 取消请使用 Action 取消接口")
                 self.control.command(request.command)
-                response.accepted = True
-                response.message = "控制请求已接收，以后续状态为准"
             except ValueError as exc:
                 response.message = str(exc)
+                return response
+        try:
+            if not self.step_control_client.wait_for_service(timeout_sec=2):
+                raise TimeoutError("驱动控制服务不可用，不能确认运动控制状态")
+            result = await_future(self.step_control_client.call_async(request), 8)
+            if not result.accepted:
+                raise ValueError(result.message)
+            response.accepted = True
+            response.message = "调度器与驱动已接收控制，以后续状态为准"
+        except (TimeoutError, ValueError) as exc:
+            self.faulted = True
+            with self.lock:
+                if self.control and not self.control.terminal:
+                    self.control.command("stop")
+            response.message = str(exc)
         return response
 
     def set_teach(self, request, response):

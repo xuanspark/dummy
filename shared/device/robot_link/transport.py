@@ -38,7 +38,8 @@ class SerialLink:
             self.sequence += 1
             entry = {"seq": self.sequence, "at": datetime.now().astimezone().isoformat(timespec="milliseconds"), "direction": direction, "text": text}
             self.entries.append(entry)
-            self.output.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            if not self.output.closed:
+                self.output.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
     @staticmethod
     def terminal(command, line):
@@ -87,6 +88,10 @@ class SerialLink:
     def request(self, command, timeout=8):
         return self.finish(self.begin(command), timeout)
 
+    def discard(self, item):
+        with self.lock:
+            self.pending.pop(item["id"], None)
+
     def _receive(self):
         buffer = b""
         try:
@@ -123,8 +128,7 @@ class SerialLink:
 
     def close(self):
         self.running = False
-        self.reader.join(timeout=1)
         self.connection.close()
-        self.reader.join(timeout=1)
+        self.reader.join(timeout=2)
         with self.lock:
             self.output.close()

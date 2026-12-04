@@ -13,7 +13,7 @@ from .transport import SerialLink
 
 
 JOINT_LIMITS = ((-170, 170), (-75, 90), (35, 180), (-180, 180), (-100, 100), (-180, 180))
-LONG_COMMANDS = {"!START", "!HOME", "!RESET", "!CLOSE", "!HD_O", "!HD_C", "!HD_POS", "!TEACH_OFF"}
+LONG_COMMANDS = {"!START", "!HOME", "!RESET", "!CLOSE", "!HD_O", "!HD_C", "!HD_POS", "!TEACH_OFF", "!CALIBRATION"}
 NO_ARGS = {"!START", "!HOME", "!RESET", "!CLOSE", "!STOP", "!PAUSE", "!RESUME", "!TEACH_ON", "!TEACH_OFF", "!HD_O", "!HD_C", "!HD_EN", "!HD_DIS", "!RGB_ON", "!RGB_OFF", "!HD_ZERO", "!CALIBRATION"}
 QUERIES = {"#STATUS", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE", "#ONLINE", "#GETLIMIT", "#GETPID"}
 
@@ -38,16 +38,18 @@ def validate_command(command):
         if arguments:
             raise ValueError("此命令不接受参数")
     elif name in QUERIES:
-        if name in {"#STATUS", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE"} and arguments:
+        if name in {"#ONLINE", "#GETLIMIT", "#GETPID"}:
+            if arguments and arguments[0] != "all" and not finite(arguments[0], 1, 7).is_integer():
+                raise ValueError("节点编号必须为整数")
+            parameters = {"ACC", "SPEED", "CURRENT"} if name == "#GETLIMIT" else {"KP", "KI", "KD", "KV"} if name == "#GETPID" else set()
+            if len(arguments) > 2 or (len(arguments) == 2 and (arguments[0] == "all" or arguments[1] not in parameters)):
+                raise ValueError("查询参数无效")
+        elif arguments:
             raise ValueError("此查询不接受参数")
-        if arguments and arguments[0] != "all":
-            finite(arguments[0], 1, 7)
-        if len(arguments) > 2 or (len(arguments) == 2 and arguments[1] not in {"ACC", "SPEED", "CURRENT", "KP", "KI", "KD", "KV"}):
-            raise ValueError("查询参数无效")
     elif name in {"!HD_POS", "!HD_I", "!RGB_MODE", "#CMDMODE"}:
         if len(arguments) != 1:
             raise ValueError("此命令需要一个参数")
-        low, high = {"!HD_POS": (0, 100), "!HD_I": (0.01, 2), "!RGB_MODE": (0, 11), "#CMDMODE": (1, 3)}[name]
+        low, high = {"!HD_POS": (0, 100), "!HD_I": (0.01, 2), "!RGB_MODE": (0, 11), "#CMDMODE": (1, 4)}[name]
         value = finite(arguments[0], low, high)
         if name != "!HD_I" and not value.is_integer():
             raise ValueError("此参数必须为整数")
@@ -57,16 +59,20 @@ def validate_command(command):
     elif name in {"#SETLIMIT", "#SETPID"}:
         if len(arguments) < 3 or not finite(arguments[0], 1, 7).is_integer():
             raise ValueError("请指定节点 1～7 及参数")
-        definitions = {"ACC": (0.01, 1e6), "SPEED": (0.01, 100), "CURRENT": (0.01, 2)} if name == "#SETLIMIT" else {key: (0, 1e6) for key in ("KP", "KI", "KD", "KV")}
+        definitions = {"ACC": (1 / 51200, 1000), "SPEED": (0, 30), "CURRENT": (0.001, 3.3)} if name == "#SETLIMIT" else {key: (0, 2147483647) for key in ("KP", "KI", "KD", "KV")}
         if arguments[1] in definitions:
             if len(arguments) != 3:
                 raise ValueError("单参数写入需要一个值")
-            finite(arguments[2], *definitions[arguments[1]])
+            value = finite(arguments[2], *definitions[arguments[1]])
+            if name == "#SETPID" and not value.is_integer():
+                raise ValueError("PID 参数必须为非负整数")
         else:
             if len(arguments) != len(definitions) + 1:
                 raise ValueError("整组参数数量不正确")
             for value, bounds in zip(arguments[1:], definitions.values()):
-                finite(value, *bounds)
+                number = finite(value, *bounds)
+                if name == "#SETPID" and not number.is_integer():
+                    raise ValueError("PID 参数必须为非负整数")
     elif name in {"#OFFSET_J", "#REBOOT"}:
         if len(arguments) != 1 or not finite(arguments[0], 0 if name == "#REBOOT" else 1, 7).is_integer():
             raise ValueError("节点编号不正确")
@@ -82,6 +88,7 @@ class SerialRobot:
         self.link = None
         self.lock = threading.RLock()
         self.operation_lock = threading.Lock()
+        self.refresh_lock = threading.RLock()
         self.stop_event = threading.Event()
         self.reference = False
         self.review_required = False
@@ -127,13 +134,18 @@ class SerialRobot:
             if state["teaching"] or state["active"] or state.get("queue"):
                 raise ValueError("设备仍在示教或执行任务，请先完成收尾再断开")
             if self.link:
-                self.link.close()
-                self.link = None
+                with self.refresh_lock:
+                    self.link.close()
+                    self.link = None
             self.last_update = 0
             self.reference = False
             return {"message": "串口已断开"}
 
     def refresh(self):
+        with self.refresh_lock:
+            return self._refresh()
+
+    def _refresh(self):
         link = self.link
         if not link:
             raise ConnectionError("请先连接机械臂串口")
@@ -155,7 +167,8 @@ class SerialRobot:
         calibration = tag("HAND_CAL") == "1"
         closed, opened = float(tag("CLOSED", "0")), float(tag("OPENED", "0"))
         raw = float(hand[2]) if hand else None
-        percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100)) if raw is not None and calibration and abs(opened - closed) > 1 else None
+        hand_online = bool(hand and hand[1] == "OL")
+        percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100)) if raw is not None and hand_online and calibration and abs(opened - closed) > 1 else None
         with self.lock:
             self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
             self.last_update = time.monotonic()
@@ -173,6 +186,17 @@ class SerialRobot:
 
     def command(self, command):
         command = validate_command(command)
+        name = command.split()[0]
+        exclusive = name not in QUERIES and name != "!STOP"
+        if exclusive and not self.operation_lock.acquire(blocking=False):
+            raise ValueError("已有设备操作正在执行，请等待完成")
+        try:
+            return self._command(command)
+        finally:
+            if exclusive:
+                self.operation_lock.release()
+
+    def _command(self, command):
         if not self.link:
             raise ConnectionError("请先连接机械臂")
         name = command.split()[0]
@@ -184,9 +208,14 @@ class SerialRobot:
             result = self.link.request(command, timeout=90 if name in LONG_COMMANDS else 8)
             if name == "!HD_O":
                 self.reference = True
-            if name in {"!HD_ZERO", "#REBOOT"}:
+            if name in {"!HD_ZERO", "#REBOOT", "#OFFSET_J", "!CALIBRATION"}:
                 self.reference = False
-            self.refresh()
+            if name == "!STOP":
+                self.review_required = True
+            state = self.refresh()
+            if name == "!CLOSE" and (state["enabled"] or state["active"] or state["queue"] or state["fault"] != "none" or max(abs(a - b) for a, b in zip(state["joints_deg"], (0, -75, 180, 0, 0, 0))) > 0.5):
+                self.review_required = True
+                raise ValueError("休息指令已应答，但 REST、失能或故障状态未通过回读核验")
             return {**result, "message": "设备已确认指令完成"}
         except (TimeoutError, ConnectionError):
             self.review_required = True
@@ -236,22 +265,29 @@ class SerialRobot:
         item = self.link.begin(command)
         deadline = time.monotonic() + 90
         paused = False
-        while not item["done"].wait(0.02):
-            if control.terminal:
-                # !STOP 保留急停队列，不能伪装成队列已清空的取消。
-                self.link.request("!STOP", timeout=5)
-                self.review_required = True
-                control.check()
-            if control.paused != paused:
-                self.link.request("!PAUSE" if control.paused else "!RESUME", timeout=5)
-                paused = control.paused
-            if paused:
-                deadline = time.monotonic() + 90
-            if time.monotonic() > deadline:
-                self.review_required = True
-                raise TimeoutError("运动等待超时，设备结果待核对；未自动重发")
-        self.link.finish(item, timeout=0)
-        control.check()
+        try:
+            while True:
+                if control.terminal:
+                    # !STOP 保留急停队列，不能伪装成队列已清空的取消。
+                    self.review_required = True
+                    self.link.request("!STOP", timeout=5)
+                    control.check()
+                if item["done"].is_set():
+                    self.link.finish(item, timeout=0)
+                    control.check()
+                    return
+                if control.paused != paused:
+                    self.link.request("!PAUSE" if control.paused else "!RESUME", timeout=5)
+                    paused = control.paused
+                if paused:
+                    deadline = time.monotonic() + 90
+                if time.monotonic() > deadline:
+                    self.review_required = True
+                    self.link.request("!STOP", timeout=5)
+                    raise TimeoutError("运动等待超时，已请求急停，设备结果待核对；未自动重发")
+                item["done"].wait(0.02)
+        finally:
+            self.link.discard(item)
 
     def operation(self, operation, payload):
         if operation == "ports":

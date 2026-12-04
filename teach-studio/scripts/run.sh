@@ -9,6 +9,7 @@ if [[ ! -x "$TEACH_ROOT/.venv/bin/python" || ! -f "$TEACH_ROOT/ros2_ws/install/s
 fi
 
 export TEACH_RUNTIME="${TEACH_RUNTIME:-ros2_embedded}"
+export TEACH_DEVICE="${TEACH_DEVICE:-serial}"
 export TEACH_DB_PATH="${TEACH_DB_PATH:-$TEACH_ROOT/backend/data/teach.db}"
 # systemd 不一定提供用户主目录，显式设置日志路径以保证 ROS 初始化成功。
 export ROS_LOG_DIR="${ROS_LOG_DIR:-$TEACH_ROOT/artifacts/ros-log}"

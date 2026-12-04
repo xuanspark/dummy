@@ -113,6 +113,7 @@ export function useWorkbench(edition) {
     return perform(action)
   }
   async function control(value) {
+    if (value === 'stop') return command('!STOP', false)
     const identifier = state.status.active_task_id
     if (!identifier) return command(value === 'pause' ? '!PAUSE' : value === 'resume' ? '!RESUME' : '!STOP')
     // 急停和停止可在其他请求等待应答时独立提交。

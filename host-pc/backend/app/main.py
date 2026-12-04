@@ -24,7 +24,7 @@ def create_app(settings=None):
     async def lifespan(application):
         store = Store(settings.database_path)
         if settings.runtime not in ("local_simulation", "serial"):
-            raise ValueError("普通版支持 serial 实机模式或显式 local_simulation 模式")
+            raise ValueError("普通版仅支持 serial 实机模式或显式 local_simulation 模式")
         runtime = LocalRuntime(store, settings.runtime)
         store.recover()
         application.state.store = store

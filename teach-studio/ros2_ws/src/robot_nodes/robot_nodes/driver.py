@@ -17,7 +17,7 @@ from robot_core.models import JOINT_LIMITS, finite_number
 from robot_core.simulator import SimulatedRobot
 from robot_interfaces.action import ExecuteStep
 from robot_interfaces.msg import RobotStatus
-from robot_interfaces.srv import GetLimits, SetParameter, SetTeachMode, DeviceCommand
+from robot_interfaces.srv import GetLimits, SetParameter, SetTeachMode, DeviceCommand, ControlTask
 
 from .common import point_from_message, spin_node
 
@@ -38,6 +38,7 @@ class DriverNode(Node):
         self.busy = False
         self.goal_handle = None
         self.control = None
+        self.step_task_id = None
         self.parameters = {node: {} for node in range(1, 8)}
         self.parameter_names = {"ACC", "SPEED", "CURRENT", "KP", "KI", "KD", "KV"}
         self.group = ReentrantCallbackGroup()
@@ -47,6 +48,7 @@ class DriverNode(Node):
         self.create_service(SetParameter, "/robot/set_parameter", self.set_parameter, callback_group=self.group)
         self.create_service(SetTeachMode, "/driver/set_teach_mode", self.set_teach, callback_group=self.group)
         self.create_service(DeviceCommand, "/driver/device", self.device_operation, callback_group=self.group)
+        self.create_service(ControlTask, "/driver/control_step", self.control_step, callback_group=self.group)
         self.server = ActionServer(
             self, ExecuteStep, "/robot/execute_step", self.execute,
             goal_callback=self.accept, cancel_callback=lambda _: CancelResponse.ACCEPT,
@@ -66,6 +68,7 @@ class DriverNode(Node):
             if self.busy or state["teaching"] or not state["connected"] or not state["enabled"] or state.get("requires_review"):
                 return GoalResponse.REJECT
             self.busy = True
+            self.step_task_id = request.task_id
             return GoalResponse.ACCEPT
 
     def execute(self, goal_handle):
@@ -100,7 +103,25 @@ class DriverNode(Node):
                 self.goal_handle = None
                 self.control = None
                 self.busy = False
+                self.step_task_id = None
         return result
+
+    def control_step(self, request, response):
+        with self.lock:
+            if not self.busy:
+                response.accepted = True
+                response.message = "驱动当前没有活动单点，控制由调度器处理"
+                return response
+            if request.task_id != self.step_task_id or self.control is None:
+                response.message = "驱动任务编号不匹配或动作尚未开始"
+                return response
+            try:
+                self.control.command(request.command)
+                response.accepted = True
+                response.message = "驱动已接收控制请求，以设备状态为准"
+            except ValueError as exc:
+                response.message = str(exc)
+        return response
 
     def publish_status(self):
         stamp = self.get_clock().now().to_msg()
@@ -132,9 +153,11 @@ class DriverNode(Node):
             if not isinstance(payload, dict):
                 raise ValueError("设备参数必须为对象")
             with self.lock:
+                if request.operation == "command" and payload.get("command") == "!STOP" and self.control and not self.control.terminal:
+                    self.control.command("stop")
                 if self.busy and request.operation not in {"ports", "logs"}:
                     command = payload.get("command", "")
-                    if request.operation != "command" or not command.startswith(("#GET", "#STATUS", "#ONLINE")):
+                    if request.operation != "command" or not (command == "!STOP" or command.startswith(("#GET", "#STATUS", "#ONLINE"))):
                         raise ValueError("驱动正在执行动作，请使用任务控制")
             if self.mode != "serial":
                 if request.operation not in {"ports", "logs"}:
@@ -170,7 +193,7 @@ class DriverNode(Node):
             scope = "全部节点" if node == 0 else f"节点 {node}"
             response.success = True
             response.message = f"{scope}参数 {name} 已设置为 {value:g}"
-        except (TypeError, ValueError) as exc:
+        except (TypeError, ValueError, ConnectionError, TimeoutError) as exc:
             response.message = str(exc)
         return response
 
@@ -182,7 +205,7 @@ class DriverNode(Node):
                 self.robot.set_teach(request.enabled)
             response.success = True
             response.message = "示教模式已更新"
-        except ValueError as exc:
+        except (ValueError, ConnectionError, TimeoutError) as exc:
             response.message = str(exc)
         return response
 

@@ -63,9 +63,9 @@ class RosRuntime(Node):
         self.thread.start()
 
     def receive_status(self, message):
+        details = json.loads(message.device_json) if message.device_json else {}
         with self.lock:
             self.latest = {
-                **(json.loads(message.device_json) if message.device_json else {}),
                 "simulation": message.simulation,
                 "connected": message.connected,
                 "enabled": message.enabled,
@@ -74,6 +74,7 @@ class RosRuntime(Node):
                 "active": message.active,
                 "joints_deg": list(message.joints_deg),
                 "hand_percent": message.hand_percent,
+                **details,
             }
             self.last_status = time.monotonic()
 
@@ -81,7 +82,7 @@ class RosRuntime(Node):
         with self.lock:
             if self.active_id and operation in {"connect", "disconnect", "command"}:
                 command = payload.get("command", "")
-                if operation != "command" or not command.startswith(("#STATUS", "#GET", "#ONLINE")):
+                if operation != "command" or not (command == "!STOP" or command.startswith(("#STATUS", "#GET", "#ONLINE"))):
                     raise ValueError("程序运行中请使用任务控制，不允许插入设备操作")
         if not self.device_client.wait_for_service(timeout_sec=2):
             raise TimeoutError("ROS 2 设备驱动服务不可用")
@@ -100,7 +101,7 @@ class RosRuntime(Node):
                 "runtime": self.mode,
                 "active_task_id": self.active_id,
                 "status_age_ms": int(age * 1000) if self.last_status else None,
-                "requires_review": self.faulted,
+                "requires_review": self.faulted or self.latest.get("requires_review", False),
             }
 
     def receive_task_status(self, message):

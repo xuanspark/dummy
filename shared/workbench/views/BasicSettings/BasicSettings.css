@@ -11,10 +11,16 @@ dt { color: #8b9cb2; white-space: nowrap; }
 dd { margin: 0; color: #526c8b; text-align: right; }
 .device-note { margin-top: auto; padding-top: 24px; display: flex; align-items: flex-start; gap: 7px; color: #8b9eb8; font-size: 9px; line-height: 1.7; }
 .device-note svg { width: 14px; height: 14px; }
-.settings-main { display: flex; flex-direction: column; gap: 10px; }
+.settings-main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 10px; align-content: start; }
+.query-card { grid-column: 1; grid-row: 1; }
+.parameters-card { grid-column: 2; grid-row: 1; }
+.maintenance-card { grid-column: 1; grid-row: 2; }
+.lighting-card { grid-column: 2; grid-row: 2 / 4; }
+.settings-preferences { grid-column: 1; grid-row: 3; }
+.settings-main .card-header { padding: 6px 10px; min-height: 32px; }
 .tiny-field { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #91a0b3; }
 .tiny-field select { font-size: 10px; padding: 3px 5px; min-height: 25px; }
-.query-grid { padding: 0 11px 11px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.query-grid { padding: 0 10px 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .query-grid button { display: flex; align-items: center; text-align: left; padding: 10px; gap: 9px; background: #f8fafd; border: 1px solid #eaf0f6; border-radius: 6px; }
 .query-grid button:hover:not(:disabled) { border-color: #bed2ec; background: #f1f6fd; }
 .query-icon { color: #6a91c4; display: flex; }
@@ -22,28 +28,41 @@ dd { margin: 0; color: #526c8b; text-align: right; }
 .query-grid code { display: block; color: #9aaac0; font: 9px "Consolas", monospace; margin-top: 3px; }
 .query-grid button > svg { margin-left: auto; color: #b1c1d6; width: 12px; height: 12px; }
 .parameter-lines { padding: 0 14px 11px; display: flex; flex-direction: column; gap: 8px; }
-.parameter-line { display: grid; grid-template-columns: 105px minmax(0, 1fr) minmax(50px, .8fr) 58px 58px; align-items: center; gap: 8px; }
+.parameter-line { display: grid; grid-template-columns: 64px minmax(68px, 1fr) minmax(45px, .65fr) 41px 41px; align-items: center; gap: 5px; }
+.parameter-line .button { padding-left: 5px; padding-right: 5px; }
 .parameter-label { font-size: 10px; }
 .parameter-label code { display: block; margin-top: 2px; color: #9aabbe; font: 9px "Consolas", monospace; }
 .parameter-line input, .parameter-line select { width: 100%; height: 30px; font-size: 11px; }
 .parameter-unit { font-size: 10px; color: #9aa9bd; }
 .hand-current > button { grid-column: span 2; }
 .maintenance-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 14px 12px; gap: 8px; }
-.lighting-line { display: flex; align-items: center; gap: 7px; padding: 0 14px 12px; }
+.lighting-line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 7px; padding: 0 11px 12px; }
+.lighting-line .button { padding-left: 5px; padding-right: 5px; }
+.lighting-line > select { grid-column: 1 / 4; width: 100%; grid-row: 2; }
+.lighting-line > .button:nth-child(4) { grid-column: 4; grid-row: 2; }
+.lighting-line > .color-picker { grid-column: 3; grid-row: 1; margin: 0; }
+.lighting-line > .color-picker input { width: 100%; }
+.lighting-line > .button:last-child { grid-column: 4; grid-row: 1; }
 .lighting-line select { flex: 1; width: 70px; }
 .color-picker { display: flex; align-items: center; margin-left: auto; }
 .color-picker input { width: 30px; height: 30px; padding: 3px; cursor: pointer; }
 .settings-preferences summary { font-size: 10px; padding: 10px 14px; cursor: pointer; color: #748aa5; }
 .settings-preferences summary > span { float: right; color: #a1aec0; font-size: 9px; }
-.settings-preferences form { padding: 0 14px 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 10px; }
+.settings-preferences form { padding: 0 11px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 8px; }
 .settings-preferences label { display: flex; flex-direction: column; gap: 5px; font-size: 10px; color: #8195af; }
-@media (max-width: 1000px) {
-  .settings-layout { gap: 9px; grid-template-columns: 166px minmax(0, 1fr); }
-  .device-overview { padding: 13px; }
-  .query-grid button { padding: 8px 7px; gap: 6px; }
-  .parameter-line { grid-template-columns: 84px minmax(0, 1fr) minmax(45px, .8fr) 48px 48px; gap: 5px; }
-  .lighting-line { gap: 4px; }
-  .lighting-line .button { font-size: 10px; padding-left: 7px; padding-right: 7px; }
+@media (max-width: 1200px) {
+  .settings-layout { gap: 8px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .device-overview { padding: 0 12px; background: #f0f5fc; }
+  .device-art, .device-overview > .eyebrow, .device-overview > h2, .device-overview > p, .device-note { display: none; }
+  .device-details { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .device-details > div { display: block; padding: 8px 0; border: 0; }
+  .device-details dd { text-align: left; margin-top: 4px; }
+  .settings-main { gap: 7px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .query-grid button { padding: 6px 7px; gap: 6px; }
+  .query-grid code { font-size: 8px; }
+  .maintenance-actions { gap: 5px; padding: 0 10px 9px; }
+  .maintenance-actions .button { padding: 4px 5px; font-size: 10px; }
+  .lighting-line { gap: 5px; }
 }
 @media (max-height: 760px) {
   .device-art { height: 64px; margin-top: 3px; margin-bottom: 14px; }

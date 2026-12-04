@@ -19,8 +19,10 @@ cd "$TEACH_ROOT"
 # Humble 的系统 pip 需更新；setuptools 上界遵循 colcon 的依赖约束。
 env -u PYTHONPATH .venv/bin/python -m pip install --upgrade 'pip>=24,<27' 'setuptools>=68,<80' wheel
 # 安装时不加载 colcon 的旧元数据，避免升级后虚拟环境仍残留旧版本。
-env -u PYTHONPATH .venv/bin/python -m pip install --no-build-isolation \
-  -r backend/requirements-dev.txt -e ros2_ws/src/robot_core -e backend
+cd "$TEACH_ROOT/backend"
+env -u PYTHONPATH "$TEACH_ROOT/.venv/bin/python" -m pip install --no-build-isolation \
+  -r requirements-dev.txt -e ../../shared/device -e ../ros2_ws/src/robot_core -e .
+cd "$TEACH_ROOT"
 .venv/bin/python -c 'import rclpy, robot_interfaces, robot_nodes, app; print("ROS 2 与后端依赖检查通过")'
 
 if [[ "${TEACH_BUILD_FRONTEND:-0}" == 1 ]]; then
