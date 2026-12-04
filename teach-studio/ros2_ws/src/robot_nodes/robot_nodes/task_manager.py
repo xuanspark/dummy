@@ -41,7 +41,7 @@ class RosStepDevice:
         result_future = handle.get_result_async()
         completed = threading.Event()
         result_future.add_done_callback(lambda _: completed.set())
-        deadline = time.monotonic() + 30
+        deadline = time.monotonic() + 190
         while not completed.wait(0.02):
             try:
                 control.check()

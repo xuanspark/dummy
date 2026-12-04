@@ -1,6 +1,8 @@
-"""模拟设备驱动节点；基础版明确拒绝真实串口模式。"""
+"""串口或显式模拟驱动；设备服务和动作均由驱动节点持有。"""
 
 import math
+import json
+import os
 import threading
 
 from rclpy.action import ActionServer, CancelResponse, GoalResponse
@@ -15,7 +17,7 @@ from robot_core.models import JOINT_LIMITS, finite_number
 from robot_core.simulator import SimulatedRobot
 from robot_interfaces.action import ExecuteStep
 from robot_interfaces.msg import RobotStatus
-from robot_interfaces.srv import GetLimits, SetParameter, SetTeachMode
+from robot_interfaces.srv import GetLimits, SetParameter, SetTeachMode, DeviceCommand
 
 from .common import point_from_message, spin_node
 
@@ -23,10 +25,15 @@ from .common import point_from_message, spin_node
 class DriverNode(Node):
     def __init__(self, context=None):
         super().__init__("robot_driver", context=context)
-        mode = self.declare_parameter("mode", "simulation").value
-        if mode != "simulation":
-            raise ValueError("基础版仅实现模拟设备，真实串口适配尚未实现")
-        self.robot = SimulatedRobot()
+        mode = self.declare_parameter("mode", os.environ.get("TEACH_DEVICE", "simulation")).value
+        if mode == "serial":
+            from robot_link import SerialRobot
+            self.robot = SerialRobot(os.environ.get("TEACH_SERIAL_LOG", "data/serial"))
+        elif mode == "simulation":
+            self.robot = SimulatedRobot()
+        else:
+            raise ValueError("设备模式必须为 serial 或 simulation")
+        self.mode = mode
         self.lock = threading.RLock()
         self.busy = False
         self.goal_handle = None
@@ -39,13 +46,14 @@ class DriverNode(Node):
         self.create_service(GetLimits, "/robot/get_limits", self.get_limits, callback_group=self.group)
         self.create_service(SetParameter, "/robot/set_parameter", self.set_parameter, callback_group=self.group)
         self.create_service(SetTeachMode, "/driver/set_teach_mode", self.set_teach, callback_group=self.group)
+        self.create_service(DeviceCommand, "/driver/device", self.device_operation, callback_group=self.group)
         self.server = ActionServer(
             self, ExecuteStep, "/robot/execute_step", self.execute,
             goal_callback=self.accept, cancel_callback=lambda _: CancelResponse.ACCEPT,
             callback_group=self.group,
         )
         self.create_timer(0.05, self.publish_status, callback_group=self.group)
-        self.get_logger().info("模拟驱动已启动，未连接真实机械臂")
+        self.get_logger().info("串口驱动已启动，等待显式连接" if mode == "serial" else "模拟驱动已启动，未连接真实机械臂")
 
     def accept(self, request):
         try:
@@ -54,7 +62,8 @@ class DriverNode(Node):
         except (TypeError, ValueError):
             return GoalResponse.REJECT
         with self.lock:
-            if self.busy or self.robot.snapshot()["teaching"]:
+            state = self.robot.snapshot()
+            if self.busy or state["teaching"] or not state["connected"] or not state["enabled"] or state.get("requires_review"):
                 return GoalResponse.REJECT
             self.busy = True
             return GoalResponse.ACCEPT
@@ -74,7 +83,7 @@ class DriverNode(Node):
                 else:
                     goal_handle.succeed()
                     result.success = True
-                    result.message = "模拟单点动作完成"
+                    result.message = "单点动作及设备回读完成"
         except RunInterrupted:
             with self.lock:
                 if goal_handle.is_cancel_requested:
@@ -96,7 +105,9 @@ class DriverNode(Node):
     def publish_status(self):
         stamp = self.get_clock().now().to_msg()
         state = self.robot.snapshot()
-        self.status_pub.publish(RobotStatus(stamp=stamp, **state))
+        fields = {key: state[key] for key in ("simulation", "connected", "enabled", "homed", "teaching", "active", "joints_deg")}
+        fields["hand_percent"] = float(state.get("hand_percent") or 0)
+        self.status_pub.publish(RobotStatus(stamp=stamp, **fields, device_json=json.dumps(state, ensure_ascii=False)))
         self.joint_pub.publish(JointState(
             header=Header(stamp=stamp),
             name=[f"joint_{index}" for index in range(1, 7)],
@@ -115,6 +126,28 @@ class DriverNode(Node):
         response.source = "software"
         return response
 
+    def device_operation(self, request, response):
+        try:
+            payload = json.loads(request.payload_json or "{}")
+            if not isinstance(payload, dict):
+                raise ValueError("设备参数必须为对象")
+            with self.lock:
+                if self.busy and request.operation not in {"ports", "logs"}:
+                    command = payload.get("command", "")
+                    if request.operation != "command" or not command.startswith(("#GET", "#STATUS", "#ONLINE")):
+                        raise ValueError("驱动正在执行动作，请使用任务控制")
+            if self.mode != "serial":
+                if request.operation not in {"ports", "logs"}:
+                    raise ValueError("当前为模拟驱动，串口指令未发送")
+                result = {"ports": []} if request.operation == "ports" else {"entries": [], "cursor": 0}
+            else:
+                result = self.robot.operation(request.operation, payload)
+            response.success = True
+            response.result_json = json.dumps(result, ensure_ascii=False)
+        except Exception as exc:
+            response.message = str(exc)
+        return response
+
     def set_parameter(self, request, response):
         try:
             node = int(request.node)
@@ -126,8 +159,14 @@ class DriverNode(Node):
                 raise ValueError("参数名必须为 ACC、SPEED、CURRENT、KP、KI、KD 或 KV")
             targets = range(1, 8) if node == 0 else (node,)
             with self.lock:
+                if self.busy:
+                    raise ValueError("运动中不能修改参数")
                 for target in targets:
-                    self.parameters[target][name] = value
+                    if self.mode == "serial":
+                        prefix = "#SETLIMIT" if name in {"ACC", "SPEED", "CURRENT"} else "#SETPID"
+                        self.robot.command(f"{prefix} {target} {name} {value:g}")
+                    else:
+                        self.parameters[target][name] = value
             scope = "全部节点" if node == 0 else f"节点 {node}"
             response.success = True
             response.message = f"{scope}参数 {name} 已设置为 {value:g}"
@@ -151,6 +190,8 @@ class DriverNode(Node):
         with self.lock:
             if self.control and not self.control.terminal:
                 self.control.command("stop")
+        if hasattr(self.robot, "close"):
+            self.robot.close()
 
 
 def main(args=None):

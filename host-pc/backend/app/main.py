@@ -14,6 +14,7 @@ from app.api.teach import router as teach_router
 from app.config import Settings
 from app.core.runtime import LocalRuntime
 from app.core.store import Store
+from robot_link.api import router as device_router
 
 
 def create_app(settings=None):
@@ -22,9 +23,9 @@ def create_app(settings=None):
     @asynccontextmanager
     async def lifespan(application):
         store = Store(settings.database_path)
-        if settings.runtime != "local_simulation":
-            raise ValueError("普通版仅支持 local_simulation 运行模式")
-        runtime = LocalRuntime(store)
+        if settings.runtime not in ("local_simulation", "serial"):
+            raise ValueError("普通版支持 serial 实机模式或显式 local_simulation 模式")
+        runtime = LocalRuntime(store, settings.runtime)
         store.recover()
         application.state.store = store
         application.state.runtime = runtime
@@ -33,10 +34,15 @@ def create_app(settings=None):
         finally:
             await asyncio.to_thread(runtime.close)
 
-    application = FastAPI(title="机械臂普通版工作台", version="1.0.0", lifespan=lifespan)
+    application = FastAPI(title="机械臂普通版工作台", version="1.2.0", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
     application.include_router(motion_router)
+    application.include_router(device_router)
+
+    @application.exception_handler(ConnectionError)
+    async def connection_error(request, exc):
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
 
     @application.exception_handler(ValueError)
     async def invalid_request(request, exc):
@@ -52,7 +58,7 @@ def create_app(settings=None):
 
     @application.get("/api/health")
     def health(request: Request):
-        return {"ok": True, "version": "1.0.0", "runtime": request.app.state.runtime.mode}
+        return {"ok": True, "version": "1.2.0", "runtime": request.app.state.runtime.mode}
 
     @application.get("/api/status")
     def status(request: Request):

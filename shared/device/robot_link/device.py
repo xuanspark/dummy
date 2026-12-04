@@ -1,0 +1,274 @@
+"""七通道设备适配；连接仅查询状态，运动必须显式提交。"""
+
+from datetime import datetime
+import math
+from pathlib import Path
+import re
+import threading
+import time
+
+from serial.tools import list_ports
+
+from .transport import SerialLink
+
+
+JOINT_LIMITS = ((-170, 170), (-75, 90), (35, 180), (-180, 180), (-100, 100), (-180, 180))
+LONG_COMMANDS = {"!START", "!HOME", "!RESET", "!CLOSE", "!HD_O", "!HD_C", "!HD_POS", "!TEACH_OFF"}
+NO_ARGS = {"!START", "!HOME", "!RESET", "!CLOSE", "!STOP", "!PAUSE", "!RESUME", "!TEACH_ON", "!TEACH_OFF", "!HD_O", "!HD_C", "!HD_EN", "!HD_DIS", "!RGB_ON", "!RGB_OFF", "!HD_ZERO", "!CALIBRATION"}
+QUERIES = {"#STATUS", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE", "#ONLINE", "#GETLIMIT", "#GETPID"}
+
+
+def finite(value, minimum, maximum):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        raise ValueError("请输入有效数字") from None
+    if not math.isfinite(number) or not minimum <= number <= maximum:
+        raise ValueError(f"数值必须在 {minimum}～{maximum} 之间")
+    return number
+
+
+def validate_command(command):
+    if not isinstance(command, str) or not command.strip() or any(c in command for c in "\r\n\x00"):
+        raise ValueError("每次只能发送一条非空命令")
+    command = command.strip()
+    tokens = command.split()
+    name, arguments = tokens[0], tokens[1:]
+    if name in NO_ARGS:
+        if arguments:
+            raise ValueError("此命令不接受参数")
+    elif name in QUERIES:
+        if name in {"#STATUS", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE"} and arguments:
+            raise ValueError("此查询不接受参数")
+        if arguments and arguments[0] != "all":
+            finite(arguments[0], 1, 7)
+        if len(arguments) > 2 or (len(arguments) == 2 and arguments[1] not in {"ACC", "SPEED", "CURRENT", "KP", "KI", "KD", "KV"}):
+            raise ValueError("查询参数无效")
+    elif name in {"!HD_POS", "!HD_I", "!RGB_MODE", "#CMDMODE"}:
+        if len(arguments) != 1:
+            raise ValueError("此命令需要一个参数")
+        low, high = {"!HD_POS": (0, 100), "!HD_I": (0.01, 2), "!RGB_MODE": (0, 11), "#CMDMODE": (1, 3)}[name]
+        value = finite(arguments[0], low, high)
+        if name != "!HD_I" and not value.is_integer():
+            raise ValueError("此参数必须为整数")
+    elif name == "!RGB_CUSTOM":
+        if len(arguments) != 3 or any(not finite(v, 0, 255).is_integer() for v in arguments):
+            raise ValueError("RGB 需要三个 0～255 的整数")
+    elif name in {"#SETLIMIT", "#SETPID"}:
+        if len(arguments) < 3 or not finite(arguments[0], 1, 7).is_integer():
+            raise ValueError("请指定节点 1～7 及参数")
+        definitions = {"ACC": (0.01, 1e6), "SPEED": (0.01, 100), "CURRENT": (0.01, 2)} if name == "#SETLIMIT" else {key: (0, 1e6) for key in ("KP", "KI", "KD", "KV")}
+        if arguments[1] in definitions:
+            if len(arguments) != 3:
+                raise ValueError("单参数写入需要一个值")
+            finite(arguments[2], *definitions[arguments[1]])
+        else:
+            if len(arguments) != len(definitions) + 1:
+                raise ValueError("整组参数数量不正确")
+            for value, bounds in zip(arguments[1:], definitions.values()):
+                finite(value, *bounds)
+    elif name in {"#OFFSET_J", "#REBOOT"}:
+        if len(arguments) != 1 or not finite(arguments[0], 0 if name == "#REBOOT" else 1, 7).is_integer():
+            raise ValueError("节点编号不正确")
+    else:
+        raise ValueError("此命令尚未开放，请使用界面提供的指令")
+    return command
+
+
+class SerialRobot:
+    def __init__(self, log_folder, link_factory=SerialLink):
+        self.folder = Path(log_folder)
+        self.link_factory = link_factory
+        self.link = None
+        self.lock = threading.RLock()
+        self.operation_lock = threading.Lock()
+        self.stop_event = threading.Event()
+        self.reference = False
+        self.review_required = False
+        self.current = {"simulation": False, "connected": False, "enabled": False, "homed": False, "teaching": False, "active": False, "joints_deg": [0, 0, 90, 0, 0, 0], "hand_percent": None, "hand_raw_deg": None, "fault": "unknown", "queue": None}
+        self.last_update = 0
+        self.worker = threading.Thread(target=self._poll, daemon=True, name="t3-device-status")
+        self.worker.start()
+
+    def snapshot(self):
+        with self.lock:
+            age = time.monotonic() - self.last_update if self.last_update else None
+            return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required}
+
+    @staticmethod
+    def ports():
+        return {"ports": [{"device": p.device, "description": p.description} for p in list_ports.comports()]}
+
+    def connect(self, port, baudrate=115200):
+        if not isinstance(port, str) or not port.strip() or len(port) > 160:
+            raise ValueError("请选择有效的串口")
+        if type(baudrate) is not int or baudrate not in (115200, 57600, 38400):
+            raise ValueError("不支持的波特率")
+        with self.operation_lock:
+            if self.link:
+                raise ValueError("已持有串口连接，请先断开")
+            folder = self.folder / datetime.now().strftime("session_%Y%m%d_%H%M%S_%f")
+            self.link = self.link_factory(port.strip(), baudrate, folder)
+            self.reference = False
+            self.review_required = False
+            try:
+                self.refresh()
+            except Exception:
+                self.link.close()
+                self.link = None
+                raise
+            with self.lock:
+                self.current.update(port=port, baudrate=baudrate, log_directory=str(folder.resolve()))
+            return {"message": "串口连接成功，已回读设备状态", "status": self.snapshot()}
+
+    def disconnect(self):
+        with self.operation_lock:
+            state = self.snapshot()
+            if state["teaching"] or state["active"] or state.get("queue"):
+                raise ValueError("设备仍在示教或执行任务，请先完成收尾再断开")
+            if self.link:
+                self.link.close()
+                self.link = None
+            self.last_update = 0
+            self.reference = False
+            return {"message": "串口已断开"}
+
+    def refresh(self):
+        link = self.link
+        if not link:
+            raise ConnectionError("请先连接机械臂串口")
+        position = link.request("#GETJPOS", timeout=2)
+        status = link.request("#STATUS", timeout=2)
+        line = next((s for s in position["lines"] if s.startswith("GetJPos OK ")), "")
+        values = line.removeprefix("GetJPos OK ").split()[:6]
+        if len(values) != 6:
+            raise ValueError("设备未返回完整六轴位置")
+        joints = [finite(v, -10000, 10000) for v in values]
+        text = " ".join(status["lines"])
+        def tag(name, default=""):
+            match = re.search(rf"\b{name}:([^\s]+)", text)
+            return match[1] if match else default
+        flags = re.search(r"ENABLED:(\d) HOMED:(\d) ACTIVE:(\d) QUEUE:(\d+)", text)
+        if not flags or not tag("STATE"):
+            raise ValueError("设备状态字段不完整")
+        hand = re.search(r"HD\[7\] (\w+).*?angle=([\-\d.]+)", text)
+        calibration = tag("HAND_CAL") == "1"
+        closed, opened = float(tag("CLOSED", "0")), float(tag("OPENED", "0"))
+        raw = float(hand[2]) if hand else None
+        percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100)) if raw is not None and calibration and abs(opened - closed) > 1 else None
+        with self.lock:
+            self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
+            self.last_update = time.monotonic()
+        return self.snapshot()
+
+    def _poll(self):
+        while not self.stop_event.wait(0.4):
+            if not self.link:
+                continue
+            try:
+                self.refresh()
+            except Exception as exc:
+                with self.lock:
+                    self.current["last_error"] = str(exc)
+
+    def command(self, command):
+        command = validate_command(command)
+        if not self.link:
+            raise ConnectionError("请先连接机械臂")
+        name = command.split()[0]
+        if self.review_required and name not in QUERIES | {"!STOP", "!CLOSE"}:
+            raise ValueError("上次运动结果待核对，请先核对设备状态并重新连接")
+        if name == "!HD_POS" and not self.reference:
+            raise ValueError("请先执行手爪张开，建立本次连接的开度参考")
+        try:
+            result = self.link.request(command, timeout=90 if name in LONG_COMMANDS else 8)
+            if name == "!HD_O":
+                self.reference = True
+            if name in {"!HD_ZERO", "#REBOOT"}:
+                self.reference = False
+            self.refresh()
+            return {**result, "message": "设备已确认指令完成"}
+        except (TimeoutError, ConnectionError):
+            self.review_required = True
+            raise
+
+    def set_teach(self, enabled):
+        self.command("!TEACH_ON" if enabled else "!TEACH_OFF")
+        state = self.snapshot()
+        if state["teaching"] != enabled:
+            raise ValueError("示教状态与请求不一致，请核对设备")
+
+    def execute(self, point, speed_scale, control):
+        if not self.operation_lock.acquire(blocking=False):
+            raise ValueError("已有设备操作正在执行")
+        try:
+            state = self.refresh()
+            if self.review_required or state["teaching"] or not state["enabled"] or state["fault"] != "none" or state["active"] or state["queue"]:
+                raise ValueError("设备未就绪，请检查使能、示教、队列和故障状态")
+            if point.hand_action == "percent" and not self.reference:
+                raise ValueError("手爪尚未建立开度参考，请先张开手爪")
+            speed = finite(point.speed * speed_scale, 0.01, 100)
+            joints = [finite(v, *bounds) for v, bounds in zip(point.joints_deg, JOINT_LIMITS)]
+            if len(joints) != 6:
+                raise ValueError("必须提供完整六轴点位")
+            command = "&" + ",".join(f"{v:.4f}" for v in (*joints, speed))
+            self._motion(command, control)
+            if point.hand_action != "none":
+                hand_command = {"open": "!HD_O", "close": "!HD_C", "percent": f"!HD_POS {round(point.hand_percent)}"}[point.hand_action]
+                self._motion(hand_command, control)
+                if point.hand_action == "open":
+                    self.reference = True
+            actual = self.refresh()
+            if max(abs(a - b) for a, b in zip(joints, actual["joints_deg"])) > 0.5:
+                raise ValueError("运动返回完成，但六轴回读误差超过 0.5°")
+            if point.hand_action != "none":
+                target = 100 if point.hand_action == "open" else 0 if point.hand_action == "close" else round(point.hand_percent)
+                if actual["hand_percent"] is None or abs(actual["hand_percent"] - target) > 2:
+                    raise ValueError("手爪回读未达到目标开度，请检查标定和运动状态")
+        except (TimeoutError, ConnectionError):
+            self.review_required = True
+            raise
+        finally:
+            self.operation_lock.release()
+
+    def _motion(self, command, control):
+        control.check()
+        item = self.link.begin(command)
+        deadline = time.monotonic() + 90
+        paused = False
+        while not item["done"].wait(0.02):
+            if control.terminal:
+                # !STOP 保留急停队列，不能伪装成队列已清空的取消。
+                self.link.request("!STOP", timeout=5)
+                self.review_required = True
+                control.check()
+            if control.paused != paused:
+                self.link.request("!PAUSE" if control.paused else "!RESUME", timeout=5)
+                paused = control.paused
+            if paused:
+                deadline = time.monotonic() + 90
+            if time.monotonic() > deadline:
+                self.review_required = True
+                raise TimeoutError("运动等待超时，设备结果待核对；未自动重发")
+        self.link.finish(item, timeout=0)
+        control.check()
+
+    def operation(self, operation, payload):
+        if operation == "ports":
+            return self.ports()
+        if operation == "connect":
+            return self.connect(payload.get("port"), payload.get("baudrate", 115200))
+        if operation == "disconnect":
+            return self.disconnect()
+        if operation == "command":
+            return self.command(payload.get("command"))
+        if operation == "logs":
+            return self.link.logs(payload.get("after", 0)) if self.link else {"entries": [], "cursor": 0}
+        raise ValueError("不支持的设备操作")
+
+    def close(self):
+        self.stop_event.set()
+        self.worker.join(timeout=5)
+        if self.link:
+            self.link.close()
+            self.link = None

@@ -13,6 +13,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/SetParameter.srv"
   "srv/SetTeachMode.srv"
   "srv/ControlTask.srv"
+  "srv/DeviceCommand.srv"
   "action/ExecuteStep.action"
   "action/ExecuteProgram.action"
   DEPENDENCIES builtin_interfaces

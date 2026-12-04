@@ -14,6 +14,7 @@ from app.api.teach import router as teach_router
 from app.config import Settings
 from app.core.runtime import LocalRuntime
 from app.core.store import Store
+from robot_link.api import router as device_router
 
 
 def create_app(settings=None):
@@ -40,10 +41,15 @@ def create_app(settings=None):
         finally:
             await asyncio.to_thread(runtime.close)
 
-    application = FastAPI(title="机械臂示教工作台", version="0.3.2", lifespan=lifespan)
+    application = FastAPI(title="机械臂示教工作台", version="0.4.0", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
     application.include_router(motion_router)
+    application.include_router(device_router)
+
+    @application.exception_handler(ConnectionError)
+    async def connection_error(request, exc):
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
 
     @application.exception_handler(ValueError)
     async def invalid_request(request, exc):
@@ -59,7 +65,7 @@ def create_app(settings=None):
 
     @application.get("/api/health")
     def health(request: Request):
-        return {"ok": True, "version": "0.3.2", "runtime": request.app.state.runtime.mode}
+        return {"ok": True, "version": "0.4.0", "runtime": request.app.state.runtime.mode}
 
     @application.get("/api/status")
     def status(request: Request):

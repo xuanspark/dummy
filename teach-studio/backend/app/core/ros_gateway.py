@@ -1,5 +1,6 @@
 """真实 ROS 2 网关客户端；设备可以是 ROS 2 模拟驱动，状态会明确标识。"""
 
+import json
 import threading
 import time
 
@@ -14,7 +15,7 @@ from rclpy.node import Node
 from robot_core.models import Point, validate_program
 from robot_interfaces.action import ExecuteProgram
 from robot_interfaces.msg import RobotStatus, TaskStatus
-from robot_interfaces.srv import ControlTask, SetTeachMode
+from robot_interfaces.srv import ControlTask, SetTeachMode, DeviceCommand
 from robot_nodes.common import await_future, point_to_message
 
 from app.core.store import TERMINAL_STATES
@@ -41,6 +42,7 @@ class RosRuntime(Node):
         self.client = ActionClient(self, ExecuteProgram, "/task/execute_program", callback_group=self.group)
         self.control_client = self.create_client(ControlTask, "/task/control", callback_group=self.group)
         self.teach_client = self.create_client(SetTeachMode, "/robot/set_teach_mode", callback_group=self.group)
+        self.device_client = self.create_client(DeviceCommand, "/driver/device", callback_group=self.group)
         self.create_subscription(RobotStatus, "/robot/status", self.receive_status, 10, callback_group=self.group)
         self.create_subscription(TaskStatus, "/task/status", self.receive_task_status, 10, callback_group=self.group)
         self.create_timer(0.5, self.watchdog, callback_group=self.group)
@@ -63,6 +65,7 @@ class RosRuntime(Node):
     def receive_status(self, message):
         with self.lock:
             self.latest = {
+                **(json.loads(message.device_json) if message.device_json else {}),
                 "simulation": message.simulation,
                 "connected": message.connected,
                 "enabled": message.enabled,
@@ -73,6 +76,20 @@ class RosRuntime(Node):
                 "hand_percent": message.hand_percent,
             }
             self.last_status = time.monotonic()
+
+    def device_operation(self, operation, payload):
+        with self.lock:
+            if self.active_id and operation in {"connect", "disconnect", "command"}:
+                command = payload.get("command", "")
+                if operation != "command" or not command.startswith(("#STATUS", "#GET", "#ONLINE")):
+                    raise ValueError("程序运行中请使用任务控制，不允许插入设备操作")
+        if not self.device_client.wait_for_service(timeout_sec=2):
+            raise TimeoutError("ROS 2 设备驱动服务不可用")
+        response = await_future(self.device_client.call_async(DeviceCommand.Request(
+            operation=operation, payload_json=json.dumps(payload, ensure_ascii=False))), 100)
+        if not response.success:
+            raise ValueError(response.message)
+        return json.loads(response.result_json)
 
     def status(self):
         with self.lock:

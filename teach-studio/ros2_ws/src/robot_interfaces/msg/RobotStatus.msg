@@ -7,3 +7,4 @@ bool teaching
 bool active
 float64[6] joints_deg
 float64 hand_percent
+string device_json
