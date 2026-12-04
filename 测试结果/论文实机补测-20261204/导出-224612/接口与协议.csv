@@ -1,0 +1,103 @@
+﻿分类,名称,说明或类型,字段,状态,证据
+ROS类型,ExecuteProgram,action,"string task_id
+robot_interfaces/TeachPoint[] points
+uint32 loops
+float64 speed_scale
+uint32 start_index
+---
+string state
+uint32 completed_points
+string message
+---
+string state
+uint32 point_index
+uint32 loop_index
+uint32 completed_points
+uint64 elapsed_ms
+string message
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\action\ExecuteProgram.action
+ROS类型,ExecuteStep,action,"robot_interfaces/TeachPoint point
+float64 speed_scale
+string task_id
+---
+bool success
+string message
+---
+float64[6] joints_deg
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\action\ExecuteStep.action
+ROS类型,RobotStatus,msg,"builtin_interfaces/Time stamp
+bool simulation
+bool connected
+bool enabled
+bool homed
+bool teaching
+bool active
+float64[6] joints_deg
+float64 hand_percent
+string device_json
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\msg\RobotStatus.msg
+ROS类型,TaskStatus,msg,"builtin_interfaces/Time stamp
+string task_id
+string state
+uint32 point_index
+uint32 loop_index
+uint32 completed_points
+uint64 elapsed_ms
+string message
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\msg\TaskStatus.msg
+ROS类型,TeachPoint,msg,"# 自定义点位明确使用度，标准 JointState 使用弧度。
+float64[6] joints_deg
+string hand_action
+float64 hand_percent
+float64 speed
+uint32 dwell_ms
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\msg\TeachPoint.msg
+ROS类型,ControlTask,srv,"string task_id
+string command
+---
+bool accepted
+string message
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\srv\ControlTask.srv
+ROS类型,DeviceCommand,srv,"string operation
+string payload_json
+---
+bool success
+string result_json
+string message
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\srv\DeviceCommand.srv
+ROS类型,GetLimits,srv,"---
+float64[6] lower_deg
+float64[6] upper_deg
+string source
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\srv\GetLimits.srv
+ROS类型,SetParameter,srv,"uint8 node
+string name
+float64 value
+---
+bool success
+string message
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\srv\SetParameter.srv
+ROS类型,SetTeachMode,srv,"bool enabled
+---
+bool success
+string message
+",源码清单，本轮未在线构建,teach-studio\ros2_ws\src\robot_interfaces\srv\SetTeachMode.srv
+话题,/robot/status,RobotStatus，定时器0.05秒，队列深度10,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+话题,/joint_states,sensor_msgs/JointState，sensor_data QoS,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+话题,/task/status,TaskStatus，心跳0.5秒及事件更新,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+动作,/robot/execute_step,ExecuteStep,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+动作,/task/execute_program,ExecuteProgram,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+服务,/robot/get_limits,GetLimits,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+服务,/robot/set_parameter,SetParameter,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+服务,/driver/set_teach_mode,SetTeachMode,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+服务,/robot/set_teach_mode,SetTeachMode,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+服务,/driver/device,DeviceCommand,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+服务,/driver/control_step,ControlTask,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+服务,/task/control,ControlTask,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+串口查询,#STATUS,Status OK至Status End；事务号关联,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+串口查询,#GETJPOS,六个逻辑关节角度°；H为手爪状态码，不是原始手爪角度,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+串口运动,"&j1,j2,j3,j4,j5,j6,speed",六轴目标为逻辑角度°，等待最终OK而非Accepted,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+串口运动,!HD_POS percent,百分比0～100；须先!HD_O建立参考,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+串口运动,!START／!HOME／!CLOSE,使能并REST／工作HOME／REST、闭爪、失能,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+串口控制,!PAUSE／!STOP／!RESUME,暂停／急停保留队列／显式恢复,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes
+协议约束,命令长度,ascii_protocol消息文本128字节，命令有效长度1～127，事务前缀另解析；主机通用传输层240并不改变固件上限,,源码核实，实测部分见原始日志,ascii_protocol.cpp；robot_nodes

@@ -1,0 +1,19 @@
+﻿编号,项目,内容,核对性质,证据
+A01,机械臂平台,Dummy六旋转关节机械臂，另有独立手爪通道；具体改装、固定方式和夹具安装待现场补充,源码核实；实物信息待补,dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.h
+A02,REF主控,历史只读识别STM32F405；本次串口固件v1.6.4，构建Nov 23 2026 21:45:15,历史芯片记录与本次版本回读,固件信息清单-20261122.md
+A02,驱动板,历史J1～J3为42电机板、J4～J7为35板，STM32F103；准确电机铭牌和驱动固件版本未在本次独立读取,历史硬件记录,固件信息清单-20261122.md
+A04,反馈方式,驱动编码器角度经CAN返回电机转数，主控按减速比换算；不是外部末端测量。手爪有角度及堵转状态，未证实独立力传感器,源码核实,dummy/dummy-ref-core-fw/Robot/actuators/ctrl_step/ctrl_step.cpp
+A05,通信拓扑,Windows上位机→USB虚拟串口COM3、115200 8N1→REF→CAN标准帧→节点1～7,本次串口实测与源码,test/paper_live_bench.py；ctrl_step.cpp
+A06,运行环境,"Python 3.13.13；SQLite 3.50.4；{""fastapi"": ""0.165.0"", ""openpyxl"": ""3.1.5"", ""pydantic"": ""2.14.4"", ""pyserial"": ""3.5"", ""uvicorn"": ""0.54.0""}",本次解释器读取,D:\Desktop\t3\teach-studio\.venv\Scripts\python.exe
+A06,前端,Vue 3，Vite；当前直接依赖无Element Plus；普通版1.2.0、ROS版0.4.0,依赖清单与构建,host-pc/frontend/package.json；teach-studio/frontend/package.json
+A07,部署,Windows普通串口版本轮测试端口8027；ROS虚拟机192.168.2.5端口22连接超时，未在本轮执行ROS在线查询,本次运行及网络探测,web_serial/http.jsonl
+A08,ROS证据范围,本轮只提取接口源码；历史ROS记录使用模拟驱动，不作为ROS实机端到端记录,源码及历史日志,teach-studio/ros2_ws/src/robot_nodes
+A09,状态同步,当前前端HTTP轮询650ms；串口后台间隔400ms且查询顺序执行，状态3秒过期；另有WebSocket接口200ms但当前界面未使用,源码配置，不作为实测周期,shared/workbench/useWorkbench.js；shared/device/robot_link/device.py；host-pc/backend/app/main.py
+A10,串口格式,单行ASCII，LF结束；T:事务号 命令，R:同事务号 应答；多行查询等待End；Error或Replaced不当成功,源码及本次日志,shared/device/robot_link/transport.py
+A11,速度参数,"运动速度输入(0,100]为内部速度参数。同步规划按关节位移×减速比计算，底层电机速度为r/s；不能把输入100直接写成关节100°/s。HOME/REST固定使用10",源码核实,dummy_robot.cpp::MoveJ、SetJointSpeed、Homing、Resting
+A12,安全,软件!STOP保留队列；超时不自动重发；故障或离线阻止后续测试。硬件急停形式、独立断电及现场固定方式需实物确认,源码与本次阻止运动记录,test/paper_live_bench.py
+A13,目标来源,当前上位机使用人工输入或拖动采集的六关节目标及手爪动作；未完成视觉目标链路验证,当前界面和控制代码,shared/workbench/Integrated/Teach；shared/device/robot_link/device.py
+A14,持久化,SQLite实际有programs、points、settings、tasks、task_events五张业务表；串口日志另存JSONL，独立人工实验另存trials.jsonl,建表代码和数据库核验,host-pc/backend/app/core/store.py
+条件,提交号,44d8bd2a398601cdbee54040dad9d8606842950c,本次git读取；采集工具为工作区新增文件,git HEAD
+条件,现场许可,操作者确认固定、空载、无人接触、有人监护并允许低速小幅和手爪测试；后续表示可配合量具、工件、60分钟监护,本轮对话,2026-12-04现场确认
+条件,仍待填写,供电电压；实际固定方式；工件尺寸质量；夹爪可用开口；量具型号、分辨率、方向；现场照片及视频,未采集,不得以源码默认值代替实物测量

@@ -103,14 +103,18 @@ def main():
 
     transactions = []
     cases = []
-    for path in FOLDER.glob("session_*/transactions.jsonl"):
+    for path in sorted(FOLDER.glob("session_*/transactions.jsonl")):
         for row in load_lines(path):
             row["source_file"] = str(path.relative_to(ROOT))
             transactions.append(row)
-    for path in FOLDER.glob("session_*/cases.jsonl"):
+    for path in sorted(FOLDER.glob("session_*/cases.jsonl")):
         for row in load_lines(path):
             row["source_file"] = str(path.relative_to(ROOT))
             cases.append(row)
+    for path in sorted(FOLDER.glob("recovery_*/transactions.jsonl")):
+        for row in load_lines(path):
+            row["source_file"] = str(path.relative_to(ROOT))
+            transactions.append(row)
     for path in FOLDER.glob("node7_*/transactions.jsonl"):
         for row in load_lines(path):
             row["source_file"] = str(path.relative_to(ROOT))
@@ -194,6 +198,43 @@ def main():
         function_rows.append([row["case"], row["at"], row["iteration"], row["passed"], None, json_text(row), "web_serial/restart_cases.jsonl"])
     sheet("功能测试", ["用例", "时间", "轮次", "符合预期", "异常", "实际结果", "日志"], function_rows)
 
+    motion_rows = []
+    seven_rows = []
+    hand_rows = []
+    control_rows = []
+    for row in cases:
+        name = str(row.get("case", ""))
+        actual = row.get("actual", {})
+        joints = actual.get("joints_deg", [None] * 6)
+        target_joints = row.get("target_deg", [None] * 6)
+        if "target_deg" in row and name != "seven_channel":
+            motion_rows.append([row["at"], name, *target_joints, *joints, row.get("max_error_deg"),
+                                row.get("passed"), actual.get("state"), actual.get("fault"),
+                                actual.get("status_request"), actual.get("position_request"), row["source_file"]])
+        if name in ("seven_channel", "B05"):
+            hand_rows.append([row["at"], name, row.get("iteration"), row.get("loop"), row.get("point"),
+                              row.get("target_percent"), row.get("target_raw_deg"), actual.get("hand_raw_deg"),
+                              actual.get("closed_deg"), actual.get("opened_deg"), row.get("hand_error_deg"),
+                              row.get("allowed_error_deg"), row.get("passed"), row["source_file"]])
+        if name == "seven_channel":
+            joint_error = max(abs(a - b) for a, b in zip(target_joints, joints))
+            seven_rows.append([row["at"], row["loop"], row["point"], *target_joints, *joints,
+                               joint_error, row["target_percent"], row["target_raw_deg"], actual["hand_raw_deg"],
+                               row["hand_error_deg"], row["allowed_error_deg"], actual["closed_deg"],
+                               actual["opened_deg"], row["passed"] and joint_error <= 0.5,
+                               actual["status_request"], actual["position_request"], row["source_file"]])
+        if name.startswith(("B06", "B07", "B08")) or name == "cleanup":
+            control_rows.append([row["at"], name, row.get("iteration"), row.get("passed"), row.get("elapsed_s"),
+                                 actual.get("state"), actual.get("enabled"), actual.get("homed"), actual.get("active"),
+                                 actual.get("queue"), actual.get("fault"), joints, actual.get("hand_raw_deg"),
+                                 row.get("before"), row.get("after"), row["source_file"]])
+    joint_headers = [f"目标J{i}_度" for i in range(1, 7)] + [f"反馈J{i}_度" for i in range(1, 7)]
+    sheet("六轴逐点反馈", ["时间", "用例", *joint_headers, "最大回读误差_度", "通过", "状态", "故障", "状态事务号", "位置事务号", "日志"], motion_rows)
+    sheet("七通道逐轮反馈", ["时间", "轮次", "点号", *joint_headers, "六轴最大回读误差_度", "手爪百分比", "手爪目标原始角度", "手爪反馈原始角度",
+                             "手爪误差_度", "手爪允许误差_度", "闭合标定端_度", "张开标定端_度", "通过", "状态事务号", "位置事务号", "日志"], seven_rows)
+    sheet("手爪逐次反馈", ["时间", "用例", "开合轮次", "回放轮次", "点号", "百分比", "目标原始角度", "反馈原始角度", "闭合标定端", "张开标定端", "误差_度", "允许误差_度", "通过", "日志"], hand_rows)
+    sheet("暂停停止与收尾", ["时间", "用例", "轮次", "通过", "等待状态转换秒", "状态", "使能", "已HOME", "活动任务", "队列", "故障", "六轴反馈", "手爪反馈", "保持前", "保持后", "日志"], control_rows)
+
     latency_rows = [[row.get("group"), row.get("request", row.get("id")), row.get("command"), row.get("at"),
                      row.get("sent_ns"), row.get("first_rx_ns"), row.get("last_rx_ns"), row.get("first_response_ms"),
                      row.get("terminal_response_ms"), row.get("timeout_s"), row.get("success"), row.get("error"), row["source_file"]]
@@ -215,6 +256,13 @@ def main():
              "home_success_cases": sum(row.get("case") == "B04" and row.get("passed") is True for row in cases),
              "hand_success_actions": sum(row.get("case") == "B05" and row.get("passed") is True for row in cases),
              "seven_channel_feedback": sum(row.get("case") == "seven_channel" for row in cases)}
+    stats.update(pause_resume_success=sum(row.get("case") == "B06" and row.get("passed") is True for row in cases),
+                 stop_resume_success=sum(row.get("case") == "B07" and row.get("passed") is True for row in cases),
+                 repeated_point_success=sum(str(row.get("case", "")).startswith("B08_") and row.get("passed") is True for row in cases),
+                 cleanup_success=sum(row.get("case") == "cleanup" and row.get("passed") is True for row in cases),
+                 aborted_sessions=sum(row.get("case") == "session_aborted" for row in cases),
+                 seven_channel_max_joint_error_deg=max((r[15] for r in seven_rows), default=None),
+                 seven_channel_max_hand_error_deg=max((r[19] for r in seven_rows), default=None))
     display_values = [row["request_to_terminal_ms"] for row in page_samples if row.get("passed")]
     stats.update(page_display_samples=len(page_samples), page_display_success=len(display_values),
                  page_display_mean_ms=statistics.mean(display_values) if display_values else None,
@@ -223,8 +271,10 @@ def main():
     sheet("统计摘要", ["指标", "数值", "说明"], [[key, value, "状态查询100次为节点7离线条件；运动数据使用恢复在线后的独立会话；显示时延为只读查询到终端呈现"] for key, value in stats.items()])
     sheet("页面显示时延", ["次数", "时间", "事务号", "HTTP应答毫秒", "查询到终端显示毫秒", "HTTP应答到终端显示毫秒", "成功", "定义"],
           [[row["sample"], row["at"], row["request_id"], row["http_response_ms"], row["request_to_terminal_ms"], row["response_to_terminal_ms"], row["passed"], row["definition"]] for row in page_samples])
+    sheet("状态查询100次", ["时间", "事务号", "完整事务毫秒", "首响应毫秒", "成功", "日志"],
+          [[row["at"], row["request"], row.get("terminal_response_ms"), row.get("first_response_ms"), row.get("success"), row["source_file"]] for row in query_samples])
     chart_sheet = book.create_sheet("时延图")
-    for number, (source, column, title) in enumerate((("响应时延", 9, "串口完整事务应答时延"), ("页面显示时延", 5, "只读查询至页面终端显示时延"))):
+    for number, (source, column, title) in enumerate((("状态查询100次", 3, "串口状态查询完整应答时延"), ("页面显示时延", 5, "只读查询至页面终端显示时延"))):
         page = book[source]
         if page.max_row > 1:
             chart = LineChart()
@@ -245,8 +295,19 @@ def main():
            ["2026-12-04T22:21:03+08:00", "节点7离线", "HD[7] NL，运动前检查拦截，未发送运动", False, False, "session_2218/transactions.jsonl"],
            ["2026-12-04T22:28:24+08:00", "操作者确认重新上电后的复查", "CAN累计计数重新开始，HD[7]仍NL；具体离线原因未查明", False, False, "node7_powercycle_2228/transactions.jsonl"],
            ["2026-12-04T22:36:59+08:00", "节点7恢复后的独立核验", "#ONLINE 7、#GETPID 7、#GETLIMIT 7及#STATUS均有效；全节点在线，无故障，失能空队列", True, False, "node7_diagnosis_2236/transactions.jsonl"]])
-    sheet("连续运行", ["开始", "结束", "运动时长秒", "完成循环", "成功", "失败", "通信中断", "现场监护", "状态", "日志"],
-          [[None, None, None, None, None, None, None, "操作者表示可以配合", "60分钟连续运动未开始；节点7离线阻止使能", None]])
+    continuous_rows = []
+    for start in (row for row in cases if row.get("case") == "C04_started"):
+        matching = [row for row in cases if row["source_file"] == start["source_file"]]
+        end = next((row for row in matching if row.get("case") == "C04_completed"), None)
+        cycles = [row for row in matching if row.get("case") == "C04_cycle"]
+        aborted = next((row for row in matching if row.get("case") == "session_aborted"), None)
+        latest = end or (cycles[-1] if cycles else {})
+        continuous_rows.append([start["at"], end.get("at") if end else None, latest.get("elapsed_s"), len(cycles),
+                                sum(row.get("passed") is True for row in cycles), 1 if aborted else 0, None,
+                                "本轮操作者已确认可以配合监护", "完成" if end else "已中止" if aborted else "采集中",
+                                start["source_file"]])
+    sheet("连续运行", ["开始", "结束", "运动时长秒", "完成循环", "成功循环", "中止次数", "通信中断次数_未独立分类", "现场监护", "状态", "日志"],
+          continuous_rows or [[None, None, None, None, None, None, None, "操作者表示可以配合", "尚未开始；基础运动已完成，等待现场接触测试安排", None]])
 
     backups = []
     for number, source in enumerate([
@@ -272,6 +333,10 @@ def main():
         if records:
             sheet(name, list(records[0]), [list(row.values()) for row in records])
     (target / "统计摘要.json").write_text(json.dumps({"generated_at": datetime.now().astimezone().isoformat(), "commit": code, "stats": stats}, ensure_ascii=False, indent=2), encoding="utf-8")
+    tool_hashes = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                   for path in (ROOT / "test").glob("paper_*bench*") if path.is_file()}
+    tool_hashes["test/paper_evidence_export.py"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    (target / "采集工具校验.json").write_text(json.dumps(tool_hashes, ensure_ascii=False, indent=2), encoding="utf-8")
     book.save(target / "论文实机测试数据.xlsx")
     evidence = []
     for path in FOLDER.rglob("*"):

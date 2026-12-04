@@ -202,14 +202,27 @@ class Bench:
                     items.append(item)
                     time.sleep(0.03)
                 time.sleep(0.12)
+                interrupted = time.monotonic()
                 self.query("!PAUSE" if kind == "B06" else "!STOP", f"{kind}_interrupt_{repeat}", timeout=5)
                 state = self.status(f"{kind}_held_{repeat}")
+                expected = "PAUSED" if kind == "B06" else "EMERGENCY_STOP"
+                # 固件在当前动作完成后暂停，等待状态转换，保留首次应答及等待时间。
+                deadline = time.monotonic() + 20
+                while kind == "B06" and state["state"] == "PAUSE_PENDING":
+                    if state["fault"] != "none" or not state["all_online"] or time.monotonic() >= deadline:
+                        raise RuntimeError("暂停等待超时或设备异常，未恢复")
+                    time.sleep(0.05)
+                    state = self.status(f"{kind}_pause_pending_{repeat}")
+                self.event(kind + "_transition", iteration=repeat, actual=state,
+                           elapsed_s=time.monotonic() - interrupted, passed=state["state"] == expected)
                 time.sleep(0.25)
                 held = self.status(f"{kind}_held_again_{repeat}")
-                expected = "PAUSED" if kind == "B06" else "EMERGENCY_STOP"
                 stable = max(abs(a - b) for a, b in zip(state["joints_deg"], held["joints_deg"])) <= 0.5
-                self.event(kind + "_hold", iteration=repeat, before=state, after=held, passed=state["state"] == expected and stable)
-                if state["state"] != expected or not stable or state["fault"] != "none":
+                valid = (state["state"] == held["state"] == expected and stable
+                         and state["fault"] == held["fault"] == "none"
+                         and state["all_online"] and held["all_online"])
+                self.event(kind + "_hold", iteration=repeat, before=state, after=held, passed=valid)
+                if not valid:
                     raise RuntimeError("暂停或停止状态不符合预期，未恢复")
                 self.query("!RESUME", f"{kind}_resume_{repeat}", timeout=5)
                 for item in items:
@@ -280,6 +293,11 @@ class Bench:
                     self.controls()
                 if stability_minutes:
                     self.stability(stability_minutes)
+                self.cleanup()
+            elif controls:
+                self.ready(self.status("controls_initial"), enabled=True)
+                self.moving = True
+                self.controls()
                 self.cleanup()
             self.event("session_complete", passed=True)
         except Exception as error:
