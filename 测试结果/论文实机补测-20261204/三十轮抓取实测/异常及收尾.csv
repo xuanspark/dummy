@@ -1,0 +1,8 @@
+﻿项目,事务,结果,说明
+第11次夹持尝试超时,96398302,HD_POS Error: task_failed state=EMERGENCY_STOP reason=hand_not_arrived node=7 age_ms=1 error_deg=0.67 finished=0 stalled=1,失败保留，未执行六轴搬运；第11轮另行重测
+显式恢复,96398305,Resume OK FROM:EMERGENCY_STOP STATE:NORMAL,操作者已确认无卡阻、手已离开
+恢复后张开,96398307,HD_O OK STATE:NORMAL,后续使用电流接触夹持
+第28轮夹持角度变化,96398718,3.84°,保留原值；操作者整批确认无意外滑落
+回REST失能,96398796,Close OK STATE:NORMAL,最终NORMAL、失能、空队列、无故障
+收尾手爪角度,96398797,−30.89°,未确认闭合标定端0°；原值保留
+早期掉笔观察,96395624,原始首轮记录中保留,独立早期尝试，未混入本批完整30轮
