@@ -12,7 +12,7 @@ import socket
 import time
 
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 class Journal:
@@ -47,15 +47,27 @@ def write_all(descriptor, payload):
 
 def forward_host(connection, device, journal, stop_path):
     connection.settimeout(2)
+    pending = b""
     while not stop_path.exists():
         readable, _, _ = select.select([connection], [], [], 0.01)
         if readable:
             payload = connection.recv(4096)
             if not payload:
+                if pending:
+                    journal.record("incomplete_command_discarded", pending)
                 return "远端连接关闭"
             journal.record("network_to_serial", payload)
-            if device.write(payload) != len(payload):
-                raise IOError("串口未完整写入，不自动补发")
+            pending += payload
+            while b"\n" in pending:
+                line, _, pending = pending.partition(b"\n")
+                command = line + b"\n"
+                if len(command) > 1024:
+                    raise ValueError("命令行超过转接长度限制")
+                if device.write(command) != len(command):
+                    raise IOError("串口未完整写入，不自动补发")
+                journal.record("serial_write", command)
+            if len(pending) > 1024:
+                raise ValueError("未完成命令超过转接长度限制")
         waiting = device.in_waiting
         if waiting:
             payload = device.read(min(waiting, 4096))
