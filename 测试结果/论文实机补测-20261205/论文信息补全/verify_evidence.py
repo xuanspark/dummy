@@ -94,6 +94,8 @@ def verify_hardware():
         reference, model = ("U12", "STM32F405RGT6") if board["board"] == "主控板" else ("U3", "STM32F103CBT6")
         check(board["board"] + "设计MCU", parts[reference], model)
     check("三板BOM导出行数", len(read_csv(folder / "三板器件明细.csv")), 114)
+    for name in ["三板器件明细.csv", "七节点单位换算.csv"]:
+        check(name + "统一LF换行", b"\r" in track(folder / name).read_bytes(), False)
     for item in inventory["sources"]:
         path = track(ROOT / item["path"])
         check("硬件源码来源/" + item["path"], [path.stat().st_size, digest(path)],

@@ -13,7 +13,7 @@ DAY = FOLDER.parents[1]
 
 def write_csv(name, headers, rows):
     with (FOLDER / name).open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(headers)
         writer.writerows(rows)
 
