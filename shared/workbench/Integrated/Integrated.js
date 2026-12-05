@@ -4,9 +4,10 @@ import Icon from '../components/Icon.vue'
 import BasicSettings from './BasicSettings/BasicSettings.vue'
 import MotionControl from './MotionControl/MotionControl.vue'
 import Teach from './Teach/Teach.vue'
+import DeviceDiagnostics from './DeviceDiagnostics/DeviceDiagnostics.vue'
 
 export default defineComponent({
-  components: { Icon, BasicSettings, MotionControl, Teach },
+  components: { Icon, BasicSettings, MotionControl, Teach, DeviceDiagnostics },
   props: { edition: { type: String, default: 'local' }, version: { type: String, required: true } },
   setup(props) {
     const bench = useWorkbench(props.edition)

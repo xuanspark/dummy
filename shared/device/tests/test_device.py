@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from robot_link.device import SerialRobot, validate_command
+from robot_link.device import SerialRobot, parse_diagnostics, validate_command
 
 
 class FakeLink:
@@ -143,3 +143,76 @@ def test_pause_resume_reaches_device(robot):
     assert not thread.is_alive()
     assert not failure
     assert not robot.link.pending
+
+
+def test_diagnostics_preserve_offline_node_and_fault_fields():
+    result = parse_diagnostics([
+        "J[1] OL age=12ms angle=2.00 finished=1 stalled=0",
+        "HD[7] NL age=4294967295ms angle=-194.22 finished=1 stalled=1",
+        "FAULT:hand_feedback_timeout NODE:7 AGE_MS:10343 ERROR_DEG:194.22 FINISHED:1 STALLED:1",
+    ])
+    assert result["nodes"][0]["online"]
+    assert result["nodes"][1] == {
+        "id": 7, "online": False, "age_ms": None, "angle_deg": -194.22,
+        "finished": True, "stalled": True,
+    }
+    assert result["fault_detail"]["node"] == "7"
+    assert result["fault_detail"]["age_ms"] == "10343"
+
+
+def test_waiting_operation_visible_during_blocking_command(robot):
+    original = robot.link.request
+    started, release = threading.Event(), threading.Event()
+    errors = []
+
+    def request(command, timeout=8):
+        if command == "!HOME":
+            started.set()
+            assert release.wait(2)
+        return original(command, timeout)
+
+    robot.link.request = request
+    def run():
+        try:
+            robot.command("!HOME")
+        except Exception as error:
+            errors.append(error)
+    thread = threading.Thread(target=run)
+    thread.start()
+    try:
+        assert started.wait(1)
+        operation = robot.snapshot()["operation"]
+        assert operation["command"] == "!HOME"
+        assert operation["state"] == "waiting"
+        assert operation["elapsed_s"] >= 0
+        assert "started_monotonic" not in operation
+    finally:
+        release.set()
+        thread.join(2)
+    assert not errors
+    assert robot.snapshot()["operation"]["state"] == "succeeded"
+
+
+def test_failed_control_retains_error_and_requires_review(robot):
+    original = robot.link.request
+    def request(command, timeout=8):
+        if command == "!HOME":
+            raise ValueError("Home Error: node_safety_latched node=7")
+        return original(command, timeout)
+    robot.link.request = request
+    with pytest.raises(ValueError):
+        robot.command("!HOME")
+    state = robot.snapshot()
+    assert state["requires_review"]
+    assert state["operation"]["state"] == "failed"
+    assert "node=7" in state["operation"]["error"]
+    assert not robot.pending_operations
+
+
+def test_replay_rejects_offline_hand_before_sending_motion(robot):
+    robot.link.hand_online = False
+    point = SimpleNamespace(hand_action="none")
+    before = robot.link.commands.count("&0,0,90,0,0,0,5")
+    with pytest.raises(ValueError, match="设备未就绪"):
+        robot.execute(point, 1, None)
+    assert robot.link.commands.count("&0,0,90,0,0,0,5") == before

@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "host-pc-backend"
-version = "1.2.0"
+version = "1.3.1"
 description = "机械臂普通版示教工作台后端"
 requires-python = ">=3.10"
-dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "pydantic>=2.8,<3", "t3-device-link==0.1.0"]
+dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "pydantic>=2.8,<3", "t3-device-link==0.2.1"]
 
 [tool.setuptools.packages.find]
 include = ["app*", "robot_core*"]

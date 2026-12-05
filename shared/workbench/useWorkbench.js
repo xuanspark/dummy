@@ -1,8 +1,9 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { request, taskNames } from './api.js'
+import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
 
 export function useWorkbench(edition) {
-  const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [] })
+  const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [], faultSnapshot: null })
   const connection = reactive({ port: '', baudrate: 115200, ports: [] })
   const dialog = ref(null)
   const confirmed = ref(false)
@@ -11,8 +12,9 @@ export function useWorkbench(edition) {
   let cursor = 0
   let polling = false
   let noticeTimer
+  let lastFaultKey = ''
   const ready = computed(() => state.status.connected && !state.busy && !state.status.active_task_id)
-  const canMove = computed(() => ready.value && state.status.enabled && !state.status.teaching && !state.status.requires_review)
+  const canMove = computed(() => movementAllowed(state.status, state.busy))
   const robotName = computed(() => {
     const status = state.status
     if (!status.connected) return '设备离线'
@@ -49,6 +51,12 @@ export function useWorkbench(edition) {
       state.status = { ...state.status, connected: false }
       state.error = `服务连接失败：${error.message}`
     } finally {
+      const fault = activeFault(state.status)
+      if (fault && fault.key !== lastFaultKey) {
+        log(fault.title, 'error')
+        state.faultSnapshot = makeFaultSnapshot(edition, state.status, state.task, state.logs)
+      }
+      lastFaultKey = fault?.key || ''
       polling = false
     }
   }
@@ -135,6 +143,16 @@ export function useWorkbench(edition) {
     link.click()
     URL.revokeObjectURL(link.href)
   }
+  function exportFault() {
+    if (!state.faultSnapshot) return
+    const blob = new Blob([JSON.stringify(state.faultSnapshot, null, 2)], { type: 'application/json;charset=utf-8' })
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(blob)
+    link.href = url
+    link.download = `机械臂故障快照-${edition === 'ros2' ? 'ROS2版' : '普通版'}-${Date.now()}.json`
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
   onMounted(() => {
     log(`${edition === 'ros2' ? 'ROS 2 版' : '普通版'}工作台已就绪，请连接设备`)
     refresh()
@@ -142,5 +160,5 @@ export function useWorkbench(edition) {
     timer = setInterval(refresh, 650)
   })
   onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); finishConfirm(false) })
-  return { state, connection, dialog, confirmed, ready, canMove, robotName, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs }
+  return { state, connection, dialog, confirmed, ready, canMove, robotName, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
 }

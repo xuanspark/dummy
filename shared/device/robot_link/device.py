@@ -18,6 +18,29 @@ NO_ARGS = {"!START", "!HOME", "!RESET", "!CLOSE", "!STOP", "!PAUSE", "!RESUME", 
 QUERIES = {"#STATUS", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE", "#ONLINE", "#GETLIMIT", "#GETPID"}
 
 
+def parse_diagnostics(lines):
+    """保留节点在线信息和主控故障原文；离线哨兵值不作为有效反馈年龄。"""
+    nodes = []
+    for line in lines:
+        match = re.match(r"(?:J|HD)\[(\d)\]\s+(OL|NL)\b(.*)", line)
+        if not match:
+            continue
+        node, online, detail = match.groups()
+        age = re.search(r"\bage=(\d+)ms", detail)
+        angle = re.search(r"\bangle=([-+\d.]+)", detail)
+        nodes.append({"id": int(node), "online": online == "OL",
+                      "age_ms": int(age[1]) if age and int(age[1]) < 0xffffffff else None,
+                      "angle_deg": float(angle[1]) if angle else None,
+                      "finished": bool(re.search(r"\bfinished=1\b", detail)),
+                      "stalled": bool(re.search(r"\bstalled=1\b", detail))})
+    fault_line = next((line for line in lines if line.startswith("FAULT:")), "")
+    fault = {}
+    for key, value in re.findall(r"(\w+):([^\s]+)", fault_line):
+        fault[key.lower()] = value
+    return {"nodes": sorted(nodes, key=lambda node: node["id"]),
+            "fault_detail": fault, "fault_raw": fault_line}
+
+
 def finite(value, minimum, maximum):
     try:
         number = float(value)
@@ -95,13 +118,39 @@ class SerialRobot:
         self.review_required = False
         self.current = {"simulation": False, "connected": False, "enabled": False, "homed": False, "teaching": False, "active": False, "joints_deg": [0, 0, 90, 0, 0, 0], "hand_percent": None, "hand_raw_deg": None, "fault": "unknown", "queue": None}
         self.last_update = 0
+        self.pending_operations = {}
+        self.last_operation = None
         self.worker = threading.Thread(target=self._poll, daemon=True, name="t3-device-status")
         self.worker.start()
 
     def snapshot(self):
         with self.lock:
             age = time.monotonic() - self.last_update if self.last_update else None
-            return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "port_open": bool(self.link), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required}
+            operation = next(iter(self.pending_operations.values()), self.last_operation)
+            if operation:
+                operation = dict(operation)
+                if operation["state"] == "waiting":
+                    operation["elapsed_s"] = round(time.monotonic() - operation["started_monotonic"], 2)
+                operation.pop("started_monotonic", None)
+            return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "port_open": bool(self.link), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required, "operation": operation}
+
+    def _begin_operation(self, command, request_id=None):
+        identifier = time.time_ns()
+        with self.lock:
+            self.pending_operations[identifier] = {
+                "command": command, "request_id": request_id, "state": "waiting",
+                "started_at": datetime.now().astimezone().isoformat(),
+                "started_monotonic": time.monotonic(), "elapsed_s": 0,
+            }
+        return identifier
+
+    def _finish_operation(self, identifier, succeeded, error=None):
+        with self.lock:
+            operation = self.pending_operations.pop(identifier)
+            operation.update(state="succeeded" if succeeded else "failed", error=error,
+                             elapsed_s=round(time.monotonic() - operation["started_monotonic"], 2),
+                             ended_at=datetime.now().astimezone().isoformat())
+            self.last_operation = operation
 
     @staticmethod
     def ports():
@@ -172,6 +221,8 @@ class SerialRobot:
         percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100)) if raw is not None and hand_online and calibration and abs(opened - closed) > 1 else None
         with self.lock:
             self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
+            self.current.update(parse_diagnostics(status["lines"]))
+            self.current.pop("last_error", None)
             self.last_update = time.monotonic()
         return self.snapshot()
 
@@ -216,6 +267,9 @@ class SerialRobot:
             raise ValueError("上次运动结果待核对，请先核对设备状态并重新连接")
         if name == "!HD_POS" and not self.reference:
             raise ValueError("请先执行手爪张开，建立本次连接的开度参考")
+        operation = self._begin_operation(command) if name not in QUERIES else None
+        succeeded = False
+        failure = None
         try:
             result = self.link.request(command, timeout=90 if name in LONG_COMMANDS else 8)
             if name == "!HD_O":
@@ -228,10 +282,16 @@ class SerialRobot:
             if name == "!CLOSE" and (state["enabled"] or state["active"] or state["queue"] or state["fault"] != "none" or max(abs(a - b) for a, b in zip(state["joints_deg"], (0, -75, 180, 0, 0, 0))) > 0.5):
                 self.review_required = True
                 raise ValueError("休息指令已应答，但 REST、失能或故障状态未通过回读核验")
+            succeeded = True
             return {**result, "message": "设备已确认指令完成"}
-        except (TimeoutError, ConnectionError):
-            self.review_required = True
+        except (TimeoutError, ConnectionError, ValueError) as error:
+            failure = str(error)
+            if operation is not None:
+                self.review_required = True
             raise
+        finally:
+            if operation is not None:
+                self._finish_operation(operation, succeeded, failure)
 
     def set_teach(self, enabled):
         self.command("!TEACH_ON" if enabled else "!TEACH_OFF")
@@ -244,7 +304,7 @@ class SerialRobot:
             raise ValueError("已有设备操作正在执行")
         try:
             state = self.refresh()
-            if self.review_required or state["teaching"] or not state["enabled"] or state["fault"] != "none" or state["active"] or state["queue"]:
+            if self.review_required or state["teaching"] or not state["enabled"] or state["fault"] != "none" or state["state"] != "NORMAL" or state["active"] or state["queue"] or any(not node["online"] for node in state.get("nodes", [])):
                 raise ValueError("设备未就绪，请检查使能、示教、队列和故障状态")
             if point.hand_action == "percent" and not self.reference:
                 raise ValueError("手爪尚未建立开度参考，请先张开手爪")
@@ -275,6 +335,9 @@ class SerialRobot:
     def _motion(self, command, control):
         control.check()
         item = self.link.begin(command)
+        operation = self._begin_operation(command, item["id"])
+        succeeded = False
+        failure = None
         deadline = time.monotonic() + 90
         paused = False
         try:
@@ -287,6 +350,7 @@ class SerialRobot:
                 if item["done"].is_set():
                     self.link.finish(item, timeout=0)
                     control.check()
+                    succeeded = True
                     return
                 if control.paused != paused:
                     self.link.request("!PAUSE" if control.paused else "!RESUME", timeout=5)
@@ -298,8 +362,12 @@ class SerialRobot:
                     self.link.request("!STOP", timeout=5)
                     raise TimeoutError("运动等待超时，已请求急停，设备结果待核对；未自动重发")
                 item["done"].wait(0.02)
+        except Exception as error:
+            failure = str(error)
+            raise
         finally:
             self.link.discard(item)
+            self._finish_operation(operation, succeeded, failure)
 
     def operation(self, operation, payload):
         if operation == "ports":

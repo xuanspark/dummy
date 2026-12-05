@@ -7,7 +7,7 @@
       <header class="app-header">
         <a class="brand" href="#settings" @click.prevent="page = 'settings'"><span class="brand-mark"><Icon name="motion" /></span><b>T3</b><span>机械臂控制台</span></a>
         <nav aria-label="工作台页面"><button v-for="item in pages" :key="item.key" :class="{ active: page === item.key }" :aria-current="page === item.key ? 'page' : undefined" @click="page = item.key"><Icon :name="item.icon" />{{ item.name }}</button></nav>
-        <span class="edition-chip">{{ state.status.simulation ? '软件模拟' : '设备实机' }}</span>
+        <span class="edition-chip">{{ state.status.simulation ? '软件模拟' : state.status.connected ? '设备实机' : '等待连接' }}</span>
       </header>
 
       <section class="connection-bar" aria-label="连接与快捷控制">
@@ -20,6 +20,8 @@
         <div class="connection-status"><span>连接状态</span><b><i :class="{ online: state.status.connected }"></i>{{ state.status.connected ? '已连接' : '未连接' }}</b></div>
         <div class="robot-status"><span>机械臂状态</span><b :title="bench.robotName.value"><i :class="{ online: state.status.enabled }"></i>{{ bench.robotName.value }}</b></div>
       </section>
+
+      <DeviceDiagnostics :bench="bench" />
 
       <div class="workspace-body">
         <main class="page-content"><KeepAlive><component :is="current.component" :bench="bench" /></KeepAlive></main>
