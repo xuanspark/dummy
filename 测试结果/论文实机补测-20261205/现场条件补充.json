@@ -1,0 +1,34 @@
+{
+  "record_kind": "operator_supplied_test_conditions",
+  "date": "2026-12-05",
+  "fixture": "机械臂物理加配重固定",
+  "power_supply": {
+    "operator_text": "12v6a",
+    "nominal_voltage_v": 12,
+    "provided_current_rating_a": 6,
+    "measured_voltage_v": null,
+    "measured_current_a": null,
+    "note": "操作者提供电源规格，不等同实测电压、电流或各驱动限流值。"
+  },
+  "instrument": {
+    "operator_model": "QC20-W",
+    "manufacturer": "雷尼绍",
+    "kind": "无线球杆仪",
+    "operator_measuring_range_mm": [-1.0, 1.0],
+    "operator_sensor_travel_mm": [-1.25, 1.75],
+    "operator_resolution_um": 0.1,
+    "operator_resolution_mm": 0.0001,
+    "installed": null,
+    "calibration_certificate": null,
+    "measured_samples": [],
+    "note": "型号、量程与分辨率由操作者提供；仪器参数不等于已采集的机械臂误差数据。"
+  },
+  "workpiece": {
+    "name": "晨光K35笔",
+    "operator_reported_mass_g": 15.1,
+    "measurement_method": null,
+    "note": "本次补充操作者给出的单支质量；历史文件中的参考范围原样保留，本次不要求新增称重试验。"
+  },
+  "safety_confirmation": "现场安全，可监护60分钟，允许低速空载循环",
+  "evidence_basis": "本轮对话中操作者提供与确认；原始机器日志另行保存。"
+}
