@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-12-05T13:41:49.877227+08:00",
+  "transaction_count": 9,
+  "query_only": true,
+  "motion_commands": 0,
+  "write_commands": 0,
+  "configured_limit_values": 21,
+  "applied_limit_values": 21,
+  "control_parameter_values": 28,
+  "all_nodes_online_before_and_after": true,
+  "rest_disabled_before_and_after": true,
+  "final_status": {
+    "request": 96448919,
+    "command": "#STATUS",
+    "elapsed": 0.019,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:2365324 CAN_DROP:0 HAND_CAL:1 CLOSED:44.52 OPENED:-149.85",
+      "CAN_TX TRY:2885493 SENT:2885493 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:2885493 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=11ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=6ms angle=0.00 finished=0 stalled=0",
+      "J[3] OL age=1ms angle=-0.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=4ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=44.10 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  "parameters": {
+    "1": {
+      "limits": {
+        "ACC": {
+          "configured": 10.0,
+          "applied": 10.0
+        },
+        "SPEED": {
+          "configured": 30.0,
+          "applied": 0.01
+        },
+        "CURRENT": {
+          "configured": 2.0,
+          "applied": 2.0
+        }
+      },
+      "pid": {
+        "KP": 1200,
+        "KI": 250,
+        "KD": 300,
+        "KV": 105
+      }
+    },
+    "2": {
+      "limits": {
+        "ACC": {
+          "configured": 9.999981,
+          "applied": 9.999981
+        },
+        "SPEED": {
+          "configured": 30.0,
+          "applied": 0.83332
+        },
+        "CURRENT": {
+          "configured": 1.0,
+          "applied": 1.0
+        }
+      },
+      "pid": {
+        "KP": 2000,
+        "KI": 50,
+        "KD": 300,
+        "KV": 120
+      }
+    },
+    "3": {
+      "limits": {
+        "ACC": {
+          "configured": 9.999981,
+          "applied": 9.999981
+        },
+        "SPEED": {
+          "configured": 30.0,
+          "applied": 1.0
+        },
+        "CURRENT": {
+          "configured": 1.0,
+          "applied": 1.0
+        }
+      },
+      "pid": {
+        "KP": 2000,
+        "KI": 200,
+        "KD": 300,
+        "KV": 120
+      }
+    },
+    "4": {
+      "limits": {
+        "ACC": {
+          "configured": 19.999981,
+          "applied": 19.999981
+        },
+        "SPEED": {
+          "configured": 30.0,
+          "applied": 0.01
+        },
+        "CURRENT": {
+          "configured": 1.0,
+          "applied": 1.0
+        }
+      },
+      "pid": {
+        "KP": 2000,
+        "KI": 200,
+        "KD": 300,
+        "KV": 120
+      }
+    },
+    "5": {
+      "limits": {
+        "ACC": {
+          "configured": 19.999981,
+          "applied": 19.999981
+        },
+        "SPEED": {
+          "configured": 30.0,
+          "applied": 0.01
+        },
+        "CURRENT": {
+          "configured": 1.0,
+          "applied": 1.0
+        }
+      },
+      "pid": {
+        "KP": 1000,
+        "KI": 300,
+        "KD": 250,
+        "KV": 80
+      }
+    },
+    "6": {
+      "limits": {
+        "ACC": {
+          "configured": 10.0,
+          "applied": 9.999981
+        },
+        "SPEED": {
+          "configured": 30.0,
+          "applied": 0.01
+        },
+        "CURRENT": {
+          "configured": 1.0,
+          "applied": 1.0
+        }
+      },
+      "pid": {
+        "KP": 200,
+        "KI": 300,
+        "KD": 250,
+        "KV": 80
+      }
+    },
+    "7": {
+      "limits": {
+        "ACC": {
+          "configured": 100.0,
+          "applied": 100.0
+        },
+        "SPEED": {
+          "configured": 30.0,
+          "applied": 1.0
+        },
+        "CURRENT": {
+          "configured": 1.0,
+          "applied": 1.0
+        }
+      },
+      "pid": {
+        "KP": 200,
+        "KI": 3,
+        "KD": 2,
+        "KV": 80
+      }
+    }
+  },
+  "raw_sha256": {
+    "transactions.jsonl": "2ee2e2faaa42d70d10925b71d670407204f8bab4ae0f98da94599d7b6cd31003",
+    "串口原始日志.txt": "1fea97dd35430cf7a4b7ec6c13d34068992ccb936d9deac69132c12993bc4a31"
+  },
+  "csv_matches_raw": true,
+  "passed": true
+}
