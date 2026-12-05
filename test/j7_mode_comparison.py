@@ -1,4 +1,4 @@
-"""J7失能、电流闭合、位置闭合三组对照；默认只预览，不连接设备。"""
+"""J7失能、电流闭合、位置闭合三组实机对照；直接运行即执行测试。"""
 
 import argparse
 from datetime import datetime
@@ -6,13 +6,15 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import time
 
 from live_session import Session
 from paper_trial import HOME, JOINT_LIMITS, REST
 
 
-VERSION = "1.0.0"
+VERSION = "1.1.1"
 DEFAULT_POINTS = [HOME[:], [2, 2, 92, 2, 2, 2], HOME[:]]
 GROUPS = [("disabled", "手爪失能", 0),
           ("current", "HD_C电流闭合", 3),
@@ -78,6 +80,72 @@ class Sampler:
         if sample["latch"]:
             raise RuntimeError("ST-Link读到J7安全锁存，停止测试")
         return sample
+
+
+class SamplingInput:
+    """复用外部采样；没有活动日志时只启动自己的只读采样进程。"""
+
+    def __init__(self, root, folder):
+        self.root = root
+        self.folder = folder
+        self.process = None
+        self.output = None
+
+    def resolve(self, requested=None):
+        if requested:
+            return requested
+        candidates = []
+        results = self.root / "测试结果"
+        if results.exists():
+            for path in results.rglob("*bus-watch*.log"):
+                try:
+                    if time.time() - path.stat().st_mtime < 3:
+                        candidates.append(path)
+                except OSError:
+                    continue
+        if candidates:
+            path = max(candidates, key=lambda item: item.stat().st_mtime)
+            print("复用正在更新的ST-Link采样：" + str(path), flush=True)
+            return path
+        executable = shutil.which("openocd")
+        fallback = Path("E:/OpenOCD/bin/openocd.exe")
+        if not executable and fallback.is_file():
+            executable = str(fallback)
+        if not executable:
+            raise RuntimeError("没有活动ST-Link采样且找不到OpenOCD，请安装工具或用--stlink-log指定采样日志")
+        path = self.folder / "j7-bus-watch.log"
+        self.output = path.open("wb")
+        commands = [executable, "-f", "interface/stlink.cfg", "-f", "target/stm32f1x.cfg",
+                    "-c", "gdb port disabled", "-c", "tcl port disabled", "-c", "telnet port disabled",
+                    "-c", "adapter speed 200", "-c", "set WATCH_MS 1200000",
+                    "-f", str(self.root / "test" / "stlink_j7_mode_watch.tcl")]
+        self.process = subprocess.Popen(commands, stdout=self.output, stderr=subprocess.STDOUT,
+                                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        print("正在启动ST-Link只读采样，不复位、不刷写设备……", flush=True)
+        deadline = time.monotonic() + 12
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+                raise RuntimeError("ST-Link采样启动失败，可能被其他调试进程占用；详情见：" + str(path))
+            with path.open("rb") as source:
+                source.seek(0, 2)
+                source.seek(max(0, source.tell() - 65536))
+                text = source.read().decode("utf-8", errors="replace")
+            if parse_samples(text):
+                return path
+            time.sleep(0.1)
+        raise RuntimeError("ST-Link采样启动超时，未开始运动；详情见：" + str(path))
+
+    def close(self):
+        if self.process is not None:
+            if self.process.poll() is None:
+                self.process.terminate()
+                try:
+                    self.process.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    self.process.kill()
+                    self.process.wait(timeout=3)
+        if self.output is not None:
+            self.output.close()
 
 
 def validate_status(lines, idle=False):
@@ -247,45 +315,61 @@ def load_points(path):
     return points
 
 
-def main():
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--execute", action="store_true", help="执行实机测试；默认仅打印方案")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--execute", action="store_true", help="执行实机测试，与直接运行效果相同")
+    mode.add_argument("--preview", action="store_true", help="只预览，不连接设备或启动采样")
     parser.add_argument("--port", default="COM3", help="设备串口")
-    parser.add_argument("--folder", type=Path, help="独立输出目录，不得复用已有结果目录")
-    parser.add_argument("--stlink-log", type=Path, help="正在增长的v3只读采样日志")
+    parser.add_argument("--folder", type=Path, help="独立输出目录，默认自动按时间创建")
+    parser.add_argument("--stlink-log", type=Path, help="指定v3只读采样日志；默认寻找活动日志，否则启动只读采样")
     parser.add_argument("--points", type=Path, help="六轴角度数组JSON文件，三组共用")
     parser.add_argument("--speed", type=float, default=5, help="运动指令速度参数，范围0～5（不含0）")
     parser.add_argument("--gap", type=float, default=30, help="组间间隔秒数，至少30秒")
     parser.add_argument("--settle", type=float, default=2, help="各组模式建立后的观察秒数，至少1秒")
-    args = parser.parse_args()
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
     try:
         points = load_points(args.points)
         if not math.isfinite(args.speed) or not 0 < args.speed <= 5:
             raise ValueError("速度必须大于0且不超过5")
         if not math.isfinite(args.gap) or args.gap < 30 or not math.isfinite(args.settle) or args.settle < 1:
             raise ValueError("组间间隔至少30秒，稳定观察至少1秒")
-        if not args.execute:
+        if args.preview:
             print(json.dumps(dict(版本=VERSION, 点位=points, 速度=args.speed,
                                   组间间隔秒=args.gap, 分组=[g[1] for g in GROUPS]), ensure_ascii=False, indent=2))
             print("当前仅预览，未连接设备。执行前关闭占用串口的控制台，确认空载、监护及路径安全。")
             return 0
-        if not args.folder or not args.stlink_log:
-            raise ValueError("实机执行必须指定--folder和--stlink-log")
-        sampler = Sampler(args.stlink_log)
-        sampler.latest()
+        root = Path(__file__).resolve().parents[1]
+        if args.folder is None:
+            args.folder = root / "测试结果" / f"手爪三模式专项-{datetime.now():%Y%m%d-%H%M%S-%f}"
         args.folder.mkdir(parents=True, exist_ok=False)
-        session = Session(args.port, args.folder / "serial")
-        comparison = Comparison(session, sampler, args.folder)
+        print(f"开始实机专项 v{VERSION}，串口{args.port}，三组共用相同动作，组间{args.gap:g}秒。", flush=True)
+        print("结果目录：" + str(args.folder), flush=True)
+        monitor = SamplingInput(root, args.folder)
         try:
-            comparison.run(points, args.speed, args.gap, args.settle)
-            return 0
-        except (Exception, KeyboardInterrupt) as error:
-            comparison.abort(error)
-            print("测试中止：" + str(error), flush=True)
-            return 1
+            sampler = Sampler(monitor.resolve(args.stlink_log))
+            sampler.latest()
+            session = Session(args.port, args.folder / "serial")
+            comparison = None
+            try:
+                comparison = Comparison(session, sampler, args.folder)
+                comparison.run(points, args.speed, args.gap, args.settle)
+                return 0
+            except (Exception, KeyboardInterrupt) as error:
+                if comparison is not None:
+                    comparison.abort(error)
+                print("测试中止：" + str(error), flush=True)
+                return 1
+            finally:
+                if comparison is not None:
+                    comparison.events.close()
+                session.close()
         finally:
-            comparison.events.close()
-            session.close()
+            monitor.close()
     except (OSError, ValueError, RuntimeError) as error:
         print("未开始测试：" + str(error), flush=True)
         return 1

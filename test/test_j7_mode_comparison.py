@@ -6,8 +6,9 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
-from j7_mode_comparison import Comparison, DEFAULT_POINTS, HOME, Sampler, load_points, parse_samples, validate_status
+from j7_mode_comparison import Comparison, DEFAULT_POINTS, HOME, Sampler, SamplingInput, build_parser, load_points, main, parse_samples, validate_status
 
 
 def status(state="NORMAL", active=0):
@@ -25,6 +26,55 @@ def sample_line():
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_direct_invocation_defaults_to_execution(self):
+        args = build_parser().parse_args([])
+        self.assertFalse(args.preview)
+        with tempfile.TemporaryDirectory() as folder:
+            with patch("j7_mode_comparison.__file__", str(Path(folder) / "test" / "runner.py")), \
+                    patch("j7_mode_comparison.SamplingInput") as monitor, \
+                    patch("j7_mode_comparison.Sampler"), \
+                    patch("j7_mode_comparison.Session") as session, \
+                    patch("j7_mode_comparison.Comparison") as comparison:
+                self.assertEqual(main([]), 0)
+                session.assert_called_once()
+                comparison.return_value.run.assert_called_once()
+                monitor.return_value.close.assert_called_once()
+                self.assertEqual(len(list((Path(folder) / "测试结果").iterdir())), 1)
+
+    def test_preview_never_opens_serial_or_sampler(self):
+        with patch("j7_mode_comparison.Session") as session, \
+                patch("j7_mode_comparison.SamplingInput") as monitor:
+            self.assertEqual(main(["--preview"]), 0)
+            session.assert_not_called()
+            monitor.assert_not_called()
+
+    def test_reuses_active_sampling_without_second_openocd(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            results = root / "测试结果"
+            results.mkdir()
+            path = results / "j7-bus-watch.log"
+            path.write_text(sample_line(), encoding="utf-8")
+            monitor = SamplingInput(root, results)
+            with patch("j7_mode_comparison.subprocess.Popen") as process:
+                self.assertEqual(monitor.resolve(), path)
+                monitor.close()
+                process.assert_not_called()
+
+    def test_explicit_log_is_respected(self):
+        monitor = SamplingInput(Path("root"), Path("output"))
+        self.assertEqual(monitor.resolve(Path("manual.log")), Path("manual.log"))
+
+    def test_sampling_failure_prevents_any_serial_access(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch("j7_mode_comparison.SamplingInput") as monitor, \
+                    patch("j7_mode_comparison.Sampler") as sampler, \
+                    patch("j7_mode_comparison.Session") as session:
+                sampler.return_value.latest.side_effect = RuntimeError("J7安全锁存")
+                self.assertEqual(main(["--folder", str(Path(folder) / "result")]), 1)
+                session.assert_not_called()
+                monitor.return_value.close.assert_called_once()
+
     def test_parse_motor_mode_and_current(self):
         row = parse_samples(sample_line())[0]
         self.assertEqual((row["running_mode"], row["request_mode"], row["output_current_ma"]), (3, 3, 700))
