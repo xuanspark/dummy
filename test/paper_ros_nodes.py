@@ -15,7 +15,7 @@ from robot_nodes.driver import DriverNode
 from robot_nodes.task_manager import TaskManagerNode
 
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 class Evidence:
@@ -49,6 +49,7 @@ class EvidenceDriver(DriverNode):
         point = request.point
         self.evidence.record(
             "driver_action_start", task_id=request.task_id,
+            goal_uuid=bytes(goal_handle.goal_id.uuid).hex(),
             joints_deg=list(point.joints_deg), hand_action=point.hand_action,
             hand_percent=point.hand_percent, speed=point.speed,
             speed_scale=request.speed_scale,
@@ -56,6 +57,7 @@ class EvidenceDriver(DriverNode):
         result = super().execute(goal_handle)
         self.evidence.record(
             "driver_action_result", task_id=request.task_id,
+            goal_uuid=bytes(goal_handle.goal_id.uuid).hex(),
             success=result.success, message=result.message, status=self.robot.snapshot(),
         )
         return result
@@ -85,6 +87,27 @@ class EvidenceDriver(DriverNode):
             result=json.loads(response.result_json) if response.result_json else None,
         )
         return response
+
+
+class EvidenceTaskManager(TaskManagerNode):
+    def __init__(self, evidence):
+        self.evidence = evidence
+        super().__init__()
+
+    def execute(self, goal_handle):
+        request = goal_handle.request
+        goal_uuid = bytes(goal_handle.goal_id.uuid).hex()
+        self.evidence.record(
+            "program_action_start", task_id=request.task_id, goal_uuid=goal_uuid,
+            point_count=len(request.points), loops=request.loops,
+        )
+        result = super().execute(goal_handle)
+        self.evidence.record(
+            "program_action_result", task_id=request.task_id, goal_uuid=goal_uuid,
+            state=result.state, completed_points=result.completed_points,
+            message=result.message,
+        )
+        return result
 
 
 class EvidenceObserver(Node):
@@ -118,7 +141,7 @@ def main():
     evidence = Evidence(args.folder)
     rclpy.init()
     driver = EvidenceDriver(evidence)
-    manager = TaskManagerNode()
+    manager = EvidenceTaskManager(evidence)
     observer = EvidenceObserver(evidence)
     executor = MultiThreadedExecutor(num_threads=10)
     nodes = (driver, manager, observer)
