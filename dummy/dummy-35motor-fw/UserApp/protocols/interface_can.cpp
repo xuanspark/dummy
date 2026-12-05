@@ -21,6 +21,11 @@
 extern Motor motor;
 extern EncoderCalibrator encoderCalibrator;
 
+// 仅供调试器读取触发证据，不影响保护阈值及恢复条件。
+volatile uint32_t canSafetyLatchTick = 0;
+volatile uint32_t canSafetyLatchFrameAge = 0;
+volatile uint32_t canSafetyLatchCount = 0;
+
 namespace {
 constexpr uint32_t kCanSafetyTimeoutMs = 500;
 volatile uint32_t canLastValidFrameTick = 0;
@@ -443,6 +448,9 @@ void CanSafetyWatchdogTick(void)
     if (motor.controller->modeRunning == Motor::MODE_STOP)
         return;
     if (!canValidFrameSeen || now - lastValidFrameTick > kCanSafetyTimeoutMs) {
+        canSafetyLatchTick = now;
+        canSafetyLatchFrameAge = now - lastValidFrameTick;
+        canSafetyLatchCount++;
         canSafetyStopLatched = true;
         motor.controller->requestMode = Motor::MODE_STOP;
     }

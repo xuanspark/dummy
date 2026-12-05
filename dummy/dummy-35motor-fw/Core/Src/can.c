@@ -35,6 +35,16 @@ static volatile uint32_t canLastError;
 static volatile uint8_t canRecoveryPending;
 static uint32_t canLastRecoveryTick;
 
+static void CAN_RequestRecovery(void)
+{
+    canRecoveryPending = 1U;
+    /* 错误被动时重复错误中断会挤占主循环，阻碍恢复。
+       仅屏蔽错误通知，保留收发通知；重建 CAN 时恢复全部通知。
+       通信看门狗继续运行，不清除安全锁存。 */
+    __HAL_CAN_DISABLE_IT(&hcan, CAN_IT_ERROR_WARNING | CAN_IT_ERROR_PASSIVE |
+                               CAN_IT_BUSOFF | CAN_IT_LAST_ERROR_CODE | CAN_IT_ERROR);
+}
+
 /* USER CODE END 0 */
 
 CAN_HandleTypeDef hcan;
@@ -199,7 +209,7 @@ HAL_StatusTypeDef CAN_Send(CAN_TxHeaderTypeDef* pHeader, uint8_t* data)
         if (HAL_CAN_GetState(&hcan) == HAL_CAN_STATE_ERROR ||
             (canLastError & (HAL_CAN_ERROR_BOF | HAL_CAN_ERROR_EPV)) != 0U)
         {
-            canRecoveryPending = 1U;
+            CAN_RequestRecovery();
         }
     }
     return status;
@@ -215,7 +225,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef* CanHandle)
         if (HAL_CAN_GetState(CanHandle) == HAL_CAN_STATE_ERROR ||
             (canLastError & (HAL_CAN_ERROR_BOF | HAL_CAN_ERROR_EPV)) != 0U)
         {
-            canRecoveryPending = 1U;
+            CAN_RequestRecovery();
         }
         /* 读取失败时直接释放这一帧：否则 FIFO 一直非空，接收中断无限重进，主循环被饿死。 */
         if ((CanHandle->Instance->RF0R & CAN_RF0R_FMP0) != 0U)
@@ -239,7 +249,7 @@ void HAL_CAN_ErrorCallback(CAN_HandleTypeDef* CanHandle)
     canErrorCount++;
     canLastError = HAL_CAN_GetError(CanHandle);
     if ((canLastError & (HAL_CAN_ERROR_BOF | HAL_CAN_ERROR_EPV)) != 0U)
-        canRecoveryPending = 1U;
+        CAN_RequestRecovery();
 }
 
 void CAN_Service(void)
