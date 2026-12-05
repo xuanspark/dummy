@@ -1,6 +1,7 @@
 """只读恢复人工实验进度；练习、未评价及回放不完整的组不会计入完成数。"""
 
 import json
+import math
 
 
 TARGETS = [2, 4, 0]
@@ -56,9 +57,9 @@ def load_progress(folder):
         expected = [(loop, index) for loop in range(1, loops + 1) for index in range(point_count)]
         if [(step["loop"], step["index"]) for step in steps] != expected:
             continue
-        if any(step.get("joints_max_error_deg", step.get("max_error_deg", 999)) > 0.5 for step in steps):
+        if any(not valid_error(step.get("joints_max_error_deg", step.get("max_error_deg", 999)), 0.5) for step in steps):
             continue
-        if any(step.get("hand_error_deg", 0) > step.get("hand_tolerance_deg", 0.5) for step in steps):
+        if any(not valid_hand_feedback(step) for step in steps):
             continue
         counts[trial["mode"]]["executed"] += 1
         if identifier in reviews:
@@ -67,3 +68,21 @@ def load_progress(folder):
             pending.append(trial)
     pending.sort(key=lambda trial: trial["started_at"])
     return counts, pending
+
+
+def valid_error(value, limit):
+    return (isinstance(value, (int, float)) and math.isfinite(value) and value >= 0
+            and isinstance(limit, (int, float)) and math.isfinite(limit) and limit >= 0
+            and value <= limit)
+
+
+def valid_hand_feedback(step):
+    if step.get("hand_action") == "skipped_not_collected":
+        target = step.get("target", [])
+        return (len(target) == 7 and target[6] is None and step.get("hand_target") is None
+                and step.get("hand_percent_target") is None and step.get("hand_error_deg") is None
+                and step.get("hand_tolerance_deg") is None)
+    if "hand_action" in step:
+        return (step["hand_action"] == "executed" and step.get("hand_target") is not None
+                and valid_error(step.get("hand_error_deg"), step.get("hand_tolerance_deg")))
+    return valid_error(step.get("hand_error_deg", 0), step.get("hand_tolerance_deg", 0.5))

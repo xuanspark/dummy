@@ -65,6 +65,27 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(counts["TEACH"], {"executed": 1, "reviewed": 1})
         self.assertEqual(pending, [])
 
+    def test_explicitly_skipped_hand_is_accepted_without_zero_error(self):
+        events = self.events()
+        for event in events[:6]:
+            event.update(target=[0, 0, 90, 0, 0, 0, None], hand_action="skipped_not_collected",
+                         hand_target=None, hand_percent_target=None, hand_error_deg=None,
+                         hand_tolerance_deg=None)
+        counts, _ = self.read(events)
+        self.assertEqual(counts["GUI"]["executed"], 1)
+
+    def test_skipped_hand_with_real_target_is_rejected(self):
+        events = self.events()
+        events[0].update(target=[0, 0, 90, 0, 0, 0, 0], hand_action="skipped_not_collected")
+        counts, _ = self.read(events)
+        self.assertEqual(counts["GUI"]["executed"], 0)
+
+    def test_executed_hand_cannot_have_missing_error(self):
+        events = self.events()
+        events[0].update(hand_action="executed", hand_target=0, hand_error_deg=None)
+        counts, _ = self.read(events)
+        self.assertEqual(counts["GUI"]["executed"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

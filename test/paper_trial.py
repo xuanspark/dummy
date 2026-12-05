@@ -34,6 +34,8 @@ VERSION = "1.6.1"
 
 
 class TrialApp:
+    optional_hand = False
+
     def __init__(self, root, folder, history=None):
         self.root = root
         self.folder = folder
@@ -50,12 +52,13 @@ class TrialApp:
         self.ready = tk.BooleanVar()
         self.released = tk.BooleanVar()
         self.practice = tk.BooleanVar(value=True)
+        self.capture_hand = tk.BooleanVar(value=not self.optional_hand)
         self.group_target = tk.IntVar(value=5)
         self.point_target = tk.IntVar(value=3)
         self.session_group_counts = {"GUI": 0, "TEACH": 0}
         self.message = tk.StringVar(value="尚未开始：先勾选现场准备确认，再点【① 开始本组计时】，之后才能保存点位。")
         self.position = tk.StringVar(value="正在读取位置")
-        self.entries = [tk.StringVar(value=str(value)) for value in HOME] + [tk.StringVar(value="0")]
+        self.entries = [tk.StringVar(value=str(value)) for value in HOME] + [tk.StringVar(value="" if self.optional_hand else "0")]
         self.entry_widgets = []
         self.rating = tk.StringVar()
         self.progress = tk.StringVar()
@@ -68,7 +71,10 @@ class TrialApp:
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, textvariable=self.task_hint, font=("Microsoft YaHei", 14)).pack(anchor="w")
         ttk.Label(frame, text="这是串口实机实验工具，结果单独标注，不属于ROS到实机链路。", foreground="#555555").pack(anchor="w", pady=8)
-        ttk.Label(frame, text="保存点位不运动。实体示教回放或取消后：回REST → 闭合手爪 → 整机失能；下一组先准备回HOME。", foreground="#a34400", wraplength=910).pack(anchor="w")
+        cleanup_hint = "保存点位不运动。实体示教回放或取消后：回REST → 闭合手爪 → 整机失能；下一组先准备回HOME。"
+        if self.optional_hand:
+            cleanup_hint = "未采集手爪的点不下发开合指令；示教收尾只回REST并保持使能。闭合并失能须单独确认。"
+        ttk.Label(frame, text=cleanup_hint, foreground="#a34400", wraplength=910).pack(anchor="w")
         ttk.Label(frame, textvariable=self.progress, foreground="#175e8c", wraplength=910).pack(anchor="w", pady=5)
         ttk.Label(frame, textvariable=self.position, font=("Consolas", 14)).pack(anchor="w", pady=8)
         settings = ttk.Frame(frame)
@@ -112,11 +118,16 @@ class TrialApp:
             entry.grid(row=1, column=index, padx=8)
             self.entry_widgets.append(entry)
         ttk.Label(frame, textvariable=self.entry_hint, wraplength=910).pack(anchor="w")
+        if self.optional_hand:
+            ttk.Checkbutton(frame, text="实体示教同时采集手爪角度（默认不采集；仅影响后续保存的点）", variable=self.capture_hand).pack(anchor="w")
         self.record_button = ttk.Button(frame, textvariable=self.record_hint, command=self.record)
         self.record_button.pack(anchor="w", pady=5)
         ttk.Button(frame, text="撤回最后一个点并修改", command=self.undo).pack(anchor="w", pady=5)
         ttk.Button(frame, text="取消本组 / 结束练习（保留记录，再点开始重新计时）", command=self.cancel).pack(anchor="w", pady=5)
-        ttk.Checkbutton(frame, text="已松手、姿态稳定，回放及回REST、手爪闭合全过程区域无人接触", variable=self.released).pack(anchor="w", pady=8)
+        released_text = "已松手、姿态稳定，回放及回REST、手爪闭合全过程区域无人接触"
+        if self.optional_hand:
+            released_text = "已松手、姿态稳定，回放及回REST全过程区域无人接触；手爪只按已采集目标执行"
+        ttk.Checkbutton(frame, text=released_text, variable=self.released).pack(anchor="w", pady=8)
         ttk.Button(frame, text="③ 结束录入并执行两轮（开始运动）", command=self.execute).pack(anchor="w", pady=5)
         ttk.Label(frame, textvariable=self.message, wraplength=910, font=("Microsoft YaHei", 11)).pack(anchor="w", pady=12)
         rating = ttk.Frame(frame)
@@ -221,12 +232,18 @@ class TrialApp:
 
     @classmethod
     def validate_point(cls, point, status=None):
-        if len(point) != 7 or any(not math.isfinite(value) for value in point):
+        if len(point) != 7 or any(not math.isfinite(value) for value in point[:6]):
             raise ValueError("当前点必须包含J1～J6和手爪原始角度共7个有限数字")
+        if point[6] is None and not cls.optional_hand:
+            raise ValueError("当前点缺少手爪原始角度")
+        if point[6] is not None and not math.isfinite(point[6]):
+            raise ValueError("手爪原始角度必须为有限数字")
         for index, (minimum, maximum) in enumerate(JOINT_LIMITS):
             value = point[index]
             if value < minimum or value > maximum:
                 raise ValueError(f"J{index + 1}超出范围：{minimum:g}°～{maximum:g}°，当前为{value:g}°")
+        if point[6] is None:
+            return point
         if status is not None:
             closed, opened = cls.hand_calibration(status)
             minimum, maximum = sorted((closed, opened))
@@ -419,6 +436,7 @@ class TrialApp:
             messagebox.showinfo("尚未开始录入", text)
             return
         values = [value.get() for value in self.entries]
+        capture_hand = not self.optional_hand or self.capture_hand.get()
         def capture():
             index = len(self.trial["points"])
             point_count = int(self.trial.get("point_count", 3))
@@ -426,18 +444,22 @@ class TrialApp:
                 raise ValueError("本组点位已齐，可以执行")
             self.trial["button_steps"] += 1
             samples = [self.read() for _ in range(5)] if self.trial["mode"] == "TEACH" else []
-            if samples and any(max(row[axis] for row in samples)-min(row[axis] for row in samples) > 0.1 for axis in range(7)):
+            if samples and any(max(row[axis] for row in samples)-min(row[axis] for row in samples) > 0.1 for axis in range(7 if capture_hand else 6)):
                 raise ValueError("姿态仍在移动，请保持不动后记录")
             if samples:
-                point = samples[-1]
-                if len(point) != 7 or any(not math.isfinite(value) for value in point):
+                point = samples[-1][:]
+                if self.optional_hand and not capture_hand:
+                    point[6] = None
+                if len(point) != 7 or any(not math.isfinite(value) for value in point[:6]) or (point[6] is not None and not math.isfinite(point[6])):
                     raise ValueError("读取到的示教姿态无效，请保持稳定后重试")
             else:
                 try:
-                    point = [float(value) for value in values]
+                    point = [float(value) for value in values[:6]] + [
+                        None if self.optional_hand and not values[6].strip() else float(values[6])
+                    ]
                 except ValueError:
                     raise ValueError("J1～J6和手爪原始角度都请输入数字，不要输入度数符号") from None
-                if len(point) != 7 or any(not math.isfinite(value) for value in point):
+                if len(point) != 7 or any(not math.isfinite(value) for value in point[:6]) or (point[6] is not None and not math.isfinite(point[6])):
                     raise ValueError("当前点必须包含J1～J6和手爪原始角度共7个数字")
             status = self.read_status()
             self.validate_point(point, status)
@@ -483,32 +505,46 @@ class TrialApp:
             trial["state"] = "executing"
             self.root.after(0, self.message.set, "正在执行两轮，请勿触碰机械臂")
             try:
+                status = self.read_status()
+                for point in trial["points"]:
+                    self.validate_point(point, status)
                 if trial["mode"] == "TEACH":
                     self.send("!TEACH_OFF")
-                self.send("!HD_O", timeout=30)
-                trial["hand_reference_state"] = "succeeded"
-                self.log("hand_reference", trial_id=trial["id"], command="!HD_O")
+                trial["hand_reference_state"] = "skipped_not_collected"
+                if not self.optional_hand:
+                    self.send("!HD_O", timeout=30)
+                    trial["hand_reference_state"] = "succeeded"
+                    self.log("hand_reference", trial_id=trial["id"], command="!HD_O")
                 for loop in range(trial.get("loops", 2)):
                     for index, point in enumerate(trial["points"]):
                         started = time.perf_counter()
                         self.send("&" + ",".join(str(value) for value in point[:6]) + ",5")
                         status = self.read_status()
-                        hand_percent = self.hand_percent(point[6], status)
-                        self.send(f"!HD_POS {hand_percent}", timeout=30)
+                        hand_collected = point[6] is not None
+                        hand_percent = None
+                        if hand_collected:
+                            if trial["hand_reference_state"] != "succeeded":
+                                self.send("!HD_O", timeout=30)
+                                trial["hand_reference_state"] = "succeeded"
+                                self.log("hand_reference", trial_id=trial["id"], command="!HD_O", index=index, loop=loop+1)
+                                status = self.read_status()
+                            hand_percent = self.hand_percent(point[6], status)
+                            self.send(f"!HD_POS {hand_percent}", timeout=30)
                         actual = self.read()
                         if len(actual) != 7 or any(not math.isfinite(value) for value in actual):
                             raise ValueError("到位反馈无效，已停止后续发送")
                         joints_error = max(abs(a - b) for a, b in zip(point[:6], actual[:6]))
-                        hand_error = abs(point[6] - actual[6])
-                        hand_limit = self.hand_tolerance(status)
-                        error = max(joints_error, hand_error)
+                        hand_error = abs(point[6] - actual[6]) if hand_collected else None
+                        hand_limit = self.hand_tolerance(status) if hand_collected else None
+                        error = max(joints_error, hand_error) if hand_collected else joints_error
                         self.log("execute_point", trial_id=trial["id"], loop=loop+1, index=index,
                                  target=point, actual=actual, joints_target=point[:6], joints_actual=actual[:6],
                                  hand_target=point[6], hand_actual=actual[6], hand_percent_target=hand_percent,
                                  hand_error_deg=hand_error, hand_tolerance_deg=hand_limit,
+                                 hand_action="executed" if hand_collected else "skipped_not_collected",
                                  joints_max_error_deg=joints_error, max_error_deg=error,
                                  elapsed_s=time.perf_counter()-started)
-                        if joints_error > 0.5 or hand_error > hand_limit:
+                        if joints_error > 0.5 or (hand_collected and hand_error > hand_limit):
                             raise ValueError("到位反馈误差超过允许范围，已停止后续发送")
                 trial["playback_state"] = "succeeded"
                 trial["total_s"] = time.perf_counter()-trial["started_monotonic"]
@@ -526,6 +562,8 @@ class TrialApp:
                 self.log("result", trial=trial)
                 self.root.after(0, self.refresh_progress)
             ending = "已回REST、闭合手爪并失能；下一组先点击准备回HOME。" if trial["mode"] == "TEACH" else "可切换方式开始下一组。"
+            if trial.get("cleanup_state") == "rest_holding":
+                ending = "已回REST并保持使能，未闭合手爪、未失能；需要失能时请点击单独收尾并确认。"
             self.root.after(0, self.message.set,
                             f"本组完成：录入 {trial['entry_s']:.2f} 秒，录入与回放 {trial['total_s']:.2f} 秒。{ending}请保存评价。")
         self.worker(playback)
@@ -549,6 +587,8 @@ class TrialApp:
             self.trial["total_s"] = time.perf_counter()-self.trial["started_monotonic"]
             self.log("cancelled", trial=self.trial, reason="操作者取消本组，原始数据保留，不计入完成组")
             ending = "已回REST并失能；下一组先点击准备回HOME。" if self.trial["mode"] == "TEACH" else "在HOME附近可重新开始计时。"
+            if self.trial.get("cleanup_state") == "rest_holding":
+                ending = "已回REST并保持使能，未闭合手爪、未失能；需要失能时请点击单独收尾并确认。"
             self.root.after(0, self.message.set, "本组已取消，记录保留。" + ending)
         self.worker(abort)
 
@@ -562,7 +602,10 @@ class TrialApp:
                 self.message.set("评价已保存，还有历史成功组待补评价。当前已载入下一条。")
             else:
                 next_mode = "实体示教" if counts["GUI"]["reviewed"] > counts["TEACH"]["reviewed"] else "GUI数值输入"
-                ending = "当前已回REST并失能，先点击准备回HOME，再重新确认准备状态。" if self.trial.get("cleanup_state") == "succeeded" else "准备好后点击①开始本组计时。"
+                disabled = self.trial.get("cleanup_state") == "succeeded" or self.trial.get("manual_cleanup_state") == "succeeded"
+                ending = "当前已回REST并失能，先点击准备回HOME，再重新确认准备状态。" if disabled else "准备好后点击①开始本组计时。"
+                if self.trial.get("cleanup_state") == "rest_holding" and not disabled:
+                    ending = "当前在REST保持使能，手爪未自动闭合；下一组先准备回HOME，失能须单独确认收尾。"
                 self.message.set(f"评价已保存。下一组建议选择{next_mode}。{ending}")
         else:
             messagebox.showinfo("评价尚未保存", "请先完成本组回放，并输入评价文字。")
