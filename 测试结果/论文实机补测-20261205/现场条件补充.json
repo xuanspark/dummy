@@ -18,9 +18,30 @@
     "operator_sensor_travel_mm": [-1.25, 1.75],
     "operator_resolution_um": 0.1,
     "operator_resolution_mm": 0.0001,
-    "installed": null,
+    "installed": true,
+    "installation_operator_text": "100 mm 球杆仪加50 mm加长杆，安装在机械臂底座上；操作者选择保持连接。",
+    "moving_end_connection_confirmed": null,
+    "nominal_combined_length_mm": 150,
+    "length_note": "150 mm仅为操作者提供的名义组合长度，不是测得的球心距离、传感器读数或误差。",
     "calibration_certificate": null,
     "measured_samples": [],
+    "reading_protocol": {
+      "static": {
+        "definition": "机械臂停稳后，在明确的目标姿态与时间窗口内采集；与运动期间数据分开保存。",
+        "required_fields": ["timestamp", "pose_id", "settling_time_s", "window_s", "unit", "reference_id", "zero_offset", "min", "max", "mean", "sample_count", "evidence_path"]
+      },
+      "dynamic": {
+        "definition": "指定运动区间内采集；注明路径、速度参数、起止时间和采样率。必须覆盖完整区间，不能用停稳值代替。",
+        "required_fields": ["start_time", "end_time", "path_id", "speed_parameter", "sample_rate_hz", "unit", "reference_id", "zero_offset", "min", "max", "overrange", "evidence_path"]
+      },
+      "rules": [
+        "未知读数保留为空；未注明工况或无法区分的数据标记为unclassified，不纳入静态或动态统计。",
+        "静态极值与动态极值分开计算；只有同一单位、同一零位基准及明确时间窗口的数据才可比较。",
+        "静态重复性要求独立离开并返回目标点，不能由单次停稳连续读数替代。",
+        "动态安全核验需要运动全过程的读数与超量程信息；静态处于量程内不能证明运动全过程未超量程。",
+        "动态传感器读数不直接等于轨迹误差；需有对应的参考几何或期望距离。球杆读数不直接当作XYZ三轴定位误差。"
+      ]
+    },
     "note": "型号、量程与分辨率由操作者提供；仪器参数不等于已采集的机械臂误差数据。"
   },
   "workpiece": {
