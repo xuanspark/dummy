@@ -217,13 +217,15 @@ def main():
               "测量复算": measurements, "GUI原始错误": errors,
               "检查数": len(CHECKS), "失败数": sum(not item["通过"] for item in CHECKS),
               "检查": CHECKS}
-    (BUNDLE / "核验结果.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (BUNDLE / "核验结果.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     sources = SOURCES | {path for path in BUNDLE.iterdir() if path.is_file()
                          and path.name != "文件校验清单.json"}
     manifest = [{"路径": str(path.relative_to(ROOT)).replace("\\", "/"),
                  "字节数": path.stat().st_size, "sha256": digest(path)}
                 for path in sorted(sources)]
-    (BUNDLE / "文件校验清单.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (BUNDLE / "文件校验清单.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({key: report[key] for key in ["检查数", "失败数", "本地链接数", "快照逐文件核对数"]}, ensure_ascii=False))
     for item in CHECKS:
         if not item["通过"]:
