@@ -120,6 +120,14 @@ def verify_hardware():
                   row["实物比换算加速度_度每秒平方"]], ["", ""])
     physical = read_csv(BUNDLE / "传动与夹爪补充/实物传动参数.csv")
     check("七节点实物传动记录数", len(physical), 7)
+    check("最终逐轴实物型号", [row["减速机型号"] for row in physical],
+          ["mini11-50"] * 4 + ["mini8-30"] * 2 + ["无独立减速机"])
+    check("最终逐轴实物名义比", [row["实物名义减速比"] for row in physical],
+          ["50"] * 4 + ["30"] * 2 + [""])
+    check("最终六轴减速机总数", sum(bool(row["实物名义减速比"]) for row in physical), 6)
+    check("J6减速机输出端连接夹爪", physical[5]["连接方式"], "减速机输出端连接夹爪")
+    check("源码与实物名义比差异轴", [row["节点"] for row in physical
+          if row["实物名义减速比"] and row["现有源码系数"] != row["实物名义减速比"]], ["J5"])
     check("主表实物型号一致", [row["实物减速机"] for row in nodes], [row["减速机型号"] for row in physical])
     check("主表实物比一致", [row["实物名义减速比"] for row in nodes], [row["实物名义减速比"] for row in physical])
     gripper = read_json(BUNDLE / "传动与夹爪补充/夹爪资料来源.json")
