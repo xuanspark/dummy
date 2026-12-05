@@ -44,6 +44,9 @@
 - 修复后启动日志：`evidence/nodes_after_fix.stdout.log`。
 - 回归结果：`evidence/serial_startup_regression.log`。
 - ROS前置结果：`evidence/ros_preflight.json`。
-- 任务追踪：`evidence/ros_after_fix/ros_events.jsonl`。记录任务编号、驱动Action目标与结果、串口事务号和接收状态。
+- 当前任务追踪：`evidence/ros_with_goal_ids/ros_events.jsonl`。记录任务编号、程序与单点Action的UUID、驱动目标与结果、串口事务号和接收状态。先前`ros_after_fix`目录保留为升级前记录。
+- 追踪前置核验：`evidence/trace_preflight.json`；未连接设备时提交有效任务，由真实驱动拒绝，最终failed、完成点数0，并关联同一任务编号和Action UUID。
+- VMnet8双向连通：本机`ROS链路准备/network_probe.json`，只进行18字节内网回显，不打开任何串口。
+- 当前运行文件校验：`evidence/runtime_code_manifest.json`，与本机驱动及采集代码SHA-256一致。
 
 现阶段ROS节点和前置检查已通过，真实运动任务仍等待60分钟试验释放COM3后执行，不提前标记通过。
