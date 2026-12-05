@@ -1,0 +1,357 @@
+{
+  "boards": [
+    {
+      "board": "主控板",
+      "bom_rows": 52,
+      "bom_quantity": 98,
+      "footprints": 99,
+      "skipped": [],
+      "outside_bom": [
+        {
+          "index": 98,
+          "ref": "",
+          "layer": "F"
+        }
+      ]
+    },
+    {
+      "board": "35电机板",
+      "bom_rows": 31,
+      "bom_quantity": 72,
+      "footprints": 74,
+      "skipped": [
+        8
+      ],
+      "outside_bom": [
+        {
+          "index": 8,
+          "ref": "T2",
+          "layer": "B"
+        },
+        {
+          "index": 73,
+          "ref": "",
+          "layer": "F"
+        }
+      ]
+    },
+    {
+      "board": "42电机板",
+      "bom_rows": 31,
+      "bom_quantity": 79,
+      "footprints": 82,
+      "skipped": [
+        8,
+        9
+      ],
+      "outside_bom": [
+        {
+          "index": 8,
+          "ref": "T1",
+          "layer": "F"
+        },
+        {
+          "index": 9,
+          "ref": "T2",
+          "layer": "F"
+        },
+        {
+          "index": 81,
+          "ref": "",
+          "layer": "F"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "1.Hardware/ref-controller/REF-Base.html",
+      "kind": "硬件BOM源文件",
+      "bytes": 181931,
+      "sha256": "85d52cb566121d369171d4afe4ce2ac6b6b9495bea41ebf4e1db006c48c6e97a"
+    },
+    {
+      "path": "1.Hardware/motor35/Motor-35.html",
+      "kind": "硬件BOM源文件",
+      "bytes": 168875,
+      "sha256": "40eac7977a87c4e1b5b1eb3a5bea90eaedde7103dc29511a41dbe2a0a2266314"
+    },
+    {
+      "path": "1.Hardware/motor42/Motor-42.html",
+      "kind": "硬件BOM源文件",
+      "bytes": 172159,
+      "sha256": "70d963d52843597f30ee2646b096a7986ac51c9c55f7712ddfa9ff071007c1b2"
+    },
+    {
+      "path": "1.Hardware/README.md",
+      "kind": "源码或历史记录",
+      "bytes": 818,
+      "sha256": "4c23eb83a3dcea9b9e5d8fb4ed9e3063f238c86e74ac34010c95b5a2c66a0457"
+    },
+    {
+      "path": "固件信息清单-20261122.md",
+      "kind": "源码或历史记录",
+      "bytes": 5547,
+      "sha256": "a70fc7dc9eb370cf6dd226233b64c8b673003cab7e5b52581111c8bfd00a8409"
+    },
+    {
+      "path": "实机测试记录.md",
+      "kind": "源码或历史记录",
+      "bytes": 84008,
+      "sha256": "b96d949db036ecd4ecf1a97728fe1908c1a27d44b67e4db9c3af96501b9d1a51"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/REF-STM32F4-fw.ioc",
+      "kind": "源码或历史记录",
+      "bytes": 20261,
+      "sha256": "85b47407a1295f3024a8d258e91d16eb512a1d42b79c43e0523b06ec055c272f"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/Robot/actuators/ctrl_step/ctrl_step.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 6034,
+      "sha256": "56cceaa6abc485713d0bfe2ebacc7cd1e3cbc3de5902eeff9574ef51479d6de1"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.h",
+      "kind": "源码或历史记录",
+      "bytes": 20538,
+      "sha256": "8bc774bb194b26ef4266784bd8c1a940b92c8a37a4165e33e2e8f07937175185"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 53746,
+      "sha256": "85a66e12493e885802c526ada907a7ec73ab57317c06352237ff28e62d9a3268"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/UserApp/protocols/can_protocol.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 4306,
+      "sha256": "d1422e542a74ad1cfe1dc4ac35539a78c6671b052bd78716be73679cf18fcb75"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/UserApp/protocols/ascii_protocol.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 32713,
+      "sha256": "683f98d35c4d00eb52ed22fec41a9be2e31d36ee6c574f31043cd7aa46f60a5f"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/Core/Inc/main.h",
+      "kind": "源码或历史记录",
+      "bytes": 2659,
+      "sha256": "2787a5f95c36c36966410ef9684017e1bd33e3cc94f3d6d38afbc0b1c535fdaa"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/Core/Src/gpio.c",
+      "kind": "源码或历史记录",
+      "bytes": 2328,
+      "sha256": "9ea6dc381a5b973ba24166e0cfd418c8ad41a2210b8048c4cae22f7f03dee378"
+    },
+    {
+      "path": "dummy/dummy-35motor-fw/UserApp/protocols/interface_can.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 20675,
+      "sha256": "9e71e211d9f62c683096c1fbdd60d79435c5797b3d3bdf2825dd79fffc542f10"
+    },
+    {
+      "path": "dummy/dummy-35motor-fw/UserApp/main.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 11600,
+      "sha256": "f55c84a34c8d7fc2f32e83e2ea86fcb566195875908bdcc7a78f7c99b652b777"
+    },
+    {
+      "path": "dummy/dummy-35motor-fw/UserApp/configurations.h",
+      "kind": "源码或历史记录",
+      "bytes": 2908,
+      "sha256": "8613f3f726e9bae25436613fa34cff1316d3bc6452b16fe4fa3fa84d2b8c68db"
+    },
+    {
+      "path": "dummy/dummy-35motor-fw/Ctrl/Motor/motor.h",
+      "kind": "源码或历史记录",
+      "bytes": 6725,
+      "sha256": "9bd7b8d516820ec4dd7b2cebed53d4d5da91ddf71d08f3c4fa7b6d3e7928743d"
+    },
+    {
+      "path": "dummy/dummy-35motor-fw/Ctrl/Motor/motion_planner.h",
+      "kind": "源码或历史记录",
+      "bytes": 5337,
+      "sha256": "61eee34f6e04d81b048e86ea7b04e7dad9c7ba259bf26eb6abac37997180d51f"
+    },
+    {
+      "path": "dummy/dummy-35motor-fw/Ctrl/Motor/motion_planner.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 14872,
+      "sha256": "b1c13626bec3dd90320e04afaf7e4eff32ebe19ccd3b5beb61ef1ddea985757e"
+    },
+    {
+      "path": "dummy/dummy-35motor-fw/Ctrl/Sensor/Encoder/mt6816_base.h",
+      "kind": "源码或历史记录",
+      "bytes": 1528,
+      "sha256": "3f234e5f10d78b273d0aaa30c96454df12958b2e1a64f8f3574705ca10ccfb4e"
+    },
+    {
+      "path": "dummy/dummy-35motor-fw/Port/mt6816_stm32.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 388,
+      "sha256": "237d02f3a5f3225fbb70d83500b260988135dcc8e4a81fd9c814b040203a193d"
+    },
+    {
+      "path": "dummy/dummy-42motor-fw/UserApp/protocols/interface_can.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 17594,
+      "sha256": "8a38946f61ff33c063c2eb4e1ac950ea4aad8b6b67ac438fc791ff2955ad94f0"
+    },
+    {
+      "path": "dummy/dummy-42motor-fw/UserApp/main.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 11306,
+      "sha256": "9fab0acec6ea8b658195b66f1e256d8166051e93518b564a93694b9c05b28365"
+    },
+    {
+      "path": "dummy/dummy-42motor-fw/UserApp/configurations.h",
+      "kind": "源码或历史记录",
+      "bytes": 3070,
+      "sha256": "f9d78c052239def60a59a07d914d8e8560b31e4d03dd00e5561280b8f36a6c79"
+    },
+    {
+      "path": "dummy/dummy-42motor-fw/Ctrl/Motor/motor.h",
+      "kind": "源码或历史记录",
+      "bytes": 9369,
+      "sha256": "7748a348a4a7ba57294bad4686061b72d054ab2ba24df4fca95874ef5d0d9be6"
+    },
+    {
+      "path": "dummy/dummy-42motor-fw/Ctrl/Motor/motion_planner.h",
+      "kind": "源码或历史记录",
+      "bytes": 5431,
+      "sha256": "d31784a85631ea972ae3a427f19f72ec6dfb83a6a6acd7807b22fadaa13a5b7d"
+    },
+    {
+      "path": "dummy/dummy-42motor-fw/Ctrl/Motor/motion_planner.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 15007,
+      "sha256": "47850f85d7bfe612525882ffd2286a4ee19a12c7073b0fe6cd354f3e2bc7523b"
+    },
+    {
+      "path": "dummy/dummy-42motor-fw/Ctrl/Sensor/Encoder/mt6816_base.h",
+      "kind": "源码或历史记录",
+      "bytes": 1539,
+      "sha256": "f96cec767654cc990ce72ae34804f99fcd47c883d34d4baf0d51af8c5a46a028"
+    },
+    {
+      "path": "dummy/dummy-42motor-fw/Port/mt6816_stm32.cpp",
+      "kind": "源码或历史记录",
+      "bytes": 858,
+      "sha256": "2e8b1612963494a0c049ee63f6dfc67196c0fc6ae772e5cb41e604028517db34"
+    },
+    {
+      "path": "1.Hardware/LedRing/LedRing.PcbDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 2178560,
+      "sha256": "3325c069a70448f5e2d8aa097999d5c417cd700668b6c8295e69656a05ce2061"
+    },
+    {
+      "path": "1.Hardware/LedRing/Main.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 54272,
+      "sha256": "688cb6cdc0a12317552ec470266eb780689718842ed02ef6152ccc2124c42320"
+    },
+    {
+      "path": "1.Hardware/motor35/PCB源文件/Drive.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 78336,
+      "sha256": "f428f5b12507af7a71e74f9b3ed3da14374165492859468e6fa9149816d13246"
+    },
+    {
+      "path": "1.Hardware/motor35/PCB源文件/Interface.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 22016,
+      "sha256": "6bd9039c49d7da3c06c4d676a05589547b7caf5e33278a84705eaf02cbfc7404"
+    },
+    {
+      "path": "1.Hardware/motor35/PCB源文件/MCU.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 149504,
+      "sha256": "3dd1e2e62c1deedd0677b941b80b3567df701dce8e8872371130e0b3226f80f5"
+    },
+    {
+      "path": "1.Hardware/motor35/PCB源文件/Motor-35.PcbDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 4066304,
+      "sha256": "1d79b1d4b3802d650076a54dee4b6a3022d0069c4402b7a6f0a242a931dc84d3"
+    },
+    {
+      "path": "1.Hardware/motor35/PCB源文件/Port.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 59904,
+      "sha256": "1c5f5f6ac9e5e394807895715acdae936a6a44c7f9cb42f1f5d4052b193175a6"
+    },
+    {
+      "path": "1.Hardware/motor35/PCB源文件/Power.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 108032,
+      "sha256": "34728f36c7c9f7e3d7cbe184c28cc723693edea4aaf64d608ba7a27685a005dc"
+    },
+    {
+      "path": "1.Hardware/motor42/PCB源文件/Drive.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 78336,
+      "sha256": "80ef9fd6a8eba6024a0cd69fc69568abeda7ff2ab2f9f54873b33677e571a8a1"
+    },
+    {
+      "path": "1.Hardware/motor42/PCB源文件/Interface.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 34304,
+      "sha256": "387262603bde227b912b8ebd71115e38889d578dd799a831736dcfa883275f80"
+    },
+    {
+      "path": "1.Hardware/motor42/PCB源文件/MCU.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 149504,
+      "sha256": "3dd1e2e62c1deedd0677b941b80b3567df701dce8e8872371130e0b3226f80f5"
+    },
+    {
+      "path": "1.Hardware/motor42/PCB源文件/Motor-42.PcbDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 4126208,
+      "sha256": "73c7f7acb90e258f875fff6e893949f1e36e5be6dc0d05638ceed9b67d0fc539"
+    },
+    {
+      "path": "1.Hardware/motor42/PCB源文件/Port.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 59904,
+      "sha256": "1c5f5f6ac9e5e394807895715acdae936a6a44c7f9cb42f1f5d4052b193175a6"
+    },
+    {
+      "path": "1.Hardware/motor42/PCB源文件/Power.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 125952,
+      "sha256": "ebbfc6896aacb5fdaab402b29fc0a4e00ae161ad9b9817311088fbeda3ff9174"
+    },
+    {
+      "path": "1.Hardware/ref-controller/PCB源文件/REF-Base.PcbDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 5224960,
+      "sha256": "6c38fe28d63dbf3f4201551c34e832b80107063ec27b3e7ff613d61183d59806"
+    },
+    {
+      "path": "1.Hardware/ref-controller/PCB源文件/REF-Controller.SchDoc",
+      "kind": "原理图或PCB源文件索引",
+      "bytes": 507392,
+      "sha256": "f407115deaa9d4d37f6c48a303eae0983a549e28ed0c9917a5801e425b8bfd0e"
+    },
+    {
+      "path": "out/35/35motor11230010/35motor11230010.bin",
+      "kind": "归档固件候选；不是本日板上镜像匹配",
+      "bytes": 72404,
+      "sha256": "300d791b8cab3b07409a569637ea487f98edf53e6e02336deb0544ae9ff2876f"
+    },
+    {
+      "path": "out/42/42motor11230010/42motor11230010.bin",
+      "kind": "归档固件候选；不是本日板上镜像匹配",
+      "bytes": 71796,
+      "sha256": "94498246bfbf541ba6523e5b3d01f8abb8bc6a280a7a073dc818f45c0bb05cfe"
+    }
+  ],
+  "scope": "离线读取BOM、源码、历史记录及归档文件；未连接设备、烧录或执行运动"
+}

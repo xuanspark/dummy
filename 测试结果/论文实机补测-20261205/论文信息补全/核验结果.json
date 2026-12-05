@@ -1,7 +1,7 @@
 {
-  "核验时间": "2026-12-05T14:17:18.364282+08:00",
+  "核验时间": "2026-12-05T14:41:11.658399+08:00",
   "范围": "只读文件复核；未连接设备；未修改活动数据库或原始采集件",
-  "本地链接数": 97,
+  "本地链接数": 118,
   "快照逐文件核对数": [
     40,
     37
@@ -32,13 +32,935 @@
       "错误": "手爪原始角度超出范围：-194.38°～0°，当前为1°"
     }
   ],
-  "检查数": 174,
+  "检查数": 262,
   "失败数": 0,
   "检查": [
     {
       "项目": "本次文档本地链接失效数",
       "实际": [],
       "预期": [],
+      "通过": true
+    },
+    {
+      "项目": "硬件板卡数",
+      "实际": 3,
+      "预期": 3,
+      "通过": true
+    },
+    {
+      "项目": "主控板来源哈希",
+      "实际": "85d52cb566121d369171d4afe4ce2ac6b6b9495bea41ebf4e1db006c48c6e97a",
+      "预期": "85d52cb566121d369171d4afe4ce2ac6b6b9495bea41ebf4e1db006c48c6e97a",
+      "通过": true
+    },
+    {
+      "项目": "主控板BOM行数器件及图形数",
+      "实际": [
+        52,
+        98,
+        99
+      ],
+      "预期": [
+        52,
+        98,
+        99
+      ],
+      "通过": true
+    },
+    {
+      "项目": "主控板位号数量一致",
+      "实际": true,
+      "预期": true,
+      "通过": true
+    },
+    {
+      "项目": "主控板位号与图形关联",
+      "实际": true,
+      "预期": true,
+      "通过": true
+    },
+    {
+      "项目": "主控板BOM排除项",
+      "实际": [
+        {
+          "index": 98,
+          "ref": "",
+          "layer": "F"
+        }
+      ],
+      "预期": [
+        {
+          "index": 98,
+          "ref": "",
+          "layer": "F"
+        }
+      ],
+      "通过": true
+    },
+    {
+      "项目": "主控板设计MCU",
+      "实际": "STM32F405RGT6",
+      "预期": "STM32F405RGT6",
+      "通过": true
+    },
+    {
+      "项目": "35电机板来源哈希",
+      "实际": "40eac7977a87c4e1b5b1eb3a5bea90eaedde7103dc29511a41dbe2a0a2266314",
+      "预期": "40eac7977a87c4e1b5b1eb3a5bea90eaedde7103dc29511a41dbe2a0a2266314",
+      "通过": true
+    },
+    {
+      "项目": "35电机板BOM行数器件及图形数",
+      "实际": [
+        31,
+        72,
+        74
+      ],
+      "预期": [
+        31,
+        72,
+        74
+      ],
+      "通过": true
+    },
+    {
+      "项目": "35电机板位号数量一致",
+      "实际": true,
+      "预期": true,
+      "通过": true
+    },
+    {
+      "项目": "35电机板位号与图形关联",
+      "实际": true,
+      "预期": true,
+      "通过": true
+    },
+    {
+      "项目": "35电机板BOM排除项",
+      "实际": [
+        {
+          "index": 8,
+          "ref": "T2",
+          "layer": "B"
+        },
+        {
+          "index": 73,
+          "ref": "",
+          "layer": "F"
+        }
+      ],
+      "预期": [
+        {
+          "index": 8,
+          "ref": "T2",
+          "layer": "B"
+        },
+        {
+          "index": 73,
+          "ref": "",
+          "layer": "F"
+        }
+      ],
+      "通过": true
+    },
+    {
+      "项目": "35电机板设计MCU",
+      "实际": "STM32F103CBT6",
+      "预期": "STM32F103CBT6",
+      "通过": true
+    },
+    {
+      "项目": "42电机板来源哈希",
+      "实际": "70d963d52843597f30ee2646b096a7986ac51c9c55f7712ddfa9ff071007c1b2",
+      "预期": "70d963d52843597f30ee2646b096a7986ac51c9c55f7712ddfa9ff071007c1b2",
+      "通过": true
+    },
+    {
+      "项目": "42电机板BOM行数器件及图形数",
+      "实际": [
+        31,
+        79,
+        82
+      ],
+      "预期": [
+        31,
+        79,
+        82
+      ],
+      "通过": true
+    },
+    {
+      "项目": "42电机板位号数量一致",
+      "实际": true,
+      "预期": true,
+      "通过": true
+    },
+    {
+      "项目": "42电机板位号与图形关联",
+      "实际": true,
+      "预期": true,
+      "通过": true
+    },
+    {
+      "项目": "42电机板BOM排除项",
+      "实际": [
+        {
+          "index": 8,
+          "ref": "T1",
+          "layer": "F"
+        },
+        {
+          "index": 9,
+          "ref": "T2",
+          "layer": "F"
+        },
+        {
+          "index": 81,
+          "ref": "",
+          "layer": "F"
+        }
+      ],
+      "预期": [
+        {
+          "index": 8,
+          "ref": "T1",
+          "layer": "F"
+        },
+        {
+          "index": 9,
+          "ref": "T2",
+          "layer": "F"
+        },
+        {
+          "index": 81,
+          "ref": "",
+          "layer": "F"
+        }
+      ],
+      "通过": true
+    },
+    {
+      "项目": "42电机板设计MCU",
+      "实际": "STM32F103CBT6",
+      "预期": "STM32F103CBT6",
+      "通过": true
+    },
+    {
+      "项目": "三板BOM导出行数",
+      "实际": 114,
+      "预期": 114,
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/ref-controller/REF-Base.html",
+      "实际": [
+        181931,
+        "85d52cb566121d369171d4afe4ce2ac6b6b9495bea41ebf4e1db006c48c6e97a"
+      ],
+      "预期": [
+        181931,
+        "85d52cb566121d369171d4afe4ce2ac6b6b9495bea41ebf4e1db006c48c6e97a"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor35/Motor-35.html",
+      "实际": [
+        168875,
+        "40eac7977a87c4e1b5b1eb3a5bea90eaedde7103dc29511a41dbe2a0a2266314"
+      ],
+      "预期": [
+        168875,
+        "40eac7977a87c4e1b5b1eb3a5bea90eaedde7103dc29511a41dbe2a0a2266314"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor42/Motor-42.html",
+      "实际": [
+        172159,
+        "70d963d52843597f30ee2646b096a7986ac51c9c55f7712ddfa9ff071007c1b2"
+      ],
+      "预期": [
+        172159,
+        "70d963d52843597f30ee2646b096a7986ac51c9c55f7712ddfa9ff071007c1b2"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/README.md",
+      "实际": [
+        818,
+        "4c23eb83a3dcea9b9e5d8fb4ed9e3063f238c86e74ac34010c95b5a2c66a0457"
+      ],
+      "预期": [
+        818,
+        "4c23eb83a3dcea9b9e5d8fb4ed9e3063f238c86e74ac34010c95b5a2c66a0457"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/固件信息清单-20261122.md",
+      "实际": [
+        5547,
+        "a70fc7dc9eb370cf6dd226233b64c8b673003cab7e5b52581111c8bfd00a8409"
+      ],
+      "预期": [
+        5547,
+        "a70fc7dc9eb370cf6dd226233b64c8b673003cab7e5b52581111c8bfd00a8409"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/实机测试记录.md",
+      "实际": [
+        84008,
+        "b96d949db036ecd4ecf1a97728fe1908c1a27d44b67e4db9c3af96501b9d1a51"
+      ],
+      "预期": [
+        84008,
+        "b96d949db036ecd4ecf1a97728fe1908c1a27d44b67e4db9c3af96501b9d1a51"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-ref-core-fw/REF-STM32F4-fw.ioc",
+      "实际": [
+        20261,
+        "85b47407a1295f3024a8d258e91d16eb512a1d42b79c43e0523b06ec055c272f"
+      ],
+      "预期": [
+        20261,
+        "85b47407a1295f3024a8d258e91d16eb512a1d42b79c43e0523b06ec055c272f"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-ref-core-fw/Robot/actuators/ctrl_step/ctrl_step.cpp",
+      "实际": [
+        6034,
+        "56cceaa6abc485713d0bfe2ebacc7cd1e3cbc3de5902eeff9574ef51479d6de1"
+      ],
+      "预期": [
+        6034,
+        "56cceaa6abc485713d0bfe2ebacc7cd1e3cbc3de5902eeff9574ef51479d6de1"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.h",
+      "实际": [
+        20538,
+        "8bc774bb194b26ef4266784bd8c1a940b92c8a37a4165e33e2e8f07937175185"
+      ],
+      "预期": [
+        20538,
+        "8bc774bb194b26ef4266784bd8c1a940b92c8a37a4165e33e2e8f07937175185"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.cpp",
+      "实际": [
+        53746,
+        "85a66e12493e885802c526ada907a7ec73ab57317c06352237ff28e62d9a3268"
+      ],
+      "预期": [
+        53746,
+        "85a66e12493e885802c526ada907a7ec73ab57317c06352237ff28e62d9a3268"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-ref-core-fw/UserApp/protocols/can_protocol.cpp",
+      "实际": [
+        4306,
+        "d1422e542a74ad1cfe1dc4ac35539a78c6671b052bd78716be73679cf18fcb75"
+      ],
+      "预期": [
+        4306,
+        "d1422e542a74ad1cfe1dc4ac35539a78c6671b052bd78716be73679cf18fcb75"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-ref-core-fw/UserApp/protocols/ascii_protocol.cpp",
+      "实际": [
+        32713,
+        "683f98d35c4d00eb52ed22fec41a9be2e31d36ee6c574f31043cd7aa46f60a5f"
+      ],
+      "预期": [
+        32713,
+        "683f98d35c4d00eb52ed22fec41a9be2e31d36ee6c574f31043cd7aa46f60a5f"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-ref-core-fw/Core/Inc/main.h",
+      "实际": [
+        2659,
+        "2787a5f95c36c36966410ef9684017e1bd33e3cc94f3d6d38afbc0b1c535fdaa"
+      ],
+      "预期": [
+        2659,
+        "2787a5f95c36c36966410ef9684017e1bd33e3cc94f3d6d38afbc0b1c535fdaa"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-ref-core-fw/Core/Src/gpio.c",
+      "实际": [
+        2328,
+        "9ea6dc381a5b973ba24166e0cfd418c8ad41a2210b8048c4cae22f7f03dee378"
+      ],
+      "预期": [
+        2328,
+        "9ea6dc381a5b973ba24166e0cfd418c8ad41a2210b8048c4cae22f7f03dee378"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-35motor-fw/UserApp/protocols/interface_can.cpp",
+      "实际": [
+        20675,
+        "9e71e211d9f62c683096c1fbdd60d79435c5797b3d3bdf2825dd79fffc542f10"
+      ],
+      "预期": [
+        20675,
+        "9e71e211d9f62c683096c1fbdd60d79435c5797b3d3bdf2825dd79fffc542f10"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-35motor-fw/UserApp/main.cpp",
+      "实际": [
+        11600,
+        "f55c84a34c8d7fc2f32e83e2ea86fcb566195875908bdcc7a78f7c99b652b777"
+      ],
+      "预期": [
+        11600,
+        "f55c84a34c8d7fc2f32e83e2ea86fcb566195875908bdcc7a78f7c99b652b777"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-35motor-fw/UserApp/configurations.h",
+      "实际": [
+        2908,
+        "8613f3f726e9bae25436613fa34cff1316d3bc6452b16fe4fa3fa84d2b8c68db"
+      ],
+      "预期": [
+        2908,
+        "8613f3f726e9bae25436613fa34cff1316d3bc6452b16fe4fa3fa84d2b8c68db"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-35motor-fw/Ctrl/Motor/motor.h",
+      "实际": [
+        6725,
+        "9bd7b8d516820ec4dd7b2cebed53d4d5da91ddf71d08f3c4fa7b6d3e7928743d"
+      ],
+      "预期": [
+        6725,
+        "9bd7b8d516820ec4dd7b2cebed53d4d5da91ddf71d08f3c4fa7b6d3e7928743d"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-35motor-fw/Ctrl/Motor/motion_planner.h",
+      "实际": [
+        5337,
+        "61eee34f6e04d81b048e86ea7b04e7dad9c7ba259bf26eb6abac37997180d51f"
+      ],
+      "预期": [
+        5337,
+        "61eee34f6e04d81b048e86ea7b04e7dad9c7ba259bf26eb6abac37997180d51f"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-35motor-fw/Ctrl/Motor/motion_planner.cpp",
+      "实际": [
+        14872,
+        "b1c13626bec3dd90320e04afaf7e4eff32ebe19ccd3b5beb61ef1ddea985757e"
+      ],
+      "预期": [
+        14872,
+        "b1c13626bec3dd90320e04afaf7e4eff32ebe19ccd3b5beb61ef1ddea985757e"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-35motor-fw/Ctrl/Sensor/Encoder/mt6816_base.h",
+      "实际": [
+        1528,
+        "3f234e5f10d78b273d0aaa30c96454df12958b2e1a64f8f3574705ca10ccfb4e"
+      ],
+      "预期": [
+        1528,
+        "3f234e5f10d78b273d0aaa30c96454df12958b2e1a64f8f3574705ca10ccfb4e"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-35motor-fw/Port/mt6816_stm32.cpp",
+      "实际": [
+        388,
+        "237d02f3a5f3225fbb70d83500b260988135dcc8e4a81fd9c814b040203a193d"
+      ],
+      "预期": [
+        388,
+        "237d02f3a5f3225fbb70d83500b260988135dcc8e4a81fd9c814b040203a193d"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-42motor-fw/UserApp/protocols/interface_can.cpp",
+      "实际": [
+        17594,
+        "8a38946f61ff33c063c2eb4e1ac950ea4aad8b6b67ac438fc791ff2955ad94f0"
+      ],
+      "预期": [
+        17594,
+        "8a38946f61ff33c063c2eb4e1ac950ea4aad8b6b67ac438fc791ff2955ad94f0"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-42motor-fw/UserApp/main.cpp",
+      "实际": [
+        11306,
+        "9fab0acec6ea8b658195b66f1e256d8166051e93518b564a93694b9c05b28365"
+      ],
+      "预期": [
+        11306,
+        "9fab0acec6ea8b658195b66f1e256d8166051e93518b564a93694b9c05b28365"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-42motor-fw/UserApp/configurations.h",
+      "实际": [
+        3070,
+        "f9d78c052239def60a59a07d914d8e8560b31e4d03dd00e5561280b8f36a6c79"
+      ],
+      "预期": [
+        3070,
+        "f9d78c052239def60a59a07d914d8e8560b31e4d03dd00e5561280b8f36a6c79"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-42motor-fw/Ctrl/Motor/motor.h",
+      "实际": [
+        9369,
+        "7748a348a4a7ba57294bad4686061b72d054ab2ba24df4fca95874ef5d0d9be6"
+      ],
+      "预期": [
+        9369,
+        "7748a348a4a7ba57294bad4686061b72d054ab2ba24df4fca95874ef5d0d9be6"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-42motor-fw/Ctrl/Motor/motion_planner.h",
+      "实际": [
+        5431,
+        "d31784a85631ea972ae3a427f19f72ec6dfb83a6a6acd7807b22fadaa13a5b7d"
+      ],
+      "预期": [
+        5431,
+        "d31784a85631ea972ae3a427f19f72ec6dfb83a6a6acd7807b22fadaa13a5b7d"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-42motor-fw/Ctrl/Motor/motion_planner.cpp",
+      "实际": [
+        15007,
+        "47850f85d7bfe612525882ffd2286a4ee19a12c7073b0fe6cd354f3e2bc7523b"
+      ],
+      "预期": [
+        15007,
+        "47850f85d7bfe612525882ffd2286a4ee19a12c7073b0fe6cd354f3e2bc7523b"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-42motor-fw/Ctrl/Sensor/Encoder/mt6816_base.h",
+      "实际": [
+        1539,
+        "f96cec767654cc990ce72ae34804f99fcd47c883d34d4baf0d51af8c5a46a028"
+      ],
+      "预期": [
+        1539,
+        "f96cec767654cc990ce72ae34804f99fcd47c883d34d4baf0d51af8c5a46a028"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/dummy/dummy-42motor-fw/Port/mt6816_stm32.cpp",
+      "实际": [
+        858,
+        "2e8b1612963494a0c049ee63f6dfc67196c0fc6ae772e5cb41e604028517db34"
+      ],
+      "预期": [
+        858,
+        "2e8b1612963494a0c049ee63f6dfc67196c0fc6ae772e5cb41e604028517db34"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/LedRing/LedRing.PcbDoc",
+      "实际": [
+        2178560,
+        "3325c069a70448f5e2d8aa097999d5c417cd700668b6c8295e69656a05ce2061"
+      ],
+      "预期": [
+        2178560,
+        "3325c069a70448f5e2d8aa097999d5c417cd700668b6c8295e69656a05ce2061"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/LedRing/Main.SchDoc",
+      "实际": [
+        54272,
+        "688cb6cdc0a12317552ec470266eb780689718842ed02ef6152ccc2124c42320"
+      ],
+      "预期": [
+        54272,
+        "688cb6cdc0a12317552ec470266eb780689718842ed02ef6152ccc2124c42320"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor35/PCB源文件/Drive.SchDoc",
+      "实际": [
+        78336,
+        "f428f5b12507af7a71e74f9b3ed3da14374165492859468e6fa9149816d13246"
+      ],
+      "预期": [
+        78336,
+        "f428f5b12507af7a71e74f9b3ed3da14374165492859468e6fa9149816d13246"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor35/PCB源文件/Interface.SchDoc",
+      "实际": [
+        22016,
+        "6bd9039c49d7da3c06c4d676a05589547b7caf5e33278a84705eaf02cbfc7404"
+      ],
+      "预期": [
+        22016,
+        "6bd9039c49d7da3c06c4d676a05589547b7caf5e33278a84705eaf02cbfc7404"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor35/PCB源文件/MCU.SchDoc",
+      "实际": [
+        149504,
+        "3dd1e2e62c1deedd0677b941b80b3567df701dce8e8872371130e0b3226f80f5"
+      ],
+      "预期": [
+        149504,
+        "3dd1e2e62c1deedd0677b941b80b3567df701dce8e8872371130e0b3226f80f5"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor35/PCB源文件/Motor-35.PcbDoc",
+      "实际": [
+        4066304,
+        "1d79b1d4b3802d650076a54dee4b6a3022d0069c4402b7a6f0a242a931dc84d3"
+      ],
+      "预期": [
+        4066304,
+        "1d79b1d4b3802d650076a54dee4b6a3022d0069c4402b7a6f0a242a931dc84d3"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor35/PCB源文件/Port.SchDoc",
+      "实际": [
+        59904,
+        "1c5f5f6ac9e5e394807895715acdae936a6a44c7f9cb42f1f5d4052b193175a6"
+      ],
+      "预期": [
+        59904,
+        "1c5f5f6ac9e5e394807895715acdae936a6a44c7f9cb42f1f5d4052b193175a6"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor35/PCB源文件/Power.SchDoc",
+      "实际": [
+        108032,
+        "34728f36c7c9f7e3d7cbe184c28cc723693edea4aaf64d608ba7a27685a005dc"
+      ],
+      "预期": [
+        108032,
+        "34728f36c7c9f7e3d7cbe184c28cc723693edea4aaf64d608ba7a27685a005dc"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor42/PCB源文件/Drive.SchDoc",
+      "实际": [
+        78336,
+        "80ef9fd6a8eba6024a0cd69fc69568abeda7ff2ab2f9f54873b33677e571a8a1"
+      ],
+      "预期": [
+        78336,
+        "80ef9fd6a8eba6024a0cd69fc69568abeda7ff2ab2f9f54873b33677e571a8a1"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor42/PCB源文件/Interface.SchDoc",
+      "实际": [
+        34304,
+        "387262603bde227b912b8ebd71115e38889d578dd799a831736dcfa883275f80"
+      ],
+      "预期": [
+        34304,
+        "387262603bde227b912b8ebd71115e38889d578dd799a831736dcfa883275f80"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor42/PCB源文件/MCU.SchDoc",
+      "实际": [
+        149504,
+        "3dd1e2e62c1deedd0677b941b80b3567df701dce8e8872371130e0b3226f80f5"
+      ],
+      "预期": [
+        149504,
+        "3dd1e2e62c1deedd0677b941b80b3567df701dce8e8872371130e0b3226f80f5"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor42/PCB源文件/Motor-42.PcbDoc",
+      "实际": [
+        4126208,
+        "73c7f7acb90e258f875fff6e893949f1e36e5be6dc0d05638ceed9b67d0fc539"
+      ],
+      "预期": [
+        4126208,
+        "73c7f7acb90e258f875fff6e893949f1e36e5be6dc0d05638ceed9b67d0fc539"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor42/PCB源文件/Port.SchDoc",
+      "实际": [
+        59904,
+        "1c5f5f6ac9e5e394807895715acdae936a6a44c7f9cb42f1f5d4052b193175a6"
+      ],
+      "预期": [
+        59904,
+        "1c5f5f6ac9e5e394807895715acdae936a6a44c7f9cb42f1f5d4052b193175a6"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/motor42/PCB源文件/Power.SchDoc",
+      "实际": [
+        125952,
+        "ebbfc6896aacb5fdaab402b29fc0a4e00ae161ad9b9817311088fbeda3ff9174"
+      ],
+      "预期": [
+        125952,
+        "ebbfc6896aacb5fdaab402b29fc0a4e00ae161ad9b9817311088fbeda3ff9174"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/ref-controller/PCB源文件/REF-Base.PcbDoc",
+      "实际": [
+        5224960,
+        "6c38fe28d63dbf3f4201551c34e832b80107063ec27b3e7ff613d61183d59806"
+      ],
+      "预期": [
+        5224960,
+        "6c38fe28d63dbf3f4201551c34e832b80107063ec27b3e7ff613d61183d59806"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/1.Hardware/ref-controller/PCB源文件/REF-Controller.SchDoc",
+      "实际": [
+        507392,
+        "f407115deaa9d4d37f6c48a303eae0983a549e28ed0c9917a5801e425b8bfd0e"
+      ],
+      "预期": [
+        507392,
+        "f407115deaa9d4d37f6c48a303eae0983a549e28ed0c9917a5801e425b8bfd0e"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/out/35/35motor11230010/35motor11230010.bin",
+      "实际": [
+        72404,
+        "300d791b8cab3b07409a569637ea487f98edf53e6e02336deb0544ae9ff2876f"
+      ],
+      "预期": [
+        72404,
+        "300d791b8cab3b07409a569637ea487f98edf53e6e02336deb0544ae9ff2876f"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "硬件源码来源/out/42/42motor11230010/42motor11230010.bin",
+      "实际": [
+        71796,
+        "94498246bfbf541ba6523e5b3d01f8abb8bc6a280a7a073dc818f45c0bb05cfe"
+      ],
+      "预期": [
+        71796,
+        "94498246bfbf541ba6523e5b3d01f8abb8bc6a280a7a073dc818f45c0bb05cfe"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "单位换算节点顺序",
+      "实际": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6",
+        "手爪7"
+      ],
+      "预期": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6",
+        "手爪7"
+      ],
+      "通过": true
+    },
+    {
+      "项目": "J1速度等效配置",
+      "实际": 216.0,
+      "预期": 216.0,
+      "通过": true
+    },
+    {
+      "项目": "J1加速度等效配置",
+      "实际": 72.0,
+      "预期": 72.0,
+      "通过": true
+    },
+    {
+      "项目": "J2速度等效配置",
+      "实际": 216.0,
+      "预期": 216.0,
+      "通过": true
+    },
+    {
+      "项目": "J2加速度等效配置",
+      "实际": 71.999863,
+      "预期": 71.999863,
+      "通过": true
+    },
+    {
+      "项目": "J3速度等效配置",
+      "实际": 216.0,
+      "预期": 216.0,
+      "通过": true
+    },
+    {
+      "项目": "J3加速度等效配置",
+      "实际": 71.999863,
+      "预期": 71.999863,
+      "通过": true
+    },
+    {
+      "项目": "J4速度等效配置",
+      "实际": 216.0,
+      "预期": 216.0,
+      "通过": true
+    },
+    {
+      "项目": "J4加速度等效配置",
+      "实际": 143.999863,
+      "预期": 143.999863,
+      "通过": true
+    },
+    {
+      "项目": "J5速度等效配置",
+      "实际": 216.0,
+      "预期": 216.0,
+      "通过": true
+    },
+    {
+      "项目": "J5加速度等效配置",
+      "实际": 143.999863,
+      "预期": 143.999863,
+      "通过": true
+    },
+    {
+      "项目": "J6速度等效配置",
+      "实际": 360.0,
+      "预期": 360.0,
+      "通过": true
+    },
+    {
+      "项目": "J6加速度等效配置",
+      "实际": 120.0,
+      "预期": 120.0,
+      "通过": true
+    },
+    {
+      "项目": "手爪7速度等效配置",
+      "实际": 1350.0,
+      "预期": 1350.0,
+      "通过": true
+    },
+    {
+      "项目": "手爪7加速度等效配置",
+      "实际": 4500.0,
+      "预期": 4500.0,
+      "通过": true
+    },
+    {
+      "项目": "参数总表条数",
+      "实际": 80,
+      "预期": 80,
+      "通过": true
+    },
+    {
+      "项目": "最新需求条数",
+      "实际": 40,
+      "预期": 40,
+      "通过": true
+    },
+    {
+      "项目": "参数总表.csv工作簿逐单元格一致",
+      "实际": true,
+      "预期": true,
+      "通过": true
+    },
+    {
+      "项目": "七节点参数.csv工作簿逐单元格一致",
+      "实际": true,
+      "预期": true,
+      "通过": true
+    },
+    {
+      "项目": "最新需求状态.csv工作簿逐单元格一致",
+      "实际": true,
+      "预期": true,
       "通过": true
     },
     {

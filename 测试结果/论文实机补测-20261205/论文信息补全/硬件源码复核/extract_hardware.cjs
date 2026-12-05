@@ -35,9 +35,7 @@ for (const [name, relative] of boards) {
     fields: data.fields,
     components: data.footprints.map(item => ({
       ref: item.ref,
-      value: item.val,
       layer: item.layer,
-      fields: item.fields,
     })),
   });
 }

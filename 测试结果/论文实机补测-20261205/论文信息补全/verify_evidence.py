@@ -52,7 +52,7 @@ def digest(path):
 def verify_links():
     errors = []
     total = 0
-    docs = list(BUNDLE.glob("*.md")) + [
+    docs = list(BUNDLE.rglob("*.md")) + [
         DAY / "补测总报告.md", DAY / "最新需求状态.md",
         DAY / "ROS真实链路/阶段数据说明.md",
         ROOT / "编译指南.md", ROOT / "MD/06-整改任务列表.md",
@@ -70,6 +70,54 @@ def verify_links():
                 track(destination)
     check("本次文档本地链接失效数", errors, [])
     return total
+
+
+def verify_hardware():
+    folder = BUNDLE / "硬件源码复核"
+    boards = read_json(folder / "硬件BOM解析.json")
+    inventory = read_json(folder / "来源与数量核对.json")
+    check("硬件板卡数", len(boards), 3)
+    expected = {"主控板": [52, 98, 99], "35电机板": [31, 72, 74], "42电机板": [31, 79, 82]}
+    for board, summary in zip(boards, inventory["boards"]):
+        check(board["board"] + "来源哈希", digest(track(ROOT / board["source"])), board["sha256"])
+        rows = board["bom"]["both"]
+        check(board["board"] + "BOM行数器件及图形数",
+              [len(rows), sum(row[0] for row in rows), len(board["components"])], expected[board["board"]])
+        check(board["board"] + "位号数量一致", all(row[0] == len(row[3]) for row in rows), True)
+        included = {index for row in rows for ref, index in row[3]}
+        check(board["board"] + "位号与图形关联",
+              all(board["components"][index]["ref"] == ref for row in rows for ref, index in row[3]), True)
+        omitted = [{"index": index, **part} for index, part in enumerate(board["components"])
+                   if index not in included]
+        check(board["board"] + "BOM排除项", omitted, summary["outside_bom"])
+        parts = {ref: row[1] for row in rows for ref, index in row[3]}
+        reference, model = ("U12", "STM32F405RGT6") if board["board"] == "主控板" else ("U3", "STM32F103CBT6")
+        check(board["board"] + "设计MCU", parts[reference], model)
+    check("三板BOM导出行数", len(read_csv(folder / "三板器件明细.csv")), 114)
+    for item in inventory["sources"]:
+        path = track(ROOT / item["path"])
+        check("硬件源码来源/" + item["path"], [path.stat().st_size, digest(path)],
+              [item["bytes"], item["sha256"]])
+    units = read_csv(folder / "七节点单位换算.csv")
+    nodes = read_csv(DAY / "参数补全/七节点参数.csv")
+    check("单位换算节点顺序", [row["节点"] for row in units], [row["节点"] for row in nodes])
+    for row, node in zip(units, nodes):
+        ratio = float(node["源码减速比"])
+        check(row["节点"] + "速度等效配置", float(row["输出等效速度_度每秒"]),
+              round(float(node["配置SPEED"]) * 360 / ratio, 6))
+        check(row["节点"] + "加速度等效配置", float(row["输出等效加速度_度每秒平方"]),
+              round(float(node["配置ACC"]) * 360 / ratio, 6))
+    check("参数总表条数", len(read_csv(DAY / "参数补全/参数总表.csv")), 80)
+    check("最新需求条数", len(read_csv(DAY / "参数补全/最新需求状态.csv")), 40)
+    from openpyxl import load_workbook
+    workbook = load_workbook(track(DAY / "参数补全/参数补全数据.xlsx"), read_only=True)
+    for index, name in [(0, "参数总表.csv"), (1, "七节点参数.csv"), (3, "最新需求状态.csv")]:
+        with track(DAY / "参数补全" / name).open(encoding="utf-8-sig", newline="") as stream:
+            expected_rows = list(csv.reader(stream))
+        actual = [["" if value is None else str(value) for value in row]
+                  for row in workbook.worksheets[index].iter_rows(values_only=True)]
+        check(name + "工作簿逐单元格一致", actual == expected_rows, True)
+    workbook.close()
 
 
 def verify_measurements():
@@ -157,6 +205,7 @@ def verify_archive(path, expected_sha, database_suffix, expected_counts):
 
 def main():
     link_count = verify_links()
+    verify_hardware()
     measurements = verify_measurements()
     errors = verify_formal_trials()
     check("新版GUI录入校验错误事件数", len(errors), 3)
@@ -219,8 +268,8 @@ def main():
               "检查": CHECKS}
     (BUNDLE / "核验结果.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    sources = SOURCES | {path for path in BUNDLE.iterdir() if path.is_file()
-                         and path.name != "文件校验清单.json"}
+    sources = SOURCES | {path for path in BUNDLE.rglob("*") if path.is_file()
+                         and path.name != "文件校验清单.json" and "__pycache__" not in path.parts}
     manifest = [{"路径": str(path.relative_to(ROOT)).replace("\\", "/"),
                  "字节数": path.stat().st_size, "sha256": digest(path)}
                 for path in sorted(sources)]
