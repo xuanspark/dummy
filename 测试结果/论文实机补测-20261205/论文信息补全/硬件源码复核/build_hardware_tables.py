@@ -49,13 +49,20 @@ def main():
     unit_rows = []
     for row in nodes:
         ratio = float(row["源码减速比"])
+        physical_ratio = float(row["实物名义减速比"]) if row["实物名义减速比"] else None
         unit_rows.append([row["节点"], row["源码减速比"], row["配置SPEED"], "电机转/秒",
                           f'{float(row["配置SPEED"]) * 360 / ratio:.6f}',
                           row["配置ACC"], "电机转/秒²",
                           f'{float(row["配置ACC"]) * 360 / ratio:.6f}',
-                          row["配置CURRENT_A"], "配置换算值；不是实测最大速度或加速度"])
-    write_csv("七节点单位换算.csv", ["节点", "源码减速比", "配置SPEED", "SPEED单位", "输出等效速度_度每秒",
-                                    "配置ACC", "ACC单位", "输出等效加速度_度每秒平方", "配置CURRENT_A", "性质"], unit_rows)
+                          row["配置CURRENT_A"], "配置换算；不是实测最大能力；手爪仅为软件角度坐标",
+                          row["实物减速机"], row["实物名义减速比"],
+                          f'{float(row["配置SPEED"]) * 360 / physical_ratio:.6f}' if physical_ratio else "",
+                          f'{float(row["配置ACC"]) * 360 / physical_ratio:.6f}' if physical_ratio else "",
+                          row["差异说明"]])
+    write_csv("七节点单位换算.csv", ["节点", "源码减速比", "配置SPEED", "SPEED单位", "源码等效速度_度每秒",
+                                    "配置ACC", "ACC单位", "源码等效加速度_度每秒平方", "配置CURRENT_A", "性质",
+                                    "实物减速机", "实物名义减速比", "实物比换算速度_度每秒",
+                                    "实物比换算加速度_度每秒平方", "差异说明"], unit_rows)
 
     sources = [source_record(board["source"], "硬件BOM源文件") for board in boards]
     source_paths = [

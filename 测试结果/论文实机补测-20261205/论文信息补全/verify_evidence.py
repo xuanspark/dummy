@@ -105,11 +105,29 @@ def verify_hardware():
     check("单位换算节点顺序", [row["节点"] for row in units], [row["节点"] for row in nodes])
     for row, node in zip(units, nodes):
         ratio = float(node["源码减速比"])
-        check(row["节点"] + "速度等效配置", float(row["输出等效速度_度每秒"]),
+        check(row["节点"] + "速度等效配置", float(row["源码等效速度_度每秒"]),
               round(float(node["配置SPEED"]) * 360 / ratio, 6))
-        check(row["节点"] + "加速度等效配置", float(row["输出等效加速度_度每秒平方"]),
+        check(row["节点"] + "加速度等效配置", float(row["源码等效加速度_度每秒平方"]),
               round(float(node["配置ACC"]) * 360 / ratio, 6))
-    check("参数总表条数", len(read_csv(DAY / "参数补全/参数总表.csv")), 80)
+        if node["实物名义减速比"]:
+            physical_ratio = float(node["实物名义减速比"])
+            check(row["节点"] + "实物比速度配置换算", float(row["实物比换算速度_度每秒"]),
+                  round(float(node["配置SPEED"]) * 360 / physical_ratio, 6))
+            check(row["节点"] + "实物比加速度配置换算", float(row["实物比换算加速度_度每秒平方"]),
+                  round(float(node["配置ACC"]) * 360 / physical_ratio, 6))
+        else:
+            check("无减速机手爪不推定机械输出比", [row["实物比换算速度_度每秒"],
+                  row["实物比换算加速度_度每秒平方"]], ["", ""])
+    physical = read_csv(BUNDLE / "传动与夹爪补充/实物传动参数.csv")
+    check("七节点实物传动记录数", len(physical), 7)
+    check("主表实物型号一致", [row["实物减速机"] for row in nodes], [row["减速机型号"] for row in physical])
+    check("主表实物比一致", [row["实物名义减速比"] for row in nodes], [row["实物名义减速比"] for row in physical])
+    gripper = read_json(BUNDLE / "传动与夹爪补充/夹爪资料来源.json")
+    for item in gripper["sources"]:
+        path = track(ROOT / item["path"])
+        check("夹爪资料原件/" + item["path"], [path.stat().st_size, digest(path)],
+              [item["bytes"], item["sha256"]])
+    check("参数总表条数", len(read_csv(DAY / "参数补全/参数总表.csv")), 86)
     check("最新需求条数", len(read_csv(DAY / "参数补全/最新需求状态.csv")), 40)
     from openpyxl import load_workbook
     workbook = load_workbook(track(DAY / "参数补全/参数补全数据.xlsx"), read_only=True)
