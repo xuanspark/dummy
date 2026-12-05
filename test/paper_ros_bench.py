@@ -9,7 +9,7 @@ import urllib.error
 import urllib.request
 
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 HOME = [0.0, 0.0, 90.0, 0.0, 0.0, 0.0]
 REST = [0.0, -75.0, 180.0, 0.0, 0.0, 0.0]
 TERMINAL = {"succeeded", "failed", "stopped", "canceled", "interrupted"}
@@ -84,8 +84,8 @@ class Bench:
             "dwell_ms": dwell_ms,
         }
 
-    def submit(self, name, points, loops=1):
-        self.ready(enabled=True)
+    def submit(self, name, points, loops=1, require_enabled=True):
+        self.ready(enabled=require_enabled)
         program = self.call("POST", "/api/programs", {
             "name": f"论文ROS实机-{name}-{time.time_ns()}",
             "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
@@ -163,6 +163,19 @@ class Bench:
                 raise RuntimeError("HOME位置未核验通过")
         elif args.scenario in {"single", "multi", "pause", "stop", "cancel"}:
             self.run_program_case(args.scenario)
+        elif args.scenario == "disabled_reject":
+            state = self.ready()
+            if state.get("enabled"):
+                raise RuntimeError("失能拒绝测试要求设备已失能")
+            before = self.call("GET", "/api/device/logs")
+            task_id = self.submit("失能保护拒绝", [self.point()], require_enabled=False)
+            result = self.wait_task(task_id)
+            after = self.call("GET", f"/api/device/logs?after={before['cursor']}")
+            movements = [row for row in after["entries"] if row["direction"] == "tx" and row["text"].split(" ", 1)[-1].startswith("&")]
+            passed = result["state"] == "failed" and result["progress"].get("completed_points", 0) == 0 and not movements
+            self.event("disabled_goal_rejected", task_id=task_id, passed=passed, result=result, motion_tx_count=len(movements))
+            if not passed:
+                raise RuntimeError("失能状态未按预期拒绝运动")
         elif args.scenario == "readonly":
             self.ready()
             for command in ("#STATUS", "#GETJPOS", "#ONLINE", "#GETLIMIT", "#GETPID", "#GETSPEED", "#GETCMDMODE"):
@@ -195,7 +208,7 @@ def main():
     parser = argparse.ArgumentParser(description="真实ROS链路补测")
     parser.add_argument("--base", default="http://192.168.2.5:8017")
     parser.add_argument("--folder", required=True)
-    parser.add_argument("--scenario", choices=("connect", "prepare", "single", "multi", "pause", "stop", "cancel", "readonly", "cleanup", "status", "disconnect"), required=True)
+    parser.add_argument("--scenario", choices=("connect", "prepare", "single", "multi", "pause", "stop", "cancel", "readonly", "cleanup", "status", "disconnect", "disabled_reject"), required=True)
     parser.add_argument("--pty")
     args = parser.parse_args()
     bench = Bench(args.base, args.folder)
@@ -203,7 +216,7 @@ def main():
         bench.run(args)
     except BaseException as error:
         bench.event("scenario_failed", scenario=args.scenario, error=str(error), passed=False)
-        if args.scenario not in {"connect", "readonly", "status", "disconnect"}:
+        if args.scenario not in {"connect", "readonly", "status", "disconnect", "disabled_reject"}:
             try:
                 bench.event("failure_stop_requested", result=bench.command("!STOP"))
             except Exception as stop_error:
