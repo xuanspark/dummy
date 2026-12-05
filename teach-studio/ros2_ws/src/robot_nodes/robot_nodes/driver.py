@@ -127,6 +127,8 @@ class DriverNode(Node):
         stamp = self.get_clock().now().to_msg()
         state = self.robot.snapshot()
         fields = {key: state[key] for key in ("simulation", "connected", "enabled", "homed", "teaching", "active", "joints_deg")}
+        # 串口未连接时的默认角度也必须满足ROS浮点数组的严格类型要求。
+        fields["joints_deg"] = [float(value) for value in state["joints_deg"]]
         fields["hand_percent"] = float(state.get("hand_percent") or 0)
         self.status_pub.publish(RobotStatus(stamp=stamp, **fields, device_json=json.dumps(state, ensure_ascii=False)))
         self.joint_pub.publish(JointState(
@@ -139,7 +141,7 @@ class DriverNode(Node):
                 if self.goal_handle.is_cancel_requested and not self.control.terminal:
                     self.control.command("cancel")
                 else:
-                    self.goal_handle.publish_feedback(ExecuteStep.Feedback(joints_deg=state["joints_deg"]))
+                    self.goal_handle.publish_feedback(ExecuteStep.Feedback(joints_deg=fields["joints_deg"]))
 
     def get_limits(self, request, response):
         response.lower_deg = [float(value[0]) for value in JOINT_LIMITS]
