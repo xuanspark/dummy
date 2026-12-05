@@ -251,12 +251,115 @@ def verify_archive(path, expected_sha, database_suffix, expected_counts):
     return len(manifest["files"])
 
 
+def verify_supplement():
+    folder = DAY / "USB逐笔复测-1654"
+    summary = read_json(folder / "采集摘要.json")
+    rows = read_jsonl(folder / "transactions.jsonl")
+    wire = read_jsonl(folder / "wire.jsonl")
+    check("本轮USB事务总数", len(rows), 126)
+    check("本轮USB复测完成与通过", [summary["completed"], summary["passed"]], [True, True])
+    check("USB新复测不替换历史证据", summary["historical_evidence_replaced"], False)
+    for name, expected_hash in summary["sha256"].items():
+        check("USB原件哈希/" + name, digest(track(folder / name)), expected_hash)
+    packets = []
+    invalid_blocks = []
+    for index, event in enumerate(wire):
+        payload = bytes.fromhex(event["hex"])
+        if len(payload) != event["bytes"]:
+            invalid_blocks.append(index)
+        if event["direction"] == "TX":
+            packets.append({"tx": payload, "rx": bytearray()})
+        elif event["direction"] == "RX" and packets:
+            packets[-1]["rx"].extend(payload)
+    check("USB原始块字节数不一致索引", invalid_blocks, [])
+    check("USB原始发送数", len(packets), len(rows))
+    for index, (packet, row) in enumerate(zip(packets, rows)):
+        check("USB逐笔发送对应/" + str(index), packet["tx"].hex(),
+              f"T:{row['request']} {row['command']}\n".encode("ascii").hex())
+        prefix = f"R:{row['request']} ".encode("ascii")
+        lines = [line for line in bytes(packet["rx"]).splitlines(keepends=True) if line.startswith(prefix)]
+        expected_lines = [(line + "\r\n").encode("ascii") for line in row["lines"]]
+        actual_lines = [line[len(prefix):] for line in lines]
+        check("USB逐笔响应对应/" + str(index), [line.hex() for line in actual_lines],
+              [line.hex() for line in expected_lines])
+        check("USB逐笔终行字节数/" + str(index), len(lines[-1]) if lines else None, row["response_bytes"])
+    for length in (63, 64, 65):
+        selected = [row for row in rows if row["group"] == f"length_{length}"]
+        check(f"USB{length}字节逐笔数", len(selected), 30)
+        check(f"USB{length}字节实际长度", [row["response_bytes"] for row in selected], [length] * 30)
+    for group in ("length_63", "length_64", "length_65", "status_control"):
+        selected = [row for row in rows if row["group"] == group]
+        delays = [row["latency_ms"] for row in selected]
+        actual = [len(selected), sum(row["success"] for row in selected),
+                  round(sum(delays) / len(delays), 4), max(delays)]
+        recorded = summary["groups"][group]
+        check("USB分组统计/" + group, actual,
+              [recorded["attempts"], recorded["passed"], recorded["mean_ms"], recorded["max_ms"]])
+    audit_folder = BUNDLE / "固件与历史零偏核对"
+    audit = read_json(audit_folder / "核对结果.json")
+    for item in audit["固件"]:
+        board = item["板型"]
+        binary, elf, derived = [track(audit_folder / name) for name in (
+            board + ".bin", board + ".elf", board + "_from_elf.bin")]
+        check(board + "归档固件字节数", binary.stat().st_size, item["BIN字节数"])
+        check(board + "归档固件SHA", [digest(binary), digest(elf), digest(derived)],
+              [item["BIN_SHA256"], item["ELF_SHA256"], item["ELF导出BIN_SHA256"]])
+        check(board + "ELF导出BIN逐字节一致", binary.read_bytes() == derived.read_bytes(), True)
+    for item in audit["历史零偏"]:
+        node = item["节点"]
+        original = track(ROOT / item["来源"])
+        archived = track(audit_folder / f"{node}_memory_20261122.log")
+        check(node + "历史GDB原件哈希", [digest(original), digest(archived)], [item["SHA256"]] * 2)
+        check(node + "历史零偏不倒填日期", [item["读取日期"], item["当日重新读取"]], ["2026-11-22", "否"])
+
+
+def verify_append():
+    folder = BUNDLE / "新版追加正式数据"
+    summary = read_json(folder / "追加统计.json")
+    trials = read_csv(folder / "追加正式试次.csv")
+    feedback = read_csv(folder / "追加七通道反馈.csv")
+    original = read_jsonl(DAY / summary["session_id"] / "trials.jsonl")
+    states = {str(row["trial"]["id"]): row["trial"]["state"] for row in original
+              if row["event"] in {"start", "result", "cancelled"}}
+    check("追加试次来源编号", sorted(row["trial_id"] for row in trials), sorted(states))
+    for item in summary["原件与工具"]:
+        check("追加原件与工具哈希/" + item["路径"], digest(track(ROOT / item["路径"])), item["SHA256"])
+    for trial in trials:
+        identifier = trial["trial_id"]
+        steps = [step for step in feedback if step["trial_id"] == identifier]
+        check("追加试次原始状态/" + identifier, trial["状态"], states[identifier])
+        check("追加试次反馈计数/" + identifier, len(steps), int(trial["有效反馈数"]))
+        if trial["回放核验通过"] == "True":
+            check("追加成功必须原件成功/" + identifier, trial["状态"], "succeeded")
+            check("追加成功必须六条完整反馈/" + identifier,
+                  [(int(step["轮次"]), int(step["点号"])) for step in steps],
+                  [(loop, index) for loop in (1, 2) for index in (1, 2, 3)])
+        if trial["状态"] == "failed":
+            check("追加失败不计成功/" + identifier, trial["回放核验通过"], "False")
+        for index, step in enumerate(steps):
+            errors = [abs(float(step[f"J{axis}目标_度"]) - float(step[f"J{axis}反馈_度"])) for axis in range(1, 8)]
+            check("追加七通道误差复算/" + identifier + "/" + str(index),
+                  [round(max(errors[:6]), 6), round(errors[6], 6)],
+                  [float(step["关节最大回读误差_度"]), float(step["手爪误差_度"])])
+            check("追加反馈手爪标定端不缺失/" + identifier + "/" + str(index),
+                  bool(step["闭合标定端_度"] and step["张开标定端_度"]), True)
+    check("追加逐点反馈总数", len(feedback), summary["逐点反馈数"])
+    for mode in ("GUI", "TEACH"):
+        selected = [row for row in trials if row["模式"] == mode and row["正式组"] == "True"]
+        passed = [row for row in selected if row["回放核验通过"] == "True"]
+        check("追加模式数量/" + mode,
+              [len(selected), len(passed), sum(bool(row["评价"].strip()) for row in passed)],
+              [summary["统计"][mode][name] for name in ("正式尝试", "成功", "已评价成功")])
+
+
 def main():
     link_count = verify_links()
     verify_hardware()
     measurements = verify_measurements()
     errors = verify_formal_trials()
     check("新版GUI录入校验错误事件数", len(errors), 3)
+    verify_supplement()
+    verify_append()
     for name, expected in [("命令节点边界.csv", 12), ("整改验收对应表.csv", 14)]:
         check(name + "条数", len(read_csv(BUNDLE / name)), expected)
     check("七节点参数数", len(read_csv(DAY / "参数补全/七节点参数.csv")), 7)
