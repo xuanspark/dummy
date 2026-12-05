@@ -1,0 +1,235 @@
+"""只读复核归档证据，输出本目录的核验结果与文件校验清单。"""
+
+from collections import Counter, defaultdict
+import csv
+from datetime import datetime, timezone, timedelta
+import hashlib
+import json
+from pathlib import Path
+import re
+import sqlite3
+import tarfile
+
+
+BUNDLE = Path(__file__).resolve().parent
+DAY = BUNDLE.parent
+ROOT = BUNDLE.parents[2]
+RESULTS = ROOT / "测试结果"
+CHECKS = []
+SOURCES = set()
+
+
+def check(name, actual, expected):
+    CHECKS.append({"项目": name, "实际": actual, "预期": expected,
+                   "通过": actual == expected})
+
+
+def track(path):
+    path = path.resolve()
+    SOURCES.add(path)
+    return path
+
+
+def read_json(path):
+    return json.loads(track(path).read_text(encoding="utf-8-sig"))
+
+
+def read_csv(path):
+    with track(path).open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    return rows
+
+
+def read_jsonl(path):
+    return [json.loads(line) for line in track(path).read_text(
+        encoding="utf-8-sig").splitlines() if line.strip()]
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_links():
+    errors = []
+    total = 0
+    docs = list(BUNDLE.glob("*.md")) + [
+        DAY / "补测总报告.md", DAY / "最新需求状态.md",
+        DAY / "ROS真实链路/阶段数据说明.md",
+        ROOT / "编译指南.md", ROOT / "MD/06-整改任务列表.md",
+        ROOT / "MD/07-状态机与命令仲裁.md",
+    ]
+    for doc in docs:
+        for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8-sig")):
+            if "://" in target or target.startswith("#"):
+                continue
+            total += 1
+            destination = (doc.parent / target.split("#")[0]).resolve()
+            if not destination.exists():
+                errors.append({"文档": str(doc.relative_to(ROOT)), "链接": target})
+            elif destination.is_file():
+                track(destination)
+    check("本次文档本地链接失效数", errors, [])
+    return total
+
+
+def verify_measurements():
+    rows = read_csv(DAY / "实测数据的参数/原始读数明细.csv")
+    check("外部测量读数数", len(rows), 103)
+    check("静态读数数", sum(row["项目编号"].startswith("S") for row in rows), 25)
+    grouped = defaultdict(list)
+    for row in rows:
+        grouped[row["项目编号"]].append(row)
+    summary = read_csv(DAY / "实测数据的参数/七项结果汇总.csv")
+    values = {}
+    for row in summary:
+        key = row["项目编号"]
+        samples = grouped[key]
+        check(f"{key}读数数", len(samples), int(row["原始读数数量"]))
+        numbers = [float(item["原始偏差"]) for item in samples]
+        if key in {"D2", "D3"}:
+            repeats = defaultdict(list)
+            for item in samples:
+                repeats[item["目标或重复编号"]].append(float(item["原始偏差"]))
+            value = max(max(items) - min(items) for items in repeats.values())
+        else:
+            value = max(abs(number) for number in numbers)
+        values[key] = value
+        check(f"{key}给定算法复算", value, float(row["计算值"]))
+    return values
+
+
+def verify_formal_trials():
+    folder = RESULTS / "论文补测-20261126/双模态现场补测-20261126-1530"
+    trials = read_csv(folder / "正式试次.csv")
+    feedback = read_csv(folder / "七通道逐点反馈.csv")
+    check("新版人工成功试次数", len(trials), 4)
+    check("新版人工模式计数", dict(Counter(row["mode"] for row in trials)),
+          {"GUI": 2, "TEACH": 2})
+    check("新版人工反馈数", len(feedback), 24)
+    for trial in trials:
+        selected = [row for row in feedback if row["trial_id"] == trial["trial_id"]]
+        check(f"试次{trial['trial_id']}反馈数", len(selected), 6)
+        check(f"试次{trial['trial_id']}终态", trial["state"], "succeeded")
+        coverage = {(int(row["round"]), int(row["point"])) for row in selected}
+        check(f"试次{trial['trial_id']}点轮覆盖数", len(coverage), 6)
+        joint_error = hand_error = 0.0
+        for row in selected:
+            target, actual = json.loads(row["target_deg"]), json.loads(row["actual_deg"])
+            check(f"七通道{trial['trial_id']}/{row['round']}/{row['point']}",
+                  [len(target), len(actual)], [7, 7])
+            joint_error = max(joint_error, *(abs(a-b) for a, b in zip(target[:6], actual[:6])))
+            hand_error = max(hand_error, abs(target[6] - actual[6]))
+        check(f"试次{trial['trial_id']}六轴误差", round(joint_error, 6),
+              round(float(trial["max_joint_readback_error_deg"]), 6))
+        check(f"试次{trial['trial_id']}手爪误差", round(hand_error, 6),
+              round(float(trial["max_hand_error_deg"]), 6))
+    events = read_jsonl(folder / "trials.jsonl")
+    return [{"时间": row["timestamp"], "试次": row["trial"]["id"],
+             "错误": row["error"]} for row in events if row.get("event") == "error"]
+
+
+def verify_archive(path, expected_sha, database_suffix, expected_counts):
+    track(path)
+    check(path.name + "压缩包校验", digest(path), expected_sha)
+    with tarfile.open(path) as archive:
+        manifest_name = next(name for name in archive.getnames()
+                             if name.endswith("/snapshot_manifest.json"))
+        prefix = manifest_name.rsplit("/", 1)[0]
+        manifest = json.load(archive.extractfile(manifest_name))
+        for item in manifest["files"]:
+            data = archive.extractfile(prefix + "/" + item["path"]).read()
+            check(path.name + "/" + item["path"],
+                  hashlib.sha256(data).hexdigest(), item["sha256"])
+        database_name = prefix + "/" + database_suffix
+        data = archive.extractfile(database_name).read()
+        with sqlite3.connect(":memory:") as database:
+            # 一致备份仍带WAL模式头；只将内存副本切为普通日志模式以支持反序列化。
+            memory_data = bytearray(data)
+            memory_data[18:20] = b"\x01\x01"
+            database.deserialize(bytes(memory_data))
+            check(path.name + "备份完整性", database.execute(
+                "PRAGMA integrity_check").fetchone()[0], "ok")
+            counts = {name: database.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0]
+                      for name in expected_counts}
+            check(path.name + "备份表计数", counts, expected_counts)
+    return len(manifest["files"])
+
+
+def main():
+    link_count = verify_links()
+    measurements = verify_measurements()
+    errors = verify_formal_trials()
+    check("新版GUI录入校验错误事件数", len(errors), 3)
+    for name, expected in [("命令节点边界.csv", 12), ("整改验收对应表.csv", 14)]:
+        check(name + "条数", len(read_csv(BUNDLE / name)), expected)
+    check("七节点参数数", len(read_csv(DAY / "参数补全/七节点参数.csv")), 7)
+
+    continuous = read_json(DAY / "连续运行正式数据/连续运行统计.json")
+    check("连续运行循环数", len(read_csv(DAY / "连续运行正式数据/逐循环记录.csv")), 568)
+    check("连续运行运动反馈数", len(read_csv(DAY / "连续运行正式数据/逐点关节回读.csv")), 1704)
+    transactions = read_jsonl(DAY / "连续运行-1153/transactions.jsonl")
+    running = [row for row in transactions if str(row.get("group", "")).startswith("C04_cycle_")]
+    check("连续运行会话事务数（含准备收尾）", len(transactions), continuous["transaction_count"])
+    check("连续运行窗口事务数", len(running), 8520)
+    check("连续运行窗口失败数", sum(not row.get("success") for row in running), 0)
+    check("连续运行会话失败数", sum(not row.get("success") for row in transactions), 0)
+    for item in read_json(DAY / "连续运行正式数据/原始证据校验.json"):
+        path = track(ROOT / item["path"])
+        check("连续运行原件/" + path.name, digest(path), item["sha256"])
+
+    cancel_folder = DAY / "示教取消实测"
+    cancel = read_json(cancel_folder / "取消核验.json")
+    check("取消保存与执行计数", [cancel["point_records"], cancel["retained_points"],
+                               cancel["execute_point_records"]], [1, 1, 0])
+    for line in track(cancel_folder / "原始文件校验.sha256").read_text(encoding="utf-8-sig").splitlines():
+        if not line.strip():
+            continue
+        expected, relative = line.split(maxsplit=1)
+        path = track(cancel_folder / relative.strip())
+        check("取消原件/" + relative, digest(path), expected)
+
+    grasp = RESULTS / "论文实机补测-20261204/三十轮抓取实测"
+    grasp_summary = read_json(grasp / "统计摘要.json")
+    check("完整抓取轮数", grasp_summary["completed_cycles"], 30)
+    check("抓取阶段反馈数", len(read_csv(grasp / "逐阶段七通道反馈.csv")), 240)
+    check("抓取超时尝试", grasp_summary["continuation_failed_attempts"], 1)
+
+    tasks = read_csv(DAY / "ROS正式数据/任务汇总.csv")
+    feedback = read_csv(DAY / "ROS正式数据/逐点七通道反馈.csv")
+    check("ROS任务数", len(tasks), 7)
+    check("ROS驱动反馈数", len(feedback), 17)
+    check("ROS手爪动作反馈数", sum(row["hand_action"] != "none" for row in feedback), 12)
+    archive_counts = []
+    archive_counts.append(verify_archive(
+        DAY / "ROS真实链路/运动阶段快照.tar.gz",
+        "2325bba910a08f1f69282bd83ffc7fcdbd5e43d94e264c88ab5479b9e1b553fc",
+        "motion_backup_1314/teach.db",
+        {"programs": 6, "points": 11, "settings": 0, "tasks": 7, "task_events": 51}))
+    archive_counts.append(verify_archive(
+        DAY / "ROS真实链路/只读阶段快照.tar.gz",
+        "72b0b36b9c7dd57b4c630e9bc6352fca70df79bdd132bd08049e2969777f761d",
+        "readonly_archive_1301/teach.db",
+        {"programs": 1, "points": 1, "settings": 0, "tasks": 1, "task_events": 3}))
+
+    report = {"核验时间": datetime.now(timezone(timedelta(hours=8))).isoformat(),
+              "范围": "只读文件复核；未连接设备；未修改活动数据库或原始采集件",
+              "本地链接数": link_count, "快照逐文件核对数": archive_counts,
+              "测量复算": measurements, "GUI原始错误": errors,
+              "检查数": len(CHECKS), "失败数": sum(not item["通过"] for item in CHECKS),
+              "检查": CHECKS}
+    (BUNDLE / "核验结果.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    sources = SOURCES | {path for path in BUNDLE.iterdir() if path.is_file()
+                         and path.name != "文件校验清单.json"}
+    manifest = [{"路径": str(path.relative_to(ROOT)).replace("\\", "/"),
+                 "字节数": path.stat().st_size, "sha256": digest(path)}
+                for path in sorted(sources)]
+    (BUNDLE / "文件校验清单.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({key: report[key] for key in ["检查数", "失败数", "本地链接数", "快照逐文件核对数"]}, ensure_ascii=False))
+    for item in CHECKS:
+        if not item["通过"]:
+            print(json.dumps(item, ensure_ascii=False))
+    raise SystemExit(1 if report["失败数"] else 0)
+
+
+if __name__ == "__main__":
+    main()
