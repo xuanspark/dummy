@@ -116,20 +116,40 @@ def verify_hardware():
             check(row["节点"] + "实物比加速度配置换算", float(row["实物比换算加速度_度每秒平方"]),
                   round(float(node["配置ACC"]) * 360 / physical_ratio, 6))
         else:
-            check("无减速机手爪不推定机械输出比", [row["实物比换算速度_度每秒"],
+            check(row["节点"] + "未确认参考比时不推定机械输出", [row["实物比换算速度_度每秒"],
                   row["实物比换算加速度_度每秒平方"]], ["", ""])
     physical = read_csv(BUNDLE / "传动与夹爪补充/实物传动参数.csv")
     check("七节点实物传动记录数", len(physical), 7)
-    check("最终逐轴实物型号", [row["减速机型号"] for row in physical],
-          ["mini11-50"] * 4 + ["mini8-30"] * 2 + ["无独立减速机"])
-    check("最终逐轴实物名义比", [row["实物名义减速比"] for row in physical],
-          ["50"] * 4 + ["30"] * 2 + [""])
-    check("最终六轴减速机总数", sum(bool(row["实物名义减速比"]) for row in physical), 6)
-    check("J6减速机输出端连接夹爪", physical[5]["连接方式"], "减速机输出端连接夹爪")
-    check("源码与实物名义比差异轴", [row["节点"] for row in physical
-          if row["实物名义减速比"] and row["现有源码系数"] != row["实物名义减速比"]], ["J5"])
+    check("当前参考型号", [row["减速机型号"] for row in physical],
+          ["mini11-50"] * 4 + ["mini8-50", "未标注独立减速机", "无独立减速机"])
+    check("当前参考名义比", [row["实物名义减速比"] for row in physical],
+          ["50"] * 5 + ["", ""])
+    check("参考命名谐波减速机总数", sum(bool(row["实物名义减速比"]) for row in physical), 5)
+    check("J6不再采用原口述减速机", physical[5]["连接方式"], "35电机末端组件")
+    check("已明确参考比与当前源码差异轴", [row["节点"] for row in physical
+          if row["实物名义减速比"] and row["现有源码系数"] != row["实物名义减速比"]], [])
     check("主表实物型号一致", [row["实物减速机"] for row in nodes], [row["减速机型号"] for row in physical])
     check("主表实物比一致", [row["实物名义减速比"] for row in nodes], [row["实物名义减速比"] for row in physical])
+    audit = read_json(BUNDLE / "整理版本来源核对.json")
+    check("整理版来源文件数量", len(audit["sources"]), 16)
+    for item in audit["sources"]:
+        path = track(ROOT / item["path"])
+        check("整理版来源/" + item["path"], [path.stat().st_size, digest(path)],
+              [item["bytes"], item["sha256"]])
+    check("两份V2模型产品与装配关系数",
+          [[model["product_count"], model["assembly_edge_count"]] for model in audit["models"]],
+          [[71, 197], [72, 198]])
+    for model in audit["models"]:
+        counts = model["named_part_instances"]
+        check(model["path"] + "参考命名减速机数量",
+              [counts["普赢 减速机 minif-11-50"], counts["普赢min8-50 谐波减速器"]], [4, 1])
+        paths = [item["assembly_path"] for item in model["selected_instances"]
+                 if item["name"] == "普赢min8-50 谐波减速器"]
+        check(model["path"] + "mini8-50位于J5", len(paths) == 1 and "J5" in paths[0], True)
+    check("整理包旧固件系数分列", [axis["ratio"] for axis in audit["firmware"][0]["axes"]],
+          [30, 30, 30, 24, 30, 50])
+    check("当前工程系数保持不变", [axis["ratio"] for axis in audit["firmware"][1]["axes"]],
+          [50, 50, 50, 50, 50, 30])
     gripper = read_json(BUNDLE / "传动与夹爪补充/夹爪资料来源.json")
     for item in gripper["sources"]:
         path = track(ROOT / item["path"])
