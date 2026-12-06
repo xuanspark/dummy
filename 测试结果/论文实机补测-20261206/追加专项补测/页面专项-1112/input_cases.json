@@ -1,0 +1,325 @@
+{
+  "case": "invalid_input_real_gateway",
+  "rows": [
+    {
+      "at": "2026-12-06T03:15:21.170Z",
+      "command": "!HD_POS 101",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 0～100 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.189Z",
+      "command": "!HD_POS -1",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 0～100 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.209Z",
+      "command": "!HD_POS NaN",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 0～100 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.228Z",
+      "command": "!HD_POS Infinity",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 0～100 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.248Z",
+      "command": "!HD_POS",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "此命令需要一个参数"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.271Z",
+      "command": "!HD_I abc",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "请输入有效数字"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.291Z",
+      "command": "#SETLIMIT 0 SPEED 1",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 1～7 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.312Z",
+      "command": "#SETLIMIT 8 SPEED 1",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 1～7 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.332Z",
+      "command": "#CMDMODE 5",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 1～4 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.355Z",
+      "command": "#SETLIMIT 1 SPEED 31",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 0～30 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.375Z",
+      "command": "#SETLIMIT 1 CURRENT -1",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "数值必须在 0.001～3.3 之间"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.399Z",
+      "command": "#STATUS extra",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "此查询不接受参数"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    },
+    {
+      "at": "2026-12-06T03:15:21.419Z",
+      "command": "#STATUS\n!HOME",
+      "response": {
+        "status": 422,
+        "value": {
+          "detail": "每次只能发送一条非空命令"
+        }
+      },
+      "unexpected_tx": [],
+      "passed": true
+    }
+  ],
+  "final": {
+    "status": 200,
+    "value": {
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      "hand_percent": 0.4269986624138286,
+      "hand_raw_deg": -0.83,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 0,
+      "hand_opened_deg": -194.38,
+      "nodes": [
+        {
+          "id": 1,
+          "online": true,
+          "age_ms": 15,
+          "angle_deg": 0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 2,
+          "online": true,
+          "age_ms": 13,
+          "angle_deg": 75,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 3,
+          "online": true,
+          "age_ms": 11,
+          "angle_deg": -90,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 4,
+          "online": true,
+          "age_ms": 9,
+          "angle_deg": 0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 5,
+          "online": true,
+          "age_ms": 4,
+          "angle_deg": 0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 6,
+          "online": true,
+          "age_ms": 5,
+          "angle_deg": 0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 7,
+          "online": true,
+          "age_ms": 3,
+          "angle_deg": -0.83,
+          "finished": true,
+          "stalled": false
+        }
+      ],
+      "fault_detail": {
+        "fault": "none",
+        "node": "0",
+        "age_ms": "0",
+        "error_deg": "0.00",
+        "finished": "0",
+        "stalled": "0"
+      },
+      "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "port": "COM3",
+      "baudrate": 115200,
+      "log_directory": "D:\\Desktop\\t3\\测试结果\\论文实机补测-20261206\\追加专项补测\\页面专项-1112\\serial\\session_20261206_111214_737679",
+      "port_open": true,
+      "status_age_ms": 89,
+      "hand_reference": false,
+      "requires_review": false,
+      "operation": {
+        "command": "&0.0000,0.0000,90.0000,0.0000,0.0000,0.0000,1.0000",
+        "request_id": 526735213,
+        "state": "succeeded",
+        "started_at": "2026-12-06T11:13:56.767618+08:00",
+        "elapsed_s": 2.83,
+        "error": null,
+        "ended_at": "2026-12-06T11:13:59.595392+08:00"
+      },
+      "runtime": "serial",
+      "active_task_id": null
+    }
+  },
+  "tasks": {
+    "status": 200,
+    "value": [
+      {
+        "id": "33e5a1648297439ca1912198aef87ea7",
+        "state": "succeeded",
+        "runtime": "serial",
+        "created_at": "2026-12-06T03:13:48.688298+00:00",
+        "updated_at": "2026-12-06T03:13:59.642758+00:00",
+        "progress": {
+          "state": "succeeded",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10946,
+          "message": "程序执行完成"
+        }
+      },
+      {
+        "id": "49f142ac49834be9bcb614d0f286a32f",
+        "state": "succeeded",
+        "runtime": "serial",
+        "created_at": "2026-12-06T03:13:31.424298+00:00",
+        "updated_at": "2026-12-06T03:13:42.361219+00:00",
+        "progress": {
+          "state": "succeeded",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10929,
+          "message": "程序执行完成"
+        }
+      },
+      {
+        "id": "326c4d56e6bf40ab8fbca6346e330521",
+        "state": "succeeded",
+        "runtime": "serial",
+        "created_at": "2026-12-06T03:13:17.317684+00:00",
+        "updated_at": "2026-12-06T03:13:28.349638+00:00",
+        "progress": {
+          "state": "succeeded",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 11027,
+          "message": "程序执行完成"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1022 @@
+[
+  {
+    "page": "http://127.0.0.1:8028/",
+    "at": "2026-12-06T03:15:01.246Z",
+    "results": [
+      {
+        "case": "dual_page_submit",
+        "page": 1,
+        "at": "2026-12-06T03:13:17.329Z",
+        "started_ms": 62951.59999999404,
+        "http_status": 422,
+        "response": {
+          "detail": "已有任务正在执行，基础版不接受多程序排队"
+        }
+      },
+      {
+        "case": "repeat_submit_verified_active",
+        "at": "2026-12-06T03:13:48.713Z",
+        "first": {
+          "status": 202,
+          "value": {
+            "task_id": "33e5a1648297439ca1912198aef87ea7",
+            "message": "任务已提交，请查询最终结果"
+          }
+        },
+        "state": {
+          "status": 200,
+          "value": {
+            "simulation": false,
+            "connected": true,
+            "enabled": true,
+            "homed": true,
+            "teaching": false,
+            "active": false,
+            "joints_deg": [
+              0,
+              0,
+              90,
+              0,
+              0,
+              0
+            ],
+            "hand_percent": 0.4269986624138286,
+            "hand_raw_deg": -0.83,
+            "fault": "none",
+            "queue": 0,
+            "state": "NORMAL",
+            "firmware": "1.6.4",
+            "hand_online": true,
+            "hand_calibrated": true,
+            "hand_closed_deg": 0,
+            "hand_opened_deg": -194.38,
+            "nodes": [
+              {
+                "id": 1,
+                "online": true,
+                "age_ms": 17,
+                "angle_deg": 0,
+                "finished": true,
+                "stalled": false
+              },
+              {
+                "id": 2,
+                "online": true,
+                "age_ms": 15,
+                "angle_deg": 75,
+                "finished": true,
+                "stalled": false
+              },
+              {
+                "id": 3,
+                "online": true,
+                "age_ms": 11,
+                "angle_deg": -90,
+                "finished": true,
+                "stalled": false
+              },
+              {
+                "id": 4,
+                "online": true,
+                "age_ms": 6,
+                "angle_deg": 0,
+                "finished": true,
+                "stalled": false
+              },
+              {
+                "id": 5,
+                "online": true,
+                "age_ms": 2,
+                "angle_deg": 0,
+                "finished": true,
+                "stalled": false
+              },
+              {
+                "id": 6,
+                "online": true,
+                "age_ms": 8,
+                "angle_deg": 0,
+                "finished": true,
+                "stalled": false
+              },
+              {
+                "id": 7,
+                "online": true,
+                "age_ms": 6,
+                "angle_deg": -0.83,
+                "finished": true,
+                "stalled": false
+              }
+            ],
+            "fault_detail": {
+              "fault": "none",
+              "node": "0",
+              "age_ms": "0",
+              "error_deg": "0.00",
+              "finished": "0",
+              "stalled": "0"
+            },
+            "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+            "port": "COM3",
+            "baudrate": 115200,
+            "log_directory": "D:\\Desktop\\t3\\测试结果\\论文实机补测-20261206\\追加专项补测\\页面专项-1112\\serial\\session_20261206_111214_737679",
+            "port_open": true,
+            "status_age_ms": 265,
+            "hand_reference": false,
+            "requires_review": false,
+            "operation": {
+              "command": "&0.0000,0.0000,90.0000,0.0000,0.0000,0.0000,1.0000",
+              "request_id": 526735127,
+              "state": "succeeded",
+              "started_at": "2026-12-06T11:13:39.476648+08:00",
+              "elapsed_s": 2.83,
+              "error": null,
+              "ended_at": "2026-12-06T11:13:42.303168+08:00"
+            },
+            "runtime": "serial",
+            "active_task_id": "33e5a1648297439ca1912198aef87ea7"
+          }
+        },
+        "second": {
+          "status": 422,
+          "value": {
+            "detail": "已有任务正在执行，基础版不接受多程序排队"
+          }
+        },
+        "passed": true
+      },
+      {
+        "case": "browser_offline",
+        "round": 1,
+        "at": "2026-12-06T03:14:07.919Z",
+        "fetch_failed": true,
+        "error": "TypeError: Failed to fetch",
+        "visible": "基础控制\n本地串口控制\n普通版 · v1.3.1\nT3\n机械臂控制台\n基础控制\n运动控制\n示教控制\n等待连接\nPORT\n端口\nBAUD\n波特率\n115200\n57600\n38400\n断开\nE-STOP\n急停\nPAUSE\n暂停\nRESUME\n恢复\n连接状态\n未连接\n机械臂状态\n设备离线\n七节点状态\nJ1\n未采集\nJ2\n未采集\nJ3\n未采集\nJ4\n未采集\nJ5\n未采集\nJ6\n未采集\nJ7\n未采集\n299 ms\n导出故障快照\n设备反馈已过期\n串口仍被持有，当前位置与使能信息可能不是最新状态。\n故障反馈年龄 0 ms\nSTATUS\n系统状态\nGETJPOS\n关节位置\nGETLPOS\n笛卡尔位姿\nGETSPEED\n当前速度\nGETCMDMODE\n命令模式\nCAL"
+      },
+      {
+        "case": "browser_reconnected",
+        "round": 1,
+        "at": "2026-12-06T03:14:09.764Z",
+        "status": {
+          "simulation": false,
+          "connected": true,
+          "enabled": true,
+          "homed": true,
+          "teaching": false,
+          "active": false,
+          "joints_deg": [
+            0,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 0.4269986624138286,
+          "hand_raw_deg": -0.83,
+          "fault": "none",
+          "queue": 0,
+          "state": "NORMAL",
+          "firmware": "1.6.4",
+          "hand_online": true,
+          "hand_calibrated": true,
+          "hand_closed_deg": 0,
+          "hand_opened_deg": -194.38,
+          "nodes": [
+            {
+              "id": 1,
+              "online": true,
+              "age_ms": 17,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 2,
+              "online": true,
+              "age_ms": 15,
+              "angle_deg": 75,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 3,
+              "online": true,
+              "age_ms": 12,
+              "angle_deg": -90,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 4,
+              "online": true,
+              "age_ms": 10,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 5,
+              "online": true,
+              "age_ms": 6,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 6,
+              "online": true,
+              "age_ms": 1,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 7,
+              "online": true,
+              "age_ms": 6,
+              "angle_deg": -0.83,
+              "finished": true,
+              "stalled": false
+            }
+          ],
+          "fault_detail": {
+            "fault": "none",
+            "node": "0",
+            "age_ms": "0",
+            "error_deg": "0.00",
+            "finished": "0",
+            "stalled": "0"
+          },
+          "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+          "port": "COM3",
+          "baudrate": 115200,
+          "log_directory": "D:\\Desktop\\t3\\测试结果\\论文实机补测-20261206\\追加专项补测\\页面专项-1112\\serial\\session_20261206_111214_737679",
+          "port_open": true,
+          "status_age_ms": 283,
+          "hand_reference": false,
+          "requires_review": false,
+          "operation": {
+            "command": "&0.0000,0.0000,90.0000,0.0000,0.0000,0.0000,1.0000",
+            "request_id": 526735213,
+            "state": "succeeded",
+            "started_at": "2026-12-06T11:13:56.767618+08:00",
+            "elapsed_s": 2.83,
+            "error": null,
+            "ended_at": "2026-12-06T11:13:59.595392+08:00"
+          },
+          "runtime": "serial",
+          "active_task_id": null
+        },
+        "visible": "基础控制\n本地串口控制\n普通版 · v1.3.1\nT3\n机械臂控制台\n基础控制\n运动控制\n示教控制\n设备实机\nPORT\n端口\nBAUD\n波特率\n115200\n57600\n38400\n断开\nE-STOP\n急停\nPAUSE\n暂停\nRESUME\n恢复\n连接状态\n已连接\n机械臂状态\n已使能 · 就绪\n七节点状态\nJ1\n在线\nJ2\n在线\nJ3\n在线\nJ4\n在线\nJ5\n在线\nJ6\n在线\nJ7\n在线\n98 ms\n导出故障快照\nSTATUS\n系统状态\nGETJPOS\n关节位置\nGETLPOS\n笛卡尔位姿\nGETSPEED\n当前速度\nGETCMDMODE\n命令模式\nCALIB\n零点标定\nOFFSET\n设置零点偏移\nALL\nJ1\nJ2\nJ3\nJ4\nJ5\nJ6\nJ7\nHD "
+      },
+      {
+        "case": "browser_offline",
+        "round": 2,
+        "at": "2026-12-06T03:14:24.114Z",
+        "fetch_failed": true,
+        "error": "TypeError: Failed to fetch",
+        "visible": "基础控制\n本地串口控制\n普通版 · v1.3.1\nT3\n机械臂控制台\n基础控制\n运动控制\n示教控制\n等待连接\nPORT\n端口\nBAUD\n波特率\n115200\n57600\n38400\n断开\nE-STOP\n急停\nPAUSE\n暂停\nRESUME\n恢复\n连接状态\n未连接\n机械臂状态\n设备离线\n七节点状态\nJ1\n未采集\nJ2\n未采集\nJ3\n未采集\nJ4\n未采集\nJ5\n未采集\nJ6\n未采集\nJ7\n未采集\n307 ms\n导出故障快照\n设备反馈已过期\n串口仍被持有，当前位置与使能信息可能不是最新状态。\n故障反馈年龄 0 ms\nSTATUS\n系统状态\nGETJPOS\n关节位置\nGETLPOS\n笛卡尔位姿\nGETSPEED\n当前速度\nGETCMDMODE\n命令模式\nCAL"
+      },
+      {
+        "case": "browser_reconnected",
+        "round": 2,
+        "at": "2026-12-06T03:14:25.771Z",
+        "status": {
+          "simulation": false,
+          "connected": true,
+          "enabled": true,
+          "homed": true,
+          "teaching": false,
+          "active": false,
+          "joints_deg": [
+            0,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 0.4269986624138286,
+          "hand_raw_deg": -0.83,
+          "fault": "none",
+          "queue": 0,
+          "state": "NORMAL",
+          "firmware": "1.6.4",
+          "hand_online": true,
+          "hand_calibrated": true,
+          "hand_closed_deg": 0,
+          "hand_opened_deg": -194.38,
+          "nodes": [
+            {
+              "id": 1,
+              "online": true,
+              "age_ms": 15,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 2,
+              "online": true,
+              "age_ms": 13,
+              "angle_deg": 75,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 3,
+              "online": true,
+              "age_ms": 11,
+              "angle_deg": -90,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 4,
+              "online": true,
+              "age_ms": 9,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 5,
+              "online": true,
+              "age_ms": 7,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 6,
+              "online": true,
+              "age_ms": 5,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 7,
+              "online": true,
+              "age_ms": 3,
+              "angle_deg": -0.83,
+              "finished": true,
+              "stalled": false
+            }
+          ],
+          "fault_detail": {
+            "fault": "none",
+            "node": "0",
+            "age_ms": "0",
+            "error_deg": "0.00",
+            "finished": "0",
+            "stalled": "0"
+          },
+          "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+          "port": "COM3",
+          "baudrate": 115200,
+          "log_directory": "D:\\Desktop\\t3\\测试结果\\论文实机补测-20261206\\追加专项补测\\页面专项-1112\\serial\\session_20261206_111214_737679",
+          "port_open": true,
+          "status_age_ms": 326,
+          "hand_reference": false,
+          "requires_review": false,
+          "operation": {
+            "command": "&0.0000,0.0000,90.0000,0.0000,0.0000,0.0000,1.0000",
+            "request_id": 526735213,
+            "state": "succeeded",
+            "started_at": "2026-12-06T11:13:56.767618+08:00",
+            "elapsed_s": 2.83,
+            "error": null,
+            "ended_at": "2026-12-06T11:13:59.595392+08:00"
+          },
+          "runtime": "serial",
+          "active_task_id": null
+        },
+        "visible": "基础控制\n本地串口控制\n普通版 · v1.3.1\nT3\n机械臂控制台\n基础控制\n运动控制\n示教控制\n设备实机\nPORT\n端口\nBAUD\n波特率\n115200\n57600\n38400\n断开\nE-STOP\n急停\nPAUSE\n暂停\nRESUME\n恢复\n连接状态\n已连接\n机械臂状态\n已使能 · 就绪\n七节点状态\nJ1\n在线\nJ2\n在线\nJ3\n在线\nJ4\n在线\nJ5\n在线\nJ6\n在线\nJ7\n在线\n200 ms\n导出故障快照\nSTATUS\n系统状态\nGETJPOS\n关节位置\nGETLPOS\n笛卡尔位姿\nGETSPEED\n当前速度\nGETCMDMODE\n命令模式\nCALIB\n零点标定\nOFFSET\n设置零点偏移\nALL\nJ1\nJ2\nJ3\nJ4\nJ5\nJ6\nJ7\nHD"
+      },
+      {
+        "case": "browser_offline",
+        "round": 3,
+        "at": "2026-12-06T03:14:28.067Z",
+        "fetch_failed": true,
+        "error": "TypeError: Failed to fetch",
+        "visible": "基础控制\n本地串口控制\n普通版 · v1.3.1\nT3\n机械臂控制台\n基础控制\n运动控制\n示教控制\n等待连接\nPORT\n端口\nBAUD\n波特率\n115200\n57600\n38400\n断开\nE-STOP\n急停\nPAUSE\n暂停\nRESUME\n恢复\n连接状态\n未连接\n机械臂状态\n设备离线\n七节点状态\nJ1\n未采集\nJ2\n未采集\nJ3\n未采集\nJ4\n未采集\nJ5\n未采集\nJ6\n未采集\nJ7\n未采集\n142 ms\n导出故障快照\n设备反馈已过期\n串口仍被持有，当前位置与使能信息可能不是最新状态。\n故障反馈年龄 0 ms\nSTATUS\n系统状态\nGETJPOS\n关节位置\nGETLPOS\n笛卡尔位姿\nGETSPEED\n当前速度\nGETCMDMODE\n命令模式\nCAL"
+      },
+      {
+        "case": "browser_reconnected",
+        "round": 3,
+        "at": "2026-12-06T03:14:29.725Z",
+        "status": {
+          "simulation": false,
+          "connected": true,
+          "enabled": true,
+          "homed": true,
+          "teaching": false,
+          "active": false,
+          "joints_deg": [
+            0,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 0.4269986624138286,
+          "hand_raw_deg": -0.83,
+          "fault": "none",
+          "queue": 0,
+          "state": "NORMAL",
+          "firmware": "1.6.4",
+          "hand_online": true,
+          "hand_calibrated": true,
+          "hand_closed_deg": 0,
+          "hand_opened_deg": -194.38,
+          "nodes": [
+            {
+              "id": 1,
+              "online": true,
+              "age_ms": 18,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 2,
+              "online": true,
+              "age_ms": 16,
+              "angle_deg": 75,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 3,
+              "online": true,
+              "age_ms": 14,
+              "angle_deg": -90,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 4,
+              "online": true,
+              "age_ms": 12,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 5,
+              "online": true,
+              "age_ms": 10,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 6,
+              "online": true,
+              "age_ms": 6,
+              "angle_deg": 0,
+              "finished": true,
+              "stalled": false
+            },
+            {
+              "id": 7,
+              "online": true,
+              "age_ms": 2,
+              "angle_deg": -0.83,
+              "finished": true,
+              "stalled": false
+            }
+          ],
+          "fault_detail": {
+            "fault": "none",
+            "node": "0",
+            "age_ms": "0",
+            "error_deg": "0.00",
+            "finished": "0",
+            "stalled": "0"
+          },
+          "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+          "port": "COM3",
+          "baudrate": 115200,
+          "log_directory": "D:\\Desktop\\t3\\测试结果\\论文实机补测-20261206\\追加专项补测\\页面专项-1112\\serial\\session_20261206_111214_737679",
+          "port_open": true,
+          "status_age_ms": 188,
+          "hand_reference": false,
+          "requires_review": false,
+          "operation": {
+            "command": "&0.0000,0.0000,90.0000,0.0000,0.0000,0.0000,1.0000",
+            "request_id": 526735213,
+            "state": "succeeded",
+            "started_at": "2026-12-06T11:13:56.767618+08:00",
+            "elapsed_s": 2.83,
+            "error": null,
+            "ended_at": "2026-12-06T11:13:59.595392+08:00"
+          },
+          "runtime": "serial",
+          "active_task_id": null
+        },
+        "visible": "基础控制\n本地串口控制\n普通版 · v1.3.1\nT3\n机械臂控制台\n基础控制\n运动控制\n示教控制\n设备实机\nPORT\n端口\nBAUD\n波特率\n115200\n57600\n38400\n断开\nE-STOP\n急停\nPAUSE\n暂停\nRESUME\n恢复\n连接状态\n已连接\n机械臂状态\n已使能 · 就绪\n七节点状态\nJ1\n在线\nJ2\n在线\nJ3\n在线\nJ4\n在线\nJ5\n在线\nJ6\n在线\nJ7\n在线\n458 ms\n导出故障快照\nSTATUS\n系统状态\nGETJPOS\n关节位置\nGETLPOS\n笛卡尔位姿\nGETSPEED\n当前速度\nGETCMDMODE\n命令模式\nCALIB\n零点标定\nOFFSET\n设置零点偏移\nALL\nJ1\nJ2\nJ3\nJ4\nJ5\nJ6\nJ7\nHD"
+      }
+    ],
+    "samples": [
+      {
+        "sample": 1,
+        "at": "2026-12-06T03:14:42.164Z",
+        "command": "#GETJPOS",
+        "request_id": 526735412,
+        "http_status": 200,
+        "command_started_ms": 147081.79999998212,
+        "http_received_ms": 147168.69999998808,
+        "terminal_rendered_ms": 147753.19999998808,
+        "http_response_ms": 86.90000000596046,
+        "request_to_terminal_ms": 671.4000000059605,
+        "response_to_terminal_ms": 584.5,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-06T03:14:42.826Z",
+        "command": "#GETJPOS",
+        "request_id": 526735417,
+        "http_status": 200,
+        "command_started_ms": 147804.5,
+        "http_received_ms": 147869.5,
+        "terminal_rendered_ms": 148408.79999998212,
+        "http_response_ms": 65,
+        "request_to_terminal_ms": 604.2999999821186,
+        "response_to_terminal_ms": 539.2999999821186,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 3,
+        "at": "2026-12-06T03:14:43.486Z",
+        "command": "#GETJPOS",
+        "request_id": 526735424,
+        "http_status": 200,
+        "command_started_ms": 148466.59999999404,
+        "http_received_ms": 148566.29999998212,
+        "terminal_rendered_ms": 149071.5,
+        "http_response_ms": 99.69999998807907,
+        "request_to_terminal_ms": 604.9000000059605,
+        "response_to_terminal_ms": 505.2000000178814,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 4,
+        "at": "2026-12-06T03:14:44.118Z",
+        "command": "#GETJPOS",
+        "request_id": 526735429,
+        "http_status": 200,
+        "command_started_ms": 149126.89999997616,
+        "http_received_ms": 149192.69999998808,
+        "terminal_rendered_ms": 149704,
+        "http_response_ms": 65.80000001192093,
+        "request_to_terminal_ms": 577.1000000238419,
+        "response_to_terminal_ms": 511.30000001192093,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 5,
+        "at": "2026-12-06T03:14:44.767Z",
+        "command": "#GETJPOS",
+        "request_id": 526735434,
+        "http_status": 200,
+        "command_started_ms": 149758.69999998808,
+        "http_received_ms": 149866.5,
+        "terminal_rendered_ms": 150360.59999999404,
+        "http_response_ms": 107.80000001192093,
+        "request_to_terminal_ms": 601.9000000059605,
+        "response_to_terminal_ms": 494.09999999403954,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 6,
+        "at": "2026-12-06T03:14:45.415Z",
+        "command": "#GETJPOS",
+        "request_id": 526735441,
+        "http_status": 200,
+        "command_started_ms": 150407.09999999404,
+        "http_received_ms": 150471.5,
+        "terminal_rendered_ms": 151006.79999998212,
+        "http_response_ms": 64.40000000596046,
+        "request_to_terminal_ms": 599.6999999880791,
+        "response_to_terminal_ms": 535.2999999821186,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 7,
+        "at": "2026-12-06T03:14:46.076Z",
+        "command": "#GETJPOS",
+        "request_id": 526735446,
+        "http_status": 200,
+        "command_started_ms": 151055.59999999404,
+        "http_received_ms": 151130,
+        "terminal_rendered_ms": 151662.19999998808,
+        "http_response_ms": 74.40000000596046,
+        "request_to_terminal_ms": 606.5999999940395,
+        "response_to_terminal_ms": 532.1999999880791,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 8,
+        "at": "2026-12-06T03:14:46.726Z",
+        "command": "#GETJPOS",
+        "request_id": 526735453,
+        "http_status": 200,
+        "command_started_ms": 151716.19999998808,
+        "http_received_ms": 151786.09999999404,
+        "terminal_rendered_ms": 152311.19999998808,
+        "http_response_ms": 69.90000000596046,
+        "request_to_terminal_ms": 595,
+        "response_to_terminal_ms": 525.0999999940395,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 9,
+        "at": "2026-12-06T03:14:47.372Z",
+        "command": "#GETJPOS",
+        "request_id": 526735458,
+        "http_status": 200,
+        "command_started_ms": 152366.79999998212,
+        "http_received_ms": 152438.19999998808,
+        "terminal_rendered_ms": 152958.69999998808,
+        "http_response_ms": 71.40000000596046,
+        "request_to_terminal_ms": 591.9000000059605,
+        "response_to_terminal_ms": 520.5,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 10,
+        "at": "2026-12-06T03:14:48.048Z",
+        "command": "#GETJPOS",
+        "request_id": 526735465,
+        "http_status": 200,
+        "command_started_ms": 153012.5,
+        "http_received_ms": 153083.19999998808,
+        "terminal_rendered_ms": 153637.09999999404,
+        "http_response_ms": 70.69999998807907,
+        "request_to_terminal_ms": 624.5999999940395,
+        "response_to_terminal_ms": 553.9000000059605,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 11,
+        "at": "2026-12-06T03:14:48.664Z",
+        "command": "#GETJPOS",
+        "request_id": 526735470,
+        "http_status": 200,
+        "command_started_ms": 153688.69999998808,
+        "http_received_ms": 153760.79999998212,
+        "terminal_rendered_ms": 154256.89999997616,
+        "http_response_ms": 72.09999999403954,
+        "request_to_terminal_ms": 568.1999999880791,
+        "response_to_terminal_ms": 496.09999999403954,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 12,
+        "at": "2026-12-06T03:14:49.317Z",
+        "command": "#GETJPOS",
+        "request_id": 526735475,
+        "http_status": 200,
+        "command_started_ms": 154305.09999999404,
+        "http_received_ms": 154425.69999998808,
+        "terminal_rendered_ms": 154910,
+        "http_response_ms": 120.59999999403954,
+        "request_to_terminal_ms": 604.9000000059605,
+        "response_to_terminal_ms": 484.30000001192093,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 13,
+        "at": "2026-12-06T03:14:49.968Z",
+        "command": "#GETJPOS",
+        "request_id": 526735482,
+        "http_status": 200,
+        "command_started_ms": 154957.09999999404,
+        "http_received_ms": 155028.19999998808,
+        "terminal_rendered_ms": 155556.19999998808,
+        "http_response_ms": 71.09999999403954,
+        "request_to_terminal_ms": 599.0999999940395,
+        "response_to_terminal_ms": 528,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 14,
+        "at": "2026-12-06T03:14:50.633Z",
+        "command": "#GETJPOS",
+        "request_id": 526735487,
+        "http_status": 200,
+        "command_started_ms": 155608.59999999404,
+        "http_received_ms": 155683.29999998212,
+        "terminal_rendered_ms": 156217.29999998212,
+        "http_response_ms": 74.69999998807907,
+        "request_to_terminal_ms": 608.6999999880791,
+        "response_to_terminal_ms": 534,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 15,
+        "at": "2026-12-06T03:14:51.291Z",
+        "command": "#GETJPOS",
+        "request_id": 526735494,
+        "http_status": 200,
+        "command_started_ms": 156273.39999997616,
+        "http_received_ms": 156346.19999998808,
+        "terminal_rendered_ms": 156863.19999998808,
+        "http_response_ms": 72.80000001192093,
+        "request_to_terminal_ms": 589.8000000119209,
+        "response_to_terminal_ms": 517,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 16,
+        "at": "2026-12-06T03:14:51.923Z",
+        "command": "#GETJPOS",
+        "request_id": 526735499,
+        "http_status": 200,
+        "command_started_ms": 156931.19999998808,
+        "http_received_ms": 157000.39999997616,
+        "terminal_rendered_ms": 157509.69999998808,
+        "http_response_ms": 69.19999998807907,
+        "request_to_terminal_ms": 578.5,
+        "response_to_terminal_ms": 509.30000001192093,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 17,
+        "at": "2026-12-06T03:14:52.579Z",
+        "command": "#GETJPOS",
+        "request_id": 526735506,
+        "http_status": 200,
+        "command_started_ms": 157563.79999998212,
+        "http_received_ms": 157641.89999997616,
+        "terminal_rendered_ms": 158171.19999998808,
+        "http_response_ms": 78.09999999403954,
+        "request_to_terminal_ms": 607.4000000059605,
+        "response_to_terminal_ms": 529.3000000119209,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 18,
+        "at": "2026-12-06T03:14:53.226Z",
+        "command": "#GETJPOS",
+        "request_id": 526735511,
+        "http_status": 200,
+        "command_started_ms": 158219.69999998808,
+        "http_received_ms": 158287.59999999404,
+        "terminal_rendered_ms": 158806.5,
+        "http_response_ms": 67.90000000596046,
+        "request_to_terminal_ms": 586.8000000119209,
+        "response_to_terminal_ms": 518.9000000059605,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 19,
+        "at": "2026-12-06T03:14:53.883Z",
+        "command": "#GETJPOS",
+        "request_id": 526735516,
+        "http_status": 200,
+        "command_started_ms": 158866.59999999404,
+        "http_received_ms": 159014.09999999404,
+        "terminal_rendered_ms": 159470.59999999404,
+        "http_response_ms": 147.5,
+        "request_to_terminal_ms": 604,
+        "response_to_terminal_ms": 456.5,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 20,
+        "at": "2026-12-06T03:14:54.533Z",
+        "command": "#GETJPOS",
+        "request_id": 526735523,
+        "http_status": 200,
+        "command_started_ms": 159523.5,
+        "http_received_ms": 159586.5,
+        "terminal_rendered_ms": 160112.5,
+        "http_response_ms": 63,
+        "request_to_terminal_ms": 589,
+        "response_to_terminal_ms": 526,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 21,
+        "at": "2026-12-06T03:14:55.174Z",
+        "command": "#GETJPOS",
+        "request_id": 526735528,
+        "http_status": 200,
+        "command_started_ms": 160173.59999999404,
+        "http_received_ms": 160236.69999998808,
+        "terminal_rendered_ms": 160763.39999997616,
+        "http_response_ms": 63.099999994039536,
+        "request_to_terminal_ms": 589.7999999821186,
+        "response_to_terminal_ms": 526.6999999880791,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 22,
+        "at": "2026-12-06T03:14:55.867Z",
+        "command": "#GETJPOS",
+        "request_id": 526735535,
+        "http_status": 200,
+        "command_started_ms": 160814.29999998212,
+        "http_received_ms": 160876.69999998808,
+        "terminal_rendered_ms": 161445.19999998808,
+        "http_response_ms": 62.400000005960464,
+        "request_to_terminal_ms": 630.9000000059605,
+        "response_to_terminal_ms": 568.5,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 23,
+        "at": "2026-12-06T03:14:56.467Z",
+        "command": "#GETJPOS",
+        "request_id": 526735540,
+        "http_status": 200,
+        "command_started_ms": 161507.19999998808,
+        "http_received_ms": 161587.39999997616,
+        "terminal_rendered_ms": 162056.59999999404,
+        "http_response_ms": 80.19999998807907,
+        "request_to_terminal_ms": 549.4000000059605,
+        "response_to_terminal_ms": 469.2000000178814,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 24,
+        "at": "2026-12-06T03:14:57.120Z",
+        "command": "#GETJPOS",
+        "request_id": 526735545,
+        "http_status": 200,
+        "command_started_ms": 162107.19999998808,
+        "http_received_ms": 162172.79999998212,
+        "terminal_rendered_ms": 162711.69999998808,
+        "http_response_ms": 65.59999999403954,
+        "request_to_terminal_ms": 604.5,
+        "response_to_terminal_ms": 538.9000000059605,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 25,
+        "at": "2026-12-06T03:14:57.781Z",
+        "command": "#GETJPOS",
+        "request_id": 526735552,
+        "http_status": 200,
+        "command_started_ms": 162760.09999999404,
+        "http_received_ms": 162831.69999998808,
+        "terminal_rendered_ms": 163370.69999998808,
+        "http_response_ms": 71.59999999403954,
+        "request_to_terminal_ms": 610.5999999940395,
+        "response_to_terminal_ms": 539,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 26,
+        "at": "2026-12-06T03:14:58.426Z",
+        "command": "#GETJPOS",
+        "request_id": 526735557,
+        "http_status": 200,
+        "command_started_ms": 163421.5,
+        "http_received_ms": 163491.19999998808,
+        "terminal_rendered_ms": 164010.59999999404,
+        "http_response_ms": 69.69999998807907,
+        "request_to_terminal_ms": 589.0999999940395,
+        "response_to_terminal_ms": 519.4000000059605,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 27,
+        "at": "2026-12-06T03:14:59.090Z",
+        "command": "#GETJPOS",
+        "request_id": 526735564,
+        "http_status": 200,
+        "command_started_ms": 164066.29999998212,
+        "http_received_ms": 164136.89999997616,
+        "terminal_rendered_ms": 164674.09999999404,
+        "http_response_ms": 70.59999999403954,
+        "request_to_terminal_ms": 607.8000000119209,
+        "response_to_terminal_ms": 537.2000000178814,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 28,
+        "at": "2026-12-06T03:14:59.721Z",
+        "command": "#GETJPOS",
+        "request_id": 526735569,
+        "http_status": 200,
+        "command_started_ms": 164730.69999998808,
+        "http_received_ms": 164805.79999998212,
+        "terminal_rendered_ms": 165306.69999998808,
+        "http_response_ms": 75.09999999403954,
+        "request_to_terminal_ms": 576,
+        "response_to_terminal_ms": 500.90000000596046,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 29,
+        "at": "2026-12-06T03:15:00.390Z",
+        "command": "#GETJPOS",
+        "request_id": 526735575,
+        "http_status": 200,
+        "command_started_ms": 165361.89999997616,
+        "http_received_ms": 165462.09999999404,
+        "terminal_rendered_ms": 165983.89999997616,
+        "http_response_ms": 100.2000000178814,
+        "request_to_terminal_ms": 622,
+        "response_to_terminal_ms": 521.7999999821186,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 30,
+        "at": "2026-12-06T03:15:01.016Z",
+        "command": "#GETJPOS",
+        "request_id": 526735581,
+        "http_status": 200,
+        "command_started_ms": 166030.79999998212,
+        "http_received_ms": 166101.19999998808,
+        "terminal_rendered_ms": 166610.59999999404,
+        "http_response_ms": 70.40000000596046,
+        "request_to_terminal_ms": 579.8000000119209,
+        "response_to_terminal_ms": 509.40000000596046,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      }
+    ],
+    "tasks": null
+  },
+  {
+    "page": "http://127.0.0.1:8028/",
+    "at": "2026-12-06T03:15:01.478Z",
+    "results": [
+      {
+        "case": "dual_page_submit",
+        "page": 2,
+        "at": "2026-12-06T03:13:17.321Z",
+        "started_ms": 41498.09999999404,
+        "http_status": 202,
+        "response": {
+          "task_id": "326c4d56e6bf40ab8fbca6346e330521",
+          "message": "任务已提交，请查询最终结果"
+        }
+      },
+      {
+        "case": "repeat_submit_during_task",
+        "at": "2026-12-06T03:13:31.430Z",
+        "status": 202,
+        "result": {
+          "task_id": "49f142ac49834be9bcb614d0f286a32f",
+          "message": "任务已提交，请查询最终结果"
+        },
+        "tasks_before": [
+          {
+            "id": "326c4d56e6bf40ab8fbca6346e330521",
+            "state": "succeeded",
+            "runtime": "serial",
+            "created_at": "2026-12-06T03:13:17.317684+00:00",
+            "updated_at": "2026-12-06T03:13:28.349638+00:00",
+            "progress": {
+              "state": "succeeded",
+              "point_index": 1,
+              "loop_index": 1,
+              "completed_points": 2,
+              "elapsed_ms": 11027,
+              "message": "程序执行完成"
+            }
+          }
+        ]
+      }
+    ],
+    "tasks": null
+  }
+]
