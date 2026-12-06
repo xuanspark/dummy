@@ -22,8 +22,8 @@
             v-model="connection.port"
             list="integrated-ports"
             aria-label="设备端口"
-            :title="connection.port || '选择或输入设备端口'"
-            :placeholder="edition === 'ros2' ? '/dev/ttyUSB0' : '选择串口'"
+            :title="connection.port || (connection.scanned ? '未识别串口，可刷新或手动输入端口' : '选择或输入设备端口')"
+            :placeholder="connection.scanned && !connection.ports.length ? '未识别' : edition === 'ros2' ? '/dev/ttyUSB0' : '选择串口'"
             :disabled="!bench.connectionControls.value.canEdit"
           />
           <datalist id="integrated-ports">
@@ -32,7 +32,7 @@
           <button
             class="connection-refresh"
             type="button"
-            title="重新扫描可用串口，保留当前选择"
+            title="重新扫描可用串口"
             aria-label="刷新串口"
             :aria-busy="connection.scanning"
             :disabled="!bench.connectionControls.value.canScan"

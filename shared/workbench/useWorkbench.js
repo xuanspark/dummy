@@ -9,7 +9,7 @@ import { createTerminalLog } from './terminalLog.mjs'
 
 export function useWorkbench(edition) {
   const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [], faultSnapshot: null, statusChannel: 'connecting' })
-  const connection = reactive({ port: '', baudrate: 115200, ports: [], phase: '', scanning: false })
+  const connection = reactive({ port: '', baudrate: 115200, ports: [], phase: '', scanning: false, scanned: false })
   const connectionControls = computed(() => connectionPolicy(state.status, connection, state.busy))
   const dialog = ref(null)
   const confirmed = ref(false)

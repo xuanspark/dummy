@@ -9,7 +9,7 @@ function deferred() {
 }
 
 function harness(port = 'COM3', options = {}) {
-  const connection = { port: '', baudrate: 115200, ports: [], phase: '', scanning: false }
+  const connection = { port: '', baudrate: 115200, ports: [], phase: '', scanning: false, scanned: false }
   const result = { status: { connected: true, port_open: true, simulation: false, port, baudrate: 57600 }, busy: false, errors: [] }
   let device = { ...result.status }
   const calls = []
@@ -55,17 +55,19 @@ function harness(port = 'COM3', options = {}) {
   return { connection, result, calls, applyStatus, ...actions }
 }
 
-test('后端已连接但串口列表为空时，普通版和ROS版均能断开后立即重连', async () => {
+test('空扫描清除旧端口，普通版和ROS版均可断开后手动输入并重连', async () => {
   for (const port of ['COM3', '/dev/pts/7']) {
     const h = harness(port)
     h.applyStatus(h.result.status)
     await h.scan()
-    assert.equal(h.connection.port, port)
+    assert.equal(h.connection.port, '')
     assert.equal(h.connection.baudrate, 57600)
     await h.toggle()
     assert.equal(h.result.status.port_open, false)
-    assert.equal(h.connection.port, port)
+    assert.equal(h.connection.port, '')
     assert.equal(connectionPolicy(h.result.status, h.connection).label, '连接设备')
+    assert.equal(connectionPolicy(h.result.status, h.connection).canToggle, false)
+    h.connection.port = port
     await h.toggle()
     assert.equal(h.result.status.connected, true)
     assert.deepEqual(h.calls.find(row => row.path === '/device/connect').body, { port, baudrate: 57600 })
@@ -94,7 +96,7 @@ test('连接失败后解除忙状态，保留参数，下一次点击可成功�
   assert.equal(h.result.status.connected, true)
 })
 
-test('刷新失败或无可用串口不会清除手动输入，下次刷新仍能执行', async () => {
+test('刷新失败保留输入，成功但无串口则清空端口并允许下次刷新', async () => {
   let failed = false
   const h = harness('COM3', {
     request(path) {
@@ -108,9 +110,28 @@ test('刷新失败或无可用串口不会清除手动输入，下次刷新仍�
   await h.scan()
   assert.equal(h.connection.scanning, false)
   assert.equal(h.result.busy, false)
-  await h.scan()
   assert.equal(h.connection.port, '/dev/pts/8')
+  assert.equal(h.connection.scanned, false)
+  await h.scan()
+  assert.equal(h.connection.port, '')
+  assert.equal(h.connection.scanned, true)
   assert.equal(h.calls.filter(row => row.path === '/device/ports').length, 2)
+})
+
+test('空扫描后旧状态推送不恢复端口，重新发现串口后恢复选择', async () => {
+  let ports = []
+  const h = harness('COM3', {
+    request: path => path === '/device/ports' ? { ports } : undefined,
+  })
+  h.applyStatus(h.result.status)
+  await h.scan()
+  h.applyStatus({ ...h.result.status, connected: false, port_open: true, port: 'COM3' })
+  assert.equal(h.connection.port, '')
+  assert.equal(connectionPolicy(h.result.status, h.connection).attached, true)
+  assert.equal(connectionPolicy(h.result.status, h.connection).canToggle, true)
+  ports = [{ device: 'COM3', description: '设备串口' }]
+  await h.scan()
+  assert.equal(h.connection.port, 'COM3')
 })
 
 test('断开处理中显示明确状态并拒绝重复点击，不提交竞争连接请求', async () => {

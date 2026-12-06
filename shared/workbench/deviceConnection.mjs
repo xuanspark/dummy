@@ -1,7 +1,9 @@
-// 连接参数与设备状态分开保存，断开连接不清空用户选择。
+// 连接参数与设备状态分开保存，空扫描结果不被旧状态覆盖。
 export function syncConnectionStatus(connection, status) {
   if (status.simulation || !(status.connected || status.port_open)) return
-  if (typeof status.port === 'string' && status.port.trim()) connection.port = status.port
+  if ((!connection.scanned || connection.ports.length) && typeof status.port === 'string' && status.port.trim()) {
+    connection.port = status.port
+  }
   if ([115200, 57600, 38400].includes(status.baudrate)) connection.baudrate = status.baudrate
 }
 
@@ -27,7 +29,10 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
       try {
         const result = await request('/device/ports')
         connection.ports = result.ports
-        if (!connection.port.trim()) {
+        connection.scanned = true
+        if (!result.ports.length) {
+          connection.port = ''
+        } else if (!connection.port.trim()) {
           const current = getStatus().port
           connection.port = result.ports.find(item => item.device === current)?.device || result.ports[0]?.device || ''
         }
