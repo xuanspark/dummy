@@ -5,9 +5,10 @@ import BasicSettings from './BasicSettings/BasicSettings.vue'
 import MotionControl from './MotionControl/MotionControl.vue'
 import Teach from './Teach/Teach.vue'
 import DeviceDiagnostics from './DeviceDiagnostics/DeviceDiagnostics.vue'
+import BaudRate from './BaudRate/BaudRate.vue'
 
 export default defineComponent({
-  components: { Icon, BasicSettings, MotionControl, Teach, DeviceDiagnostics },
+  components: { Icon, BasicSettings, MotionControl, Teach, DeviceDiagnostics, BaudRate },
   props: { edition: { type: String, default: 'local' }, version: { type: String, required: true } },
   setup(props) {
     const bench = useWorkbench(props.edition)

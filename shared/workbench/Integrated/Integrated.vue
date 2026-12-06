@@ -42,14 +42,10 @@
             <span>{{ connection.scanning ? '刷新中' : '刷新' }}</span>
           </button>
         </div>
-        <label class="command-field baud-field">
-          <span class="segment-label"><b>BAUD</b><span>波特率</span></span>
-          <select v-model.number="connection.baudrate" aria-label="波特率" :disabled="!bench.connectionControls.value.canEdit">
-            <option :value="115200">115200</option>
-            <option :value="57600">57600</option>
-            <option :value="38400">38400</option>
-          </select>
-        </label>
+        <div class="command-field baud-field">
+          <label class="segment-label" for="integrated-baud"><b>BAUD</b><span>波特率</span></label>
+          <BaudRate v-model="connection.baudrate" :disabled="!bench.connectionControls.value.canEdit" />
+        </div>
         <button
           class="button connect-button"
           :class="{ 'is-connected': bench.connectionControls.value.attached }"

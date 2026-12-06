@@ -4,7 +4,7 @@ export function syncConnectionStatus(connection, status) {
   if ((!connection.scanned || connection.ports.length) && typeof status.port === 'string' && status.port.trim()) {
     connection.port = status.port
   }
-  if ([115200, 57600, 38400].includes(status.baudrate)) connection.baudrate = status.baudrate
+  if (Number.isSafeInteger(status.baudrate) && status.baudrate > 0) connection.baudrate = status.baudrate
 }
 
 export function connectionPolicy(status, connection, busy = false) {
@@ -58,10 +58,14 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
     return perform(async () => {
       const port = connection.port.trim()
       if (!disconnecting && !port) throw new Error('请选择或输入设备端口，也可以点击刷新串口')
+      const baudrate = Number(connection.baudrate)
+      if (!disconnecting && (!Number.isSafeInteger(baudrate) || baudrate <= 0)) {
+        throw new Error('波特率请输入大于0的整数')
+      }
       connection.phase = disconnecting ? 'disconnecting' : 'connecting'
       try {
         const result = await request(`/device/${disconnecting ? 'disconnect' : 'connect'}`, 'POST', disconnecting ? undefined : {
-          port, baudrate: Number(connection.baudrate),
+          port, baudrate,
         })
         // 操作应答立即更新按钮；不能等待下一条WebSocket推送才允许重连。
         if (disconnecting) {

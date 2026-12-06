@@ -159,8 +159,8 @@ class SerialRobot:
     def connect(self, port, baudrate=115200):
         if not isinstance(port, str) or not port.strip() or len(port) > 160:
             raise ValueError("请选择有效的串口")
-        if type(baudrate) is not int or baudrate not in (115200, 57600, 38400):
-            raise ValueError("不支持的波特率")
+        if type(baudrate) is not int or baudrate <= 0:
+            raise ValueError("波特率请输入大于0的整数")
         with self.operation_lock:
             if self.link:
                 raise ValueError("已持有串口连接，请先断开")

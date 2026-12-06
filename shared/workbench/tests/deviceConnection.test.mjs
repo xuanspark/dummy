@@ -168,3 +168,29 @@ test('断开状态的新反馈不覆盖用户刚选择的另一个端口', () =>
   assert.equal(h.connection.baudrate, 38400)
   assert.equal(connectionPolicy(h.result.status, h.connection).canEdit, true)
 })
+
+test('手动输入非预设波特率按整数原样提交，并接受设备回读', async () => {
+  const h = harness('COM3')
+  h.applyStatus({ ...h.result.status, connected: false, port_open: false })
+  h.connection.port = 'COM3'
+  h.connection.baudrate = '250000'
+  await h.toggle()
+  assert.deepEqual(h.calls.find(row => row.path === '/device/connect').body, { port: 'COM3', baudrate: 250000 })
+  assert.equal(h.connection.baudrate, 250000)
+})
+
+test('非法波特率不会提交连接请求，仍可修改后重试', async () => {
+  const h = harness('COM3')
+  h.applyStatus({ ...h.result.status, connected: false, port_open: false })
+  h.connection.port = 'COM3'
+  for (const value of ['', '0', '-1', 'abc', '9600.5', '9007199254740992']) {
+    h.connection.baudrate = value
+    await h.toggle()
+    assert.equal(h.calls.filter(row => row.path === '/device/connect').length, 0)
+    assert.equal(h.result.errors.at(-1), '波特率请输入大于0的整数')
+    assert.equal(h.connection.phase, '')
+  }
+  h.connection.baudrate = '9600'
+  await h.toggle()
+  assert.equal(h.result.status.connected, true)
+})

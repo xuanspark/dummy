@@ -1,0 +1,75 @@
+.baud-picker {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.connection-bar .baud-picker input {
+  padding: 0 3px;
+  border-radius: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.baud-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid #d9e5ef;
+  border-radius: 0 4px 4px 0;
+  background: #eaf4ff;
+  color: #286fb2;
+}
+
+.baud-toggle:hover:not(:disabled) {
+  background: #dceeff;
+}
+
+.baud-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.baud-options {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  min-width: 85px;
+  max-height: min(220px, 40vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid #aac8e4;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 5px 16px #294e7326;
+  list-style: none;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.baud-options li {
+  padding: 6px 7px;
+  border-radius: 3px;
+  color: #365a7b;
+  cursor: pointer;
+}
+
+.baud-options li[data-highlighted="true"] {
+  background: #eaf4ff;
+}
+
+.baud-options li[aria-selected="true"] {
+  color: #236bb1;
+  font-weight: 600;
+}

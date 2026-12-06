@@ -115,7 +115,7 @@ def verify(browser, edition, folder):
         toggle.click()
         expect(toggle).to_have_text("连接设备")
         port.fill("COM9" if edition == "host-pc" else "/dev/pts/8")
-        baud.select_option("38400")
+        baud.fill("38400")
         failures["scan"] = True
         refresh.click()
         expect(page.get_by_role("alert")).to_contain_text("扫描暂时失败")

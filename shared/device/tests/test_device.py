@@ -74,6 +74,40 @@ def test_connection_only_queries_and_offline_hand_has_no_percent(robot):
     assert robot.refresh()["hand_percent"] is None
 
 
+@pytest.mark.parametrize("baudrate", [9600, 230400, 250000, 921600])
+def test_custom_baudrate_reaches_transport_without_motion(tmp_path, baudrate):
+    received = []
+
+    def factory(port, rate, folder):
+        received.append(rate)
+        return FakeLink(port, rate, folder)
+
+    value = SerialRobot(tmp_path, link_factory=factory)
+    value.stop_event.set()
+    value.worker.join(1)
+    try:
+        result = value.connect("memory", baudrate)
+        assert received == [baudrate]
+        assert result["status"]["baudrate"] == baudrate
+        assert value.link.commands == ["#GETJPOS", "#STATUS"]
+    finally:
+        value.close()
+
+
+@pytest.mark.parametrize("baudrate", [0, -9600, 9600.5, "9600", True, None])
+def test_invalid_baudrate_rejected_before_opening_port(tmp_path, baudrate):
+    received = []
+    value = SerialRobot(tmp_path, link_factory=lambda *args: received.append(args))
+    value.stop_event.set()
+    value.worker.join(1)
+    try:
+        with pytest.raises(ValueError, match="波特率"):
+            value.connect("memory", baudrate)
+        assert received == []
+    finally:
+        value.close()
+
+
 def test_manual_query_and_automatic_refresh_have_distinct_sources(robot):
     assert robot.link.sources == ["poll", "poll"]
     robot.command("#STATUS")

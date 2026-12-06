@@ -39,7 +39,7 @@ input[type="checkbox"] { accent-color: #2b73bd; }
 .app-header nav button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 102px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #6c85a0; font-size: 11px; }
 .app-header nav button.active { color: #266eb4; background: #eaf4ff; border-bottom-color: #327fc6; font-weight: 600; }
 .edition-chip { margin-left: auto; display: flex; align-items: center; font-size: 9px; color: #869bb0; padding-left: 12px; white-space: nowrap; }
-.connection-bar { display: grid; grid-template-columns: minmax(155px, 1.7fr) minmax(105px, 1.1fr) minmax(72px, .8fr) repeat(3, minmax(49px, .62fr)) minmax(68px, .8fr) minmax(72px, .85fr); align-items: center; gap: 6px; padding: 3px 12px; margin: 0 8px; background: #fff; border-radius: 8px 8px 0 0; }
+.connection-bar { display: grid; grid-template-columns: minmax(135px, 1.35fr) minmax(125px, 1.45fr) minmax(72px, .8fr) repeat(3, minmax(49px, .62fr)) minmax(68px, .8fr) minmax(72px, .85fr); align-items: center; gap: 6px; padding: 3px 12px; margin: 0 8px; background: #fff; border-radius: 8px 8px 0 0; }
 .command-field { display: inline-flex; align-items: stretch; min-width: 0; height: 40px; border: 1px solid #9fc4e7; border-radius: 5px; overflow: hidden; background: #f8fbfe; }
 .segment-label { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: var(--blue); color: #fff; min-width: 47px; padding: 2px 6px; white-space: nowrap; }
 .segment-label b, .quick b { font-size: 11px; font-weight: 600; line-height: 1.1; }
@@ -48,7 +48,11 @@ input[type="checkbox"] { accent-color: #2b73bd; }
 .command-field select { appearance: none; padding-right: 10px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 12 12'%3E%3Cpath d='m3 4 3 3 3-3' fill='none' stroke='%23688096' stroke-width='1.4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 2px center; text-align-last: center; }
 .connection-bar .port-field .segment-label { min-width: 45px; }
 .connection-bar .baud-field .segment-label { min-width: 45px; }
-.connection-bar .baud-field select { padding-left: 2px; padding-right: 0; font-size: 10px; }
+.connection-bar .baud-field {
+  position: relative;
+  overflow: visible;
+  z-index: 6;
+}
 .connection-refresh {
   display: inline-flex;
   flex-shrink: 0;
