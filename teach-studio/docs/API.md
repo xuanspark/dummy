@@ -1,6 +1,6 @@
 # 通信接口
 
-版本：0.3.0。自定义点位角度使用度；标准 `/joint_states` 使用弧度。
+版本：0.6.1。自定义点位角度使用度；标准 `/joint_states` 使用弧度。
 
 ## ROS 2 接口
 
@@ -28,6 +28,12 @@
 
 `TeachPoint` 包含 `joints_deg[6]`、`hand_action`、`hand_percent`、`speed`、`dwell_ms`。手爪动作取 none、open、close、percent。数据库还保存点位类型、记录时间和备注。
 
+拖动采点接口 `POST /api/programs/{id}/record` 接受布尔查询参数 `include_hand`，默认 `true`，页面也默认勾选采集。为 `true` 时要求有效手爪反馈及标定，存储实际开度与 `hand_action="percent"`；为 `false` 时不要求手爪开度标定，保存 `hand_action="none"`。后者的 `hand_percent=0` 仅为旧模型占位，不是闭合命令。
+
+程序中重复的手爪目标不会删除或改成none。每点六轴动作结束后，串口适配器读取最新开度，按现有协议的整数百分比舍入后与目标比较；相同则跳过该点手爪动作，有变化才执行。0同样适用。无有效开度反馈时，百分比回放报错，不能当成未变化；到位检查的2%容差不用于跳过判断。`open`在本次连接尚未建立参考时仍须由固件确认，不能仅凭反馈推定参考已建立。
+
+HOME等长请求等待期间，`!PAUSE`、`!RESUME`、`!STOP`不受普通设备操作互斥锁阻挡，普通运动仍互斥。任务存在时，暂停与恢复继续通过任务控制接口；解除急停要求无活动任务、无残留动作或队列、无故障，页面另行确认，不自动重放。恢复确认期间任务或设备状态改变会拒绝旧确认。
+
 `ExecuteProgram.Goal` 包含任务编号、完整点位快照、循环次数、速度倍率和从 0 开始的起始下标。每轮都执行起始下标到末尾的片段，不是只在第一轮跳过前段。一次只接受一个活动程序，多程序提交被拒绝，不存在持久化多程序队列。
 
 `Feedback` 包含执行状态、当前点下标、当前循环、已完成点数、已用时间和说明。`Result` 包含最终业务状态、完成点数和说明。
@@ -51,7 +57,7 @@
 | POST | `/api/tasks/{id}/control` | pause、resume、stop、cancel |
 | WebSocket | `/ws/status` | 每 200 ms 推送设备状态与当前任务 |
 
-当前页面每 500 ms 轮询 HTTP 获取状态；WebSocket 接口已提供并经过软件接口测试，页面尚未切换为 WebSocket 订阅。
+当前共用工作台每650 ms轮询HTTP获取状态；WebSocket接口已提供并经过软件接口测试，页面尚未切换为WebSocket订阅。
 
 `fastapi_bridge` 使用标准库 HTTP 客户端调用 `/api/health` 和 `/api/status`，用于验证 ROS 2 节点到 FastAPI 的通信链路。桥接节点通过 `base_url` 参数配置后端地址。
 

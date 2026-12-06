@@ -1,3 +1,5 @@
+import { controlState } from './controls.mjs'
+
 const faultNames = {
   node_safety_latched: 'CAN通信安全锁存',
   hand_feedback_timeout: '手爪反馈超时',
@@ -34,8 +36,9 @@ export function activeFault(status = {}) {
 }
 
 export function movementAllowed(status = {}, busy = false) {
+  const control = controlState(status)
   return Boolean(status.connected && status.enabled && !busy && !status.teaching &&
-    !status.active && !status.active_task_id && !status.queue && !activeFault(status))
+    !status.active && !status.active_task_id && !status.queue && !control.pending && !control.paused && !activeFault(status))
 }
 
 export function nodeStates(status = {}) {

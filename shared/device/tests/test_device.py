@@ -17,6 +17,7 @@ class FakeLink:
         self.pending = {}
         self.closed = False
         self.hand_online = True
+        self.hand_raw = -100
 
     def request(self, command, timeout=8):
         self.commands.append(command)
@@ -24,7 +25,7 @@ class FakeLink:
             lines = ["GetJPos OK 0 0 90 0 0 0 H:0"]
         elif command == "#STATUS":
             online = "OL" if self.hand_online else "NL"
-            lines = ["Status OK STATE:NORMAL HAND_CAL:1 CLOSED:0 OPENED:-200", "FW:1.6.4", "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0", f"HD[7] {online} age=2ms angle=-100", "Status End"]
+            lines = ["Status OK STATE:NORMAL HAND_CAL:1 CLOSED:0 OPENED:-200", "FW:1.6.4", "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0", f"HD[7] {online} age=2ms angle={self.hand_raw}", "Status End"]
         else:
             lines = ["Command OK"]
         return {"lines": lines}
@@ -216,3 +217,91 @@ def test_replay_rejects_offline_hand_before_sending_motion(robot):
     with pytest.raises(ValueError, match="设备未就绪"):
         robot.execute(point, 1, None)
     assert robot.link.commands.count("&0,0,90,0,0,0,5") == before
+
+
+def test_home_wait_allows_pause_resume_and_stop_but_blocks_new_motion(robot):
+    original = robot.link.request
+    started, release = threading.Event(), threading.Event()
+    errors = []
+
+    def request(command, timeout=8):
+        if command == "!HOME":
+            started.set()
+            assert release.wait(3)
+        return original(command, timeout)
+
+    robot.link.request = request
+
+    def home():
+        try:
+            robot.command("!HOME")
+        except Exception as error:
+            errors.append(error)
+
+    thread = threading.Thread(target=home)
+    thread.start()
+    try:
+        assert started.wait(1)
+        with pytest.raises(ValueError, match="已有设备操作"):
+            robot.command("!HD_C")
+        for command in ("!PAUSE", "!RESUME", "!STOP"):
+            robot.command(command)
+            assert command in robot.link.commands
+        assert "!HD_C" not in robot.link.commands
+        assert robot.review_required
+    finally:
+        release.set()
+        thread.join(3)
+    assert not errors
+    assert not thread.is_alive()
+
+
+@pytest.mark.parametrize("current,target,expected", [
+    (50, 50, []), (50.2, 50.1, []), (50.6, 50, ["!HD_POS 50"]),
+    (50, 0, ["!HD_POS 0"]), (0, 0, []),
+])
+def test_replay_uses_latest_quantized_feedback(robot, monkeypatch, current, target, expected):
+    robot.reference = True
+    # 开始时与目标一致，六轴完成后模拟手爪受扰动，以防仅按旧反馈去重。
+    robot.link.hand_raw = -2 * target
+    commands = []
+
+    def motion(command, control):
+        commands.append(command)
+        robot.link.hand_raw = -2 * (current if command.startswith('&') else round(target))
+
+    monkeypatch.setattr(robot, '_motion', motion)
+    point = SimpleNamespace(joints_deg=[0, 0, 90, 0, 0, 0], speed=5,
+                            hand_action='percent', hand_percent=target)
+    robot.execute(point, 1, None)
+    assert [command for command in commands if command.startswith('!HD')] == expected
+
+
+def test_replay_does_not_treat_invalid_hand_feedback_as_unchanged(robot, monkeypatch):
+    robot.reference = True
+    original = robot.refresh
+    commands = []
+
+    def refresh():
+        state = original()
+        return {**state, 'hand_percent': None}
+
+    monkeypatch.setattr(robot, 'refresh', refresh)
+    monkeypatch.setattr(robot, '_motion', lambda command, control: commands.append(command))
+    point = SimpleNamespace(joints_deg=[0, 0, 90, 0, 0, 0], speed=5,
+                            hand_action='percent', hand_percent=50)
+    with pytest.raises(ValueError, match='反馈无效'):
+        robot.execute(point, 1, None)
+    assert not any(command.startswith('!HD') for command in commands)
+
+
+def test_open_at_limit_still_establishes_reference_without_faking_it(robot, monkeypatch):
+    robot.link.hand_raw = -200
+    commands = []
+    monkeypatch.setattr(robot, '_motion', lambda command, control: commands.append(command))
+    point = SimpleNamespace(joints_deg=[0, 0, 90, 0, 0, 0], speed=5,
+                            hand_action='open', hand_percent=100)
+    robot.execute(point, 1, None)
+    robot.execute(point, 1, None)
+    assert commands.count('!HD_O') == 1
+    assert robot.reference

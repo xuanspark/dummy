@@ -14,9 +14,15 @@
         <label class="command-field port-field"><button class="segment-label" type="button" title="刷新可用串口" aria-label="刷新串口" :disabled="state.busy" @click="bench.scan"><b>PORT</b><span>端口</span></button><input v-model="connection.port" list="integrated-ports" aria-label="设备端口" :placeholder="edition === 'ros2' ? '/dev/ttyUSB0' : '选择串口'" :disabled="state.status.connected || state.busy" /><datalist id="integrated-ports"><option v-for="item in connection.ports" :key="item.device" :value="item.device">{{ item.description }}</option></datalist></label>
         <label class="command-field baud-field"><span class="segment-label"><b>BAUD</b><span>波特率</span></span><select v-model.number="connection.baudrate" aria-label="波特率" :disabled="state.status.connected || state.busy"><option :value="115200">115200</option><option :value="57600">57600</option><option :value="38400">38400</option></select></label>
         <button class="button connect-button" :disabled="state.busy || state.status.simulation || (!connection.port && !state.status.connected && !state.status.port_open)" @click="bench.connect"><Icon name="plug" />{{ state.status.connected || state.status.port_open ? '断开' : '连接' }}</button>
-        <button class="quick tone-red" :disabled="!state.status.connected" @click="bench.control('stop')"><b>E-STOP</b><span>急停</span></button>
-        <button class="quick tone-orange" :disabled="!state.status.connected" @click="bench.control('pause')"><b>PAUSE</b><span>暂停</span></button>
-        <button class="quick tone-teal" :disabled="!state.status.connected" @click="bench.control('resume')"><b>RESUME</b><span>恢复</span></button>
+        <button class="quick tone-red" :disabled="!bench.controls.value.canStop" @click="bench.control('stop')">
+          <b>E-STOP</b><span>{{ state.status.simulation ? '停止模拟' : '软件急停' }}</span>
+        </button>
+        <button class="quick tone-orange" :disabled="!bench.controls.value.canPause || bench.controlBusy.value" @click="bench.control('pause')">
+          <b>PAUSE</b><span>暂停</span>
+        </button>
+        <button class="quick tone-teal" :disabled="!bench.controls.value.canResume || bench.controlBusy.value" :title="bench.controls.value.resumeTitle" @click="bench.control('resume')">
+          <b>RESUME</b><span>{{ bench.controls.value.resumeLabel }}</span>
+        </button>
         <div class="connection-status"><span>连接状态</span><b><i :class="{ online: state.status.connected }"></i>{{ state.status.connected ? '已连接' : '未连接' }}</b></div>
         <div class="robot-status"><span>机械臂状态</span><b :title="bench.robotName.value"><i :class="{ online: state.status.enabled }"></i>{{ bench.robotName.value }}</b></div>
       </section>

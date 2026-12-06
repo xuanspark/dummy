@@ -25,6 +25,11 @@
       <b>{{ Number(operation.elapsed_s || 0).toFixed(1) }} 秒</b>
       <small>以设备反馈为准</small>
     </div>
+    <div v-if="bench.controls.value.pending || bench.controls.value.paused" class="diagnostic-operation" role="status">
+      <Icon name="clock" />
+      <b>{{ bench.robotName.value }}</b>
+      <span>{{ bench.controls.value.pending ? '等待设备确认已暂停，暂不可继续运行' : '继续运行需单独确认，当前不是急停状态' }}</span>
+    </div>
   </section>
 </template>
 

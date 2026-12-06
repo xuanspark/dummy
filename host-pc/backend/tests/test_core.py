@@ -50,7 +50,7 @@ def test_sequence_hand_actions_and_loops():
     events = []
     state, completed, _ = run_program(robot, points, RunControl(), events.append, loops=2, start_index=1)
     assert (state, completed) == ("succeeded", 2)
-    assert robot.commands == [motion_command(points[1]), "!HD_O"] * 2
+    assert robot.commands == [motion_command(points[1]), "!HD_O", motion_command(points[1])]
     assert robot.snapshot()["joints_deg"][0] == 10
 
 

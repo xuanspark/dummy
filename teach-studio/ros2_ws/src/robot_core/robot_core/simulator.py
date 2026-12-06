@@ -61,15 +61,13 @@ class SimulatedRobot:
                 time.sleep(0.005)
             control.check()
             with self.lock:
-                if point.hand_action == "open":
-                    self.commands.append("!HD_O")
-                    self.hand_percent = 100.0
-                elif point.hand_action == "close":
-                    self.commands.append("!HD_C")
-                    self.hand_percent = 0.0
-                elif point.hand_action == "percent":
-                    self.commands.append(f"!HD_POS {point.hand_percent:.4f}")
-                    self.hand_percent = point.hand_percent
+                if point.hand_action != "none":
+                    target = 100 if point.hand_action == "open" else 0 if point.hand_action == "close" else round(point.hand_percent)
+                    # 与真实设备一致，按整数百分比比较最新反馈，不修改已保存点位。
+                    if self.hand_percent is None or round(self.hand_percent) != target:
+                        command = {"open": "!HD_O", "close": "!HD_C", "percent": f"!HD_POS {target:.4f}"}[point.hand_action]
+                        self.commands.append(command)
+                        self.hand_percent = float(target)
         finally:
             with self.lock:
                 self.active = False

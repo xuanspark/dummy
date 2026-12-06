@@ -1,12 +1,14 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
-import { request, taskNames } from './api.js'
+import { request } from './api.js'
 import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
+import { controlState, robotStateName } from './controls.mjs'
 
 export function useWorkbench(edition) {
   const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [], faultSnapshot: null })
   const connection = reactive({ port: '', baudrate: 115200, ports: [] })
   const dialog = ref(null)
   const confirmed = ref(false)
+  const controlBusy = ref(false)
   let confirmResolve
   let timer
   let cursor = 0
@@ -15,16 +17,8 @@ export function useWorkbench(edition) {
   let lastFaultKey = ''
   const ready = computed(() => state.status.connected && !state.busy && !state.status.active_task_id)
   const canMove = computed(() => movementAllowed(state.status, state.busy))
-  const robotName = computed(() => {
-    const status = state.status
-    if (!status.connected) return '设备离线'
-    if (status.requires_review) return '结果待核对'
-    if (status.state === 'EMERGENCY_STOP') return '急停锁定'
-    if (status.fault && status.fault !== 'none') return '设备故障'
-    if (status.teaching) return '拖动示教'
-    if (status.active_task_id || status.active) return taskNames[state.task?.state] || '运行中'
-    return status.enabled ? '已使能 · 就绪' : '已失能 · 待机'
-  })
+  const controls = computed(() => controlState(state.status, state.task))
+  const robotName = computed(() => robotStateName(state.status, state.task))
   function log(text, direction = 'system', at) {
     state.logs.push({ text, direction, at: at || new Date().toLocaleTimeString('zh-CN', { hour12: false }) })
     if (state.logs.length > 600) state.logs.splice(0, state.logs.length - 600)
@@ -125,15 +119,46 @@ export function useWorkbench(edition) {
     return perform(action)
   }
   async function control(value) {
-    if (value === 'stop') return command('!STOP', false)
-    const identifier = state.status.active_task_id
-    if (!identifier) return command(value === 'pause' ? '!PAUSE' : value === 'resume' ? '!RESUME' : '!STOP')
-    // 急停和停止可在其他请求等待应答时独立提交。
+    if (value === 'stop') {
+      // 模拟任务只走调度接口，真实设备仍独立发送急停，不受其他请求阻塞。
+      if (!state.status.simulation) return command('!STOP', false)
+      if (!state.status.active_task_id) return
+      try {
+        const result = await request(`/tasks/${state.status.active_task_id}/control`, 'POST', { command: 'stop' })
+        log(result.message)
+        await refresh()
+      } catch (error) { state.error = error.message; log(error.message, 'error') }
+      return
+    }
+    if (controlBusy.value) return
+    const policy = controls.value
+    if ((value === 'pause' && !policy.canPause) || (value === 'resume' && !policy.canResume)) {
+      state.error = value === 'pause' ? '当前状态不能暂停，请核对设备反馈' : '当前状态不能恢复，请核对设备及残留任务'
+      return
+    }
+    controlBusy.value = true
     try {
-      const result = await request(`/tasks/${identifier}/control`, 'POST', { command: value })
+      const identifier = state.status.active_task_id || null
+      if (value === 'resume') {
+        const emergency = controls.value.emergency
+        if (!await confirm(emergency ? '解除急停' : '继续已暂停动作', emergency
+          ? '请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。'
+          : '将继续当前暂停的动作或任务，请确认已松手且运动区域安全。')) return
+        if (!controls.value.canResume || controls.value.emergency !== emergency ||
+          (state.status.active_task_id || null) !== identifier) {
+          throw new Error('设备状态已变化，本次未发送恢复指令，请重新核对')
+        }
+      }
+      // HOME 等长请求占用普通操作入口时，暂停与恢复仍须独立提交。
+      const deviceCommand = value === 'pause' ? '!PAUSE' : '!RESUME'
+      if (!identifier) log(deviceCommand, 'tx')
+      const result = identifier
+        ? await request(`/tasks/${identifier}/control`, 'POST', { command: value })
+        : await request('/device/command', 'POST', { command: deviceCommand, confirmed: true })
       log(result.message)
       await refresh()
     } catch (error) { state.error = error.message; log(error.message, 'error') }
+    finally { controlBusy.value = false }
   }
   function exportLogs() {
     const blob = new Blob([state.logs.map(row => `${row.at}\t${row.direction}\t${row.text}`).join('\n')], { type: 'text/plain;charset=utf-8' })
@@ -160,5 +185,5 @@ export function useWorkbench(edition) {
     timer = setInterval(refresh, 650)
   })
   onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); finishConfirm(false) })
-  return { state, connection, dialog, confirmed, ready, canMove, robotName, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
+  return { state, connection, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
 }

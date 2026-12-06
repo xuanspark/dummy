@@ -13,6 +13,10 @@
     <section class="card teach-editor">
       <header class="editor-header"><div class="program-title"><Icon name="teach" /><input v-model="program.name" aria-label="程序名称" maxlength="100" @input="dirty = true" /><span class="save-indicator" :class="{ dirty }">{{ dirty ? '未保存' : program.id ? '已保存' : '新程序' }}</span></div><div class="editor-modes"><button :class="{ active: mode === 'edit' }" @click="mode = 'edit'">数值编辑</button><button :class="{ active: mode === 'drag' }" @click="mode = 'drag'">实体示教</button></div></header>
       <div class="teach-actions">
+        <label v-if="mode === 'drag'">
+          <input v-model="includeHand" type="checkbox" :disabled="bench.state.busy" aria-label="同时采集手爪开度" />
+          同时采集手爪开度（默认采集，回放时开度未变不动作）
+        </label>
         <template v-if="mode === 'drag'"><button class="button warning" :disabled="!bench.ready.value || bench.state.status.teaching" @click="enter"><Icon name="motion" />进入示教</button><button class="button primary" :disabled="!bench.ready.value || !bench.state.status.teaching" @click="record"><Icon name="point" />记录当前位置</button></template>
         <button v-else class="button" :disabled="bench.state.busy" @click="add"><Icon name="plus" />新增点位</button>
         <span class="point-total">{{ program.points.length }} 个点位<span>· 六轴 + 手爪</span></span><button class="button" :disabled="bench.state.busy" @click="save"><Icon name="save" />保存程序</button><button class="button" :disabled="!bench.ready.value" @click="finish">结束并休息</button>

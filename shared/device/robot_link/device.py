@@ -239,7 +239,7 @@ class SerialRobot:
     def command(self, command):
         command = validate_command(command)
         name = command.split()[0]
-        exclusive = name not in QUERIES and name != "!STOP"
+        exclusive = name not in QUERIES | {"!STOP", "!PAUSE", "!RESUME"}
         if exclusive and not self.operation_lock.acquire(blocking=False):
             raise ValueError("已有设备操作正在执行，请等待完成")
         try:
@@ -315,16 +315,25 @@ class SerialRobot:
             command = "&" + ",".join(f"{v:.4f}" for v in (*joints, speed))
             self._motion(command, control)
             if point.hand_action != "none":
+                # 保留各点原始目标，以最新反馈决定是否需要动作，不能只比较相邻目标。
+                state = self.refresh()
+                target = 100 if point.hand_action == "open" else 0 if point.hand_action == "close" else round(point.hand_percent)
+                current = state["hand_percent"]
+                if point.hand_action == "percent" and (current is None or not math.isfinite(current)):
+                    raise ValueError("手爪开度反馈无效，不能判断是否需要动作，请核对设备状态")
+                unchanged = current is not None and math.isfinite(current) and round(current) == target
                 hand_command = {"open": "!HD_O", "close": "!HD_C", "percent": f"!HD_POS {round(point.hand_percent)}"}[point.hand_action]
-                self._motion(hand_command, control)
-                if point.hand_action == "open":
-                    self.reference = True
+                # 本次连接尚无参考时，显式张开仍须由固件确认，不能凭反馈伪造参考。
+                if not unchanged or (point.hand_action == "open" and not self.reference):
+                    self._motion(hand_command, control)
+                    if point.hand_action == "open":
+                        self.reference = True
             actual = self.refresh()
             if max(abs(a - b) for a, b in zip(joints, actual["joints_deg"])) > 0.5:
                 raise ValueError("运动返回完成，但六轴回读误差超过 0.5°")
             if point.hand_action != "none":
                 target = 100 if point.hand_action == "open" else 0 if point.hand_action == "close" else round(point.hand_percent)
-                if actual["hand_percent"] is None or abs(actual["hand_percent"] - target) > 2:
+                if actual["hand_percent"] is None or not math.isfinite(actual["hand_percent"]) or abs(actual["hand_percent"] - target) > 2:
                     raise ValueError("手爪回读未达到目标开度，请检查标定和运动状态")
         except (TimeoutError, ConnectionError):
             self.review_required = True

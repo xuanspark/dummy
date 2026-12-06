@@ -39,19 +39,19 @@ def set_teach(body: TeachBody, request: Request):
 
 
 @router.post("/programs/{program_id}/record")
-def record_point(program_id: int, request: Request):
+def record_point(program_id: int, request: Request, include_hand: bool = True):
     runtime = request.app.state.runtime
     status = runtime.status()
     if not status.get("connected") or not status.get("teaching") or status.get("active_task_id"):
         raise ValueError("仅允许在有效示教状态下采集当前位置")
     store = request.app.state.store
     program = store.get_program(program_id)
-    if status.get("hand_percent") is None or status.get("hand_calibrated") is False:
+    if include_hand and (status.get("hand_percent") is None or status.get("hand_calibrated") is False):
         raise ValueError("手爪反馈或标定无效，无法保存完整七通道示教点")
     point = {
         "joints_deg": status["joints_deg"],
-        "hand_action": "percent",
-        "hand_percent": status["hand_percent"],
+        "hand_action": "percent" if include_hand else "none",
+        "hand_percent": status["hand_percent"] if include_hand else 0,
         "kind": "manual",
         "speed": 5.0,
     }

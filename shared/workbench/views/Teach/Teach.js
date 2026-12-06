@@ -10,10 +10,15 @@ export default defineComponent({
     const program = reactive({ id: null, name: '示教程序 01', note: '', points: [], revision: null })
     const dirty = ref(false)
     const mode = ref('edit')
+    const includeHand = ref(true)
     const selected = ref(0)
     const options = reactive({ loops: 2, speed_scale: 1, start_index: 0 })
     const currentPoint = computed(() => program.points[selected.value])
-    const progress = computed(() => taskNames[props.bench.state.task?.state] || '等待执行')
+    const progress = computed(() => {
+      const controls = props.bench.controls.value
+      if (controls.emergency || controls.pending || controls.paused) return props.bench.robotName.value
+      return taskNames[props.bench.state.task?.state] || '等待执行'
+    })
     const reload = async () => { programs.value = await request('/programs') }
     function apply(value) {
       Object.assign(program, value)
@@ -40,7 +45,7 @@ export default defineComponent({
       await reload()
       return result
     }
-    const save = () => props.bench.perform(saveData, '程序与七通道点位已保存')
+    const save = () => props.bench.perform(saveData, '程序与点位已保存')
     function add() {
       if (program.points.length >= 1000) return
       program.points.push(newPoint())
@@ -55,16 +60,16 @@ export default defineComponent({
     const handValue = point => point.hand_action === 'none' ? '' : point.hand_action === 'open' ? 100 : point.hand_action === 'close' ? 0 : point.hand_percent
     const record = () => props.bench.perform(async () => {
       await saveData()
-      apply(await request(`/programs/${program.id}/record`, 'POST'))
+      apply(await request(`/programs/${program.id}/record?include_hand=${includeHand.value}`, 'POST'))
       selected.value = program.points.length - 1
       await reload()
-    }, '真实七通道采点已保存')
+    }, '采点已保存；手爪动作以该点记录为准')
     async function enter() {
       if (!await props.bench.confirm('进入实体示教', '请扶稳机械臂，进入后六轴将失能。保持姿态稳定后再采点。')) return
       return props.bench.perform(() => request('/teach/mode', 'POST', { enabled: true }), '已进入实体示教，停稳后记录点位')
     }
     async function finish() {
-      if (!await props.bench.confirm('结束录入并休息', '已存点位会保留。请松手并清空运动区域，机械臂将退出示教、回 REST 并失能。')) return
+      if (!await props.bench.confirm('结束录入并休息', '已存点位会保留。请松手并清空运动区域，机械臂将退出示教、回 REST、闭合手爪并失能；这是独立收尾动作。')) return
       return props.bench.perform(async () => {
         let saveError
         try { await saveData() }
@@ -113,6 +118,6 @@ export default defineComponent({
         if (programs.value.length) apply(await request(`/programs/${programs.value[0].id}`))
       } catch (error) { props.bench.log(error.message, 'error') }
     })
-    return { programs, program, dirty, mode, selected, options, currentPoint, progress, jointLimits, create, select, save, add, changeHand, handValue, record, enter, finish, run, exportProgram, importProgram }
+    return { programs, program, dirty, mode, includeHand, selected, options, currentPoint, progress, jointLimits, create, select, save, add, changeHand, handValue, record, enter, finish, run, exportProgram, importProgram }
   },
 })
