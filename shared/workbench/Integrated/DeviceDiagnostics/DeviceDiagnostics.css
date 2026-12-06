@@ -29,7 +29,16 @@
 .feedback-toast span {
   flex: 1;
   min-width: 0;
+  max-height: 4.5em;
+  overflow-y: auto;
   overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.feedback-toast span:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 .feedback-toast button {

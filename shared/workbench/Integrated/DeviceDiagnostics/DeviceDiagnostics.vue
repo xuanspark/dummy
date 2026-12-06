@@ -9,7 +9,7 @@
       :role="bench.state.error ? 'alert' : 'status'"
     >
       <Icon :name="bench.state.error ? 'close' : 'info'" />
-      <span>{{ bench.state.error || bench.state.notice }}</span>
+      <span tabindex="0" aria-label="提示详情">{{ bench.state.error || bench.state.notice }}</span>
       <button
         type="button"
         aria-label="关闭提示"
