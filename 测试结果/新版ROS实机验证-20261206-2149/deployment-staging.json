@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-06T21:52:08.162083+08:00",
+  "command": "set -e\ntest ! -e /opt/t3/live-20261206-2149\nmkdir /opt/t3/live-20261206-2149\ntar -xzf /tmp/t3-live-20261206-2149.tar.gz -C /opt/t3/live-20261206-2149\n/usr/bin/python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nroot=Path('/opt/t3/live-20261206-2149')\nmanifest=json.loads(Path('/tmp/t3-live-20261206-2149-manifest.json').read_text())\nfor entry in manifest['files']:\n    value=(root/entry['path']).read_bytes()\n    assert len(value)==entry['bytes']\n    assert hashlib.sha256(value).hexdigest()==entry['sha256']\nprint(json.dumps({'files_verified':len(manifest['files']),'version':'0.7.1','service_started':False,'device_connected':False}))\nPY\n",
+  "stdout": "{\"files_verified\": 93, \"version\": \"0.7.1\", \"service_started\": false, \"device_connected\": false}\n",
+  "stderr": "",
+  "exit_code": 0,
+  "source_manifest": "9f15bbfd9b79c759ec17e01fc45d2db8410238286c23c75d220b5d3a16a4d2a6"
+}
