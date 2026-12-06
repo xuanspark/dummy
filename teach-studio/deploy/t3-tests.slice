@@ -1,0 +1,12 @@
+[Unit]
+Description=T3 background test resource budget
+
+[Slice]
+CPUAccounting=yes
+CPUQuota=50%
+CPUWeight=10
+MemoryAccounting=yes
+MemoryHigh=512M
+TasksMax=160
+IOAccounting=yes
+IOWeight=10
