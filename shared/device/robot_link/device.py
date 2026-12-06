@@ -132,7 +132,7 @@ class SerialRobot:
                 if operation["state"] == "waiting":
                     operation["elapsed_s"] = round(time.monotonic() - operation["started_monotonic"], 2)
                 operation.pop("started_monotonic", None)
-            return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "port_open": bool(self.link), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required, "operation": operation}
+            return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "port_open": bool(self.link), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required, "operation": operation, "log_session_id": getattr(self.link, "session_id", None)}
 
     def _begin_operation(self, command, request_id=None):
         identifier = time.time_ns()
@@ -199,8 +199,8 @@ class SerialRobot:
         link = self.link
         if not link:
             raise ConnectionError("请先连接机械臂串口")
-        position = link.request("#GETJPOS", timeout=2)
-        status = link.request("#STATUS", timeout=2)
+        position = link.request("#GETJPOS", timeout=2, source="poll")
+        status = link.request("#STATUS", timeout=2, source="poll")
         line = next((s for s in position["lines"] if s.startswith("GetJPos OK ")), "")
         values = line.removeprefix("GetJPos OK ").split()[:6]
         if len(values) != 6:

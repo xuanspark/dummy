@@ -24,7 +24,7 @@ export default defineComponent({
     const history = []
     let historyIndex = 0
     const lines = computed(() => bench.state.logs.filter(item => filter.value === 'all' || item.direction === filter.value))
-    watch(() => bench.state.logs.length, async () => {
+    watch(() => bench.state.logs.at(-1)?.id, async () => {
       await nextTick()
       terminal.value?.scrollTo({ top: terminal.value.scrollHeight })
     })

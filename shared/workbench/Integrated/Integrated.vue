@@ -78,8 +78,8 @@
       <div class="workspace-body">
         <main class="page-content"><KeepAlive><component :is="current.component" :bench="bench" /></KeepAlive></main>
         <section class="terminal-panel" aria-label="设备终端">
-          <div class="terminal-heading"><span><Icon name="terminal" />终端 · 信息显示<small>指令与返回信息</small></span><div><button :class="{ active: filter === 'all' }" @click="filter = 'all'">全部</button><button :class="{ active: filter === 'error' }" @click="filter = 'error'">异常</button><button @click="bench.exportLogs">导出</button><button @click="state.logs = []">清空</button></div></div>
-          <div ref="terminal" class="terminal-output" role="log" aria-live="off"><div v-for="(row, index) in lines" :key="index" class="log-line" :class="row.direction"><time>{{ row.at }}</time><b>{{ ({ tx: '发送', rx: '接收', error: '异常', system: '系统' })[row.direction] || '系统' }}</b><span>{{ row.text }}</span></div><div v-if="!lines.length" class="log-empty">暂无匹配信息</div></div>
+          <div class="terminal-heading"><span><Icon name="terminal" />终端 · 信息显示<small>按收发时间排序 · 自动轮询不显示</small></span><div><button :class="{ active: filter === 'all' }" @click="filter = 'all'">全部</button><button :class="{ active: filter === 'error' }" @click="filter = 'error'">异常</button><button @click="bench.exportLogs">导出</button><button @click="bench.clearLogs">清空</button></div></div>
+          <div ref="terminal" class="terminal-output" role="log" aria-live="off"><div v-for="row in lines" :key="row.id" class="log-line" :class="row.direction"><time>{{ row.at }}</time><b>{{ ({ tx: '发送', rx: '接收', error: '异常', system: '系统' })[row.direction] || '系统' }}</b><span>{{ row.text }}</span></div><div v-if="!lines.length" class="log-empty">暂无匹配信息</div></div>
           <form class="terminal-form" @submit.prevent="submit"><span>›</span><input v-model="input" aria-label="终端命令" placeholder="输入命令，例如 #STATUS；↑ ↓ 调取历史" spellcheck="false" @keydown.up.prevent="recall(-1)" @keydown.down.prevent="recall(1)" /><button class="button" :disabled="state.busy || !input.trim() || !state.status.connected">发送<Icon name="arrow" /></button></form>
         </section>
       </div>

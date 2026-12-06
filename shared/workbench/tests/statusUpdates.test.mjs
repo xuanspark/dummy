@@ -291,7 +291,7 @@ test('日志请求失败不伪装成设备离线，增量游标仍可重试', as
     if (path === '/health') return { runtime: 'serial' }
     if (path.startsWith('/device/logs')) {
       if (attempts++ === 0) return Promise.reject(new Error('日志失败'))
-      return { cursor: 8, entries: [{ text: '设备反馈' }] }
+      return { cursor: 8, entries: [{ seq: 8, text: '设备反馈' }] }
     }
   } })
   h.updates.start()
@@ -302,6 +302,64 @@ test('日志请求失败不伪装成设备离线，增量游标仍可重试', as
   await h.advance(1000)
   assert.equal(h.result.logs[0].text, '设备反馈')
   assert.equal(h.calls.filter(path => path === '/device/logs?after=0').length, 2)
+  h.updates.stop()
+})
+
+test('日志重取与重叠批次不重复追加，清零请求游标也保留已接受位置', async () => {
+  const h = harness({ request: path => {
+    if (path === '/health') return { runtime: 'serial' }
+    if (path.startsWith('/device/logs')) return {
+      session_id: 'a', cursor: 2, entries: [{ seq: 1, text: '发送' }, { seq: 2, text: '接收' }, { seq: 2, text: '接收' }],
+    }
+  } })
+  h.updates.start()
+  await flush()
+  h.sockets[0].packet({ ...normal, simulation: false, log_session_id: 'a' })
+  await h.advance(1000)
+  h.updates.resetLogs()
+  await h.advance(1000)
+  assert.deepEqual(h.result.logs.map(row => row.seq), [1, 2])
+  assert.equal(h.calls.filter(path => path === '/device/logs?after=0').length, 2)
+  h.updates.stop()
+})
+
+test('新连接重置期间迟到的旧日志被丢弃，新会话序号可从1开始', async () => {
+  const pending = deferred()
+  let generation = 'a'
+  const h = harness({ request: path => {
+    if (path === '/health') return { runtime: 'serial' }
+    if (path.startsWith('/device/logs')) return generation === 'a' ? pending.promise
+      : { session_id: 'b', cursor: 1, entries: [{ seq: 1, text: '新连接记录' }] }
+  } })
+  h.updates.start()
+  h.sockets[0].packet({ ...normal, simulation: false, log_session_id: 'a' })
+  await flush()
+  h.updates.resetLogs()
+  generation = 'b'
+  h.sockets[0].packet({ ...normal, simulation: false, log_session_id: 'b' })
+  pending.resolve({ session_id: 'a', cursor: 80, entries: [{ seq: 80, text: '旧记录' }] })
+  await flush()
+  await h.advance(1000)
+  assert.deepEqual(h.result.logs.map(row => row.text), ['新连接记录'])
+  h.updates.stop()
+})
+
+test('后台先切换日志会话而状态尚未更新时，不用旧游标跳过新会话开头', async () => {
+  let generation = 'a'
+  const h = harness({ request: path => {
+    if (path === '/health') return { runtime: 'serial' }
+    if (path.startsWith('/device/logs')) {
+      if (generation === 'a') return { session_id: 'a', cursor: 80, entries: [{ seq: 80, text: '旧会话' }] }
+      return { session_id: 'b', cursor: 1, entries: path.endsWith('after=0') ? [{ seq: 1, text: '新会话开头' }] : [] }
+    }
+  } })
+  h.updates.start()
+  h.sockets[0].packet({ ...normal, simulation: false })
+  await flush()
+  generation = 'b'
+  await h.advance(1000)
+  await h.advance(1000)
+  assert.deepEqual(h.result.logs.map(row => row.text), ['旧会话', '新会话开头'])
   h.updates.stop()
 })
 

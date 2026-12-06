@@ -1,12 +1,13 @@
 """按事务号匹配应答，保留原始日志；超时不会自动重发。"""
 
-from collections import deque
+from collections import OrderedDict, deque
 from datetime import datetime
 import json
 from pathlib import Path
 import re
 import threading
 import time
+from uuid import uuid4
 
 import serial
 
@@ -16,6 +17,8 @@ class SerialLink:
         self.lock = threading.RLock()
         self.write_lock = threading.Lock()
         self.pending = {}
+        self.transaction_sources = OrderedDict()
+        self.session_id = uuid4().hex
         self.sequence = 0
         self.counter = int(time.time() * 1000) % 1_000_000_000
         self.entries = deque(maxlen=1200)
@@ -33,10 +36,12 @@ class SerialLink:
         self.reader.start()
         self.record("system", f"已连接 {port}，波特率 {baudrate}")
 
-    def record(self, direction, text):
+    def record(self, direction, text, *, source="device", transaction_id=None):
         with self.lock:
             self.sequence += 1
-            entry = {"seq": self.sequence, "at": datetime.now().astimezone().isoformat(timespec="milliseconds"), "direction": direction, "text": text}
+            entry = {"seq": self.sequence, "at": datetime.now().astimezone().isoformat(timespec="milliseconds"),
+                     "direction": direction, "text": text, "session_id": self.session_id,
+                     "source": source, "transaction_id": transaction_id}
             self.entries.append(entry)
             if not self.output.closed:
                 self.output.write(json.dumps(entry, ensure_ascii=False) + "\n")
@@ -48,7 +53,7 @@ class SerialLink:
         ending = {"#STATUS": "Status End", "#ONLINE": "Online End", "#GETLIMIT": "GetLimit End"}.get(command.split()[0])
         return line.startswith(ending) if ending else bool(re.search(r"\bOK\b", line))
 
-    def begin(self, command):
+    def begin(self, command, *, source="operation"):
         if not isinstance(command, str) or not command or len(command) > 240 or any(ord(c) < 32 or ord(c) > 126 for c in command):
             raise ValueError("命令必须是单行 ASCII 字符，长度不超过 240")
         with self.lock:
@@ -56,12 +61,17 @@ class SerialLink:
                 raise ConnectionError(self.error or "串口已断开")
             self.counter += 1
             identifier = self.counter
-            item = {"id": identifier, "command": command, "lines": [], "done": threading.Event(), "started": time.monotonic()}
+            item = {"id": identifier, "command": command, "lines": [], "done": threading.Event(),
+                    "started": time.monotonic(), "source": source}
             self.pending[identifier] = item
+            # 已完成或超时的迟到应答仍沿用原事务来源，不能把后台轮询误显示为操作。
+            self.transaction_sources[identifier] = source
+            if len(self.transaction_sources) > 1200:
+                self.transaction_sources.popitem(last=False)
         try:
             payload = f"T:{identifier} {command}"
-            self.record("tx", payload)
             with self.write_lock:
+                self.record("tx", payload, source=source, transaction_id=identifier)
                 self.connection.write((payload + "\n").encode("ascii"))
             return item
         except Exception as exc:
@@ -72,7 +82,8 @@ class SerialLink:
     def finish(self, item, timeout=8):
         try:
             if not item["done"].wait(timeout):
-                self.record("error", f"事务 {item['id']} 超时；结果待核对，未自动重发")
+                self.record("error", f"事务 {item['id']} 超时；结果待核对，未自动重发",
+                            source=item["source"], transaction_id=item["id"])
                 raise TimeoutError("设备应答超时，结果待核对；未自动重发")
             if item.get("error"):
                 raise ConnectionError(item["error"])
@@ -85,8 +96,8 @@ class SerialLink:
             with self.lock:
                 self.pending.pop(item["id"], None)
 
-    def request(self, command, timeout=8):
-        return self.finish(self.begin(command), timeout)
+    def request(self, command, timeout=8, *, source="operation"):
+        return self.finish(self.begin(command, source=source), timeout)
 
     def discard(self, item):
         with self.lock:
@@ -103,8 +114,11 @@ class SerialLink:
                     continue
                 raw, _, buffer = buffer.partition(b"\n")
                 line = raw.decode("utf-8", errors="replace").rstrip("\r")
-                self.record("rx", line)
                 match = re.match(r"R:(\d+) (.*)", line)
+                identifier = int(match[1]) if match else None
+                with self.lock:
+                    source = self.transaction_sources.get(identifier, "device")
+                self.record("rx", line, source=source, transaction_id=identifier)
                 if match:
                     with self.lock:
                         item = self.pending.get(int(match[1]))
@@ -124,7 +138,7 @@ class SerialLink:
     def logs(self, after=0):
         with self.lock:
             rows = [dict(row) for row in self.entries if row["seq"] > after]
-            return {"entries": rows, "cursor": self.sequence}
+            return {"entries": rows, "cursor": self.sequence, "session_id": self.session_id}
 
     def close(self):
         self.running = False

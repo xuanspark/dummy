@@ -23,7 +23,7 @@ export default defineComponent({
     ]
     const current = computed(() => pages.find(item => item.key === page.value))
     const lines = computed(() => bench.state.logs.filter(row => filter.value === 'all' || row.direction === filter.value))
-    watch(() => bench.state.logs.length, async () => {
+    watch(() => bench.state.logs.at(-1)?.id, async () => {
       await nextTick()
       terminal.value?.scrollTo({ top: terminal.value.scrollHeight })
     })

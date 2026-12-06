@@ -14,13 +14,15 @@ class FakeLink:
 
     def __init__(self, *args):
         self.commands = []
+        self.sources = []
         self.pending = {}
         self.closed = False
         self.hand_online = True
         self.hand_raw = -100
 
-    def request(self, command, timeout=8):
+    def request(self, command, timeout=8, *, source="operation"):
         self.commands.append(command)
+        self.sources.append(source)
         if command == "#GETJPOS":
             lines = ["GetJPos OK 0 0 90 0 0 0 H:0"]
         elif command == "#STATUS":
@@ -70,6 +72,12 @@ def test_connection_only_queries_and_offline_hand_has_no_percent(robot):
     assert robot.snapshot()["hand_percent"] == 50
     robot.link.hand_online = False
     assert robot.refresh()["hand_percent"] is None
+
+
+def test_manual_query_and_automatic_refresh_have_distinct_sources(robot):
+    assert robot.link.sources == ["poll", "poll"]
+    robot.command("#STATUS")
+    assert robot.link.sources == ["poll", "poll", "operation", "poll", "poll"]
 
 
 def test_motion_mutex_still_allows_emergency_stop(robot):
@@ -166,11 +174,11 @@ def test_waiting_operation_visible_during_blocking_command(robot):
     started, release = threading.Event(), threading.Event()
     errors = []
 
-    def request(command, timeout=8):
+    def request(command, timeout=8, *, source="operation"):
         if command == "!HOME":
             started.set()
             assert release.wait(2)
-        return original(command, timeout)
+        return original(command, timeout, source=source)
 
     robot.link.request = request
     def run():
@@ -196,10 +204,10 @@ def test_waiting_operation_visible_during_blocking_command(robot):
 
 def test_failed_control_retains_error_and_requires_review(robot):
     original = robot.link.request
-    def request(command, timeout=8):
+    def request(command, timeout=8, *, source="operation"):
         if command == "!HOME":
             raise ValueError("Home Error: node_safety_latched node=7")
-        return original(command, timeout)
+        return original(command, timeout, source=source)
     robot.link.request = request
     with pytest.raises(ValueError):
         robot.command("!HOME")
@@ -224,11 +232,11 @@ def test_home_wait_allows_pause_resume_and_stop_but_blocks_new_motion(robot):
     started, release = threading.Event(), threading.Event()
     errors = []
 
-    def request(command, timeout=8):
+    def request(command, timeout=8, *, source="operation"):
         if command == "!HOME":
             started.set()
             assert release.wait(3)
-        return original(command, timeout)
+        return original(command, timeout, source=source)
 
     robot.link.request = request
 

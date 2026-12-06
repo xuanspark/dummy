@@ -27,9 +27,18 @@ export function createStatusUpdates({
   let health = {}
   let nextHealth = 0
   let cursor = 0
+  let logGeneration = 0
+  let statusLogSession = null
+  const logPositions = new Map()
   let previousChannel = 'stopped'
 
   function acceptStatus(value) {
+    const nextSession = value.log_session_id || value.log_directory
+    if (nextSession && nextSession !== statusLogSession) {
+      statusLogSession = nextSession
+      cursor = 0
+      logGeneration++
+    }
     clearTimer(freshnessTimer)
     status = value
     onStatus(value)
@@ -119,17 +128,31 @@ export function createStatusUpdates({
           }
         }
       }
-      if (!stopped && status.connected && !status.simulation && health.runtime && health.runtime !== 'local_simulation') {
+      if (!stopped && (status.connected || status.port_open) && !status.simulation && health.runtime && health.runtime !== 'local_simulation') {
+        const requestedGeneration = logGeneration
+        const requestedCursor = cursor
         try {
           const result = await request(`/device/logs?after=${cursor}`)
-          if (stopped) return
-          if (result.cursor < cursor) cursor = 0
-          else {
-            cursor = result.cursor
-            onLogs(result.entries)
+          if (stopped || requestedGeneration !== logGeneration) return
+          // 旧会话的迟到响应不能混入新连接；相同会话重置游标也不会重复追加。
+          if (result.session_id && status.log_session_id && result.session_id !== status.log_session_id) return
+          const sessionId = result.session_id || status.log_session_id || status.log_directory || status.port || 'legacy'
+          // 兼容先收到日志、后收到状态的新会话；用旧游标请求得到的空批次不能跳过开头。
+          if (!logPositions.has(sessionId) && requestedCursor > 0) { cursor = 0; return }
+          let position = logPositions.get(sessionId) || 0
+          const entries = []
+          for (const row of [...result.entries].sort((left, right) => left.seq - right.seq)) {
+            if (Number.isSafeInteger(row.seq) && row.seq > position) {
+              entries.push(row)
+              position = row.seq
+            }
           }
+          onLogs(entries, { sessionId })
+          cursor = Math.max(position, result.cursor, ...entries.map(row => row.seq))
+          logPositions.set(sessionId, cursor)
+          if (logPositions.size > 16) logPositions.delete(logPositions.keys().next().value)
         } catch (error) {
-          if (stopped) return
+          if (stopped || requestedGeneration !== logGeneration) return
           onError(`服务连接失败：日志读取失败，${error.message}`)
           failed = true
         }
@@ -162,7 +185,7 @@ export function createStatusUpdates({
       }
       return value
     },
-    resetLogs() { cursor = 0 },
+    resetLogs() { cursor = 0; logGeneration++ },
     start() {
       if (!stopped) return
       stopped = false

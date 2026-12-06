@@ -5,6 +5,7 @@ import { controlState, robotStateName } from './controls.mjs'
 import { channelNames } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
+import { createTerminalLog } from './terminalLog.mjs'
 
 export function useWorkbench(edition) {
   const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [], faultSnapshot: null, statusChannel: 'connecting' })
@@ -21,10 +22,9 @@ export function useWorkbench(edition) {
   const controls = computed(() => controlState(state.status, state.task))
   const robotName = computed(() => robotStateName(state.status, state.task))
   const statusChannelLabel = computed(() => channelNames[state.statusChannel])
-  function log(text, direction = 'system', at) {
-    state.logs.push({ text, direction, at: at || new Date().toLocaleTimeString('zh-CN', { hour12: false }) })
-    if (state.logs.length > 600) state.logs.splice(0, state.logs.length - 600)
-  }
+  const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
+  const log = terminalLog.log
+  const clearLogs = terminalLog.clear
   function updateStatus(status) {
     state.status = status
     syncConnectionStatus(connection, status)
@@ -40,9 +40,7 @@ export function useWorkbench(edition) {
     onStatus: updateStatus,
     onTask: (task) => { state.task = task },
     onHealth: (health) => { state.health = health },
-    onLogs: (entries) => {
-      for (const row of entries) log(row.text, row.direction, row.at.slice(11, 23))
-    },
+    onLogs: terminalLog.receive,
     onError: (message) => { state.error = message },
     onRecovered: () => { if (state.error.startsWith('服务连接失败')) state.error = '' },
     onChannel: (value) => { state.statusChannel = value },
@@ -60,7 +58,6 @@ export function useWorkbench(edition) {
       state.notice = message || result?.message || '操作完成'
       clearTimeout(noticeTimer)
       noticeTimer = setTimeout(() => { state.notice = '' }, 4500)
-      log(state.notice)
       await refresh()
       return result
     } catch (error) {
@@ -99,11 +96,9 @@ export function useWorkbench(edition) {
     const urgent = value === '!STOP'
     if (!query && !urgent && ask && !await confirm('确认设备操作', `即将执行 ${value}。请确认机械臂与手爪运动区域已清空；进入示教前请扶稳机械臂。`)) return
     const action = () => request('/device/command', 'POST', { command: value, confirmed: !query })
-    log(value, 'tx')
     if (urgent) {
       try {
-        const result = await action()
-        log(result.message)
+        await action()
         await refresh()
       } catch (error) { state.error = error.message; log(error.message, 'error') }
       return
@@ -117,7 +112,7 @@ export function useWorkbench(edition) {
       if (!state.status.active_task_id) return
       try {
         const result = await request(`/tasks/${state.status.active_task_id}/control`, 'POST', { command: 'stop' })
-        log(result.message)
+        if (state.status.simulation) log(result.message)
         await refresh()
       } catch (error) { state.error = error.message; log(error.message, 'error') }
       return
@@ -143,17 +138,16 @@ export function useWorkbench(edition) {
       }
       // HOME 等长请求占用普通操作入口时，暂停与恢复仍须独立提交。
       const deviceCommand = value === 'pause' ? '!PAUSE' : '!RESUME'
-      if (!identifier) log(deviceCommand, 'tx')
       const result = identifier
         ? await request(`/tasks/${identifier}/control`, 'POST', { command: value })
         : await request('/device/command', 'POST', { command: deviceCommand, confirmed: true })
-      log(result.message)
+      if (state.status.simulation) log(result.message)
       await refresh()
     } catch (error) { state.error = error.message; log(error.message, 'error') }
     finally { controlBusy.value = false }
   }
   function exportLogs() {
-    const blob = new Blob([state.logs.map(row => `${row.at}\t${row.direction}\t${row.text}`).join('\n')], { type: 'text/plain;charset=utf-8' })
+    const blob = new Blob([state.logs.map(row => `${new Date(row.timestamp).toISOString()}\t${row.direction}\t${row.text}`).join('\n')], { type: 'text/plain;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
     link.download = `机械臂终端日志-${new Date().toISOString().slice(0, 10)}.txt`
@@ -176,5 +170,5 @@ export function useWorkbench(edition) {
     scan()
   })
   onUnmounted(() => { updates.stop(); clearTimeout(noticeTimer); finishConfirm(false) })
-  return { state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
+  return { state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, clearLogs, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
 }

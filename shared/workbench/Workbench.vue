@@ -45,10 +45,10 @@
           <div class="terminal-heading">
             <span class="terminal-label"><Icon name="terminal" />通信终端<span class="terminal-counter">{{ state.logs.length }}</span></span>
             <div class="terminal-filters"><button v-for="item in [{ key: 'all', label: '全部' }, { key: 'tx', label: '发送' }, { key: 'rx', label: '接收' }, { key: 'error', label: '异常' }]" :key="item.key" :class="{ active: filter === item.key }" @click="filter = item.key">{{ item.label }}</button></div>
-            <div class="terminal-tools"><button @click="bench.exportLogs">导出日志</button><button @click="state.logs = []">清空显示</button></div>
+            <div class="terminal-tools"><button @click="bench.exportLogs">导出日志</button><button @click="bench.clearLogs">清空显示</button></div>
           </div>
           <div ref="terminal" class="terminal-output" role="log" aria-live="off">
-            <div v-for="(row, index) in lines" :key="index" class="log-line" :class="row.direction"><time>{{ row.at }}</time><b>{{ ({ tx: 'TX', rx: 'RX', error: 'ERR', system: 'SYS' })[row.direction] || 'SYS' }}</b><span>{{ row.text }}</span></div>
+            <div v-for="row in lines" :key="row.id" class="log-line" :class="row.direction"><time>{{ row.at }}</time><b>{{ ({ tx: '发送', rx: '接收', error: '异常', system: '系统' })[row.direction] || '系统' }}</b><span>{{ row.text }}</span></div>
             <div v-if="!lines.length" class="log-empty">暂无匹配日志</div>
           </div>
           <form class="terminal-form" @submit.prevent="submit"><Icon name="terminal" /><input v-model="input" aria-label="终端命令" placeholder="输入设备命令，如 #STATUS；↑ ↓ 调取历史命令" spellcheck="false" @keydown.up.prevent="recall(-1)" @keydown.down.prevent="recall(1)" /><button :disabled="state.busy || !input.trim() || !state.status.connected" type="submit">发送<Icon name="arrow" /></button></form>
