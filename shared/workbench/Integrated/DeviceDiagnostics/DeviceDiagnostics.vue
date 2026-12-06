@@ -14,7 +14,7 @@
         导出故障快照
       </button>
     </div>
-    <div v-if="fault" class="diagnostic-alarm" role="alert">
+    <div v-if="fault && fault.key !== 'stale'" class="diagnostic-alarm" role="alert">
       <Icon name="close" />
       <div><b>{{ fault.title }}</b><span>{{ fault.detail }}</span></div>
       <small v-if="status.fault_detail?.age_ms">故障反馈年龄 {{ status.fault_detail.age_ms }} ms</small>
