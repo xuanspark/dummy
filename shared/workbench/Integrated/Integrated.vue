@@ -3,7 +3,11 @@
 <template>
   <div class="integrated-host">
     <div class="integrated-shell" :data-page="page">
-      <div class="system-strip"><span><Icon name="grid" />{{ current.name }}</span><span>{{ edition === 'ros2' ? 'ROS 2 服务与动作调度' : '本地串口控制' }}</span><span>{{ edition === 'ros2' ? 'ROS 2 版' : '普通版' }} · v{{ version }}</span></div>
+      <div class="system-strip">
+        <span><Icon name="grid" />{{ current.name }}</span>
+        <span :data-status-channel="state.statusChannel">{{ bench.statusChannelLabel.value }}</span>
+        <span>{{ edition === 'ros2' ? 'ROS 2 版' : '普通版' }} · v{{ version }}</span>
+      </div>
       <header class="app-header">
         <a class="brand" href="#settings" @click.prevent="page = 'settings'"><span class="brand-mark"><Icon name="motion" /></span><b>T3</b><span>机械臂控制台</span></a>
         <nav aria-label="工作台页面"><button v-for="item in pages" :key="item.key" :class="{ active: page === item.key }" :aria-current="page === item.key ? 'page' : undefined" @click="page = item.key"><Icon :name="item.icon" />{{ item.name }}</button></nav>

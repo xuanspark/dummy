@@ -1,6 +1,6 @@
 # 通信接口
 
-版本：0.6.1。自定义点位角度使用度；标准 `/joint_states` 使用弧度。
+版本：0.7.1。自定义点位角度使用度；标准 `/joint_states` 使用弧度。
 
 ## ROS 2 接口
 
@@ -57,7 +57,11 @@ HOME等长请求等待期间，`!PAUSE`、`!RESUME`、`!STOP`不受普通设备�
 | POST | `/api/tasks/{id}/control` | pause、resume、stop、cancel |
 | WebSocket | `/ws/status` | 每 200 ms 推送设备状态与当前任务 |
 
-当前共用工作台每650 ms轮询HTTP获取状态；WebSocket接口已提供并经过软件接口测试，页面尚未切换为WebSocket订阅。
+普通版1.5.1和ROS版0.7.1的共用工作台已接入同源 `/ws/status`。HTTP页面使用WS，HTTPS页面使用WSS。消息为 `{ "type": "status", "robot": {...}, "task": {...} }`；无活动任务时 `task` 为 `null`。有效推送驱动设备、任务、暂停、急停和故障显示，控制指令继续走HTTP。
+
+页面收到首条有效消息后显示“WebSocket已连接”。断线、连接失败或3秒没有有效消息时转为HTTP兜底，并按1、2、4、8、15秒间隔重连；重连只订阅状态，不重发任何控制动作。兜底约每秒查询状态；WebSocket正常时不周期查询 `/api/status` 和活动任务。健康信息每10秒读取，实机增量日志约每秒读取。任务离开活动状态但页面尚无最终结果时，通过HTTP补取终态。HTTP请求耗时会延长下一轮间隔，不并发堆积轮询。
+
+旧HTTP状态响应不得覆盖期间收到的新推送；旧任务响应不得覆盖已经更新或切换的任务。状态通道中断先撤销旧在线反馈，等待HTTP或新推送恢复。页面卸载后关闭WebSocket及重连、轮询定时器。软件验证与实机证据分别记录，见根目录 `双版WebSocket接入验收.md`。
 
 `fastapi_bridge` 使用标准库 HTTP 客户端调用 `/api/health` 和 `/api/status`，用于验证 ROS 2 节点到 FastAPI 的通信链路。桥接节点通过 `base_url` 参数配置后端地址。
 

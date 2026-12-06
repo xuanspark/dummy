@@ -2,58 +2,50 @@ import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { request } from './api.js'
 import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
 import { controlState, robotStateName } from './controls.mjs'
+import { channelNames } from './statusChannel.mjs'
+import { createStatusUpdates } from './statusUpdates.mjs'
 
 export function useWorkbench(edition) {
-  const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [], faultSnapshot: null })
+  const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [], faultSnapshot: null, statusChannel: 'connecting' })
   const connection = reactive({ port: '', baudrate: 115200, ports: [] })
   const dialog = ref(null)
   const confirmed = ref(false)
   const controlBusy = ref(false)
   let confirmResolve
-  let timer
-  let cursor = 0
-  let polling = false
   let noticeTimer
   let lastFaultKey = ''
   const ready = computed(() => state.status.connected && !state.busy && !state.status.active_task_id)
   const canMove = computed(() => movementAllowed(state.status, state.busy))
   const controls = computed(() => controlState(state.status, state.task))
   const robotName = computed(() => robotStateName(state.status, state.task))
+  const statusChannelLabel = computed(() => channelNames[state.statusChannel])
   function log(text, direction = 'system', at) {
     state.logs.push({ text, direction, at: at || new Date().toLocaleTimeString('zh-CN', { hour12: false }) })
     if (state.logs.length > 600) state.logs.splice(0, state.logs.length - 600)
   }
-  async function refresh() {
-    if (polling) return
-    polling = true
-    try {
-      const [status, health] = await Promise.all([request('/status'), request('/health')])
-      state.status = status
-      state.health = health
-      const identifier = status.active_task_id || state.task?.id
-      if (identifier) state.task = await request(`/tasks/${identifier}`)
-      if (!status.simulation && health.runtime !== 'local_simulation') {
-        const result = await request(`/device/logs?after=${cursor}`)
-        if (result.cursor < cursor) cursor = 0
-        else {
-          for (const row of result.entries) log(row.text, row.direction, row.at.slice(11, 23))
-          cursor = result.cursor
-        }
-      }
-      if (state.error.startsWith('服务连接失败')) state.error = ''
-    } catch (error) {
-      state.status = { ...state.status, connected: false }
-      state.error = `服务连接失败：${error.message}`
-    } finally {
-      const fault = activeFault(state.status)
-      if (fault && fault.key !== lastFaultKey) {
-        log(fault.title, 'error')
-        state.faultSnapshot = makeFaultSnapshot(edition, state.status, state.task, state.logs)
-      }
-      lastFaultKey = fault?.key || ''
-      polling = false
+  function updateStatus(status) {
+    state.status = status
+    const fault = activeFault(status)
+    if (fault && fault.key !== lastFaultKey) {
+      log(fault.title, 'error')
+      state.faultSnapshot = makeFaultSnapshot(edition, status, state.task, state.logs)
     }
+    lastFaultKey = fault?.key || ''
   }
+  const updates = createStatusUpdates({
+    request,
+    onStatus: updateStatus,
+    onTask: (task) => { state.task = task },
+    onHealth: (health) => { state.health = health },
+    onLogs: (entries) => {
+      for (const row of entries) log(row.text, row.direction, row.at.slice(11, 23))
+    },
+    onError: (message) => { state.error = message },
+    onRecovered: () => { if (state.error.startsWith('服务连接失败')) state.error = '' },
+    onChannel: (value) => { state.statusChannel = value },
+    getTask: () => state.task,
+  })
+  const refresh = updates.refresh
   async function perform(action, message) {
     if (state.busy) return
     state.busy = true
@@ -100,7 +92,7 @@ export function useWorkbench(edition) {
     const result = await perform(() => request(`/device/${disconnecting ? 'disconnect' : 'connect'}`, 'POST', disconnecting ? undefined : {
       port: connection.port, baudrate: Number(connection.baudrate),
     }))
-    if (result) cursor = 0
+    if (result) updates.resetLogs()
   }
   async function command(value, ask = true) {
     const query = /^#(?:GET|STATUS|ONLINE)/.test(value)
@@ -180,10 +172,9 @@ export function useWorkbench(edition) {
   }
   onMounted(() => {
     log(`${edition === 'ros2' ? 'ROS 2 版' : '普通版'}工作台已就绪，请连接设备`)
-    refresh()
+    updates.start()
     scan()
-    timer = setInterval(refresh, 650)
   })
-  onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); finishConfirm(false) })
-  return { state, connection, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
+  onUnmounted(() => { updates.stop(); clearTimeout(noticeTimer); finishConfirm(false) })
+  return { state, connection, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
 }

@@ -1,0 +1,51 @@
+INFO:     Started server process [12352]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8137 (Press CTRL+C to quit)
+INFO:     127.0.0.1:11651 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11656 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11656 - "GET /assets/index-BSh7Ylwl.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11657 - "GET /assets/index-C2B0DLeZ.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11658 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:11657 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11656 - "GET /api/device/ports HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11656 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2892 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:2882 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/teach/mode HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/programs HTTP/1.1" 201 Created
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/programs/1/record?include_hand=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "PUT /api/programs/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/programs/1/record?include_hand=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "PUT /api/programs/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/programs/1/record?include_hand=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/teach/mode HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2896 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "PUT /api/programs/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/programs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/programs/1/run HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:2882 - "GET /api/tasks/f539708f5c9945dfa0c5c1f6bb745a4d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/tasks/f539708f5c9945dfa0c5c1f6bb745a4d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/tasks/f539708f5c9945dfa0c5c1f6bb745a4d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/tasks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "GET /api/tasks/f539708f5c9945dfa0c5c1f6bb745a4d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/motion HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:2882 - "POST /api/tasks/09b9277e254a4c05b0db96aa9103e566/control HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/tasks/09b9277e254a4c05b0db96aa9103e566/control HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2882 - "POST /api/tasks/09b9277e254a4c05b0db96aa9103e566/control HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2896 - "GET /api/tasks/09b9277e254a4c05b0db96aa9103e566 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2896 - "GET /api/tasks/09b9277e254a4c05b0db96aa9103e566 HTTP/1.1" 200 OK

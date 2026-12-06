@@ -1,12 +1,13 @@
 # ROS 2 机械臂示教工作台
 
-版本：0.6.1。论文范围：ROS 2 通信与调度。
+版本：0.7.1。论文范围：ROS 2 通信与调度。
 
 本目录为 ROS 2 版；`../host-pc/` 为普通版。独立 HTML 原型位于 `../test/cs/Integrated/`，由用户继续修改，不在本轮 ROS 2 开发中调整。
 
 ## 当前实现与边界
 
 - Vue + JavaScript 三页面：基础设置、运动控制、示教。页面文件按 `.vue`、`.js`、`.css` 拆分。
+- 共用页面通过 `/ws/status` 订阅设备状态与活动任务，状态通道显示在顶部；断线或3秒无有效推送时HTTP兜底并退避重连，不重发动作。控制操作仍走HTTP，详见 `docs/API.md`。
 - SQLite 保存程序、点位、设置、任务快照与执行事件，使用事务保存程序，使用版本号防止覆盖其他修改。
 - ROS 2 三节点：`web_gateway`、`task_manager`、`robot_driver`。
 - Topic 发布状态；Service 查询限位、切换示教和控制任务；Action 执行单点和整个程序。
