@@ -1,0 +1,224 @@
+[
+  {
+    "at": "2026-12-06T03:34:41.324519+00:00",
+    "path": "/api/device/command",
+    "body": {
+      "id": 528009378,
+      "command": "#STATUS",
+      "lines": [
+        "Status OK STATE:NORMAL CAN_RX:555929 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+        "CAN_TX TRY:676612 SENT:676612 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:676612 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+        "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+        "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+        "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+        "J[1] OL age=5ms angle=-0.00 finished=0 stalled=0",
+        "J[2] OL age=0ms angle=0.01 finished=0 stalled=0",
+        "J[3] OL age=13ms angle=-0.00 finished=0 stalled=0",
+        "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+        "J[5] OL age=9ms angle=-0.00 finished=0 stalled=0",
+        "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+        "HD[7] OL age=6ms angle=-1.02 finished=0 stalled=0",
+        "Status End"
+      ],
+      "elapsed_ms": 58,
+      "message": "设备已确认指令完成"
+    }
+  },
+  {
+    "at": "2026-12-06T03:34:41.351378+00:00",
+    "path": "/api/status",
+    "body": {
+      "simulation": false,
+      "connected": true,
+      "enabled": false,
+      "homed": false,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        -0.0,
+        -74.99,
+        180.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "hand_raw_deg": -1.02,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 0.0,
+      "hand_opened_deg": -194.38,
+      "nodes": [
+        {
+          "id": 1,
+          "online": true,
+          "age_ms": 14,
+          "angle_deg": -0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 2,
+          "online": true,
+          "age_ms": 9,
+          "angle_deg": 0.01,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 3,
+          "online": true,
+          "age_ms": 4,
+          "angle_deg": -0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 4,
+          "online": true,
+          "age_ms": 9,
+          "angle_deg": 0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 5,
+          "online": true,
+          "age_ms": 7,
+          "angle_deg": -0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 6,
+          "online": true,
+          "age_ms": 5,
+          "angle_deg": 0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 7,
+          "online": true,
+          "age_ms": 3,
+          "angle_deg": -1.02,
+          "finished": false,
+          "stalled": false
+        }
+      ],
+      "fault_detail": {
+        "fault": "none",
+        "node": "0",
+        "age_ms": "0",
+        "error_deg": "0.00",
+        "finished": "0",
+        "stalled": "0"
+      },
+      "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/paper-20261206-1119/evidence/serial/session_20261206_113329_054271",
+      "port_open": true,
+      "status_age_ms": 45,
+      "hand_reference": false,
+      "requires_review": false,
+      "operation": {
+        "command": "!CLOSE",
+        "request_id": null,
+        "state": "succeeded",
+        "started_at": "2026-12-06T11:33:53.710703+08:00",
+        "elapsed_s": 13.49,
+        "error": null,
+        "ended_at": "2026-12-06T11:34:07.205604+08:00"
+      },
+      "runtime": "ros2",
+      "active_task_id": null
+    }
+  },
+  {
+    "at": "2026-12-06T03:34:41.366803+00:00",
+    "path": "/api/tasks/986b47c93ea04a2dbba85d48bcc20b12",
+    "body": {
+      "id": "986b47c93ea04a2dbba85d48bcc20b12",
+      "snapshot": {
+        "program": {
+          "id": 2,
+          "name": "运动中受控链路中断",
+          "note": "空载小幅，手爪不动作；与物理拔线分开记录",
+          "revision": 1,
+          "created_at": "2026-12-06T03:29:04.682059+00:00",
+          "updated_at": "2026-12-06T03:29:04.682059+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                4.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 1.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "failed",
+      "runtime": "ros2",
+      "created_at": "2026-12-06T03:29:04.708212+00:00",
+      "updated_at": "2026-12-06T03:29:05.813418+00:00",
+      "progress": {
+        "state": "failed",
+        "message": "串口连接中断：device reports readiness to read but returned no data (device disconnected or multiple access on port?)",
+        "completed_points": 0
+      },
+      "events": [
+        {
+          "id": 7,
+          "created_at": "2026-12-06T03:29:04.708455+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-12-06T03:29:04.743985+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-12-06T03:29:05.813542+00:00",
+          "state": "failed",
+          "message": "串口连接中断：device reports readiness to read but returned no data (device disconnected or multiple access on port?)",
+          "completed_points": 0
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-06T03:34:41.385534+00:00",
+    "path": "/api/device/disconnect",
+    "body": {
+      "message": "串口已断开"
+    }
+  }
+]
