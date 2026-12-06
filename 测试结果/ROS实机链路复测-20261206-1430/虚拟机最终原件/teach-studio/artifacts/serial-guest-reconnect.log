@@ -1,0 +1,9 @@
+{"version": "1.0.1", "pty": "/dev/pts/0", "host": "192.168.2.1", "tcp_port": 18763, "pid": 29021}
+Traceback (most recent call last):
+  File "/opt/t3/live-20261206-1430/paper_serial_tunnel.py", line 198, in <module>
+    main()
+  File "/opt/t3/live-20261206-1430/paper_serial_tunnel.py", line 188, in main
+    (host if args.role == "host" else guest)(args, journal)
+  File "/opt/t3/live-20261206-1430/paper_serial_tunnel.py", line 161, in guest
+    raise ConnectionError("主机转接连接关闭，不自动重连")
+ConnectionError: 主机转接连接关闭，不自动重连

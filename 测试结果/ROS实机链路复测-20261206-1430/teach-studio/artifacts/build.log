@@ -1,0 +1,746 @@
+Starting >>> robot_core
+Starting >>> robot_interfaces
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.15 (/opt/ros/humble/share/ament_cmake/cmake)
+running develop
+running egg_info
+creating robot_core.egg-info
+writing robot_core.egg-info/PKG-INFO
+writing dependency_links to robot_core.egg-info/dependency_links.txt
+writing top-level names to robot_core.egg-info/top_level.txt
+writing manifest file 'robot_core.egg-info/SOURCES.txt'
+reading manifest file 'robot_core.egg-info/SOURCES.txt'
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+writing manifest file 'robot_core.egg-info/SOURCES.txt'
+running build_ext
+Creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_core/lib/python3.10/site-packages/robot-core.egg-link (link to .)
+
+Installed /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_core
+running symlink_data
+creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_core/share/ament_index
+creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_core/share/ament_index/resource_index
+creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_core/share/ament_index/resource_index/packages
+symbolically linking /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_core/resource/robot_core -> /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_core/share/ament_index/resource_index/packages
+symbolically linking /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_core/package.xml -> /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_core/share/robot_core
+Finished <<< robot_core [1.59s]
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Found rosidl_adapter: 3.1.10 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found builtin_interfaces: 1.2.3 (/opt/ros/humble/share/builtin_interfaces/cmake)
+-- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+-- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+-- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+-- Found PythonExtra: .so  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_interfaces
+[  1%] Generating C code for ROS interfaces
+[  2%] Generating Rust code for ROS interfaces
+[  2%] Generating C++ code for ROS interfaces
+[  2%] Built target ament_cmake_python_symlink_robot_interfaces
+running egg_info
+creating robot_interfaces.egg-info
+writing robot_interfaces.egg-info/PKG-INFO
+writing dependency_links to robot_interfaces.egg-info/dependency_links.txt
+writing top-level names to robot_interfaces.egg-info/top_level.txt
+writing manifest file 'robot_interfaces.egg-info/SOURCES.txt'
+reading manifest file 'robot_interfaces.egg-info/SOURCES.txt'
+writing manifest file 'robot_interfaces.egg-info/SOURCES.txt'
+[  2%] Built target ament_cmake_python_build_robot_interfaces_egg
+[  2%] Built target robot_interfaces__rs
+[  2%] Built target robot_interfaces__cpp
+[  3%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/robot_status__functions.c.o
+[  5%] Generating C++ type support for eProsima Fast-RTPS
+[  5%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/srv/detail/get_limits__functions.c.o
+[  6%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/task_status__functions.c.o
+[  7%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/teach_point__functions.c.o
+[  8%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/srv/detail/set_parameter__functions.c.o
+[  9%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/srv/detail/set_teach_mode__functions.c.o
+[ 10%] Generating C++ introspection for ROS interfaces
+[ 11%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/srv/detail/control_task__functions.c.o
+[ 12%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/srv/detail/device_command__functions.c.o
+[ 13%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/execute_step__functions.c.o
+[ 14%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/execute_program__functions.c.o
+[ 15%] Generating C++ type support dispatch for ROS interfaces
+[ 16%] Linking C shared library librobot_interfaces__rosidl_generator_c.so
+[ 16%] Built target robot_interfaces__rosidl_generator_c
+[ 17%] Generating C type support dispatch for ROS interfaces
+[ 18%] Generating C type support for eProsima Fast-RTPS
+[ 19%] Generating C introspection for ROS interfaces
+[ 20%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/teach_point__type_support.cpp.o
+[ 21%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/robot_status__type_support.cpp.o
+[ 22%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/task_status__type_support.cpp.o
+[ 23%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/teach_point__type_support.cpp.o
+[ 23%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/teach_point__type_support.cpp.o
+[ 24%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/robot_status__type_support.cpp.o
+[ 25%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/task_status__type_support.cpp.o
+[ 26%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/srv/get_limits__type_support.cpp.o
+[ 27%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/teach_point__type_support.cpp.o
+[ 28%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/srv/set_parameter__type_support.cpp.o
+[ 29%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/srv/get_limits__type_support.cpp.o
+[ 30%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/srv/control_task__type_support.cpp.o
+[ 31%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/srv/set_teach_mode__type_support.cpp.o
+[ 32%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/srv/set_parameter__type_support.cpp.o
+[ 33%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/srv/device_command__type_support.cpp.o
+[ 34%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/robot_status__type_support.cpp.o
+[ 35%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/execute_step__type_support.cpp.o
+[ 36%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/execute_program__type_support.cpp.o
+[ 36%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/teach_point__type_support.c.o
+[ 37%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/robot_status__type_support.c.o
+[ 38%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/robot_status__type_support.cpp.o
+[ 39%] Linking CXX shared library librobot_interfaces__rosidl_typesupport_c.so
+[ 40%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/task_status__type_support.c.o
+[ 40%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/teach_point__type_support_c.cpp.o
+[ 41%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/srv/detail/get_limits__type_support.c.o
+[ 42%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/robot_status__type_support_c.cpp.o
+[ 42%] Built target robot_interfaces__rosidl_typesupport_c
+[ 43%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/task_status__type_support.cpp.o
+[ 44%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/srv/detail/set_parameter__type_support.c.o
+[ 45%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/srv/set_teach_mode__type_support.cpp.o
+[ 46%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/srv/detail/set_teach_mode__type_support.c.o
+[ 47%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/srv/detail/control_task__type_support.c.o
+[ 48%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/srv/detail/get_limits__type_support.cpp.o
+[ 49%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/srv/detail/device_command__type_support.c.o
+[ 50%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/task_status__type_support_c.cpp.o
+[ 51%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/execute_step__type_support.c.o
+[ 52%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/execute_program__type_support.c.o
+[ 53%] Linking C shared library librobot_interfaces__rosidl_typesupport_introspection_c.so
+[ 54%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/task_status__type_support.cpp.o
+[ 54%] Built target robot_interfaces__rosidl_typesupport_introspection_c
+[ 55%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/srv/detail/dds_fastrtps/get_limits__type_support.cpp.o
+[ 56%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/srv/detail/dds_fastrtps/set_parameter__type_support.cpp.o
+[ 57%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/srv/control_task__type_support.cpp.o
+[ 58%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/srv/detail/get_limits__type_support_c.cpp.o
+[ 59%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/srv/detail/set_parameter__type_support.cpp.o
+[ 60%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/srv/detail/set_parameter__type_support_c.cpp.o
+[ 61%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/srv/device_command__type_support.cpp.o
+[ 62%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/srv/detail/dds_fastrtps/set_teach_mode__type_support.cpp.o
+[ 63%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/srv/detail/dds_fastrtps/control_task__type_support.cpp.o
+[ 64%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/execute_step__type_support.cpp.o
+[ 65%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/srv/detail/set_teach_mode__type_support_c.cpp.o
+[ 66%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/srv/detail/set_teach_mode__type_support.cpp.o
+[ 67%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/execute_program__type_support.cpp.o
+[ 68%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/srv/detail/control_task__type_support.cpp.o
+[ 69%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/srv/detail/control_task__type_support_c.cpp.o
+[ 70%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/srv/detail/device_command__type_support.cpp.o
+[ 71%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/execute_step__type_support.cpp.o
+[ 72%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/srv/detail/dds_fastrtps/device_command__type_support.cpp.o
+[ 73%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/srv/detail/device_command__type_support_c.cpp.o
+[ 74%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/execute_step__type_support.cpp.o
+[ 75%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/execute_step__type_support_c.cpp.o
+[ 76%] Linking CXX shared library librobot_interfaces__rosidl_typesupport_cpp.so
+[ 77%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/execute_program__type_support_c.cpp.o
+[ 77%] Built target robot_interfaces__rosidl_typesupport_cpp
+[ 78%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/execute_program__type_support.cpp.o
+[ 79%] Building CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/execute_program__type_support.cpp.o
+[ 80%] Linking CXX shared library librobot_interfaces__rosidl_typesupport_fastrtps_c.so
+[ 80%] Built target robot_interfaces__rosidl_typesupport_fastrtps_c
+[ 81%] Linking CXX shared library librobot_interfaces__rosidl_typesupport_introspection_cpp.so
+[ 82%] Linking CXX shared library librobot_interfaces__rosidl_typesupport_fastrtps_cpp.so
+[ 82%] Built target robot_interfaces__rosidl_typesupport_introspection_cpp
+[ 82%] Built target robot_interfaces__rosidl_typesupport_fastrtps_cpp
+[ 82%] Built target robot_interfaces
+[ 83%] Generating Python code for ROS interfaces
+[ 83%] Built target robot_interfaces__py
+[ 86%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_robot_status_s.c.o
+[ 86%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_task_status_s.c.o
+[ 86%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_get_limits_s.c.o
+[ 88%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_teach_point_s.c.o
+[ 88%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_set_teach_mode_s.c.o
+[ 89%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_set_parameter_s.c.o
+[ 90%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_control_task_s.c.o
+[ 91%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_device_command_s.c.o
+[ 92%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_execute_step_s.c.o
+[ 93%] Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_execute_program_s.c.o
+[ 94%] Linking C shared library rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so
+[ 94%] Built target robot_interfaces__rosidl_generator_py
+[ 97%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 97%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 97%] Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.c.o
+[ 99%] Linking C shared library rosidl_generator_py/robot_interfaces/robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[ 99%] Linking C shared library rosidl_generator_py/robot_interfaces/robot_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[100%] Linking C shared library rosidl_generator_py/robot_interfaces/robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[100%] Built target robot_interfaces__rosidl_typesupport_introspection_c__pyext
+[100%] Built target robot_interfaces__rosidl_typesupport_fastrtps_c__pyext
+[100%] Built target robot_interfaces__rosidl_typesupport_c__pyext
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/ament_index/resource_index/rosidl_interfaces/robot_interfaces
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/execute_program.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/execute_step.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/robot_status.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_generator_c__visibility_control.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/task_status.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/teach_point.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/control_task.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__functions.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__struct.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__type_support.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/device_command.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/get_limits.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/set_parameter.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/set_teach_mode.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/library_path.sh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/library_path.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__rosidl_typesupport_fastrtps_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__rosidl_typesupport_introspection_c.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/execute_program.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/execute_step.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/robot_status.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/task_status.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/teach_point.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/control_task.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__builder.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__struct.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__traits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__type_support.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/device_command.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/get_limits.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/set_parameter.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/set_teach_mode.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__rosidl_typesupport_fastrtps_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_program__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_step__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/robot_status__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/task_status__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/teach_point__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/control_task__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/device_command__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/get_limits__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_parameter__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/set_teach_mode__rosidl_typesupport_introspection_cpp.hpp
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/pythonpath.sh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/pythonpath.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.3.2-py3.10.egg-info/PKG-INFO
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.3.2-py3.10.egg-info/SOURCES.txt
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.3.2-py3.10.egg-info/dependency_links.txt
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.3.2-py3.10.egg-info/top_level.txt
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/__init__.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/__init__.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_program.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_program_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_step.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_step_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/librobot_interfaces__rosidl_generator_py.so
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/__init__.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_robot_status.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_robot_status_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_task_status.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_task_status_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_teach_point.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_teach_point_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/__init__.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_control_task.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_control_task_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_device_command.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_device_command_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_get_limits.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_get_limits_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_set_parameter.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_set_parameter_s.c
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_set_teach_mode.py
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_set_teach_mode_s.c
+-- Up-to-date symlink: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date symlink: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date symlink: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/Cargo.toml
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/build.rs
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/src/action.rs
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/src/action/rmw.rs
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/src/lib.rs
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/src/msg.rs
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/src/msg/rmw.rs
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/src/srv.rs
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/rust/src/srv/rmw.rs
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/TeachPoint.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/RobotStatus.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/TaskStatus.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/GetLimits.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SetParameter.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SetTeachMode.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/ControlTask.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/DeviceCommand.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/action/ExecuteStep.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/action/ExecuteProgram.idl
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/TeachPoint.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/RobotStatus.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/TaskStatus.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/GetLimits.srv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/GetLimits_Request.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/GetLimits_Response.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SetParameter.srv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SetParameter_Request.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SetParameter_Response.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SetTeachMode.srv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SetTeachMode_Request.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SetTeachMode_Response.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/ControlTask.srv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/ControlTask_Request.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/ControlTask_Response.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/DeviceCommand.srv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/DeviceCommand_Request.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/DeviceCommand_Response.msg
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/action/ExecuteStep.action
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/action/ExecuteProgram.action
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/ament_index/resource_index/package_run_dependencies/robot_interfaces
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/ament_index/resource_index/parent_prefix_path/robot_interfaces
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/ament_prefix_path.sh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/ament_prefix_path.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/path.sh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/path.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/local_setup.bash
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/local_setup.sh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/local_setup.zsh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/local_setup.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/package.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/ament_index/resource_index/packages/robot_interfaces
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/rosidl_cmake-extras.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/ament_cmake_export_libraries-extras.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/ament_cmake_export_targets-extras.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/rosidl_cmake_aggregate_target-extras.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfacesConfig.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfacesConfig-version.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/package.xml
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_generator_c.so
+-- Set runtime path of "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_generator_c.so" to ""
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_fastrtps_c.so
+-- Set runtime path of "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_fastrtps_c.so" to ""
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_introspection_c.so
+-- Set runtime path of "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_introspection_c.so" to ""
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_c.so
+-- Set runtime path of "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_c.so" to ""
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_fastrtps_cpp.so
+-- Set runtime path of "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_fastrtps_cpp.so" to ""
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_introspection_cpp.so
+-- Set runtime path of "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_introspection_cpp.so" to ""
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_cpp.so
+-- Set runtime path of "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_cpp.so" to ""
+Listing '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/__init__.py'...
+Listing '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/__init__.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_program.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_step.py'...
+Listing '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/__init__.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_robot_status.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_task_status.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_teach_point.py'...
+Listing '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/__init__.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_control_task.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_device_command.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_get_limits.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_set_parameter.py'...
+Compiling '/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_set_teach_mode.py'...
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_generator_py.so
+-- Set runtime path of "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_generator_py.so" to ""
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_cExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_cExport-noconfig.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_typesupport_fastrtps_cExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_introspection_cExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_introspection_cExport-noconfig.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_cExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_cExport-noconfig.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_cppExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_typesupport_fastrtps_cppExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_introspection_cppExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_cppExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_cppExport-noconfig.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_pyExport.cmake
+-- Installing: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_pyExport-noconfig.cmake
+Finished <<< robot_interfaces [15.8s]
+Starting >>> robot_nodes
+running develop
+running egg_info
+creating robot_nodes.egg-info
+writing robot_nodes.egg-info/PKG-INFO
+writing dependency_links to robot_nodes.egg-info/dependency_links.txt
+writing entry points to robot_nodes.egg-info/entry_points.txt
+writing top-level names to robot_nodes.egg-info/top_level.txt
+writing manifest file 'robot_nodes.egg-info/SOURCES.txt'
+reading manifest file 'robot_nodes.egg-info/SOURCES.txt'
+writing manifest file 'robot_nodes.egg-info/SOURCES.txt'
+running build_ext
+Creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/lib/python3.10/site-packages/robot-nodes.egg-link (link to .)
+Installing fastapi_bridge script to /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/lib/robot_nodes
+Installing robot_driver script to /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/lib/robot_nodes
+Installing task_manager script to /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/lib/robot_nodes
+
+Installed /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_nodes
+running symlink_data
+creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/share/ament_index
+creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/share/ament_index/resource_index
+creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/share/ament_index/resource_index/packages
+symbolically linking /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_nodes/resource/robot_nodes -> /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/share/ament_index/resource_index/packages
+symbolically linking /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_nodes/package.xml -> /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/share/robot_nodes
+creating /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/share/robot_nodes/launch
+symbolically linking /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_nodes/launch/fastapi_bridge.launch.py -> /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/share/robot_nodes/launch
+symbolically linking /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_nodes/launch/simulation.launch.py -> /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_nodes/share/robot_nodes/launch
+Finished <<< robot_nodes [1.29s]
+Starting >>> robot_tests
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.15 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found ament_cmake_pytest: 1.3.15 (/opt/ros/humble/share/ament_cmake_pytest/cmake)
+-- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+-- Found launch_testing_ament_cmake: 1.0.16 (/opt/ros/humble/share/launch_testing_ament_cmake/cmake)
+-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+-- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+-- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+-- Found PythonExtra: .so  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/build/robot_tests
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/ament_index/resource_index/package_run_dependencies/robot_tests
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/ament_index/resource_index/parent_prefix_path/robot_tests
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/environment/ament_prefix_path.sh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/environment/ament_prefix_path.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/environment/path.sh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/environment/path.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/local_setup.bash
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/local_setup.sh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/local_setup.zsh
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/local_setup.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/package.dsv
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/ament_index/resource_index/packages/robot_tests
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/cmake/robot_testsConfig.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/cmake/robot_testsConfig-version.cmake
+-- Symlinking: /opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_tests/share/robot_tests/package.xml
+Finished <<< robot_tests [1.68s]
+
+Summary: 4 packages finished [19.3s]
+Collecting pip<27,>=24
+  Using cached pip-26.3-py3-none-any.whl (2.0 MB)
+Collecting setuptools<80,>=68
+  Downloading setuptools-79.0.1-py3-none-any.whl (1.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 293.1 kB/s eta 0:00:00
+Requirement already satisfied: wheel in /usr/lib/python3/dist-packages (0.37.1)
+Collecting wheel
+  Using cached wheel-0.48.0-py3-none-any.whl (33 kB)
+Collecting packaging>=24.0
+  Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: setuptools, pip, packaging, wheel
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 59.6.0
+    Uninstalling setuptools-59.6.0:
+      Successfully uninstalled setuptools-59.6.0
+  Attempting uninstall: pip
+    Found existing installation: pip 22.0.2
+    Uninstalling pip-22.0.2:
+      Successfully uninstalled pip-22.0.2
+  Attempting uninstall: packaging
+    Found existing installation: packaging 21.3
+    Not uninstalling packaging at /usr/lib/python3/dist-packages, outside environment /opt/t3/live-20261206-1430/teach-studio/.venv
+    Can't uninstall 'packaging'. No files were found to uninstall.
+  Attempting uninstall: wheel
+    Found existing installation: wheel 0.37.1
+    Not uninstalling wheel at /usr/lib/python3/dist-packages, outside environment /opt/t3/live-20261206-1430/teach-studio/.venv
+    Can't uninstall 'wheel'. No files were found to uninstall.
+Successfully installed packaging-26.4 pip-26.3 setuptools-79.0.1 wheel-0.48.0
+Obtaining file:///opt/t3/live-20261206-1430/shared/device
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Obtaining file:///opt/t3/live-20261206-1430/teach-studio/ros2_ws/src/robot_core
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Obtaining file:///opt/t3/live-20261206-1430/teach-studio/backend
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting fastapi<1,>=0.115 (from -r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 1))
+  Using cached fastapi-0.162.5-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn<1,>=0.30 (from uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2))
+  Using cached uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting pydantic<3,>=2.8 (from -r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 3))
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pytest<10,>=8 (from -r requirements-dev.txt (line 2))
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting httpx<1,>=0.27 (from -r requirements-dev.txt (line 3))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting pyserial<4,>=3.5 (from t3-device-link==0.2.2)
+  Downloading pyserial-3.5-py2.py3-none-any.whl.metadata (1.6 kB)
+Collecting starlette>=0.46.0 (from fastapi<1,>=0.115->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 1))
+  Using cached starlette-1.7.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 1))
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi<1,>=0.115->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 1))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 1))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 1))
+  Using cached annotated_doc-0.0.6-py3-none-any.whl.metadata (6.5 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 1))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Requirement already satisfied: click>=7.0 in /usr/lib/python3/dist-packages (from uvicorn<1,>=0.30->uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2)) (8.0.3)
+Collecting h11>=0.8 (from uvicorn<1,>=0.30->uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.8->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 3))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.8->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 3))
+  Using cached pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting exceptiongroup>=1 (from pytest<10,>=8->-r requirements-dev.txt (line 2))
+  Using cached exceptiongroup-1.3.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting iniconfig>=2 (from pytest<10,>=8->-r requirements-dev.txt (line 2))
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: packaging>=24 in /opt/t3/live-20261206-1430/teach-studio/.venv/lib/python3.10/site-packages (from pytest<10,>=8->-r requirements-dev.txt (line 2)) (26.4)
+Collecting pluggy<2,>=1.6 (from pytest<10,>=8->-r requirements-dev.txt (line 2))
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest<10,>=8->-r requirements-dev.txt (line 2))
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting tomli>=2 (from pytest<10,>=8->-r requirements-dev.txt (line 2))
+  Using cached tomli-2.5.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: certifi in /usr/lib/python3/dist-packages (from httpx<1,>=0.27->-r requirements-dev.txt (line 3)) (2020.6.20)
+Collecting httpcore==1.* (from httpx<1,>=0.27->-r requirements-dev.txt (line 3))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Requirement already satisfied: idna in /usr/lib/python3/dist-packages (from httpx<1,>=0.27->-r requirements-dev.txt (line 3)) (3.3)
+Collecting httptools>=0.8.0 (from uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2))
+  Using cached httptools-0.9.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+Collecting python-dotenv>=0.13 (from uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2))
+  Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Requirement already satisfied: pyyaml>=5.1 in /usr/lib/python3/dist-packages (from uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2)) (5.4.1)
+Collecting uvloop>=0.15.1 (from uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2))
+  Using cached uvloop-0.23.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting watchfiles>=0.20 (from uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2))
+  Using cached watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting websockets>=13.0 (from uvicorn[standard]<1,>=0.30->-r /opt/t3/live-20261206-1430/teach-studio/backend/requirements.txt (line 2))
+  Using cached websockets-16.1.1-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.8 kB)
+Using cached fastapi-0.162.5-py3-none-any.whl (151 kB)
+Using cached uvicorn-0.54.0-py3-none-any.whl (87 kB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pyserial-3.5-py2.py3-none-any.whl (90 kB)
+Using cached annotated_doc-0.0.6-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached httptools-0.9.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (487 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Using cached starlette-1.7.0-py3-none-any.whl (78 kB)
+Using cached tomli-2.5.0-py3-none-any.whl (14 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached uvloop-0.23.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+Using cached watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+Using cached websockets-16.1.1-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (186 kB)
+Building wheels for collected packages: t3-device-link, robot_core, teach-studio-backend
+  Building editable for t3-device-link (pyproject.toml): started
+  Building editable for t3-device-link (pyproject.toml): finished with status 'done'
+  /opt/t3/live-20261206-1430/teach-studio/.venv/lib/python3.10/site-packages/setuptools/command/editable_wheel.py:342: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for t3-device-link: filename=t3_device_link-0.2.2-0.editable-py3-none-any.whl size=2810 sha256=51200240d795313081688cf39d3c4192614222c0eecc584725f86336feb114c7
+  Stored in directory: /tmp/pip-ephem-wheel-cache-nvxax9uh/wheels/6e/19/b3/2fbdb93e3e32f039d1ac8c509abef5af83c4559972299e30df
+  Building editable for robot_core (pyproject.toml): started
+  Building editable for robot_core (pyproject.toml): finished with status 'done'
+  /opt/t3/live-20261206-1430/teach-studio/.venv/lib/python3.10/site-packages/setuptools/command/editable_wheel.py:342: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for robot_core: filename=robot_core-0.3.3-0.editable-py3-none-any.whl size=2786 sha256=ae070f53235b9f80e7da37503606012c930081a555de739e37ee150a4e6b5b47
+  Stored in directory: /tmp/pip-ephem-wheel-cache-nvxax9uh/wheels/6f/6f/b4/1f8636afd7f360f669fc06387cffda7d9123bce68210f90b0f
+  Building editable for teach-studio-backend (pyproject.toml): started
+  Building editable for teach-studio-backend (pyproject.toml): finished with status 'done'
+  /opt/t3/live-20261206-1430/teach-studio/.venv/lib/python3.10/site-packages/setuptools/command/editable_wheel.py:342: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for teach-studio-backend: filename=teach_studio_backend-0.6.1-0.editable-py3-none-any.whl size=3000 sha256=0ee70e6b7ec33651d361c395a9709ec989d4a51e51a605dd0ce4e5102e56d5e4
+  Stored in directory: /tmp/pip-ephem-wheel-cache-nvxax9uh/wheels/81/d9/16/de4568b74e5223fb63ee881f0e19d07943542b6e1136517e1c
+Successfully built t3-device-link robot_core teach-studio-backend
+Installing collected packages: robot_core, pyserial, websockets, uvloop, typing-extensions, tomli, t3-device-link, python-dotenv, pygments, pluggy, iniconfig, httptools, h11, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, httpcore, exceptiongroup, pytest, pydantic, anyio, watchfiles, starlette, httpx, fastapi, teach-studio-backend
+  Attempting uninstall: pygments
+    Found existing installation: Pygments 2.11.2
+    Not uninstalling pygments at /usr/lib/python3/dist-packages, outside environment /opt/t3/live-20261206-1430/teach-studio/.venv
+    Can't uninstall 'Pygments'. No files were found to uninstall.
+  Attempting uninstall: pluggy
+    Found existing installation: pluggy 0.13.0
+    Not uninstalling pluggy at /usr/lib/python3/dist-packages, outside environment /opt/t3/live-20261206-1430/teach-studio/.venv
+    Can't uninstall 'pluggy'. No files were found to uninstall.
+  Attempting uninstall: iniconfig
+    Found existing installation: iniconfig 1.1.1
+    Not uninstalling iniconfig at /usr/lib/python3/dist-packages, outside environment /opt/t3/live-20261206-1430/teach-studio/.venv
+    Can't uninstall 'iniconfig'. No files were found to uninstall.
+  Attempting uninstall: pytest
+    Found existing installation: pytest 6.2.5
+    Not uninstalling pytest at /usr/lib/python3/dist-packages, outside environment /opt/t3/live-20261206-1430/teach-studio/.venv
+    Can't uninstall 'pytest'. No files were found to uninstall.
+
+Successfully installed annotated-doc-0.0.6 annotated-types-0.8.0 anyio-4.16.0 exceptiongroup-1.3.2 fastapi-0.162.5 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 iniconfig-2.3.1 opentelemetry-api-1.46.1 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyserial-3.5 pytest-9.2.0 python-dotenv-1.2.4 robot_core-0.3.3 starlette-1.7.0 t3-device-link-0.2.2 teach-studio-backend-0.6.1 tomli-2.5.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-16.1.1
+ROS 2 与后端依赖检查通过
+构建完成；启动：bash scripts/run.sh
