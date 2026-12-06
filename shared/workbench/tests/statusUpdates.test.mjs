@@ -89,6 +89,36 @@ function harness(options = {}) {
   return { ...clock, ...transport, updates, calls, result }
 }
 
+test('连接操作应答立即同步状态，未完成的旧HTTP查询不能覆盖断开结果', async () => {
+  const pending = deferred()
+  const h = harness({ request: path => path === '/status' ? pending.promise : undefined })
+  h.updates.start()
+  await flush()
+  h.updates.applyDeviceStatus({ ...normal, connected: false, port_open: false, port: 'COM3' })
+  pending.resolve({ ...normal, connected: true, port_open: true })
+  await flush()
+  assert.equal(h.result.status.connected, false)
+  assert.equal(h.result.status.port_open, false)
+  h.updates.stop()
+})
+
+test('连接变更主动回读状态，慢回读不会覆盖期间收到的新推送', async () => {
+  let next
+  const h = harness({ request: path => path === '/status' ? next?.promise : undefined })
+  h.updates.start()
+  await flush()
+  h.sockets[0].open()
+  h.sockets[0].packet({ ...normal, connected: true, port_open: true, port: 'COM3' })
+  next = deferred()
+  const refresh = h.updates.refreshDeviceStatus()
+  h.sockets[0].packet({ ...normal, connected: false, port_open: false, port: 'COM3' })
+  next.resolve({ ...normal, connected: true, port_open: true, port: 'COM3' })
+  await refresh
+  assert.equal(h.result.status.connected, false)
+  assert.equal(h.calls.filter(path => path === '/status').length, 2)
+  h.updates.stop()
+})
+
 test('普通版与ROS版使用同源地址，HTTPS使用加密WebSocket，收到有效消息才算在线', () => {
   for (const [protocol, host, scheme] of [
     ['http:', '127.0.0.1:8017', 'ws:'], ['http:', '192.168.2.5:8016', 'ws:'],

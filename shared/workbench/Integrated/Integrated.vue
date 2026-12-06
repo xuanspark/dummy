@@ -15,9 +15,51 @@
       </header>
 
       <section class="connection-bar" aria-label="连接与快捷控制">
-        <label class="command-field port-field"><button class="segment-label" type="button" title="刷新可用串口" aria-label="刷新串口" :disabled="state.busy" @click="bench.scan"><b>PORT</b><span>端口</span></button><input v-model="connection.port" list="integrated-ports" aria-label="设备端口" :placeholder="edition === 'ros2' ? '/dev/ttyUSB0' : '选择串口'" :disabled="state.status.connected || state.busy" /><datalist id="integrated-ports"><option v-for="item in connection.ports" :key="item.device" :value="item.device">{{ item.description }}</option></datalist></label>
-        <label class="command-field baud-field"><span class="segment-label"><b>BAUD</b><span>波特率</span></span><select v-model.number="connection.baudrate" aria-label="波特率" :disabled="state.status.connected || state.busy"><option :value="115200">115200</option><option :value="57600">57600</option><option :value="38400">38400</option></select></label>
-        <button class="button connect-button" :disabled="state.busy || state.status.simulation || (!connection.port && !state.status.connected && !state.status.port_open)" @click="bench.connect"><Icon name="plug" />{{ state.status.connected || state.status.port_open ? '断开' : '连接' }}</button>
+        <div class="command-field port-field">
+          <label class="segment-label" for="integrated-port"><b>PORT</b><span>端口</span></label>
+          <input
+            id="integrated-port"
+            v-model="connection.port"
+            list="integrated-ports"
+            aria-label="设备端口"
+            :title="connection.port || '选择或输入设备端口'"
+            :placeholder="edition === 'ros2' ? '/dev/ttyUSB0' : '选择串口'"
+            :disabled="!bench.connectionControls.value.canEdit"
+          />
+          <datalist id="integrated-ports">
+            <option v-for="item in connection.ports" :key="item.device" :value="item.device">{{ item.description }}</option>
+          </datalist>
+          <button
+            class="connection-refresh"
+            type="button"
+            title="重新扫描可用串口，保留当前选择"
+            aria-label="刷新串口"
+            :aria-busy="connection.scanning"
+            :disabled="!bench.connectionControls.value.canScan"
+            @click="bench.scan"
+          >
+            <Icon name="refresh" />
+            <span>{{ connection.scanning ? '刷新中' : '刷新' }}</span>
+          </button>
+        </div>
+        <label class="command-field baud-field">
+          <span class="segment-label"><b>BAUD</b><span>波特率</span></span>
+          <select v-model.number="connection.baudrate" aria-label="波特率" :disabled="!bench.connectionControls.value.canEdit">
+            <option :value="115200">115200</option>
+            <option :value="57600">57600</option>
+            <option :value="38400">38400</option>
+          </select>
+        </label>
+        <button
+          class="button connect-button"
+          :class="{ 'is-connected': bench.connectionControls.value.attached }"
+          :aria-busy="Boolean(connection.phase)"
+          :disabled="!bench.connectionControls.value.canToggle"
+          @click="bench.connect"
+        >
+          <Icon name="plug" />
+          {{ bench.connectionControls.value.label }}
+        </button>
         <button class="quick tone-red" :disabled="!bench.controls.value.canStop" @click="bench.control('stop')">
           <b>E-STOP</b><span>{{ state.status.simulation ? '停止模拟' : '软件急停' }}</span>
         </button>

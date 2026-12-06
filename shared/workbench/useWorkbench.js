@@ -4,10 +4,12 @@ import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.m
 import { controlState, robotStateName } from './controls.mjs'
 import { channelNames } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
+import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
 
 export function useWorkbench(edition) {
   const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [], faultSnapshot: null, statusChannel: 'connecting' })
-  const connection = reactive({ port: '', baudrate: 115200, ports: [] })
+  const connection = reactive({ port: '', baudrate: 115200, ports: [], phase: '', scanning: false })
+  const connectionControls = computed(() => connectionPolicy(state.status, connection, state.busy))
   const dialog = ref(null)
   const confirmed = ref(false)
   const controlBusy = ref(false)
@@ -25,6 +27,7 @@ export function useWorkbench(edition) {
   }
   function updateStatus(status) {
     state.status = status
+    syncConnectionStatus(connection, status)
     const fault = activeFault(status)
     if (fault && fault.key !== lastFaultKey) {
       log(fault.title, 'error')
@@ -78,22 +81,19 @@ export function useWorkbench(edition) {
     confirmResolve?.(accepted)
     confirmResolve = null
   }
-  async function scan() {
-    return perform(async () => {
-      const result = await request('/device/ports')
-      connection.ports = result.ports
-      if (!connection.port && result.ports.length) connection.port = result.ports[0].device
-      return { message: result.ports.length ? `发现 ${result.ports.length} 个串口` : '未发现串口，请连接设备后刷新' }
-    })
-  }
-  async function connect() {
-    const disconnecting = (state.status.port_open || state.status.connected) && !state.status.simulation
-    if (disconnecting && !state.status.connected && !await confirm('断开异常连接', '当前设备状态已过期。断开串口不会证明机械臂已经停止，请先在现场核对状态，再重新连接。')) return
-    const result = await perform(() => request(`/device/${disconnecting ? 'disconnect' : 'connect'}`, 'POST', disconnecting ? undefined : {
-      port: connection.port, baudrate: Number(connection.baudrate),
-    }))
-    if (result) updates.resetLogs()
-  }
+  const deviceConnection = createDeviceConnection({
+    connection,
+    getStatus: () => state.status,
+    isBusy: () => state.busy,
+    request,
+    perform,
+    applyStatus: updates.applyDeviceStatus,
+    refreshStatus: updates.refreshDeviceStatus,
+    confirm,
+    resetLogs: updates.resetLogs,
+  })
+  const scan = deviceConnection.scan
+  const connect = deviceConnection.toggle
   async function command(value, ask = true) {
     const query = /^#(?:GET|STATUS|ONLINE)/.test(value)
     const urgent = value === '!STOP'
@@ -176,5 +176,5 @@ export function useWorkbench(edition) {
     scan()
   })
   onUnmounted(() => { updates.stop(); clearTimeout(noticeTimer); finishConfirm(false) })
-  return { state, connection, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
+  return { state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
 }

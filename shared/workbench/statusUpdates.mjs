@@ -148,6 +148,20 @@ export function createStatusUpdates({
 
   return {
     refresh,
+    applyDeviceStatus(value) {
+      if (stopped) return
+      revision++
+      acceptStatus(value)
+    },
+    async refreshDeviceStatus() {
+      const requestedRevision = revision
+      const value = await request('/status')
+      if (!stopped && requestedRevision === revision) {
+        revision++
+        acceptStatus(value)
+      }
+      return value
+    },
     resetLogs() { cursor = 0 },
     start() {
       if (!stopped) return

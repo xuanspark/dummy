@@ -1,0 +1,149 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from '../deviceConnection.mjs'
+
+function deferred() {
+  let resolve
+  const promise = new Promise(yes => { resolve = yes })
+  return { promise, resolve }
+}
+
+function harness(port = 'COM3', options = {}) {
+  const connection = { port: '', baudrate: 115200, ports: [], phase: '', scanning: false }
+  const result = { status: { connected: true, port_open: true, simulation: false, port, baudrate: 57600 }, busy: false, errors: [] }
+  let device = { ...result.status }
+  const calls = []
+  const applyStatus = value => {
+    result.status = value
+    syncConnectionStatus(connection, value)
+  }
+  const request = async (path, method, body) => {
+    calls.push({ path, method, body })
+    if (options.request) {
+      const custom = await options.request(path, method, body)
+      if (custom !== undefined) return custom
+    }
+    if (path === '/status') return { ...device }
+    if (path === '/device/ports') return { ports: [] }
+    if (path === '/device/disconnect') {
+      device = { ...device, connected: false, port_open: false }
+      return { message: '串口已断开' }
+    }
+    if (path === '/device/connect') {
+      device = { ...device, connected: true, port_open: true, ...body }
+      return { message: '串口连接成功', status: { ...device } }
+    }
+    throw new Error(`未配置的请求：${path}`)
+  }
+  const actions = createDeviceConnection({
+    connection,
+    getStatus: () => result.status,
+    isBusy: () => result.busy,
+    request,
+    applyStatus,
+    refreshStatus: async () => applyStatus(await request('/status')),
+    resetLogs: () => {},
+    confirm: options.confirm || (async () => true),
+    async perform(action) {
+      if (result.busy) return
+      result.busy = true
+      try { return await action() }
+      catch (error) { result.errors.push(error.message); return null }
+      finally { result.busy = false }
+    },
+  })
+  return { connection, result, calls, applyStatus, ...actions }
+}
+
+test('后端已连接但串口列表为空时，普通版和ROS版均能断开后立即重连', async () => {
+  for (const port of ['COM3', '/dev/pts/7']) {
+    const h = harness(port)
+    h.applyStatus(h.result.status)
+    await h.scan()
+    assert.equal(h.connection.port, port)
+    assert.equal(h.connection.baudrate, 57600)
+    await h.toggle()
+    assert.equal(h.result.status.port_open, false)
+    assert.equal(h.connection.port, port)
+    assert.equal(connectionPolicy(h.result.status, h.connection).label, '连接设备')
+    await h.toggle()
+    assert.equal(h.result.status.connected, true)
+    assert.deepEqual(h.calls.find(row => row.path === '/device/connect').body, { port, baudrate: 57600 })
+    assert.equal(h.calls.filter(row => row.path === '/status').length, 2)
+  }
+})
+
+test('连接失败后解除忙状态，保留参数，下一次点击可成功连接', async () => {
+  let failed = false
+  const h = harness('COM3', {
+    request(path) {
+      if (path === '/device/connect' && !failed) {
+        failed = true
+        throw new Error('串口暂时被占用')
+      }
+    },
+  })
+  h.applyStatus(h.result.status)
+  await h.toggle()
+  await h.toggle()
+  assert.deepEqual(h.result.errors, ['串口暂时被占用'])
+  assert.equal(h.connection.phase, '')
+  assert.equal(h.result.busy, false)
+  assert.equal(connectionPolicy(h.result.status, h.connection).canToggle, true)
+  await h.toggle()
+  assert.equal(h.result.status.connected, true)
+})
+
+test('刷新失败或无可用串口不会清除手动输入，下次刷新仍能执行', async () => {
+  let failed = false
+  const h = harness('COM3', {
+    request(path) {
+      if (path === '/device/ports' && !failed) {
+        failed = true
+        throw new Error('扫描失败')
+      }
+    },
+  })
+  h.connection.port = '/dev/pts/8'
+  await h.scan()
+  assert.equal(h.connection.scanning, false)
+  assert.equal(h.result.busy, false)
+  await h.scan()
+  assert.equal(h.connection.port, '/dev/pts/8')
+  assert.equal(h.calls.filter(row => row.path === '/device/ports').length, 2)
+})
+
+test('断开处理中显示明确状态并拒绝重复点击，不提交竞争连接请求', async () => {
+  const pending = deferred()
+  const h = harness('COM3', { request: path => path === '/device/disconnect' ? pending.promise : undefined })
+  h.applyStatus(h.result.status)
+  const first = h.toggle()
+  assert.equal(connectionPolicy(h.result.status, h.connection).label, '断开中…')
+  assert.equal(connectionPolicy(h.result.status, h.connection).canToggle, false)
+  await h.toggle()
+  assert.equal(h.calls.filter(row => row.path === '/device/disconnect').length, 1)
+  pending.resolve({ message: '已断开' })
+  await first
+  assert.equal(h.connection.phase, '')
+})
+
+test('异常连接确认期间连接已释放，不把旧的断开确认变成新连接', async () => {
+  const pending = deferred()
+  const h = harness('COM3', { confirm: () => pending.promise })
+  h.applyStatus({ ...h.result.status, connected: false })
+  const action = h.toggle()
+  h.applyStatus({ ...h.result.status, connected: false, port_open: false })
+  pending.resolve(true)
+  await action
+  assert.equal(h.calls.length, 0)
+})
+
+test('断开状态的新反馈不覆盖用户刚选择的另一个端口', () => {
+  const h = harness('COM3')
+  h.connection.port = 'COM9'
+  h.connection.baudrate = 38400
+  h.applyStatus({ ...h.result.status, connected: false, port_open: false })
+  assert.equal(h.connection.port, 'COM9')
+  assert.equal(h.connection.baudrate, 38400)
+  assert.equal(connectionPolicy(h.result.status, h.connection).canEdit, true)
+})
