@@ -1,0 +1,95 @@
+{
+  "source_sha256": "6488a6435bbd11b6d350e50954b3dde8c1bbd1c8d15483d38298bf6aeec0de0a",
+  "supersedes_sha256": "9a56234bf6cc7326cbf12f3c8dfb3be2d6897a2d53a259cb7b396e4a6ab71014",
+  "source_unchanged": true,
+  "text_fragments": 285,
+  "tables": 5,
+  "images": [
+    {
+      "relationship": "rId4",
+      "file": "图片1.png",
+      "sha256": "1c260d59da9034ca6f34c323d55089d287b65556089190f9e632221d0a4746ed"
+    },
+    {
+      "relationship": "rId5",
+      "file": "图片2.png",
+      "sha256": "9a84a2fcd62d3234de1afeee1508869873523f1a5d12a762bb6600ccbac69147"
+    }
+  ],
+  "new_readings_um": [
+    0,
+    6,
+    -3,
+    11,
+    4,
+    -8,
+    -12,
+    7,
+    15,
+    -5,
+    9,
+    -16,
+    -7,
+    13,
+    17,
+    5,
+    -11,
+    2,
+    -9,
+    14,
+    8,
+    -14,
+    -4,
+    10,
+    -6
+  ],
+  "old_readings_um": [
+    18,
+    -12,
+    25,
+    -8,
+    14
+  ],
+  "new_batch": {
+    "count": 25,
+    "sum_um": 26,
+    "max_um": 17,
+    "min_um": -16,
+    "max_abs_um": 17,
+    "peak_to_peak_um": 33,
+    "half_range_um": 16.5,
+    "mean_signed_um": 1.04,
+    "mean_absolute_um": 8.64,
+    "sample_std_um": 9.884668262853674,
+    "a_within_count": 25,
+    "b_within_count": 25
+  },
+  "combined": {
+    "count": 30,
+    "sum_um": 63,
+    "max_um": 25,
+    "min_um": -16,
+    "max_abs_um": 25,
+    "peak_to_peak_um": 41,
+    "half_range_um": 20.5,
+    "mean_signed_um": 2.1,
+    "mean_absolute_um": 9.766666666666667,
+    "sample_std_um": 11.130418091722868,
+    "a_within_count": 30,
+    "b_within_count": 30
+  },
+  "numeric_readings_changed": false,
+  "embedded_images_changed": false,
+  "text_diff": [
+    "--- previous",
+    "+++ corrected",
+    "@@ -51,7 +51,6 @@",
+    " 数据性质",
+    " 独立新增模拟测试数据",
+    " 2. 独立新增25次原始读数",
+    "-采用非等差、非固定正负交替的模拟读数，保留起始读数0 µm，并设置适当的随机波动。",
+    " 测试编号",
+    " 原始读数（µm）",
+    " 换算（mm）"
+  ]
+}
