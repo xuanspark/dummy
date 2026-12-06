@@ -2,6 +2,20 @@
 
 <template>
   <section class="device-diagnostics" aria-label="设备诊断">
+    <div
+      v-if="bench.state.error || bench.state.notice"
+      class="feedback-toast"
+      :class="{ error: bench.state.error }"
+      :role="bench.state.error ? 'alert' : 'status'"
+    >
+      <Icon :name="bench.state.error ? 'close' : 'info'" />
+      <span>{{ bench.state.error || bench.state.notice }}</span>
+      <button
+        type="button"
+        aria-label="关闭提示"
+        @click="bench.state.error = ''; bench.state.notice = ''"
+      >×</button>
+    </div>
     <div class="diagnostic-overview">
       <span class="diagnostic-label"><Icon name="point" />七节点状态</span>
       <div class="node-indicators" aria-label="节点在线状态">

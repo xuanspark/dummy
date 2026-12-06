@@ -79,7 +79,6 @@
           <form class="terminal-form" @submit.prevent="submit"><span>›</span><input v-model="input" aria-label="终端命令" placeholder="输入命令，例如 #STATUS；↑ ↓ 调取历史" spellcheck="false" @keydown.up.prevent="recall(-1)" @keydown.down.prevent="recall(1)" /><button class="button" :disabled="state.busy || !input.trim() || !state.status.connected">发送<Icon name="arrow" /></button></form>
         </section>
       </div>
-      <div v-if="state.error || state.notice" class="feedback-toast" :class="{ error: state.error }" :role="state.error ? 'alert' : 'status'"><Icon :name="state.error ? 'close' : 'check'" /><span>{{ state.error || state.notice }}</span><button aria-label="关闭提示" @click="state.error = ''; state.notice = ''">×</button></div>
     </div>
     <div v-if="bench.dialog.value" class="dialog-backdrop" @keydown.esc="bench.finishConfirm(false)"><section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmation-title"><h2 id="confirmation-title">{{ bench.dialog.value.title }}</h2><p>{{ bench.dialog.value.message }}</p><label class="confirmation-check"><input v-model="bench.confirmed.value" type="checkbox" />我已核对现场条件，可以执行</label><div class="dialog-actions"><button class="button" @click="bench.finishConfirm(false)">返回</button><button class="button primary" :disabled="!bench.confirmed.value" @click="bench.finishConfirm(true)">确认执行</button></div></section></div>
   </div>

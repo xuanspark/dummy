@@ -16,6 +16,7 @@ const paths = {
   save: 'M4 3h13l4 4v14H3V3h1 M7 3v6h10V3 M7 21v-8h10v8',
   point: 'M12 3v4 M12 17v4 M3 12h4 M17 12h4 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
   check: 'm5 12 4 4L19 6',
+  info: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 11v6 M12 7v1',
   close: 'm6 6 12 12 M18 6 6 18',
   chevron: 'm9 5 7 7-7 7',
   clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2',
