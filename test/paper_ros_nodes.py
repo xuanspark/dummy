@@ -15,7 +15,7 @@ from robot_nodes.driver import DriverNode
 from robot_nodes.task_manager import TaskManagerNode
 
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 
 class Evidence:
@@ -72,11 +72,11 @@ class EvidenceDriver(DriverNode):
             link = self.robot.link
             original_begin = link.begin
 
-            def traced_begin(command):
-                item = original_begin(command)
+            def traced_begin(command, *, source="operation"):
+                item = original_begin(command, source=source)
                 self.evidence.record(
                     "serial_transaction_begin", task_id=self.step_task_id,
-                    transaction_id=item["id"], command=command,
+                    transaction_id=item["id"], command=command, source=source,
                 )
                 return item
 
