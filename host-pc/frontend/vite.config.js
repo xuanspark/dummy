@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath } from 'node:url'
+import { desktopMetadata, developmentServer } from '../../shared/developmentServer.mjs'
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), desktopMetadata('local')],
   resolve: {
     alias: { vue: fileURLToPath(new URL('./node_modules/vue/dist/vue.runtime.esm-bundler.js', import.meta.url)) },
   },
@@ -12,13 +13,7 @@ export default defineConfig({
     emptyOutDir: false,
   },
   server: {
-    host: '127.0.0.1',
-    port: 5177,
-    strictPort: true,
+    ...developmentServer('local', 5177, 'http://127.0.0.1:8136'),
     fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))] },
-    proxy: {
-      '/api': 'http://127.0.0.1:8017',
-      '/ws': { target: 'ws://127.0.0.1:8017', ws: true },
-    },
   },
 })

@@ -1,10 +1,11 @@
 {
   "name": "host-pc",
-  "version": "1.6.4",
+  "version": "1.7.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "desktop:dev": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start.ps1 -Edition local",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1"
   },

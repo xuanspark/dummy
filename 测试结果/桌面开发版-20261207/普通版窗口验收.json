@@ -1,0 +1,89 @@
+{
+  "edition": "local",
+  "checks": {
+    "nativeWindow": true,
+    "pageRendered": true,
+    "editionLabel": true,
+    "websocketLive": true,
+    "httpProxy": true,
+    "frontendOwned": true,
+    "hmrProbeLoaded": true,
+    "hmrUpdated": true,
+    "hmrNoReload": true,
+    "hmrRestored": true,
+    "readRequestsOnly": true,
+    "backendSurvivesWindowClose": true,
+    "ownedFrontendStopped": true
+  },
+  "errors": [],
+  "snapshot": {
+    "ready": true,
+    "channel": "live",
+    "title": "机械臂示教工作台",
+    "version": "基础控制WebSocket已连接普通版 · v1.7.1"
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/ws/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/device/ports"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    }
+  ],
+  "exit_code": 0,
+  "passed": true
+}
