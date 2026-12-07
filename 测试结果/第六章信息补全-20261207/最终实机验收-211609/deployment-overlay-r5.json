@@ -1,0 +1,21 @@
+{
+  "source_commit": "8a88f37",
+  "base_manifest": "deployment-manifest.json",
+  "overlays": [
+    {
+      "path": "teach-studio/backend/app/main.py",
+      "sha256": "1af92c84d66aa9a58c9f0d8e46961abfdd6221ac9ca6892549e6785aa458c2a3",
+      "remote_matches": true
+    },
+    {
+      "path": "shared/device/robot_link/device.py",
+      "sha256": "a2851ce2023a0504ce874082124ea3fade6ffeb9f6f335730ee1a68040040fad",
+      "remote_matches": true
+    },
+    {
+      "path": "test/paper_ros_nodes.py",
+      "sha256": "ca5067eca7e430e76822d0c1eb5a46043f51c12b8c3ba0649942315272cd6ccc",
+      "remote_matches": true
+    }
+  ]
+}
