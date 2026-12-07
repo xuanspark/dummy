@@ -261,6 +261,37 @@ def test_replay_rejects_offline_hand_before_sending_motion(robot):
     assert robot.link.commands.count("&0,0,90,0,0,0,5") == before
 
 
+@pytest.mark.parametrize("command,waits_for_poll", [("!RESUME", True), ("!PAUSE", False), ("!STOP", False)])
+def test_resume_waits_for_poll_but_urgent_controls_send_immediately(robot, command, waits_for_poll):
+    original = robot.link.request
+    entered, sent = threading.Event(), threading.Event()
+    errors = []
+
+    def request(value, timeout=8, *, source="operation"):
+        if value == command:
+            sent.set()
+        return original(value, timeout, source=source)
+
+    def control():
+        entered.set()
+        try:
+            robot.command(command)
+        except Exception as error:
+            errors.append(error)
+
+    robot.link.request = request
+    with robot.refresh_lock:
+        thread = threading.Thread(target=control)
+        thread.start()
+        assert entered.wait(1)
+        sent_during_poll = sent.wait(0.2)
+    thread.join(2)
+    assert sent_during_poll is not waits_for_poll
+    assert sent.is_set()
+    assert not thread.is_alive()
+    assert not errors
+
+
 def test_home_wait_allows_pause_resume_and_stop_but_blocks_new_motion(robot):
     original = robot.link.request
     started, release = threading.Event(), threading.Event()

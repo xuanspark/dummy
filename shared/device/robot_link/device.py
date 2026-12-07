@@ -243,6 +243,11 @@ class SerialRobot:
         if exclusive and not self.operation_lock.acquire(blocking=False):
             raise ValueError("已有设备操作正在执行，请等待完成")
         try:
+            if name == "!RESUME":
+                # 恢复等待当前状态查询结束，避免固件把恢复应答插入状态行。
+                # 暂停和急停仍可立即下发，不等待轮询锁。
+                with self.refresh_lock:
+                    return self._command(command)
             return self._command(command)
         finally:
             if exclusive:
