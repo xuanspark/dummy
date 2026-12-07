@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "desktop:dev": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start.ps1 -Edition local",
+    "desktop:tauri": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start-tauri.ps1 -Edition local",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1"
   },

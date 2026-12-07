@@ -1,4 +1,4 @@
-"""供Tauri启动的Python侧车：页面与接口同源，不连接设备。"""
+"""供Tauri启动的Python侧车：页面与接口同源，不自动连接设备。"""
 
 import argparse
 import asyncio
@@ -45,9 +45,19 @@ def frontend_path(edition):
 
 
 def can_shutdown(status):
-    # 无法确认队列状态时保留进程，不能将未知状态当作空队列。
-    return (not status.get("active") and not status.get("active_task_id")
-            and not status.get("teaching") and status.get("queue") == 0)
+    if status.get("active") or status.get("active_task_id") or status.get("teaching"):
+        return False
+    operation = status.get("operation") or {}
+    if operation.get("state") == "waiting" or status.get("requires_review"):
+        return False
+    # 显式模拟没有硬件队列；实机断开且串口未打开时也没有设备控制权。
+    if status.get("simulation") is True:
+        return True
+    if status.get("connected") is False and status.get("port_open") is False:
+        return True
+    return (status.get("connected") is True and status.get("enabled") is False
+            and status.get("active") is False and status.get("teaching") is False
+            and status.get("queue") == 0)
 
 
 def create_app(args, token, ready, publish):
@@ -65,6 +75,7 @@ def create_app(args, token, ready, publish):
         if not getattr(sys, "frozen", False):
             sys.path.insert(0, str(ROOT / "host-pc/backend"))
             sys.path.insert(0, str(ROOT / "shared/device"))
+            sys.path.insert(0, str(ROOT / "teach-studio/ros2_ws/src/robot_core"))
         from app.config import Settings
         from app.main import create_app as backend_app
 
@@ -75,21 +86,55 @@ def create_app(args, token, ready, publish):
 
     @asynccontextmanager
     async def lifespan(application):
-        async with previous_lifespan(application):
-            args.ready_file.parent.mkdir(parents=True, exist_ok=True)
-            args.ready_file.write_text(json.dumps({**ready, "token": token}, ensure_ascii=False), encoding="utf-8")
-            publish("ready", **ready)
-            yield
-        publish("stopped")
+        from desktop.service import InstanceLock
+
+        instance = InstanceLock(args.data_dir / "sidecar.lock")
+        if not instance.acquire():
+            raise RuntimeError("此数据目录的侧车已运行，请复用原会话")
+        try:
+            async with previous_lifespan(application):
+                args.ready_file.parent.mkdir(parents=True, exist_ok=True)
+                args.ready_file.write_text(json.dumps({**ready, "token": token}, ensure_ascii=False), encoding="utf-8")
+                publish("ready", **ready)
+                yield
+            publish("stopped")
+        finally:
+            instance.close()
 
     app.router.lifespan_context = lifespan
+
+    app.state.draining = False
+    mutations = asyncio.Lock()
 
     @app.middleware("http")
     async def check_origin(request: Request, call_next):
         supplied = request.headers.get("origin")
-        if request.method not in {"GET", "HEAD", "OPTIONS"} and supplied and supplied != str(request.base_url).rstrip("/"):
+        writing = request.method not in {"GET", "HEAD", "OPTIONS"}
+        if writing and supplied and supplied != str(request.base_url).rstrip("/"):
             return JSONResponse({"detail": "拒绝来自其他页面的写入请求"}, status_code=403)
+        if writing:
+            # 退出检查与写请求串行，避免检查空闲后又接收新的运动任务。
+            async with mutations:
+                if app.state.draining:
+                    return JSONResponse({"detail": "侧车正在退出，请重新打开窗口"}, status_code=503)
+                return await call_next(request)
         return await call_next(request)
+
+    class SocketOriginGuard:
+        def __init__(self, application):
+            self.application = application
+
+        async def __call__(self, scope, receive, send):
+            if scope["type"] == "websocket":
+                headers = dict(scope.get("headers", []))
+                supplied = headers.get(b"origin")
+                expected = b"http://" + headers.get(b"host", b"")
+                if supplied is not None and supplied != expected:
+                    await send({"type": "websocket.close", "code": 1008})
+                    return
+            await self.application(scope, receive, send)
+
+    app.add_middleware(SocketOriginGuard)
 
     @app.get("/__desktop/health")
     def health(request: Request):
@@ -106,6 +151,7 @@ def create_app(args, token, ready, publish):
             publish("shutdown_deferred")
             return JSONResponse({"detail": "设备任务或队列状态待确认，保留后台进程"}, status_code=409)
         request.app.state.server.should_exit = True
+        request.app.state.draining = True
         return {"accepted": True}
 
     if args.backend_url:
@@ -120,15 +166,29 @@ def create_app(args, token, ready, publish):
 def install_proxy(app, backend):
     """只转发已有接口，不在Windows中嵌入或伪造ROS运行库。"""
     import httpx
+    import ssl
     from websockets.asyncio.client import connect
+
+    previous_lifespan = app.router.lifespan_context
+
+    @asynccontextmanager
+    async def proxy_lifespan(application):
+        # HTTP不使用TLS；避免为每条轮询同步扫描证书库。HTTPS仍使用默认完整校验。
+        verify = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT) if backend.startswith("http://") else True
+        async with httpx.AsyncClient(trust_env=False, timeout=110, verify=verify) as client:
+            application.state.proxy_client = client
+            async with previous_lifespan(application):
+                yield
+
+    app.router.lifespan_context = proxy_lifespan
 
     @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"])
     async def api_proxy(path: str, request: Request):
         headers = {key: value for key, value in request.headers.items() if key.lower() not in HOP_HEADERS}
         try:
-            async with httpx.AsyncClient(trust_env=False, timeout=110) as client:
-                response = await client.request(request.method, backend + request.url.path,
-                                                params=request.query_params, headers=headers, content=await request.body())
+            response = await request.app.state.proxy_client.request(
+                request.method, backend + request.url.path, params=list(request.query_params.multi_items()),
+                headers=headers, content=await request.body())
             return Response(response.content, response.status_code,
                             {key: value for key, value in response.headers.items() if key.lower() not in HOP_HEADERS})
         except httpx.RequestError:
@@ -180,10 +240,10 @@ def main():
         raise ValueError("端口必须位于0至65535之间")
     if not getattr(sys, "frozen", False):
         sys.path.insert(0, str(ROOT / "teach-studio/scripts"))
-    from background_guard import cpu_job
+    from desktop.resources import cpu_limit
     import uvicorn
 
-    kernel, job = cpu_job()
+    kernel, job = cpu_limit()
     args.data_dir.mkdir(parents=True, exist_ok=True)
     token = secrets.token_hex(32)
     listener = socket.socket()
@@ -191,6 +251,7 @@ def main():
     listener.listen(128)
     ready = {"application": "t3-sidecar", "version": VERSION, "pid": os.getpid(),
              "edition": args.edition, "url": f"http://127.0.0.1:{listener.getsockname()[1]}",
+             "backend_url": args.backend_url, "cpu_limit_inherited": job is None,
              "mode": "proxy" if args.backend_url else "local_simulation" if args.simulation else "serial"}
 
     def publish(event, **fields):
@@ -203,9 +264,15 @@ def main():
                                                lifespan="on", access_log=False, log_level="warning"))
         app.state.server = server
         server.run(sockets=[listener])
+    except Exception:
+        import traceback
+
+        publish("startup_failed", detail=traceback.format_exc())
+        raise
     finally:
         listener.close()
-        kernel.CloseHandle(job)
+        if kernel and job:
+            kernel.CloseHandle(job)
 
 
 if __name__ == "__main__":
