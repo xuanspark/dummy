@@ -1,0 +1,116 @@
+{
+  "task_id": "99e34b4b899842829d78cc7ed3d9cb51",
+  "program_action_uuid": "82e0b53bba6e4cf8bf2e699d38f35b5c",
+  "point_count": 1,
+  "loops": 2,
+  "result": "succeeded",
+  "completed_points": 2,
+  "program_action_elapsed_ms": 5688.831609,
+  "replay": [
+    {
+      "goal_uuid": "4c6f6f998740480fa046cf01a45acd34",
+      "success": true,
+      "target_joints_deg": [
+        0.0,
+        0.0,
+        90.01,
+        18.3,
+        0.0,
+        0.0
+      ],
+      "actual_joints_deg": [
+        0.0,
+        0.0,
+        90.01,
+        18.3,
+        0.0,
+        0.0
+      ],
+      "absolute_error_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_hand_percent": 99.13052425785872,
+      "actual_hand_percent": 99.13052425785872,
+      "fault": "none",
+      "elapsed_ms": 5412.136207
+    },
+    {
+      "goal_uuid": "b435bab280424d75a6e2bd9cb5ec10e1",
+      "success": true,
+      "target_joints_deg": [
+        0.0,
+        0.0,
+        90.01,
+        18.3,
+        0.0,
+        0.0
+      ],
+      "actual_joints_deg": [
+        0.0,
+        -0.0,
+        90.01,
+        18.3,
+        0.0,
+        0.0
+      ],
+      "absolute_error_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_hand_percent": 99.13052425785872,
+      "actual_hand_percent": 99.13052425785872,
+      "fault": "none",
+      "elapsed_ms": 215.035341
+    }
+  ],
+  "transactions": [
+    {
+      "transaction_id": 651315774,
+      "command": "&0.0000,0.0000,90.0100,18.3000,0.0000,0.0000,5.0000",
+      "tx_at": "2026-12-07T22:01:20.749+08:00",
+      "completion_at": "2026-12-07T22:01:25.949+08:00",
+      "elapsed_ms": 5200.0,
+      "response": "R:651315774 Move OK STATE:NORMAL"
+    },
+    {
+      "transaction_id": 651315805,
+      "command": "&0.0000,0.0000,90.0100,18.3000,0.0000,0.0000,5.0000",
+      "tx_at": "2026-12-07T22:01:26.155+08:00",
+      "completion_at": "2026-12-07T22:01:26.181+08:00",
+      "elapsed_ms": 26.0,
+      "response": "R:651315805 Move OK STATE:NORMAL"
+    }
+  ],
+  "task_tx_count": 38,
+  "hand_command_count": 0,
+  "all_operation_tx": [
+    {
+      "seq": 26652,
+      "at": "2026-12-07T22:01:20.749+08:00",
+      "direction": "tx",
+      "text": "T:651315774 &0.0000,0.0000,90.0100,18.3000,0.0000,0.0000,5.0000",
+      "session_id": "43a0b85c9d80476cb1ff60ac07e3abc9",
+      "source": "operation",
+      "transaction_id": 651315774
+    },
+    {
+      "seq": 26896,
+      "at": "2026-12-07T22:01:26.155+08:00",
+      "direction": "tx",
+      "text": "T:651315805 &0.0000,0.0000,90.0100,18.3000,0.0000,0.0000,5.0000",
+      "session_id": "43a0b85c9d80476cb1ff60ac07e3abc9",
+      "source": "operation",
+      "transaction_id": 651315805
+    }
+  ],
+  "clock_note": "耗时使用来宾单调时钟或同一串口日志的时钟；不将主机与来宾时间戳相减。"
+}
