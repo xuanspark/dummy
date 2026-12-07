@@ -1,0 +1,538 @@
+{
+  "source_commit_after": "401e627c857922d554d2dbb54254d68869c09425",
+  "archives": {
+    "evidence-before-fix.tar.gz": {
+      "sha256": "824f649a4a917c4c7c45929272acb79872b0dcd9c798d0a8b43ab9a66a8392f6",
+      "bytes": 217687,
+      "verified_files": 10,
+      "tx_commands": {
+        "#GETJPOS": 185,
+        "#STATUS": 181,
+        "!STOP": 3
+      },
+      "action_starts": 0
+    },
+    "evidence-after-fix.tar.gz": {
+      "sha256": "5b0ddf2dc366a11ec6df162e56f3f89bb5cae483e6548297345ce0e77582c182",
+      "bytes": 185784,
+      "verified_files": 12,
+      "tx_commands": {
+        "#GETJPOS": 158,
+        "#STATUS": 154,
+        "!STOP": 3
+      },
+      "action_starts": 0
+    }
+  },
+  "http": {
+    "after_baseline_stop": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 113.33669995656237,
+      "mean_ms": 113.33669995656237,
+      "max_ms": 113.33669995656237
+    },
+    "after_before_silence": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 43.737600033637136,
+      "mean_ms": 43.737600033637136,
+      "max_ms": 43.737600033637136
+    },
+    "after_connect": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 104.54460000619292,
+      "mean_ms": 104.54460000619292,
+      "max_ms": 104.54460000619292
+    },
+    "after_connect_verified": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 31.698100036010146,
+      "mean_ms": 31.698100036010146,
+      "max_ms": 31.698100036010146
+    },
+    "after_final_disconnect": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 15.791500045452267,
+      "mean_ms": 15.791500045452267,
+      "max_ms": 15.791500045452267
+    },
+    "after_health": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 87.73879997897893,
+      "mean_ms": 87.73879997897893,
+      "max_ms": 87.73879997897893
+    },
+    "after_recovery": {
+      "count": 3,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "min_ms": 20.183000015094876,
+      "mean_ms": 24.98913335148245,
+      "max_ms": 29.844800010323524
+    },
+    "after_recovery_stop": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 107.36990004079416,
+      "mean_ms": 107.36990004079416,
+      "max_ms": 107.36990004079416
+    },
+    "after_recovery_verified": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 15.852499986067414,
+      "mean_ms": 15.852499986067414,
+      "max_ms": 15.852499986067414
+    },
+    "after_silence_cache": {
+      "count": 14,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 3.460100037045777,
+      "mean_ms": 22.105492863504747,
+      "max_ms": 34.70359998755157,
+      "device_age_ms": [
+        187,
+        1095,
+        2105,
+        3109,
+        4104,
+        5113,
+        6125,
+        7136,
+        8137,
+        9131,
+        10138,
+        11127,
+        12153,
+        13157
+      ],
+      "ros_age_ms": [
+        17,
+        25,
+        35,
+        38,
+        34,
+        43,
+        6,
+        16,
+        18,
+        12,
+        19,
+        7,
+        33,
+        38
+      ],
+      "connected": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "after_silence_manual_status": {
+      "count": 1,
+      "statuses": [
+        422
+      ],
+      "min_ms": 7990.234499971848,
+      "mean_ms": 7990.234499971848,
+      "max_ms": 7990.234499971848
+    },
+    "after_silence_stop": {
+      "count": 1,
+      "statuses": [
+        422
+      ],
+      "min_ms": 7968.041599960998,
+      "mean_ms": 7968.041599960998,
+      "max_ms": 7968.041599960998
+    },
+    "baseline": {
+      "count": 6,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 13.755299965851009,
+      "mean_ms": 56.207600001168124,
+      "max_ms": 126.48520001675934
+    },
+    "baseline_stop_verified": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 28.229799994733185,
+      "mean_ms": 28.229799994733185,
+      "max_ms": 28.229799994733185
+    },
+    "before_checkpoint_disconnect": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 56.24559998977929,
+      "mean_ms": 56.24559998977929,
+      "max_ms": 56.24559998977929
+    },
+    "before_silence": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 53.92839998239651,
+      "mean_ms": 53.92839998239651,
+      "max_ms": 53.92839998239651
+    },
+    "checkpoint_disconnect": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 6.242699979338795,
+      "mean_ms": 6.242699979338795,
+      "max_ms": 6.242699979338795
+    },
+    "connected_preflight": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 22.78269996168092,
+      "mean_ms": 22.78269996168092,
+      "max_ms": 22.78269996168092
+    },
+    "final_before_disconnect": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 44.08690001582727,
+      "mean_ms": 44.08690001582727,
+      "max_ms": 44.08690001582727
+    },
+    "recovery": {
+      "count": 3,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "min_ms": 3.226200002245605,
+      "mean_ms": 15.275600017048419,
+      "max_ms": 24.02570005506277
+    },
+    "recovery_stop": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 100.42049997719005,
+      "mean_ms": 100.42049997719005,
+      "max_ms": 100.42049997719005
+    },
+    "recovery_verified": {
+      "count": 1,
+      "statuses": [
+        200
+      ],
+      "min_ms": 3.11440002406016,
+      "mean_ms": 3.11440002406016,
+      "max_ms": 3.11440002406016
+    },
+    "silence_cache": {
+      "count": 14,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 3.2996999798342586,
+      "mean_ms": 18.898949999960937,
+      "max_ms": 28.700600028969347,
+      "device_age_ms": [
+        40,
+        37,
+        17,
+        13,
+        5,
+        5,
+        47,
+        29,
+        11,
+        47,
+        34,
+        27,
+        16,
+        45
+      ],
+      "ros_age_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "connected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "silence_manual_status": {
+      "count": 1,
+      "statuses": [
+        422
+      ],
+      "min_ms": 8211.867799982429,
+      "mean_ms": 8211.867799982429,
+      "max_ms": 8211.867799982429
+    },
+    "silence_stop": {
+      "count": 1,
+      "statuses": [
+        422
+      ],
+      "min_ms": 8180.111000023317,
+      "mean_ms": 8180.111000023317,
+      "max_ms": 8180.111000023317
+    }
+  },
+  "tunnels": {
+    "host-tunnel": {
+      "stop_acknowledged": true,
+      "session_closed": true
+    },
+    "host-tunnel-after": {
+      "stop_acknowledged": true,
+      "session_closed": true
+    }
+  },
+  "databases": {
+    "before": {
+      "integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "tasks": 0
+    },
+    "after": {
+      "integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "tasks": 0
+    }
+  },
+  "resources": {
+    "samples": 17,
+    "max_test_memory_percent": 5.9243739890393154,
+    "max_test_cpu_percent": 1.2940206580535094,
+    "min_available_mib": 3247.9921875,
+    "violations": []
+  },
+  "closed_processes": {
+    "20692": true,
+    "26976": true,
+    "59780": true
+  },
+  "final_device_status": {
+    "simulation": false,
+    "connected": true,
+    "enabled": false,
+    "homed": false,
+    "teaching": false,
+    "active": false,
+    "joints_deg": [
+      0.0,
+      -74.99,
+      180.0,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "hand_percent": 0.6688274939548288,
+    "hand_raw_deg": 19.09,
+    "fault": "none",
+    "queue": 0,
+    "state": "EMERGENCY_STOP",
+    "firmware": "1.6.4",
+    "hand_online": true,
+    "hand_calibrated": true,
+    "hand_closed_deg": 20.39,
+    "hand_opened_deg": -173.98,
+    "nodes": [
+      {
+        "id": 1,
+        "online": true,
+        "age_ms": 17,
+        "angle_deg": 0.0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 2,
+        "online": true,
+        "age_ms": 15,
+        "angle_deg": 0.01,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 3,
+        "online": true,
+        "age_ms": 13,
+        "angle_deg": -0.0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 4,
+        "online": true,
+        "age_ms": 11,
+        "angle_deg": 0.0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 5,
+        "online": true,
+        "age_ms": 9,
+        "angle_deg": 0.0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 6,
+        "online": true,
+        "age_ms": 7,
+        "angle_deg": -0.0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 7,
+        "online": true,
+        "age_ms": 3,
+        "angle_deg": 19.09,
+        "finished": false,
+        "stalled": false
+      }
+    ],
+    "fault_detail": {
+      "fault": "none",
+      "node": "0",
+      "age_ms": "0",
+      "error_deg": "0.00",
+      "finished": "0",
+      "stalled": "0"
+    },
+    "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "port": "/dev/pts/0",
+    "baudrate": 115200,
+    "log_directory": "/opt/t3/comm-20261207-2225/evidence-after/serial/session_20261207_222719_520820",
+    "port_open": true,
+    "status_age_ms": 110,
+    "hand_reference": false,
+    "requires_review": true,
+    "operation": {
+      "command": "!STOP",
+      "request_id": null,
+      "state": "succeeded",
+      "started_at": "2026-12-07T22:28:08.386595+08:00",
+      "elapsed_s": 0.08,
+      "error": null,
+      "ended_at": "2026-12-07T22:28:08.467343+08:00"
+    },
+    "log_session_id": "1cf86f1b5d904626a806524363906667",
+    "runtime": "ros2",
+    "active_task_id": null,
+    "ros_status_age_ms": 13
+  }
+}
