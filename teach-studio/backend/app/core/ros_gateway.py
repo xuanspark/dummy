@@ -95,12 +95,27 @@ class RosRuntime(Node):
     def status(self):
         with self.lock:
             age = time.monotonic() - self.last_status
+            ros_age_ms = int(age * 1000) if self.last_status else None
+            has_device_age = "status_age_ms" in self.latest
+            device_age_ms = self.latest.get("status_age_ms")
+            # 串口数据年龄和ROS消息年龄分别记录，不能用持续发布的旧快照冒充设备新数据。
+            if has_device_age:
+                status_age_ms = (
+                    device_age_ms + ros_age_ms
+                    if device_age_ms is not None and ros_age_ms is not None else None
+                )
+            else:
+                status_age_ms = ros_age_ms
+            device_fresh = not has_device_age or (
+                status_age_ms is not None and status_age_ms < 3000
+            )
             return {
                 **self.latest,
-                "connected": bool(self.latest.get("connected")) and age < 2,
+                "connected": bool(self.latest.get("connected")) and age < 2 and device_fresh,
                 "runtime": self.mode,
                 "active_task_id": self.active_id,
-                "status_age_ms": int(age * 1000) if self.last_status else None,
+                "status_age_ms": status_age_ms,
+                "ros_status_age_ms": ros_age_ms,
                 "requires_review": self.faulted or self.latest.get("requires_review", False),
             }
 

@@ -1,0 +1,53 @@
+"""核验设备快照与ROS消息分别计龄，防止断流期间持续发布的旧值被认为是新数据。"""
+
+import threading
+from types import SimpleNamespace
+
+import pytest
+
+pytest.importorskip("rclpy", reason="需要ROS 2运行库加载真实网关实现")
+
+from app.core import ros_gateway
+
+
+@pytest.mark.parametrize(
+    "latest, ros_age, expected_age, expected_connected",
+    [
+        ({"connected": True, "status_age_ms": 100}, 0.5, 600, True),
+        ({"connected": False, "status_age_ms": 14000}, 0.25, 14250, False),
+        ({"connected": True, "status_age_ms": 2900}, 0.25, 3150, False),
+        ({"connected": True, "status_age_ms": 100}, 2.5, 2600, False),
+        ({"connected": True, "status_age_ms": None}, 0.25, None, False),
+        ({"connected": True, "simulation": True}, 0.5, 500, True),
+        ({"connected": False, "simulation": True}, 0.5, 500, False),
+    ],
+)
+def test_status_keeps_device_and_ros_freshness_separate(
+    monkeypatch, latest, ros_age, expected_age, expected_connected,
+):
+    runtime = SimpleNamespace(
+        lock=threading.RLock(), latest=dict(latest), last_status=128 - ros_age,
+        mode="ros2", active_id=None, faulted=False,
+    )
+    monkeypatch.setattr(ros_gateway.time, "monotonic", lambda: 128)
+
+    result = ros_gateway.RosRuntime.status(runtime)
+
+    assert result["status_age_ms"] == expected_age
+    assert result["ros_status_age_ms"] == int(ros_age * 1000)
+    assert result["connected"] is expected_connected
+    assert runtime.latest == latest
+
+
+def test_status_before_first_ros_message_is_unknown(monkeypatch):
+    runtime = SimpleNamespace(
+        lock=threading.RLock(), latest={}, last_status=0,
+        mode="ros2", active_id=None, faulted=False,
+    )
+    monkeypatch.setattr(ros_gateway.time, "monotonic", lambda: 128)
+
+    result = ros_gateway.RosRuntime.status(runtime)
+
+    assert result["status_age_ms"] is None
+    assert result["ros_status_age_ms"] is None
+    assert result["connected"] is False
