@@ -55,7 +55,10 @@ class Probe(Node):
         future.add_done_callback(lambda _: event.set())
         if not event.wait(timeout):
             raise TimeoutError("等待ROS响应超时")
-        return future.result()
+        result = future.result()
+        if result is None:
+            raise RuntimeError("ROS 请求已结束但没有返回结果")
+        return result
 
     def service(self, name, kind, request):
         client = self.create_client(kind, name)

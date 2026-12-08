@@ -46,7 +46,9 @@ def test_bridge_status_and_task_control(tmp_path):
         bridge = FastApiBridgeNode(context=runtime.owned_context, base_url=base_url)
         observer = Node("bridge_test_observer", context=runtime.owned_context)
         health = []
-        observer.create_subscription(String, "/bridge/fastapi_health", lambda msg: health.append(json.loads(msg.data)), 10)
+        def receive_health(message: String):
+            health.append(json.loads(message.data))
+        observer.create_subscription(String, "/bridge/fastapi_health", receive_health, 10)
         control = observer.create_client(ControlTask, "/bridge/task_control")
         runtime.ros_executor.add_node(bridge)
         runtime.ros_executor.add_node(observer)

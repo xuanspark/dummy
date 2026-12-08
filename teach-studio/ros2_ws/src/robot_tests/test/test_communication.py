@@ -50,7 +50,9 @@ class TestCommunication(unittest.TestCase):
     def wait(self, future, timeout=8):
         rclpy.spin_until_future_complete(self.node, future, timeout_sec=timeout)
         self.assertTrue(future.done(), "ROS 2 请求未在时限内返回")
-        return future.result()
+        result = future.result()
+        assert result is not None, "ROS 2 请求已结束但没有返回结果"
+        return result
 
     def until(self, predicate, timeout=5):
         deadline = time.monotonic() + timeout
@@ -112,7 +114,9 @@ class TestCommunication(unittest.TestCase):
 
     def test_04_reject_invalid_goal(self):
         request = self.goal()
-        request.points[0].joints_deg = [999.0, 0.0, 90.0, 0.0, 0.0, 0.0]
+        points = list(request.points)
+        points[0].joints_deg = [999.0, 0.0, 90.0, 0.0, 0.0, 0.0]
+        request.points = points
         handle = self.wait(self.client.send_goal_async(request))
         self.assertFalse(handle.accepted)
 

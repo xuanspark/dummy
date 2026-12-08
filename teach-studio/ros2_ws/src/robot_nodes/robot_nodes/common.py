@@ -29,7 +29,10 @@ def await_future(future, timeout=5.0):
     future.add_done_callback(lambda _: event.set())
     if not event.wait(timeout):
         raise TimeoutError("ROS 2 请求超时，结果待核对")
-    return future.result()
+    result = future.result()
+    if result is None:
+        raise RuntimeError("ROS 2 请求已结束但没有返回结果，请核对取消或关闭状态")
+    return result
 
 
 def spin_node(node_type, args=None):

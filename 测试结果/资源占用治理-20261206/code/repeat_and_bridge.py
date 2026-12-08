@@ -50,6 +50,7 @@ def bridge_pause(bench):
             rclpy.spin_until_future_complete(node, future, timeout_sec=8)
             assert future.done() and future.result() is not None, "桥接控制应答超时"
             response = future.result()
+            assert response is not None, "桥接控制没有返回结果"
             bench.event("bridge_control", command=command, task_id=task_id,
                         accepted=response.accepted, message=response.message,
                         elapsed_ms=(time.monotonic() - started) * 1000)

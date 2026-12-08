@@ -19,6 +19,12 @@ class FastApiBridgeNode(Node):
         base_url = self.declare_parameter("base_url", base_url or "http://127.0.0.1:8016").value
         timeout = self.declare_parameter("timeout", 2.0).value
         period = self.declare_parameter("poll_period", 0.5).value
+        if not isinstance(base_url, str) or not base_url:
+            raise ValueError("FastAPI 地址必须为非空字符串")
+        if not isinstance(timeout, (int, float)) or timeout <= 0:
+            raise ValueError("FastAPI 超时必须为正数")
+        if not isinstance(period, (int, float)) or period <= 0:
+            raise ValueError("状态轮询周期必须为正数")
         self.client = FastApiClient(base_url, timeout)
         self.health_pub = self.create_publisher(String, "/bridge/fastapi_health", 10)
         self.status_pub = self.create_publisher(RobotStatus, "/bridge/robot_status", 10)

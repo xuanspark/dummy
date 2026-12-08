@@ -1,0 +1,83 @@
+Starting >>> robot_tests
+UpdateCTestConfiguration  from :/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/CTestConfiguration.ini
+Parse Config file:/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/CTestConfiguration.ini
+   Site: ros
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261208-0513 - Experimental
+UpdateCTestConfiguration  from :/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/CTestConfiguration.ini
+Parse Config file:/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/CTestConfiguration.ini
+Test project /opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_test_communication.py
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_ros/cmake/run_test_isolated.py" "/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_test_communication.py.xunit.xml" "--package-name" "robot_tests" "--output-file" "/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/launch_test/test_test_communication.py.txt" "--command" "/usr/bin/python3" "-m" "launch_testing.launch_test" "/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/src/robot_tests/test/test_communication.py" "--junit-xml=/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_test_communication.py.xunit.xml" "--package-name=robot_tests"
+1: Test timeout computed to be: 90
+1: -- run_test.py: invoking following command in '/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests':
+1:  - /usr/bin/python3 -m launch_testing.launch_test /opt/t3-verification-20261208-1305/teach-studio/ros2_ws/src/robot_tests/test/test_communication.py --junit-xml=/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_test_communication.py.xunit.xml --package-name=robot_tests
+1: [INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-08-13-13-18-790889-ros-3860
+1: [INFO] [launch]: Default logging verbosity is set to INFO
+1: [INFO] [robot_driver-1]: process started with pid [3862]
+1: [INFO] [task_manager-2]: process started with pid [3864]
+1: test_01_topics_and_units (robot_tests.TestCommunication) ... [robot_driver-1] [INFO] [1796706799.888273815] [robot_driver]: 模拟驱动已启动，未连接真实机械臂
+1: ok
+1: test_02_limits_and_teach_service (robot_tests.TestCommunication) ... ok
+1: test_03_action_feedback_and_completion (robot_tests.TestCommunication) ... ok
+1: test_04_reject_invalid_goal (robot_tests.TestCommunication) ... ok
+1: test_05_pause_resume_and_stop (robot_tests.TestCommunication) ... ok
+1: test_06_action_cancel (robot_tests.TestCommunication) ... ok
+1: 
+1: ----------------------------------------------------------------------
+1: Ran 6 tests in 8.044s
+1: 
+1: OK
+1: [INFO] [task_manager-2]: sending signal 'SIGINT' to process[task_manager-2]
+1: [INFO] [robot_driver-1]: sending signal 'SIGINT' to process[robot_driver-1]
+1: [INFO] [robot_driver-1]: process has finished cleanly [pid 3862]
+1: [INFO] [task_manager-2]: process has finished cleanly [pid 3864]
+1: test_exit_codes (robot_tests.TestShutdown) ... ok
+1: 
+1: ----------------------------------------------------------------------
+1: Ran 1 test in 0.000s
+1: 
+1: OK
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_test_communication.py.xunit.xml'
+1/2 Test #1: test_test_communication.py .......   Passed    9.15 sec
+test 2
+    Start 2: test_fastapi_client
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_fastapi_client.xunit.xml" "--package-name" "robot_tests" "--output-file" "/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/ament_cmake_pytest/test_fastapi_client.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/src/robot_tests/test/test_fastapi_client.py" "-o" "cache_dir=/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/ament_cmake_pytest/test_fastapi_client/.cache" "--junit-xml=/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_fastapi_client.xunit.xml" "--junit-prefix=robot_tests"
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests':
+2:  - /usr/bin/python3 -u -m pytest /opt/t3-verification-20261208-1305/teach-studio/ros2_ws/src/robot_tests/test/test_fastapi_client.py -o cache_dir=/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/ament_cmake_pytest/test_fastapi_client/.cache --junit-xml=/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_fastapi_client.xunit.xml --junit-prefix=robot_tests
+2: ============================= test session starts ==============================
+2: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+2: cachedir: build/robot_tests/ament_cmake_pytest/test_fastapi_client/.cache
+2: rootdir: /opt/t3-verification-20261208-1305/teach-studio/ros2_ws
+2: collected 1 item
+2: 
+2: ../../src/robot_tests/test/test_fastapi_client.py .                      [100%]
+2: 
+2: - generated xml file: /opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_fastapi_client.xunit.xml -
+2: ============================== 1 passed in 0.05s ===============================
+2: -- run_test.py: return code 0
+2: -- run_test.py: verify result file '/opt/t3-verification-20261208-1305/teach-studio/ros2_ws/build/robot_tests/test_results/robot_tests/test_fastapi_client.xunit.xml'
+2/2 Test #2: test_fastapi_client ..............   Passed    0.36 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+launch_test    =   9.15 sec*proc (1 test)
+pytest         =   0.36 sec*proc (1 test)
+
+Total Test time (real) =   9.52 sec
+Finished <<< robot_tests [9.64s]
+
+Summary: 1 package finished [9.96s]
