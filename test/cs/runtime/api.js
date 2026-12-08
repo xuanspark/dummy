@@ -1,6 +1,6 @@
 // 本文件只参与离线HTML构建，所有请求均在内存与浏览器本地存储中处理。
-import { home, jointLimits, newPoint } from '../../../shared/workbench/api.js'
-export { home, jointLimits, newPoint, taskNames } from '../../../shared/workbench/api.js'
+import { home, jointLimits, newPoint } from '../source/api.js'
+export { home, jointLimits, newPoint, taskNames } from '../source/api.js'
 
 const clone = value => JSON.parse(JSON.stringify(value))
 const storageKey = 't3-offline-programs-v1'

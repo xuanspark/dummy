@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1536,7 +1536,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4381,7 +4381,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4918,7 +4918,7 @@
 		if (isString(container)) return document.querySelector(container);
 		return container;
 	}
-	// ../../shared/workbench/api.js
+	// ../../test/cs/source/api.js
 	var jointLimits = [
 		[-170, 170],
 		[-75, 90],
@@ -5213,7 +5213,7 @@
 		}
 		throw new Error(`离线预览尚未实现此接口：${path}`);
 	}
-	// ../../shared/workbench/controls.mjs
+	// ../../test/cs/source/controls.mjs
 	var terminalStates = /* @__PURE__ */ new Set([
 		"succeeded",
 		"failed",
@@ -5254,7 +5254,7 @@
 		if (status.active_task_id || status.active) return task?.state === "dwelling" ? "点位停留" : "运行中";
 		return status.enabled ? "已使能 · 就绪" : "已失能 · 待机";
 	}
-	// ../../shared/workbench/diagnostics.mjs
+	// ../../test/cs/source/diagnostics.mjs
 	var faultNames = {
 		node_safety_latched: "CAN通信安全锁存",
 		hand_feedback_timeout: "手爪反馈超时",
@@ -5326,7 +5326,7 @@
 			logs: JSON.parse(JSON.stringify(logs.slice(-120)))
 		};
 	}
-	// ../../shared/workbench/statusChannel.mjs
+	// ../../test/cs/source/statusChannel.mjs
 	var channelNames = {
 		connecting: "WebSocket连接中",
 		live: "WebSocket已连接",
@@ -5373,7 +5373,7 @@
 			}
 		};
 	}
-	// ../../shared/workbench/deviceConnection.mjs
+	// ../../test/cs/source/deviceConnection.mjs
 	function syncConnectionStatus(connection, status) {
 		if (status.simulation || !(status.connected || status.port_open)) return;
 		if ((!connection.scanned || connection.ports.length) && typeof status.port === "string" && status.port.trim()) connection.port = status.port;
@@ -5461,7 +5461,7 @@
 			toggle
 		};
 	}
-	// ../../shared/workbench/terminalLog.mjs
+	// ../../test/cs/source/terminalLog.mjs
 	function createTerminalLog({ getRows, setRows, now = Date.now, limit = 600 }) {
 		let sequence = 0;
 		const positions = /* @__PURE__ */ new Map();
@@ -5512,7 +5512,7 @@
 			clear: () => setRows([])
 		};
 	}
-	// ../../shared/workbench/useWorkbench.js
+	// ../../test/cs/source/useWorkbench.js
 	function useWorkbench(edition) {
 		const state = /* @__PURE__ */ reactive({
 			status: {},
@@ -5757,7 +5757,7 @@
 		for (const [key, val] of props) target[key] = val;
 		return target;
 	};
-	// ../../shared/workbench/components/Icon.vue
+	// ../../test/cs/source/components/Icon.vue
 	var _sfc_main = {
 		__name: "Icon",
 		props: { name: {
@@ -5807,8 +5807,8 @@
 	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 		return openBlock(), createElementBlock("svg", _hoisted_1$6, [createBaseVNode("path", { d: $setup.paths[$props.name] || $setup.paths.grid }, null, 8, _hoisted_2$6)]);
 	}
-	var Icon_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render], ["__file", "D:/Desktop/t3/shared/workbench/components/Icon.vue"]]);
-	// ../../shared/workbench/Integrated/BasicSettings/BasicSettings.js?vue&type=script&src=true&lang.js
+	var Icon_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render], ["__file", "D:/Desktop/t3/test/cs/source/components/Icon.vue"]]);
+	// ../../test/cs/source/Integrated/BasicSettings/BasicSettings.js?vue&type=script&src=true&lang.js
 	var BasicSettings_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		components: { Icon: Icon_default },
 		props: { bench: {
@@ -5940,7 +5940,7 @@
 			};
 		}
 	});
-	// ../../test/cs/pages/BasicSettings/page.html?vue&type=template&src=2eb7017d&scoped=2eb7017d&lang.js
+	// ../../test/cs/pages/BasicSettings/page.html?vue&type=template&src=62500926&scoped=62500926&lang.js
 	var _hoisted_1$5 = { class: "basic-layout" };
 	var _hoisted_2$5 = {
 		class: "query-line",
@@ -6300,13 +6300,13 @@
 			])
 		]);
 	}
-	// ../../shared/workbench/Integrated/BasicSettings/BasicSettings.vue
+	// ../../test/cs/source/Integrated/BasicSettings/BasicSettings.vue
 	var BasicSettings_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BasicSettings_js_vue_type_script_src_true_lang_default, [
 		["render", render$5],
-		["__scopeId", "data-v-2eb7017d"],
-		["__file", "D:/Desktop/t3/shared/workbench/Integrated/BasicSettings/BasicSettings.vue"]
+		["__scopeId", "data-v-62500926"],
+		["__file", "D:/Desktop/t3/test/cs/source/Integrated/BasicSettings/BasicSettings.vue"]
 	]);
-	// ../../shared/workbench/views/MotionControl/MotionControl.js
+	// ../../test/cs/source/views/MotionControl/MotionControl.js
 	var MotionControl_default$1 = /* @__PURE__ */ defineComponent({
 		components: { Icon: Icon_default },
 		props: { bench: {
@@ -6353,7 +6353,7 @@
 			};
 		}
 	});
-	// ../../shared/workbench/Integrated/MotionControl/MotionControl.js?vue&type=script&src=true&lang.js
+	// ../../test/cs/source/Integrated/MotionControl/MotionControl.js?vue&type=script&src=true&lang.js
 	var MotionControl_js_vue_type_script_src_true_lang_default = {
 		...MotionControl_default$1,
 		setup(props) {
@@ -6401,7 +6401,7 @@
 			};
 		}
 	};
-	// ../../test/cs/pages/MotionControl/page.html?vue&type=template&src=d127a93a&scoped=d127a93a&lang.js
+	// ../../test/cs/pages/MotionControl/page.html?vue&type=template&src=c5ed5779&scoped=c5ed5779&lang.js
 	var _hoisted_1$4 = { class: "motion-layout" };
 	var _hoisted_2$4 = {
 		class: "motion-command-line",
@@ -6603,13 +6603,13 @@
 			])
 		]);
 	}
-	// ../../shared/workbench/Integrated/MotionControl/MotionControl.vue
+	// ../../test/cs/source/Integrated/MotionControl/MotionControl.vue
 	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [
 		["render", render$4],
-		["__scopeId", "data-v-d127a93a"],
-		["__file", "D:/Desktop/t3/shared/workbench/Integrated/MotionControl/MotionControl.vue"]
+		["__scopeId", "data-v-c5ed5779"],
+		["__file", "D:/Desktop/t3/test/cs/source/Integrated/MotionControl/MotionControl.vue"]
 	]);
-	// ../../shared/workbench/views/Teach/Teach.js
+	// ../../test/cs/source/views/Teach/Teach.js
 	var Teach_default$1 = /* @__PURE__ */ defineComponent({
 		components: { Icon: Icon_default },
 		props: { bench: {
@@ -6796,7 +6796,7 @@
 			};
 		}
 	});
-	// ../../shared/workbench/Integrated/Teach/Teach.js?vue&type=script&src=true&lang.js
+	// ../../test/cs/source/Integrated/Teach/Teach.js?vue&type=script&src=true&lang.js
 	var Teach_js_vue_type_script_src_true_lang_default = {
 		...Teach_default$1,
 		setup(props) {
@@ -6812,7 +6812,7 @@
 			};
 		}
 	};
-	// ../../test/cs/pages/Teach/page.html?vue&type=template&src=0a8f1cae&scoped=0a8f1cae&lang.js
+	// ../../test/cs/pages/Teach/page.html?vue&type=template&src=86d8890a&scoped=86d8890a&lang.js
 	var _hoisted_1$3 = { class: "teach-layout" };
 	var _hoisted_2$3 = {
 		class: "teach-toolbar",
@@ -7157,13 +7157,13 @@
 			])])
 		]);
 	}
-	// ../../shared/workbench/Integrated/Teach/Teach.vue
+	// ../../test/cs/source/Integrated/Teach/Teach.vue
 	var Teach_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teach_js_vue_type_script_src_true_lang_default, [
 		["render", render$3],
-		["__scopeId", "data-v-0a8f1cae"],
-		["__file", "D:/Desktop/t3/shared/workbench/Integrated/Teach/Teach.vue"]
+		["__scopeId", "data-v-86d8890a"],
+		["__file", "D:/Desktop/t3/test/cs/source/Integrated/Teach/Teach.vue"]
 	]);
-	// ../../shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.js?vue&type=script&src=true&lang.js
+	// ../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js?vue&type=script&src=true&lang.js
 	var DeviceDiagnostics_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		components: { Icon: Icon_default },
 		props: { bench: {
@@ -7180,7 +7180,7 @@
 			};
 		}
 	});
-	// ../../test/cs/pages/DeviceDiagnostics/page.html?vue&type=template&src=7317314a&scoped=7317314a&lang.js
+	// ../../test/cs/pages/DeviceDiagnostics/page.html?vue&type=template&src=e8624fe2&scoped=e8624fe2&lang.js
 	var _hoisted_1$2 = {
 		class: "device-diagnostics",
 		"aria-label": "设备诊断"
@@ -7261,13 +7261,13 @@
 			])) : createCommentVNode("v-if", true)
 		]);
 	}
-	// ../../shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue
+	// ../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue
 	var DeviceDiagnostics_default = /*#__PURE__*/ _plugin_vue_export_helper_default(DeviceDiagnostics_js_vue_type_script_src_true_lang_default, [
 		["render", render$2],
-		["__scopeId", "data-v-7317314a"],
-		["__file", "D:/Desktop/t3/shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue"]
+		["__scopeId", "data-v-e8624fe2"],
+		["__file", "D:/Desktop/t3/test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue"]
 	]);
-	// ../../shared/workbench/Integrated/BaudRate/BaudRate.js?vue&type=script&src=true&lang.js
+	// ../../test/cs/source/Integrated/BaudRate/BaudRate.js?vue&type=script&src=true&lang.js
 	var BaudRate_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		props: {
 			modelValue: {
@@ -7433,7 +7433,7 @@
 			}), 128))])) : createCommentVNode("v-if", true)
 		], 544);
 	}
-	// ../../shared/workbench/Integrated/Integrated.js?vue&type=script&src=true&lang.js
+	// ../../test/cs/source/Integrated/Integrated.js?vue&type=script&src=true&lang.js
 	var Integrated_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		components: {
 			Icon: Icon_default,
@@ -7441,7 +7441,7 @@
 			MotionControl: MotionControl_default,
 			Teach: Teach_default,
 			DeviceDiagnostics: DeviceDiagnostics_default,
-			BaudRate: /* @__PURE__ */ _plugin_vue_export_helper_default(BaudRate_js_vue_type_script_src_true_lang_default, [["render", render$1], ["__file", "D:/Desktop/t3/shared/workbench/Integrated/BaudRate/BaudRate.vue"]])
+			BaudRate: /* @__PURE__ */ _plugin_vue_export_helper_default(BaudRate_js_vue_type_script_src_true_lang_default, [["render", render$1], ["__file", "D:/Desktop/t3/test/cs/source/Integrated/BaudRate/BaudRate.vue"]])
 		},
 		props: {
 			edition: {
@@ -7734,12 +7734,12 @@
 			}, "确认执行", 8, _hoisted_33)])
 		])], 32)) : createCommentVNode("v-if", true)]);
 	}
-	// ../../shared/workbench/Integrated/Integrated.vue
-	var Integrated_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Integrated_js_vue_type_script_src_true_lang_default, [["render", render], ["__file", "D:/Desktop/t3/shared/workbench/Integrated/Integrated.vue"]]);
+	// ../../test/cs/source/Integrated/Integrated.vue
+	var Integrated_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Integrated_js_vue_type_script_src_true_lang_default, [["render", render], ["__file", "D:/Desktop/t3/test/cs/source/Integrated/Integrated.vue"]]);
 	// ../../test/cs/runtime/main.js
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Integrated_default, {
 		edition,
-		version: edition === "ros2" ? "0.10.1" : "1.8.1"
+		version: edition === "ros2" ? "0.10.2" : "1.8.2"
 	}).mount("#app");
 })();

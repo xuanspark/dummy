@@ -2,7 +2,7 @@
 
 版本：0.7.1。论文范围：ROS 2 通信与调度。
 
-本目录为 ROS 2 版；`../host-pc/` 为普通版。当前离线HTML入口为 `../test/cs/index.html`，两版前端共用 `../test/cs/pages/` 中的HTML模板与页级样式。开发服务和构建会自动同步离线资源，手动同步使用 `npm.cmd run html:sync`。
+本目录为 ROS 2 版；`../host-pc/` 为普通版。当前离线HTML入口为 `../test/cs/index.html`。正式前端使用 `../shared/pages/` 与 `../shared/workbench/`，HTML版使用独立的 `../test/cs/pages/` 与 `../test/cs/source/`。开发服务和构建会双向同步，手动同步使用 `npm.cmd run html:sync`，查看进度使用 `npm.cmd run html:status`；同一文件两边都有不同改动时停止同步，人工核对。
 
 ## 当前实现与边界
 

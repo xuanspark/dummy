@@ -3,6 +3,7 @@ import { mkdir, readFile, readdir, writeFile, open, unlink } from 'node:fs/promi
 import { dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { inspectSync, syncCopies } from './sync.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const output = join(root, 'test/cs')
@@ -13,7 +14,7 @@ const delay = duration => new Promise(resolveDelay => setTimeout(resolveDelay, d
 
 export function isPreviewSource(file) {
   const relative = normalize(resolve(file)).slice(normalize(root).length + 1)
-  return /^(shared\/workbench\/(?!tests\/)|test\/cs\/(pages|runtime)\/|devtools\/html_preview\/)/.test(relative)
+  return /^(shared\/(workbench|pages)\/(?!tests\/)|test\/cs\/(source|pages|runtime)\/|devtools\/html_preview\/)/.test(relative)
     || /^(host-pc|teach-studio)\/frontend\/(package\.json|LiveApp\.vue)$/.test(relative)
 }
 
@@ -26,7 +27,7 @@ async function sourceHashes() {
       else if (entry.isFile() && /\.(vue|html|css|js|mjs|json)$/.test(entry.name)) files.push(relative)
     }
   }
-  for (const folder of ['shared/workbench', 'test/cs/pages', 'test/cs/runtime', 'devtools/html_preview']) await walk(folder)
+  for (const folder of ['shared/workbench', 'shared/pages', 'test/cs/source', 'test/cs/pages', 'test/cs/runtime', 'devtools/html_preview']) await walk(folder)
   files.push('host-pc/frontend/package.json', 'teach-studio/frontend/package.json', 'host-pc/frontend/LiveApp.vue', 'teach-studio/frontend/LiveApp.vue')
   const entries = await Promise.all(files.sort().map(async file => [file, hash(await readFile(join(root, file)))]))
   return Object.fromEntries(entries)
@@ -43,8 +44,9 @@ async function isCurrent(sources) {
   } catch { return false }
 }
 
-export async function syncHtml({ check = false } = {}) {
+export async function syncHtml({ check = false, offlineOnly = false } = {}) {
   if (check) {
+    await syncCopies(root, { check: true })
     if (!await isCurrent(await sourceHashes())) throw new Error('HTML预览与源码不同步，请运行 npm run html:sync')
     return { changed: false }
   }
@@ -56,14 +58,15 @@ export async function syncHtml({ check = false } = {}) {
   }
   if (!lock) throw new Error(`HTML同步仍被占用，请检查同步进程：${lockPath}`)
   try {
+    if (!offlineOnly) await syncCopies(root)
     const sources = await sourceHashes()
     if (await isCurrent(sources)) return { changed: false }
     const { build } = await import(pathToFileURL(join(frontend, 'node_modules/vite/dist/node/index.js')))
     const { default: vue } = await import(pathToFileURL(join(frontend, 'node_modules/@vitejs/plugin-vue/dist/index.mjs')))
     const local = JSON.parse(await readFile(join(frontend, 'package.json'), 'utf8'))
     const ros = JSON.parse(await readFile(join(root, 'teach-studio/frontend/package.json'), 'utf8'))
-    const api = normalize(join(root, 'shared/workbench/api.js'))
-    const updates = normalize(join(root, 'shared/workbench/statusUpdates.mjs'))
+    const api = normalize(join(output, 'source/api.js'))
+    const updates = normalize(join(output, 'source/statusUpdates.mjs'))
     const offlineApi = normalize(join(output, 'runtime/api.js'))
     const bundle = await build({
       configFile: false, root: frontend, publicDir: false, logLevel: 'warn',
@@ -75,6 +78,16 @@ export async function syncHtml({ check = false } = {}) {
             const target = normalize(resolve(dirname(importer.split('?')[0]), source))
             if (target === api && normalize(importer) !== offlineApi) return offlineApi
             if (target === updates) return join(output, 'runtime/statusUpdates.js')
+          },
+          generateBundle(_options, chunks) {
+            for (const chunk of Object.values(chunks)) {
+              if (chunk.type !== 'chunk') continue
+              for (const id of Object.keys(chunk.modules)) {
+                if (normalize(id).startsWith(`${normalize(join(root, 'shared'))}/`)) {
+                  throw new Error(`离线版不能引用正式前端源码：${id}`)
+                }
+              }
+            }
           },
         },
         vue(),
@@ -105,7 +118,15 @@ export async function syncHtml({ check = false } = {}) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const result = await syncHtml({ check: process.argv.includes('--check') })
-    console.log(result.changed ? 'HTML预览已同步：test/cs/index.html' : 'HTML预览与源码一致')
+    if (process.argv.includes('--status')) {
+      const { entries } = await inspectSync(root)
+      const pending = entries.filter(entry => entry.status !== 'synced')
+      console.log(`独立文件同步进度：${entries.length - pending.length}/${entries.length}`)
+      for (const entry of pending) console.log(`${entry.status}: ${entry.frontend} ↔ ${entry.html}`)
+      if (pending.length) process.exitCode = 1
+    } else {
+      const result = await syncHtml({ check: process.argv.includes('--check'), offlineOnly: process.argv.includes('--offline-only') })
+      console.log(result.changed ? 'HTML预览已生成：test/cs/index.html' : 'HTML资源校验通过')
+    }
   } catch (error) { console.error(error.message); process.exitCode = 1 }
 }

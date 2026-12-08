@@ -7,6 +7,7 @@ export function htmlPreviewSync() {
   return {
     name: 't3-html-preview-sync',
     configResolved(config) { development = config.command === 'serve' },
+    async buildStart() { if (!development) await syncHtml() },
     configureServer(server) {
       let timer
       let running = false
@@ -23,7 +24,7 @@ export function htmlPreviewSync() {
         } catch (error) { server.config.logger.error(`离线HTML同步失败：${error.message}`) }
         finally { running = false }
       }
-      server.watcher.add(['shared/workbench', 'test/cs/pages', 'test/cs/runtime', 'host-pc/frontend/package.json', 'teach-studio/frontend/package.json'].map(path => join(root, path)))
+      server.watcher.add(['shared/workbench', 'shared/pages', 'test/cs/source', 'test/cs/pages', 'test/cs/runtime', 'host-pc/frontend/package.json', 'teach-studio/frontend/package.json'].map(path => join(root, path)))
       const listener = (_event, file) => {
         if (!isPreviewSource(file)) return
         clearTimeout(timer)

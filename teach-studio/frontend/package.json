@@ -1,12 +1,14 @@
 {
   "name": "teach-studio",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "html:sync": "node ../../devtools/html_preview/build.mjs",
     "html:check": "node ../../devtools/html_preview/build.mjs --check",
+    "html:status": "node ../../devtools/html_preview/build.mjs --status",
+    "html:build": "node ../../devtools/html_preview/build.mjs --offline-only",
     "desktop:dev": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start.ps1 -Edition ros2",
     "desktop:tauri": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start-tauri.ps1 -Edition ros2",
     "build": "vite build",
