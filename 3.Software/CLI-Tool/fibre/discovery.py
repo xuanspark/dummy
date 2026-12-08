@@ -116,7 +116,8 @@ def find_any(path="usb", serial_number=None,
     """
     Blocks until the first matching Fibre node is connected and then returns that node
     """
-    result = [ None ]
+    from typing import Any
+    result: list[Any] = [None]
     done_signal = Event(search_cancellation_token)
     def did_discover_object(obj):
         result[0] = obj
@@ -126,4 +127,7 @@ def find_any(path="usb", serial_number=None,
         done_signal.wait(timeout=timeout)
     finally:
         done_signal.set() # terminate find_all
-    return result[0]
+    device = result[0]
+    if device is None:
+        raise TimeoutError("设备搜索已取消或未找到设备")
+    return device

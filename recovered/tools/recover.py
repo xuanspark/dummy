@@ -51,6 +51,8 @@ def recover(executable, output):
     }
     for name in MODULES:
         raw = archive.extract(name) if name == MODULES[0] else pyz.extract(name, raw=True)
+        if not isinstance(raw, bytes):
+            raise ValueError(f"归档模块缺少有效字节码：{name}")
         (folders["bytecode"] / (name + ".marshal")).write_bytes(raw)
         pyc = folders["bytecode"] / (name + ".pyc")
         pyc.write_bytes(PYC_HEADER + raw)

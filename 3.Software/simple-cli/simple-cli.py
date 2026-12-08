@@ -4,11 +4,14 @@ import sys
 import cmd
 import os
 
-sername = "/dev/tty.usbmodem204C397F32321"
-ser = ''
+sername = os.environ.get("T3_SERIAL_PORT", "")
+ser = serial.Serial()
 
 def start():
     global ser 
+    if not sername:
+        print("请使用 start 串口名称，或设置 T3_SERIAL_PORT")
+        return
     ser = serial.Serial(sername, 115200, timeout=1)    
     while True:
         print("starting...")
@@ -20,7 +23,7 @@ def start():
             break;
 
 def checkSerial():
-    if ser == '':
+    if ser.port is None:
         print("Please run start command first!")
         return -1
     if not ser.is_open:
@@ -37,6 +40,8 @@ def checkSerial():
     return 0
 
 def stop():
+    if checkSerial() == -1:
+        return
     while True:
         print("stopping...")
         ser.write(b'!DISABLE\n') 
@@ -80,6 +85,9 @@ class DummyCLI(cmd.Cmd):
     prompt = 'Dummy-> '
 
     def do_start(self, args):
+        global sername
+        if args.strip():
+            sername = args.strip()
         print("starting dummy ...")
         start()
 

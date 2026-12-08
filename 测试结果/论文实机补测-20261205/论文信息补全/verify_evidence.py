@@ -231,13 +231,22 @@ def verify_archive(path, expected_sha, database_suffix, expected_counts):
         manifest_name = next(name for name in archive.getnames()
                              if name.endswith("/snapshot_manifest.json"))
         prefix = manifest_name.rsplit("/", 1)[0]
-        manifest = json.load(archive.extractfile(manifest_name))
+        manifest_stream = archive.extractfile(manifest_name)
+        if manifest_stream is None:
+            raise ValueError("压缩包清单不是普通文件")
+        manifest = json.load(manifest_stream)
         for item in manifest["files"]:
-            data = archive.extractfile(prefix + "/" + item["path"]).read()
+            item_stream = archive.extractfile(prefix + "/" + item["path"])
+            if item_stream is None:
+                raise ValueError("压缩包清单中的条目不是普通文件")
+            data = item_stream.read()
             check(path.name + "/" + item["path"],
                   hashlib.sha256(data).hexdigest(), item["sha256"])
         database_name = prefix + "/" + database_suffix
-        data = archive.extractfile(database_name).read()
+        database_stream = archive.extractfile(database_name)
+        if database_stream is None:
+            raise ValueError("数据库备份不是普通文件")
+        data = database_stream.read()
         with sqlite3.connect(":memory:") as database:
             # 一致备份仍带WAL模式头；只将内存副本切为普通日志模式以支持反序列化。
             memory_data = bytearray(data)

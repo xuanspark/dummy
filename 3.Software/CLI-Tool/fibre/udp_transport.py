@@ -53,7 +53,7 @@ def discover_channels(path, serial_number, callback, cancellation_token, channel
 
   while not cancellation_token.is_set():
     try:
-      udp_transport = fibre.udp_transport.UDPTransport(dest_addr, dest_port, logger)
+      udp_transport = UDPTransport(dest_addr, dest_port, logger)
       channel = fibre.protocol.Channel(
               "UDP device {}:{}".format(dest_addr, dest_port),
               udp_transport, udp_transport,

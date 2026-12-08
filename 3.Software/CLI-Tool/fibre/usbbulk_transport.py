@@ -77,8 +77,9 @@ class USBBulkTransport(fibre.protocol.PacketSource, fibre.protocol.PacketSink):
             usb.util.endpoint_direction(e.bEndpointAddress) == \
             usb.util.ENDPOINT_OUT
     )
-    assert self.epw is not None
-    self._logger.debug("EndpointAddress for writing {}".format(self.epw.bEndpointAddress))
+    if not isinstance(self.epw, usb.core.Endpoint):
+        raise fibre.protocol.DeviceInitException("设备缺少可写 USB 端点")
+    self._logger.debug("EndpointAddress for writing {}".format(getattr(self.epw, "bEndpointAddress")))
     # find read endpoint (first IN endpoint)
     self.epr = usb.util.find_descriptor(self.intf,
         custom_match = \
@@ -86,14 +87,17 @@ class USBBulkTransport(fibre.protocol.PacketSource, fibre.protocol.PacketSink):
             usb.util.endpoint_direction(e.bEndpointAddress) == \
             usb.util.ENDPOINT_IN
     )
-    assert self.epr is not None
-    self._logger.debug("EndpointAddress for reading {}".format(self.epr.bEndpointAddress))
+    if not isinstance(self.epr, usb.core.Endpoint):
+        raise fibre.protocol.DeviceInitException("设备缺少可读 USB 端点")
+    self._logger.debug("EndpointAddress for reading {}".format(getattr(self.epr, "bEndpointAddress")))
 
   def deinit(self):
     if not self.intf is None:
       usb.util.release_interface(self.dev, self.intf)
 
   def process_packet(self, usbBuffer):
+    if not isinstance(self.epw, usb.core.Endpoint):
+      raise fibre.protocol.ChannelBrokenException("USB 写入端点未初始化")
     try:
       ret = self.epw.write(usbBuffer, 0)
       if self._was_damaged:
@@ -121,8 +125,10 @@ class USBBulkTransport(fibre.protocol.PacketSource, fibre.protocol.PacketSink):
         raise fibre.protocol.ChannelDamagedException()
 
   def get_packet(self, deadline):
+    if not isinstance(self.epr, usb.core.Endpoint):
+      raise fibre.protocol.ChannelBrokenException("USB 读取端点未初始化")
     try:
-      bufferLen = self.epr.wMaxPacketSize
+      bufferLen = int(getattr(self.epr, "wMaxPacketSize"))
       timeout = max(int((deadline - time.monotonic()) * 1000), 0)
       ret = self.epr.read(bufferLen, timeout)
       if self._was_damaged:
@@ -189,7 +195,11 @@ def discover_channels(path, serial_number, callback, cancellation_token, channel
   while not cancellation_token.is_set():
     logger.debug("USB discover loop")
     devices = usb.core.find(find_all=True, custom_match=device_matcher)
+    if devices is None or isinstance(devices, usb.core.Device):
+      raise fibre.protocol.DeviceInitException("USB 枚举返回了无效结果")
     for usb_device in devices:
+      if not isinstance(usb_device, usb.core.Device):
+        raise fibre.protocol.DeviceInitException("USB 枚举项不是设备")
       try:
         bulk_device = USBBulkTransport(usb_device, logger)
         logger.debug(bulk_device.info())
@@ -197,7 +207,7 @@ def discover_channels(path, serial_number, callback, cancellation_token, channel
         channel = fibre.protocol.Channel(
                 "USB device bus {} device {}".format(usb_device.bus, usb_device.address),
                 bulk_device, bulk_device, channel_termination_token, logger)
-        channel.usb_device = usb_device # for debugging only
+        setattr(channel, "usb_device", usb_device)  # 保留调试入口。
       except usb.core.USBError as ex:
         if ex.errno == 13:
           logger.debug("USB device access denied. Did you set up your udev rules correctly?")

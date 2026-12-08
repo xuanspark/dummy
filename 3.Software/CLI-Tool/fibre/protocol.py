@@ -48,7 +48,7 @@ def calc_crc8(remainder, value):
                 byte = ord(byte)
             remainder = calc_crc(remainder, byte, CRC8_DEFAULT, 8)
     else:
-        remainder = calc_crc(remainder, byte, CRC8_DEFAULT, 8)
+        remainder = calc_crc(remainder, value, CRC8_DEFAULT, 8)
     return remainder
 
 def calc_crc16(remainder, value):
@@ -335,6 +335,8 @@ class Channel(PacketSink):
         while True:
             chunk_length = 512
             chunk = self.remote_endpoint_operation(endpoint_id, struct.pack("<I", len(buffer)), True, chunk_length)
+            if chunk is None:
+                raise ChannelBrokenException("设备未返回缓冲区数据")
             if (len(chunk) == 0):
                 break
             buffer += chunk

@@ -69,7 +69,7 @@ def discover_channels(path, serial_number, callback, cancellation_token, channel
 
   while not cancellation_token.is_set():
     try:
-      tcp_transport = fibre.tcp_transport.TCPTransport(dest_addr, dest_port, logger)
+      tcp_transport = TCPTransport(dest_addr, dest_port, logger)
       stream2packet_input = fibre.protocol.PacketFromStreamConverter(tcp_transport)
       packet2stream_output = fibre.protocol.StreamBasedPacketSink(tcp_transport)
       channel = fibre.protocol.Channel(

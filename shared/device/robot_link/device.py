@@ -121,6 +121,7 @@ class SerialRobot:
         self.current = {"simulation": False, "connected": False, "enabled": False, "homed": False, "teaching": False, "active": False, "joints_deg": [0, 0, 90, 0, 0, 0], "hand_percent": None, "hand_raw_deg": None, "fault": "unknown", "queue": None}
         self.last_update = 0
         self.pending_operations = {}
+        self.operation_counter = 0
         self.last_operation = None
         self.worker = threading.Thread(target=self._poll, daemon=True, name="t3-device-status")
         self.worker.start()
@@ -137,8 +138,9 @@ class SerialRobot:
             return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "port_open": bool(self.link), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required, "operation": operation, "log_session_id": getattr(self.link, "session_id", None)}
 
     def _begin_operation(self, command, request_id=None):
-        identifier = time.time_ns()
         with self.lock:
+            self.operation_counter += 1
+            identifier = self.operation_counter
             self.pending_operations[identifier] = {
                 "command": command, "request_id": request_id, "state": "waiting",
                 "started_at": datetime.now().astimezone().isoformat(),

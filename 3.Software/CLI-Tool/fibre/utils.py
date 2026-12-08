@@ -96,9 +96,9 @@ class Event():
         This function returns immediately.
         """
         def delayed_trigger():
-            if not self.wait(timeout=timeout):
+            if not self._evt.wait(timeout=timeout):
                 self.set()
-        threading.Thread(target=delayed_trigger)
+        t = threading.Thread(target=delayed_trigger)
         t.daemon = True
         t.start()
         

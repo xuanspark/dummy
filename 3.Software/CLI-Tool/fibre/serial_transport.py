@@ -90,8 +90,8 @@ def discover_channels(path, serial_number, callback, cancellation_token, channel
                 channel = fibre.protocol.Channel(
                         "serial port {}@{}".format(port_name, DEFAULT_BAUDRATE),
                         input_stream, output_stream, channel_termination_token, logger)
-                channel.serial_device = serial_device
-            except serial.serialutil.SerialException:
+                setattr(channel, "serial_device", serial_device)
+            except serial.SerialException:
                 logger.debug("Serial device init failed. Ignoring this port. More info: " + traceback.format_exc())
                 known_devices.append(port_name)
             else:

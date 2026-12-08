@@ -82,13 +82,17 @@ def launch_shell(args,
     if use_ipython:
         help = lambda: print_help(args, len(discovered_devices) > 0) # Override help function # pylint: disable=W0612
         locals()['__name__'] = globals()['__name__'] # to fix broken "%run -i script.py"
-        console = IPython.terminal.embed.InteractiveShellEmbed(banner1='')
-        console.runcode = console.run_code # hack to make IPython look like the regular console
+        from IPython.terminal.embed import InteractiveShellEmbed
+        console = InteractiveShellEmbed(banner1='')
         interact = console
     else:
         # Enable tab complete if possible
         try:
-            import readline # Works only on Unix
+            if sys.platform == "win32":
+                from pyreadline3 import Readline
+                readline = Readline()
+            else:
+                import readline
             readline.parse_and_bind("tab: complete")
         except:
             sudo_prefix = "" if platform.system() == "Windows" else "sudo "
@@ -101,16 +105,18 @@ def launch_shell(args,
         interact = lambda: console.interact(banner='')
 
     # install hook to hide ChannelBrokenException
-    console.runcode('import sys')
-    console.runcode('superexcepthook = sys.excepthook')
-    console.runcode('def newexcepthook(ex_class,ex,trace):\n'
-                    '  if ex_class.__module__ + "." + ex_class.__name__ != "fibre.ChannelBrokenException":\n'
-                    '    superexcepthook(ex_class,ex,trace)')
-    console.runcode('sys.excepthook=newexcepthook')
+    original_hook = sys.excepthook
+    def exception_hook(error_type, error, trace):
+        if not issubclass(error_type, fibre.ChannelBrokenException):
+            original_hook(error_type, error, trace)
+    sys.excepthook = exception_hook
 
 
     # Launch shell
     print_banner()
     logger._skip_bottom_line = True
-    interact()
-    app_shutdown_token.set()
+    try:
+        interact()
+    finally:
+        sys.excepthook = original_hook
+        app_shutdown_token.set()

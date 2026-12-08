@@ -40,7 +40,7 @@ class ActivationManager:
     def activate(self, activation_code):
         """激活软件"""
         current_code = self.generate_authorization_code()
-        if activation_code == current_code:
+        if current_code is not None and activation_code == current_code:
             with open("activation.key", "w") as f:
                 f.write(current_code)
             return True
@@ -57,14 +57,15 @@ class ActivationApp(QWidget):
     def initUI(self):
         self.setWindowTitle("软件激活")
         frameGeometry = self.frameGeometry()
-        centerPoint = QApplication.desktop().screen().rect().center()
-        frameGeometry.moveCenter(centerPoint)
+        screen = QApplication.primaryScreen()
+        if screen is not None:
+            frameGeometry.moveCenter(screen.availableGeometry().center())
         self.move(frameGeometry.topLeft())
         self.resize(800, 600)
         layout = QVBoxLayout()
         self.serial_label = QLabel(f"设备序列号: \n{self.activation_manager.hardware_id}")
         layout.addWidget(self.serial_label)
-        self.serial_label.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
+        self.serial_label.setTextInteractionFlags(Qt.TextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse) | Qt.TextInteractionFlag.TextSelectableByKeyboard)
         self.copy_serial_button = QPushButton("复制序列号")
         self.copy_serial_button.clicked.connect(self.copy_serial_to_clipboard)
         layout.addWidget(self.copy_serial_button)
@@ -80,6 +81,8 @@ class ActivationApp(QWidget):
     def copy_serial_to_clipboard(self):
         """将设备序列号复制到剪贴板"""
         clipboard = QApplication.clipboard()
+        if clipboard is None:
+            raise RuntimeError("当前图形环境无法访问剪贴板")
         clipboard.setText(self.activation_manager.hardware_id)
         QMessageBox.information(self, "复制成功", "设备序列号已复制到剪贴板。")
 
@@ -90,7 +93,7 @@ class ActivationApp(QWidget):
             msg_box = QMessageBox(self)
             msg_box.setWindowTitle("授权码")
             msg_box.setText(f"您的授权码是:\n{authorization_code}")
-            msg_box.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
+            msg_box.setTextInteractionFlags(Qt.TextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse) | Qt.TextInteractionFlag.TextSelectableByKeyboard)
             msg_box.setStandardButtons(QMessageBox.Ok)
             msg_box.exec_()
         else:

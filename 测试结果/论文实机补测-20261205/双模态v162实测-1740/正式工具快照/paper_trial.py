@@ -30,7 +30,7 @@ HAND_DEFAULT_LIMITS = (-194.38, 0.0)
 TASK_SCHEME = "UNIFIED_J1_2_4_0_V1"
 TEACH_TASK_SCHEME = "TEACHER_DEFINED_POINTS_V2"
 GUI_TASK_SCHEME = "GUI_USER_DEFINED_POINTS_V2"
-VERSION = "1.6.1"
+VERSION = "1.6.2"
 
 
 class TrialApp:
@@ -250,6 +250,8 @@ class TrialApp:
 
     def finish_teach(self):
         trial = self.trial
+        if trial is None:
+            raise ValueError("当前没有需要收尾的实验组")
         started = time.perf_counter()
         trial["cleanup_state"] = "running"
         self.log("cleanup_start", trial_id=trial["id"], target=REST, command="!CLOSE")
@@ -420,6 +422,8 @@ class TrialApp:
             return
         values = [value.get() for value in self.entries]
         def capture():
+            if self.trial is None:
+                raise ValueError("实验组已结束，不能记录点位")
             index = len(self.trial["points"])
             point_count = int(self.trial.get("point_count", 3))
             if index >= point_count:
@@ -478,6 +482,8 @@ class TrialApp:
             return
         def playback():
             trial = self.trial
+            if trial is None:
+                raise ValueError("实验组已结束，不能开始回放")
             trial["entry_s"] = time.perf_counter()-trial["started_monotonic"]
             trial["button_steps"] += 1
             trial["state"] = "executing"
@@ -537,6 +543,8 @@ class TrialApp:
             messagebox.showinfo("结束示教前确认", "请先松手、确认姿态稳定和运动区域无人接触，再勾选已松手")
             return
         def abort():
+            if self.trial is None:
+                raise ValueError("实验组已结束，不能重复取消")
             if self.trial["mode"] == "TEACH":
                 try:
                     self.send("!TEACH_OFF")

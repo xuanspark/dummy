@@ -82,7 +82,7 @@ if __name__ == '__main__':
     args.output.write('#define FW_VERSION_UNRELEASED {}\n'.format(1 if unreleased else 0))
 
 def setup_udev_rules(logger):
-  if platform.system() != 'Linux':
+  if sys.platform != 'linux':
       logger.error("This command only makes sense on Linux")
       return
   if os.getuid() != 0:

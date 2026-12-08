@@ -34,7 +34,7 @@ def create_app(settings=None):
         finally:
             await asyncio.to_thread(runtime.close)
 
-    application = FastAPI(title="机械臂普通版工作台", version="1.6.3", lifespan=lifespan)
+    application = FastAPI(title="机械臂普通版工作台", version="1.6.4", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
     application.include_router(motion_router)
@@ -58,7 +58,7 @@ def create_app(settings=None):
 
     @application.get("/api/health")
     def health(request: Request):
-        return {"ok": True, "version": "1.6.3", "runtime": request.app.state.runtime.mode}
+        return {"ok": True, "version": "1.6.4", "runtime": request.app.state.runtime.mode}
 
     @application.get("/api/status")
     def status(request: Request):

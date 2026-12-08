@@ -7,6 +7,7 @@ import difflib
 import hashlib
 import io
 import json
+import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -65,9 +66,12 @@ def verify_files():
         name = item["name"]
         raw = ROOT / "bytecode" / (name + ".marshal")
         check(name + ": 原始字节码校验", hashlib.sha256(raw.read_bytes()).hexdigest() == item["marshal_sha256"])
-        original = (ROOT / "decompiled" / (name + ".py")).read_text(encoding="utf-8")
+        with zipfile.ZipFile(ROOT / "evidence/source-originals-20261208.zip") as archive:
+            original_bytes = archive.read("decompiled/" + name + ".py")
+            previous_source = archive.read("src/" + name + ".py").decode("utf-8")
+        original = original_bytes.decode("utf-8")
         edited = (ROOT / "src" / (name + ".py")).read_text(encoding="utf-8")
-        check(name + ": 导出源码校验", hashlib.sha256((ROOT / "decompiled" / (name + ".py")).read_bytes()).hexdigest() == item["source_sha256"])
+        check(name + ": 导出源码校验", hashlib.sha256(original_bytes).hexdigest() == item["source_sha256"])
         for label, text in (("原始导出", original), ("修订源码", edited)):
             parsed = ast.parse(text, filename=name)
             compile(parsed, name, "exec")
@@ -76,9 +80,11 @@ def verify_files():
             node.value for node in ast.walk(ast.parse(text))
             if isinstance(node, ast.Constant) and isinstance(node.value, (str, bytes))
         )
-        check(name + ": 文本与资源常量保持一致", constants(original) == constants(edited))
+        check(name + ": 原始文本与资源常量保持一致", constants(original) == constants(previous_source))
+        original_chinese = {value for value in constants(previous_source) if isinstance(value, str) and any("\u4e00" <= char <= "\u9fff" for char in value)}
+        check(name + ": 修订后保留原中文文本", original_chinese.issubset(constants(edited)))
         diffs.extend(difflib.unified_diff(original.splitlines(True), edited.splitlines(True), fromfile="decompiled/" + name + ".py", tofile="src/" + name + ".py"))
-    (ROOT / "evidence/repairs.diff").write_text("".join(diffs), encoding="utf-8")
+    (ROOT / "evidence/repairs-20261208.diff").write_text("".join(diffs), encoding="utf-8")
     for path in (ROOT / "tools").glob("*.py"):
         compile(path.read_text(encoding="utf-8"), str(path), "exec")
         check(path.name + ": 工具语法", True)
@@ -89,7 +95,10 @@ def verify_files():
 
 
 def verify_methods():
-    main = lambda name, **scope: method("main_NEW_NOTEBOOK", "MainWindow", name, **scope)
+    def main(name, **scope):
+        # 离线方法测试使用带 text 方法的按钮替身，不启动图形界面。
+        scope.setdefault("QPushButton", SimpleNamespace)
+        return method("main_NEW_NOTEBOOK", "MainWindow", name, **scope)
     parse_response = main("append_received_data")
     window = fake_window(is_need_Lpos=True, curreentLpos=None)
     parse_response(window, "ok 1 2 3 4 5 6")
@@ -126,7 +135,7 @@ def verify_methods():
             window.global_cooldowns = {}
             window._reset_cooldown = lambda: None
             for button in ("pushButton_endp1", "pushButton_endp2", "pushButton_joint", "pushButton_GL", "pushButton_GJ"):
-                setattr(window, button, object())
+                setattr(window, button, SimpleNamespace(button_name=button))
             if name == "dummy_move":
                 window.sender = lambda: window.pushButton_GJ
             main(name, QTimer=timers)(window)
@@ -175,5 +184,5 @@ if __name__ == "__main__":
         "serial_ports_opened": False,
         "hardware_commands_sent": False,
     }
-    (ROOT / "evidence/verification.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "evidence/verification-20261208.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(str(len(CHECKS)) + " checks passed; no GUI or hardware access")

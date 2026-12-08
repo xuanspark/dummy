@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 
 from openpyxl import load_workbook
+from openpyxl.cell.cell import MergedCell
 
 
 def main():
@@ -18,7 +19,10 @@ def main():
             raise ValueError("现有表格超过CSV范围，请人工核对，不删除旧单元格")
         for row_index, row in enumerate(rows, 1):
             for column_index, value in enumerate(row, 1):
-                sheet.cell(row_index, column_index).value = value
+                cell = sheet.cell(row_index, column_index)
+                if isinstance(cell, MergedCell):
+                    raise ValueError("目标单元格属于合并区域，请先核对表格结构")
+                cell.value = value
         sheet.auto_filter.ref = sheet.dimensions
     workbook.save(target)
     print("已同步参数、节点及需求工作表，保留ROS统计工作表")

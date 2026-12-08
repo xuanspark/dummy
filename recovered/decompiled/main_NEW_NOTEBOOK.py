@@ -109,7 +109,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                     return (len(parts), parts)
                 if len(parts) == 7:
                     if parts[0] == "ok":
-                        values = [float(x) for x in parts[1[:None]]]
+                        values = [float(x) for x in parts[1:]]
                         return (len(values), values)
                 if len(parts) == 6:
                     if parts[0] == "ok":
@@ -132,7 +132,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 len_, values = parse_ok_data(data)
                 if len_ == 1:
                     return
-                if len_ == 0:
+                if len_ == 0 or values is None:
                     return
                 if self.is_need_Lpos:
                     x, y, z, rx, ry, rz = values
@@ -157,10 +157,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                             self.getL = False
                         else:
                             if len_ == 6 and self.current_request == "GETJPOS":
-                                self.on_execute_action(values)
+                                self.handle_position_data(values, "J")
+                                self.current_request = None
                             else:
                                 if len_ == 6 and self.current_request == "GETLPOS":
-                                    self.on_execute_action(values)
+                                    self.handle_position_data(values, "L")
+                                    self.current_request = None
                                 else:
                                     self.log_error(f"Unresolved command: {self.current_request}")
         except Exception as e:
@@ -195,8 +197,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.setupUi(self)
         self.rootpath = "config/"
         self.txtSend.addItems(self.load_history())
-        timer_thread = Thread(target=(self.refresh_timer), daemon=True)
-        timer_thread.start()
+        self.port_refresh_timer = QTimer(self)
+        self.port_refresh_timer.timeout.connect(self.refresh_serial_ports)
+        self.port_refresh_timer.start(3000)
         self.serial = None
         self.receiver_thread = None
         self.dummy_init()
@@ -208,9 +211,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.default_config = {"UI": {
                 'title': '"Dummy_小宅测试版"', 
                 'show_about': True, 
-                'Teaching_time_interval_ms': '"200"', 
+                'Teaching_time_interval_ms': '200',
                 '注意': '"WorldOrJoint变更（J/L）前请删除历史示教记录，否则运行示教会发生碰撞！！"', 
-                'WorldOrJoint': '"J"', 
+                'WorldOrJoint': 'J',
                 'Foolproof': True}}
         CONFIG_FILE = self.rootpath + "settings.ini"
         if not os.path.exists(CONFIG_FILE):
@@ -257,11 +260,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                     self.pushButton_Y.click()
 
         def hello():
-            controller = ThreadedGamepadController()
-            controller.register_button_callback(0, on_press=button_pressed, on_release=button_released)
-            controller.register_axis_callback(0, axis_moved)
-            controller.register_hat_callback(0, hat_moved)
-            controller.start()
+            raise RuntimeError("恢复材料未包含手柄驱动，无法启用手柄控制")
 
     def update_ui_from_config(self):
         """根据配置文件更新UI显示"""
@@ -269,10 +268,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             show_about = self.config.getboolean("UI", "show_about", fallback=True)
             index = self.tabWidget.indexOf(self.tab_2)
             self.tabWidget.setTabVisible(index, show_about)
-            send_interval = self.config.getint("UI", "Teaching_time_interval_ms", fallback=200)
+            interval_text = self.config.get("UI", "Teaching_time_interval_ms", fallback="200")
+            send_interval = int(interval_text.strip('"'))
             if send_interval >= 50:
                 self.Teaching_time_interval = send_interval
-            JL = self.config.get("UI", "WorldOrJoint", fallback="J")
+            JL = self.config.get("UI", "WorldOrJoint", fallback="J").strip('"')
             if JL == "J" or JL == "L":
                 self.WorldOrJoint = SYMBOL_MAP[JL]
 
@@ -282,7 +282,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.getL = False
         self.is_recording = None
         self.is_need_Lpos = True
-        self.curreentLpos = [0, 0, 0, 0, 0, 0]
+        self.curreentLpos: list[float] = [0.0] * 6
         self.last_send_time = 0
         self.Teaching_time_interval = 200
         self.WorldOrJoint = SYMBOL_MAP["J"]
@@ -398,8 +398,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         else:
             self.stop_flag = False
             self.is_running = True
-            self.thread = threading.Thread(target=execute_points)
-            self.thread.start()
+            self.action_thread = threading.Thread(target=execute_points)
+            self.action_thread.start()
 
     def on_stop_action(self):
         self.log_message("正在停止动作...")
@@ -434,7 +434,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         pixmap = QPixmap(":/imgs/ico/wx.jpg")
         self.label_img.setPixmap(pixmap)
         self.setWindowIcon(QIcon(":/imgs/ico/ico.png"))
-        self.thread = None
+        self.action_thread: threading.Thread | None = None
         self.is_running = False
         self.stop_flag = False
         self.logger = Logger(self.txtDataHex)
@@ -551,7 +551,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         :return: True 表示发送成功，False 表示发送失败
         """
         try:
-            if not (self.serial is None or self.serial.is_open):
+            if self.serial is None or not self.serial.is_open:
                 self.log_error("Serial port is not open")
                 return False
             if CRLF:
@@ -575,27 +575,28 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if self.Foolproof == True:
                 self.log_error("防呆模式已启动，稍后再试！")
                 return
+        data = None
+        button = self.sender()
+        if not isinstance(button, QPushButton):
+            return
+        if button == self.pushButton_endp1:
+            data = "@" + self.spinBox_1_1.text().strip() + "," + self.spinBox_1_2.text().strip() + "," + self.spinBox_1_3.text().strip() + "," + self.spinBox_1_4.text().strip() + "," + self.spinBox_1_5.text().strip() + "," + self.spinBox_1_6.text().strip()
         else:
-            data = None
-            button = self.sender()
-            if button == self.pushButton_endp1:
-                data = "@" + self.spinBox_1_1.text().strip() + "," + self.spinBox_1_2.text().strip() + "," + self.spinBox_1_3.text().strip() + "," + self.spinBox_1_4.text().strip() + "," + self.spinBox_1_5.text().strip() + "," + self.spinBox_1_6.text().strip()
+            if button == self.pushButton_endp2:
+                data = "@" + self.spinBox_2_1.text().strip() + "," + self.spinBox_2_2.text().strip() + "," + self.spinBox_2_3.text().strip() + "," + self.spinBox_2_4.text().strip() + "," + self.spinBox_2_5.text().strip() + "," + self.spinBox_2_6.text().strip()
             else:
-                if button == self.pushButton_endp2:
-                    data = "@" + self.spinBox_2_1.text().strip() + "," + self.spinBox_2_2.text().strip() + "," + self.spinBox_2_3.text().strip() + "," + self.spinBox_2_4.text().strip() + "," + self.spinBox_2_5.text().strip() + "," + self.spinBox_2_6.text().strip()
+                if button == self.pushButton_joint:
+                    data = "&" + self.doubleSpinBox_9_1.text().strip() + "," + self.doubleSpinBox_9_2.text().strip() + "," + self.doubleSpinBox_9_3.text().strip() + "," + self.doubleSpinBox_9_4.text().strip() + "," + self.doubleSpinBox_9_5.text().strip() + "," + self.doubleSpinBox_9_6.text().strip()
                 else:
-                    if button == self.pushButton_joint:
-                        data = "&" + self.doubleSpinBox_9_1.text().strip() + "," + self.doubleSpinBox_9_2.text().strip() + "," + self.doubleSpinBox_9_3.text().strip() + "," + self.doubleSpinBox_9_4.text().strip() + "," + self.doubleSpinBox_9_5.text().strip() + "," + self.doubleSpinBox_9_6.text().strip()
+                    if button == self.pushButton_GL:
+                        data = "#GETLPOS"
+                        self.getL = True
                     else:
-                        if button == self.pushButton_GL:
-                            data = "#GETLPOS"
-                            self.getL = True
+                        if button == self.pushButton_GJ:
+                            data = "#GETJPOS"
+                            self.getJ = True
                         else:
-                            if button == self.pushButton_GJ:
-                                data = "#GETJPOS"
-                                self.getJ = True
-                            else:
-                                print("Button not open")
+                            print("Button not open")
         if data != None:
             self.uni_send_data(data)
 
@@ -607,54 +608,54 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if self.Foolproof == True:
                 self.log_error("防呆模式已启动，稍后再试！")
                 return
-            else:
-                button = self.sender()
-                name = button.text().strip()
-                if name == "CMDMODE":
-                    try:
-                        command = next(self.cmd_iterator)
-                        self.uni_send_data(command)
-                    except StopIteration:
-                        pass
-
-                    return
-                    end_of_string = name[(-1)[:None]]
-                    node, kp_value = (1, 200)
-                    if end_of_string == "P":
-                        jname = self.comboBox_PID.currentText().strip()
-                        ji = jname[(-1)[:None]]
-                        node = int(ji)
-                        kp_value = self.doubleSpinBox_P.value()
-                elif end_of_string == "I":
-                    jname = self.comboBox_PID.currentText().strip()
-                    ji = jname[(-1)[:None]]
-                    node = int(ji)
-                    kp_value = self.doubleSpinBox_I.value()
-                else:
-                    if end_of_string == "D":
-                        jname = self.comboBox_PID.currentText().strip()
-                        ji = jname[(-1)[:None]]
-                        node = int(ji)
-                        kp_value = self.doubleSpinBox_D.value()
-                    else:
-                        if end_of_string == "V":
-                            jname = self.comboBox_PID.currentText().strip()
-                            ji = jname[(-1)[:None]]
-                            node = int(ji)
-                            kp_value = self.doubleSpinBox_V.value()
-        else:
+        button = self.sender()
+        if not isinstance(button, QPushButton):
+            return
+        name = button.text().strip()
+        if name == "CMDMODE":
             try:
-                if node < 1 or node > 7:
-                    raise ValueError("Node must be between 1 and 7")
-                command = f"#SET_DCE_K{end_of_string} {node} {kp_value}"
-                self.log_message(f"Generated command: {command}")
+                command = next(self.cmd_iterator)
                 self.uni_send_data(command)
-            except Exception as e:
-                try:
-                    self.log_error(f"Unexpected error: {e}")
-                finally:
-                    e = None
-                    del e
+            except StopIteration:
+                pass
+
+            return
+        end_of_string = name[-1:]
+        node, kp_value = (1, 200)
+        if end_of_string == "P":
+            jname = self.comboBox_PID.currentText().strip()
+            ji = jname[-1:]
+            node = int(ji)
+            kp_value = self.doubleSpinBox_P.value()
+        elif end_of_string == "I":
+            jname = self.comboBox_PID.currentText().strip()
+            ji = jname[-1:]
+            node = int(ji)
+            kp_value = self.doubleSpinBox_I.value()
+        else:
+            if end_of_string == "D":
+                jname = self.comboBox_PID.currentText().strip()
+                ji = jname[-1:]
+                node = int(ji)
+                kp_value = self.doubleSpinBox_D.value()
+            else:
+                if end_of_string == "V":
+                    jname = self.comboBox_PID.currentText().strip()
+                    ji = jname[-1:]
+                    node = int(ji)
+                    kp_value = self.doubleSpinBox_V.value()
+        try:
+            if node < 1 or node > 7:
+                raise ValueError("Node must be between 1 and 7")
+            command = f"#SET_DCE_K{end_of_string} {node} {kp_value}"
+            self.log_message(f"Generated command: {command}")
+            self.uni_send_data(command)
+        except Exception as e:
+            try:
+                self.log_error(f"Unexpected error: {e}")
+            finally:
+                e = None
+                del e
 
     def dummy_REBOOT_J(self):
         if self.can_click == False:
@@ -663,7 +664,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 return
         try:
             jname = self.comboBox_R.currentText().strip()
-            ji = jname[(-1)[:None]]
+            ji = jname[-1:]
             node = int(ji)
             if node < 1 or node > 7:
                 raise ValueError("Node must be between 1 and 7")
@@ -684,13 +685,15 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 return
         try:
             jname = self.comboBox_R.currentText().strip()
-            ji = jname[(-1)[:None]]
+            ji = jname[-1:]
             value = self.doubleSpinBox_SPEED_ACC.value()
             node = int(ji)
             if node < 1 or node > 7:
                 raise ValueError("Node must be between 1 and 7")
             else:
                 button = self.sender()
+                if not isinstance(button, QPushButton):
+                    return
                 cmd = button.text().strip()
                 if cmd == "OFFSET_J":
                     command = f"#{cmd} {node}"
@@ -724,17 +727,18 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if self.Foolproof == True:
                 self.log_error("防呆模式已启动，稍后再试！")
                 return
+        button = self.sender()
+        if not isinstance(button, QPushButton):
+            return
+        if button:
+            text = button.text().strip()
+            start = text[:1]
+            i = self.indexs.index(start)
+            text = self.buttontexts.get(i, "No text saved!")
+            data = "&" + text.strip()
+            self.uni_send_data(data)
         else:
-            button = self.sender()
-            if button:
-                text = button.text().strip()
-                start = text[None[:1]]
-                i = self.indexs.index(start)
-                text = self.buttontexts.get(i, "No text saved!")
-                data = "&" + text.strip()
-                self.uni_send_data(data)
-            else:
-                self.log_error("Button not found")
+            self.log_error("Button not found")
 
     def on_slider_changed(self, value):
         """滑块值改变时的槽函数"""
@@ -757,16 +761,17 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if self.Foolproof == True:
                 self.log_error("防呆模式已启动，稍后再试！")
                 return
+        button = self.sender()
+        if not isinstance(button, QPushButton):
+            return
+        if button:
+            data = "!" + button.text().strip()
+            self.uni_send_data(data)
+            text = button.text().strip()
+            self.can_click = False
+            QTimer.singleShot(self.global_cooldowns.get(text, 0) * 1000, self._reset_cooldown)
         else:
-            button = self.sender()
-            if button:
-                data = "!" + button.text().strip()
-                self.uni_send_data(data)
-                text = button.text().strip()
-                self.can_click = False
-                QTimer.singleShot(self.global_cooldowns.get(text, 0) * 1000, self._reset_cooldown)
-            else:
-                self.log_error("Button not found")
+            self.log_error("Button not found")
 
     def dummy_button_hand(self):
         if self.can_click == False:
@@ -774,6 +779,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.log_error("防呆模式已启动，稍后再试！")
                 return
         button = self.sender()
+        if not isinstance(button, QPushButton):
+            return
         if button:
             if button == self.pushButton_open:
                 self.index_hand_command(HandCommand.OPEN)
@@ -804,13 +811,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if self.Foolproof == True:
                 self.log_error("防呆模式已启动，稍后再试！")
                 return
+        button = self.sender()
+        if not isinstance(button, QPushButton):
+            return
+        if button:
+            data = "!HAND_ZERO"
+            self.uni_send_data(data)
         else:
-            button = self.sender()
-            if button:
-                data = "!HAND_ZERO"
-                self.uni_send_data(data)
-            else:
-                self.log_error("Button not found")
+            self.log_error("Button not found")
 
     def _reset_cooldown(self):
         """冷却结束后自动调用"""
@@ -868,7 +876,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         else:
             try:
                 scale_text = self.comboBox_scale.currentText()
-                scale_value = float(scale_text[(-2)[:None]])
+                scale_value = float(scale_text[-2:])
             except Exception as e:
                 try:
                     print(f"比例获取错误: {e}, 使用默认值1.0")
@@ -896,8 +904,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 if axis_idx >= 3:
                     current_pos[axis_idx] %= 360
                 print(f"新坐标: X={current_pos[0]:.2f}, Y={current_pos[1]:.2f}, Z={current_pos[2]:.2f}, RX={current_pos[3]:.1f}°, RY={current_pos[4]:.1f}°, RZ={current_pos[5]:.1f}°")
-                data = {
-                 self.WorldOrJoint} + ",".join(map(str, current_pos))
+                data = self.WorldOrJoint + ",".join(map(str, current_pos))
                 self.uni_send_data(data)
                 time.sleep(1)
                 self.is_need_Lpos = True
@@ -927,10 +934,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def _process_movement_after_position(self, action):
         """获取到当前位置后处理移动逻辑"""
         self.is_waiting_for_position = False
-        current_pos = self.curreentLpos if self.curreentLpos is not None else [0] * 6
+        current_pos = list(self.curreentLpos) if self.curreentLpos is not None else [0.0] * 6
         try:
             scale_text = self.comboBox_scale.currentText()
-            scale_value = float(scale_text[(-2)[:None]]) / 1.0
+            scale_value = float(scale_text[-2:]) / 1.0
         except Exception as e:
             try:
                 print(f"比例获取错误: {e}, 使用默认值1.0")
@@ -969,7 +976,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         else:
             new_ports = self.serial_ports_plus()
             if sys.platform.startswith("win"):
-                new_ports = sorted(new_ports, key=(lambda p: int(p[3[:None]])), reverse=True)
+                new_ports = sorted(new_ports, key=(lambda p: int(p[3:])), reverse=True)
             else:
                 new_ports = sorted(new_ports)
         current_ports = [self.cboxPortName.itemText(i) for i in range(self.cboxPortName.count())]
@@ -981,28 +988,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def serial_ports_plus(self):
         """获取系统可用串口列表"""
-        if sys.platform.startswith("win"):
-            ports = [f"COM{i}" for i in range(1, 256)]
-        else:
-            if sys.platform.startswith("linux") or sys.platform.startswith("cygwin"):
-                ports = glob.glob("/dev/tty[A-Za-z]*")
-            else:
-                if sys.platform.startswith("darwin"):
-                    ports = glob.glob("/dev/tty.*")
-                else:
-                    raise EnvironmentError("Unsupported platform")
-        available_ports = []
-        for port in ports:
-            try:
-                with serial.Serial(port, timeout=0.02, write_timeout=0.02) as s:
-                    s.port = port
-                    time.sleep(0.01)
-            except (OSError, serial.SerialException, ValueError):
-                continue
-            else:
-                available_ports.append(port)
-
-        return available_ports
+        # 仅枚举系统设备；打开串口留给用户显式连接，避免扫描触发设备复位。
+        return [port.device for port in list_ports.comports()]
 
     def info_error(self, error_message):
         logging.error(error_message)
@@ -1114,7 +1101,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def load_history(self, max_lines=200):
         if os.path.exists(self.rootpath + "history.txt"):
             with open((self.rootpath + "history.txt"), "r", encoding="utf-8") as file:
-                return [line.strip() for line in file.readlines()[(-max_lines)[:None]]]
+                return [line.strip() for line in file.readlines()[-max_lines:]]
         return []
 
     def save_history(self, max_lines=500):
@@ -1124,7 +1111,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 items.append(self.txtSend.itemText(i))
 
             if len(items) > max_lines:
-                items = items[(-max_lines)[:None]]
+                items = items[-max_lines:]
             with open((self.rootpath + "history.txt"), "w", encoding="utf-8") as file:
                 for item in items:
                     file.write(item + "\n")

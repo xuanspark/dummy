@@ -300,7 +300,9 @@ def test_resume_waits_for_poll_but_urgent_controls_send_immediately(robot, comma
     assert not errors
 
 
-def test_home_wait_allows_pause_resume_and_stop_but_blocks_new_motion(robot):
+def test_home_wait_allows_pause_resume_and_stop_but_blocks_new_motion(robot, monkeypatch):
+    # 同一时钟刻度内的并发控制也必须拥有独立记录。
+    monkeypatch.setattr("robot_link.device.time.time_ns", lambda: 7)
     original = robot.link.request
     started, release = threading.Event(), threading.Event()
     errors = []

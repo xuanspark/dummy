@@ -31,7 +31,7 @@ class Point:
 
 class Action:
 
-    def __init__(self, name: str, points: List[Point]=None):
+    def __init__(self, name: str, points: List[Point] | None=None):
         self.name = name
         self.points = points if points else []
 
@@ -219,7 +219,7 @@ class ActionManagerWindow(QWidget):
             self.record_thread.quit()
             self.record_thread.wait()
             action_name, ok = QInputDialog.getText(self, "保存动作", "请输入动作名称:", text="未命名")
-            if ok and action_name:
+            if ok and action_name and self.current_action is not None:
                 unique_name = self.generate_unique_action_name(action_name)
                 self.current_action.name = unique_name
                 self.action_manager.add_action(self.current_action)
@@ -236,7 +236,7 @@ class ActionManagerWindow(QWidget):
             self.record_thread.start()
 
     def on_point_recorded(self, point: Point):
-        if self.is_recording:
+        if self.is_recording and self.current_action is not None:
             self.current_action.points.append(point)
             print(f"录制坐标: ({point.x}, {point.y}, {point.z}, {point.rx}, {point.ry}, {point.rz})")
             self.update_point_table(self.current_action.points)

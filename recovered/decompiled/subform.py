@@ -63,17 +63,31 @@ class Ui_Form(object):
         self.delete_button.setText(_translate("Form", "删除"))
         self.checkBox_loop.setText(_translate("Form", "循环"))
         item = self.point_table.horizontalHeaderItem(0)
+        if item is None:
+            raise RuntimeError("表格缺少列标题")
         item.setText(_translate("Form", "X/J1"))
         item = self.point_table.horizontalHeaderItem(1)
+        if item is None:
+            raise RuntimeError("表格缺少列标题")
         item.setText(_translate("Form", "Y/J2"))
         item = self.point_table.horizontalHeaderItem(2)
+        if item is None:
+            raise RuntimeError("表格缺少列标题")
         item.setText(_translate("Form", "Z/J3"))
         item = self.point_table.horizontalHeaderItem(3)
+        if item is None:
+            raise RuntimeError("表格缺少列标题")
         item.setText(_translate("Form", "RX/J4"))
         item = self.point_table.horizontalHeaderItem(4)
+        if item is None:
+            raise RuntimeError("表格缺少列标题")
         item.setText(_translate("Form", "RY/J5"))
         item = self.point_table.horizontalHeaderItem(5)
+        if item is None:
+            raise RuntimeError("表格缺少列标题")
         item.setText(_translate("Form", "RZ/J6"))
         item = self.point_table.horizontalHeaderItem(6)
+        if item is None:
+            raise RuntimeError("表格缺少列标题")
         item.setText(_translate("Form", "H"))
         self.pushpause.setText(_translate("Form", "暂停"))
