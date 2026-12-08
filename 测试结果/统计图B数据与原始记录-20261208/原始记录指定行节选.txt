@@ -1,0 +1,61 @@
+来源：测试结果/论文实机补测-20261206/追加专项补测/页面专项-1112/browser_cases.json 第525—554行
+      {
+        "sample": 1,
+        "at": "2026-12-06T03:14:42.164Z",
+        "command": "#GETJPOS",
+        "request_id": 526735412,
+        "http_status": 200,
+        "command_started_ms": 147081.79999998212,
+        "http_received_ms": 147168.69999998808,
+        "terminal_rendered_ms": 147753.19999998808,
+        "http_response_ms": 86.90000000596046,
+        "request_to_terminal_ms": 671.4000000059605,
+        "response_to_terminal_ms": 584.5,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-06T03:14:42.826Z",
+        "command": "#GETJPOS",
+        "request_id": 526735417,
+        "http_status": 200,
+        "command_started_ms": 147804.5,
+        "http_received_ms": 147869.5,
+        "terminal_rendered_ms": 148408.79999998212,
+        "http_response_ms": 65,
+        "request_to_terminal_ms": 604.2999999821186,
+        "response_to_terminal_ms": 539.2999999821186,
+        "passed": true,
+        "definition": "浏览器发起只读查询至终端呈现同事务响应；不等于机械状态变化至页面延迟"
+      },
+
+来源：测试结果/论文实机补测-20261205/参数补全/ROS接收统计.json 第3—20行
+  "archive_member": "motion_snapshot_1314/ros_with_goal_ids/ros_events.jsonl",
+  "event": "robot_status_received",
+  "selection": {
+    "from": "2026-12-05T13:08:54+08:00",
+    "to": "2026-12-05T13:13:02+08:00",
+    "connected": true
+  },
+  "scope": "observer_receive_intervals_during_recorded_real_motion_window",
+  "received_samples": 4960,
+  "interval_samples": 4959,
+  "first_received_at": "2026-12-05T05:08:54.031612+00:00",
+  "last_received_at": "2026-12-05T05:13:01.983430+00:00",
+  "receive_span_s": 247.951816974,
+  "observed_average_hz": 19.999853441364362,
+  "mean_interval_ms": 50.00036639927405,
+  "median_interval_ms": 50.010157,
+  "p95_interval_ms": 61.08111489999999,
+  "max_interval_ms": 140.150946,
+
+来源：测试结果/ROS实机链路复测-20261206-1430/07-prepare-reconnect/http.jsonl 第1—2行
+{"at": "2026-12-06T14:50:59.857347+08:00", "method": "GET", "path": "/api/status", "request": null, "status": 200, "response": {"simulation": false, "connected": false, "enabled": false, "homed": false, "teaching": false, "active": false, "joints_deg": [0.0, -72.0, 176.41, 0.0, -0.01, -2.85], "hand_percent": 2.587714785471756, "hand_raw_deg": -5.03, "fault": "none", "queue": 0, "state": "NORMAL", "firmware": "1.6.4", "hand_online": true, "hand_calibrated": true, "hand_closed_deg": 0.0, "hand_opened_deg": -194.38, "nodes": [{"id": 1, "online": true, "age_ms": 17, "angle_deg": 0.0, "finished": false, "stalled": false}, {"id": 2, "online": true, "age_ms": 16, "angle_deg": 3.0, "finished": false, "stalled": false}, {"id": 3, "online": true, "age_ms": 14, "angle_deg": -3.59, "finished": false, "stalled": false}, {"id": 4, "online": true, "age_ms": 12, "angle_deg": 0.0, "finished": false, "stalled": false}, {"id": 5, "online": true, "age_ms": 11, "angle_deg": -0.01, "finished": false, "stalled": false}, {"id": 6, "online": true, "age_ms": 6, "angle_deg": -2.85, "finished": false, "stalled": false}, {"id": 7, "online": true, "age_ms": 1, "angle_deg": -5.03, "finished": false, "stalled": false}], "fault_detail": {"fault": "none", "node": "0", "age_ms": "0", "error_deg": "0.00", "finished": "0", "stalled": "0"}, "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0", "port": "/dev/pts/0", "baudrate": 115200, "log_directory": "/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_145002_344906", "last_error": "设备应答超时，结果待核对；未自动重发", "port_open": true, "status_age_ms": 23, "hand_reference": false, "requires_review": false, "operation": {"command": "!HD_O", "request_id": null, "state": "succeeded", "started_at": "2026-12-06T14:34:47.653094+08:00", "elapsed_s": 0.75, "error": null, "ended_at": "2026-12-06T14:34:48.400715+08:00"}, "runtime": "ros2_embedded", "active_task_id": null}, "elapsed_ms": 46967.9186}
+{"at": "2026-12-06T14:51:46.925693+08:00", "method": "POST", "path": "/api/device/command", "request": {"command": "!STOP", "confirmed": true}, "status": 200, "response": {"id": 539802372, "command": "!STOP", "lines": ["Stop OK STATE:EMERGENCY_STOP"], "elapsed_ms": 92, "message": "设备已确认指令完成"}, "elapsed_ms": 53700.658}
+
+来源：测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl 第21、23、48、50行
+{"at": "2026-12-07T22:23:02.881552+08:00", "phase": "silence_manual_status", "method": "POST", "path": "/api/device/command", "request": {"command": "#STATUS"}, "status": 422, "response": {"detail": "设备应答超时，结果待核对；未自动重发"}, "elapsed_ms": 8211.867799982429}
+{"at": "2026-12-07T22:23:03.881394+08:00", "phase": "silence_stop", "method": "POST", "path": "/api/device/command", "request": {"command": "!STOP", "confirmed": true}, "status": 422, "response": {"detail": "设备应答超时，结果待核对；未自动重发"}, "elapsed_ms": 8180.111000023317}
+{"at": "2026-12-07T22:27:54.862011+08:00", "phase": "after_silence_manual_status", "method": "POST", "path": "/api/device/command", "request": {"command": "#STATUS"}, "status": 422, "response": {"detail": "设备应答超时，结果待核对；未自动重发"}, "elapsed_ms": 7990.234499971848}
+{"at": "2026-12-07T22:27:55.861721+08:00", "phase": "after_silence_stop", "method": "POST", "path": "/api/device/command", "request": {"command": "!STOP", "confirmed": true}, "status": 422, "response": {"detail": "设备应答超时，结果待核对；未自动重发"}, "elapsed_ms": 7968.041599960998}

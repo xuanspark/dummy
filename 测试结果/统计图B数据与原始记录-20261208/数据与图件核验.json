@@ -1,0 +1,121 @@
+{
+  "sources": [
+    {
+      "file": "测试结果/论文实机补测-20261205/连续运行-1153/transactions.jsonl",
+      "sha256": "fd253784cf61c12787c4de886baeaab2bba0f2375216afc9b50a5ed330777616"
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/页面专项-1112/browser_cases.json",
+      "sha256": "da1cd12777b5ad02d0889d29a759934e4e7d86e86793f300893e9d8d79c3e927"
+    },
+    {
+      "file": "测试结果/论文实机补测-20261205/参数补全/ROS接收统计.json",
+      "sha256": "1423c3b5035046109e8269b3360ca4adaedf65fd6afd7bfefc89953f9b2df1cf"
+    },
+    {
+      "file": "测试结果/ROS实机链路复测-20261206-1430/07-prepare-reconnect/http.jsonl",
+      "sha256": "9fb21182d6ca0fccc5c87a3b17d35d73e93ebc17a0450ea884e616a642628d5f"
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl",
+      "sha256": "758edca522cab56ec4dcc12c0f351deece8be11105fb56046d1f2c38c0b38fc4"
+    },
+    {
+      "file": "测试结果/论文实机补测-20261205/连续运行正式数据/连续运行统计.json",
+      "sha256": "b1195fe5779652c6c07053671aea6958627c2b269d100c4b47153cc709ad5bd9"
+    }
+  ],
+  "source_unchanged": true,
+  "device": {
+    "samples": 6822,
+    "min_ms": 13.4313,
+    "mean_ms": 24.075522398123717,
+    "median_ms": 24.62025,
+    "p95_ms": 31.8948,
+    "max_ms": 54.609
+  },
+  "page": {
+    "samples": 30,
+    "min_ms": 549.4000000059605,
+    "mean_ms": 599.1233333339294,
+    "median_ms": 600.7999999970198,
+    "p95_ms": 628.065000000596,
+    "max_ms": 671.4000000059605
+  },
+  "percentile_method": "按升序排列，位置=(n-1)*0.95，在相邻值之间线性插值；与项目历史导出口径一致。",
+  "source_ranges": {
+    "device": [
+      1,
+      8529
+    ],
+    "page": [
+      524,
+      975
+    ],
+    "page_excerpt": [
+      525,
+      554
+    ],
+    "ros_excerpt": [
+      3,
+      20
+    ]
+  },
+  "device_filter": "command.startswith('#')",
+  "device_field": "terminal_response_ms",
+  "page_field": "request_to_terminal_ms",
+  "source_order_preserved": true,
+  "excluded_outliers": 0,
+  "figure_width_cm": 16,
+  "png_dpi": 508,
+  "outputs": [
+    {
+      "file": "设备查询应答6822条.csv",
+      "sha256": "4c69d909697452fbea11e59b3de9d40117be57e0f91e476b03d3e6b93abab47a"
+    },
+    {
+      "file": "页面查询至显示30条.csv",
+      "sha256": "6e708a0976f44ce207193ef67ff23509c46677496e5295e2f0a7618b61537466"
+    },
+    {
+      "file": "统计摘要.csv",
+      "sha256": "aa3272130f8826155ad3945ada636b707e1ed9139e1f6c0ddb456ea617085628"
+    },
+    {
+      "file": "异常记录6条.csv",
+      "sha256": "168d7eaa58727a8c6af1718dbd60cd46c4966dfe05888cb023c768e99bc0049b"
+    },
+    {
+      "file": "统计图B完整绘图数据.xlsx",
+      "sha256": "31d8a556793adb7e907bb0f49ab85d1c4711a870b087f65e75edfe93b9e237e2"
+    },
+    {
+      "file": "原始记录指定行节选.txt",
+      "sha256": "34cf2a65accd48c44410b78a51dc48d3719da5959c947c0914c7b4b53b6e6f2b"
+    },
+    {
+      "file": "页面查询至终端显示的连续采样记录.png",
+      "sha256": "ea05df6afd9ff7ab8ec98067863431c44cb9656d74b2fe4591e2e1c532042f10"
+    },
+    {
+      "file": "页面查询至终端显示的连续采样记录.svg",
+      "sha256": "a5a6933e930844c72c6c2b576dbf3d9120cb0018824e239769f8d1ea4bc49838"
+    },
+    {
+      "file": "ROS状态接收窗口、样本量与间隔统计.png",
+      "sha256": "01575292a19dfd9d33c244586254854b66ba907f4e6a0101a2f7c18a968cdc32"
+    },
+    {
+      "file": "ROS状态接收窗口、样本量与间隔统计.svg",
+      "sha256": "3044a10c8df89cb9820cbeeab6ac15a4d444923a954a978fb762d06b17b6cb41"
+    },
+    {
+      "file": "通信异常与断流请求原始记录节选.png",
+      "sha256": "efb8e9ab055fe14685adacca895890c048ad5ecffa194c0262d35b6cbe963635"
+    },
+    {
+      "file": "通信异常与断流请求原始记录节选.svg",
+      "sha256": "6629b61e18d6e3537015812fad06adbb2fa335c19aad939675f78cb375025c25"
+    }
+  ]
+}
