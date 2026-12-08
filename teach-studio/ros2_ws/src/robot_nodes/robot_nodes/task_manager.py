@@ -147,7 +147,7 @@ class TaskManagerNode(Node):
 
     def observe_cancel(self):
         with self.lock:
-            if self.goal_handle and self.goal_handle.is_cancel_requested and not self.control.terminal:
+            if self.goal_handle and self.goal_handle.is_cancel_requested and self.control is not None and not self.control.terminal:
                 self.control.command("cancel")
 
     def control_task(self, request, response):

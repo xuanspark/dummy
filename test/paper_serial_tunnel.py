@@ -12,7 +12,7 @@ import socket
 import time
 
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 class Journal:
@@ -138,6 +138,10 @@ def host(args, journal):
 
 
 def guest(args, journal):
+    import sys
+
+    if sys.platform == "win32":
+        raise RuntimeError("伪终端转接端必须在 Linux 环境运行")
     import tty
 
     stop_path = journal.folder / "停止请求.flag"

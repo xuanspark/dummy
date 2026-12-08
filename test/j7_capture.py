@@ -5,8 +5,16 @@ import json
 from pathlib import Path
 import threading
 import time
+from typing import Any, TypedDict
 
 from j7_mode_comparison import parse_samples
+
+
+class CaptureSnapshot(TypedDict):
+    stlink: dict[str, Any] | None
+    stlink_age_s: float | None
+    stlink_samples: int
+    stlink_error: str | None
 
 
 class J7Capture:
@@ -52,12 +60,15 @@ class J7Capture:
             age = None if self.last_advanced is None else time.monotonic() - self.last_advanced
             self.error = "ST-Link超过5秒未更新，诊断采样存在缺口" if age is None or age > 5 else None
 
-    def snapshot(self):
+    def snapshot(self) -> CaptureSnapshot:
         with self.lock:
             age = None if self.last_advanced is None else max(0, time.monotonic() - self.last_advanced)
-            return dict(stlink=dict(self.latest_sample) if self.latest_sample else None,
-                        stlink_age_s=age, stlink_samples=self.count,
-                        stlink_error=self.error if age is None or age <= 5 else "ST-Link超过5秒未更新，诊断采样存在缺口")
+            return {
+                "stlink": dict(self.latest_sample) if self.latest_sample else None,
+                "stlink_age_s": age,
+                "stlink_samples": self.count,
+                "stlink_error": self.error if age is None or age <= 5 else "ST-Link超过5秒未更新，诊断采样存在缺口",
+            }
 
     def start(self):
         self.consume()

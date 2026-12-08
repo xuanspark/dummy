@@ -19,7 +19,7 @@ class TimedLink(SerialLink):
         self.timings = {}
         super().__init__(*args)
 
-    def record(self, direction, text):
+    def record(self, direction, text, **metadata):
         stamp = time.perf_counter_ns()
         match = re.match(r"[TR]:(\d+) (.*)", text)
         if match:
@@ -29,7 +29,7 @@ class TimedLink(SerialLink):
             elif direction == "rx":
                 timing.setdefault("first_rx_ns", stamp)
                 timing["last_rx_ns"] = stamp
-        super().record(direction, text)
+        super().record(direction, text, **metadata)
 
 
 class Bench:
@@ -54,6 +54,8 @@ class Bench:
         self.link = TimedLink(self.port, 115200, self.folder / f"connection_{self.counter:02}")
 
     def query(self, command, group, timeout=2):
+        if self.link is None:
+            raise ConnectionError("串口尚未连接，不能发送实验命令")
         item = self.link.begin(command)
         started = time.perf_counter_ns()
         row = {"at": datetime.now().astimezone().isoformat(), "group": group,
@@ -80,7 +82,9 @@ class Bench:
         text = " ".join(status["lines"])
         def tag(name):
             match = re.search(rf"\b{name}:([^\s]+)", text)
-            return match[1] if match else None
+            if match is None:
+                raise ValueError(f"设备状态缺少字段：{name}")
+            return match[1]
         joints = next(line for line in position["lines"] if line.startswith("GetJPos OK "))
         hand = re.search(r"HD\[7\] (\w+).*?angle=([\-\d.]+)", text)
         nodes = re.findall(r"(?:J|HD)\[(\d)\] (OL|NL)", text)
@@ -117,6 +121,7 @@ class Bench:
             self.event("B01", iteration=number, connection_and_readback_ms=(time.perf_counter_ns() - started) / 1e6,
                        actual=state, passed=True, device_ready=state["all_online"] and state["fault"] == "none")
             if number != 10:
+                assert self.link is not None
                 self.link.close()
                 self.link = None
                 time.sleep(0.1)
@@ -190,6 +195,8 @@ class Bench:
                     raise RuntimeError("七通道回放手爪误差超限")
 
     def controls(self):
+        if self.link is None:
+            raise ConnectionError("串口尚未连接，不能测试运动控制")
         self.query("#CMDMODE 1", "control_mode")
         for kind in ("B06", "B07"):
             for repeat in range(1, 5):

@@ -43,6 +43,10 @@ class LocalRuntime:
                 command = payload.get("command", "")
                 if operation != "command" or not (command == "!STOP" or command.startswith(("#STATUS", "#GET", "#ONLINE"))):
                     raise ValueError("程序执行中请使用任务控制栏，不能插入设备操作")
+        from robot_link import SerialRobot
+
+        if not isinstance(self.device, SerialRobot):
+            raise ValueError("当前设备不支持串口操作")
         return self.device.operation(operation, payload)
 
     def set_teach(self, enabled):
@@ -90,5 +94,6 @@ class LocalRuntime:
             if self.control_state and not self.control_state.terminal:
                 self.control_state.command("cancel")
         self.pool.shutdown(wait=True)
-        if hasattr(self.device, "close"):
-            self.device.close()
+        close = getattr(self.device, "close", None)
+        if callable(close):
+            close()

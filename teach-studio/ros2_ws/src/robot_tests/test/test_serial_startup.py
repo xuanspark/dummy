@@ -8,6 +8,7 @@ import rclpy
 from rclpy.executors import SingleThreadedExecutor
 from robot_interfaces.msg import RobotStatus
 from robot_nodes.driver import DriverNode
+from robot_link import SerialRobot
 
 
 class SerialStartupTests(unittest.TestCase):
@@ -32,6 +33,7 @@ class SerialStartupTests(unittest.TestCase):
             self.assertFalse(received[-1].connected)
             self.assertEqual(list(received[-1].joints_deg), [0.0, 0.0, 90.0, 0.0, 0.0, 0.0])
             self.assertTrue(all(isinstance(value, float) for value in received[-1].joints_deg))
+            assert isinstance(driver.robot, SerialRobot)
             self.assertIsNone(driver.robot.link, "启动状态发布不得隐式连接串口")
         finally:
             if driver:

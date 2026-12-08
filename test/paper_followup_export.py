@@ -12,9 +12,10 @@ import statistics
 from openpyxl import Workbook
 from openpyxl.chart import LineChart, Reference
 from openpyxl.styles import Font, PatternFill
+from openpyxl.utils import get_column_letter
 
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def rows(path):
@@ -51,7 +52,7 @@ def main():
     cycles = [row for row in events if row["case"] == "C04_cycle"]
     movements = [row for row in events if re.fullmatch(r"C04_cycle_\d+_j1_-?\d+", row["case"])]
     aborted = [row for row in events if row["case"] == "session_aborted"]
-    if not completed or completed["elapsed_s"] < 3600 or not cleanup or not cleanup.get("passed") or not terminal:
+    if not started or not completed or completed["elapsed_s"] < 3600 or not cleanup or not cleanup.get("passed") or not terminal:
         raise RuntimeError("单段60分钟及REST失能收尾未完整完成，不生成完成报告")
     if aborted or any(not row.get("success") for row in transactions) or any(not row.get("passed") for row in movements):
         raise RuntimeError("存在失败记录，需单独核对，不能导出为完整无故障通过")
@@ -87,7 +88,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "连续运行统计.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     book = Workbook()
-    book.remove(book.active)
+    if book.active is not None:
+        book.remove(book.active)
 
     def table(name, headers, data):
         page = book.create_sheet(name)
@@ -132,9 +134,9 @@ def main():
         [row["at"], row["cpu_s"], row["working_set_bytes"], row["private_bytes"], row["handles"], row["threads"]] for row in resources
     ])
     for page in book:
-        for column in page.columns:
+        for index, column in enumerate(page.columns, start=1):
             width = min(70, max(15, max(len(str(cell.value or "")) for cell in list(column)[:80]) + 2))
-            page.column_dimensions[column[0].column_letter].width = width
+            page.column_dimensions[get_column_letter(index)].width = width
     book.save(args.output / "连续运行实测数据.xlsx")
     manifest = []
     for path in sorted(args.session.rglob("*")):

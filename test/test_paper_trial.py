@@ -3,6 +3,7 @@
 import time
 import unittest
 from unittest.mock import patch
+from typing import Any
 
 from paper_trial import TrialApp, HOME, REST
 
@@ -25,7 +26,8 @@ class Root:
 
 class TrialTests(unittest.TestCase):
     def app(self):
-        app = TrialApp.__new__(TrialApp)
+        # 无窗口测试会替换控件、串口方法及版本类，替身按动态对象使用。
+        app: Any = TrialApp.__new__(TrialApp)
         app.root = Root()
         app.running = False
         app.message = Value("")

@@ -11,7 +11,7 @@ from paper_trial import REST, TrialApp
 from paper_trial_v162 import TrialApp162
 
 
-VERSION = "1.8.1"
+VERSION = "1.8.2"
 
 
 class TrialApp181(TrialApp162):
@@ -73,6 +73,8 @@ class TrialApp181(TrialApp162):
         return super().send(command, timeout)
 
     def finish_teach(self):
+        if self.trial is None:
+            raise ValueError("当前没有需要收尾的实验组")
         points = self.trial.get("points", [])
         if points and all(point[6] is not None for point in points):
             return super().finish_teach()

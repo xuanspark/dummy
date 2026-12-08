@@ -76,7 +76,8 @@ def test_ros_task_control_and_exclusion(ros_client, command, state):
 
 
 def test_embedded_ros_gateway(tmp_path):
-    with TestClient(create_app(Settings(tmp_path / "ros.db", "ros2_embedded"))) as client:
+    application = create_app(Settings(tmp_path / "ros.db", "ros2_embedded"))
+    with TestClient(application) as client:
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline:
             if client.get('/api/status').json()["connected"]:
@@ -84,7 +85,7 @@ def test_embedded_ros_gateway(tmp_path):
             time.sleep(0.05)
         assert client.get('/api/status').json()["connected"]
         assert client.get('/api/health').json()["runtime"] == "ros2_embedded"
-        runtime = client.app.state.runtime
+        runtime = application.state.runtime
         assert {"robot_driver", "task_manager", "web_gateway"}.issubset(set(runtime.get_node_names()))
         assert client.post('/api/teach/mode', json={"enabled": True}).json()["teaching"] is True
         assert client.post('/api/teach/mode', json={"enabled": False}).json()["teaching"] is False

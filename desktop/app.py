@@ -81,6 +81,8 @@ def run(args, verifier=None, hidden=False, output_folder=None):
             config.url, width=1060, height=820, min_size=(760, 620),
             minimized=not args.show, hidden=hidden, background_color="#e4edf4", text_select=True,
         )
+        if window is None:
+            raise RuntimeError("桌面窗口创建失败")
         window.events.loaded += lambda: emit("page_loaded", url=window.get_current_url())
         window.events.closed += lambda: emit("window_closed", backend_retained=True)
 

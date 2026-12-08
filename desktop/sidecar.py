@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 ROOT = Path(__file__).resolve().parents[1]
 HOP_HEADERS = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailer", "transfer-encoding", "upgrade", "host", "content-length", "content-encoding"}
 
@@ -40,7 +40,7 @@ def parser():
 
 def frontend_path(edition):
     if getattr(sys, "frozen", False):
-        return Path(sys._MEIPASS) / "frontend" / edition
+        return Path(getattr(sys, "_MEIPASS")) / "frontend" / edition
     return ROOT / ("host-pc" if edition == "local" else "teach-studio") / "frontend/dist"
 
 
@@ -219,7 +219,12 @@ def install_proxy(app, backend):
                         message = await incoming.receive()
                         if message["type"] == "websocket.disconnect":
                             return
-                        await outgoing.send(message.get("text") if message.get("text") is not None else message["bytes"])
+                        payload = message.get("text")
+                        if payload is None:
+                            payload = message.get("bytes")
+                        if payload is None:
+                            raise ValueError("收到的 WebSocket 消息缺少文本或二进制内容")
+                        await outgoing.send(payload)
 
                 tasks = [asyncio.create_task(send()), asyncio.create_task(receive())]
                 done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)

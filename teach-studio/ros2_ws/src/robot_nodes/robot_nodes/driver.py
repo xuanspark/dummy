@@ -138,7 +138,7 @@ class DriverNode(Node):
         ))
         with self.lock:
             if self.goal_handle and self.goal_handle.is_active:
-                if self.goal_handle.is_cancel_requested and not self.control.terminal:
+                if self.goal_handle.is_cancel_requested and self.control is not None and not self.control.terminal:
                     self.control.command("cancel")
                 else:
                     self.goal_handle.publish_feedback(ExecuteStep.Feedback(joints_deg=fields["joints_deg"]))
@@ -166,6 +166,10 @@ class DriverNode(Node):
                     raise ValueError("当前为模拟驱动，串口指令未发送")
                 result = {"ports": []} if request.operation == "ports" else {"entries": [], "cursor": 0}
             else:
+                from robot_link import SerialRobot
+
+                if not isinstance(self.robot, SerialRobot):
+                    raise ValueError("当前驱动不支持串口操作")
                 result = self.robot.operation(request.operation, payload)
             response.success = True
             response.result_json = json.dumps(result, ensure_ascii=False)
@@ -188,6 +192,10 @@ class DriverNode(Node):
                     raise ValueError("运动中不能修改参数")
                 for target in targets:
                     if self.mode == "serial":
+                        from robot_link import SerialRobot
+
+                        if not isinstance(self.robot, SerialRobot):
+                            raise ValueError("当前驱动不支持串口参数设置")
                         prefix = "#SETLIMIT" if name in {"ACC", "SPEED", "CURRENT"} else "#SETPID"
                         self.robot.command(f"{prefix} {target} {name} {value:g}")
                     else:
@@ -215,8 +223,9 @@ class DriverNode(Node):
         with self.lock:
             if self.control and not self.control.terminal:
                 self.control.command("stop")
-        if hasattr(self.robot, "close"):
-            self.robot.close()
+        close = getattr(self.robot, "close", None)
+        if callable(close):
+            close()
 
 
 def main(args=None):

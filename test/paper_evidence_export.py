@@ -78,7 +78,8 @@ def main():
     target = FOLDER / f"导出-{stamp}"
     target.mkdir(parents=True, exist_ok=False)
     book = Workbook()
-    book.remove(book.active)
+    if book.active is not None:
+        book.remove(book.active)
 
     def sheet(name, headers, rows):
         page = book.create_sheet(name)

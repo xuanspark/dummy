@@ -8,6 +8,7 @@ from pathlib import Path
 import time
 import urllib.error
 import urllib.request
+from typing import Any
 
 
 TERMINAL = {"succeeded", "failed", "stopped", "canceled", "interrupted"}
@@ -25,7 +26,7 @@ class Experiment:
         self.raw = (self.folder / "http.jsonl").open("x", encoding="utf-8", buffering=1)
         self.rows = []
 
-    def request(self, method, path, body=None):
+    def request(self, method, path, body=None) -> tuple[int, Any]:
         start = time.perf_counter()
         sent = stamp()
         request = urllib.request.Request(

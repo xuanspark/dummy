@@ -88,7 +88,10 @@ def main():
         later = [row for row in records if request < row["request"] < limit]
         status = next(row for row in later if row["command"] == "#STATUS")
         position = next((row for row in later if row["command"] == "#GETJPOS"), None)
-        hand = float(re.search(r"HD\[7\].*?angle=([-\d.]+)", "\n".join(status["lines"])).group(1))
+        hand_match = re.search(r"HD\[7\].*?angle=([-\d.]+)", "\n".join(status["lines"]))
+        if hand_match is None:
+            raise ValueError("原始状态记录缺少节点7角度，不能生成抓取报告")
+        hand = float(hand_match.group(1))
         command = action["command"]
         target = [float(value) for value in command[1:].split(",")[:6]] if command.startswith("&") else POINT
         actual = [float(value) for value in position["terminal"].split()[2:8]] if position else None
@@ -133,7 +136,8 @@ def main():
     save_json(TARGET / "三十轮完整记录.json", cycles)
 
     book = Workbook()
-    book.remove(book.active)
+    if book.active is not None:
+        book.remove(book.active)
 
     def table(name, headers, rows):
         rows = [[json.dumps(value, ensure_ascii=False) if isinstance(value, (list, dict)) else value for value in row] for row in rows]

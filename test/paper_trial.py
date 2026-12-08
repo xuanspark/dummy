@@ -30,7 +30,7 @@ HAND_DEFAULT_LIMITS = (-194.38, 0.0)
 TASK_SCHEME = "UNIFIED_J1_2_4_0_V1"
 TEACH_TASK_SCHEME = "TEACHER_DEFINED_POINTS_V2"
 GUI_TASK_SCHEME = "GUI_USER_DEFINED_POINTS_V2"
-VERSION = "1.6.1"
+VERSION = "1.6.2"
 
 
 class TrialApp:
@@ -267,6 +267,8 @@ class TrialApp:
 
     def finish_teach(self):
         trial = self.trial
+        if trial is None:
+            raise ValueError("当前没有需要收尾的实验组")
         started = time.perf_counter()
         trial["cleanup_state"] = "running"
         self.log("cleanup_start", trial_id=trial["id"], target=REST, command="!CLOSE")
@@ -438,6 +440,8 @@ class TrialApp:
         values = [value.get() for value in self.entries]
         capture_hand = not self.optional_hand or self.capture_hand.get()
         def capture():
+            if self.trial is None:
+                raise ValueError("实验组已结束，不能记录点位")
             index = len(self.trial["points"])
             point_count = int(self.trial.get("point_count", 3))
             if index >= point_count:
@@ -447,10 +451,10 @@ class TrialApp:
             if samples and any(max(row[axis] for row in samples)-min(row[axis] for row in samples) > 0.1 for axis in range(7 if capture_hand else 6)):
                 raise ValueError("姿态仍在移动，请保持不动后记录")
             if samples:
-                point = samples[-1][:]
+                point: list[float | None] = list(samples[-1])
                 if self.optional_hand and not capture_hand:
                     point[6] = None
-                if len(point) != 7 or any(not math.isfinite(value) for value in point[:6]) or (point[6] is not None and not math.isfinite(point[6])):
+                if len(point) != 7 or any(value is None or not math.isfinite(value) for value in point[:6]) or (point[6] is not None and not math.isfinite(point[6])):
                     raise ValueError("读取到的示教姿态无效，请保持稳定后重试")
             else:
                 try:
@@ -459,7 +463,7 @@ class TrialApp:
                     ]
                 except ValueError:
                     raise ValueError("J1～J6和手爪原始角度都请输入数字，不要输入度数符号") from None
-                if len(point) != 7 or any(not math.isfinite(value) for value in point[:6]) or (point[6] is not None and not math.isfinite(point[6])):
+                if len(point) != 7 or any(value is None or not math.isfinite(value) for value in point[:6]) or (point[6] is not None and not math.isfinite(point[6])):
                     raise ValueError("当前点必须包含J1～J6和手爪原始角度共7个数字")
             status = self.read_status()
             self.validate_point(point, status)
@@ -500,6 +504,8 @@ class TrialApp:
             return
         def playback():
             trial = self.trial
+            if trial is None:
+                raise ValueError("实验组已结束，不能开始回放")
             trial["entry_s"] = time.perf_counter()-trial["started_monotonic"]
             trial["button_steps"] += 1
             trial["state"] = "executing"
@@ -536,7 +542,7 @@ class TrialApp:
                         joints_error = max(abs(a - b) for a, b in zip(point[:6], actual[:6]))
                         hand_error = abs(point[6] - actual[6]) if hand_collected else None
                         hand_limit = self.hand_tolerance(status) if hand_collected else None
-                        error = max(joints_error, hand_error) if hand_collected else joints_error
+                        error = max(joints_error, hand_error) if hand_error is not None else joints_error
                         self.log("execute_point", trial_id=trial["id"], loop=loop+1, index=index,
                                  target=point, actual=actual, joints_target=point[:6], joints_actual=actual[:6],
                                  hand_target=point[6], hand_actual=actual[6], hand_percent_target=hand_percent,
@@ -544,7 +550,7 @@ class TrialApp:
                                  hand_action="executed" if hand_collected else "skipped_not_collected",
                                  joints_max_error_deg=joints_error, max_error_deg=error,
                                  elapsed_s=time.perf_counter()-started)
-                        if joints_error > 0.5 or (hand_collected and hand_error > hand_limit):
+                        if joints_error > 0.5 or (hand_error is not None and hand_limit is not None and hand_error > hand_limit):
                             raise ValueError("到位反馈误差超过允许范围，已停止后续发送")
                 trial["playback_state"] = "succeeded"
                 trial["total_s"] = time.perf_counter()-trial["started_monotonic"]
@@ -575,6 +581,8 @@ class TrialApp:
             messagebox.showinfo("结束示教前确认", "请先松手、确认姿态稳定和运动区域无人接触，再勾选已松手")
             return
         def abort():
+            if self.trial is None:
+                raise ValueError("实验组已结束，不能重复取消")
             if self.trial["mode"] == "TEACH":
                 try:
                     self.send("!TEACH_OFF")

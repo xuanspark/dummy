@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "teach-studio-backend"
-version = "0.8.3"
+version = "0.8.4"
 description = "机械臂示教存储与 ROS 2 网关"
 requires-python = ">=3.10"
-dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "pydantic>=2.8,<3", "robot_core==0.3.3", "t3-device-link==0.3.1"]
+dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "pydantic>=2.8,<3", "robot_core==0.3.3", "t3-device-link==0.3.2"]
 
 [tool.setuptools.packages.find]
 include = ["app*"]

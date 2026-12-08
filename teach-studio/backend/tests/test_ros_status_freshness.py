@@ -1,13 +1,24 @@
 """核验设备快照与ROS消息分别计龄，防止断流期间持续发布的旧值被认为是新数据。"""
 
 import threading
-from types import SimpleNamespace
 
 import pytest
 
 pytest.importorskip("rclpy", reason="需要ROS 2运行库加载真实网关实现")
 
 from app.core import ros_gateway
+
+
+def isolated_runtime(latest, last_status):
+    """仅构造状态计算需要的字段，不启动 ROS 节点或连接设备。"""
+    runtime = object.__new__(ros_gateway.RosRuntime)
+    runtime.lock = threading.RLock()
+    runtime.latest = dict(latest)
+    runtime.last_status = last_status
+    runtime.mode = "ros2"
+    runtime.active_id = None
+    runtime.faulted = False
+    return runtime
 
 
 @pytest.mark.parametrize(
@@ -25,10 +36,7 @@ from app.core import ros_gateway
 def test_status_keeps_device_and_ros_freshness_separate(
     monkeypatch, latest, ros_age, expected_age, expected_connected,
 ):
-    runtime = SimpleNamespace(
-        lock=threading.RLock(), latest=dict(latest), last_status=128 - ros_age,
-        mode="ros2", active_id=None, faulted=False,
-    )
+    runtime = isolated_runtime(latest, 128 - ros_age)
     monkeypatch.setattr(ros_gateway.time, "monotonic", lambda: 128)
 
     result = ros_gateway.RosRuntime.status(runtime)
@@ -40,10 +48,7 @@ def test_status_keeps_device_and_ros_freshness_separate(
 
 
 def test_status_before_first_ros_message_is_unknown(monkeypatch):
-    runtime = SimpleNamespace(
-        lock=threading.RLock(), latest={}, last_status=0,
-        mode="ros2", active_id=None, faulted=False,
-    )
+    runtime = isolated_runtime({}, 0)
     monkeypatch.setattr(ros_gateway.time, "monotonic", lambda: 128)
 
     result = ros_gateway.RosRuntime.status(runtime)

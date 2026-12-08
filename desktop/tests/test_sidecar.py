@@ -222,7 +222,7 @@ class NetworkTests(unittest.TestCase):
                     if isinstance(error, HTTPError):
                         last_error += " " + error.read().decode("utf-8", errors="replace")
                     time.sleep(0.2)
-            self.assertIsNotNone(session, f"侧车启动超时：{last_error}")
+            assert session is not None, f"侧车启动超时：{last_error}"
             from websockets.sync.client import connect
             with connect(session["url"].replace("http:", "ws:") + "/ws/echo", proxy=None) as ws:
                 ws.send("侧车双向验证")

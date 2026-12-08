@@ -20,7 +20,7 @@ class FakeLink:
         self.hand_online = True
         self.hand_raw = -100
 
-    def request(self, command, timeout=8, *, source="operation"):
+    def request(self, command, timeout: float = 8, *, source="operation"):
         self.commands.append(command)
         self.sources.append(source)
         if command == "#GETJPOS":
@@ -32,13 +32,13 @@ class FakeLink:
             lines = ["Command OK"]
         return {"lines": lines}
 
-    def begin(self, command):
+    def begin(self, command, *, source="operation"):
         self.commands.append(command)
         item = {"id": len(self.commands), "done": threading.Event()}
         self.pending[item["id"]] = item
         return item
 
-    def finish(self, item, timeout=0):
+    def finish(self, item, timeout: float = 0):
         self.discard(item)
 
     def discard(self, item):
@@ -46,6 +46,9 @@ class FakeLink:
 
     def close(self):
         self.closed = True
+
+    def logs(self, after=0):
+        return {"entries": [], "cursor": after}
 
 
 @pytest.fixture
@@ -89,6 +92,7 @@ def test_custom_baudrate_reaches_transport_without_motion(tmp_path, baudrate):
         result = value.connect("memory", baudrate)
         assert received == [baudrate]
         assert result["status"]["baudrate"] == baudrate
+        assert isinstance(value.link, FakeLink)
         assert value.link.commands == ["#GETJPOS", "#STATUS"]
     finally:
         value.close()
@@ -97,7 +101,11 @@ def test_custom_baudrate_reaches_transport_without_motion(tmp_path, baudrate):
 @pytest.mark.parametrize("baudrate", [0, -9600, 9600.5, "9600", True, None])
 def test_invalid_baudrate_rejected_before_opening_port(tmp_path, baudrate):
     received = []
-    value = SerialRobot(tmp_path, link_factory=lambda *args: received.append(args))
+    def unexpected_factory(*args):
+        received.append(args)
+        raise AssertionError("无效波特率不应创建串口链路")
+
+    value = SerialRobot(tmp_path, link_factory=unexpected_factory)
     value.stop_event.set()
     value.worker.join(1)
     try:
@@ -137,7 +145,7 @@ def test_hand_percent_requires_reference(robot):
 
 def test_cancel_racing_completed_motion_still_requests_stop(robot):
     class Control:
-        terminal = "canceled"
+        terminal: str | None = "canceled"
         paused = False
 
         def check(self):

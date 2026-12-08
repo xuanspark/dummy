@@ -1,6 +1,7 @@
 """七通道设备适配；连接仅查询状态，运动必须显式提交。"""
 
 from datetime import datetime
+from collections.abc import Callable
 import math
 from pathlib import Path
 import re
@@ -10,6 +11,7 @@ import time
 from serial.tools import list_ports
 
 from .transport import SerialLink
+from .interfaces import DeviceTransport
 
 
 JOINT_LIMITS = ((-170, 170), (-75, 90), (35, 180), (-180, 180), (-100, 100), (-180, 180))
@@ -106,10 +108,10 @@ def validate_command(command):
 
 
 class SerialRobot:
-    def __init__(self, log_folder, link_factory=SerialLink):
+    def __init__(self, log_folder, link_factory: Callable[..., DeviceTransport] = SerialLink):
         self.folder = Path(log_folder)
         self.link_factory = link_factory
-        self.link = None
+        self.link: DeviceTransport | None = None
         self.lock = threading.RLock()
         self.operation_lock = threading.Lock()
         self.refresh_lock = threading.RLock()
@@ -348,7 +350,10 @@ class SerialRobot:
 
     def _motion(self, command, control):
         control.check()
-        item = self.link.begin(command)
+        link = self.link
+        if link is None:
+            raise ConnectionError("串口未连接，不能发送运动命令")
+        item = link.begin(command)
         operation = self._begin_operation(command, item["id"])
         succeeded = False
         failure = None
@@ -359,28 +364,28 @@ class SerialRobot:
                 if control.terminal:
                     # !STOP 保留急停队列，不能伪装成队列已清空的取消。
                     self.review_required = True
-                    self.link.request("!STOP", timeout=5)
+                    link.request("!STOP", timeout=5)
                     control.check()
                 if item["done"].is_set():
-                    self.link.finish(item, timeout=0)
+                    link.finish(item, timeout=0)
                     control.check()
                     succeeded = True
                     return
                 if control.paused != paused:
-                    self.link.request("!PAUSE" if control.paused else "!RESUME", timeout=5)
+                    link.request("!PAUSE" if control.paused else "!RESUME", timeout=5)
                     paused = control.paused
                 if paused:
                     deadline = time.monotonic() + 90
                 if time.monotonic() > deadline:
                     self.review_required = True
-                    self.link.request("!STOP", timeout=5)
+                    link.request("!STOP", timeout=5)
                     raise TimeoutError("运动等待超时，已请求急停，设备结果待核对；未自动重发")
                 item["done"].wait(0.02)
         except Exception as error:
             failure = str(error)
             raise
         finally:
-            self.link.discard(item)
+            link.discard(item)
             self._finish_operation(operation, succeeded, failure)
 
     def operation(self, operation, payload):

@@ -8,12 +8,15 @@ import re
 import threading
 import time
 from uuid import uuid4
+from collections.abc import Callable
 
 import serial
 
+from .interfaces import SerialConnection
+
 
 class SerialLink:
-    def __init__(self, port, baudrate, folder, serial_factory=serial.Serial):
+    def __init__(self, port, baudrate, folder, serial_factory: Callable[..., SerialConnection] = serial.Serial):
         self.lock = threading.RLock()
         self.write_lock = threading.Lock()
         self.pending = {}
@@ -79,7 +82,7 @@ class SerialLink:
                 self.pending.pop(identifier, None)
             raise ConnectionError(f"串口发送失败：{exc}") from exc
 
-    def finish(self, item, timeout=8):
+    def finish(self, item, timeout: float = 8):
         try:
             if not item["done"].wait(timeout):
                 self.record("error", f"事务 {item['id']} 超时；结果待核对，未自动重发",
@@ -96,7 +99,7 @@ class SerialLink:
             with self.lock:
                 self.pending.pop(item["id"], None)
 
-    def request(self, command, timeout=8, *, source="operation"):
+    def request(self, command, timeout: float = 8, *, source="operation"):
         return self.finish(self.begin(command, source=source), timeout)
 
     def discard(self, item):

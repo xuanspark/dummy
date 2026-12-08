@@ -69,7 +69,13 @@ class EvidenceDriver(DriverNode):
         )
         response = super().device_operation(request, response)
         if response.success and request.operation == "connect":
+            from robot_link import SerialRobot
+
+            if not isinstance(self.robot, SerialRobot):
+                raise RuntimeError("串口连接成功事件对应的驱动类型不正确")
             link = self.robot.link
+            if link is None:
+                raise ConnectionError("串口连接成功事件缺少实际链路")
             original_begin = link.begin
 
             def traced_begin(command, *, source="operation"):

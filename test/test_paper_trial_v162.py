@@ -79,7 +79,9 @@ class Session:
 class ActionWaitTests(unittest.TestCase):
     def make_app(self, **options):
         clock = Clock()
-        app = console.TrialApp162.__new__(console.TrialApp162)
+        # 替身使用动态控件与会话，避免启动图形界面或打开串口。
+        from typing import Any
+        app: Any = console.TrialApp162.__new__(console.TrialApp162)
         app.session = Session(clock, **options)
         app.lock = threading.RLock()
         app.root = Root()
@@ -133,7 +135,7 @@ class ActionWaitTests(unittest.TestCase):
         self.assertEqual(app.session.commands, ["&0,0,90,0,0,0,5", "#STATUS"])
 
     def test_legacy_version_and_snapshot_contract_remain_unchanged(self):
-        self.assertEqual(paper_trial.VERSION, "1.6.1")
+        self.assertEqual(paper_trial.VERSION, "1.6.2")
         self.assertEqual(console.VERSION, "1.6.2")
 
     def test_failure_before_start_event_keeps_new_tool_version(self):

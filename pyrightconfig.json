@@ -1,3 +1,43 @@
 {
-    "typeCheckingMode": "basic"
+    "typeCheckingMode": "basic",
+    "executionEnvironments": [
+        {
+            "root": "host-pc/backend",
+            "extraPaths": ["host-pc/backend", "shared/device"]
+        },
+        {
+            "root": "teach-studio/backend",
+            "extraPaths": [
+                "teach-studio/backend",
+                "teach-studio/ros2_ws/src/robot_core",
+                "teach-studio/ros2_ws/src/robot_nodes",
+                "shared/device"
+            ]
+        },
+        {
+            "root": "desktop",
+            "extraPaths": [
+                ".",
+                "teach-studio/scripts",
+                "host-pc/backend",
+                "shared/device",
+                "teach-studio/ros2_ws/src/robot_core"
+            ]
+        },
+        {
+            "root": "recovered/src",
+            "extraPaths": ["recovered/src"]
+        },
+        {
+            "root": ".",
+            "extraPaths": [
+                ".",
+                "shared/device",
+                "test",
+                "teach-studio/scripts",
+                "teach-studio/ros2_ws/src/robot_core",
+                "teach-studio/ros2_ws/src/robot_nodes"
+            ]
+        }
+    ]
 }

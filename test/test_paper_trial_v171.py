@@ -32,6 +32,7 @@ class CaptureTests(unittest.TestCase):
             capture = J7Capture(source, folder, lambda: dict(trial_id=1234, active_command="!HD_C"))
             try:
                 capture.consume()
+                assert capture.last_advanced is not None
                 capture.consume()
                 self.assertEqual(capture.count, 2)
                 rows = [json.loads(line) for line in (folder / "j7_samples.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -49,10 +50,15 @@ class CaptureTests(unittest.TestCase):
             capture = J7Capture(source, folder)
             try:
                 capture.consume()
-                self.assertEqual(capture.snapshot()["stlink"]["latch"], 1)
-                self.assertEqual(capture.snapshot()["stlink"]["errors"], 18)
+                snapshot = capture.snapshot()
+                assert snapshot["stlink"] is not None
+                self.assertEqual(snapshot["stlink"]["latch"], 1)
+                self.assertEqual(snapshot["stlink"]["errors"], 18)
+                assert capture.last_advanced is not None
                 capture.last_advanced -= 10
-                self.assertIn("超过5秒", capture.snapshot()["stlink_error"])
+                stale = capture.snapshot()["stlink_error"]
+                assert stale is not None
+                self.assertIn("超过5秒", stale)
             finally:
                 capture.close()
 
@@ -64,6 +70,7 @@ class CaptureTests(unittest.TestCase):
             capture = J7Capture(source, folder)
             capture.start()
             capture.close()
+            assert capture.thread is not None
             self.assertFalse(capture.thread.is_alive())
             self.assertTrue(capture.output.closed)
             self.assertEqual(source.read_text(encoding="utf-8"), sample_line())
@@ -71,7 +78,9 @@ class CaptureTests(unittest.TestCase):
 
 class DiagnosticActionTests(unittest.TestCase):
     def make_app(self, kind, clock, **options):
-        app = kind.__new__(kind)
+        # 以无窗口、无串口的动态替身比较两个工具版本的日志和命令。
+        from typing import Any
+        app: Any = kind.__new__(kind)
         app.session = CounterSession(clock, **options)
         app.lock = threading.RLock()
         app.root = Root()

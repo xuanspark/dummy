@@ -13,6 +13,8 @@ import unittest
 SPEC = importlib.util.spec_from_file_location(
     "paper_serial_tunnel", Path(__file__).with_name("paper_serial_tunnel.py")
 )
+if SPEC is None or SPEC.loader is None:
+    raise ImportError("无法加载串口转接模块")
 TUNNEL = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(TUNNEL)
 

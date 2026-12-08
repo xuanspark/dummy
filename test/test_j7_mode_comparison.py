@@ -193,8 +193,7 @@ class ComparisonTests(unittest.TestCase):
             if len(calls) > 1:
                 raise RuntimeError("节点7安全锁存")
 
-        runner.snapshot = snapshot
-        with self.assertRaises(RuntimeError):
+        with patch.object(runner, "snapshot", side_effect=snapshot), self.assertRaises(RuntimeError):
             runner.action("&0,0,90,0,0,0,5")
         self.assertEqual(runner.session.sent, ["&0,0,90,0,0,0,5"])
 
@@ -204,19 +203,18 @@ class ComparisonTests(unittest.TestCase):
                 return dict(running_mode=0, request_mode=0, output_current_ma=700)
 
         runner = Comparison.__new__(Comparison)
-        runner.query = lambda cmd: status()
         runner.sampler, runner.expected_mode = FakeSampler(), 0
         runner.log = lambda *a, **k: None
-        with self.assertRaises(RuntimeError):
+        with patch.object(runner, "query", return_value=status()), self.assertRaises(RuntimeError):
             runner.snapshot()
 
     def test_abort_only_sends_stop_and_never_resume(self):
         runner = Comparison.__new__(Comparison)
         sent = []
-        runner.query = lambda cmd: sent.append(cmd)
         runner.log = lambda *a, **k: None
         runner.modified = True
-        runner.abort(RuntimeError("安全锁存"))
+        with patch.object(runner, "query", side_effect=sent.append):
+            runner.abort(RuntimeError("安全锁存"))
         self.assertEqual(sent, ["!STOP"])
 
 

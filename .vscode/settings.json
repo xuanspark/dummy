@@ -1,0 +1,16 @@
+{
+    "cmake.sourceDirectory": "${workspaceFolder}/dummy/dummy-ref-core-fw",
+    "cmake.buildDirectory": "${workspaceFolder}/build-editor/fwcore",
+    "cmake.generator": "Ninja",
+    "cmake.configureSettings": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true
+    },
+    "C_Cpp.default.compilerPath": "arm-none-eabi-gcc",
+    "C_Cpp.default.compileCommands": [
+        "${workspaceFolder}/build-editor/fwcore/compile_commands.json",
+        "${workspaceFolder}/build-editor/fw35/compile_commands.json",
+        "${workspaceFolder}/build-editor/fw42/compile_commands.json"
+    ],
+    "kiroAgent.configureMCP": "Disabled",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}
