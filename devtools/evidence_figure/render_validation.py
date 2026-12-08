@@ -121,7 +121,11 @@ def main():
                     "all_passed": True, "first_http": 202, "second_http": 422,
                     "same_task_id": True, "final_state": task["state"], "completed_points": task["progress"]["completed_points"]},
     }
-    (OUTPUT / "参数校验合图校验.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT / "参数校验合图校验.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     print(json.dumps({"output": str(target), "size": [WIDTH, HEIGHT], "source_unchanged": unchanged, "checks": manifest["checked"]}, ensure_ascii=False, indent=2))
 
 
