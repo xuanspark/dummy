@@ -1,0 +1,171 @@
+{
+  "sources": [
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl",
+      "sha256": "758edca522cab56ec4dcc12c0f351deece8be11105fb56046d1f2c38c0b38fc4"
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/live-freshness-checks.json",
+      "sha256": "fa03114e7d1265821166dc893b5c1b4dc6e2ed6bcb15462dfd743bef4322b4cd"
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/最终实机验收-211609/F07-websocket-live.json",
+      "sha256": "012f772bc9bcba9d2086bced7d7ad05ef1090792f873370eb006e48f94b6f4fd"
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/最终实机验收-211609/F07-checks.json",
+      "sha256": "260809d3be85e39b9c224fe40031af7f0019d68d8d801f917d710a3345b1bed3"
+    }
+  ],
+  "excerpts": [
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl",
+      "start": 21,
+      "end": 21,
+      "text": [
+        "{\"at\": \"2026-12-07T22:23:02.881552+08:00\", \"phase\": \"silence_manual_status\", \"method\": \"POST\", \"path\": \"/api/device/command\", \"request\": {\"command\": \"#STATUS\"}, \"status\": 422, \"response\": {\"detail\": \"设备应答超时，结果待核对；未自动重发\"}, \"elapsed_ms\": 8211.867799982429}"
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl",
+      "start": 23,
+      "end": 23,
+      "text": [
+        "{\"at\": \"2026-12-07T22:23:03.881394+08:00\", \"phase\": \"silence_stop\", \"method\": \"POST\", \"path\": \"/api/device/command\", \"request\": {\"command\": \"!STOP\", \"confirmed\": true}, \"status\": 422, \"response\": {\"detail\": \"设备应答超时，结果待核对；未自动重发\"}, \"elapsed_ms\": 8180.111000023317}"
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl",
+      "start": 29,
+      "end": 29,
+      "text": [
+        "{\"at\": \"2026-12-07T22:23:18.454201+08:00\", \"phase\": \"recovery_stop\", \"method\": \"POST\", \"path\": \"/api/device/command\", \"request\": {\"command\": \"!STOP\", \"confirmed\": true}, \"status\": 200, \"response\": {\"id\": 653334874, \"command\": \"!STOP\", \"lines\": [\"Stop OK STATE:EMERGENCY_STOP\"], \"elapsed_ms\": 29, \"message\": \"设备已确认指令完成\"}, \"elapsed_ms\": 100.42049997719005}"
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl",
+      "start": 48,
+      "end": 48,
+      "text": [
+        "{\"at\": \"2026-12-07T22:27:54.862011+08:00\", \"phase\": \"after_silence_manual_status\", \"method\": \"POST\", \"path\": \"/api/device/command\", \"request\": {\"command\": \"#STATUS\"}, \"status\": 422, \"response\": {\"detail\": \"设备应答超时，结果待核对；未自动重发\"}, \"elapsed_ms\": 7990.234499971848}"
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl",
+      "start": 50,
+      "end": 50,
+      "text": [
+        "{\"at\": \"2026-12-07T22:27:55.861721+08:00\", \"phase\": \"after_silence_stop\", \"method\": \"POST\", \"path\": \"/api/device/command\", \"request\": {\"command\": \"!STOP\", \"confirmed\": true}, \"status\": 422, \"response\": {\"detail\": \"设备应答超时，结果待核对；未自动重发\"}, \"elapsed_ms\": 7968.041599960998}"
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/http.jsonl",
+      "start": 57,
+      "end": 57,
+      "text": [
+        "{\"at\": \"2026-12-07T22:28:10.457333+08:00\", \"phase\": \"after_recovery_stop\", \"method\": \"POST\", \"path\": \"/api/device/command\", \"request\": {\"command\": \"!STOP\", \"confirmed\": true}, \"status\": 200, \"response\": {\"id\": 653639683, \"command\": \"!STOP\", \"lines\": [\"Stop OK STATE:EMERGENCY_STOP\"], \"elapsed_ms\": 15, \"message\": \"设备已确认指令完成\"}, \"elapsed_ms\": 107.36990004079416}"
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/live-freshness-checks.json",
+      "start": 3,
+      "end": 8,
+      "text": [
+        "  \"cache_samples\": 14,",
+        "  \"all_http_ok\": true,",
+        "  \"last_silent_device_age_ms\": 13157,",
+        "  \"last_silent_ros_age_ms\": 38,",
+        "  \"after_4s_all_disconnected\": true,",
+        "  \"manual_and_stop_timed_out\": true,"
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/通信异常耗时复测-2225/live-freshness-checks.json",
+      "start": 105,
+      "end": 120,
+      "text": [
+        "    \"status_age_ms\": 147,",
+        "    \"hand_reference\": false,",
+        "    \"requires_review\": true,",
+        "    \"operation\": {",
+        "      \"command\": \"!STOP\",",
+        "      \"request_id\": null,",
+        "      \"state\": \"succeeded\",",
+        "      \"started_at\": \"2026-12-07T22:28:08.386595+08:00\",",
+        "      \"elapsed_s\": 0.08,",
+        "      \"error\": null,",
+        "      \"ended_at\": \"2026-12-07T22:28:08.467343+08:00\"",
+        "    },",
+        "    \"log_session_id\": \"1cf86f1b5d904626a806524363906667\",",
+        "    \"runtime\": \"ros2\",",
+        "    \"active_task_id\": null,",
+        "    \"ros_status_age_ms\": 39"
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/最终实机验收-211609/F07-websocket-live.json",
+      "start": 12,
+      "end": 35,
+      "text": [
+        "      \"at\": \"2026-12-07T13:50:03.975Z\",",
+        "      \"event\": \"close\",",
+        "      \"code\": 1000",
+        "    },",
+        "    {",
+        "      \"at\": \"2026-12-07T13:50:04.985Z\",",
+        "      \"event\": \"blocked_reconnect\"",
+        "    },",
+        "    {",
+        "      \"at\": \"2026-12-07T13:50:06.991Z\",",
+        "      \"event\": \"blocked_reconnect\"",
+        "    },",
+        "    {",
+        "      \"at\": \"2026-12-07T13:50:10.994Z\",",
+        "      \"event\": \"blocked_reconnect\"",
+        "    },",
+        "    {",
+        "      \"at\": \"2026-12-07T13:50:19.002Z\",",
+        "      \"event\": \"blocked_reconnect\"",
+        "    },",
+        "    {",
+        "      \"at\": \"2026-12-07T13:50:34.016Z\",",
+        "      \"event\": \"open\",",
+        "      \"url\": \"ws://192.168.2.5:8018/ws/status\""
+      ]
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/最终实机验收-211609/F07-checks.json",
+      "start": 2,
+      "end": 5,
+      "text": [
+        "  \"http_fallback_count\": 27,",
+        "  \"all_http_200\": true,",
+        "  \"ws_recovered\": true,",
+        "  \"same_serial_session\": true,"
+      ]
+    }
+  ],
+  "source_unchanged": true,
+  "excerpt_only": true,
+  "elapsed_ms_decimals": 3,
+  "recommended_width_cm": 16,
+  "png_dpi": 508,
+  "outputs": [
+    {
+      "file": "通信断流前后正文精简图.png",
+      "sha256": "06a7b571d37b0c5dc05c8c5769e9f2077450b256fca8ae39f495225918d901d0"
+    },
+    {
+      "file": "通信断流前后正文精简图.svg",
+      "sha256": "2377db3e93436ecde4b9638cfbbdeea8ad922188b2ffb8d49af321bc6a2d4690"
+    },
+    {
+      "file": "状态年龄与连接恢复正文精简图.png",
+      "sha256": "334cacc5a53e9d1666c53d6f4e8375de80a78e6b98edb1f0fc6c8d042e8bce46"
+    },
+    {
+      "file": "状态年龄与连接恢复正文精简图.svg",
+      "sha256": "396496de2298ace5e9337153ebdcbeef01c531a0ee2fbcf6c287b5024cc7338e"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="126.0mm" viewBox="0 0 1600 1260">
+<rect width="100%" height="100%" fill="white"/>
+<text x="38" y="59.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" fill="#172331">状态年龄与WebSocket恢复核验</text>
+<text x="38" y="108.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#4b5968">两组独立记录｜状态年龄：22:28前后（+08:00）；WebSocket：13:50前后（UTC）</text>
+<rect x="32" y="137" width="1536" height="51" fill="#eaf0f5"/>
+<text x="48" y="175.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#174c80">（a）状态年龄核验 · live-freshness-checks.json 第3—8、105—120行</text>
+<text x="48" y="237.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">缓存采样 14 次；all_http_ok=true；manual_and_stop_timed_out=true。</text>
+<text x="48" y="282.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">断流末次：设备年龄 13157 ms，ROS消息年龄 38 ms；after_4s_all_disconnected=true。</text>
+<text x="48" y="327.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">最终快照：status_age_ms=147；ros_status_age_ms=39；requires_review=true。</text>
+<text x="48" y="372.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">操作：!STOP；state=succeeded；request_id=null；elapsed_s=0.08；error=null。</text>
+<text x="48" y="417.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">操作时间（+08:00）：22:28:08.386595 → 22:28:08.467343。</text>
+<text x="48" y="462.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">hand_reference=false；runtime=ros2；active_task_id=null。</text>
+<text x="48" y="507.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">log_session_id：1cf86f1b5d904626a806524363906667</text>
+<text x="48" y="566.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#174c80">设备年龄与ROS消息年龄分开判断；HTTP查询成功不代表设备数据新鲜。</text>
+<rect x="32" y="604" width="1536" height="51" fill="#eaf0f5"/>
+<text x="48" y="644.8" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" fill="#216448">（b）WebSocket关闭、重连与HTTP备用查询</text>
+<text x="48" y="704.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">时间（2026-12-07，UTC）</text>
+<text x="650" y="704.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">事件／结果</text>
+<text x="48" y="750.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">13:50:03.975Z</text>
+<text x="650" y="750.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">close（code=1000）</text>
+<text x="48" y="793.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">13:50:04.985Z</text>
+<text x="650" y="793.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">blocked_reconnect</text>
+<text x="48" y="836.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">13:50:06.991Z</text>
+<text x="650" y="836.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">blocked_reconnect</text>
+<text x="48" y="879.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">13:50:10.994Z</text>
+<text x="650" y="879.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">blocked_reconnect</text>
+<text x="48" y="922.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">13:50:19.002Z</text>
+<text x="650" y="922.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">blocked_reconnect</text>
+<text x="48" y="965.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">13:50:34.016Z</text>
+<text x="650" y="965.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#216448">open</text>
+<text x="48" y="1021.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">恢复地址：ws://192.168.2.5:8018/ws/status</text>
+<text x="48" y="1067.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">备用查询：27次；all_http_200=true；ws_recovered=true；same_serial_session=true。</text>
+<text x="48" y="1116.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#4b5968">来源：F07-websocket-live.json 第12—35行；F07-checks.json 第2—5行。</text>
+<text x="48" y="1159.64" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="400" fill="#4b5968">WebSocket两份原件位于“最终实机验收-211609”；状态年龄原件位于“通信异常耗时复测-2225”。</text>
+<text x="48" y="1210.52" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="400" fill="#4b5968">操作快照与HTTP恢复请求的时间、编号口径分别保留，不视为同一事务；本次未重跑测试。</text>
+</svg>

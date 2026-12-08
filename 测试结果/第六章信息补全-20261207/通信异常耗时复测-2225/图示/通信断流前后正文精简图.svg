@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="91.0mm" viewBox="0 0 1600 910">
+<rect width="100%" height="100%" fill="white"/>
+<text x="38" y="59.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" fill="#172331">通信断流与恢复：修复前后实测</text>
+<text x="38" y="109.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#4b5968">2026-12-07｜关键字段摘录；POST /api/device/command；耗时保留三位小数</text>
+<text x="38" y="175.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="700" fill="#174c80">（a）修复前断流与恢复</text>
+<rect x="32" y="191" width="1536" height="45" fill="#eaf0f5"/>
+<text x="48" y="222.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">记录时间（+08:00）</text>
+<text x="385" y="222.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">阶段／命令</text>
+<text x="635" y="222.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">HTTP</text>
+<text x="820" y="222.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">客户端耗时/ms</text>
+<text x="1200" y="222.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">结果</text>
+<text x="48" y="271.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">22:23:02.881552</text>
+<text x="385" y="271.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">断流 #STATUS</text>
+<text x="635" y="271.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">422</text>
+<text x="820" y="271.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">8211.868</text>
+<text x="1200" y="271.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">应答超时</text>
+<text x="48" y="319.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">22:23:03.881394</text>
+<text x="385" y="319.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">断流 !STOP</text>
+<text x="635" y="319.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">422</text>
+<text x="820" y="319.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">8180.111</text>
+<text x="1200" y="319.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">应答超时</text>
+<text x="48" y="367.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#174c80">22:23:18.454201</text>
+<text x="385" y="367.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#174c80">恢复 !STOP</text>
+<text x="635" y="367.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#174c80">200</text>
+<text x="820" y="367.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#174c80">100.420</text>
+<text x="1200" y="367.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#174c80">确认完成</text>
+<text x="48" y="416.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#174c80">恢复事务 653334874；应答：Stop OK STATE:EMERGENCY_STOP</text>
+<text x="48" y="460.52" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="400" fill="#4b5968">来源：http.jsonl 第21、23、29行；响应内 elapsed_ms=29，与客户端耗时分别记录。</text>
+<text x="38" y="510.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="40" font-weight="700" fill="#216448">（b）修复后断流与恢复</text>
+<rect x="32" y="526" width="1536" height="45" fill="#eaf0f5"/>
+<text x="48" y="557.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">记录时间（+08:00）</text>
+<text x="385" y="557.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">阶段／命令</text>
+<text x="635" y="557.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">HTTP</text>
+<text x="820" y="557.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">客户端耗时/ms</text>
+<text x="1200" y="557.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">结果</text>
+<text x="48" y="606.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">22:27:54.862011</text>
+<text x="385" y="606.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">断流 #STATUS</text>
+<text x="635" y="606.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">422</text>
+<text x="820" y="606.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">7990.234</text>
+<text x="1200" y="606.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">应答超时</text>
+<text x="48" y="654.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">22:27:55.861721</text>
+<text x="385" y="654.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">断流 !STOP</text>
+<text x="635" y="654.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">422</text>
+<text x="820" y="654.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">7968.042</text>
+<text x="1200" y="654.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#172331">应答超时</text>
+<text x="48" y="702.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#216448">22:28:10.457333</text>
+<text x="385" y="702.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#216448">恢复 !STOP</text>
+<text x="635" y="702.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#216448">200</text>
+<text x="820" y="702.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#216448">107.370</text>
+<text x="1200" y="702.28" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="400" fill="#216448">确认完成</text>
+<text x="48" y="751.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#216448">恢复事务 653639683；应答：Stop OK STATE:EMERGENCY_STOP</text>
+<text x="48" y="795.52" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="400" fill="#4b5968">来源：http.jsonl 第48、50、57行；响应内 elapsed_ms=15，与客户端耗时分别记录。</text>
+<text x="38" y="849.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#172331">两版超时均提示：“设备应答超时，结果待核对；未自动重发”。</text>
+<text x="38" y="893.52" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="400" fill="#4b5968">每版仅一轮记录；单次耗时差异不代表性能提升，HTTP耗时不等于物理停止时间。</text>
+</svg>
