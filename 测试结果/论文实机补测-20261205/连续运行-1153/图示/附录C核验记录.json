@@ -1,0 +1,129 @@
+{
+  "sources": [
+    {
+      "file": "测试结果/论文实机补测-20261205/连续运行-1153/cases.jsonl",
+      "sha256": "73fc680f41a49a523086a66797a9b16b095653d604ef7ea0dc7a852091e43d86",
+      "lines": 2277
+    },
+    {
+      "file": "测试结果/论文实机补测-20261205/连续运行-1153/transactions.jsonl",
+      "sha256": "fd253784cf61c12787c4de886baeaab2bba0f2375216afc9b50a5ed330777616",
+      "lines": 8529
+    },
+    {
+      "file": "测试结果/论文实机补测-20261205/连续运行-1153/connection_01/serial.jsonl",
+      "sha256": "190fe67d4d45bc39681f1085f7a73b3bdb6a4d724390844536c87f03ea56de9e",
+      "lines": 61405
+    },
+    {
+      "file": "测试结果/论文实机补测-20261205/连续运行正式数据/连续运行统计.json",
+      "sha256": "b1195fe5779652c6c07053671aea6958627c2b269d100c4b47153cc709ad5bd9",
+      "lines": 74
+    }
+  ],
+  "source_unchanged": true,
+  "screening_hits": {
+    "事务失败": {
+      "cases": [],
+      "transactions": [],
+      "serial": []
+    },
+    "应答超时": {
+      "cases": [],
+      "transactions": [],
+      "serial": []
+    },
+    "连接异常": {
+      "cases": [],
+      "transactions": [],
+      "serial": []
+    },
+    "设备状态异常": {
+      "cases": [],
+      "transactions": [],
+      "serial": []
+    },
+    "执行中止": {
+      "cases": [],
+      "transactions": [],
+      "serial": []
+    }
+  },
+  "screening_rules": [
+    {
+      "category": "事务失败",
+      "rule": "transactions中success=false，或error非空。",
+      "note": "按事务记录计数；success缺失另作完整性核验。"
+    },
+    {
+      "category": "应答超时",
+      "rule": "案例/事务error或事件名含超时、timeout、timed out；串口超时事件，或TIMEOUT计数>0。",
+      "note": "timeout_s为配置，不计事件；TIMEOUT:0不命中。"
+    },
+    {
+      "category": "连接异常",
+      "rule": "error、事件名、串口方向或文本含连接失败/异常、串口断开/中断/关闭、收发读写异常或对应英文异常。",
+      "note": "首次正常连接不计异常；检查全部串口行。"
+    },
+    {
+      "category": "设备状态异常",
+      "rule": "案例actual中state非NORMAL、fault非none、节点离线、活动未清/队列非0；passed=false或误差>0.5°；RX中非NORMAL、非none、NL、stalled=1、Error应答，或ERROR/CAN_DROP/ADD_FAIL>0。",
+      "note": "案例actual为逐点/收尾核验快照；RX的活动/队列不直接判异常。LAST_ERR单独说明。"
+    },
+    {
+      "category": "执行中止",
+      "rule": "案例/事务错误或事件名含abort、cancel、中止、已取消、取消执行、replaced；串口同类事件，或ABORT>0。",
+      "note": "ABORT:0不命中；未将正常C04_completed/session_complete计为中止。"
+    }
+  ],
+  "counts": {
+    "cases": 2277,
+    "transactions": 8529,
+    "serial": 61405,
+    "cycles": 568,
+    "movements": 1704
+  },
+  "last_error_observation": {
+    "value": 67,
+    "samples": 3411,
+    "changes": 0
+  },
+  "figure_source_lines": [
+    1,
+    2,
+    2274,
+    2275,
+    2276,
+    2277
+  ],
+  "table3_source_lines": [
+    5,
+    15
+  ],
+  "figure_size_cm": [
+    16,
+    11.2
+  ],
+  "outputs": [
+    {
+      "file": "图C-1空载J1连续运行记录.png",
+      "sha256": "fc08d1d6c67acde8f721d52cfa61b93a189669236f89d0c83706527712c170ef"
+    },
+    {
+      "file": "图C-1空载J1连续运行记录.svg",
+      "sha256": "2bdb5a7128b2c06902bf3b083c96eaba1742437960a6833c646d329fc5f79e5a"
+    },
+    {
+      "file": "附录C连续运行数据表.xlsx",
+      "sha256": "8110c36010fc07300b4e67ea857aec5fd10244a356ba23198cb6353c3f91824d"
+    },
+    {
+      "file": "附录C配套电子附件/连续运行完整事务记录.jsonl",
+      "sha256": "fd253784cf61c12787c4de886baeaab2bba0f2375216afc9b50a5ed330777616"
+    },
+    {
+      "file": "附录C连续运行图表.md",
+      "sha256": "e4a3f7c34303d22559ca6fcc4b3697586c0cb1c294c033deab37f35a11fd6a4c"
+    }
+  ]
+}
