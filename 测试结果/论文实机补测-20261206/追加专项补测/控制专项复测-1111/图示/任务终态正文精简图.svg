@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="100.0mm" viewBox="0 0 1600 1000">
+<rect width="100%" height="100%" fill="white"/>
+<text x="38" y="59.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="700" fill="#172331">任务终态、后续请求与软件恢复核验</text>
+<text x="38" y="108.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#4b5968">关键事实摘录｜2026-12-06续测记录与软件用例分别列示</text>
+<rect x="32" y="135" width="1536" height="52" fill="#eaf0f5"/>
+<text x="48" y="175.8" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" fill="#174c80">（a）实测续测记录：原任务失败后，新请求独立完成</text>
+<text x="48" y="238.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#172331">11:29:04</text>
+<text x="270" y="238.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="400" fill="#172331">受控网络中断；STOP应答为 EMERGENCY_STOP。</text>
+<text x="48" y="285.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#172331">原任务</text>
+<text x="270" y="285.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="400" fill="#172331">986b47c93ea04a2dbba85d48bcc20b12：失败，完成点数0。</text>
+<text x="48" y="344.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#172331">11:29:41</text>
+<text x="270" y="344.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="400" fill="#172331">串口读回急停；受控RESUME后设备事务完成，再回HOME。</text>
+<text x="48" y="403.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#172331">11:33:29</text>
+<text x="270" y="403.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="400" fill="#172331">重连后设备正常；原失败任务仍为 failed，未自动重放。</text>
+<text x="48" y="450.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#172331">新任务</text>
+<text x="270" y="450.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="400" fill="#172331">4485222f59fd482bae3a2db0bbff0b96</text>
+<text x="48" y="497.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#172331">11:33:53</text>
+<text x="270" y="497.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="400" fill="#172331">新任务成功完成两点；11:34:07完成REST失能。</text>
+<text x="48" y="552.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#4b5968">来源：本轮续测说明.md 第31—35行；保留两次脚本异常，不表述为全程无异常。</text>
+<rect x="32" y="590" width="1536" height="52" fill="#eaf0f5"/>
+<text x="48" y="630.8" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" fill="#216448">（b）软件用例：任务终态、重启与迟到状态更新保护</text>
+<text x="48" y="696.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#172331">ROS控制：pause → paused；resume → dwelling；stop/cancel → stopped/canceled。</text>
+<text x="48" y="746.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="400" fill="#172331">重启恢复：未完成任务 → interrupted；已完成任务保持 succeeded。</text>
+<text x="48" y="794.16" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="400" fill="#172331">后续写入 running，任务仍为 interrupted（Store层状态更新保护）。</text>
+<text x="48" y="852.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#4b5968">来源：test_ros_gateway.py 第58—75行；test_store.py 第45—54行。</text>
+<text x="48" y="900.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#4b5968">均位于 teach-studio/backend/tests/；本次未重新运行测试。</text>
+<text x="48" y="959.4" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="400" fill="#4b5968">设备恢复与任务终态分别判断；软件用例不替代ROS／串口迟到报文实机验证。</text>
+</svg>
