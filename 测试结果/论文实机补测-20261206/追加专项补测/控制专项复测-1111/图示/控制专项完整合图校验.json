@@ -1,0 +1,165 @@
+{
+  "source_commit": "1ccb399c5ecf336dc655eaedfc786fab3abfeb90",
+  "sources": [
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "sha256": "cba1dc3799b326dde08db73e5e808b0d27a9a834b00f13ba93c786f305c88813"
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/本轮续测说明.md",
+      "sha256": "706ef854f9d71f319410c21195e56b7c71782ca93fe1d7355a9d9c1d02c5d4bd"
+    },
+    {
+      "file": "teach-studio/backend/tests/test_ros_gateway.py",
+      "sha256": "db499e8e85bf693ee1ab8d908b1216a5c39ab556191c297ff54dd83d8e3906b8"
+    },
+    {
+      "file": "teach-studio/backend/tests/test_store.py",
+      "sha256": "942373df1e6164eda67f717f555c28d2904d835e972ab7b499c1ea45763d4dd0"
+    }
+  ],
+  "selections": [
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 3,
+      "end": 8
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 10,
+      "end": 15
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 17,
+      "end": 22
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 24,
+      "end": 29
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 9,
+      "end": 9
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 16,
+      "end": 16
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 23,
+      "end": 23
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 30,
+      "end": 30
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/控制专项复测-1111/cases.jsonl",
+      "start": 31,
+      "end": 31
+    },
+    {
+      "file": "测试结果/论文实机补测-20261206/追加专项补测/本轮续测说明.md",
+      "start": 31,
+      "end": 35
+    },
+    {
+      "file": "teach-studio/backend/tests/test_ros_gateway.py",
+      "start": 58,
+      "end": 75
+    },
+    {
+      "file": "teach-studio/backend/tests/test_store.py",
+      "start": 45,
+      "end": 54
+    }
+  ],
+  "source_unchanged": true,
+  "cases_lines": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "checks": [
+    {
+      "case": "运动中暂停与恢复",
+      "at": "2026-12-06T11:10:50.288365+08:00",
+      "event": "case_passed",
+      "current_request": 96526644,
+      "queued_request": 96526645
+    },
+    {
+      "case": "运动中软件急停与恢复",
+      "at": "2026-12-06T11:11:02.293959+08:00",
+      "event": "case_passed",
+      "current_request": 96526656,
+      "queued_request": 96526657
+    },
+    {
+      "case": "HOME中暂停与恢复",
+      "at": "2026-12-06T11:11:05.859689+08:00",
+      "event": "case_passed",
+      "current_request": 96526670,
+      "queued_request": 96526671
+    },
+    {
+      "case": "HOME中软件急停与恢复",
+      "at": "2026-12-06T11:11:09.988924+08:00",
+      "event": "case_passed",
+      "current_request": 96526683,
+      "queued_request": 96526684
+    }
+  ],
+  "suite_cases": 4,
+  "size": [
+    3600,
+    5852
+  ],
+  "dpi": 300,
+  "outputs": [
+    {
+      "file": "控制专项与任务终态完整合图.png",
+      "sha256": "b0d4fb5f9c5f460ad26d238d8beb77073f02744b522c3c145a290e886bcc2cd1"
+    },
+    {
+      "file": "控制专项四项实测图.png",
+      "sha256": "4540eb2e91af408d31408a5fe4da1894d4c25e5a79924c9a92c93780ca0bc071"
+    },
+    {
+      "file": "任务终态与后续请求核验图.png",
+      "sha256": "e1dc65047ede3ede49b5ca99fd110e85662d69e337470b776964f478f2bd1970"
+    }
+  ]
+}
