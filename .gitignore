@@ -134,23 +134,16 @@ host-pc/data/ui-*.db
 !teach-studio/ros2_ws/src/robot_tests/test/
 !teach-studio/ros2_ws/src/robot_tests/test/test_communication.py
 
-# 仅提交用户指定的十五页视觉方案，其他本地测试文件仍然排除。
+# 提交当前HTML预览、共用模板及同步资源，其他本地测试文件仍然排除。
 !/test/
 /test/*
 !/test/cs/
-/test/cs/验收截图/
 
 # 恢复资料移至 recovered 根目录后，继续保留原始字节码与反汇编为本地资料。
 /recovered/bytecode/
 /recovered/evidence/*.dis.txt
 
-# 本地页面布局预览与临时实验整理文件，保留在本机，不提交远端。
-/test/cs/Integrated/_preview.html
-/test/cs/Integrated/light-preview.html
-/test/cs/Integrated/query-group-preview*.html
-/test/cs/Integrated/set-limit-preview*.html
-/test/cs/Integrated/status-style-options.html
-/test/cs/Integrated/server.py
+# 临时实验整理文件保留在本机，不提交远端。
 /temp_extract_formal.py
 /temp_formal_evidence/
 /trial_inventory.json

@@ -2,7 +2,7 @@
 
 版本：0.7.1。论文范围：ROS 2 通信与调度。
 
-本目录为 ROS 2 版；`../host-pc/` 为普通版。独立 HTML 原型位于 `../test/cs/Integrated/`，由用户继续修改，不在本轮 ROS 2 开发中调整。
+本目录为 ROS 2 版；`../host-pc/` 为普通版。当前离线HTML入口为 `../test/cs/index.html`，两版前端共用 `../test/cs/pages/` 中的HTML模板与页级样式。开发服务和构建会自动同步离线资源，手动同步使用 `npm.cmd run html:sync`。
 
 ## 当前实现与边界
 

@@ -1,10 +1,12 @@
 {
   "name": "host-pc",
-  "version": "1.7.3",
+  "version": "1.8.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "html:sync": "node ../../devtools/html_preview/build.mjs",
+    "html:check": "node ../../devtools/html_preview/build.mjs --check",
     "desktop:dev": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start.ps1 -Edition local",
     "desktop:tauri": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start-tauri.ps1 -Edition local",
     "build": "vite build",
