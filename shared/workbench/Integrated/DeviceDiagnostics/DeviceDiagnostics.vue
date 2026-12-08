@@ -23,10 +23,6 @@
           <i></i>J{{ node.id }}<small>{{ node.label }}</small>
         </span>
       </div>
-      <span class="feedback-age" :title="`状态反馈年龄：${age}`">{{ age }}</span>
-      <button class="diagnostic-export" :disabled="!bench.state.faultSnapshot" @click="bench.exportFault">
-        导出故障快照
-      </button>
     </div>
     <div v-if="fault && fault.key !== 'stale'" class="diagnostic-alarm" role="alert">
       <Icon name="close" />

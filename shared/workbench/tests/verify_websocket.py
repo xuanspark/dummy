@@ -92,8 +92,8 @@ def verify_edition(browser, edition, port, folder):
             context.new_cdp_session(page).send("Network.setCacheDisabled", {"cacheDisabled": True})
             page.goto(url, wait_until="networkidle")
             page.wait_for_selector('[data-status-channel="live"]')
-            if page.locator('[data-status-channel="live"]').inner_text() != "WebSocket已连接":
-                raise AssertionError("页面未显示WebSocket通道")
+            if "WebSocket已连接" in page.locator('.system-strip').inner_text():
+                raise AssertionError("页面仍显示已移除的WebSocket通道文字")
             before = requests.count(url + "/api/status")
             page.wait_for_timeout(2200)
             if requests.count(url + "/api/status") != before:

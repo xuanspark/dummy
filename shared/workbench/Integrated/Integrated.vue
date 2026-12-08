@@ -2,10 +2,9 @@
 
 <template>
   <div class="integrated-host">
-    <div class="integrated-shell" :data-page="page">
+    <div class="integrated-shell" :data-page="page" :data-status-channel="state.statusChannel">
       <div class="system-strip">
         <span><Icon name="grid" />{{ current.name }}</span>
-        <span :data-status-channel="state.statusChannel">{{ bench.statusChannelLabel.value }}</span>
         <span>{{ edition === 'ros2' ? 'ROS 2 版' : '普通版' }} · v{{ version }}</span>
       </div>
       <header class="app-header">

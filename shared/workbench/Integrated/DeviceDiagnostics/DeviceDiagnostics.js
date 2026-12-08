@@ -10,7 +10,6 @@ export default defineComponent({
     const fault = computed(() => activeFault(status.value))
     const nodes = computed(() => nodeStates(status.value))
     const operation = computed(() => status.value.operation)
-    const age = computed(() => Number.isFinite(status.value.status_age_ms) ? `${status.value.status_age_ms} ms` : '等待反馈')
-    return { status, fault, nodes, operation, age }
+    return { status, fault, nodes, operation }
   },
 })
