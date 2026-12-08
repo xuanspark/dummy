@@ -1,0 +1,100 @@
+{
+  "source_commit": "e4d1b9cb71fb6572817288dee256a12082805554",
+  "sources": [
+    {
+      "file": "测试结果/第六章信息补全-20261207/最终实机验收-211609/F05-replay-page.txt",
+      "sha256": "75a829241bcdd0fbed95ea8c3febe173287a8acaf8dabcbf606ad17fe7b1be6d"
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/最终实机验收-211609/final-review.json",
+      "sha256": "76fa5ffcf0cba65eb1105d5bcba582fce69d1c7475661da2bd7d1453a8c9695f"
+    },
+    {
+      "file": "测试结果/第六章信息补全-20261207/最终实机验收-211609/F04-saved-program.txt",
+      "sha256": "556d3cfc93c78823639de1a1a67dda0ca44fb2ce87b30b1081371deaeebdd9f4"
+    },
+    {
+      "file": "teach-studio/docs/测试结果.md",
+      "sha256": "3afef9be33c4a05013a59d7850647bdc014764e5f561a2022e9f0cb358392a6c"
+    },
+    {
+      "file": "测试结果/上位机软件回归-20261207/提示栏回归结果.json",
+      "sha256": "3400f64d524b00b3e3047b06b81e0d707f7400387afda1f04d2dd2b9d9fda5e2"
+    }
+  ],
+  "source_unchanged": true,
+  "size": [
+    3200,
+    3280
+  ],
+  "dpi": 300,
+  "image_sha256": "0d18ce43607a309e500a05f103c3b166f36fea67e4f0ac1acaf0ecef4e88ede9",
+  "selections": {
+    "replay_line": 3,
+    "replay_paths": [
+      "time",
+      "tasks[0]",
+      "status.simulation",
+      "status.connected",
+      "status.enabled",
+      "status.homed",
+      "status.active",
+      "status.fault",
+      "status.queue",
+      "status.state",
+      "status.runtime",
+      "status.active_task_id",
+      "status.port_open",
+      "status.requires_review",
+      "text"
+    ],
+    "review_lines": [
+      5,
+      8
+    ],
+    "review_time_line": 2,
+    "saved_line": 3,
+    "saved_selected": {
+      "time": "2026-12-07T13:58:01.886Z",
+      "program": {
+        "id": 1,
+        "name": "示教程序 01",
+        "revision": 2,
+        "points": [
+          {
+            "joints_deg": [
+              0,
+              0,
+              90.01,
+              18.3,
+              0,
+              0
+            ],
+            "hand_action": "percent",
+            "hand_percent": 99.13052425785872,
+            "speed": 5,
+            "dwell_ms": 0
+          }
+        ]
+      }
+    },
+    "history_lines": [
+      56,
+      62
+    ],
+    "regression_summary": [
+      {
+        "edition": "local",
+        "passed": 25,
+        "total": 25,
+        "failed": []
+      },
+      {
+        "edition": "ros2",
+        "passed": 25,
+        "total": 25,
+        "failed": []
+      }
+    ]
+  }
+}
