@@ -3,5 +3,5 @@ import Workbench from '../../shared/workbench/Integrated/Integrated.vue'
 </script>
 
 <template>
-  <Workbench edition="local" version="1.7.2" />
+  <Workbench edition="local" version="1.7.3" />
 </template>

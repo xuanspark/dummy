@@ -10,7 +10,6 @@
       <header class="app-header">
         <a class="brand" href="#settings" @click.prevent="page = 'settings'"><span class="brand-mark"><Icon name="motion" /></span><b>T3</b><span>机械臂控制台</span></a>
         <nav aria-label="工作台页面"><button v-for="item in pages" :key="item.key" :class="{ active: page === item.key }" :aria-current="page === item.key ? 'page' : undefined" @click="page = item.key"><Icon :name="item.icon" />{{ item.name }}</button></nav>
-        <span class="edition-chip">{{ state.status.simulation ? '软件模拟' : state.status.connected ? '设备实机' : '等待连接' }}</span>
       </header>
 
       <section class="connection-bar" aria-label="连接与快捷控制">
