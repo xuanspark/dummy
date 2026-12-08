@@ -67,18 +67,21 @@ def summarize(values):
     }
 
 
-def verify():
+def verify() -> dict[str, object]:
     baseline = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
     ).strip()
-    result = {"source_commit": baseline, "kind": "既有证据只读复核，非新增实机测试"}
+    result: dict[str, object] = {"source_commit": baseline, "kind": "既有证据只读复核，非新增实机测试"}
     versions = {}
     for edition, folder in (("local", "host-pc"), ("ros2", "teach-studio")):
         frontend = read_json(f"{folder}/frontend/package.json")["version"]
         backend = source(f"{folder}/backend/app/main.py").read_text(encoding="utf-8")
+        backend_version = re.search(r'version="([^"]+)"', backend)
+        if backend_version is None:
+            raise ValueError(f"未能从 {folder}/backend/app/main.py 读取后端版本号")
         versions[edition] = {
             "frontend": frontend,
-            "backend": re.search(r'version="([^"]+)"', backend).group(1),
+            "backend": backend_version.group(1),
         }
     versions["robot_nodes"] = ET.parse(source(
         "teach-studio/ros2_ws/src/robot_nodes/package.xml"
@@ -151,8 +154,9 @@ def verify():
         "sample_standard_deviation_um": statistics.stdev(values),
         "scope": "现场操作者人工读屏后提供；两批分别保留，非仪器自动导出",
     }
-    result["grasping"] = read_json(P04 / "三十轮抓取实测/统计摘要.json")
-    result["grasping"]["batch_completion_fraction"] = 30 / 31
+    grasping = read_json(P04 / "三十轮抓取实测/统计摘要.json")
+    grasping["batch_completion_fraction"] = 30 / 31
+    result["grasping"] = grasping
 
     controls = list(read_lines(EXTRA / "控制专项复测-1111/cases.jsonl"))
     passed = [row["case"] for row in controls if row["event"] == "case_passed"]
@@ -176,7 +180,10 @@ def verify():
     assert [row["state"] for row in tasks] == ["succeeded", "failed", "succeeded"]
     action_events = []
     with tarfile.open(source(ROS / "evidence-final.tar.gz"), "r:gz") as archive:
-        with archive.extractfile("evidence/ros/ros_events.jsonl") as stream:
+        event_stream = archive.extractfile("evidence/ros/ros_events.jsonl")
+        if event_stream is None:
+            raise ValueError("压缩包中的 ROS 事件记录不是可读取的文件")
+        with event_stream as stream:
             for line in stream:
                 row = json.loads(line)
                 if row.get("event") in {"program_action_start", "program_action_result", "driver_action_start", "driver_action_result"}:
