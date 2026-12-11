@@ -798,6 +798,9 @@ input[type="checkbox"] { accent-color: #2b73bd;
   margin: 0 8px;
   overflow: auto;
 }
+.test-board-shell {
+  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr) minmax(132px, 24%);
+}
 .test-board-content {
   display: flex;
   flex-direction: column;
@@ -823,6 +826,10 @@ input[type="checkbox"] { accent-color: #2b73bd;
 .test-board-pane > * .basic-layout,
 .test-board-pane > * .motion-layout {
   min-width: 780px;
+}
+.test-board-terminal {
+  min-height: 132px;
+  margin: 0 8px 7px;
 }
 @media (max-width: 980px) {
 #app,
