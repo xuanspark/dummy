@@ -54,7 +54,18 @@ input[type="checkbox"] { accent-color: #2b73bd; }
 .app-header nav button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 102px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #6c85a0; font-size: 11px; }
 .app-header nav button.active { color: #266eb4; background: #eaf4ff; border-bottom-color: #327fc6; font-weight: 600; }
 .edition-chip { margin-left: auto; display: flex; align-items: center; font-size: 9px; color: #869bb0; padding-left: 12px; white-space: nowrap; }
-.connection-bar { display: grid; grid-template-columns: minmax(135px, 1.35fr) minmax(125px, 1.45fr) minmax(72px, .8fr) repeat(3, minmax(49px, .62fr)) minmax(68px, .8fr) minmax(72px, .85fr); align-items: center; gap: 6px; padding: 3px 12px; margin: 0 8px; background: #fff; border-radius: 8px 8px 0 0; }
+.connection-bar {
+  display: grid;
+  grid-template-columns: minmax(135px, 1.35fr) minmax(120px, 148px)
+    minmax(72px, .8fr) repeat(3, minmax(49px, .62fr))
+    minmax(68px, .8fr) minmax(72px, .85fr);
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  margin: 0 8px;
+  background: #fff;
+  border-radius: 8px 8px 0 0;
+}
 .command-field { display: inline-flex; align-items: stretch; min-width: 0; height: 40px; border: 1px solid #9fc4e7; border-radius: 5px; overflow: hidden; background: #f8fbfe; }
 .segment-label { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: var(--blue); color: #fff; min-width: 47px; padding: 2px 6px; white-space: nowrap; }
 .segment-label b, .quick b { font-size: 11px; font-weight: 600; line-height: 1.1; }

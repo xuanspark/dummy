@@ -497,7 +497,7 @@
   z-index: 40;
   top: calc(100% + 4px);
   left: 50%;
-  width: 104px;
+  width: 92px;
   min-width: 80px;
   max-width: 100%;
   transform: translateX(-50%);
@@ -516,7 +516,7 @@
   text-align: center;
 }
 .baud-options li {
-  padding: 6px 7px;
+  padding: 6px 4px;
   border-radius: 3px;
   color: #365a7b;
   cursor: pointer;
@@ -607,7 +607,17 @@ input[type="checkbox"] { accent-color: #2b73bd;
 }
 .edition-chip { margin-left: auto; display: flex; align-items: center; font-size: 9px; color: #869bb0; padding-left: 12px; white-space: nowrap;
 }
-.connection-bar { display: grid; grid-template-columns: minmax(135px, 1.35fr) minmax(125px, 1.45fr) minmax(72px, .8fr) repeat(3, minmax(49px, .62fr)) minmax(68px, .8fr) minmax(72px, .85fr); align-items: center; gap: 6px; padding: 3px 12px; margin: 0 8px; background: #fff; border-radius: 8px 8px 0 0;
+.connection-bar {
+  display: grid;
+  grid-template-columns: minmax(135px, 1.35fr) minmax(120px, 148px)
+    minmax(72px, .8fr) repeat(3, minmax(49px, .62fr))
+    minmax(68px, .8fr) minmax(72px, .85fr);
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  margin: 0 8px;
+  background: #fff;
+  border-radius: 8px 8px 0 0;
 }
 .command-field { display: inline-flex; align-items: stretch; min-width: 0; height: 40px; border: 1px solid #9fc4e7; border-radius: 5px; overflow: hidden; background: #f8fbfe;
 }
