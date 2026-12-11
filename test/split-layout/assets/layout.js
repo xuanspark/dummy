@@ -2685,7 +2685,7 @@
 				_container: null,
 				_context: context,
 				_instance: null,
-				version,
+				version: version$1,
 				get config() {
 					return context.config;
 				},
@@ -4385,7 +4385,7 @@
 	var computed = (getterOrOptions, debugOptions) => {
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
-	var version = "3.5.46";
+	var version$1 = "3.5.46";
 	// host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
@@ -8097,6 +8097,15 @@
 	// test/split-layout/src/main.js
 	createApp(/* @__PURE__ */ _plugin_vue_export_helper_default(Workbench_js_vue_type_script_src_true_lang_default, [["render", render]]), {
 		edition: "local",
-		version: "0.1.0"
+		version: {
+			name: "t3-split-layout-preview",
+			version: "0.1.1",
+			"private": true,
+			type: "module",
+			scripts: {
+				"build": "node build.mjs",
+				"check": "node build.mjs --check && node check.mjs"
+			}
+		}.version
 	}).mount("#app");
 })();

@@ -955,9 +955,19 @@ input[type="checkbox"] { accent-color: #2b73bd;
 }
 }
 /* 本页样式单独保存，通过双向同步与另一份文件保持一致。 */
+#app {
+  display: grid;
+  place-items: center;
+  min-width: 720px;
+  min-height: 100dvh;
+}
+
+/* 对齐现有桌面实读内容区，尺寸使用CSS像素，不缩放控件和字体。 */
 .split-preview {
-  min-width: 0;
-  min-height: 620px;
+  width: min(100%, 1038px);
+  height: min(100dvh, 764px);
+  min-width: 720px;
+  min-height: 535px;
 }
 .split-preview .system-strip {
   background: #31465e;
@@ -966,9 +976,9 @@ input[type="checkbox"] { accent-color: #2b73bd;
   color: #ffe0a3;
 }
 .split-preview .workspace-body {
-  grid-template-rows: minmax(0, 7fr) minmax(132px, 3fr);
-  gap: 8px;
-  padding-bottom: 8px;
+  grid-template-rows: minmax(0, 7fr) minmax(0, 3fr);
+  gap: 0;
+  padding-bottom: 0;
 }
 .split-stage {
   display: grid;
@@ -980,7 +990,7 @@ input[type="checkbox"] { accent-color: #2b73bd;
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  padding: 8px 10px;
+  padding: 0 20px 7px;
   border: 1px solid #d4e2ee;
   border-radius: 7px;
 }
@@ -1020,8 +1030,10 @@ input[type="checkbox"] { accent-color: #2b73bd;
 .split-preview .connection-bar {
     overflow-x: auto;
 }
+}
+@media (max-width: 780px) {
 .split-preview .control-panel {
-    padding: 6px 8px;
+    padding-inline: 12px;
 }
 }
 /*$vite$:1*/
