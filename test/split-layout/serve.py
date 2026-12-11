@@ -5,7 +5,7 @@ from functools import partial
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 
 FOLDER = Path(__file__).resolve().parent
@@ -15,14 +15,18 @@ sys.path.insert(0, str(ROOT))
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
+    allowed_paths = {"/", "/index.html", "/参考整合版.html", "/assets/layout.js", "/assets/layout.css"}
+
     def do_GET(self):
-        if urlsplit(self.path).path not in {"/", "/index.html", "/assets/layout.js", "/assets/layout.css"}:
+        path = unquote(urlsplit(self.path).path)
+        if path not in self.allowed_paths:
             self.send_error(404)
             return
         super().do_GET()
 
     def do_HEAD(self):
-        if urlsplit(self.path).path not in {"/", "/index.html", "/assets/layout.js", "/assets/layout.css"}:
+        path = unquote(urlsplit(self.path).path)
+        if path not in self.allowed_paths:
             self.send_error(404)
             return
         super().do_HEAD()

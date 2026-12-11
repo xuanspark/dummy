@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>机械臂控制台 - 基础+运动整合版</title>
+<style>
+/* =========================================================
+   提取自 workbench.css 的原有样式，已移除 data-v 作用域
+========================================================= */
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #2b415b;
+  background: #e4edf4;
+  --blue: #2b73bd;
+  --line: #d9e5ef;
+  --muted: #6b8299;
+  --surface: #fff;
+  --green: #358254;
+  --purple: #82619d;
+  --teal: #398794;
+  --orange: #b87338;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { margin: 0; font-size: 12px; overflow: hidden; height: 100vh;}
+button, input, select { font: inherit; transition: background .15s, border-color .15s; }
+button { cursor: pointer; }
+svg { width: 15px; height: 15px; flex-shrink: 0; }
+input, select { border: 1px solid #c8daea; color: #2b415b; background: #f9fcff; border-radius: 4px; padding: 2px 4px; font-size: 10px;}
+
+/* 外壳与顶部公用 */
+.integrated-host { height: 100vh; min-width: 1024px; display: flex; flex-direction: column; }
+.integrated-shell { display: grid; grid-template-rows: 20px 34px 48px auto 1fr; gap: 3px; background: #edf4fa; height: 100%; }
+.system-strip { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: #203b54; color: #d7e6f2; font-size: 10px; }
+.app-header { display: flex; align-items: stretch; background: #fff; padding: 0 14px; }
+.brand { display: flex; align-items: center; gap: 7px; color: #294b6a; margin-right: auto; }
+.brand-mark { display: grid; place-items: center; background: #2b73bd; color: #fff; border-radius: 5px; width: 25px; height: 25px; font-weight: bold;}
+.brand b { font-size: 18px; }
+.app-header nav { display: flex; align-self: stretch; }
+.app-header nav button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 102px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #6c85a0; font-size: 11px; cursor: pointer;}
+.app-header nav button.active { color: #266eb4; background: #eaf4ff; border-bottom-color: #327fc6; font-weight: 600; }
+
+/* 连接栏 (区域1) */
+.connection-bar { display: grid; grid-template-columns: repeat(8, 1fr); align-items: center; gap: 6px; padding: 3px 12px; margin: 0 8px; background: #fff; border-radius: 8px 8px 0 0; border-bottom: 1px solid #e1eaf2;}
+.command-field { display: inline-flex; align-items: stretch; min-width: 0; height: 38px; border: 1px solid #9fc4e7; border-radius: 5px; overflow: hidden; background: #f8fbfe; }
+.segment-label { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--blue); color: #fff; min-width: 47px; padding: 2px 6px; }
+.segment-label b { font-size: 11px; font-weight: 600; line-height: 1.1; }
+.segment-label span { font-size: 9px; line-height: 1.15; }
+.quick { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; height: 38px; padding: 3px 5px; border: 1px solid #24455e20; border-radius: 5px; background: var(--blue); color: #fff; white-space: nowrap; box-shadow: inset 0 1px #ffffff2c, 0 1px 3px #24425e17; }
+.quick b { font-size: 11px; font-weight: 600; line-height: 1.1; }
+.quick span { font-size: 9px; line-height: 1.15; }
+.tone-green { background: var(--green); }
+.tone-blue { background: #397fb5; }
+.tone-slate { background: #526879; }
+.tone-purple { background: var(--purple); }
+.tone-teal { background: var(--teal); }
+.tone-orange { background: var(--orange); }
+.tone-red { background: #db564b; }
+.tone-gray { background: #8399ab; }
+.connection-status, .robot-status { display: flex; flex-direction: column; gap: 3px; padding-left: 7px; border-left: 2px solid #edf3f8; }
+.connection-status b, .robot-status b { display: block; font-size: 11px; font-weight: 600; }
+.connection-status i, .robot-status i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #a7b8c7; margin-right: 5px; }
+
+/* 关节状态条 */
+.device-diagnostics { margin: 0 8px; border: 1px solid #dae6f0; border-radius: 5px; background: #f8fbfe; font-size: 10px; }
+.diagnostic-overview { display: flex; align-items: center; gap: 10px; min-height: 31px; padding: 5px 10px; }
+.diagnostic-label { display: flex; align-items: center; gap: 4px; color: #63819d; white-space: nowrap; }
+.node-indicators { display: flex; flex: 1; justify-content: space-between; gap: 5px; }
+.node-indicator { display: inline-flex; align-items: center; gap: 4px; color: #8396a8; white-space: nowrap; }
+.node-indicator i { width: 5px; height: 5px; border-radius: 50%; background: #a9b8c6; }
+.node-indicator small { font-size: 9px; }
+
+/* 工作区容器 */
+.workspace-body { display: grid; grid-template-rows: minmax(0, 75%) minmax(0, 25%); min-height: 0; margin: 0 8px; gap: 8px;}
+.page-content { min-height: 0; min-width: 0; background: #fff; border-radius: 0 0 8px 8px; padding: 12px; display: flex;}
+
+/* =========================================================
+   核心改造：统一左右分栏容器
+========================================================= */
+.split-container { display: flex; gap: 16px; width: 100%; height: 100%; min-height: 0; }
+
+/* 左侧：上半 3D监控，下半 运动控制 */
+.monitor-panel { 
+    flex: 1; 
+    display: flex; flex-direction: column; gap: 12px; 
+}
+.model-area { 
+    flex: 4; /* 占左侧 40% 高度 */
+    background: #f4f8fc; border: 1px dashed #b9d4ec; border-radius: 8px; 
+    display: flex; flex-direction: column; align-items: center; justify-content: center; color: #8198ab;
+}
+.motion-area {
+    flex: 6; /* 占左侧 60% 高度 */
+    background: #fff; border: 1px solid #e1eaf2; border-radius: 8px; padding: 12px;
+    display: flex; flex-direction: column; overflow: hidden;
+}
+
+/* 右侧：基础控制 + 数据看板 */
+.control-panel {
+    flex: 0 0 600px; /* 右侧固定宽度，因为去掉了运动控制，可以稍微窄一点 */
+    background: #fff; border: 1px solid #e1eaf2; border-radius: 6px;
+    display: flex; flex-direction: column; 
+    padding: 12px; 
+    overflow: hidden; 
+}
+
+/* =========================================================
+   左侧：运动控制面板样式 (从原图2精简而来)
+========================================================= */
+.motion-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.motion-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.motion-actions .quick { height: 32px; padding: 0 8px; }
+.motion-actions .quick b { font-size: 10px; }
+.motion-actions .quick span { font-size: 9px; }
+
+.hand-control-line { display: grid; grid-template-columns: 75px 75px 1px minmax(0, 1fr) 100px; gap: 8px; align-items: center; margin-bottom: 10px; }
+.line-separator { width: 1px; height: 20px; background: #d4e1ed; }
+.hand-setting-group { display: flex; align-items: center; gap: 6px; }
+.unit-input { display: flex; align-items: center; border: 1px solid #c7dceD; border-radius: 4px; background: #f7fbff; height: 28px; }
+.unit-input input { width: 40px; border: 0; background: transparent; text-align: center; font: 10px "Consolas", monospace; }
+.unit-input > span { color: #7893aa; font-size: 10px; padding-right: 4px; }
+
+.joint-column-heading, .joint-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) 65px 55px; align-items: center; gap: 10px; }
+.joint-column-heading { padding: 4px 6px; background: #f0f6fb; border-radius: 4px; font-size: 9px; color: #7c93a9; margin-bottom: 5px;}
+.joint-rows { display: grid; grid-template-rows: repeat(6, 1fr); flex: 1; min-height: 0; gap: 2px;}
+.joint-row { padding: 2px 6px; border-bottom: 1px solid #f0f4f8; }
+.joint-row:hover { background: #f1f7fd; }
+.joint-name { display: flex; align-items: center; gap: 6px; }
+.joint-name b { display: grid; place-items: center; font: 600 10px "Consolas", monospace; width: 20px; height: 20px; border-radius: 50%; background: #eaf3fc; color: #3978b1; }
+.joint-slider { display: flex; align-items: center; gap: 6px; }
+.joint-slider > span { width: 30px; font: 9px "Consolas", monospace; color: #92a5b6; text-align: right;}
+.joint-slider input { width: 100%; height: 4px; }
+.joint-row input[type="text"] { width: 100%; text-align: center; font-family: monospace; }
+.joint-go { width: 100%; height: 22px; font-size: 9px; border: 1px solid #bbd5ec; border-radius: 4px; background: #edf5ff; color:#2a73b5; cursor: pointer;}
+
+/* =========================================================
+   右侧：基础控制页样式
+========================================================= */
+.basic-layout { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; margin-bottom: 12px;}
+.query-line { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; } /* 改为2列防挤压 */
+.maintenance-line { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 9px; border-top: 1px solid #e1eaf2; }
+.parameter-write-line { display: grid; grid-template-columns: 1fr; gap: 8px; padding-top: 9px; border-top: 1px solid #e1eaf2; }
+.parameter-set { display: flex; align-items: center; gap: 2px; background: #f8fbfe; padding: 4px; border-radius: 4px;}
+.parameter-set .segment-label { min-width: 65px; padding: 2px 4px; }
+.parameter-set > select { width: 33px; flex: 0 0 33px; padding: 0 1px; font-size: 9px; }
+.parameter-set > label { display: flex; align-items: center; min-width: 0; flex: 1; border-left: 1px solid #dce7f0; }
+.parameter-set > label > span { display: grid; place-items: center; align-self: stretch; background: #e8eff5; padding: 0 4px; font: 8px "Consolas", monospace; color: #6f8497; }
+.parameter-set input { width: 100%; min-width: 0; padding: 0 1px; font: 10px "Consolas", monospace; border: none; background: transparent; text-align: center;}
+.lighting-line { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 9px; border-top: 1px solid #e1eaf2; }
+.light-mode-field, .custom-light-field, .online-field { display: flex; align-items: center; gap: 2px; background: #f8fbfe; border: 1px solid #e1eaf2; border-radius: 4px;}
+.light-mode-field .segment-label, .custom-light-field .segment-label, .online-field .segment-label { min-width: 50px; padding: 2px 4px; font-size: 9px;}
+.custom-light-field label { display: flex; align-items: center; gap: 2px; padding-left: 4px; flex: 1;}
+.custom-light-field label > span { font: 9px "Consolas", monospace; color: #fff; border-radius: 3px; padding: 1px 2px; }
+.red { background: #dc7056; } .green { background: #42a27c; } .blue { background: #458dcc; }
+.custom-light-field input { width: 30px; padding: 0; font-size: 10px; border:none; background: transparent; }
+.color-swatch { align-self: center; width: 16px; height: 16px; border-radius: 50%; margin: 0 4px; border: 2px solid #fff; box-shadow: 0 0 0 1px #b8ccdc; flex-shrink: 0; }
+
+/* ★★★ 下方填补空白的数据看板 ★★★ */
+.data-panel {
+    flex: 1; display: flex; flex-direction: column; border: 1px solid #e1eaf2; border-radius: 6px; background: #fafdff; overflow: hidden;
+}
+.data-panel-header { padding: 8px 12px; background: #f0f7fc; border-bottom: 1px solid #d8e6f1; font-size: 11px; color: #3e6a90; font-weight: 600; }
+.data-panel-body { flex: 1; padding: 0; overflow-y: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; }
+.data-table th { position: sticky; top: 0; background: #edf5fb; color: #517a9b; font-weight: normal; padding: 8px 4px; border-bottom: 1px solid #cedfea; z-index: 1; }
+.data-table td { padding: 8px 4px; border-bottom: 1px dashed #e3ecf3; color: #2b415b; font-family: "Consolas", monospace; }
+.data-table tbody tr:hover { background: #f1f7fd; }
+
+/* 底部终端区 (区域4) */
+.terminal-panel { min-height: 0; display: flex; flex-direction: column; border: 1px solid #cce0ef; background: #fff; border-radius: 7px; overflow: hidden; }
+.terminal-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 25px; padding: 0 9px; border-bottom: 1px solid #d8e6f1; background: #f0f7fc; color: #3e6a90; font-size: 10px; }
+.terminal-heading small { color: #7c96ad; font-size: 9px; margin-left: 3px; }
+.terminal-heading button { border: 0; padding: 3px 5px; background: transparent; color: #7b98b0; font-size: 9px; }
+.terminal-output { flex: 1; min-height: 0; overflow: auto; padding: 5px 9px; background: #142333; color: #c5d5e3; font: 11px/1.8 "Consolas", "Microsoft YaHei", monospace; }
+.log-line { display: grid; grid-template-columns: 83px 28px minmax(0, 1fr); gap: 6px; }
+.log-line time { color: #8b9fb1; }
+.terminal-form { flex-shrink: 0; display: flex; align-items: center; gap: 6px; min-height: 29px; padding: 2px 5px; border-top: 1px solid #d8e6f1; }
+.terminal-form input { flex: 1; border: 0; background: transparent; font-size: 10px; outline: none;}
+
+/* 页面切换控制 */
+.page-pane { display: none; height: 100%; }
+.page-pane.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="integrated-host">
+  <div class="integrated-shell">
+    
+    <!-- 顶部公用区 -->
+    <div class="system-strip">
+      <span>⊞ 控制台 (基础控制与运动控制已整合)</span><span>普通版 · v1.9.1</span>
+    </div>
+
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark">👤</div>
+        <b>T3</b> <span>机械臂控制台</span>
+      </div>
+      <nav>
+        <button class="active" onclick="switchTab('basic_motion', this)">⊞ 基础 & 运动控制</button>
+        <button onclick="switchTab('teach', this)">📄 示教控制</button>
+      </nav>
+    </header>
+
+    <!-- 区域1：连接栏 & 状态 -->
+    <div class="connection-bar">
+      <div class="command-field">
+        <div class="segment-label"><b>PORT</b><span>端口</span></div>
+        <select style="width:100%; border:0; text-align:center;"><option>未识别</option></select>
+      </div>
+      <div class="command-field">
+        <div class="segment-label" style="background: #526879;"><b>BAUD</b><span>波特率</span></div>
+        <select style="width:100%; border:0; text-align:center;"><option>115200</option></select>
+      </div>
+      <button class="quick" style="background:#fff; color:#2b73bd; border:1px solid #bbd5ec;">连接设备</button>
+      <button class="quick tone-red"><b>E-STOP</b><span>软件急停</span></button>
+      <button class="quick tone-orange"><b>PAUSE</b><span>暂停</span></button>
+      <button class="quick tone-green"><b>RESUME</b><span>继续运行</span></button>
+      <div class="connection-status"><span>连接状态</span><b><i></i>未连接</b></div>
+      <div class="robot-status"><span>机械臂状态</span><b><i></i>设备离线</b></div>
+    </div>
+
+    <div class="device-diagnostics">
+      <div class="diagnostic-overview">
+        <div class="diagnostic-label"><span>✧ 七节点状态</span></div>
+        <div class="node-indicators">
+          <span class="node-indicator"><i></i>J1 <small>未采集</small></span>
+          <span class="node-indicator"><i></i>J2 <small>未采集</small></span>
+          <span class="node-indicator"><i></i>J3 <small>未采集</small></span>
+          <span class="node-indicator"><i></i>J4 <small>未采集</small></span>
+          <span class="node-indicator"><i></i>J5 <small>未采集</small></span>
+          <span class="node-indicator"><i></i>J6 <small>未采集</small></span>
+          <span class="node-indicator"><i></i>J7 <small>未采集</small></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主体工作区 -->
+    <div class="workspace-body">
+      <div class="page-content">
+        
+        <!-- ================= 页面 1：基础 & 运动整合 ================= -->
+        <div id="page-basic_motion" class="page-pane active">
+            <div class="split-container">
+                
+                <!-- 【左侧】3D监控 + 运动控制滑块 -->
+                <div class="monitor-panel">
+                    <!-- 上：3D区域 -->
+                    <div class="model-area">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#b9d4ec" stroke-width="1" style="width: 60px; height: 60px; margin-bottom: 10px;">
+                            <path d="M12 2v20M12 6l6 4M12 6L6 10M18 10v4M6 10v4M18 14l-6 8M6 14l6 8M9 2h6"/>
+                        </svg>
+                        <h2 style="font-size: 14px; font-weight: normal; color: #63819d;">实时 3D 数字孪生区域</h2>
+                        <p style="margin-top: 5px; font-size: 11px;">( 此区域可自适应挂载 Three.js 模型 )</p>
+                    </div>
+
+                    <!-- 下：运动控制区 -->
+                    <div class="motion-area">
+                        <!-- 顶部快捷操作 -->
+                        <div class="motion-header">
+                            <div class="motion-actions">
+                                <button class="quick tone-green"><b>START</b><span>启动</span></button>
+                                <button class="quick tone-purple"><b>CLOSE</b><span>失能</span></button>
+                                <button class="quick tone-blue"><b>HOME</b><span>工作姿态</span></button>
+                                <button class="quick tone-gray"><b>RESET</b><span>休息姿态</span></button>
+                            </div>
+                            <button class="quick tone-blue" style="height: 32px; padding: 0 15px;"><b>▶ 执行全部关节</b></button>
+                        </div>
+
+                        <!-- 手爪控制 -->
+                        <div class="hand-control-line">
+                            <button class="quick tone-teal"><b>HD O</b><span>张开手爪</span></button>
+                            <button class="quick tone-teal"><b>HD C</b><span>闭合手爪</span></button>
+                            <div class="line-separator"></div>
+                            <div class="hand-setting-group">
+                                <span style="font-size:10px; color:#6b8299;">开度设置</span>
+                                <div class="unit-input"><input type="text" value="50"><span>%</span></div>
+                                <input type="range" min="0" max="100" value="50" style="flex:1; max-width:120px;">
+                            </div>
+                            <button class="quick tone-orange"><b>HD DIS</b><span>失能手爪</span></button>
+                        </div>
+
+                        <!-- 关节滑块 -->
+                        <div class="joint-column-heading">
+                            <span>关节 / 实际</span>
+                            <span style="text-align:center;">目标角度调节</span>
+                            <span style="text-align:center;">角度参数</span>
+                            <span style="text-align:center;">执行</span>
+                        </div>
+                        <div class="joint-rows">
+                            <div class="joint-row">
+                                <div class="joint-name"><b>J1</b><small>—°</small></div>
+                                <div class="joint-slider"><span>-170°</span><input type="range" min="-170" max="170" value="0"><span>170°</span></div>
+                                <div><input type="text" value="0"></div>
+                                <div><button class="joint-go">▶ 执行</button></div>
+                            </div>
+                            <div class="joint-row">
+                                <div class="joint-name"><b>J2</b><small>—°</small></div>
+                                <div class="joint-slider"><span>-75°</span><input type="range" min="-75" max="90" value="0"><span>90°</span></div>
+                                <div><input type="text" value="0"></div>
+                                <div><button class="joint-go">▶ 执行</button></div>
+                            </div>
+                            <div class="joint-row">
+                                <div class="joint-name"><b>J3</b><small>—°</small></div>
+                                <div class="joint-slider"><span>35°</span><input type="range" min="35" max="180" value="90"><span>180°</span></div>
+                                <div><input type="text" value="90"></div>
+                                <div><button class="joint-go">▶ 执行</button></div>
+                            </div>
+                            <div class="joint-row">
+                                <div class="joint-name"><b>J4</b><small>—°</small></div>
+                                <div class="joint-slider"><span>-180°</span><input type="range" min="-180" max="180" value="0"><span>180°</span></div>
+                                <div><input type="text" value="0"></div>
+                                <div><button class="joint-go">▶ 执行</button></div>
+                            </div>
+                            <div class="joint-row">
+                                <div class="joint-name"><b>J5</b><small>—°</small></div>
+                                <div class="joint-slider"><span>-100°</span><input type="range" min="-100" max="100" value="0"><span>100°</span></div>
+                                <div><input type="text" value="0"></div>
+                                <div><button class="joint-go">▶ 执行</button></div>
+                            </div>
+                            <div class="joint-row">
+                                <div class="joint-name"><b>J6</b><small>—°</small></div>
+                                <div class="joint-slider"><span>-180°</span><input type="range" min="-180" max="180" value="0"><span>180°</span></div>
+                                <div><input type="text" value="0"></div>
+                                <div><button class="joint-go">▶ 执行</button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 【右侧】基础控制 + 数据看板 -->
+                <div class="control-panel">
+                    <!-- 上：基础控制按钮 -->
+                    <div class="basic-layout">
+                        <div class="query-line">
+                            <button class="quick tone-gray"><b>STATUS</b><span>系统状态</span></button>
+                            <button class="quick tone-blue"><b>GETJPOS</b><span>关节位置</span></button>
+                            <button class="quick tone-purple"><b>GETLPOS</b><span>笛卡尔位姿</span></button>
+                            <button class="quick tone-green"><b>GETSPEED</b><span>当前速度</span></button>
+                        </div>
+
+                        <div class="maintenance-line">
+                            <button class="quick tone-green"><b>CALIB</b><span>零点标定</span></button>
+                            <button class="quick tone-orange"><b>REBOOT</b><span>重启设备</span></button>
+                            <button class="quick tone-blue"><b>HD ZERO</b><span>手爪标定</span></button>
+                            <button class="quick tone-purple"><b>OFFSET</b><span>设置偏移</span></button>
+                        </div>
+
+                        <div class="parameter-write-line">
+                            <div class="parameter-set">
+                                <div class="segment-label" style="background:#4a9bc6"><b>SETLIMIT</b><span>运动限制</span></div>
+                                <select><option>ALL</option></select>
+                                <label><span>ACC</span><input type="text" value="10"></label>
+                                <label><span>SPD</span><input type="text" value="5"></label>
+                                <label><span>CUR</span><input type="text" value="0.5"></label>
+                            </div>
+                            <div class="parameter-set">
+                                <div class="segment-label" style="background:#9b7fb5"><b>SETPID</b><span>控制参数</span></div>
+                                <select><option>ALL</option></select>
+                                <label><span>KP</span><input type="text" value="30"></label>
+                                <label><span>KI</span><input type="text" value="0"></label>
+                                <label><span>KD</span><input type="text" value="20"></label>
+                            </div>
+                        </div>
+
+                        <div class="lighting-line">
+                            <div class="light-mode-field">
+                                <div class="segment-label" style="background:var(--purple)"><b>MODE</b><span>灯效</span></div>
+                                <select style="width: 100%; border:none; background:transparent;"><option>11 自动模式</option></select>
+                            </div>
+                            <div class="custom-light-field">
+                                <div class="segment-label" style="background:#5da3d4"><b>RGB</b><span>颜色</span></div>
+                                <label><span class="red">R</span><input type="text" value="100"></label>
+                                <label><span class="green">G</span><input type="text" value="130"></label>
+                                <label><span class="blue">B</span><input type="text" value="255"></label>
+                                <div class="color-swatch" style="background:rgb(100,130,255)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 下：数据看板 (填补右侧空白) -->
+                    <div class="data-panel">
+                        <div class="data-panel-header">📊 实时状态监控</div>
+                        <div class="data-panel-body">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>关节</th><th>当前角 (°)</th><th>目标角 (°)</th><th>电流 (A)</th><th>状态</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>J1</td><td>0.00</td><td>0.00</td><td>0.12</td><td style="color:#358254">正常</td></tr>
+                                    <tr><td>J2</td><td>0.00</td><td>0.00</td><td>0.15</td><td style="color:#358254">正常</td></tr>
+                                    <tr><td>J3</td><td>90.00</td><td>90.00</td><td>0.45</td><td style="color:#358254">正常</td></tr>
+                                    <tr><td>J4</td><td>0.00</td><td>0.00</td><td>0.10</td><td style="color:#358254">正常</td></tr>
+                                    <tr><td>J5</td><td>0.00</td><td>0.00</td><td>0.08</td><td style="color:#358254">正常</td></tr>
+                                    <tr><td>J6</td><td>0.00</td><td>0.00</td><td>0.11</td><td style="color:#358254">正常</td></tr>
+                                    <tr><td>J7</td><td>0.00</td><td>0.00</td><td>0.05</td><td style="color:#358254">正常</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 页面 2：示教控制 ================= -->
+        <div id="page-teach" class="page-pane">
+            <div style="display: flex; gap: 16px; width: 100%; height: 100%;">
+                <div class="monitor-panel" style="flex: 1;">
+                    <div class="model-area" style="flex:1;">
+                         <h2 style="font-size: 14px; font-weight: normal; color: #63819d;">示教轨迹预览区</h2>
+                    </div>
+                </div>
+                <div class="control-panel" style="flex: 0 0 750px;">
+                    <div class="teach-layout" style="display:flex; flex-direction:column; height:100%; gap:10px;">
+                        <div class="teach-toolbar" style="display:grid; grid-template-columns: repeat(5, 1fr); gap: 6px;">
+                            <button class="quick tone-green"><b>TEACH ON</b><span>进入示教</span></button>
+                            <button class="quick tone-blue"><b>EDIT</b><span>编辑示教</span></button>
+                            <button class="quick tone-gray"><b>DRAG</b><span>拖动示教</span></button>
+                            <button class="quick tone-blue"><b>NEW</b><span>新建程序</span></button>
+                            <button class="quick tone-orange"><b>TEACH OFF</b><span>退出并休息</span></button>
+                        </div>
+                        
+                        <div style="display:flex; gap:10px; flex:1; min-height:0;">
+                            <!-- 左侧列表 -->
+                            <div style="width: 120px; border:1px solid #e1eaf2; border-radius:6px; background:#f8fbfe; display:flex; flex-direction:column;">
+                                <div style="padding:8px; font-size:10px; color:#517a9b; border-bottom:1px solid #e1eaf2;">📄 示教程序</div>
+                                <button style="text-align:left; padding:8px; background:#deedfa; border:none; border-bottom:1px solid #dce7ef; color:#2469a0; font-size:11px; cursor:pointer;">01 示教程序 01</button>
+                            </div>
+                            <!-- 右侧表格 -->
+                            <div style="flex:1; border:1px solid #e1eaf2; border-radius:6px; display:flex; flex-direction:column; overflow:hidden;">
+                                <div style="padding:6px 10px; border-bottom:1px solid #e1eaf2; display:flex; gap:8px; align-items:center;">
+                                    <span style="font-size:10px; color:#6b8299;">名称</span>
+                                    <input type="text" value="示教程序 01" style="width:150px;">
+                                    <button class="quick tone-blue" style="height:24px; padding:0 10px; margin-left:auto;">SAVE</button>
+                                </div>
+                                <div style="flex:1; overflow:auto;">
+                                    <table class="point-table" style="width:100%; border-collapse:collapse; font-size:11px; text-align:center;">
+                                        <thead>
+                                            <tr style="background:#edf5fb; color:#517a9b;">
+                                                <th style="padding:6px;">序号</th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th><th>J6</th><th>J7</th><th>停留</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td><input value="01" style="width:30px; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="90" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="—" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td></tr>
+                                            <tr><td><input value="02" style="width:30px; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="90" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td><td><input value="—" style="width:100%; text-align:center;"></td><td><input value="0" style="width:100%; text-align:center;"></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div style="padding:8px; border-top:1px solid #e1eaf2; font-size:10px; color:#7d98ac;">
+                                    4 个点位 · 循环 2 次 · 速度 5
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:auto;">
+                            <button class="quick tone-green" style="height:32px; width:100px;"><b>RUN</b><span>运行</span></button>
+                            <button class="quick tone-orange" style="height:32px; width:100px;"><b>PAUSE</b><span>暂停</span></button>
+                            <button class="quick tone-red" style="height:32px; width:100px;"><b>E-STOP</b><span>急停</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      </div>
+
+      <!-- 区域4：底部终端 -->
+      <div class="terminal-panel">
+        <div class="terminal-heading">
+          <span>&gt;_ 终端 · 信息显示 <small>按收发时间排序，自动轮询不显示</small></span>
+          <div><button>全部</button> <button>异常</button> <button>导出</button> <button>清空</button></div>
+        </div>
+        <div class="terminal-output">
+          <div class="log-line"><time>18:25:51.197</time><span>系统</span><span>普通版工作台已就绪，请连接设备</span></div>
+        </div>
+        <div class="terminal-form">
+          <span>&gt;</span>
+          <input type="text" placeholder="输入命令，例如 #STATUS; ↑↓ 调用历史">
+          <button style="height:22px; padding:0 10px; font-size:10px; background:#fff; color:#7b98b0; border:1px solid #d8e6f1; cursor:pointer;">发送 →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(tabId, btn) {
+    const navButtons = document.querySelectorAll('.app-header nav button');
+    navButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const panes = document.querySelectorAll('.page-pane');
+    panes.forEach(pane => pane.classList.remove('active'));
+    document.getElementById('page-' + tabId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
