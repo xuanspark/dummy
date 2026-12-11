@@ -16,7 +16,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 from desktop.service import DesktopConfig, EDITIONS, FrontendService, InstanceLock, ROOT
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 def parse_args():
     parser = argparse.ArgumentParser(description="T3原生WebView2开发窗口")
@@ -75,13 +75,16 @@ def find_webview2():
 
 def compile_host(output):
     source = ROOT / "desktop/webview2/Host.cs"
+    manifest = source.with_suffix(".manifest")
+    configuration = source.with_suffix(".config")
     output.parent.mkdir(parents=True, exist_ok=True)
-    current = output.exists() and output.stat().st_mtime >= source.stat().st_mtime
+    current = output.exists() and output.stat().st_mtime >= max(path.stat().st_mtime for path in (source, manifest))
     compiler = Path(os.environ.get("T3_CSC", r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"))
     if not compiler.is_file():
         raise RuntimeError("未找到系统C#编译器csc.exe")
     library, loader = find_webview2()
     command = [str(compiler), "/nologo", "/target:winexe", "/platform:x64", "/codepage:65001", f"/out:{output}",
+               f"/win32manifest:{manifest}",
                "/reference:System.dll", "/reference:System.Core.dll",
                "/reference:System.Web.Extensions.dll",
                "/reference:System.Drawing.dll", "/reference:System.Windows.Forms.dll",
@@ -94,6 +97,9 @@ def compile_host(output):
     for component in (library / "Microsoft.Web.WebView2.Core.dll", library / "Microsoft.Web.WebView2.WinForms.dll", loader):
         if not (output.parent / component.name).is_file():
             shutil.copy2(component, output.parent)
+    target_configuration = output.with_suffix(output.suffix + ".config")
+    if not target_configuration.exists() or target_configuration.read_bytes() != configuration.read_bytes():
+        shutil.copy2(configuration, target_configuration)
     (output.parent / "launch.json").write_text(json.dumps({"python": sys.executable, "root": str(ROOT), "edition": "local"}), encoding="utf-8")
     return output
 

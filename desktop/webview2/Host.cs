@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Text;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Web.Script.Serialization;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,6 +16,15 @@ namespace T3Desktop
 {
     internal sealed class HostForm : Form
     {
+        [DllImport("user32.dll")]
+        private static extern uint GetDpiForWindow(IntPtr window);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetWindowDpiAwarenessContext(IntPtr window);
+
+        [DllImport("user32.dll")]
+        private static extern bool AreDpiAwarenessContextsEqual(IntPtr first, IntPtr second);
+
         protected override bool ShowWithoutActivation { get { return true; } }
         private readonly string url;
         private readonly string profilePath;
@@ -30,11 +40,15 @@ namespace T3Desktop
 
         public HostForm(string pageUrl, string userDataFolder, string session, string verification, bool show, bool devTools)
         {
+            SuspendLayout();
             url = pageUrl;
             profilePath = userDataFolder;
             openDevTools = devTools;
             sessionPath = session;
             verificationPath = verification;
+            // 窗口尺寸以96 DPI为基准，由WinForms随屏幕DPI调整。
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Text = "T3机械臂控制台 · 开发热更新";
             Width = 1060;
             Height = 820;
@@ -58,6 +72,8 @@ namespace T3Desktop
             Controls.Add(menu);
             Shown += OnShown;
             FormClosing += OnClosing;
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         private async void OnShown(object sender, EventArgs args)
@@ -67,6 +83,7 @@ namespace T3Desktop
                 Directory.CreateDirectory(profilePath);
                 var environment = await CoreWebView2Environment.CreateAsync(null, profilePath);
                 await browser.EnsureCoreWebView2Async(environment);
+                browser.ZoomFactor = 1.0;
                 browser.CoreWebView2.Settings.AreDefaultContextMenusEnabled = true;
                 browser.CoreWebView2.Settings.AreDevToolsEnabled = true;
                 browser.CoreWebView2.Settings.IsStatusBarEnabled = false;
@@ -122,6 +139,19 @@ namespace T3Desktop
                 var action = command["action"];
                 var result = "null";
                 if (action == "evaluate") result = await browser.ExecuteScriptAsync(command["script"]);
+                else if (action == "display")
+                {
+                    var bounds = Screen.FromHandle(Handle).Bounds;
+                    result = serializer.Serialize(new {
+                        dpi = GetDpiForWindow(Handle),
+                        perMonitorV2 = AreDpiAwarenessContextsEqual(GetWindowDpiAwarenessContext(Handle), new IntPtr(-4)),
+                        zoom = browser.ZoomFactor,
+                        browserWidth = browser.ClientSize.Width,
+                        browserHeight = browser.ClientSize.Height,
+                        screenWidth = bounds.Width,
+                        screenHeight = bounds.Height
+                    });
+                }
                 else if (action == "capture")
                 {
                     using (var image = File.Create(Path.Combine(verificationPath, "window.png")))
