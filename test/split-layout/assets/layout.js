@@ -7644,8 +7644,8 @@
 		const _component_Icon = resolveComponent("Icon");
 		const _component_BaudRate = resolveComponent("BaudRate");
 		const _component_DeviceDiagnostics = resolveComponent("DeviceDiagnostics");
-		const _component_BasicSettings = resolveComponent("BasicSettings");
 		const _component_RobotPreview = resolveComponent("RobotPreview");
+		const _component_BasicSettings = resolveComponent("BasicSettings");
 		const _component_MotionControl = resolveComponent("MotionControl");
 		return openBlock(), createElementBlock("div", _hoisted_1, [createBaseVNode("div", {
 			class: "integrated-shell",
@@ -7722,7 +7722,7 @@
 				createBaseVNode("div", _hoisted_19, [_cache[32] || (_cache[32] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("b", null, [createBaseVNode("i", { class: normalizeClass({ online: _ctx.state.status.enabled }) }, null, 2), createTextVNode(toDisplayString(_ctx.bench.robotName.value), 1)])])
 			]),
 			createVNode(_component_DeviceDiagnostics, { bench: _ctx.bench }, null, 8, ["bench"]),
-			createBaseVNode("main", _hoisted_20, [createBaseVNode("section", _hoisted_21, [createBaseVNode("div", _hoisted_22, [createVNode(_component_BasicSettings, { bench: _ctx.bench }, null, 8, ["bench"]), createVNode(_component_RobotPreview, { bench: _ctx.bench }, null, 8, ["bench"])])]), createBaseVNode("section", _hoisted_23, [createVNode(_component_MotionControl, { bench: _ctx.bench }, null, 8, ["bench"])])]),
+			createBaseVNode("main", _hoisted_20, [createBaseVNode("section", _hoisted_21, [createBaseVNode("div", _hoisted_22, [createVNode(_component_RobotPreview, { bench: _ctx.bench }, null, 8, ["bench"]), createVNode(_component_BasicSettings, { bench: _ctx.bench }, null, 8, ["bench"])])]), createBaseVNode("section", _hoisted_23, [createVNode(_component_MotionControl, { bench: _ctx.bench }, null, 8, ["bench"])])]),
 			createBaseVNode("section", _hoisted_24, [
 				createBaseVNode("div", _hoisted_25, [createBaseVNode("span", null, [
 					createVNode(_component_Icon, { name: "terminal" }),

@@ -66,13 +66,19 @@
 
 .test-board-basic-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: 360px minmax(0, 1fr);
   gap: 8px;
+  height: 240px;
   align-items: stretch;
 }
 
 .test-board-basic-layout > .basic-layout {
   min-width: 0;
+}
+
+.test-board-pane[aria-label="运动控制"] > .motion-layout {
+  height: 300px;
+  min-height: 0;
 }
 
 .test-board-pane > * .basic-layout,
