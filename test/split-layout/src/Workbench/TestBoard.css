@@ -1,12 +1,15 @@
 #app {
   min-width: 720px;
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 .test-board-preview {
-  width: min(100%, 1440px);
-  height: 100dvh;
+  --test-board-scale: 0.72;
+  width: calc(100% / var(--test-board-scale));
+  height: calc(100dvh / var(--test-board-scale));
   margin: 0 auto;
+  zoom: var(--test-board-scale);
 }
 
 .test-board-preview .system-strip {
@@ -40,8 +43,7 @@
   min-height: 0;
   margin: 0 8px;
   padding: 0 0 7px;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .test-board-pane {
@@ -56,7 +58,7 @@
 .test-board-pane > * {
   min-width: 0;
   padding: 8px 12px;
-  overflow: auto;
+  overflow: hidden;
 }
 
 .test-board-pane > * .basic-layout,
@@ -67,6 +69,10 @@
 .test-board-terminal {
   min-height: 264px;
   margin: 0 8px 7px;
+}
+
+body:has(.test-board-preview) {
+  overflow: hidden;
 }
 
 @media (max-width: 980px) {
