@@ -2,7 +2,7 @@
 
 import argparse
 from functools import partial
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import sys
 from urllib.parse import unquote, urlsplit
@@ -45,7 +45,8 @@ if __name__ == "__main__":
 
     job = cpu_limit()
     handler = partial(PreviewHandler, directory=str(FOLDER))
-    with HTTPServer(("127.0.0.1", options.port), handler) as server:
+    with ThreadingHTTPServer(("127.0.0.1", options.port), handler) as server:
+        server.daemon_threads = True
         print(f"独立测试版：http://127.0.0.1:{options.port}，按Ctrl+C结束。", flush=True)
         try:
             server.serve_forever()
