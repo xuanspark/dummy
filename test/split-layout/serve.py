@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
-    allowed_paths = {"/", "/index.html", "/参考整合版.html", "/assets/layout.js", "/assets/layout.css"}
+    allowed_paths = {"/", "/index.html", "/参考整合版.html", "/参考整合版-优化.html", "/assets/layout.js", "/assets/layout.css"}
 
     def do_GET(self):
         path = unquote(urlsplit(self.path).path)

@@ -8099,7 +8099,7 @@
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.1.2",
+			version: "0.1.3",
 			"private": true,
 			type: "module",
 			scripts: {
