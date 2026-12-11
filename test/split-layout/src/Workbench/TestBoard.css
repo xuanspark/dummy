@@ -64,6 +64,17 @@
   overflow: hidden;
 }
 
+.test-board-basic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.test-board-basic-layout > .basic-layout {
+  min-width: 0;
+}
+
 .test-board-pane > * .basic-layout,
 .test-board-pane > * .motion-layout {
   min-width: 780px;
