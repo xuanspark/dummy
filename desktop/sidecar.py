@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 
-VERSION = "0.1.2"
+VERSION = "0.2.0"
 ROOT = Path(__file__).resolve().parents[1]
 HOP_HEADERS = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailer", "transfer-encoding", "upgrade", "host", "content-length", "content-encoding"}
 
@@ -34,6 +34,8 @@ def parser():
     result.add_argument("--ready-file", type=Path, required=True)
     result.add_argument("--backend-url", type=origin)
     result.add_argument("--simulation", action="store_true")
+    result.add_argument("--development", action="store_true", help="由Vite提供页面，不依赖发布版静态资源")
+    result.add_argument("--development-origin", type=origin, help="只信任显式指定的本机Vite来源")
     result.add_argument("--port", type=int, default=0)
     return result
 
@@ -62,6 +64,12 @@ def can_shutdown(status):
 
 def create_app(args, token, ready, publish):
     args.data_dir.mkdir(parents=True, exist_ok=True)
+    development_origin = getattr(args, "development_origin", None)
+    if development_origin:
+        from urllib.parse import urlsplit
+
+        if not getattr(args, "development", False) or urlsplit(development_origin).hostname != "127.0.0.1":
+            raise ValueError("开发来源必须显式启用开发模式，并且仅允许127.0.0.1")
     if args.edition == "ros2" and not args.backend_url:
         raise ValueError("ROS入口需要指定已有ROS后端地址，不能静默启动模拟设备")
     if args.backend_url and args.simulation:
@@ -110,7 +118,7 @@ def create_app(args, token, ready, publish):
     async def check_origin(request: Request, call_next):
         supplied = request.headers.get("origin")
         writing = request.method not in {"GET", "HEAD", "OPTIONS"}
-        if writing and supplied and supplied != str(request.base_url).rstrip("/"):
+        if writing and supplied and supplied not in {str(request.base_url).rstrip("/"), development_origin}:
             return JSONResponse({"detail": "拒绝来自其他页面的写入请求"}, status_code=403)
         if writing:
             # 退出检查与写请求串行，避免检查空闲后又接收新的运动任务。
@@ -129,7 +137,8 @@ def create_app(args, token, ready, publish):
                 headers = dict(scope.get("headers", []))
                 supplied = headers.get(b"origin")
                 expected = b"http://" + headers.get(b"host", b"")
-                if supplied is not None and supplied != expected:
+                trusted = development_origin.encode("utf-8") if development_origin else None
+                if supplied is not None and supplied not in {expected, trusted}:
                     await send({"type": "websocket.close", "code": 1008})
                     return
             await self.application(scope, receive, send)
@@ -155,15 +164,16 @@ def create_app(args, token, ready, publish):
         return {"accepted": True}
 
     if args.backend_url:
-        install_proxy(app, args.backend_url)
-    assets = frontend_path(args.edition)
-    if not (assets / "index.html").is_file():
-        raise FileNotFoundError(f"未找到页面资源：{assets}，请先构建对应前端")
-    app.mount("/", StaticFiles(directory=assets, html=True), name="desktop_frontend")
+        install_proxy(app, args.backend_url, development_origin)
+    if not getattr(args, "development", False):
+        assets = frontend_path(args.edition)
+        if not (assets / "index.html").is_file():
+            raise FileNotFoundError(f"未找到页面资源：{assets}，请先构建对应前端")
+        app.mount("/", StaticFiles(directory=assets, html=True), name="desktop_frontend")
     return app
 
 
-def install_proxy(app, backend):
+def install_proxy(app, backend, development_origin=None):
     """只转发已有接口，不在Windows中嵌入或伪造ROS运行库。"""
     import httpx
     import ssl
@@ -185,6 +195,9 @@ def install_proxy(app, backend):
     @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"])
     async def api_proxy(path: str, request: Request):
         headers = {key: value for key, value in request.headers.items() if key.lower() not in HOP_HEADERS}
+        if "origin" in headers:
+            # 写请求已通过本侧车的来源校验，上游看到的是受信任代理自身来源。
+            headers["origin"] = backend
         try:
             response = await request.app.state.proxy_client.request(
                 request.method, backend + request.url.path, params=list(request.query_params.multi_items()),
@@ -196,7 +209,7 @@ def install_proxy(app, backend):
 
     @app.websocket("/ws/{path:path}")
     async def socket_proxy(path: str, incoming: WebSocket):
-        if incoming.headers.get("origin") not in {None, f"http://{incoming.headers.get('host')}"}:
+        if incoming.headers.get("origin") not in {None, f"http://{incoming.headers.get('host')}", development_origin}:
             await incoming.close(code=1008)
             return
         target = backend.replace("https://", "wss://", 1).replace("http://", "ws://", 1) + incoming.url.path

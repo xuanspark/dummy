@@ -1,0 +1,83 @@
+{
+  "edition": "ros2",
+  "checks": {
+    "native_navigation": true,
+    "vue_rendered": true,
+    "edition_label": true,
+    "health_proxy": true,
+    "same_origin_write": true,
+    "websocket_live": true,
+    "separate_database": true,
+    "single_instance": true,
+    "hmr_updated": true,
+    "hmr_without_reload": true,
+    "hmr_restored": true,
+    "refresh": true,
+    "backend_reload": true,
+    "reload_keeps_frontend": true,
+    "websocket_reconnect_after_reload": true,
+    "clean_exit": true,
+    "owned_frontend_stopped": true,
+    "owned_backend_stopped": true,
+    "external_backend_retained": true
+  },
+  "errors": [],
+  "resources_before": {
+    "monotonic": 317204.0,
+    "host_memory_percent": 84.5,
+    "available_mib": 2410.96484375,
+    "test_memory_percent": 0.1685834221781862,
+    "cpu_seconds": 0.1875,
+    "logical_cpus": 16,
+    "pids": [
+      34464
+    ]
+  },
+  "backend_scope": "显式软件模拟上游，仅验收ROS界面和代理，不代表ROS运行库或实机测试",
+  "write_response": {
+    "body": {
+      "created_at": "2026-12-11T09:53:16.519371+00:00",
+      "id": 1,
+      "name": "原生桌面验收",
+      "note": "隔离数据库软件验证",
+      "points": [],
+      "revision": 1,
+      "updated_at": "2026-12-11T09:53:16.519371+00:00"
+    },
+    "status": 201
+  },
+  "saved_program_id": 1,
+  "frontend": {
+    "application": "t3-workbench",
+    "edition": "ros2",
+    "mode": "development",
+    "backend": "http://127.0.0.1:3770",
+    "hmr": true
+  },
+  "session": {
+    "version": "0.2.0",
+    "host_pid": 38548,
+    "sidecar_pid": 26196,
+    "sidecar_url": "http://127.0.0.1:3770",
+    "data_dir": "D:\\Desktop\\t3\\desktop\\artifacts\\native-validation\\ros2-data",
+    "frontend": {
+      "application": "t3-workbench",
+      "edition": "ros2",
+      "mode": "development",
+      "backend": "http://127.0.0.1:3770",
+      "hmr": true
+    }
+  },
+  "resources_after": {
+    "monotonic": 317249.656,
+    "host_memory_percent": 84.7,
+    "available_mib": 2373.58203125,
+    "test_memory_percent": 0.18061074705506305,
+    "cpu_seconds": 0.328125,
+    "logical_cpus": 16,
+    "pids": [
+      34464
+    ]
+  },
+  "passed": true
+}

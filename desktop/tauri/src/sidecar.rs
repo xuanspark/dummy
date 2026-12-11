@@ -19,7 +19,7 @@ pub struct Session {
 impl Session {
     fn verified(&self, edition: &str, backend: Option<&str>) -> bool {
         let Ok(url) = tauri::Url::parse(&self.url) else { return false; };
-        if self.application != "t3-sidecar" || self.version != "0.1.1" || self.edition != edition
+        if self.application != "t3-sidecar" || self.version != "0.2.0" || self.edition != edition
             || self.backend_url.as_deref().map(|v| v.trim_end_matches('/')) != backend.map(|v| v.trim_end_matches('/'))
             || url.scheme() != "http" || url.host_str() != Some("127.0.0.1")
             || url.path() != "/" || url.query().is_some() || url.fragment().is_some()

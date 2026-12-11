@@ -65,6 +65,35 @@ class ShutdownTests(unittest.TestCase):
 
 
 class SidecarTests(unittest.TestCase):
+    def test_only_explicit_development_origin_can_write(self):
+        args = arguments(simulation=False)
+        args.development = True
+        args.development_origin = "http://127.0.0.1:5188"
+        app, _ = application(args)
+        with TestClient(app) as client:
+            self.assertEqual(client.post("/api/programs", json={"name": "开发程序"}, headers={"origin": args.development_origin}).status_code, 201)
+            self.assertEqual(client.post("/api/programs", json={"name": "拒绝外站"}, headers={"origin": "http://other.invalid"}).status_code, 403)
+            self.assertEqual(client.post("/api/programs", json={"name": "拒绝其他端口"}, headers={"origin": "http://127.0.0.1:5189"}).status_code, 403)
+            with client.websocket_connect("/ws/status", headers={"origin": args.development_origin}) as stream:
+                self.assertFalse(stream.receive_json()["robot"]["connected"])
+
+    def test_development_origin_is_not_enabled_in_release_or_for_remote_host(self):
+        for development, origin in [(False, "http://127.0.0.1:5188"), (True, "http://other.invalid")]:
+            args = arguments()
+            args.development = development
+            args.development_origin = origin
+            with self.assertRaisesRegex(ValueError, "开发来源"):
+                application(args)
+
+    def test_development_does_not_require_static_build(self):
+        args = arguments(simulation=False)
+        args.development = True
+        with patch("desktop.sidecar.frontend_path", side_effect=AssertionError("开发模式不读取dist")):
+            app, _ = application(args)
+            with TestClient(app) as client:
+                self.assertTrue(client.get("/api/health").json()["ok"])
+                self.assertEqual(client.get("/").status_code, 404)
+
     def test_local_serial_does_not_open_port_and_uses_isolated_database(self):
         app, args = application(arguments(simulation=False))
         with TestClient(app) as client:

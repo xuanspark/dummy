@@ -12,12 +12,30 @@ const server = await createServer({
   clearScreen: false,
   server: { host: '127.0.0.1', port: Number(port), strictPort: true, open: false },
 })
-await server.listen()
-server.printUrls()
+let stopping = false
+async function shutdown(code = 0) {
+  if (stopping) return
+  stopping = true
+  try { await server.close() }
+  finally { process.exit(code) }
+}
 
+// 私有标准输入只由创建此服务的协调器持有，不增加网络停止接口。
+process.stdin.setEncoding('utf8')
+let input = ''
+process.stdin.on('data', value => {
+  input += value
+  if (input.includes('shutdown\n')) void shutdown()
+})
+process.stdin.on('end', () => { void shutdown() })
 for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.on(signal, async () => {
-    await server.close()
-    process.exit(0)
-  })
+  process.on(signal, () => { void shutdown() })
+}
+
+try {
+  await server.listen()
+  server.printUrls()
+} catch (error) {
+  console.error(error)
+  await shutdown(1)
 }

@@ -1,6 +1,6 @@
 {
   "name": "host-pc",
-  "version": "1.8.2",
+  "version": "1.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "html:check": "node ../../devtools/html_preview/build.mjs --check",
     "html:status": "node ../../devtools/html_preview/build.mjs --status",
     "html:build": "node ../../devtools/html_preview/build.mjs --offline-only",
-    "desktop:dev": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start.ps1 -Edition local",
+    "desktop:dev": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start-webview2.ps1 -Edition local",
     "desktop:tauri": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../../desktop/start-tauri.ps1 -Edition local",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1"

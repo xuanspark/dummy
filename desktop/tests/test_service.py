@@ -85,6 +85,7 @@ class DesktopServiceTests(unittest.TestCase):
         service = self.service()
         service.process = MagicMock()
         service.process.poll.return_value = None
+        service.process.stdin = None
         service.close()
         service.process.terminate.assert_called_once()
         service.process.kill.assert_not_called()
@@ -96,10 +97,19 @@ class DesktopServiceTests(unittest.TestCase):
         service.close()
         service.process.terminate.assert_not_called()
 
+    def test_owned_frontend_receives_graceful_shutdown_before_termination(self):
+        service = self.service()
+        service.process = MagicMock()
+        service.process.poll.return_value = None
+        service.close()
+        service.process.stdin.write.assert_called_once_with(b"shutdown\n")
+        service.process.terminate.assert_not_called()
+
     def test_unresponsive_owned_frontend_uses_bounded_cleanup(self):
         service = self.service()
         service.process = MagicMock()
         service.process.poll.return_value = None
+        service.process.stdin = None
         service.process.wait.side_effect = [subprocess.TimeoutExpired("vite", 5), 0]
         service.close()
         service.process.kill.assert_called_once()

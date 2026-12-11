@@ -116,7 +116,7 @@ class FrontendService:
         with (self.folder / "vite.stdout.log").open("ab") as output, (self.folder / "vite.stderr.log").open("ab") as errors:
             self.process = subprocess.Popen(
                 command, cwd=self.config.frontend, env=environment,
-                stdin=subprocess.DEVNULL, stdout=output, stderr=errors, creationflags=flags,
+                stdin=subprocess.PIPE, stdout=output, stderr=errors, creationflags=flags,
             )
         self.emit("frontend_started", pid=self.process.pid, url=self.config.url)
         deadline = time.monotonic() + 45
@@ -135,6 +135,16 @@ class FrontendService:
     def close(self):
         # 不按端口或名称结束进程，绝不停止复用服务及后端。
         if self.process is not None and self.process.poll() is None:
+            if self.process.stdin is not None:
+                try:
+                    self.process.stdin.write(b"shutdown\n")
+                    self.process.stdin.flush()
+                    self.process.wait(timeout=45)
+                    self.process.stdin.close()
+                    self.emit("owned_frontend_stopped", pid=self.process.pid, graceful=True)
+                    return
+                except (OSError, ValueError, subprocess.TimeoutExpired):
+                    self.emit("frontend_shutdown_timeout", pid=self.process.pid)
             self.process.terminate()
             try:
                 self.process.wait(timeout=5)
