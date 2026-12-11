@@ -6,12 +6,16 @@ from functools import partial
 from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
+import sys
 from threading import Thread
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
 from verify_connection import QuietHandler, ROOT
+
+sys.path.insert(0, str(ROOT / 'shared/device'))
+from robot_link.catalog import command_catalog
 
 
 def verify(browser, edition, folder):
@@ -37,6 +41,7 @@ def verify(browser, edition, folder):
     def add(direction, text, source):
         seq = len(entries) + 1
         entries.append({"seq": seq, "direction": direction, "text": text, "source": source,
+                        "transaction_id": int(text.split(':')[1].split()[0]),
                         "at": (start + timedelta(milliseconds=seq)).isoformat(timespec="milliseconds")})
 
     add("tx", "T:100 #STATUS", "poll")
@@ -51,6 +56,8 @@ def verify(browser, edition, folder):
             body = {"ok": True, "runtime": "serial", "version": "终端隔离夹具"}
         elif path == "/api/device/ports":
             body = {"ports": []}
+        elif path == "/api/device/commands":
+            body = command_catalog()
         elif path == "/api/device/logs":
             log_fetches += 1
             # 每批日志同时维持状态心跳，避免夹具静默制造无关的过期提示。
@@ -91,7 +98,9 @@ def verify(browser, edition, folder):
         expect(tx).to_have_count(0)
         expect(rx).to_have_count(0)
         command = page.get_by_role("textbox", name="终端命令", exact=True)
-        command.fill("#GETSPEED")
+        command.fill("#getspee")
+        command.press("Tab")
+        expect(command).to_have_value("#GETSPEED")
         page.get_by_role("button", name="发送", exact=True).click()
         expect(tx).to_have_count(1)
         expect(rx).to_have_count(1)
@@ -100,13 +109,21 @@ def verify(browser, edition, folder):
         expect(rx).to_have_count(1)
         expect(terminal).not_to_contain_text("设备已确认指令完成")
         expect(terminal).not_to_contain_text("T:100")
-        expect(tx.first).to_contain_text("T:101 #GETSPEED")
-        expect(rx.first).to_contain_text("R:101 GetSpeed OK")
+        expect(tx.first).to_contain_text(">>>#GETSPEED")
+        expect(rx.first).to_contain_text("<<<GetSpeed OK")
+        assert tx.first.get_attribute('title') == 'T:101 #GETSPEED'
         displayed = terminal.locator(".log-line").all_text_contents()
         directions = terminal.locator(".log-line.tx, .log-line.rx").evaluate_all(
             "rows => rows.map(row => row.classList.contains('tx') ? 'tx' : 'rx')")
         if directions != ["tx", "rx"]:
             raise AssertionError("接收记录错误排在发送记录之前")
+        page.locator('.terminal-tools').get_by_role('button', name='发送', exact=True).click()
+        expect(rx).to_have_count(0)
+        expect(tx).to_have_count(1)
+        page.locator('.terminal-tools').get_by_role('button', name='全部', exact=True).click()
+        page.get_by_role('button', name='跟随回显', exact=True).click()
+        expect(page.get_by_role('button', name='暂停滚动', exact=True)).to_have_attribute('aria-pressed', 'false')
+        page.get_by_role('button', name='暂停滚动', exact=True).click()
         command.fill("#GETSPEED")
         page.get_by_role("button", name="发送", exact=True).click()
         expect(tx).to_have_count(2)
@@ -119,7 +136,7 @@ def verify(browser, edition, folder):
         page.get_by_role("button", name="发送", exact=True).click()
         expect(tx).to_have_count(1)
         expect(rx).to_have_count(1)
-        expect(tx.first).to_contain_text("T:103")
+        assert tx.first.get_attribute('title') == 'T:103 #GETSPEED'
         if errors:
             raise AssertionError(f"页面脚本错误：{errors}")
         return {"edition": edition, "passed": True, "poll_hidden": True,
@@ -143,6 +160,14 @@ def main():
     parser = argparse.ArgumentParser(description="双版终端无头验收")
     parser.add_argument("--folder", type=Path, required=True)
     args = parser.parse_args()
+    sys.path.insert(0, str(ROOT / 'teach-studio/scripts'))
+    sys.path.insert(0, str(ROOT))
+    from background_guard import snapshot, violations
+    from desktop.resources import cpu_limit
+    job = cpu_limit()
+    blockers = violations(snapshot())
+    if blockers:
+        raise RuntimeError('资源检查未通过：' + '；'.join(blockers))
     args.folder.mkdir(parents=True, exist_ok=False)
     results = []
     with sync_playwright() as playwright:

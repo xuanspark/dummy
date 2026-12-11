@@ -43,8 +43,8 @@ function createSockets() {
     constructor(url) { this.url = url; sockets.push(this) }
     close() { this.closed = true }
     open() { this.onopen?.() }
-    packet(robot = normal, task = null) {
-      this.onmessage?.({ data: JSON.stringify({ type: 'status', robot, task }) })
+    packet(robot = normal, task = null, extra = {}) {
+      this.onmessage?.({ data: JSON.stringify({ type: 'status', robot, task, ...extra }) })
     }
     fail() { this.onerror?.(); this.onclose?.() }
   }
@@ -302,6 +302,50 @@ test('日志请求失败不伪装成设备离线，增量游标仍可重试', as
   await h.advance(1000)
   assert.equal(h.result.logs[0].text, '设备反馈')
   assert.equal(h.calls.filter(path => path === '/device/logs?after=0').length, 2)
+  h.updates.stop()
+})
+
+test('推送与在途HTTP重叠只追加一次，日志推送静默时恢复HTTP补取', async () => {
+  const pending = deferred()
+  let reads = 0
+  const batch = { session_id: 'a', cursor: 2, entries: [{ seq: 1, text: 'tx' }, { seq: 2, text: 'rx' }] }
+  const h = harness({ request: path => {
+    if (path === '/health') return { runtime: 'serial' }
+    if (path.startsWith('/device/logs')) return reads++ === 0 ? pending.promise : batch
+  } })
+  const status = { ...normal, simulation: false, log_session_id: 'a' }
+  h.updates.start()
+  h.sockets[0].packet(status)
+  await flush()
+  h.sockets[0].packet(status, null, { logs: batch })
+  pending.resolve(batch)
+  await flush()
+  assert.deepEqual(h.result.logs.map(row => row.seq), [1, 2])
+  for (let i = 0; i < 2; i++) {
+    await h.advance(1000)
+    h.sockets[0].packet(status)
+  }
+  assert.equal(reads, 1)
+  await h.advance(1000)
+  assert.equal(reads, 2)
+  assert.deepEqual(h.result.logs.map(row => row.seq), [1, 2])
+  h.updates.stop()
+})
+
+test('新会话推送从1开始，旧会话迟到消息和较小游标不能回退已接受位置', async () => {
+  const h = harness()
+  h.updates.start()
+  await flush()
+  const socket = h.sockets[0]
+  const batch = (session, seq) => ({ logs: { session_id: session, cursor: seq, entries: [{ seq, text: `${session}:${seq}` }] } })
+  const status = session => ({ ...normal, log_session_id: session })
+  socket.packet(status('a'), null, batch('a', 90))
+  socket.packet(status('a'), null, batch('a', 1))
+  socket.packet(status('a'), null, batch('a', 90))
+  socket.packet(status('b'), null, batch('b', 1))
+  socket.packet(status('b'), null, batch('a', 91))
+  socket.packet(status('b'), null, batch('b', 1))
+  assert.deepEqual(h.result.logs.map(row => row.text), ['a:90', 'b:1'])
   h.updates.stop()
 })
 

@@ -94,6 +94,10 @@ export async function request(path, method = 'GET', body) {
   readStatus()
   if (path === '/health') return { ok: true, runtime: 'offline_preview', version: '离线预览' }
   if (path === '/status') return readStatus()
+  if (path === '/device/commands') return { commands: ['#STATUS', '#GETJPOS', '#GETSPEED', '!START', '!HOME', '!STOP', '!RESUME', '!HD_O', '!HD_C', '!HD_POS'].map(name => ({
+    name, example: name === '!HD_POS' ? '!HD_POS 50' : name,
+    description: '离线交互示例，不发送设备指令', readonly: name.startsWith('#'),
+  })) }
   if (path === '/device/ports') return { ports: [{ device: '离线演示', description: '本地交互示例' }] }
   if (path === '/device/command') {
     const command = String(body?.command || '').trim()

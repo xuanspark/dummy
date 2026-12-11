@@ -3,8 +3,15 @@
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict
 
+from .catalog import command_catalog
+
 
 router = APIRouter(prefix="/api/device")
+
+
+@router.get("/commands")
+def commands():
+    return command_catalog()
 
 
 class ConnectionBody(BaseModel):

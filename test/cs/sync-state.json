@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T10:15:15.873Z",
+  "updatedAt": "2026-12-11T10:54:19.360Z",
   "files": {
     "shared/workbench/Integrated/BasicSettings/BasicSettings.css": "51c464862d5458e6eca9b0d8ef3752d05122e2ecc2e2f0b87e1e5d36b5468f36",
     "shared/workbench/Integrated/BasicSettings/BasicSettings.js": "3c8597949f483bcb89bab062a4aed8f9ee809da383e48aec94becbcd9c69b068",
@@ -10,8 +10,8 @@
     "shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.css": "3c36418fbef3c3707001c114647a58f777a209a4e7c02834a2b9565173c2a351",
     "shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.js": "e72c230fc873804b007d0bf669a35a7f909089943339d81f3fe2cdc8ffe71ebb",
     "shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue": "c6d46e29112461d8df0ee6bbfb985056a7128eb270071f5e8f6970a1eb0e880e",
-    "shared/workbench/Integrated/Integrated.css": "96bad24f5bc455cdd344cdeb273300646c168b1d09bf781d3ce837f544c400d5",
-    "shared/workbench/Integrated/Integrated.js": "c02e370a4193eae10dba708e140879f5ad91c940569dcedad106b3140f8f02d7",
+    "shared/workbench/Integrated/Integrated.css": "647e633611bd7602546f1a7c48923091a28e23e53822b78e2ab72342c89d3937",
+    "shared/workbench/Integrated/Integrated.js": "1865f7610c51540855afe712dd3c7faeb56b82ddd2950c52680aa3b5e49b81ea",
     "shared/workbench/Integrated/Integrated.vue": "d14c61ce3e8588d4d7e1869ba9fec4de0f6a6b2f84440ffd2de008e3ff37ef22",
     "shared/workbench/Integrated/MotionControl/MotionControl.css": "15b7bbf39372537178d0153022661ee4325174b938c90306a4e636b40a21c42b",
     "shared/workbench/Integrated/MotionControl/MotionControl.js": "bcfc8bd349473417939580cfa94cae647149ca5e4b3fb222a46fe4b2f2f451d6",
@@ -28,9 +28,10 @@
     "shared/workbench/deviceConnection.mjs": "d0d5fd9e32e6d94a0fac4ae6870fa2f7d38fe0fe50fe74d698b0975aa8ab0c9a",
     "shared/workbench/diagnostics.mjs": "b34e7e92792838f3a60688f8c644eb58856e1c3068b8eb7a8ad72699d1eac32b",
     "shared/workbench/statusChannel.mjs": "f5ac276ffe21f211088818ad33e461d5316b6efcde080dd50fb18f06d090a3b1",
-    "shared/workbench/statusUpdates.mjs": "73f5576663b823abdc9cc0083218e87f7662230a197b452a70539062d9c2f1aa",
+    "shared/workbench/statusUpdates.mjs": "da60c2f7a990fb6aa137494837c96c9e327f7d386e4f2fe8811e066065e7ffb2",
+    "shared/workbench/terminalCommands.mjs": "d05a9f7c485f43d1a56a16ac8eaa896c080ab384c0783d8ee8775adc5b3964bf",
     "shared/workbench/terminalLog.mjs": "fe645a1c2ea27d7052fdc45a861253af18581609d271975cf8867a9bec04ee0b",
-    "shared/workbench/useWorkbench.js": "39c1ba06fdba2e57d1b8b9cd5abd455787d9632cfebc6fbc1ae7a7fe8f3e848a",
+    "shared/workbench/useWorkbench.js": "148da61841c5914f1a238383de225091e262a2757387c1e021c03a616f01f1ce",
     "shared/workbench/views/BasicSettings/BasicSettings.css": "f3e2bfdc896ef750d4909e5c66602003d3630ed7fb7833a95f237ac70a10d190",
     "shared/workbench/views/BasicSettings/BasicSettings.js": "4d23369b2b5f6c3748cfd3f1ebac99906bc88d6ba4e79169b4e1f44e7987f945",
     "shared/workbench/views/BasicSettings/BasicSettings.vue": "7e7b6c7cf3d14432b2ba8f93b399a30e11e037e9aabd92a4ea6d4a22f67c4ee9",
@@ -51,12 +52,27 @@
     "shared/pages/Teach/page.css": "30147d9dcdf7d7b92356360e7715929d082b5212c9d25ede497873c613b67e70",
     "shared/pages/Teach/page.html": "31b47b0993e4afc396b8ccfef59d7a48576391f38b87524e6c414b15f5c00e99",
     "shared/pages/Workbench/page.css": "30147d9dcdf7d7b92356360e7715929d082b5212c9d25ede497873c613b67e70",
-    "shared/pages/Workbench/page.html": "bb7333a53d6800cb8f834f756fef0a5fdb2e67d5d4c2c1f2296273b563c74c2f"
+    "shared/pages/Workbench/page.html": "f2a1fd51c3e326d877a1941f93f1c5e5196f35c1bf082b0980bae509af753814"
   },
   "lastChanges": [
     {
       "frontend": "shared/workbench/Integrated/Integrated.css",
       "html": "test/cs/source/Integrated/Integrated.css",
+      "direction": "frontend-to-html"
+    },
+    {
+      "frontend": "shared/workbench/Integrated/Integrated.js",
+      "html": "test/cs/source/Integrated/Integrated.js",
+      "direction": "frontend-to-html"
+    },
+    {
+      "frontend": "shared/workbench/terminalCommands.mjs",
+      "html": "test/cs/source/terminalCommands.mjs",
+      "direction": "frontend-to-html"
+    },
+    {
+      "frontend": "shared/pages/Workbench/page.html",
+      "html": "test/cs/pages/Workbench/page.html",
       "direction": "frontend-to-html"
     }
   ]

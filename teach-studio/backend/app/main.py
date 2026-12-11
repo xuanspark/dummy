@@ -15,6 +15,7 @@ from app.config import Settings
 from app.core.runtime import LocalRuntime
 from app.core.store import Store
 from robot_link.api import router as device_router
+from robot_link.events import DeviceLogStream
 
 
 def create_app(settings=None):
@@ -41,7 +42,7 @@ def create_app(settings=None):
         finally:
             await asyncio.to_thread(runtime.close)
 
-    application = FastAPI(title="机械臂示教工作台", version="0.8.6", lifespan=lifespan)
+    application = FastAPI(title="机械臂示教工作台", version="0.9.0", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
     application.include_router(motion_router)
@@ -65,7 +66,7 @@ def create_app(settings=None):
 
     @application.get("/api/health")
     def health(request: Request):
-        return {"ok": True, "version": "0.8.6", "runtime": request.app.state.runtime.mode}
+        return {"ok": True, "version": "0.9.0", "runtime": request.app.state.runtime.mode}
 
     @application.get("/api/status")
     def status(request: Request):
@@ -74,15 +75,22 @@ def create_app(settings=None):
     @application.websocket("/ws/status")
     async def status_stream(socket: WebSocket):
         await socket.accept()
+        logs = DeviceLogStream()
         try:
             while True:
                 status = socket.app.state.runtime.status()
                 task_id = status.get("active_task_id")
                 task = await asyncio.to_thread(socket.app.state.store.get_task, task_id) if task_id else None
-                await socket.send_json({"type": "status", "robot": status, "task": task})
+                packet = {"type": "status", "robot": status, "task": task}
+                batch = logs.poll(socket.app.state.runtime, status)
+                if batch is not None:
+                    packet["logs"] = batch
+                await socket.send_json(packet)
                 await asyncio.sleep(0.2)
         except WebSocketDisconnect:
             pass
+        finally:
+            logs.close()
 
     frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
     if frontend_dist.is_dir():
