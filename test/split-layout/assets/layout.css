@@ -775,14 +775,16 @@ input[type="checkbox"] { accent-color: #2b73bd;
 }
 /* 本页样式单独保存，通过双向同步与另一份文件保持一致。 */
 #app {
+  display: block;
   min-width: 720px;
   height: 100dvh;
   overflow: hidden;
 }
 .test-board-preview {
   --test-board-scale: 0.72;
-  width: calc(100% / var(--test-board-scale));
-  height: calc(100dvh / var(--test-board-scale));
+  width: 1441.667px;
+  max-width: calc(100% / var(--test-board-scale));
+  height: min(1061.111px, calc(100dvh / var(--test-board-scale)));
   margin: 0 auto;
   transform: scale(var(--test-board-scale));
   transform-origin: top left;
@@ -831,6 +833,17 @@ input[type="checkbox"] { accent-color: #2b73bd;
 .test-board-pane > * .basic-layout,
 .test-board-pane > * .motion-layout {
   min-width: 780px;
+}
+.test-board-pane input[type="range"] {
+  height: 8px;
+}
+.test-board-pane input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+}
+.test-board-pane input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
 }
 .test-board-terminal {
   min-height: 264px;
