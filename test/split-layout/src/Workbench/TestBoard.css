@@ -9,7 +9,8 @@
   width: calc(100% / var(--test-board-scale));
   height: calc(100dvh / var(--test-board-scale));
   margin: 0 auto;
-  zoom: var(--test-board-scale);
+  transform: scale(var(--test-board-scale));
+  transform-origin: top left;
 }
 
 .test-board-preview .system-strip {
