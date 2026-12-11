@@ -1,0 +1,38 @@
+<aside class="monitor-panel" aria-label="共享监控区">
+  <header class="monitor-heading">
+    <div><span class="monitor-eyebrow">工作台监控</span><h2>机械臂状态</h2></div>
+    <span class="monitor-badge">离线示例</span>
+  </header>
+  <div class="monitor-state"><i></i>{{ stateName }}<span>J1—J7</span></div>
+  <div class="monitor-figure">
+    <svg viewBox="0 0 300 250" role="img" aria-label="机械臂二维姿态示意">
+      <defs>
+        <pattern id="preview-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#dbe7f0" stroke-width="0.6" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="300" height="250" fill="url(#preview-grid)" />
+      <ellipse cx="126" cy="223" rx="92" ry="12" fill="#d5e3ee" opacity="0.55" />
+      <path d="M28 224 H275 M72 224 V28" fill="none" stroke="#a6bfce" stroke-width="1" stroke-dasharray="3 4" />
+      <text x="273" y="238">X</text><text x="59" y="28">Z</text>
+      <rect x="46" y="206" width="53" height="16" rx="4" fill="#617d93" />
+      <polyline :points="points.line" class="arm-outline" />
+      <polyline :points="points.line" class="arm-body" />
+      <circle v-for="(point, index) in points.joints" :key="index" :cx="point.x" :cy="point.y" r="9" fill="#eaf4fc" stroke="#4a8abc" stroke-width="3" />
+      <g :transform="`translate(${points.tip.x}, ${points.tip.y})`">
+        <rect x="-5" y="-8" width="17" height="17" rx="3" fill="#547f9e" />
+        <path d="M12 -7 H24 V-1 M12 8 H24 V2" fill="none" stroke="#547f9e" stroke-width="4" />
+      </g>
+    </svg>
+    <span class="monitor-caption">二维姿态示意 · 非实际空间位置</span>
+  </div>
+  <dl class="monitor-joints">
+    <div v-for="joint in joints" :key="joint.name"><dt>{{ joint.name }}</dt><dd>{{ joint.value }}</dd></div>
+    <div class="monitor-hand"><dt>J7 开度</dt><dd>{{ hand }}</dd></div>
+  </dl>
+  <section class="monitor-task" aria-label="示例任务进度">
+    <div><span>回放进度</span><b>{{ progress.completed }} / {{ progress.total }}</b></div>
+    <progress :value="progress.percent" max="100" aria-label="示例任务完成百分比"></progress>
+  </section>
+  <footer class="monitor-footer">三页共用此监控区。测试数据仅在本预览内变化，不连接机械臂。</footer>
+</aside>
