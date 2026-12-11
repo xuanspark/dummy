@@ -56,24 +56,23 @@ namespace T3Desktop
             StartPosition = FormStartPosition.CenterScreen;
             ShowInTaskbar = true;
             WindowState = show ? FormWindowState.Normal : FormWindowState.Minimized;
-            var menu = new MenuStrip();
-            var development = new ToolStripMenuItem("开发");
-            var refresh = new ToolStripMenuItem("刷新页面", null, (sender, args) => { if (browser.CoreWebView2 != null) browser.Reload(); });
-            refresh.ShortcutKeys = Keys.F5;
-            var tools = new ToolStripMenuItem("开发工具", null, (sender, args) => { if (browser.CoreWebView2 != null) browser.CoreWebView2.OpenDevToolsWindow(); });
-            tools.ShortcutKeys = Keys.F12;
-            development.DropDownItems.Add(refresh);
-            development.DropDownItems.Add(tools);
-            development.DropDownItems.Add("退出", null, (sender, args) => Close());
-            menu.Items.Add(development);
-            MainMenuStrip = menu;
             browser = new WebView2 { Dock = DockStyle.Fill };
             Controls.Add(browser);
-            Controls.Add(menu);
             Shown += OnShown;
             FormClosing += OnClosing;
             ResumeLayout(false);
             PerformLayout();
+        }
+
+        protected override bool ProcessCmdKey(ref Message message, Keys keys)
+        {
+            // 开发快捷键不再依赖占用整行的菜单栏。
+            if (browser.CoreWebView2 != null)
+            {
+                if (keys == Keys.F5) { browser.Reload(); return true; }
+                if (keys == Keys.F12) { browser.CoreWebView2.OpenDevToolsWindow(); return true; }
+            }
+            return base.ProcessCmdKey(ref message, keys);
         }
 
         private async void OnShown(object sender, EventArgs args)
@@ -148,6 +147,8 @@ namespace T3Desktop
                         zoom = browser.ZoomFactor,
                         browserWidth = browser.ClientSize.Width,
                         browserHeight = browser.ClientSize.Height,
+                        clientWidth = ClientSize.Width,
+                        clientHeight = ClientSize.Height,
                         screenWidth = bounds.Width,
                         screenHeight = bounds.Height
                     });

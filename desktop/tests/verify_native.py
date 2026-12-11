@@ -129,6 +129,10 @@ def main():
         check("page_pixel_ratio", abs(page["dpr"] - display["dpi"] / 96) < 0.02)
         check("physical_pixel_rendering", abs(page["width"] * page["dpr"] - display["browserWidth"]) <= 2)
         check("desktop_logical_width", page["width"] >= 1000)
+        check("webview_fills_client", display["browserWidth"] == display["clientWidth"] and display["browserHeight"] == display["clientHeight"])
+        layout = command("evaluate", "(() => { const box=document.querySelector('.integrated-shell').getBoundingClientRect(); return {x:box.x,y:box.y,width:box.width,height:box.height,viewportWidth:innerWidth,viewportHeight:innerHeight}; })()")
+        result["layout"] = layout
+        check("workbench_fills_viewport", abs(layout["x"]) < 1 and abs(layout["y"]) < 1 and abs(layout["width"] - layout["viewportWidth"]) < 1 and abs(layout["height"] - layout["viewportHeight"]) < 1)
         title = command("evaluate", "document.querySelector('.system-strip')?.textContent || ''")
         check("edition_label", ("ROS 2 版" if args.edition == "ros2" else "普通版") in title)
         check("health_proxy", read_json(f"http://127.0.0.1:{port}/api/health")["ok"])

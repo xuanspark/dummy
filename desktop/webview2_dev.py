@@ -16,7 +16,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 from desktop.service import DesktopConfig, EDITIONS, FrontendService, InstanceLock, ROOT
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 
 def parse_args():
     parser = argparse.ArgumentParser(description="T3原生WebView2开发窗口")

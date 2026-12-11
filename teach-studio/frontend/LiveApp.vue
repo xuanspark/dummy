@@ -1,7 +1,8 @@
 <script setup>
 import Workbench from '../../shared/workbench/Integrated/Integrated.vue'
+import metadata from './package.json'
 </script>
 
 <template>
-  <Workbench edition="ros2" version="0.10.2" />
+  <Workbench edition="ros2" :version="metadata.version" />
 </template>
