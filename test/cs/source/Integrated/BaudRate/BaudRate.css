@@ -42,11 +42,14 @@
   position: absolute;
   z-index: 40;
   top: calc(100% + 4px);
-  right: 0;
-  left: 0;
-  min-width: 85px;
+  left: 50%;
+  width: 104px;
+  min-width: 80px;
+  max-width: 100%;
+  transform: translateX(-50%);
   max-height: min(220px, 40vh);
   overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
   margin: 0;
   padding: 4px;
   border: 1px solid #aac8e4;
@@ -56,6 +59,7 @@
   list-style: none;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .baud-options li {
