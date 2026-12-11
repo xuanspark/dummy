@@ -29,7 +29,7 @@
 }
 
 .test-board-shell {
-  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr) minmax(132px, 24%);
+  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr) minmax(264px, 32%);
 }
 
 .test-board-content {
@@ -40,11 +40,13 @@
   min-height: 0;
   margin: 0 8px;
   padding: 0 0 7px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .test-board-pane {
   min-width: 0;
+  flex: 0 0 auto;
   border: 1px solid #d4e2ee;
   border-radius: 7px;
   background: #fff;
@@ -54,7 +56,7 @@
 .test-board-pane > * {
   min-width: 0;
   padding: 8px 12px;
-  overflow-x: auto;
+  overflow: auto;
 }
 
 .test-board-pane > * .basic-layout,
@@ -63,7 +65,7 @@
 }
 
 .test-board-terminal {
-  min-height: 132px;
+  min-height: 264px;
   margin: 0 8px 7px;
 }
 
