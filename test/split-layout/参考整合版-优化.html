@@ -113,6 +113,8 @@ input, select { border: 1px solid #c8daea; color: #2b415b; background: #f9fcff; 
 .motion-actions .quick span { font-size: 9px; }
 
 .hand-control-line { display: grid; grid-template-columns: 75px 75px 1px minmax(0, 1fr) 100px; gap: 8px; align-items: center; margin-bottom: 10px; }
+.hand-control-line .hand-setting-group { min-width: 0; }
+.hand-position-button { height: 32px; min-width: 76px; padding: 2px 4px; }
 .line-separator { width: 1px; height: 20px; background: #d4e1ed; }
 .hand-setting-group { display: flex; align-items: center; gap: 6px; }
 .unit-input { display: flex; align-items: center; border: 1px solid #c7dceD; border-radius: 4px; background: #f7fbff; height: 28px; }
@@ -201,25 +203,38 @@ body { display: grid; place-items: center; overflow: hidden; }
 .page-pane.active { width: 100%; min-width: 0; }
 .split-container {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(640px, .92fr);
-  gap: 16px;
+  grid-template-columns: minmax(280px, .78fr) minmax(620px, 1.22fr);
+  gap: 12px;
 }
 #page-basic_motion .monitor-panel {
   min-width: 0;
-  display: grid;
-  grid-template-rows: minmax(190px, .82fr) minmax(350px, 1.18fr);
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 #page-basic_motion .model-area,
-#page-basic_motion .motion-area,
 #page-basic_motion .control-panel { min-width: 0; min-height: 0; }
-#page-basic_motion .motion-area { overflow: auto; }
 #page-basic_motion .control-panel {
   width: auto;
   flex: initial;
   overflow: auto;
 }
 #page-basic_motion .basic-layout { min-width: 0; }
+#page-basic_motion .motion-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #e1eaf2;
+  border-radius: 6px;
+  background: #fff;
+  overflow: visible;
+}
+#page-basic_motion .motion-header { margin-bottom: 0; }
+#page-basic_motion .joint-rows { flex: none; }
 #page-basic_motion .data-panel { min-height: 220px; }
 #page-teach > div {
   display: grid !important;
@@ -237,7 +252,7 @@ body { display: grid; place-items: center; overflow: hidden; }
 .terminal-output { min-height: 0; }
 @media (max-width: 1500px) {
   .split-container,
-  #page-teach > div { grid-template-columns: minmax(0, 1fr) minmax(560px, .92fr) !important; }
+  #page-teach > div { grid-template-columns: minmax(250px, .72fr) minmax(560px, 1.28fr) !important; }
   .control-panel { padding: 10px; }
 }
 @media (max-width: 760px) {
@@ -322,25 +337,29 @@ body { display: grid; place-items: center; overflow: hidden; }
                         <p style="margin-top: 5px; font-size: 11px;">( 此区域可自适应挂载 Three.js 模型 )</p>
                     </div>
 
-                    <!-- 下：运动控制区 -->
-                    <div class="motion-area">
-                        <!-- 顶部快捷操作 -->
+                </div>
+
+                <!-- 【右侧】基础控制 + 数据看板 -->
+                <div class="control-panel">
+                    <!-- 上：基础控制按钮 -->
+                    <div class="basic-layout">
                         <div class="motion-header">
                             <div class="motion-actions">
                                 <button class="quick tone-green"><b>START</b><span>启动</span></button>
                                 <button class="quick tone-purple"><b>CLOSE</b><span>失能</span></button>
                                 <button class="quick tone-blue"><b>HOME</b><span>工作姿态</span></button>
                                 <button class="quick tone-gray"><b>RESET</b><span>休息姿态</span></button>
+                                <button class="quick tone-teal"><b>HD EN</b><span>使能手爪</span></button>
                             </div>
                             <button class="quick tone-blue" style="height: 32px; padding: 0 15px;"><b>▶ 执行全部关节</b></button>
                         </div>
 
-                        <!-- 手爪控制 -->
                         <div class="hand-control-line">
                             <button class="quick tone-teal"><b>HD O</b><span>张开手爪</span></button>
                             <button class="quick tone-teal"><b>HD C</b><span>闭合手爪</span></button>
                             <div class="line-separator"></div>
                             <div class="hand-setting-group">
+                                <button class="quick tone-blue hand-position-button"><b>HD_POS</b><span>设置开度</span></button>
                                 <span style="font-size:10px; color:#6b8299;">开度设置</span>
                                 <div class="unit-input"><input type="text" value="50"><span>%</span></div>
                                 <input type="range" min="0" max="100" value="50" style="flex:1; max-width:120px;">
@@ -348,7 +367,63 @@ body { display: grid; place-items: center; overflow: hidden; }
                             <button class="quick tone-orange"><b>HD DIS</b><span>失能手爪</span></button>
                         </div>
 
-                        <!-- 关节滑块 -->
+                        <div class="query-line">
+                            <button class="quick tone-gray"><b>STATUS</b><span>系统状态</span></button>
+                            <button class="quick tone-blue"><b>GETJPOS</b><span>关节位置</span></button>
+                            <button class="quick tone-purple"><b>GETLPOS</b><span>笛卡尔位姿</span></button>
+                            <button class="quick tone-green"><b>GETSPEED</b><span>当前速度</span></button>
+                            <button class="quick tone-orange"><b>GETCMDMODE</b><span>命令模式</span></button>
+                        </div>
+
+                        <div class="maintenance-line">
+                            <button class="quick tone-green"><b>CALIB</b><span>零点标定</span></button>
+                            <button class="quick tone-orange"><b>REBOOT</b><span>重启设备</span></button>
+                            <button class="quick tone-blue"><b>HD ZERO</b><span>手爪标定</span></button>
+                            <button class="quick tone-purple"><b>OFFSET</b><span>设置偏移</span></button>
+                            <button class="quick tone-teal"><b>HD_I</b><span>手爪电流</span></button>
+                        </div>
+
+                        <div class="maintenance-line compact-maintenance-line">
+                            <button class="quick tone-blue"><b>GETLIMIT</b><span>查询运动限制</span></button>
+                            <button class="quick tone-purple"><b>GETPID</b><span>查询控制参数</span></button>
+                            <button class="quick tone-teal"><b>ONLINE</b><span>查询节点状态</span></button>
+                        </div>
+
+                        <div class="parameter-write-line">
+                            <div class="parameter-set">
+                                <div class="segment-label" style="background:#4a9bc6"><b>SETLIMIT</b><span>运动限制</span></div>
+                                <select><option>ALL</option></select>
+                                <label><span>ACC</span><input type="text" value="10"></label>
+                                <label><span>SPD</span><input type="text" value="5"></label>
+                                <label><span>CUR</span><input type="text" value="0.5"></label>
+                            </div>
+                            <div class="parameter-set">
+                                <div class="segment-label" style="background:#9b7fb5"><b>SETPID</b><span>控制参数</span></div>
+                                <select><option>ALL</option></select>
+                                <label><span>KP</span><input type="text" value="30"></label>
+                                <label><span>KI</span><input type="text" value="0"></label>
+                                <label><span>KD</span><input type="text" value="20"></label>
+                            </div>
+                        </div>
+
+                        <div class="lighting-line">
+                            <div class="light-mode-field">
+                                <button class="segment-label tone-teal"><b>RGB ON</b><span>打开灯光</span></button>
+                                <button class="segment-label tone-gray"><b>RGB OFF</b><span>关闭灯光</span></button>
+                                <div class="segment-label" style="background:var(--purple)"><b>MODE</b><span>灯效</span></div>
+                                <select style="width: 100%; border:none; background:transparent;"><option>11 自动模式</option></select>
+                            </div>
+                            <div class="custom-light-field">
+                                <div class="segment-label" style="background:#5da3d4"><b>RGB</b><span>颜色</span></div>
+                                <label><span class="red">R</span><input type="text" value="100"></label>
+                                <label><span class="green">G</span><input type="text" value="130"></label>
+                                <label><span class="blue">B</span><input type="text" value="255"></label>
+                                <div class="color-swatch" style="background:rgb(100,130,255)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="motion-area">
                         <div class="joint-column-heading">
                             <span>关节 / 实际</span>
                             <span style="text-align:center;">目标角度调节</span>
@@ -391,57 +466,6 @@ body { display: grid; place-items: center; overflow: hidden; }
                                 <div class="joint-slider"><span>-180°</span><input type="range" min="-180" max="180" value="0"><span>180°</span></div>
                                 <div><input type="text" value="0"></div>
                                 <div><button class="joint-go">▶ 执行</button></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 【右侧】基础控制 + 数据看板 -->
-                <div class="control-panel">
-                    <!-- 上：基础控制按钮 -->
-                    <div class="basic-layout">
-                        <div class="query-line">
-                            <button class="quick tone-gray"><b>STATUS</b><span>系统状态</span></button>
-                            <button class="quick tone-blue"><b>GETJPOS</b><span>关节位置</span></button>
-                            <button class="quick tone-purple"><b>GETLPOS</b><span>笛卡尔位姿</span></button>
-                            <button class="quick tone-green"><b>GETSPEED</b><span>当前速度</span></button>
-                        </div>
-
-                        <div class="maintenance-line">
-                            <button class="quick tone-green"><b>CALIB</b><span>零点标定</span></button>
-                            <button class="quick tone-orange"><b>REBOOT</b><span>重启设备</span></button>
-                            <button class="quick tone-blue"><b>HD ZERO</b><span>手爪标定</span></button>
-                            <button class="quick tone-purple"><b>OFFSET</b><span>设置偏移</span></button>
-                        </div>
-
-                        <div class="parameter-write-line">
-                            <div class="parameter-set">
-                                <div class="segment-label" style="background:#4a9bc6"><b>SETLIMIT</b><span>运动限制</span></div>
-                                <select><option>ALL</option></select>
-                                <label><span>ACC</span><input type="text" value="10"></label>
-                                <label><span>SPD</span><input type="text" value="5"></label>
-                                <label><span>CUR</span><input type="text" value="0.5"></label>
-                            </div>
-                            <div class="parameter-set">
-                                <div class="segment-label" style="background:#9b7fb5"><b>SETPID</b><span>控制参数</span></div>
-                                <select><option>ALL</option></select>
-                                <label><span>KP</span><input type="text" value="30"></label>
-                                <label><span>KI</span><input type="text" value="0"></label>
-                                <label><span>KD</span><input type="text" value="20"></label>
-                            </div>
-                        </div>
-
-                        <div class="lighting-line">
-                            <div class="light-mode-field">
-                                <div class="segment-label" style="background:var(--purple)"><b>MODE</b><span>灯效</span></div>
-                                <select style="width: 100%; border:none; background:transparent;"><option>11 自动模式</option></select>
-                            </div>
-                            <div class="custom-light-field">
-                                <div class="segment-label" style="background:#5da3d4"><b>RGB</b><span>颜色</span></div>
-                                <label><span class="red">R</span><input type="text" value="100"></label>
-                                <label><span class="green">G</span><input type="text" value="130"></label>
-                                <label><span class="blue">B</span><input type="text" value="255"></label>
-                                <div class="color-swatch" style="background:rgb(100,130,255)"></div>
                             </div>
                         </div>
                     </div>
