@@ -783,19 +783,10 @@ input[type="checkbox"] { accent-color: #2b73bd;
   height: 100dvh;
   margin: 0 auto;
 }
-.test-board-preview .system-strip {
-  background: #31465e;
-}
-.test-board-preview .preview-label {
-  color: #ffe0a3;
-}
-.test-board-preview .app-header {
-  min-height: 34px;
-}
-.test-board-preview .workspace-body {
+.test-board-shell {
   display: block;
+  height: 100%;
   min-height: 0;
-  margin: 0 8px;
   overflow: auto;
 }
 .test-board-content {
@@ -803,7 +794,7 @@ input[type="checkbox"] { accent-color: #2b73bd;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  padding: 8px;
+  padding: 10px;
 }
 .test-board-pane {
   min-width: 0;
@@ -845,9 +836,6 @@ input[type="checkbox"] { accent-color: #2b73bd;
 #app,
   .test-board-preview {
     min-width: 0;
-}
-.test-board-preview .connection-bar {
-    overflow-x: auto;
 }
 .test-board-pane-body > *,
   .test-board-pane-body .basic-layout,

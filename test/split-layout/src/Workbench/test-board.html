@@ -1,35 +1,5 @@
 <div class="integrated-host test-board-preview">
-  <div class="integrated-shell" :data-status-channel="state.statusChannel">
-    <div class="system-strip">
-      <span><Icon name="grid" />基础控制与运动控制测试板</span>
-      <span class="preview-label">离线测试版 · v{{ version }}</span>
-    </div>
-
-    <header class="app-header">
-      <a class="brand" href="#test-board" @click.prevent><span class="brand-mark"><Icon name="motion" /></span><b>T3</b><span>机械臂控制台</span></a>
-    </header>
-
-    <section class="connection-bar" aria-label="连接与快捷控制">
-      <div class="command-field port-field">
-        <label class="segment-label" for="test-board-port"><b>PORT</b><span>端口</span></label>
-        <input id="test-board-port" v-model="connection.port" list="test-board-ports" aria-label="设备端口" :placeholder="connection.scanned && !connection.ports.length ? '未识别' : '选择串口'" :disabled="!bench.connectionControls.value.canEdit" />
-        <datalist id="test-board-ports"><option v-for="item in connection.ports" :key="item.device" :value="item.device">{{ item.description }}</option></datalist>
-        <button class="connection-refresh" type="button" aria-label="刷新串口" :disabled="!bench.connectionControls.value.canScan" @click="bench.scan"><Icon name="refresh" /><span>{{ connection.scanning ? '刷新中' : '刷新' }}</span></button>
-      </div>
-      <div class="command-field baud-field">
-        <label class="segment-label" for="test-board-baud"><b>BAUD</b><span>波特率</span></label>
-        <BaudRate id="test-board-baud" v-model="connection.baudrate" :disabled="!bench.connectionControls.value.canEdit" />
-      </div>
-      <button class="button connect-button" :class="{ 'is-connected': bench.connectionControls.value.attached }" :disabled="!bench.connectionControls.value.canToggle" @click="bench.connect"><Icon name="plug" />{{ bench.connectionControls.value.label }}</button>
-      <button class="quick tone-red" :disabled="!bench.controls.value.canStop" @click="bench.control('stop')"><b>E-STOP</b><span>软件急停</span></button>
-      <button class="quick tone-orange" :disabled="!bench.controls.value.canPause || bench.controlBusy.value" @click="bench.control('pause')"><b>PAUSE</b><span>暂停</span></button>
-      <button class="quick tone-teal" :disabled="!bench.controls.value.canResume || bench.controlBusy.value" @click="bench.control('resume')"><b>RESUME</b><span>{{ bench.controls.value.resumeLabel }}</span></button>
-      <div class="connection-status"><span>连接状态</span><b><i :class="{ online: state.status.connected }"></i>{{ state.status.connected ? '已连接' : '未连接' }}</b></div>
-      <div class="robot-status"><span>机械臂状态</span><b><i :class="{ online: state.status.enabled }"></i>{{ bench.robotName.value }}</b></div>
-    </section>
-
-    <DeviceDiagnostics :bench="bench" />
-
+  <div class="integrated-shell test-board-shell">
     <main class="test-board-content" aria-label="基础控制和运动控制测试板">
       <section class="test-board-pane" aria-labelledby="basic-panel-title">
         <header class="test-board-pane-header"><h2 id="basic-panel-title">基础控制</h2><span>上方区域</span></header>
