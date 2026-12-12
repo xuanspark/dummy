@@ -88,9 +88,11 @@
 }
 
 .test-board-control-stack {
-  --panel-padding: 8px;
+  container-type: inline-size;
+  --panel-padding: 9px;
+  --button-width: calc((100cqw - 2 * var(--panel-padding)) * 0.14);
   --query-height: 36px;
-  --control-height: 34px;
+  --control-height: 32px;
   --control-gap: 4px;
   --section-gap: 5px;
   position: relative;
@@ -103,6 +105,9 @@
 
 .test-board-control-stack > .test-board-pane {
   min-height: 0;
+  /* 内描边避免不同屏幕缩放比例下边框取整造成行宽偏差。 */
+  border: 0;
+  box-shadow: inset 0 0 0 1px #d4e2ee;
 }
 
 .test-board-control-stack > .test-board-pane > * {
@@ -113,6 +118,7 @@
 .test-board-control-stack .motion-layout {
   min-width: 0;
   width: 100%;
+  padding-inline: var(--panel-padding);
 }
 
 .test-board-control-stack .basic-layout {
@@ -122,7 +128,8 @@
 }
 
 .test-board-control-stack .query-line {
-  gap: 4px;
+  grid-template-columns: repeat(5, var(--button-width));
+  justify-content: space-between;
 }
 
 .test-board-control-stack .quick,
@@ -139,9 +146,34 @@
 
 .test-board-control-stack .quick,
 .test-board-control-stack .command-field,
-.test-board-control-stack .hand-position-button,
-.test-board-control-stack .move-all {
+.test-board-control-stack .button {
   height: var(--control-height);
+}
+
+/* 各行使用同一按钮宽度，输入框和下拉框占用剩余空间。 */
+.test-board-preview .test-board-control-stack button {
+  width: var(--button-width);
+  min-width: 0;
+  padding-inline: 3px;
+  flex: none;
+}
+
+.test-board-preview .test-board-control-stack .command-field {
+  border: 0;
+  box-shadow: inset 0 0 0 1px #9fc4e7;
+}
+
+.test-board-preview .test-board-control-stack .command-field .segment-label {
+  flex: 0 0 var(--button-width);
+  min-width: 0;
+}
+
+.test-board-control-stack .segment-label b {
+  font-size: 11px;
+}
+
+.test-board-control-stack .segment-label span {
+  font-size: 10px;
 }
 
 .test-board-control-stack .motion-command-line,
@@ -157,14 +189,14 @@
 }
 
 .test-board-control-stack .maintenance-line {
-  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-template-columns: var(--button-width) 1fr var(--button-width) 1fr 1fr;
   grid-template-rows: repeat(2, var(--control-height));
   gap: var(--control-gap);
   padding-top: var(--control-gap);
 }
 
-.test-board-control-stack .maintenance-line > * {
-  grid-column: span 4;
+.test-board-control-stack .maintenance-line .command-field:not(.parameter-query) > select {
+  flex: 1;
 }
 
 .test-board-control-stack .maintenance-line .line-separator {
@@ -172,33 +204,33 @@
 }
 
 /* 前半行留给另外两个组件的控件，保留各自的事件和状态。 */
-.test-board-control-stack .maintenance-line .parameter-query {
-  grid-column: 11 / 16;
-  grid-row: 2;
-}
-
-.test-board-control-stack .maintenance-line .pid-query {
-  grid-column: 16 / 21;
-}
-
 .test-board-preview .test-board-control-stack .maintenance-line .parameter-query select:last-child {
-  flex: 0 0 64px;
+  flex: 1;
   padding-right: 9px;
 }
 
 .test-board-control-stack .mode-field,
-.test-board-control-stack .online-field {
-  --inset: calc(1px + var(--panel-padding));
+.test-board-control-stack .online-field,
+.test-board-control-stack .parameter-query {
+  --inset: var(--panel-padding);
   --pitch: calc((100% - 2 * var(--inset) + var(--control-gap)) / 4);
   position: absolute;
   top: calc(var(--inset) + var(--query-height) + var(--section-gap)
     + 1px + 2 * var(--control-gap) + var(--control-height));
-  left: var(--inset);
+  left: calc(var(--inset) + var(--column, 0) * var(--pitch));
   width: calc(var(--pitch) - var(--control-gap));
 }
 
 .test-board-control-stack .online-field {
-  left: calc(var(--inset) + var(--pitch));
+  --column: 1;
+}
+
+.test-board-control-stack .parameter-query {
+  --column: 2;
+}
+
+.test-board-control-stack .pid-query {
+  --column: 3;
 }
 
 .test-board-control-stack .parameter-write-line {
@@ -208,17 +240,22 @@
 
 .test-board-control-stack .lighting-line {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 }
 
 .test-board-control-stack .motion-command-line {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, var(--button-width));
+  justify-content: space-between;
   gap: 4px;
 }
 
 .test-board-control-stack .hand-control-line {
-  grid-template-columns: 76px 76px 1px minmax(0, 1fr) 110px;
-  gap: 5px;
+  grid-template-columns: repeat(2, var(--button-width)) minmax(0, 1fr) var(--button-width);
+  gap: calc((100% - 6 * var(--button-width)) / 5);
+}
+
+.test-board-control-stack .hand-control-line .line-separator {
+  display: none;
 }
 
 .test-board-control-stack > .test-board-pane[aria-label="运动控制"] > .motion-layout {
@@ -248,23 +285,23 @@
 }
 
 .test-board-content .motion-layout {
-  grid-template-rows: 34px 34px minmax(0, 1fr);
+  grid-template-rows: repeat(2, var(--control-height)) minmax(0, 1fr);
   gap: 4px;
   padding-top: 0;
 }
 
 .test-board-content .joint-column-heading,
 .test-board-content .joint-row {
-  grid-template-columns: 88px minmax(0, 1fr) 70px 58px;
+  grid-template-columns: 88px minmax(0, 1fr) 70px var(--button-width);
   gap: 8px;
 }
 
 .test-board-content .joint-column-heading {
-  padding: 2px 7px;
+  padding: 2px 0;
 }
 
 .test-board-content .joint-row {
-  padding: 1px 7px;
+  padding: 1px 0;
 }
 
 .test-board-content .joint-rows {
