@@ -60,6 +60,40 @@ for (const pole of [Math.PI / 2, -Math.PI / 2]) {
 }
 const folded = [0, -75, 180, 0, 0, 0]
 const working = [0, 0, 90, 0, 0, 0]
+
+// 从实际网格变换反算局部转角，避免只比较起终点而漏掉中间多转的整圈。
+function localFrame(pose, axis) {
+  const chain = transforms([...pose, 0])
+  return chain[axis].clone().invert().multiply(chain[axis + 1])
+}
+function checkTravel(poses, axis) {
+  let previous = localFrame(poses[0], axis)
+  let distance = 0
+  for (let i = 1; i < poses.length; i++) {
+    const current = localFrame(poses[i], axis)
+    const m = previous.invert().multiply(current).elements
+    const sine = [m[1], m[6], m[6], m[8], m[6], m[8]][axis]
+    const cosine = axis === 1 || axis === 2 || axis === 4 ? m[5] : m[0]
+    const degrees = Math.atan2(sine, cosine) * 180 / Math.PI
+    assert.ok(Math.abs(degrees - (poses[i][axis] - poses[i - 1][axis])) < 1e-7)
+    distance += Math.abs(degrees)
+    previous = current
+  }
+  return distance
+}
+const sweep = []
+for (const direction of [-1, 1]) {
+  for (let step = 0; step <= 34; step++) {
+    sweep.push([direction * (step * 10 - 170), ...working.slice(1)])
+  }
+}
+verify(Math.abs(checkTravel(sweep, 0) - 680) < 1e-7)
+const targetAngles = [120, -45, 150, 175, -85, -179]
+const motion = jointMotion(working, targetAngles, 0)
+const sampledPath = Array.from({ length: 61 }, (_, i) => motion.sample(motion.end * i / 60))
+for (let axis = 0; axis < 6; axis++) {
+  verify(Math.abs(checkTravel(sampledPath, axis) - Math.abs(targetAngles[axis] - working[axis])) < 1e-7)
+}
 // 直接核对打包后的顶点，避免换装夹指后沿用过小的取景半径。
 const raw = gunzipSync(Buffer.from(model.data, 'base64'))
 let offset = 0

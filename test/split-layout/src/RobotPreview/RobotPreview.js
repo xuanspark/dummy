@@ -1,6 +1,5 @@
 import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { createViewer } from './Viewer.js'
-import { restPose } from '../../runtime/api.js'
 
 // 沿肩肘轴正侧视，避免透视方向掩盖折叠间隙。
 const defaultYaw = 0
@@ -17,24 +16,36 @@ export default defineComponent({
     const closeUp = ref(true)
     let zoom = 1
     const status = computed(() => props.bench.state.status)
-    const joints = computed(() => status.value?.joints_deg ?? restPose)
-    const opening = computed(() => status.value?.hand_percent ?? null)
+    // 数字与网格取同一个状态快照，不用默认姿态填补缺失帧。
+    const pose = computed(() => {
+      const snapshot = status.value
+      const angles = snapshot?.joints_deg
+      if (!Array.isArray(angles) || angles.length !== 6 || !angles.every(Number.isFinite)) return null
+      return [...angles, snapshot.hand_percent ?? null]
+    })
+    const joints = computed(() => pose.value?.slice(0, 6) ?? [])
     const statusText = computed(() => status.value?.simulation ? '离线模拟'
       : !status.value?.joints_deg ? '等待反馈' : status.value.stale ? '反馈中断' : '设备反馈')
     let viewer, observer, frame, pointer
     let yaw = defaultYaw
     let pitch = defaultPitch
+    function renderPose() {
+      if (viewer && pose.value) viewer.render(pose.value, yaw, pitch, zoom, closeUp.value)
+    }
     function draw() {
       if (!viewer || frame) return
       frame = requestAnimationFrame(() => {
         frame = null
-        viewer.render([...joints.value, opening.value], yaw, pitch, zoom, closeUp.value)
+        renderPose()
       })
     }
-    watch(joints, (values, previous) => {
-      if (values.some((v, i) => v !== previous[i])) draw()
-    })
-    watch(opening, draw)
+    // 与读数一起提交给浏览器，避免快速反向时模型还停在上一帧。
+    watch(pose, (values, previous) => {
+      if (!values || values.every((v, i) => v === previous?.[i])) return
+      if (frame) cancelAnimationFrame(frame)
+      frame = null
+      renderPose()
+    }, { flush: 'post' })
     function start(event) {
       if (locked.value || event.button !== 0) return
       event.target.setPointerCapture(event.pointerId)

@@ -10931,23 +10931,33 @@ THE SOFTWARE.
 			const closeUp = /* @__PURE__ */ ref(true);
 			let zoom = 1;
 			const status = computed(() => props.bench.state.status);
-			const joints = computed(() => status.value?.joints_deg ?? restPose);
-			const opening = computed(() => status.value?.hand_percent ?? null);
+			const pose = computed(() => {
+				const snapshot = status.value;
+				const angles = snapshot?.joints_deg;
+				if (!Array.isArray(angles) || angles.length !== 6 || !angles.every(Number.isFinite)) return null;
+				return [...angles, snapshot.hand_percent ?? null];
+			});
+			const joints = computed(() => pose.value?.slice(0, 6) ?? []);
 			const statusText = computed(() => status.value?.simulation ? "离线模拟" : !status.value?.joints_deg ? "等待反馈" : status.value.stale ? "反馈中断" : "设备反馈");
 			let viewer, observer, frame, pointer;
 			let yaw = defaultYaw;
 			let pitch = defaultPitch;
+			function renderPose() {
+				if (viewer && pose.value) viewer.render(pose.value, yaw, pitch, zoom, closeUp.value);
+			}
 			function draw() {
 				if (!viewer || frame) return;
 				frame = requestAnimationFrame(() => {
 					frame = null;
-					viewer.render([...joints.value, opening.value], yaw, pitch, zoom, closeUp.value);
+					renderPose();
 				});
 			}
-			watch(joints, (values, previous) => {
-				if (values.some((v, i) => v !== previous[i])) draw();
-			});
-			watch(opening, draw);
+			watch(pose, (values, previous) => {
+				if (!values || values.every((v, i) => v === previous?.[i])) return;
+				if (frame) cancelAnimationFrame(frame);
+				frame = null;
+				renderPose();
+			}, { flush: "post" });
 			function start(event) {
 				if (locked.value || event.button !== 0) return;
 				event.target.setPointerCapture(event.pointerId);
@@ -11947,7 +11957,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.11.1",
+			version: "0.11.2",
 			"private": true,
 			type: "module",
 			scripts: {
