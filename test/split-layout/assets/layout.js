@@ -7914,7 +7914,7 @@
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.2.13",
+			version: "0.2.14",
 			"private": true,
 			type: "module",
 			scripts: {
