@@ -1,5 +1,6 @@
 // 本文件只参与离线HTML构建，所有请求均在内存与浏览器本地存储中处理。
 import { home, jointLimits, newPoint } from '../../cs/source/api.js'
+import { movementAllowed } from '../../cs/source/diagnostics.mjs'
 export { home, jointLimits, newPoint, taskNames } from '../../cs/source/api.js'
 
 const clone = value => JSON.parse(JSON.stringify(value))
@@ -69,6 +70,17 @@ function validatePoint(point) {
     throw new Error('关节目标超出允许范围')
   }
   if (!Number.isFinite(point.speed) || point.speed <= 0 || point.speed > 30) throw new Error('速度请输入大于0且不超过30的数值')
+}
+
+// 只调整模拟姿态，连续拖动不创建排队任务。
+export function slideJoint(axis, angle, speed, finished) {
+  if (!status.simulation || status.state !== 'NORMAL' || !movementAllowed(status)) return
+  if (!Number.isInteger(axis) || !jointLimits[axis]) throw new Error('关节编号无效')
+  const joints = [...status.joints_deg]
+  joints[axis] = angle
+  validatePoint({ joints_deg: joints, speed })
+  status.joints_deg = joints
+  if (finished) log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°，速度 ${speed}`)
 }
 
 function startTask(points, loops = 1) {

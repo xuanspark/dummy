@@ -1,6 +1,7 @@
 import { watch } from 'vue'
 import Workbench from '../../../cs/source/Integrated/Integrated.js'
 import RobotPreview from '../RobotPreview/RobotPreview.vue'
+import MotionControl from '../MotionControl/MotionControl.vue'
 
 // 复用离线版交互，所有测试版布局状态只保存在本窗口。
 export default {
@@ -8,6 +9,7 @@ export default {
   components: {
     ...Workbench.components,
     RobotPreview,
+    MotionControl,
   },
   setup(props, context) {
     const view = Workbench.setup(props, context)

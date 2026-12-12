@@ -288,12 +288,6 @@
   padding-block: 4px;
 }
 
-.test-board-content .hand-control-line .line-separator,
-.test-board-content .hand-control-line .move-all,
-.test-board-content .hand-setting-group > small {
-  display: none;
-}
-
 .test-board-content .hand-setting-group {
   grid-row: 2;
   grid-column: 1 / -1;
@@ -307,7 +301,7 @@
 
 .test-board-content .joint-column-heading,
 .test-board-content .joint-row {
-  grid-template-columns: 88px minmax(0, 1fr) 70px var(--button-width);
+  grid-template-columns: 108px minmax(0, 1fr);
   gap: 8px;
 }
 
