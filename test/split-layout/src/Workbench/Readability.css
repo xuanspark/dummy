@@ -201,10 +201,6 @@
   box-shadow: inset -1px 0 #203f5e55;
 }
 
-.test-board-preview .test-board-control-stack .command-field button.segment-label + button {
-  box-shadow: inset 2px 0 #ffffffbd;
-}
-
 .test-board-preview .test-board-control-stack .command-field :is(input, select) {
   background-color: transparent;
   min-width: 0;
@@ -249,6 +245,38 @@
 .test-board-preview .test-board-control-stack .command-field button.segment-label:focus-visible {
   outline: 2px solid white;
   outline-offset: -3px;
+}
+
+/* 开灯、关灯各自独立，只有模式按钮与选择框共享外框。 */
+.test-board-preview .test-board-control-stack .lighting-line .light-mode-field {
+  position: relative;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+.test-board-preview .test-board-control-stack .light-mode-field button.segment-label:not(:last-of-type) {
+  margin-right: var(--control-gap);
+  border-radius: 5px;
+  outline: 2px solid var(--edge);
+  box-shadow: none;
+}
+
+.test-board-preview .test-board-control-stack .light-mode-field button.segment-label:last-of-type {
+  border-radius: 5px 0 0 5px;
+}
+
+.test-board-preview .test-board-control-stack .light-mode-field select:not(:focus) {
+  background-color: #f6faff;
+}
+
+.test-board-preview .light-mode-field::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(2 * (var(--button-width) + var(--control-gap)));
+  border: 2px solid var(--field-edge);
+  border-radius: 5px;
+  pointer-events: none;
 }
 
 .test-board-preview .terminal-tools {
