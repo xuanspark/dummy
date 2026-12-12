@@ -1,3 +1,4 @@
+import { watch } from 'vue'
 import Workbench from '../../../cs/source/Integrated/Integrated.js'
 import RobotPreview from '../RobotPreview/RobotPreview.vue'
 
@@ -7,5 +8,14 @@ export default {
   components: {
     ...Workbench.components,
     RobotPreview,
+  },
+  setup(props, context) {
+    const view = Workbench.setup(props, context)
+    const { bench } = view
+    // 仅在独立测试板的内存模拟环境中继续，状态未知时取消操作。
+    watch(bench.dialog, dialog => {
+      if (dialog) bench.finishConfirm(bench.state.status?.simulation === true)
+    })
+    return view
   },
 }
