@@ -1,0 +1,163 @@
+/* 只在三栏入口覆盖排版，交互和三维模型沿用离线引擎。 */
+.board-two .system-strip > span:first-child::after {
+  content: " 2";
+}
+
+.board-two .test-board-content {
+  position: relative;
+  grid-template-columns: 36% minmax(0, 1fr) 25%;
+}
+
+.board-two .test-board-preview-pane {
+  grid-area: 1 / 2;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.board-two .test-board-control-stack {
+  grid-area: 1 / 1;
+  container-type: normal;
+  position: static;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  padding: 6px;
+  gap: 6px 4px;
+  --control-gap: 4px;
+  --button-width: calc((36cqw - 28px) / 5);
+  --control-height: 100%;
+  --caption: clamp(13px, 1.05cqw, 15px);
+}
+
+.board-two .test-board-control-stack,
+.board-two .motion-layout > .joints-panel {
+  background: white;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px #cbddeb;
+}
+
+/* 打开原来的两层分组，让每个控件直接参加左栏网格布局。 */
+.board-two .test-board-control-stack :is(.test-board-pane, .basic-layout, .maintenance-line,
+  .parameter-write-line, .lighting-line, .motion-layout) {
+  display: contents;
+}
+
+.board-two .test-board-control-stack .query-line {
+  grid-area: 1 / 1 / 2 / -1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.board-two .test-board-control-stack button.quick {
+  width: 100%;
+}
+
+.board-two .test-board-control-stack :is(.mode-field, .online-field, .parameter-query) {
+  position: static;
+  width: auto;
+}
+
+.board-two .maintenance-line > .quick {
+  grid-row: 2;
+  grid-column: span 2;
+}
+
+.board-two :is(.offset-field, .current-field) {
+  grid-row: 2;
+  grid-column: span 4;
+}
+
+.board-two .reboot-field {
+  grid-area: 3 / 1 / 4 / 5;
+  margin-right: 20px;
+}
+
+.board-two .online-field {
+  grid-area: 3 / 5 / 4 / 9;
+  margin-inline: -20px 40px;
+}
+
+.board-two .mode-field {
+  grid-area: 3 / 9 / 4 / -1;
+  margin-left: -40px;
+}
+
+.board-two .test-board-control-stack .mode-field button.segment-label {
+  flex-basis: 84px;
+}
+
+.board-two .test-board-control-stack .mode-field select {
+  padding-right: 14px;
+}
+
+.board-two .parameter-query {
+  grid-row: 4;
+  grid-column: span 6;
+}
+
+.board-two .limit-set {
+  grid-area: 5 / 1 / 6 / -1;
+}
+
+.board-two .pid-set {
+  grid-area: 6 / 1 / 7 / -1;
+}
+
+.board-two .light-mode-field {
+  grid-area: 7 / 1 / 8 / -1;
+}
+
+.board-two .custom-light-field {
+  grid-area: 8 / 1 / 9 / -1;
+}
+
+.board-two .test-board-control-stack :is(.online-field, .light-mode-field) select,
+.board-two .test-board-control-stack label input {
+  flex: 1;
+}
+
+.board-two .test-board-control-stack :is(.motion-command-line, .hand-control-line) > .quick {
+  grid-column: span 3;
+}
+
+/* 七轴使用上下两行：轴号和读数在上，整行行程在下。 */
+.board-two .motion-layout > .joints-panel {
+  position: absolute;
+  inset: 0 0 7px auto;
+  grid-area: auto;
+  width: 25%;
+  padding: 8px 10px;
+}
+
+.board-two .motion-layout .joint-column-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+}
+
+.board-two .motion-layout .joint-row {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 5px;
+}
+
+.board-two .joint-name {
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.board-two .motion-layout .joint-name small {
+  font: bold 18px Consolas, monospace;
+}
+
+.board-two .joint-slider input {
+  min-width: 0;
+}
+
+.board-two .motion-layout .joint-footer {
+  padding: 6px 4px 0;
+  justify-content: space-between;
+}
+
+.board-two .joint-footer input {
+  width: 72px;
+}

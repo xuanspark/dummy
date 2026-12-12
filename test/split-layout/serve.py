@@ -39,15 +39,22 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="独立分栏测试版静态预览")
-    parser.add_argument("--port", type=int, default=8129)
+    parser.add_argument("--port", type=int)
+    parser.add_argument("--board2", action="store_true", help="打开三栏测试板 2")
     options = parser.parse_args()
+    if options.port is None:
+        options.port = 8130 if options.board2 else 8129
     from desktop.resources import cpu_limit
 
     job = cpu_limit()
+    if options.board2:
+        PreviewHandler.allowed_paths = {"/board2/index.html", "/board2/Board.css",
+                                        "/assets/layout.js", "/assets/layout.css"}
     handler = partial(PreviewHandler, directory=str(FOLDER))
     with ThreadingHTTPServer(("127.0.0.1", options.port), handler) as server:
         server.daemon_threads = True
-        print(f"独立测试版：http://127.0.0.1:{options.port}，按Ctrl+C结束。", flush=True)
+        entry = "/board2/index.html" if options.board2 else "/"
+        print(f"独立测试版：http://127.0.0.1:{options.port}{entry}，按Ctrl+C结束。", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
