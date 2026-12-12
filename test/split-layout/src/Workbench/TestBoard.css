@@ -27,6 +27,20 @@ body:not(.board-two) .test-board-preview {
   grid-template-rows: minmax(0, 1fr);
 }
 
+.test-board-preview .app-header .board-pages {
+  margin-right: auto;
+}
+
+.test-board-preview .app-header .board-pages button {
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.test-board-preview .app-header .board-pages button.active {
+  background: #e6f1fc;
+}
+
 /* 双栏以预览高度为上限，较矮的窗口优先为七轴控件留出空间。 */
 body:not(.board-two) .test-board-preview .integrated-shell {
   align-self: center;

@@ -729,6 +729,101 @@
 }
 }
 /* 本页样式单独保存，通过双向同步与另一份文件保持一致。 */
+.board-teach {
+  grid-area: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 7px;
+  background: white;
+  border: 1px solid #cbddeb;
+  border-radius: 7px;
+  color: #284c6c;
+}
+.board-teach .teach-layout {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  grid-template-rows: 44px minmax(0, 1fr) 44px;
+}
+.board-teach .quick {
+  height: 44px;
+}
+.board-teach :is(.teach-mode, .program-item b, .program-library > header, .program-heading > label > span,
+  .program-heading input, .program-footer, .program-footer input, .program-footer select,
+  .library-tools button, .library-tools label, .add-point, .point-table th, .row-index,
+  .playback-bar > span, .drag-sample, .drag-sample select, .drag-sample button) {
+  font-size: 14px;
+}
+.board-teach :is(.program-heading > small, .capture-options, .point-table th small,
+  .program-item small, .point-go, .playback-bar > span small) {
+  font-size: 12px;
+  color: #446989;
+}
+.board-teach .program-workspace {
+  grid-template-columns: 142px minmax(0, 1fr);
+}
+.board-teach .program-item {
+  min-height: 39px;
+}
+.board-teach .library-tools > * {
+  border: 1px solid #b3cadc;
+  background: white;
+  border-radius: 4px;
+  padding: 5px 12px;
+  color: #306a99;
+}
+.board-teach .program-heading .quick {
+  width: 90px;
+}
+.board-teach .point-table :is(th, td) {
+  height: 40px;
+}
+.board-teach .point-table input {
+  font-size: 14px;
+  border-color: #c4d8e9;
+  background: white;
+}
+.board-teach .point-table .selected td {
+  background: #d9ebfc;
+}
+.board-teach .add-point {
+  min-height: 38px;
+  color: #216ba8;
+  background: #eef6fd;
+}
+.board-teach .program-footer {
+  justify-content: space-between;
+  min-height: 40px;
+}
+.board-teach .program-footer :is(input, select) {
+  width: 58px;
+  height: 28px;
+}
+.board-teach .playback-bar > div {
+  flex-basis: 430px;
+}
+.drag-sample,
+.drag-sample label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.drag-sample {
+  margin-bottom: 6px;
+  padding: 5px 9px;
+  background: #eaf4ff;
+  border-radius: 5px;
+}
+.drag-sample input {
+  flex: 1;
+}
+.drag-sample output {
+  min-width: 65px;
+  text-align: right;
+}
 :root {
   font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
   color: #2b415b;
@@ -999,6 +1094,17 @@ body:not(.board-two) .test-board-preview {
   --control-width: 786px;
   width: calc(999.296px + var(--panel-gap) + var(--control-width));
   grid-template-rows: minmax(0, 1fr);
+}
+.test-board-preview .app-header .board-pages {
+  margin-right: auto;
+}
+.test-board-preview .app-header .board-pages button {
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.test-board-preview .app-header .board-pages button.active {
+  background: #e6f1fc;
 }
 
 /* 双栏以预览高度为上限，较矮的窗口优先为七轴控件留出空间。 */

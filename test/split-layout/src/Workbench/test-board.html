@@ -1,14 +1,23 @@
 <div class="integrated-host test-board-preview">
   <div class="integrated-shell" :data-status-channel="state.statusChannel">
     <div class="system-strip">
-      <span><Icon name="grid" />基础控制与运动控制测试板</span>
+      <span><Icon name="grid" />{{ dual ? '运动控制与示教编程测试板' : '基础控制与运动控制测试板' }}</span>
       <span class="preview-label">{{ live ? '实机只读' : '离线模拟' }} · v{{ version }}</span>
     </div>
 
     <header class="app-header">
       <a class="brand" href="#test-board" @click.prevent><span class="brand-mark"><Icon name="motion" /></span><b>T3</b><span>机械臂控制台</span></a>
+      <nav v-if="dual" class="board-pages" aria-label="控制台功能">
+        <button :class="{ active: !teachingPage }" :aria-pressed="!teachingPage" @click="page = 'settings'">
+          <Icon name="motion" />运动控制
+        </button>
+        <button :class="{ active: teachingPage }" :aria-pressed="teachingPage"
+                :disabled="live" :title="live ? '切回模拟后可使用示教编程' : ''" @click="page = 'teach'">
+          <Icon name="teach" />示教编程
+        </button>
+      </nav>
       <Live v-if="live" :fresh="state.status.connected" :received="!!actual" :interval="interval" />
-      <button type="button" class="live-link" :aria-pressed="live" @click="live = !live">
+      <button type="button" class="live-link" :aria-pressed="live" :disabled="!live && state.status.teaching" @click="live = !live">
         {{ live ? '切回模拟' : '实机跟随' }}
       </button>
     </header>
@@ -39,7 +48,7 @@
         <RobotPreview :bench="live ? preview : bench" />
       </section>
 
-      <div class="test-board-control-stack" :inert="live">
+      <div v-show="!teachingPage" class="test-board-control-stack" :inert="live">
         <section class="test-board-pane" aria-label="基础控制">
           <BasicSettings :bench="bench" />
         </section>
@@ -47,6 +56,7 @@
           <MotionControl :bench="bench" />
         </section>
       </div>
+      <TeachPanel v-if="dual" v-show="teachingPage" :bench="offline" />
     <section class="terminal-panel test-board-terminal" aria-label="设备终端">
       <div class="terminal-heading">
         <span><Icon name="terminal" />设备命令行<small>操作收发 · 自动轮询隐藏</small></span>

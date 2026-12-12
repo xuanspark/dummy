@@ -4296,6 +4296,36 @@ THE SOFTWARE.
 	}
 	var vShowOriginalDisplay = /* @__PURE__ */ Symbol("_vod");
 	var vShowHidden = /* @__PURE__ */ Symbol("_vsh");
+	var vShow = {
+		name: "show",
+		beforeMount(el, { value }, { transition }) {
+			el[vShowOriginalDisplay] = el.style.display === "none" ? "" : el.style.display;
+			if (transition && value) transition.beforeEnter(el);
+			else setDisplay(el, value);
+		},
+		mounted(el, { value }, { transition }) {
+			if (transition && value) transition.enter(el);
+		},
+		updated(el, { value, oldValue }, { transition }) {
+			if (!value === !oldValue) return;
+			if (transition) {
+				if (value) {
+					transition.beforeEnter(el);
+					setDisplay(el, true);
+					transition.enter(el);
+				} else transition.leave(el, () => {
+					setDisplay(el, false);
+				});
+			} else setDisplay(el, value);
+		},
+		beforeUnmount(el, { value }) {
+			setDisplay(el, value);
+		}
+	};
+	function setDisplay(el, value) {
+		el.style.display = value ? el[vShowOriginalDisplay] : "none";
+		el[vShowHidden] = !value;
+	}
 	var CSS_VAR_TEXT = /* @__PURE__ */ Symbol("");
 	var displayRE = /(?:^|;)\s*display\s*:/;
 	function patchStyle(el, prev, next) {
@@ -4848,8 +4878,8 @@ THE SOFTWARE.
 		return target;
 	};
 	// src/Live/Live.vue
-	var _hoisted_1$9 = { key: 0 };
-	var _hoisted_2$9 = { key: 1 };
+	var _hoisted_1$10 = { key: 0 };
+	var _hoisted_2$10 = { key: 1 };
 	var Live_default = /*#__PURE__*/ _plugin_vue_export_helper_default({
 		__name: "Live",
 		props: {
@@ -4859,7 +4889,7 @@ THE SOFTWARE.
 		},
 		setup(__props) {
 			return (_ctx, _cache) => {
-				return openBlock(), createElementBlock("span", { class: normalizeClass(["live-view", { stale: !__props.fresh }]) }, [_cache[0] || (_cache[0] = createBaseVNode("b", null, "实机跟随 · 只读", -1)), __props.interval ? (openBlock(), createElementBlock("span", _hoisted_1$9, "采样间隔 " + toDisplayString(__props.interval) + " ms · " + toDisplayString((1e3 / __props.interval).toFixed(1)) + " Hz", 1)) : (openBlock(), createElementBlock("span", _hoisted_2$9, toDisplayString(__props.fresh ? "采样中" : __props.received ? "反馈中断 · 画面冻结" : "等待设备反馈"), 1))], 2);
+				return openBlock(), createElementBlock("span", { class: normalizeClass(["live-view", { stale: !__props.fresh }]) }, [_cache[0] || (_cache[0] = createBaseVNode("b", null, "实机跟随 · 只读", -1)), __props.interval ? (openBlock(), createElementBlock("span", _hoisted_1$10, "采样间隔 " + toDisplayString(__props.interval) + " ms · " + toDisplayString((1e3 / __props.interval).toFixed(1)) + " Hz", 1)) : (openBlock(), createElementBlock("span", _hoisted_2$10, toDisplayString(__props.fresh ? "采样中" : __props.received ? "反馈中断 · 画面冻结" : "等待设备反馈"), 1))], 2);
 			};
 		}
 	}, [["__scopeId", "data-v-bf396b25"]]);
@@ -8081,11 +8111,11 @@ THE SOFTWARE.
 	function readTask(id) {
 		return clone(tasks.get(id) || null);
 	}
-	function validatePoint(point, maxSpeed = 30) {
+	function validatePoint(point, maxSpeed = 100) {
 		if (!Array.isArray(point.joints_deg) || point.joints_deg.length !== 6 || point.joints_deg.some((value, index) => !Number.isFinite(value) || value < jointLimits[index][0] || value > jointLimits[index][1])) throw new Error("关节目标超出允许范围");
 		if (!Number.isFinite(point.speed) || point.speed <= 0 || point.speed > maxSpeed) throw new Error("运动速度超出允许范围");
 		if (point.hand_action === "percent" && (!Number.isFinite(point.hand_percent) || point.hand_percent < 0 || point.hand_percent > 100)) throw new Error("手爪开度范围为0～100");
-		if (!Number.isFinite(point.dwell_ms ?? 0) || point.dwell_ms < 0) throw new Error("停留时间无效");
+		if (point.dwell_ms !== void 0 && (!Number.isFinite(point.dwell_ms) || point.dwell_ms < 0 || point.dwell_ms > 36e5)) throw new Error("停留时间应为 0～3600 秒");
 	}
 	function setPointSpeed(speed) {
 		if (status.active || !Number.isFinite(speed) || speed <= 0 || speed > 100) return;
@@ -8108,12 +8138,22 @@ THE SOFTWARE.
 		status.hand_percent = value;
 		log("离线滑动：J7 → " + value + "%", "tx");
 	}
-	function startTask(points, loops = 1) {
+	function dragAxis(axis, value) {
+		if (!status.simulation || !status.connected || !status.teaching || status.active || status.state !== "NORMAL" || !Number.isFinite(value)) return;
+		const limits = axis === 6 ? [0, 100] : jointLimits[axis];
+		if (!limits || value < limits[0] || value > limits[1]) return;
+		if (axis === 6) status.hand_percent = value;
+		else status.joints_deg[axis] = value;
+	}
+	function startTask(points, loops = 1, scale = 1) {
 		if (status.active) throw new Error("已有离线动作正在运行");
-		if (!status.enabled || status.teaching || status.state !== "NORMAL" || status.command_mode === 4) throw new Error("当前演示状态不允许运动");
+		if (!status.connected || !status.enabled || status.teaching || status.state !== "NORMAL" || status.command_mode === 4) throw new Error("当前演示状态不允许运动");
 		if (!points.length) throw new Error("请先添加点位");
 		points.forEach((point) => validatePoint(point));
-		if (!Number.isInteger(loops) || loops < 1) throw new Error("循环次数必须是正整数");
+		if (!Number.isInteger(loops) || loops < 1 || loops > 999) throw new Error("循环次数应为 1～999 的整数");
+		if (!Number.isFinite(scale) || scale < .1 || scale > 3) throw new Error("回放倍率应为 0.1～3");
+		const targets = clone(points);
+		for (const point of targets) point.speed *= scale;
 		const id = `offline-${Date.now()}-${sequence++}`;
 		const task = {
 			id,
@@ -8129,7 +8169,7 @@ THE SOFTWARE.
 		};
 		tasks.set(id, task);
 		status.active_task_id = id;
-		playback.enqueue(clone(points), () => finish(task, "succeeded"), task);
+		playback.enqueue(targets, () => finish(task, "succeeded"), task);
 		log("离线演示任务已开始；仅更新页面示例数据");
 		return {
 			task_id: id,
@@ -8250,6 +8290,7 @@ THE SOFTWARE.
 			};
 		}
 		if (path === "/device/disconnect") {
+			if (status.teaching) throw new Error("请先结束采点");
 			if (status.active) throw new Error("请先结束离线任务");
 			status.connected = false;
 			return {
@@ -8310,7 +8351,9 @@ THE SOFTWARE.
 			};
 		}
 		if (path === "/teach/mode") {
+			if (body.enabled && (!status.connected || status.active || status.state !== "NORMAL")) throw new Error("请在模拟设备已连接且空闲时进入示教");
 			status.teaching = Boolean(body.enabled);
+			log(status.teaching ? "已进入模拟拖动示教" : "已结束模拟拖动示教");
 			return { message: status.teaching ? "已进入离线示教" : "已结束离线示教" };
 		}
 		if (path === "/motion" && method === "POST") return startTask([body]);
@@ -8338,6 +8381,8 @@ THE SOFTWARE.
 			}
 			if (parts[2] === "record") {
 				if (!program) throw new Error("示教程序不存在");
+				if (!status.teaching || status.state !== "NORMAL" || !status.connected) throw new Error("请先进入模拟拖动示教");
+				if (program.points.length >= 1e3) throw new Error("最多记录 1000 个点位");
 				program.points.push({
 					...newPoint(),
 					joints_deg: [...status.joints_deg],
@@ -8345,12 +8390,15 @@ THE SOFTWARE.
 					hand_percent: status.hand_percent
 				});
 				program.revision++;
+				log("已记录模拟点位 " + program.points.length);
 				save();
 				return clone(program);
 			}
 			if (parts[2] === "run") {
 				if (!program) throw new Error("示教程序不存在");
-				return startTask(program.points.slice(body.start_index || 0), body.loops || 1);
+				const index = body.start_index ?? 0;
+				if (!Number.isInteger(index) || index < 0 || index >= program.points.length) throw new Error("请选择有效的回放起点");
+				return startTask(program.points.slice(index), body.loops, body.speed_scale);
 			}
 			if (!["POST", "PUT"].includes(method)) throw new Error("离线预览暂不支持该操作");
 			if (method === "PUT" && (!program || body.expected_revision !== program.revision)) throw new Error("程序已变化，请重新载入");
@@ -8752,7 +8800,7 @@ THE SOFTWARE.
 		};
 	}
 	// ../cs/source/components/Icon.vue
-	var _hoisted_1$8 = {
+	var _hoisted_1$9 = {
 		viewBox: "0 0 24 24",
 		fill: "none",
 		stroke: "currentColor",
@@ -8761,7 +8809,7 @@ THE SOFTWARE.
 		"stroke-linejoin": "round",
 		"aria-hidden": "true"
 	};
-	var _hoisted_2$8 = ["d"];
+	var _hoisted_2$9 = ["d"];
 	var _sfc_main = {
 		__name: "Icon",
 		props: { name: {
@@ -8791,7 +8839,7 @@ THE SOFTWARE.
 				clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2"
 			};
 			return (_ctx, _cache) => {
-				return openBlock(), createElementBlock("svg", _hoisted_1$8, [createBaseVNode("path", { d: paths[__props.name] || paths.grid }, null, 8, _hoisted_2$8)]);
+				return openBlock(), createElementBlock("svg", _hoisted_1$9, [createBaseVNode("path", { d: paths[__props.name] || paths.grid }, null, 8, _hoisted_2$9)]);
 			};
 		}
 	};
@@ -8928,17 +8976,17 @@ THE SOFTWARE.
 		}
 	});
 	// ../cs/pages/BasicSettings/page.html?vue&type=template&src=2a006401&scoped=2a006401&lang.js
-	var _hoisted_1$7 = { class: "basic-layout" };
-	var _hoisted_2$7 = {
+	var _hoisted_1$8 = { class: "basic-layout" };
+	var _hoisted_2$8 = {
 		class: "query-line",
 		"aria-label": "状态查询"
 	};
-	var _hoisted_3$7 = ["disabled", "onClick"];
-	var _hoisted_4$7 = {
+	var _hoisted_3$8 = ["disabled", "onClick"];
+	var _hoisted_4$8 = {
 		class: "maintenance-line",
 		"aria-label": "零点标定与设备维护"
 	};
-	var _hoisted_5$6 = ["disabled"];
+	var _hoisted_5$7 = ["disabled"];
 	var _hoisted_6$6 = { class: "command-field offset-field" };
 	var _hoisted_7$6 = ["disabled"];
 	var _hoisted_8$6 = ["value"];
@@ -8977,21 +9025,21 @@ THE SOFTWARE.
 	var _hoisted_35$2 = ["disabled"];
 	var _hoisted_36$2 = ["value"];
 	function render$5(_ctx, _cache, $props, $setup, $data, $options) {
-		return openBlock(), createElementBlock("div", _hoisted_1$7, [
-			createBaseVNode("section", _hoisted_2$7, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.queries, (item) => {
+		return openBlock(), createElementBlock("div", _hoisted_1$8, [
+			createBaseVNode("section", _hoisted_2$8, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.queries, (item) => {
 				return openBlock(), createElementBlock("button", {
 					key: item.command,
 					class: normalizeClass(["quick", `tone-${item.tone}`]),
 					disabled: !_ctx.bench.ready.value,
 					onClick: ($event) => _ctx.send(item.command)
-				}, [createBaseVNode("b", null, toDisplayString(item.title), 1), createBaseVNode("span", null, toDisplayString(item.name), 1)], 10, _hoisted_3$7);
+				}, [createBaseVNode("b", null, toDisplayString(item.title), 1), createBaseVNode("span", null, toDisplayString(item.name), 1)], 10, _hoisted_3$8);
 			}), 128))]),
-			createBaseVNode("section", _hoisted_4$7, [
+			createBaseVNode("section", _hoisted_4$8, [
 				createBaseVNode("button", {
 					class: "quick tone-green",
 					disabled: !_ctx.bench.ready.value,
 					onClick: _cache[0] || (_cache[0] = ($event) => _ctx.send("!CALIBRATION"))
-				}, [..._cache[28] || (_cache[28] = [createBaseVNode("b", null, "CALIB", -1), createBaseVNode("span", null, "零点标定", -1)])], 8, _hoisted_5$6),
+				}, [..._cache[28] || (_cache[28] = [createBaseVNode("b", null, "CALIB", -1), createBaseVNode("span", null, "零点标定", -1)])], 8, _hoisted_5$7),
 				createBaseVNode("div", _hoisted_6$6, [createBaseVNode("button", {
 					class: "segment-label tone-purple",
 					disabled: !_ctx.bench.ready.value,
@@ -9385,14 +9433,14 @@ THE SOFTWARE.
 		}
 	};
 	// ../cs/pages/MotionControl/page.html?vue&type=template&src=0f5c80ab&scoped=0f5c80ab&lang.js
-	var _hoisted_1$6 = { class: "motion-layout" };
-	var _hoisted_2$6 = {
+	var _hoisted_1$7 = { class: "motion-layout" };
+	var _hoisted_2$7 = {
 		class: "motion-command-line",
 		"aria-label": "设备操作"
 	};
-	var _hoisted_3$6 = ["disabled", "onClick"];
-	var _hoisted_4$6 = { class: "command-field mode-field" };
-	var _hoisted_5$5 = ["disabled"];
+	var _hoisted_3$7 = ["disabled", "onClick"];
+	var _hoisted_4$7 = { class: "command-field mode-field" };
+	var _hoisted_5$6 = ["disabled"];
 	var _hoisted_6$5 = {
 		class: "hand-control-line",
 		"aria-label": "手爪控制"
@@ -9429,19 +9477,19 @@ THE SOFTWARE.
 	var _hoisted_23$2 = ["disabled"];
 	function render$4(_ctx, _cache, $props, $setup, $data, $options) {
 		const _component_Icon = resolveComponent("Icon");
-		return openBlock(), createElementBlock("div", _hoisted_1$6, [
-			createBaseVNode("section", _hoisted_2$6, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.commands, (item) => {
+		return openBlock(), createElementBlock("div", _hoisted_1$7, [
+			createBaseVNode("section", _hoisted_2$7, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.commands, (item) => {
 				return openBlock(), createElementBlock("button", {
 					key: item.command,
 					class: normalizeClass(["quick", `tone-${item.tone}`]),
 					disabled: !_ctx.bench.ready.value,
 					onClick: ($event) => _ctx.bench.command(item.command)
-				}, [createBaseVNode("b", null, toDisplayString(item.title), 1), createBaseVNode("span", null, toDisplayString(item.name), 1)], 10, _hoisted_3$6);
-			}), 128)), createBaseVNode("div", _hoisted_4$6, [createBaseVNode("button", {
+				}, [createBaseVNode("b", null, toDisplayString(item.title), 1), createBaseVNode("span", null, toDisplayString(item.name), 1)], 10, _hoisted_3$7);
+			}), 128)), createBaseVNode("div", _hoisted_4$7, [createBaseVNode("button", {
 				class: "segment-label",
 				disabled: !_ctx.bench.ready.value,
 				onClick: _cache[0] || (_cache[0] = ($event) => _ctx.bench.command(`#CMDMODE ${_ctx.commandMode}`))
-			}, [..._cache[10] || (_cache[10] = [createBaseVNode("b", null, "CMDMODE", -1), createBaseVNode("span", null, "命令模式", -1)])], 8, _hoisted_5$5), withDirectives(createBaseVNode("select", {
+			}, [..._cache[10] || (_cache[10] = [createBaseVNode("b", null, "CMDMODE", -1), createBaseVNode("span", null, "命令模式", -1)])], 8, _hoisted_5$6), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.commandMode = $event),
 				"aria-label": "命令模式"
 			}, [..._cache[11] || (_cache[11] = [
@@ -9792,14 +9840,14 @@ THE SOFTWARE.
 		}
 	};
 	// ../cs/pages/Teach/page.html?vue&type=template&src=48efa9b9&scoped=48efa9b9&lang.js
-	var _hoisted_1$5 = { class: "teach-layout" };
-	var _hoisted_2$5 = {
+	var _hoisted_1$6 = { class: "teach-layout" };
+	var _hoisted_2$6 = {
 		class: "teach-toolbar",
 		"aria-label": "示教方式与操作"
 	};
-	var _hoisted_3$5 = { class: "teach-actions" };
-	var _hoisted_4$5 = ["disabled"];
-	var _hoisted_5$4 = ["disabled"];
+	var _hoisted_3$6 = { class: "teach-actions" };
+	var _hoisted_4$6 = ["disabled"];
+	var _hoisted_5$5 = ["disabled"];
 	var _hoisted_6$4 = ["disabled"];
 	var _hoisted_7$4 = ["disabled"];
 	var _hoisted_8$4 = ["disabled"];
@@ -9866,23 +9914,23 @@ THE SOFTWARE.
 		"aria-label": "程序回放"
 	};
 	var _hoisted_39$1 = ["disabled"];
-	var _hoisted_40 = ["disabled"];
-	var _hoisted_41 = ["disabled", "title"];
-	var _hoisted_42 = ["disabled"];
+	var _hoisted_40$1 = ["disabled"];
+	var _hoisted_41$1 = ["disabled", "title"];
+	var _hoisted_42$1 = ["disabled"];
 	function render$3(_ctx, _cache, $props, $setup, $data, $options) {
 		const _component_Icon = resolveComponent("Icon");
-		return openBlock(), createElementBlock("div", _hoisted_1$5, [
-			createBaseVNode("section", _hoisted_2$5, [createBaseVNode("div", _hoisted_3$5, [
+		return openBlock(), createElementBlock("div", _hoisted_1$6, [
+			createBaseVNode("section", _hoisted_2$6, [createBaseVNode("div", _hoisted_3$6, [
 				createBaseVNode("button", {
 					class: "quick tone-green",
 					disabled: !_ctx.bench.ready.value || _ctx.bench.state.status.teaching || _ctx.mode !== "drag",
 					onClick: _cache[0] || (_cache[0] = (...args) => _ctx.enter && _ctx.enter(...args))
-				}, [..._cache[23] || (_cache[23] = [createBaseVNode("b", null, "TEACH ON", -1), createBaseVNode("span", null, "进入示教", -1)])], 8, _hoisted_4$5),
+				}, [..._cache[23] || (_cache[23] = [createBaseVNode("b", null, "TEACH ON", -1), createBaseVNode("span", null, "进入示教", -1)])], 8, _hoisted_4$6),
 				createBaseVNode("button", {
 					class: normalizeClass(["quick mode-button", { active: _ctx.mode === "edit" }]),
 					disabled: _ctx.bench.state.busy || _ctx.bench.state.status.teaching,
 					onClick: _cache[1] || (_cache[1] = ($event) => _ctx.mode = "edit")
-				}, [..._cache[24] || (_cache[24] = [createBaseVNode("b", null, "EDIT", -1), createBaseVNode("span", null, "编辑示教", -1)])], 10, _hoisted_5$4),
+				}, [..._cache[24] || (_cache[24] = [createBaseVNode("b", null, "EDIT", -1), createBaseVNode("span", null, "编辑示教", -1)])], 10, _hoisted_5$5),
 				createBaseVNode("button", {
 					class: normalizeClass(["quick mode-button", { active: _ctx.mode === "drag" }]),
 					disabled: _ctx.bench.state.busy,
@@ -10121,18 +10169,18 @@ THE SOFTWARE.
 					class: "quick tone-orange",
 					disabled: !_ctx.bench.controls.value.canPause || _ctx.bench.controlBusy.value,
 					onClick: _cache[20] || (_cache[20] = ($event) => _ctx.bench.control("pause"))
-				}, [..._cache[55] || (_cache[55] = [createBaseVNode("b", null, "PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_40),
+				}, [..._cache[55] || (_cache[55] = [createBaseVNode("b", null, "PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_40$1),
 				createBaseVNode("button", {
 					class: "quick tone-teal",
 					disabled: !_ctx.bench.controls.value.canResume || _ctx.bench.controlBusy.value,
 					title: _ctx.bench.controls.value.resumeTitle,
 					onClick: _cache[21] || (_cache[21] = ($event) => _ctx.bench.control("resume"))
-				}, [_cache[56] || (_cache[56] = createBaseVNode("b", null, "RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel), 1)], 8, _hoisted_41),
+				}, [_cache[56] || (_cache[56] = createBaseVNode("b", null, "RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel), 1)], 8, _hoisted_41$1),
 				createBaseVNode("button", {
 					class: "quick tone-red",
 					disabled: !_ctx.bench.controls.value.canStop,
 					onClick: _cache[22] || (_cache[22] = ($event) => _ctx.bench.control("stop"))
-				}, [_cache[57] || (_cache[57] = createBaseVNode("b", null, "E-STOP", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.state.status.simulation ? "停止模拟" : "软件急停"), 1)], 8, _hoisted_42)
+				}, [_cache[57] || (_cache[57] = createBaseVNode("b", null, "E-STOP", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.state.status.simulation ? "停止模拟" : "软件急停"), 1)], 8, _hoisted_42$1)
 			])])
 		]);
 	}
@@ -10156,17 +10204,17 @@ THE SOFTWARE.
 		}
 	});
 	// ../cs/pages/DeviceDiagnostics/page.html?vue&type=template&src=54fe6f52&scoped=54fe6f52&lang.js
-	var _hoisted_1$4 = {
+	var _hoisted_1$5 = {
 		class: "device-diagnostics",
 		"aria-label": "设备诊断"
 	};
-	var _hoisted_2$4 = ["role"];
-	var _hoisted_3$4 = {
+	var _hoisted_2$5 = ["role"];
+	var _hoisted_3$5 = {
 		tabindex: "0",
 		"aria-label": "提示详情"
 	};
-	var _hoisted_4$4 = { class: "diagnostic-overview" };
-	var _hoisted_5$3 = { class: "diagnostic-label" };
+	var _hoisted_4$5 = { class: "diagnostic-overview" };
+	var _hoisted_5$4 = { class: "diagnostic-label" };
 	var _hoisted_6$3 = {
 		class: "node-indicators",
 		"aria-label": "节点在线状态"
@@ -10190,14 +10238,14 @@ THE SOFTWARE.
 	};
 	function render$2(_ctx, _cache, $props, $setup, $data, $options) {
 		const _component_Icon = resolveComponent("Icon");
-		return openBlock(), createElementBlock("section", _hoisted_1$4, [
+		return openBlock(), createElementBlock("section", _hoisted_1$5, [
 			_ctx.bench.state.error || _ctx.bench.state.notice ? (openBlock(), createElementBlock("div", {
 				key: 0,
 				class: normalizeClass(["feedback-toast", { error: _ctx.bench.state.error }]),
 				role: _ctx.bench.state.error ? "alert" : "status"
 			}, [
 				createVNode(_component_Icon, { name: _ctx.bench.state.error ? "close" : "info" }, null, 8, ["name"]),
-				createBaseVNode("span", _hoisted_3$4, toDisplayString(_ctx.bench.state.error || _ctx.bench.state.notice), 1),
+				createBaseVNode("span", _hoisted_3$5, toDisplayString(_ctx.bench.state.error || _ctx.bench.state.notice), 1),
 				createBaseVNode("button", {
 					type: "button",
 					"aria-label": "关闭提示",
@@ -10206,8 +10254,8 @@ THE SOFTWARE.
 						_ctx.bench.state.notice = "";
 					})
 				}, "×")
-			], 10, _hoisted_2$4)) : createCommentVNode("v-if", true),
-			createBaseVNode("div", _hoisted_4$4, [createBaseVNode("span", _hoisted_5$3, [createVNode(_component_Icon, { name: "point" }), _cache[1] || (_cache[1] = createTextVNode("七节点状态", -1))]), createBaseVNode("div", _hoisted_6$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.nodes, (node) => {
+			], 10, _hoisted_2$5)) : createCommentVNode("v-if", true),
+			createBaseVNode("div", _hoisted_4$5, [createBaseVNode("span", _hoisted_5$4, [createVNode(_component_Icon, { name: "point" }), _cache[1] || (_cache[1] = createTextVNode("七节点状态", -1))]), createBaseVNode("div", _hoisted_6$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.nodes, (node) => {
 				return openBlock(), createElementBlock("span", {
 					key: node.id,
 					class: normalizeClass(["node-indicator", node.state]),
@@ -10326,21 +10374,21 @@ THE SOFTWARE.
 		}
 	});
 	// ../cs/pages/BaudRate/page.html?vue&type=template&src=true&lang.js
-	var _hoisted_1$3 = [
+	var _hoisted_1$4 = [
 		"value",
 		"disabled",
 		"aria-expanded",
 		"aria-activedescendant"
 	];
-	var _hoisted_2$3 = ["aria-expanded", "disabled"];
-	var _hoisted_3$3 = {
+	var _hoisted_2$4 = ["aria-expanded", "disabled"];
+	var _hoisted_3$4 = {
 		key: 0,
 		id: "integrated-baud-options",
 		class: "baud-options",
 		role: "listbox",
 		"aria-label": "常用波特率"
 	};
-	var _hoisted_4$3 = [
+	var _hoisted_4$4 = [
 		"id",
 		"aria-selected",
 		"data-highlighted",
@@ -10375,7 +10423,7 @@ THE SOFTWARE.
 					_cache[3] || (_cache[3] = withKeys(withModifiers((...args) => _ctx.confirmSelection && _ctx.confirmSelection(...args), ["prevent"]), ["enter"])),
 					_cache[4] || (_cache[4] = withKeys(withModifiers(($event) => _ctx.expanded = false, ["prevent"]), ["esc"]))
 				]
-			}, null, 40, _hoisted_1$3),
+			}, null, 40, _hoisted_1$4),
 			createBaseVNode("button", {
 				class: "baud-toggle",
 				type: "button",
@@ -10389,8 +10437,8 @@ THE SOFTWARE.
 			}, [..._cache[9] || (_cache[9] = [createBaseVNode("svg", {
 				viewBox: "0 0 16 16",
 				"aria-hidden": "true"
-			}, [createBaseVNode("path", { d: "m4 6 4 4 4-4" })], -1)])], 40, _hoisted_2$3),
-			_ctx.expanded ? (openBlock(), createElementBlock("ul", _hoisted_3$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.rates, (rate, index) => {
+			}, [createBaseVNode("path", { d: "m4 6 4 4 4-4" })], -1)])], 40, _hoisted_2$4),
+			_ctx.expanded ? (openBlock(), createElementBlock("ul", _hoisted_3$4, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.rates, (rate, index) => {
 				return openBlock(), createElementBlock("li", {
 					id: `baud-option-${index}`,
 					key: rate,
@@ -10400,7 +10448,7 @@ THE SOFTWARE.
 					onMousedown: _cache[7] || (_cache[7] = withModifiers(() => {}, ["prevent"])),
 					onMouseenter: ($event) => _ctx.highlighted = index,
 					onClick: ($event) => _ctx.select(rate)
-				}, toDisplayString(rate), 41, _hoisted_4$3);
+				}, toDisplayString(rate), 41, _hoisted_4$4);
 			}), 128))])) : createCommentVNode("v-if", true)
 		], 544);
 	}
@@ -10980,18 +11028,18 @@ THE SOFTWARE.
 		}
 	});
 	// src/RobotPreview/RobotPreview.vue
-	var _hoisted_1$2 = {
+	var _hoisted_1$3 = {
 		class: "robot-preview-card",
 		"aria-label": "三维预览"
 	};
-	var _hoisted_2$2 = { class: "robot-preview-header" };
-	var _hoisted_3$2 = {
+	var _hoisted_2$3 = { class: "robot-preview-header" };
+	var _hoisted_3$3 = {
 		class: "view-modes",
 		role: "group",
 		"aria-label": "取景范围"
 	};
-	var _hoisted_4$2 = ["aria-pressed"];
-	var _hoisted_5$2 = ["aria-pressed"];
+	var _hoisted_4$3 = ["aria-pressed"];
+	var _hoisted_5$3 = ["aria-pressed"];
 	var _hoisted_6$2 = ["aria-pressed"];
 	var _hoisted_7$2 = { class: "robot-preview-status" };
 	var _hoisted_8$2 = { class: "robot-preview-stage" };
@@ -11006,20 +11054,20 @@ THE SOFTWARE.
 		key: 0,
 		class: "robot-preview-readout"
 	};
-	function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
-		return openBlock(), createElementBlock("section", _hoisted_1$2, [createBaseVNode("header", _hoisted_2$2, [createBaseVNode("div", null, [
+	function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
+		return openBlock(), createElementBlock("section", _hoisted_1$3, [createBaseVNode("header", _hoisted_2$3, [createBaseVNode("div", null, [
 			_cache[7] || (_cache[7] = createBaseVNode("strong", null, "3D预览", -1)),
-			createBaseVNode("div", _hoisted_3$2, [createBaseVNode("button", {
+			createBaseVNode("div", _hoisted_3$3, [createBaseVNode("button", {
 				class: "view-lock",
 				"aria-pressed": _ctx.closeUp,
 				title: "休息和工作姿态",
 				onClick: _cache[0] || (_cache[0] = ($event) => _ctx.switchView(true))
-			}, "近景", 8, _hoisted_4$2), createBaseVNode("button", {
+			}, "近景", 8, _hoisted_4$3), createBaseVNode("button", {
 				class: "view-lock",
 				"aria-pressed": !_ctx.closeUp,
 				title: "查看完整运动范围",
 				onClick: _cache[1] || (_cache[1] = ($event) => _ctx.switchView(false))
-			}, "全景", 8, _hoisted_5$2)]),
+			}, "全景", 8, _hoisted_5$3)]),
 			createBaseVNode("button", {
 				class: "view-lock",
 				"aria-pressed": _ctx.locked,
@@ -11043,7 +11091,7 @@ THE SOFTWARE.
 			return openBlock(), createElementBlock("span", { key: index }, "J" + toDisplayString(index + 1) + " " + toDisplayString(value.toFixed(1)) + "°", 1);
 		}), 128))])) : createCommentVNode("v-if", true)])]);
 	}
-	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$1], ["__scopeId", "data-v-4439f313"]]);
+	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$2], ["__scopeId", "data-v-4439f313"]]);
 	// ../cs/source/Integrated/MotionControl/MotionControl.js
 	var MotionControl_default$1 = {
 		...MotionControl_default$3,
@@ -11143,14 +11191,14 @@ THE SOFTWARE.
 		}
 	};
 	// src/MotionControl/MotionControl.vue
-	var _hoisted_1$1 = { class: "motion-layout" };
-	var _hoisted_2$1 = {
+	var _hoisted_1$2 = { class: "motion-layout" };
+	var _hoisted_2$2 = {
 		class: "motion-command-line",
 		"aria-label": "设备操作"
 	};
-	var _hoisted_3$1 = ["disabled", "onClick"];
-	var _hoisted_4$1 = { class: "command-field mode-field" };
-	var _hoisted_5$1 = ["disabled"];
+	var _hoisted_3$2 = ["disabled", "onClick"];
+	var _hoisted_4$2 = { class: "command-field mode-field" };
+	var _hoisted_5$2 = ["disabled"];
 	var _hoisted_6$1 = {
 		class: "hand-control-line",
 		"aria-label": "手爪控制"
@@ -11184,20 +11232,20 @@ THE SOFTWARE.
 	var _hoisted_20$1 = { key: 0 };
 	var _hoisted_21$1 = { key: 1 };
 	var _hoisted_22$1 = ["disabled"];
-	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-		return openBlock(), createElementBlock("div", _hoisted_1$1, [
-			createBaseVNode("section", _hoisted_2$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.commands, (item) => {
+	function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
+		return openBlock(), createElementBlock("div", _hoisted_1$2, [
+			createBaseVNode("section", _hoisted_2$2, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.commands, (item) => {
 				return openBlock(), createElementBlock("button", {
 					key: item.command,
 					class: normalizeClass(["quick", "tone-" + item.tone]),
 					disabled: !_ctx.bench.ready.value,
 					onClick: ($event) => _ctx.bench.command(item.command)
-				}, [createBaseVNode("b", null, toDisplayString(item.title), 1), createBaseVNode("span", null, toDisplayString(item.name), 1)], 10, _hoisted_3$1);
-			}), 128)), createBaseVNode("div", _hoisted_4$1, [createBaseVNode("button", {
+				}, [createBaseVNode("b", null, toDisplayString(item.title), 1), createBaseVNode("span", null, toDisplayString(item.name), 1)], 10, _hoisted_3$2);
+			}), 128)), createBaseVNode("div", _hoisted_4$2, [createBaseVNode("button", {
 				class: "segment-label",
 				disabled: !_ctx.bench.ready.value,
 				onClick: _cache[0] || (_cache[0] = ($event) => _ctx.bench.command("#CMDMODE " + _ctx.commandMode))
-			}, [..._cache[7] || (_cache[7] = [createBaseVNode("b", null, "CMDMODE", -1), createBaseVNode("span", null, "命令模式", -1)])], 8, _hoisted_5$1), withDirectives(createBaseVNode("select", {
+			}, [..._cache[7] || (_cache[7] = [createBaseVNode("b", null, "CMDMODE", -1), createBaseVNode("span", null, "命令模式", -1)])], 8, _hoisted_5$2), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.commandMode = $event),
 				"aria-label": "命令模式"
 			}, [..._cache[8] || (_cache[8] = [
@@ -11273,7 +11321,127 @@ THE SOFTWARE.
 			])
 		]);
 	}
-	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-0abcab5e"]]);
+	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$1], ["__scopeId", "data-v-0abcab5e"]]);
+	var TeachPanel_js_vue_type_script_src_true_lang_default = {
+		components: { Teach: {
+			...Teach_default,
+			setup(props) {
+				const view = Teach_default.setup(props);
+				async function save() {
+					const start = view.options.start_index;
+					const saved = await view.save();
+					if (saved) view.options.start_index = start;
+					return saved;
+				}
+				async function run(point) {
+					if (!props.bench.canMove.value) return;
+					if (point) return view.run(point);
+					const options = { ...view.options };
+					if ((view.dirty.value || !view.program.id) && !await save()) return;
+					return props.bench.perform(() => request("/programs/" + view.program.id + "/run", "POST", options), "已开始模拟回放");
+				}
+				return {
+					...view,
+					save,
+					run
+				};
+			}
+		} },
+		props: { bench: {
+			type: Object,
+			required: true
+		} },
+		setup({ bench }) {
+			const axis = /* @__PURE__ */ ref(0);
+			const status = computed(() => bench.state.status);
+			const limits = computed(() => jointLimits[axis.value] ?? [0, 100]);
+			const value = computed(() => axis.value === 6 ? status.value.hand_percent : status.value.joints_deg[axis.value]);
+			const blocked = computed(() => bench.state.busy || status.value.state !== "NORMAL" || status.value.active || !status.value.connected);
+			const editor = {
+				...bench,
+				ready: computed(() => bench.ready.value && !blocked.value),
+				controls: computed(() => ({
+					...bench.controls.value,
+					canStop: Boolean(status.value.active_task_id)
+				})),
+				confirm(title, message) {
+					if (message.includes("尚未保存")) return window.confirm(message);
+					return bench.confirm(title, message);
+				}
+			};
+			function drag(event) {
+				dragAxis(axis.value, event.target.valueAsNumber);
+				bench.refresh();
+			}
+			function leave() {
+				return bench.perform(() => request("/teach/mode", "POST", { enabled: false }), "已结束模拟采点");
+			}
+			return {
+				axis,
+				status,
+				limits,
+				value,
+				blocked,
+				editor,
+				drag,
+				leave
+			};
+		}
+	};
+	// src/TeachPanel/TeachPanel.vue
+	var _hoisted_1$1 = {
+		class: "board-teach",
+		"aria-label": "离线示教编程"
+	};
+	var _hoisted_2$1 = {
+		key: 0,
+		class: "drag-sample"
+	};
+	var _hoisted_3$1 = ["value"];
+	var _hoisted_4$1 = [
+		"min",
+		"max",
+		"step",
+		"value",
+		"disabled"
+	];
+	var _hoisted_5$1 = ["disabled"];
+	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+		const _component_Teach = resolveComponent("Teach");
+		return openBlock(), createElementBlock("section", _hoisted_1$1, [_ctx.status.teaching ? (openBlock(), createElementBlock("div", _hoisted_2$1, [
+			createBaseVNode("label", null, [_cache[3] || (_cache[3] = createTextVNode("模拟拖动 ", -1)), withDirectives(createBaseVNode("select", {
+				"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.axis = $event),
+				"aria-label": "模拟拖动关节"
+			}, [(openBlock(), createElementBlock(Fragment, null, renderList(7, (n) => {
+				return createBaseVNode("option", {
+					key: n,
+					value: n - 1
+				}, "J" + toDisplayString(n), 9, _hoisted_3$1);
+			}), 64))], 512), [[
+				vModelSelect,
+				_ctx.axis,
+				void 0,
+				{ number: true }
+			]])]),
+			createBaseVNode("input", {
+				type: "range",
+				"aria-label": "模拟拖动目标",
+				min: _ctx.limits[0],
+				max: _ctx.limits[1],
+				step: _ctx.axis === 6 ? 1 : .1,
+				value: _ctx.value,
+				disabled: _ctx.blocked,
+				onInput: _cache[1] || (_cache[1] = (...args) => _ctx.drag && _ctx.drag(...args))
+			}, null, 40, _hoisted_4$1),
+			createBaseVNode("output", null, toDisplayString(_ctx.value.toFixed(1)) + toDisplayString(_ctx.axis === 6 ? "%" : "°"), 1),
+			createBaseVNode("button", {
+				class: "button",
+				disabled: _ctx.bench.state.busy,
+				onClick: _cache[2] || (_cache[2] = (...args) => _ctx.leave && _ctx.leave(...args))
+			}, "结束采点", 8, _hoisted_5$1)
+		])) : createCommentVNode("v-if", true), createVNode(_component_Teach, { bench: _ctx.editor }, null, 8, ["bench"])]);
+	}
+	var TeachPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(TeachPanel_js_vue_type_script_src_true_lang_default, [["render", _sfc_render]]);
 	// src/Workbench/Workbench.js?vue&type=script&src=true&lang.js
 	var Workbench_js_vue_type_script_src_true_lang_default = {
 		...Integrated_default,
@@ -11281,7 +11449,8 @@ THE SOFTWARE.
 			...Integrated_default.components,
 			RobotPreview: RobotPreview_default,
 			MotionControl: MotionControl_default,
-			Live: Live_default
+			Live: Live_default,
+			TeachPanel: TeachPanel_default
 		},
 		setup(props, context) {
 			const view = Integrated_default.setup(props, context);
@@ -11295,6 +11464,8 @@ THE SOFTWARE.
 				if (dialog) bench.finishConfirm(bench.state.status?.simulation === true);
 			});
 			const live = /* @__PURE__ */ ref(new URLSearchParams(location.search).get("live") === "1");
+			const dual = !document.body.classList.contains("board-two");
+			const teachingPage = computed(() => dual && !live.value && view.page.value === "teach");
 			const feedback = useFeedback(live);
 			const status = computed(() => live.value ? feedback.status.value : bench.state.status);
 			const state = computed(() => live.value ? {
@@ -11326,6 +11497,9 @@ THE SOFTWARE.
 			return {
 				...view,
 				bench: panel,
+				offline: bench,
+				dual,
+				teachingPage,
 				state,
 				connection,
 				live,
@@ -11344,65 +11518,76 @@ THE SOFTWARE.
 	var _hoisted_4 = { class: "preview-label" };
 	var _hoisted_5 = { class: "app-header" };
 	var _hoisted_6 = { class: "brand-mark" };
-	var _hoisted_7 = ["aria-pressed"];
-	var _hoisted_8 = ["inert"];
-	var _hoisted_9 = { class: "command-field port-field" };
-	var _hoisted_10 = ["placeholder", "disabled"];
-	var _hoisted_11 = { id: "test-board-ports" };
-	var _hoisted_12 = ["value"];
-	var _hoisted_13 = ["disabled"];
-	var _hoisted_14 = { class: "command-field baud-field" };
-	var _hoisted_15 = ["disabled"];
+	var _hoisted_7 = {
+		key: 0,
+		class: "board-pages",
+		"aria-label": "控制台功能"
+	};
+	var _hoisted_8 = ["aria-pressed"];
+	var _hoisted_9 = [
+		"aria-pressed",
+		"disabled",
+		"title"
+	];
+	var _hoisted_10 = ["aria-pressed", "disabled"];
+	var _hoisted_11 = ["inert"];
+	var _hoisted_12 = { class: "command-field port-field" };
+	var _hoisted_13 = ["placeholder", "disabled"];
+	var _hoisted_14 = { id: "test-board-ports" };
+	var _hoisted_15 = ["value"];
 	var _hoisted_16 = ["disabled"];
-	var _hoisted_17 = ["disabled"];
+	var _hoisted_17 = { class: "command-field baud-field" };
 	var _hoisted_18 = ["disabled"];
-	var _hoisted_19 = { class: "connection-status" };
-	var _hoisted_20 = { class: "robot-status" };
-	var _hoisted_21 = {
+	var _hoisted_19 = ["disabled"];
+	var _hoisted_20 = ["disabled"];
+	var _hoisted_21 = ["disabled"];
+	var _hoisted_22 = { class: "connection-status" };
+	var _hoisted_23 = { class: "robot-status" };
+	var _hoisted_24 = {
 		class: "test-board-content",
 		"aria-label": "基础控制和运动控制测试板"
 	};
-	var _hoisted_22 = {
+	var _hoisted_25 = {
 		class: "test-board-pane test-board-preview-pane",
 		"aria-label": "三维预览"
 	};
-	var _hoisted_23 = ["inert"];
-	var _hoisted_24 = {
+	var _hoisted_26 = ["inert"];
+	var _hoisted_27 = {
 		class: "test-board-pane",
 		"aria-label": "基础控制"
 	};
-	var _hoisted_25 = {
+	var _hoisted_28 = {
 		class: "test-board-pane",
 		"aria-label": "运动控制"
 	};
-	var _hoisted_26 = {
+	var _hoisted_29 = {
 		class: "terminal-panel test-board-terminal",
 		"aria-label": "设备终端"
 	};
-	var _hoisted_27 = { class: "terminal-heading" };
-	var _hoisted_28 = { class: "terminal-tools" };
-	var _hoisted_29 = ["onClick"];
-	var _hoisted_30 = ["aria-pressed"];
-	var _hoisted_31 = ["disabled"];
-	var _hoisted_32 = ["title", "data-transaction"];
-	var _hoisted_33 = ["aria-label"];
-	var _hoisted_34 = {
+	var _hoisted_30 = { class: "terminal-heading" };
+	var _hoisted_31 = { class: "terminal-tools" };
+	var _hoisted_32 = ["onClick"];
+	var _hoisted_33 = ["aria-pressed"];
+	var _hoisted_34 = ["disabled"];
+	var _hoisted_35 = ["title", "data-transaction"];
+	var _hoisted_36 = ["aria-label"];
+	var _hoisted_37 = {
 		key: 0,
 		class: "log-empty"
 	};
-	var _hoisted_35 = {
+	var _hoisted_38 = {
 		key: 0,
 		class: "terminal-suggestions",
 		"aria-label": "命令补全候选"
 	};
-	var _hoisted_36 = ["title", "onClick"];
-	var _hoisted_37 = ["inert"];
-	var _hoisted_38 = {
+	var _hoisted_39 = ["title", "onClick"];
+	var _hoisted_40 = ["inert"];
+	var _hoisted_41 = {
 		key: 0,
 		disabled: "",
 		placeholder: "实机跟随只读，不发送指令"
 	};
-	var _hoisted_39 = ["disabled"];
+	var _hoisted_42 = ["disabled"];
 	function render(_ctx, _cache, $props, $setup, $data, $options) {
 		const _component_Icon = resolveComponent("Icon");
 		const _component_Live = resolveComponent("Live");
@@ -11411,11 +11596,12 @@ THE SOFTWARE.
 		const _component_RobotPreview = resolveComponent("RobotPreview");
 		const _component_BasicSettings = resolveComponent("BasicSettings");
 		const _component_MotionControl = resolveComponent("MotionControl");
+		const _component_TeachPanel = resolveComponent("TeachPanel");
 		return openBlock(), createElementBlock("div", _hoisted_1, [createBaseVNode("div", {
 			class: "integrated-shell",
 			"data-status-channel": _ctx.state.statusChannel
 		}, [
-			createBaseVNode("div", _hoisted_3, [createBaseVNode("span", null, [createVNode(_component_Icon, { name: "grid" }), _cache[20] || (_cache[20] = createTextVNode("基础控制与运动控制测试板", -1))]), createBaseVNode("span", _hoisted_4, toDisplayString(_ctx.live ? "实机只读" : "离线模拟") + " · v" + toDisplayString(_ctx.version), 1)]),
+			createBaseVNode("div", _hoisted_3, [createBaseVNode("span", null, [createVNode(_component_Icon, { name: "grid" }), createTextVNode(toDisplayString(_ctx.dual ? "运动控制与示教编程测试板" : "基础控制与运动控制测试板"), 1)]), createBaseVNode("span", _hoisted_4, toDisplayString(_ctx.live ? "实机只读" : "离线模拟") + " · v" + toDisplayString(_ctx.version), 1)]),
 			createBaseVNode("header", _hoisted_5, [
 				createBaseVNode("a", {
 					class: "brand",
@@ -11423,11 +11609,22 @@ THE SOFTWARE.
 					onClick: _cache[0] || (_cache[0] = withModifiers(() => {}, ["prevent"]))
 				}, [
 					createBaseVNode("span", _hoisted_6, [createVNode(_component_Icon, { name: "motion" })]),
-					_cache[21] || (_cache[21] = createBaseVNode("b", null, "T3", -1)),
-					_cache[22] || (_cache[22] = createBaseVNode("span", null, "机械臂控制台", -1))
+					_cache[22] || (_cache[22] = createBaseVNode("b", null, "T3", -1)),
+					_cache[23] || (_cache[23] = createBaseVNode("span", null, "机械臂控制台", -1))
 				]),
+				_ctx.dual ? (openBlock(), createElementBlock("nav", _hoisted_7, [createBaseVNode("button", {
+					class: normalizeClass({ active: !_ctx.teachingPage }),
+					"aria-pressed": !_ctx.teachingPage,
+					onClick: _cache[1] || (_cache[1] = ($event) => _ctx.page = "settings")
+				}, [createVNode(_component_Icon, { name: "motion" }), _cache[24] || (_cache[24] = createTextVNode("运动控制 ", -1))], 10, _hoisted_8), createBaseVNode("button", {
+					class: normalizeClass({ active: _ctx.teachingPage }),
+					"aria-pressed": _ctx.teachingPage,
+					disabled: _ctx.live,
+					title: _ctx.live ? "切回模拟后可使用示教编程" : "",
+					onClick: _cache[2] || (_cache[2] = ($event) => _ctx.page = "teach")
+				}, [createVNode(_component_Icon, { name: "teach" }), _cache[25] || (_cache[25] = createTextVNode("示教编程 ", -1))], 10, _hoisted_9)])) : createCommentVNode("v-if", true),
 				_ctx.live ? (openBlock(), createBlock(_component_Live, {
-					key: 0,
+					key: 1,
 					fresh: _ctx.state.status.connected,
 					received: !!_ctx.actual,
 					interval: _ctx.interval
@@ -11440,86 +11637,91 @@ THE SOFTWARE.
 					type: "button",
 					class: "live-link",
 					"aria-pressed": _ctx.live,
-					onClick: _cache[1] || (_cache[1] = ($event) => _ctx.live = !_ctx.live)
-				}, toDisplayString(_ctx.live ? "切回模拟" : "实机跟随"), 9, _hoisted_7)
+					disabled: !_ctx.live && _ctx.state.status.teaching,
+					onClick: _cache[3] || (_cache[3] = ($event) => _ctx.live = !_ctx.live)
+				}, toDisplayString(_ctx.live ? "切回模拟" : "实机跟随"), 9, _hoisted_10)
 			]),
 			createBaseVNode("section", {
 				class: "connection-bar",
 				"aria-label": "连接与快捷控制",
 				inert: _ctx.live
 			}, [
-				createBaseVNode("div", _hoisted_9, [
-					_cache[23] || (_cache[23] = createBaseVNode("label", {
+				createBaseVNode("div", _hoisted_12, [
+					_cache[26] || (_cache[26] = createBaseVNode("label", {
 						class: "segment-label",
 						for: "test-board-port"
 					}, [createBaseVNode("b", null, "PORT"), createBaseVNode("span", null, "端口")], -1)),
 					withDirectives(createBaseVNode("input", {
 						id: "test-board-port",
-						"onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.connection.port = $event),
+						"onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => _ctx.connection.port = $event),
 						list: "test-board-ports",
 						"aria-label": "设备端口",
 						placeholder: _ctx.connection.scanned && !_ctx.connection.ports.length ? "未识别" : "选择串口",
 						disabled: !_ctx.bench.connectionControls.value.canEdit
-					}, null, 8, _hoisted_10), [[vModelText, _ctx.connection.port]]),
-					createBaseVNode("datalist", _hoisted_11, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.connection.ports, (item) => {
+					}, null, 8, _hoisted_13), [[vModelText, _ctx.connection.port]]),
+					createBaseVNode("datalist", _hoisted_14, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.connection.ports, (item) => {
 						return openBlock(), createElementBlock("option", {
 							key: item.device,
 							value: item.device
-						}, toDisplayString(item.description), 9, _hoisted_12);
+						}, toDisplayString(item.description), 9, _hoisted_15);
 					}), 128))]),
 					createBaseVNode("button", {
 						class: "connection-refresh",
 						type: "button",
 						"aria-label": "刷新串口",
 						disabled: !_ctx.bench.connectionControls.value.canScan,
-						onClick: _cache[3] || (_cache[3] = (...args) => _ctx.bench.scan && _ctx.bench.scan(...args))
-					}, [createVNode(_component_Icon, { name: "refresh" }), createBaseVNode("span", null, toDisplayString(_ctx.connection.scanning ? "刷新中" : "刷新"), 1)], 8, _hoisted_13)
+						onClick: _cache[5] || (_cache[5] = (...args) => _ctx.bench.scan && _ctx.bench.scan(...args))
+					}, [createVNode(_component_Icon, { name: "refresh" }), createBaseVNode("span", null, toDisplayString(_ctx.connection.scanning ? "刷新中" : "刷新"), 1)], 8, _hoisted_16)
 				]),
-				createBaseVNode("div", _hoisted_14, [_cache[24] || (_cache[24] = createBaseVNode("label", {
+				createBaseVNode("div", _hoisted_17, [_cache[27] || (_cache[27] = createBaseVNode("label", {
 					class: "segment-label",
 					for: "test-board-baud"
 				}, [createBaseVNode("b", null, "BAUD"), createBaseVNode("span", null, "波特率")], -1)), createVNode(_component_BaudRate, {
 					id: "test-board-baud",
 					modelValue: _ctx.connection.baudrate,
-					"onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => _ctx.connection.baudrate = $event),
+					"onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => _ctx.connection.baudrate = $event),
 					disabled: !_ctx.bench.connectionControls.value.canEdit
 				}, null, 8, ["modelValue", "disabled"])]),
 				createBaseVNode("button", {
 					class: normalizeClass(["button connect-button", { "is-connected": !_ctx.live && _ctx.bench.connectionControls.value.attached }]),
 					disabled: _ctx.live || !_ctx.bench.connectionControls.value.canToggle,
-					onClick: _cache[5] || (_cache[5] = (...args) => _ctx.bench.connect && _ctx.bench.connect(...args))
-				}, [createVNode(_component_Icon, { name: "plug" }), createTextVNode(toDisplayString(_ctx.live ? "只读" : _ctx.bench.connectionControls.value.label), 1)], 10, _hoisted_15),
+					onClick: _cache[7] || (_cache[7] = (...args) => _ctx.bench.connect && _ctx.bench.connect(...args))
+				}, [createVNode(_component_Icon, { name: "plug" }), createTextVNode(toDisplayString(_ctx.live ? "只读" : _ctx.bench.connectionControls.value.label), 1)], 10, _hoisted_18),
 				createBaseVNode("button", {
 					class: "quick tone-red",
 					disabled: _ctx.live || !_ctx.bench.controls.value.canStop,
-					onClick: _cache[6] || (_cache[6] = ($event) => _ctx.bench.command("!STOP", false))
-				}, [..._cache[25] || (_cache[25] = [createBaseVNode("b", null, "E-STOP", -1), createBaseVNode("span", null, "软件急停", -1)])], 8, _hoisted_16),
+					onClick: _cache[8] || (_cache[8] = ($event) => _ctx.bench.command("!STOP", false))
+				}, [..._cache[28] || (_cache[28] = [createBaseVNode("b", null, "E-STOP", -1), createBaseVNode("span", null, "软件急停", -1)])], 8, _hoisted_19),
 				createBaseVNode("button", {
 					class: "quick tone-orange",
 					disabled: _ctx.live || !_ctx.bench.controls.value.canPause || _ctx.bench.controlBusy.value,
-					onClick: _cache[7] || (_cache[7] = ($event) => _ctx.bench.control("pause"))
-				}, [..._cache[26] || (_cache[26] = [createBaseVNode("b", null, "PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_17),
+					onClick: _cache[9] || (_cache[9] = ($event) => _ctx.bench.control("pause"))
+				}, [..._cache[29] || (_cache[29] = [createBaseVNode("b", null, "PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_20),
 				createBaseVNode("button", {
 					class: "quick tone-teal",
 					disabled: _ctx.live || !_ctx.bench.controls.value.canResume || _ctx.bench.controlBusy.value,
-					onClick: _cache[8] || (_cache[8] = ($event) => _ctx.bench.control("resume"))
-				}, [_cache[27] || (_cache[27] = createBaseVNode("b", null, "RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel), 1)], 8, _hoisted_18),
-				createBaseVNode("div", _hoisted_19, [_cache[28] || (_cache[28] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("b", null, [createBaseVNode("i", { class: normalizeClass({ online: _ctx.state.status.connected }) }, null, 2), createTextVNode(toDisplayString(_ctx.state.status.connected ? "已连接" : "未连接"), 1)])]),
-				createBaseVNode("div", _hoisted_20, [_cache[29] || (_cache[29] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("b", null, [createBaseVNode("i", { class: normalizeClass({ online: _ctx.state.status.enabled }) }, null, 2), createTextVNode(toDisplayString(_ctx.bench.robotName.value), 1)])])
-			], 8, _hoisted_8),
+					onClick: _cache[10] || (_cache[10] = ($event) => _ctx.bench.control("resume"))
+				}, [_cache[30] || (_cache[30] = createBaseVNode("b", null, "RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel), 1)], 8, _hoisted_21),
+				createBaseVNode("div", _hoisted_22, [_cache[31] || (_cache[31] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("b", null, [createBaseVNode("i", { class: normalizeClass({ online: _ctx.state.status.connected }) }, null, 2), createTextVNode(toDisplayString(_ctx.state.status.connected ? "已连接" : "未连接"), 1)])]),
+				createBaseVNode("div", _hoisted_23, [_cache[32] || (_cache[32] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("b", null, [createBaseVNode("i", { class: normalizeClass({ online: _ctx.state.status.enabled }) }, null, 2), createTextVNode(toDisplayString(_ctx.bench.robotName.value), 1)])])
+			], 8, _hoisted_11),
 			createVNode(_component_DeviceDiagnostics, { bench: _ctx.bench }, null, 8, ["bench"]),
-			createBaseVNode("main", _hoisted_21, [
-				createBaseVNode("section", _hoisted_22, [createVNode(_component_RobotPreview, { bench: _ctx.live ? _ctx.preview : _ctx.bench }, null, 8, ["bench"])]),
-				createBaseVNode("div", {
+			createBaseVNode("main", _hoisted_24, [
+				createBaseVNode("section", _hoisted_25, [createVNode(_component_RobotPreview, { bench: _ctx.live ? _ctx.preview : _ctx.bench }, null, 8, ["bench"])]),
+				withDirectives(createBaseVNode("div", {
 					class: "test-board-control-stack",
 					inert: _ctx.live
-				}, [createBaseVNode("section", _hoisted_24, [createVNode(_component_BasicSettings, { bench: _ctx.bench }, null, 8, ["bench"])]), createBaseVNode("section", _hoisted_25, [createVNode(_component_MotionControl, { bench: _ctx.bench }, null, 8, ["bench"])])], 8, _hoisted_23),
-				createBaseVNode("section", _hoisted_26, [
-					createBaseVNode("div", _hoisted_27, [createBaseVNode("span", null, [
+				}, [createBaseVNode("section", _hoisted_27, [createVNode(_component_BasicSettings, { bench: _ctx.bench }, null, 8, ["bench"])]), createBaseVNode("section", _hoisted_28, [createVNode(_component_MotionControl, { bench: _ctx.bench }, null, 8, ["bench"])])], 8, _hoisted_26), [[vShow, !_ctx.teachingPage]]),
+				_ctx.dual ? withDirectives((openBlock(), createBlock(_component_TeachPanel, {
+					key: 0,
+					bench: _ctx.offline
+				}, null, 8, ["bench"])), [[vShow, _ctx.teachingPage]]) : createCommentVNode("v-if", true),
+				createBaseVNode("section", _hoisted_29, [
+					createBaseVNode("div", _hoisted_30, [createBaseVNode("span", null, [
 						createVNode(_component_Icon, { name: "terminal" }),
-						_cache[30] || (_cache[30] = createTextVNode("设备命令行", -1)),
-						_cache[31] || (_cache[31] = createBaseVNode("small", null, "操作收发 · 自动轮询隐藏", -1))
-					]), createBaseVNode("div", _hoisted_28, [
+						_cache[33] || (_cache[33] = createTextVNode("设备命令行", -1)),
+						_cache[34] || (_cache[34] = createBaseVNode("small", null, "操作收发 · 自动轮询隐藏", -1))
+					]), createBaseVNode("div", _hoisted_31, [
 						(openBlock(), createElementBlock(Fragment, null, renderList([
 							{
 								key: "all",
@@ -11542,24 +11744,24 @@ THE SOFTWARE.
 								key: item.key,
 								class: normalizeClass({ active: _ctx.filter === item.key }),
 								onClick: ($event) => _ctx.filter = item.key
-							}, toDisplayString(item.name), 11, _hoisted_29);
+							}, toDisplayString(item.name), 11, _hoisted_32);
 						}), 64)),
 						createBaseVNode("button", {
 							"aria-pressed": _ctx.followOutput,
-							onClick: _cache[9] || (_cache[9] = (...args) => _ctx.toggleFollow && _ctx.toggleFollow(...args))
-						}, toDisplayString(_ctx.followOutput ? "跟随回显" : "暂停滚动"), 9, _hoisted_30),
+							onClick: _cache[11] || (_cache[11] = (...args) => _ctx.toggleFollow && _ctx.toggleFollow(...args))
+						}, toDisplayString(_ctx.followOutput ? "跟随回显" : "暂停滚动"), 9, _hoisted_33),
 						createBaseVNode("button", {
 							disabled: _ctx.live,
-							onClick: _cache[10] || (_cache[10] = (...args) => _ctx.bench.exportLogs && _ctx.bench.exportLogs(...args))
-						}, "导出", 8, _hoisted_31),
-						createBaseVNode("button", { onClick: _cache[11] || (_cache[11] = ($event) => _ctx.live ? _ctx.clearLive() : _ctx.bench.clearLogs()) }, "清空")
+							onClick: _cache[12] || (_cache[12] = (...args) => _ctx.bench.exportLogs && _ctx.bench.exportLogs(...args))
+						}, "导出", 8, _hoisted_34),
+						createBaseVNode("button", { onClick: _cache[13] || (_cache[13] = ($event) => _ctx.live ? _ctx.clearLive() : _ctx.bench.clearLogs()) }, "清空")
 					])]),
 					createBaseVNode("div", {
 						ref: "terminal",
 						class: "terminal-output",
 						role: "log",
 						"aria-live": "off",
-						onScroll: _cache[12] || (_cache[12] = (...args) => _ctx.trackScroll && _ctx.trackScroll(...args))
+						onScroll: _cache[14] || (_cache[14] = (...args) => _ctx.trackScroll && _ctx.trackScroll(...args))
 					}, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.lines, (row) => {
 						return openBlock(), createElementBlock("div", {
 							key: row.id,
@@ -11573,43 +11775,43 @@ THE SOFTWARE.
 								rx: "接收",
 								error: "异常",
 								system: "系统"
-							}[row.direction] }, toDisplayString(row.marker), 9, _hoisted_33),
+							}[row.direction] }, toDisplayString(row.marker), 9, _hoisted_36),
 							createBaseVNode("span", null, toDisplayString(row.displayText), 1)
-						], 10, _hoisted_32);
-					}), 128)), !_ctx.lines.length ? (openBlock(), createElementBlock("div", _hoisted_34, "暂无匹配信息")) : createCommentVNode("v-if", true)], 544),
-					!_ctx.live && _ctx.suggestions.length ? (openBlock(), createElementBlock("div", _hoisted_35, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.suggestions, (item) => {
+						], 10, _hoisted_35);
+					}), 128)), !_ctx.lines.length ? (openBlock(), createElementBlock("div", _hoisted_37, "暂无匹配信息")) : createCommentVNode("v-if", true)], 544),
+					!_ctx.live && _ctx.suggestions.length ? (openBlock(), createElementBlock("div", _hoisted_38, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.suggestions, (item) => {
 						return openBlock(), createElementBlock("button", {
 							key: item.name,
 							type: "button",
 							title: item.description,
 							onClick: ($event) => _ctx.choose(item)
-						}, toDisplayString(item.name), 9, _hoisted_36);
+						}, toDisplayString(item.name), 9, _hoisted_39);
 					}), 128))])) : createCommentVNode("v-if", true),
 					createBaseVNode("form", {
 						class: "terminal-form",
 						inert: _ctx.live,
-						onSubmit: _cache[19] || (_cache[19] = withModifiers(($event) => !_ctx.live && _ctx.submit(), ["prevent"]))
+						onSubmit: _cache[21] || (_cache[21] = withModifiers(($event) => !_ctx.live && _ctx.submit(), ["prevent"]))
 					}, [
-						_cache[33] || (_cache[33] = createBaseVNode("span", null, "›", -1)),
-						_ctx.live ? (openBlock(), createElementBlock("input", _hoisted_38)) : withDirectives((openBlock(), createElementBlock("input", {
+						_cache[36] || (_cache[36] = createBaseVNode("span", null, "›", -1)),
+						_ctx.live ? (openBlock(), createElementBlock("input", _hoisted_41)) : withDirectives((openBlock(), createElementBlock("input", {
 							key: 1,
-							"onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => _ctx.input = $event),
+							"onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => _ctx.input = $event),
 							"aria-label": "终端命令",
 							placeholder: "输入命令，例如 #STATUS；↑ ↓ 历史，Tab 补全",
 							spellcheck: "false",
-							onInput: _cache[14] || (_cache[14] = ($event) => _ctx.suggestions = []),
+							onInput: _cache[16] || (_cache[16] = ($event) => _ctx.suggestions = []),
 							onKeydown: [
-								_cache[15] || (_cache[15] = withKeys(withModifiers((...args) => _ctx.complete && _ctx.complete(...args), ["prevent"]), ["tab"])),
-								_cache[16] || (_cache[16] = withKeys(($event) => _ctx.suggestions = [], ["esc"])),
-								_cache[17] || (_cache[17] = withKeys(withModifiers(($event) => _ctx.recall(-1), ["prevent"]), ["up"])),
-								_cache[18] || (_cache[18] = withKeys(withModifiers(($event) => _ctx.recall(1), ["prevent"]), ["down"]))
+								_cache[17] || (_cache[17] = withKeys(withModifiers((...args) => _ctx.complete && _ctx.complete(...args), ["prevent"]), ["tab"])),
+								_cache[18] || (_cache[18] = withKeys(($event) => _ctx.suggestions = [], ["esc"])),
+								_cache[19] || (_cache[19] = withKeys(withModifiers(($event) => _ctx.recall(-1), ["prevent"]), ["up"])),
+								_cache[20] || (_cache[20] = withKeys(withModifiers(($event) => _ctx.recall(1), ["prevent"]), ["down"]))
 							]
 						}, null, 544)), [[vModelText, _ctx.input]]),
 						createBaseVNode("button", {
 							class: "button",
 							disabled: _ctx.live || _ctx.state.busy || !_ctx.input.trim() || !_ctx.state.status.connected
-						}, [_cache[32] || (_cache[32] = createTextVNode("发送", -1)), createVNode(_component_Icon, { name: "arrow" })], 8, _hoisted_39)
-					], 40, _hoisted_37)
+						}, [_cache[35] || (_cache[35] = createTextVNode("发送", -1)), createVNode(_component_Icon, { name: "arrow" })], 8, _hoisted_42)
+					], 40, _hoisted_40)
 				])
 			])
 		], 8, _hoisted_2)]);
@@ -11619,7 +11821,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.9.11",
+			version: "0.10.0",
 			"private": true,
 			type: "module",
 			scripts: {

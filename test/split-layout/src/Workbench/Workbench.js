@@ -6,6 +6,7 @@ import { useFeedback } from '../Live/Live.js'
 import Workbench from '../../../cs/source/Integrated/Integrated.js'
 import RobotPreview from '../RobotPreview/RobotPreview.vue'
 import MotionControl from '../MotionControl/MotionControl.vue'
+import TeachPanel from '../TeachPanel/TeachPanel.vue'
 
 // 复用离线版交互，所有测试版布局状态只保存在本窗口。
 export default {
@@ -15,6 +16,7 @@ export default {
     RobotPreview,
     MotionControl,
     Live,
+    TeachPanel,
   },
   setup(props, context) {
     const view = Workbench.setup(props, context)
@@ -31,6 +33,8 @@ export default {
       if (dialog) bench.finishConfirm(bench.state.status?.simulation === true)
     })
     const live = ref(new URLSearchParams(location.search).get('live') === '1')
+    const dual = !document.body.classList.contains('board-two')
+    const teachingPage = computed(() => dual && !live.value && view.page.value === 'teach')
     const feedback = useFeedback(live)
     const status = computed(() => live.value ? feedback.status.value : bench.state.status)
     const state = computed(() => live.value ? { status: status.value, statusChannel: 'readonly' } : bench.state)
@@ -54,7 +58,7 @@ export default {
     watch(() => lines.value.at(-1)?.id, () => {
       if (view.followOutput.value) view.terminal.value?.scrollTo({ top: view.terminal.value.scrollHeight })
     }, { flush: 'post' })
-    return { ...view, bench: panel, state, connection, live, lines, clearLive: feedback.log.clear,
+    return { ...view, bench: panel, offline: bench, dual, teachingPage, state, connection, live, lines, clearLive: feedback.log.clear,
       actual: feedback.actual, interval: feedback.interval, preview: feedback.bench }
   },
 }

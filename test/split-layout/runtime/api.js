@@ -58,7 +58,7 @@ export function readStatus() {
 
 export function readTask(id) { return clone(tasks.get(id) || null) }
 
-function validatePoint(point, maxSpeed = 30) {
+function validatePoint(point, maxSpeed = 100) {
   if (!Array.isArray(point.joints_deg) || point.joints_deg.length !== 6 ||
       point.joints_deg.some((value, index) => !Number.isFinite(value) || value < jointLimits[index][0] || value > jointLimits[index][1])) {
     throw new Error('关节目标超出允许范围')
@@ -66,7 +66,8 @@ function validatePoint(point, maxSpeed = 30) {
   if (!Number.isFinite(point.speed) || point.speed <= 0 || point.speed > maxSpeed) throw new Error('运动速度超出允许范围')
   if (point.hand_action === 'percent' && (!Number.isFinite(point.hand_percent) ||
     point.hand_percent < 0 || point.hand_percent > 100)) throw new Error('手爪开度范围为0～100')
-  if (!Number.isFinite(point.dwell_ms ?? 0) || point.dwell_ms < 0) throw new Error('停留时间无效')
+  if (point.dwell_ms !== undefined && (!Number.isFinite(point.dwell_ms) ||
+    point.dwell_ms < 0 || point.dwell_ms > 3600000)) throw new Error('停留时间应为 0～3600 秒')
 }
 
 export function setPointSpeed(speed) {
@@ -91,19 +92,31 @@ export function slideHand(value) {
   log('离线滑动：J7 → ' + value + '%', 'tx')
 }
 
-function startTask(points, loops = 1) {
+export function dragAxis(axis, value) {
+  if (!status.simulation || !status.connected || !status.teaching || status.active ||
+      status.state !== 'NORMAL' || !Number.isFinite(value)) return
+  const limits = axis === 6 ? [0, 100] : jointLimits[axis]
+  if (!limits || value < limits[0] || value > limits[1]) return
+  if (axis === 6) status.hand_percent = value
+  else status.joints_deg[axis] = value
+}
+
+function startTask(points, loops = 1, scale = 1) {
   if (status.active) throw new Error('已有离线动作正在运行')
-  if (!status.enabled || status.teaching || status.state !== 'NORMAL' || status.command_mode === 4) throw new Error('当前演示状态不允许运动')
+  if (!status.connected || !status.enabled || status.teaching || status.state !== 'NORMAL' || status.command_mode === 4) throw new Error('当前演示状态不允许运动')
   if (!points.length) throw new Error('请先添加点位')
   points.forEach(point => validatePoint(point))
-  if (!Number.isInteger(loops) || loops < 1) throw new Error('循环次数必须是正整数')
+  if (!Number.isInteger(loops) || loops < 1 || loops > 999) throw new Error('循环次数应为 1～999 的整数')
+  if (!Number.isFinite(scale) || scale < 0.1 || scale > 3) throw new Error('回放倍率应为 0.1～3')
+  const targets = clone(points)
+  for (const point of targets) point.speed *= scale
   const id = `offline-${Date.now()}-${sequence++}`
   const task = { id, state: 'running', completed_points: 0, current_index: 0, current_loop: 1,
     total_points: points.length * loops, loops, started_ms: Date.now(),
     target: clone(points.at(-1)), error: null }
   tasks.set(id, task)
   status.active_task_id = id
-  playback.enqueue(clone(points), () => finish(task, 'succeeded'), task)
+  playback.enqueue(targets, () => finish(task, 'succeeded'), task)
   log('离线演示任务已开始；仅更新页面示例数据')
   return { task_id: id, message: '离线演示任务已提交' }
 }
@@ -167,6 +180,7 @@ export async function request(path, method = 'GET', body) {
     return { status: readStatus(), message: '已连接离线示例，不访问真实串口' }
   }
   if (path === '/device/disconnect') {
+    if (status.teaching) throw new Error('请先结束采点')
     if (status.active) throw new Error('请先结束离线任务')
     status.connected = false
     return { status: readStatus(), message: '已断开离线示例' }
@@ -214,7 +228,11 @@ export async function request(path, method = 'GET', body) {
     return { id: sequence++, command, lines: [response], message: '离线交互完成，未发送设备指令' }
   }
   if (path === '/teach/mode') {
+    if (body.enabled && (!status.connected || status.active || status.state !== 'NORMAL')) {
+      throw new Error('请在模拟设备已连接且空闲时进入示教')
+    }
     status.teaching = Boolean(body.enabled)
+    log(status.teaching ? '已进入模拟拖动示教' : '已结束模拟拖动示教')
     return { message: status.teaching ? '已进入离线示教' : '已结束离线示教' }
   }
   if (path === '/motion' && method === 'POST') return startTask([body])
@@ -243,14 +261,19 @@ export async function request(path, method = 'GET', body) {
     }
     if (parts[2] === 'record') {
       if (!program) throw new Error('示教程序不存在')
+      if (!status.teaching || status.state !== 'NORMAL' || !status.connected) throw new Error('请先进入模拟拖动示教')
+      if (program.points.length >= 1000) throw new Error('最多记录 1000 个点位')
       program.points.push({ ...newPoint(), joints_deg: [...status.joints_deg], hand_action: url.searchParams.get('include_hand') === 'true' ? 'percent' : 'none', hand_percent: status.hand_percent })
       program.revision++
+      log('已记录模拟点位 ' + program.points.length)
       save()
       return clone(program)
     }
     if (parts[2] === 'run') {
       if (!program) throw new Error('示教程序不存在')
-      return startTask(program.points.slice(body.start_index || 0), body.loops || 1)
+      const index = body.start_index ?? 0
+      if (!Number.isInteger(index) || index < 0 || index >= program.points.length) throw new Error('请选择有效的回放起点')
+      return startTask(program.points.slice(index), body.loops, body.speed_scale)
     }
     if (!['POST', 'PUT'].includes(method)) throw new Error('离线预览暂不支持该操作')
     if (method === 'PUT' && (!program || body.expected_revision !== program.revision)) throw new Error('程序已变化，请重新载入')
