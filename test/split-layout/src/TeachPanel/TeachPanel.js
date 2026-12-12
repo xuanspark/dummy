@@ -1,16 +1,20 @@
 import { computed, ref, watch } from 'vue'
 import TeachView from './TeachEditor.vue'
+import { usePointTools } from './PointTools.js'
+import DeleteButton from './DeleteButton.vue'
 import { jointLimits, handLimits, request, dragAxis } from '../../runtime/api.js'
 
 // 复用原有表格。保存后恢复回放起点，避免载入保存结果时将起点重置为首行。
 const Teach = {
   ...TeachView,
+  components: { ...TeachView.components, DeleteButton },
   setup(props) {
     const view = TeachView.setup(props)
     const originDialog = ref(null)
     const editing = ref(false)
     const hasOrigin = computed(() => Boolean(view.program.id && view.program.recording?.origin))
-    const canPreview = computed(() => editing.value && hasOrigin.value && view.mode.value === 'edit')
+    const canPreview = computed(() => editing.value && hasOrigin.value && !view.dirty.value &&
+      view.program.recording.count > 0 && view.mode.value === 'edit')
     watch(() => view.program.id, () => { editing.value = false })
     watch(() => props.bench.visible, visible => {
       if (!visible) originDialog.value?.close()
@@ -61,7 +65,7 @@ const Teach = {
       await view.finish()
       if (!props.bench.state.status.teaching) editing.value = false
     }
-    return { ...view, canEnter, enter, record, finish, save, run, play, originDialog, canPreview }
+    return { ...view, ...usePointTools(view, props.bench), canEnter, enter, record, finish, save, run, play, originDialog, canPreview }
   },
 }
 

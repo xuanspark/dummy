@@ -37,12 +37,82 @@
 }
 
 .board-teach .program-workspace {
-  grid-template-columns: 142px minmax(0, 1fr);
+  grid-template-columns: 158px minmax(0, 1fr);
 }
 
 .board-teach .program-item {
   min-height: 39px;
+  padding: 4px;
+  gap: 2px;
 }
+
+.board-teach .pick-program {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+  height: 30px;
+}
+
+.board-teach .point-table .run-col { width: 70px; }
+.board-teach .row-index[draggable="true"] { cursor: grab; }
+.board-teach .point-actions { display: flex; gap: 4px; justify-content: center; }
+.board-teach .remove-item,
+.board-teach .point-actions .point-go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid #accfee;
+  background: #eff7ff;
+  color: #1864af;
+}
+
+.board-teach .remove-item {
+  color: #c43e49;
+  border-color: #efc6cc;
+  background: #fff6f6;
+}
+
+.board-teach .remove-item svg,
+.board-teach .point-actions svg { width: 16px; height: 16px; margin: 0; }
+.board-teach .point-actions .point-go:enabled:hover { background: #d1e9ff; }
+.board-teach .remove-item:enabled:hover { background: #ffe0e4; }
+.board-teach .origin-choice { max-width: min(440px, 90vw); overflow-wrap: anywhere; }
+.board-teach .confirm-remove { color: white; background: #bf3643; }
+
+.split-point-menu {
+  position: fixed;
+  z-index: 2000;
+  display: grid;
+  padding: 4px;
+  width: 148px;
+  background: white;
+  border: 1px solid #bfd2e3;
+  border-radius: 8px;
+  box-shadow: 0 6px 22px #183c6026;
+}
+
+.split-point-menu button {
+  text-align: left;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  border: none;
+  color: #244d70;
+  background: transparent;
+}
+
+.split-point-menu button:last-child { color: #bb3542; border-top: 1px solid #dae6ef; }
+.split-point-menu button:enabled:hover { background: #ecf5ff; }
 
 .board-teach .library-tools > * {
   border: 1px solid #b3cadc;

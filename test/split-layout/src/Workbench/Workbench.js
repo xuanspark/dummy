@@ -38,6 +38,7 @@ export default {
     // 首个有效实测帧接管显示。断流仍保留实测姿态，不回放模拟动作。
     const live = computed(() => feedback.actual.value !== null)
     const dual = !document.body.classList.contains('board-two')
+    if (dual && location.hash === '#teach') view.page.value = 'teach'
     const teachingPage = computed(() => dual && !live.value && view.page.value === 'teach')
     const status = computed(() => live.value ? feedback.status.value : bench.state.status)
     const state = computed(() => live.value ? { status: status.value, statusChannel: 'readonly' } : bench.state)

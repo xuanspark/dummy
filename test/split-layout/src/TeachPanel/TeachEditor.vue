@@ -13,7 +13,7 @@
         <button class="quick mode-button" :class="{ active: mode === 'drag' }" :disabled="bench.state.busy" @click="mode = 'drag'">
           <b>DRAG</b><span>拖动示教</span>
         </button>
-        <button class="quick tone-blue" :disabled="bench.state.busy || bench.state.status.teaching" @click="create">
+        <button class="quick tone-blue" :disabled="locked" @click="create">
           <b>NEW</b><span>新建程序</span>
         </button>
         <button class="quick tone-gray" :disabled="!bench.ready.value" title="保存点位、退出示教、回REST、闭合手爪并失能" @click="finish">
@@ -27,8 +27,33 @@
     </section>
 
     <section class="program-workspace">
-      <aside class="program-library"><header><Icon name="teach" /><b>示教程序</b><span>{{ String(programs.length).padStart(2, '0') }}</span></header><div class="program-list"><button v-for="(item, index) in programs" :key="item.id" class="program-item" :class="{ selected: item.id === program.id }" :disabled="bench.state.busy || bench.state.status.teaching" @click="select(item)"><small>{{ String(index + 1).padStart(2, '0') }}</small><b :title="item.name">{{ item.name }}</b><Icon name="chevron" /></button><div v-if="!programs.length" class="empty-library">暂无已保存程序<br />点击 NEW 新建</div></div><div class="library-tools"><label title="导入 JSON 程序">导入<input type="file" accept=".json,application/json" aria-label="导入示教程序" @change="importProgram" /></label><button @click="exportProgram">导出</button></div></aside>
-      <div class="program-editor"><div class="program-heading"><label><span>编辑程序名称</span><input v-model="program.name" maxlength="100" aria-label="程序名称" @input="dirty = true" /></label><small>{{ dirty ? '未保存' : program.id ? '已保存' : '新程序' }}</small><button class="quick tone-blue" :disabled="bench.state.busy" @click="save"><b>SAVE</b><span>保存程序</span></button></div>
+      <aside class="program-library">
+        <header><Icon name="teach" /><b>示教程序</b><span>{{ String(programs.length).padStart(2, '0') }}</span></header>
+        <div class="program-list">
+          <div v-for="(item, index) in programs" :key="item.id" class="program-item"
+               :class="{ selected: item.id === program.id }">
+            <button class="pick-program" :disabled="locked" @click="select(item)">
+              <small>{{ String(index + 1).padStart(2, '0') }}</small>
+              <b :title="item.name">{{ item.name }}</b>
+            </button>
+            <DeleteButton :disabled="locked" :aria-label="'删除程序：' + item.name" @click="ask(item)" />
+          </div>
+          <div v-if="!programs.length" class="empty-library">暂无已保存程序<br />点击 NEW 新建</div>
+        </div>
+        <div class="library-tools">
+          <label>导入<input type="file" :disabled="locked" accept=".json,application/json"
+                 aria-label="导入示教程序" @change="importProgram" /></label>
+          <button @click="exportProgram">导出</button>
+        </div>
+      </aside>
+      <div class="program-editor">
+        <div class="program-heading">
+          <label><span>编辑程序名称</span>
+            <input v-model="program.name" :disabled="locked" maxlength="100" aria-label="程序名称" @input="dirty = true" />
+          </label>
+          <small>{{ dirty ? '未保存' : program.id ? '已保存' : '新程序' }}</small>
+          <button class="quick tone-blue" :disabled="locked" @click="save"><b>SAVE</b><span>保存程序</span></button>
+        </div>
         <div class="capture-options">
           <button v-if="canPreview" class="button reverse-preview" :disabled="!bench.canMove.value"
                   @click="play(false, true)">反向试放至 P0</button>
@@ -38,11 +63,94 @@
           </label>
           <span>{{ mode === 'drag' ? includeHand ? '默认记录六轴与手爪开度；回放时开度未变不动作' : '仅记录六轴，未采手爪的点回放不发手爪动作' : '手爪留空不动作；填写0表示闭合目标；开度未变不重复动作' }}</span>
         </div>
-        <div class="point-sheet"><table class="point-table" aria-label="示教点位编辑"><colgroup><col class="index-col" /><col v-for="n in 7" :key="n" class="axis-col" /><col class="dwell-col" /><col class="run-col" /></colgroup><thead><tr><th>序号</th><th v-for="n in 6" :key="n">J{{ n }}<small>角度 °</small></th><th>J7<small>开度 %</small></th><th>停留时间<small>秒</small></th><th>执行</th></tr></thead><tbody><tr v-for="(point, index) in program.points" :key="index" :class="{ selected: selected === index }" @click="selected = index"><td><button class="row-index" :aria-label="`选择点位${index + 1}`" @click="selected = index">{{ String(index + 1).padStart(2, '0') }}</button></td><td v-for="n in 6" :key="n"><input v-model.number="point.joints_deg[n - 1]" type="number" :min="jointLimits[n - 1][0]" :max="jointLimits[n - 1][1]" step="0.1" :aria-label="`第${index + 1}点 J${n}`" :disabled="mode === 'drag' || bench.state.busy" @input="dirty = true" /></td><td><input :value="handValue(point)" type="number" min="0" max="100" step="0.1" placeholder="—" :aria-label="`第${index + 1}点手爪开度`" :disabled="mode === 'drag' || bench.state.busy" @input="changeHand(point, $event.target.value)" /></td><td><input :value="point.dwell_ms / 1000" type="number" min="0" max="3600" step="0.1" :aria-label="`第${index + 1}点停留秒数`" :disabled="bench.state.busy" @input="setDwell(point, $event.target.value)" /></td><td><button class="button point-go" :disabled="!bench.canMove.value" :aria-label="`执行第${index + 1}点`" @click="run(point)"><Icon name="play" />执行</button></td></tr></tbody></table><button v-if="mode === 'edit'" class="add-point" :disabled="bench.state.busy" @click="add"><Icon name="plus" />添加示教点</button><button v-else class="add-point" :disabled="!bench.ready.value || !bench.state.status.teaching" @click="record"><Icon name="point" />记录当前位置</button><div v-if="!program.points.length" class="editor-empty">{{ mode === 'drag' ? '扶稳机械臂 → 进入示教 → 停稳后记录' : '按行编排动作，直接修改对应参数' }}</div></div>
-        <div class="program-footer"><span><b>{{ program.points.length }}</b> 个点位</span><label>循环<input v-model.number="options.loops" type="number" min="1" max="999" aria-label="回放循环次数" />次</label><label v-if="currentPoint">速度<input v-model.number="currentPoint.speed" type="number" min="0.1" max="100" step="0.1" aria-label="选中点位速度" @input="dirty = true" /></label><label>倍率<input v-model.number="options.speed_scale" type="number" min="0.1" max="3" step="0.1" aria-label="回放速度倍率" />×</label><label>起点<select v-model.number="options.start_index" aria-label="回放起点"><option v-for="(_, index) in program.points" :key="index" :value="index">{{ index + 1 }}</option></select></label></div>
+        <div class="point-sheet">
+          <table class="point-table" aria-label="示教点位编辑">
+            <colgroup>
+              <col class="index-col" /><col v-for="n in 7" :key="n" class="axis-col" />
+              <col class="dwell-col" /><col class="run-col" />
+            </colgroup>
+            <thead><tr>
+              <th>序号</th><th v-for="n in 6" :key="n">J{{ n }}<small>角度 °</small></th>
+              <th>J7<small>开度 %</small></th><th>停留时间<small>秒</small></th><th>操作</th>
+            </tr></thead>
+            <tbody>
+              <tr v-for="(point, index) in program.points" :key="index"
+                  :class="{ selected: selected === index }" @click="selected = index"
+                  @contextmenu.prevent="showMenu($event, index)" @dragover.prevent
+                  @drop.prevent="edit('move', dragging, index); dragging = null">
+                <td>
+                  <button class="row-index" :draggable="!readOnly" title="拖动排序，右键编辑"
+                          :aria-label="'选择点位' + (index + 1)"
+                          @dragstart="dragging = index; $event.dataTransfer.setData('text/plain', String(index))"
+                          @dragend="dragging = null">{{ String(index + 1).padStart(2, '0') }}</button>
+                </td>
+                <td v-for="n in 6" :key="n">
+                  <input v-model.number="point.joints_deg[n - 1]" type="number" :min="jointLimits[n - 1][0]"
+                         :max="jointLimits[n - 1][1]" step="0.1" :aria-label="'第' + (index + 1) + '点 J' + n"
+                         :disabled="readOnly" @input="dirty = true" />
+                </td>
+                <td>
+                  <input :value="handValue(point)" type="number" min="0" max="100" step="0.1" placeholder="—"
+                         :aria-label="'第' + (index + 1) + '点手爪开度'" :disabled="readOnly"
+                         @input="changeHand(point, $event.target.value)" />
+                </td>
+                <td>
+                  <input :value="point.dwell_ms / 1000" type="number" min="0" max="3600" step="0.1"
+                         :aria-label="'第' + (index + 1) + '点停留秒数'" :disabled="readOnly"
+                         @input="setDwell(point, $event.target.value)" />
+                </td>
+                <td>
+                  <div class="point-actions">
+                    <button class="button point-go" :disabled="!bench.canMove.value"
+                            :aria-label="'执行第' + (index + 1) + '点'" title="执行" @click="run(point)">
+                      <Icon name="play" />
+                    </button>
+                    <DeleteButton :disabled="readOnly" :aria-label="'删除第' + (index + 1) + '点'"
+                                  @click.stop="edit('delete', index)" />
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <button v-if="mode === 'edit'" class="add-point" :disabled="readOnly || program.points.length >= 1000"
+                  @click="edit('add')"><Icon name="plus" />添加示教点</button>
+          <button v-else class="add-point" :disabled="!bench.ready.value || !bench.state.status.teaching"
+                  @click="record"><Icon name="point" />记录当前位置</button>
+          <div v-if="!program.points.length" class="editor-empty">
+            {{ mode === 'drag' ? '扶稳机械臂 → 进入示教 → 停稳后记录' : '按行编排动作，直接修改对应参数' }}
+          </div>
+        </div>
+        <div class="program-footer">
+          <span><b>{{ program.points.length }}</b> 个点位</span>
+          <label>循环<input v-model.number="options.loops" type="number" min="1" max="999" aria-label="回放循环次数" />次</label>
+          <label v-if="currentPoint">速度<input v-model.number="currentPoint.speed" :disabled="readOnly" type="number"
+                 min="0.1" max="100" step="0.1" aria-label="选中点位速度" @input="dirty = true" /></label>
+          <label>倍率<input v-model.number="options.speed_scale" type="number" min="0.1" max="3" step="0.1" aria-label="回放速度倍率" />×</label>
+          <label>起点<select v-model.number="options.start_index" aria-label="回放起点">
+            <option v-for="(_, index) in program.points" :key="index" :value="index">{{ index + 1 }}</option>
+          </select></label>
+        </div>
       </div>
     </section>
 
+    <Teleport to="body">
+      <div v-if="menu" class="split-point-menu" :style="{ left: menu.left, top: menu.top }" @pointerdown.stop>
+        <button :disabled="program.points.length >= 1000" @click="edit('copy', menu.index)">复制点位</button>
+        <button :disabled="program.points.length >= 1000" @click="edit('before', menu.index)">在前面插入</button>
+        <button :disabled="program.points.length >= 1000" @click="edit('after', menu.index)">在后面插入</button>
+        <button @click="ask()">清空点位</button>
+      </div>
+    </Teleport>
+    <dialog ref="dialog" class="origin-choice" aria-labelledby="remove-title">
+      <h3 id="remove-title">{{ pending ? '删除程序' : '清空点位' }}</h3>
+      <p v-if="pending">删除“{{ pending.name }}”及其 {{ pending.points.length }} 个已保存点位？此操作无法撤销。</p>
+      <p v-if="pending && pending.id === program.id && dirty">当前未保存的修改也会丢失。</p>
+      <p v-if="!pending">清空当前程序的 {{ program.points.length }} 个点位？保存前可按 Ctrl+Z 撤销。</p>
+      <footer>
+        <button class="button" autofocus @click="dialog.close()">取消</button>
+        <button class="button confirm-remove" @click="confirmRemoval">{{ pending ? '确认删除' : '确认清空' }}</button>
+      </footer>
+    </dialog>
     <dialog ref="originDialog" class="origin-choice" aria-labelledby="origin-question">
       <h3 id="origin-question">正式回放前，是否先返回录制起点 P0？</h3>
       <p>从第 {{ options.start_index + 1 }} 点按顺序播放，共 {{ options.loops }} 轮。只在首轮前返回一次。</p>

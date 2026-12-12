@@ -269,6 +269,14 @@ export async function request(path, method = 'GET', body) {
   if (parts[0] === 'programs') {
     const program = programs.find(item => item.id === parts[1])
     if (parts.length === 1 && method === 'GET') return clone(programs)
+    if (method === 'DELETE' && parts.length === 2) {
+      if (status.active || status.active_task_id || status.teaching) throw new Error('请先结束回放或录制')
+      if (!program || program.revision !== body?.expected_revision) throw new Error('程序已变化，请重新载入')
+      programs = programs.filter(item => item !== program)
+      if (previewProgramId === program.id) previewProgramId = null
+      save()
+      return clone(programs)
+    }
     if (method === 'GET') {
       if (!program) throw new Error('示教程序不存在')
       return clone({ recording: null, ...program })
@@ -301,6 +309,7 @@ export async function request(path, method = 'GET', body) {
     if (parts[2] === 'preview-reverse') {
       if (!program?.recording || program.id !== previewProgramId) throw new Error('仅可在本次录制编辑期间反向试放')
       const { first, count, origin } = program.recording
+      if (!count) throw new Error('录制点位已修改，请重新录制后再试放')
       const reverse = program.points.slice(first, first + count).reverse()
       const last = reverse[0]
       if (last && last.joints_deg.every((v, i) => v === status.joints_deg[i]) &&
@@ -319,11 +328,17 @@ export async function request(path, method = 'GET', body) {
     }
     if (!['POST', 'PUT'].includes(method)) throw new Error('离线预览暂不支持该操作')
     if (method === 'PUT' && (!program || body.expected_revision !== program.revision)) throw new Error('程序已变化，请重新载入')
+    if (method === 'PUT' && (status.active || status.active_task_id)) throw new Error('请先结束回放')
     if (!body.name?.trim()) throw new Error('请输入程序名称')
     if (!Array.isArray(body.points) || body.points.length > 1000) throw new Error('点位数量不符合要求')
     body.points.forEach(point => validatePoint(point))
+    // 编辑后旧的录制区间可能已指向其他点，不能再按旧下标试放。
+    let segment = program?.recording ?? null
+    if (segment && JSON.stringify(program.points) !== JSON.stringify(body.points)) {
+      segment = body.points.length ? { ...segment, first: 0, count: 0 } : null
+    }
     const value = { id: program?.id || `program-${Date.now()}-${sequence++}`, name: body.name.trim(),
-      note: body.note || '', recording: program?.recording ?? null,
+      note: body.note || '', recording: segment,
       points: clone(body.points), revision: (program?.revision || 0) + 1 }
     if (program) Object.assign(program, value)
     else programs.push(value)
