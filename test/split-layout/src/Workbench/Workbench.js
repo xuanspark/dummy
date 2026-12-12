@@ -14,6 +14,13 @@ export default {
   setup(props, context) {
     const view = Workbench.setup(props, context)
     const { bench } = view
+    // 仅在离线动作播放期间提高刷新频率，模型、读数及滑条使用同一帧。
+    watch(() => bench.state.status.active && bench.state.status.state === 'NORMAL',
+      (running, previous, onCleanup) => {
+        if (!running) return
+        const timer = setInterval(bench.refresh, 33)
+        onCleanup(() => clearInterval(timer))
+      })
     // 仅在独立测试板的内存模拟环境中继续，状态未知时取消操作。
     watch(bench.dialog, dialog => {
       if (dialog) bench.finishConfirm(bench.state.status?.simulation === true)

@@ -43,7 +43,7 @@
         </div>
         <div class="joint-row" title="手爪开度">
           <div class="joint-name">
-            <b>J7</b><small>{{ bench.state.status.connected ? bench.state.status.hand_percent : '—' }}%</small>
+            <b>J7</b><small>{{ bench.state.status.connected ? Math.round(bench.state.status.hand_percent * 10) / 10 : '—' }}%</small>
           </div>
           <div class="joint-slider">
             <span>0%</span>

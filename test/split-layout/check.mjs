@@ -10,6 +10,13 @@ globalThis.localStorage = {
 globalThis.fetch = () => { throw new Error('测试中禁止网络请求') }
 globalThis.WebSocket = class { constructor() { throw new Error('测试中禁止WebSocket') } }
 const api = await import('./runtime/api.js')
+let clock = 0
+globalThis.performance = { now: () => clock }
+const send = command => api.request('/device/command', 'POST', { command })
+function advance(ms) {
+  clock += ms
+  return api.readStatus()
+}
 const { jointMotion } = await import('./src/RobotPreview/JointMotion.js')
 const { orbitView, pivot } = await import('./src/RobotPreview/Orbit.js')
 let count = 0
@@ -41,6 +48,8 @@ function verifyPosture(enabled, homed) {
 verifyPosture(true, false)
 for (const command of ['!HOME', '!START', '!HOME', '!RESET', '!CLOSE', '!START', '!HOME']) {
   await api.request('/device/command', 'POST', { command })
+  advance(1000)
+  advance(1000)
   verifyPosture(command !== '!CLOSE', command === '!HOME')
 }
 await api.request('/device/disconnect', 'POST')
@@ -48,22 +57,64 @@ verify(api.readStatus().connected === false)
 await api.request('/device/connect', 'POST')
 verify(api.readStatus().connected === true)
 await api.request('/device/command', 'POST', { command: '!HD_POS 47' })
+verify(advance(188).hand_percent === 23.5)
+advance(200)
 verify(api.readStatus().hand_percent === 47)
 await api.request('/device/command', 'POST', { command: '#STATUS' })
 verify(api.readLogs().slice(-2).map(row => row.direction).join(',') === 'tx,rx')
 
+await send('!RESET')
+await send('!HD_O')
+await send('!HOME')
+verify(advance(360).joints_deg[1] === -37.5 && api.readStatus().queue === 2)
+await send('!PAUSE')
+verify(advance(2000).joints_deg[1] === -37.5)
+await send('!RESUME')
+verify(advance(360).joints_deg[1] === -75)
+verify(advance(212).hand_percent === 73.5)
+verify(advance(212).hand_percent === 100)
+verify(advance(720).homed)
+await send('!CLOSE')
+verify(advance(720).enabled && api.readStatus().hand_percent === 100)
+verify(advance(400).hand_percent === 50)
+verify(!advance(400).enabled)
+await send('!START')
+await send('&10,0,90,0,0,0,5')
+verify(advance(360).joints_deg[0] === 5)
+verify(advance(360).joints_deg[0] === 10)
+await send('@214.5,0,332,0,90,0')
+verify(advance(160).joints_deg[0] === 5)
+assert.deepEqual(advance(160).joints_deg, working)
+await assert.rejects(send('@9999,0,0,0,0,0'))
 const saved = await api.request('/programs', 'POST', {
-  name: '独立交互检查', points: [api.newPoint()],
+  name: '独立交互检查', points: [
+    { ...api.newPoint(), joints_deg: [20, 0, 90, 0, 0, 0], hand_action: 'percent', hand_percent: 30, dwell_ms: 100 },
+    api.newPoint(),
+  ],
 })
 verify(storage.size === 1 && storage.has('t3-split-layout-programs-v1'))
 const result = await api.request(`/programs/${saved.id}/run`, 'POST', { loops: 2 })
-verify(api.readTask(result.task_id).total_points === 2)
+verify(api.readTask(result.task_id).total_points === 4)
+verify(advance(160).hand_percent === 15 && api.readStatus().joints_deg[0] === 10)
+verify(advance(160).joints_deg[0] === 20 && api.readTask(result.task_id).completed_points === 0)
+advance(100)
+verify(advance(320).joints_deg[0] === 0 && api.readTask(result.task_id).current_loop === 2)
+verify(advance(160).joints_deg[0] === 10)
 await api.request(`/tasks/${result.task_id}/control`, 'POST', { command: 'pause' })
 verify(api.readStatus().state === 'PAUSED')
+verify(advance(5000).joints_deg[0] === 10)
 await api.request(`/tasks/${result.task_id}/control`, 'POST', { command: 'resume' })
 verify(api.readStatus().state === 'NORMAL')
 await api.request('/device/command', 'POST', { command: '!STOP' })
 verify(api.readStatus().state === 'EMERGENCY_STOP' && api.readTask(result.task_id).state === 'stopped')
+await send('!RESUME')
+verify(advance(5000).joints_deg[0] === 10 && !api.readStatus().active)
+await send('!HOME')
+await send('!HD_O')
+advance(160)
+await send('!STOP')
+await send('!RESUME')
+verify(advance(1000).joints_deg[0] === 5 && api.readStatus().hand_percent === 30)
 
 const html = await readFile(new URL('./index.html', import.meta.url), 'utf8')
 const bundle = await readFile(new URL('./assets/layout.js', import.meta.url), 'utf8')

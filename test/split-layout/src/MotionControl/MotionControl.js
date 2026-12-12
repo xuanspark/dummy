@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import MotionControl from '../../../cs/source/Integrated/MotionControl/MotionControl.js'
-import { request, slideJoint } from '../../runtime/api.js'
+import { slideHand as setOpening, slideJoint } from '../../runtime/api.js'
 
 export default {
   ...MotionControl,
@@ -14,9 +14,9 @@ export default {
     const canSlideHand = computed(() => ready.value && bench.state.status.hand_online &&
       bench.state.status.hand_reference && bench.state.status.hand_calibrated)
 
-    async function slideHand(event) {
+    function slideHand(event) {
       if (!canSlideHand.value) return
-      await request('/device/command', 'POST', { command: '!HD_POS ' + event.target.valueAsNumber })
+      setOpening(event.target.valueAsNumber)
       bench.refresh()
     }
 
