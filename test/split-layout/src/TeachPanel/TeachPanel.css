@@ -112,3 +112,43 @@
   min-width: 65px;
   text-align: right;
 }
+
+.board-teach .reverse-preview {
+  flex: none;
+  height: 26px;
+  padding: 0 10px;
+  color: #175d98;
+  border: 1px solid #81a9cc;
+  background: #edf6ff;
+  font-size: 13px;
+}
+
+.origin-choice {
+  padding: 22px;
+  color: #223f5b;
+  background: white;
+  border: 1px solid #b5cadf;
+  border-radius: 10px;
+  box-shadow: 0 12px 44px #173e6133;
+  font-size: 15px;
+}
+
+.origin-choice::backdrop {
+  background: #102e495c;
+}
+
+.origin-choice h3 {
+  margin: 0 0 12px;
+}
+
+.origin-choice footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.origin-choice .button {
+  padding: 9px 14px;
+  font-size: 14px;
+}

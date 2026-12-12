@@ -30,6 +30,8 @@
       <aside class="program-library"><header><Icon name="teach" /><b>示教程序</b><span>{{ String(programs.length).padStart(2, '0') }}</span></header><div class="program-list"><button v-for="(item, index) in programs" :key="item.id" class="program-item" :class="{ selected: item.id === program.id }" :disabled="bench.state.busy || bench.state.status.teaching" @click="select(item)"><small>{{ String(index + 1).padStart(2, '0') }}</small><b :title="item.name">{{ item.name }}</b><Icon name="chevron" /></button><div v-if="!programs.length" class="empty-library">暂无已保存程序<br />点击 NEW 新建</div></div><div class="library-tools"><label title="导入 JSON 程序">导入<input type="file" accept=".json,application/json" aria-label="导入示教程序" @change="importProgram" /></label><button @click="exportProgram">导出</button></div></aside>
       <div class="program-editor"><div class="program-heading"><label><span>编辑程序名称</span><input v-model="program.name" maxlength="100" aria-label="程序名称" @input="dirty = true" /></label><small>{{ dirty ? '未保存' : program.id ? '已保存' : '新程序' }}</small><button class="quick tone-blue" :disabled="bench.state.busy" @click="save"><b>SAVE</b><span>保存程序</span></button></div>
         <div class="capture-options">
+          <button v-if="canPreview" class="button reverse-preview" :disabled="!bench.canMove.value"
+                  @click="play(false, true)">反向试放至 P0</button>
           <label v-if="mode === 'drag'">
             <input v-model="includeHand" type="checkbox" :disabled="bench.state.busy" aria-label="同时采集手爪开度" />
             同时采集手爪开度
@@ -41,6 +43,15 @@
       </div>
     </section>
 
+    <dialog ref="originDialog" class="origin-choice" aria-labelledby="origin-question">
+      <h3 id="origin-question">正式回放前，是否先返回录制起点 P0？</h3>
+      <p>从第 {{ options.start_index + 1 }} 点按顺序播放，共 {{ options.loops }} 轮。只在首轮前返回一次。</p>
+      <footer>
+        <button class="button" autofocus @click="originDialog.close()">取消</button>
+        <button class="button" @click="play(false)">直接顺序播放</button>
+        <button class="button primary" @click="play(true)">先回 P0 再播放</button>
+      </footer>
+    </dialog>
     <section class="playback-bar" aria-label="程序回放">
       <span><i class="state-dot"></i><b>{{ progress }}</b><small>{{ program.points.length }} 个点位 · {{ options.loops }} 轮</small></span>
       <div>

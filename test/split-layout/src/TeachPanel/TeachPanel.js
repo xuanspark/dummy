@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import TeachView from './TeachEditor.vue'
 import { jointLimits, handLimits, request, dragAxis } from '../../runtime/api.js'
 
@@ -7,12 +7,31 @@ const Teach = {
   ...TeachView,
   setup(props) {
     const view = TeachView.setup(props)
+    const originDialog = ref(null)
+    const editing = ref(false)
+    const hasOrigin = computed(() => Boolean(view.program.id && view.program.recording?.origin))
+    const canPreview = computed(() => editing.value && hasOrigin.value && view.mode.value === 'edit')
+    watch(() => view.program.id, () => { editing.value = false })
+    watch(() => props.bench.visible, visible => {
+      if (!visible) originDialog.value?.close()
+    })
+    watch(() => props.bench.state.status.teaching, (active, previous) => {
+      if (previous && !active) view.mode.value = 'edit'
+    })
     const canEnter = computed(() => props.bench.ready.value &&
       props.bench.state.status.simulation === true && !props.bench.state.status.teaching)
     async function enter() {
       if (!canEnter.value) return
       await props.bench.perform(() => request('/teach/mode', 'POST', { enabled: true }))
-      if (props.bench.state.status.teaching) view.mode.value = 'drag'
+      if (props.bench.state.status.teaching) {
+        editing.value = false
+        view.mode.value = 'drag'
+      }
+    }
+    async function record() {
+      const count = view.program.points.length
+      await view.record()
+      if (view.program.points.length > count) editing.value = true
     }
     async function save() {
       const start = view.options.start_index
@@ -20,23 +39,37 @@ const Teach = {
       if (saved) view.options.start_index = start
       return saved
     }
-    async function run(point) {
-      if (!props.bench.canMove.value) return
+    function run(point) {
+      if (!props.bench.visible || !props.bench.canMove.value) return
       if (point) return view.run(point)
-      const options = { ...view.options }
-      if ((view.dirty.value || !view.program.id) && !await save()) return
-      return props.bench.perform(() => request(
-        '/programs/' + view.program.id + '/run', 'POST', options,
-      ), '已开始模拟回放')
+      if (hasOrigin.value) return originDialog.value.showModal()
+      return play(false)
     }
-    return { ...view, canEnter, enter, save, run }
+    async function play(returnOrigin, reverse = false) {
+      originDialog.value?.close()
+      if (!props.bench.visible || !props.bench.canMove.value || (reverse && !canPreview.value)) return
+      const options = { ...view.options, return_origin: returnOrigin }
+      if ((view.dirty.value || !view.program.id) && !await save()) return
+      if (!props.bench.visible || !props.bench.canMove.value) return
+      const action = reverse ? 'preview-reverse' : 'run'
+      const result = await props.bench.perform(() => request(
+        '/programs/' + view.program.id + '/' + action, 'POST', options,
+      ), reverse ? '本次采点反向试放至 P0' : '按程序顺序回放')
+      if (result && !reverse) editing.value = false
+    }
+    async function finish() {
+      await view.finish()
+      if (!props.bench.state.status.teaching) editing.value = false
+    }
+    return { ...view, canEnter, enter, record, finish, save, run, play, originDialog, canPreview }
   },
 }
 
 export default {
   components: { Teach },
-  props: { bench: { type: Object, required: true } },
-  setup({ bench }) {
+  props: { bench: { type: Object, required: true }, visible: Boolean },
+  setup(props) {
+    const { bench } = props
     const axis = ref(0)
     const status = computed(() => bench.state.status)
     const limits = computed(() => jointLimits[axis.value] ?? handLimits)
@@ -46,6 +79,7 @@ export default {
       status.value.active || !status.value.connected)
     const editor = {
       ...bench,
+      get visible() { return props.visible },
       ready: computed(() => bench.ready.value && !blocked.value),
       controls: computed(() => ({
         ...bench.controls.value,

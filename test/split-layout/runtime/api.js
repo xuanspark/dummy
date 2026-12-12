@@ -26,6 +26,8 @@ try {
   if (Array.isArray(saved) && saved.every(item => typeof item.id === 'string' && Array.isArray(item.points))) programs = saved
 } catch { /* 浏览器禁用存储或存储损坏时使用本次会话内存。 */ }
 const playback = createPlayback(status)
+let recording = null
+let previewProgramId = null
 const tasks = new Map()
 const logs = []
 let sequence = 1
@@ -102,11 +104,12 @@ export function dragAxis(axis, value) {
   else status.joints_deg[axis] = value
 }
 
-function startTask(points, loops = 1, scale = 1) {
+function startTask(points, loops = 1, scale = 1, origin = null, label = '程序回放') {
   if (status.active) throw new Error('已有离线动作正在运行')
   if (!status.connected || !status.enabled || status.teaching || status.state !== 'NORMAL' || status.command_mode === 4) throw new Error('当前演示状态不允许运动')
   if (!points.length) throw new Error('请先添加点位')
   points.forEach(point => validatePoint(point))
+  if (origin) validatePoint(origin)
   if (!Number.isInteger(loops) || loops < 1 || loops > 999) throw new Error('循环次数应为 1～999 的整数')
   if (!Number.isFinite(scale) || scale < 0.1 || scale > 3) throw new Error('回放倍率应为 0.1～3')
   const targets = clone(points)
@@ -117,7 +120,7 @@ function startTask(points, loops = 1, scale = 1) {
     target: clone(points.at(-1)), error: null }
   tasks.set(id, task)
   status.active_task_id = id
-  playback.enqueue(targets, () => finish(task, 'succeeded'), task)
+  playback.enqueue(targets, () => finish(task, 'succeeded'), task, label, origin)
   log('离线演示任务已开始；仅更新页面示例数据')
   return { task_id: id, message: '离线演示任务已提交' }
 }
@@ -232,6 +235,16 @@ export async function request(path, method = 'GET', body) {
     if (body.enabled && (!status.connected || status.active || status.state !== 'NORMAL')) {
       throw new Error('请在模拟设备已连接且空闲时进入示教')
     }
+    if (body.enabled && !status.teaching) {
+      previewProgramId = null
+      recording = { joints: [...status.joints_deg], hand: status.hand_percent, programId: null }
+    } else if (!body.enabled && status.teaching) {
+      // 模拟固件退出拖动后同步当前姿态，避免试放前额外插入 HOME。
+      status.enabled = true
+      status.homed = true
+      previewProgramId = recording?.programId ?? null
+      recording = null
+    }
     status.teaching = Boolean(body.enabled)
     log(status.teaching ? '已进入模拟拖动示教' : '已结束模拟拖动示教')
     return { message: status.teaching ? '已进入离线示教' : '已结束离线示教' }
@@ -258,23 +271,51 @@ export async function request(path, method = 'GET', body) {
     if (parts.length === 1 && method === 'GET') return clone(programs)
     if (method === 'GET') {
       if (!program) throw new Error('示教程序不存在')
-      return clone(program)
+      return clone({ recording: null, ...program })
     }
     if (parts[2] === 'record') {
       if (!program) throw new Error('示教程序不存在')
       if (!status.teaching || status.state !== 'NORMAL' || !status.connected) throw new Error('请先进入模拟拖动示教')
       if (program.points.length >= 1000) throw new Error('最多记录 1000 个点位')
+      if (!recording || (recording.programId && recording.programId !== program.id)) {
+        throw new Error('请结束当前录制后再切换程序')
+      }
+      if (!recording.programId) {
+        recording.programId = program.id
+        program.recording = {
+          first: program.points.length, count: 0,
+          origin: {
+            joints_deg: recording.joints, speed: 5, dwell_ms: 0,
+            hand_action: url.searchParams.get('include_hand') === 'true' ? 'percent' : 'none',
+            hand_percent: recording.hand,
+          },
+        }
+      }
+      program.recording.count++
       program.points.push({ ...newPoint(), joints_deg: [...status.joints_deg], hand_action: url.searchParams.get('include_hand') === 'true' ? 'percent' : 'none', hand_percent: status.hand_percent })
       program.revision++
       log('已记录模拟点位 ' + program.points.length)
       save()
       return clone(program)
     }
+    if (parts[2] === 'preview-reverse') {
+      if (!program?.recording || program.id !== previewProgramId) throw new Error('仅可在本次录制编辑期间反向试放')
+      const { first, count, origin } = program.recording
+      const reverse = program.points.slice(first, first + count).reverse()
+      const last = reverse[0]
+      if (last && last.joints_deg.every((v, i) => v === status.joints_deg[i]) &&
+          (last.hand_action === 'none' || last.hand_percent === status.hand_percent)) reverse.shift()
+      return startTask([...reverse, origin], 1, body.speed_scale, null, '反向试放')
+    }
     if (parts[2] === 'run') {
       if (!program) throw new Error('示教程序不存在')
       const index = body.start_index ?? 0
       if (!Number.isInteger(index) || index < 0 || index >= program.points.length) throw new Error('请选择有效的回放起点')
-      return startTask(program.points.slice(index), body.loops, body.speed_scale)
+      const origin = body.return_origin === true ? program.recording?.origin : null
+      if (body.return_origin === true && !origin) throw new Error('程序未记录起始姿态 P0')
+      const result = startTask(program.points.slice(index), body.loops, body.speed_scale, origin)
+      previewProgramId = null
+      return result
     }
     if (!['POST', 'PUT'].includes(method)) throw new Error('离线预览暂不支持该操作')
     if (method === 'PUT' && (!program || body.expected_revision !== program.revision)) throw new Error('程序已变化，请重新载入')
@@ -282,7 +323,8 @@ export async function request(path, method = 'GET', body) {
     if (!Array.isArray(body.points) || body.points.length > 1000) throw new Error('点位数量不符合要求')
     body.points.forEach(point => validatePoint(point))
     const value = { id: program?.id || `program-${Date.now()}-${sequence++}`, name: body.name.trim(),
-      note: body.note || '', points: clone(body.points), revision: (program?.revision || 0) + 1 }
+      note: body.note || '', recording: program?.recording ?? null,
+      points: clone(body.points), revision: (program?.revision || 0) + 1 }
     if (program) Object.assign(program, value)
     else programs.push(value)
     save()
