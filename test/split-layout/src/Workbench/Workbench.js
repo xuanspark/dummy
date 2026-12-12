@@ -7,12 +7,14 @@ import Workbench from '../../../cs/source/Integrated/Integrated.js'
 import RobotPreview from '../RobotPreview/RobotPreview.vue'
 import MotionControl from '../MotionControl/MotionControl.vue'
 import TeachPanel from '../TeachPanel/TeachPanel.vue'
+import DeviceDiagnostics from '../BoardDiagnostics/BoardDiagnostics.vue'
 
 // 复用离线版交互，所有测试版布局状态只保存在本窗口。
 export default {
   ...Workbench,
   components: {
     ...Workbench.components,
+    DeviceDiagnostics,
     RobotPreview,
     MotionControl,
     Live,

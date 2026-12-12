@@ -41,7 +41,7 @@
       <div class="robot-status"><span>机械臂状态</span><b><i :class="{ online: state.status.enabled }"></i>{{ bench.robotName.value }}</b></div>
     </section>
 
-    <DeviceDiagnostics :bench="bench" />
+    <DeviceDiagnostics :key="live ? 'live' : 'simulation'" :bench="bench" />
 
     <main class="test-board-content" aria-label="基础控制和运动控制测试板">
       <section class="test-board-pane test-board-preview-pane" aria-label="三维预览">
