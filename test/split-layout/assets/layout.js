@@ -11615,7 +11615,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.9.3",
+			version: "0.9.4",
 			"private": true,
 			type: "module",
 			scripts: {
