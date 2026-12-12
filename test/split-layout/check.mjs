@@ -4,7 +4,8 @@ import { gunzipSync } from 'node:zlib'
 import { Box3 } from 'three/src/math/Box3.js'
 import model from './assets/arm.js'
 import { transforms } from './src/RobotPreview/Viewer.js'
-import { fixedProjection, wristRadius } from './src/RobotPreview/Orbit.js'
+import { fixedProjection, wristRadius, fitCloseUp } from './src/RobotPreview/Orbit.js'
+import { Vector3 } from 'three/src/math/Vector3.js'
 
 // 只使用独立内存，主动阻断任何意外网络访问。
 const storage = new Map()
@@ -71,6 +72,37 @@ for (const [aspect, yaw, pitch] of [[412 / 363, 0, 0], [0.8, 1.1, 0.7], [1.8, 2.
   verify([...scene.min.toArray(), ...scene.max.toArray()].every(n => Math.abs(n) < 1))
 }
 const unfold = jointMotion(folded, working, 0)
+for (const [aspect, yaw, pitch] of [[447 / 388, 0, 0], [0.8, 1, -0.7], [1.8, 2, 1.4]]) {
+  const view = orbitView(yaw, pitch, true)
+  const projection = fixedProjection(aspect, pitch, 1, true)
+  const base = new Vector3(0, 35, 0).applyMatrix4(view)
+  let scale = 1
+  function frame(pose) {
+    const matrices = transforms(pose).map(m => m.premultiply(view))
+    const fitted = projection.clone()
+    const fit = fitCloseUp(fitted, matrices, bounds, scale, 16)
+    scale = fit.scale
+    assert.ok(scale > 0 && scale <= 1)
+    assert.ok(base.clone().applyMatrix4(fitted).distanceTo(base.clone().applyMatrix4(projection)) < 1e-8)
+    const scene = new Box3()
+    for (const { group, box } of bounds) {
+      scene.union(box.clone().applyMatrix4(matrices[group]).applyMatrix4(fitted))
+    }
+    assert.ok(Math.max(scene.max.x, scene.max.y, -scene.min.x, -scene.min.y) < 0.986)
+  }
+  for (const pose of [[...folded, 0], [...working, 100], [0, 85, 35, 0, -30, 0, 100],
+    [170, 85, 35, 0, -30, 0, 100], [0, 90, 180, 0, 0, 0, 100], [0, 0, 35, 0, -35, 0, 100]]) {
+    frame(pose)
+    if (!yaw && pose[2] >= 90 && pose[1] <= 0) verify(scale === 1)
+  }
+  if (!yaw) {
+    const extended = scale
+    frame([...folded, 0])
+    verify(extended < scale && scale < 1)
+    for (let i = 0; i < 60; i++) frame([...folded, 0])
+    verify(scale === 1)
+  }
+}
 for (const aspect of [0.8, 447 / 388, 1.8]) {
   const camera = fixedProjection(aspect, 0, 1, true).multiply(orbitView(0, 0, true))
   const scene = new Box3()

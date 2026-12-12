@@ -27,7 +27,9 @@ export default defineComponent({
       if (!viewer || frame) return
       frame = requestAnimationFrame(() => {
         frame = null
-        viewer.render([...joints.value, opening.value], yaw, pitch, zoom, closeUp.value)
+        const pending = viewer.render([...joints.value, opening.value], yaw, pitch, zoom,
+          closeUp.value, locked.value)
+        if (pending) draw()
       })
     }
     watch(joints, (values, previous) => {
@@ -56,10 +58,8 @@ export default defineComponent({
       pointer = null
       locked.value = !locked.value
       // 自由查看允许放大细节，重新锁定时一次性恢复全行程所需的视野。
-      if (locked.value && !closeUp.value && zoom > 1) {
-        zoom = 1
-        draw()
-      }
+      if (locked.value) zoom = Math.min(1, zoom)
+      draw()
     }
     function switchView(value) {
       closeUp.value = value

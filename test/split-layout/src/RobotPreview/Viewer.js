@@ -1,7 +1,8 @@
 import model from '../../assets/arm.js'
+import { Box3 } from 'three/src/math/Box3.js'
 import { Matrix4 } from 'three/src/math/Matrix4.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
-import { fixedProjection, orbitView } from './Orbit.js'
+import { fixedProjection, orbitView, fitCloseUp } from './Orbit.js'
 
 const palette = [0xc8d9e7, 0x263e54, 0x347aab, 0x7892a8]
 const radians = Math.PI / 180
@@ -93,9 +94,15 @@ export async function createViewer(canvas) {
     const faces = start + count * 6
     offset = faces + size * 2
     const rgb = [16, 8, 0].map(shift => ((palette[color] >> shift) & 255) / 255)
-    return { group, rgb, start, faces, size }
+    // 只在载入时扫描顶点，运动时只需变换各部件的包围盒。
+    const box = new Box3().setFromArray(new Int16Array(raw, start, count * 3))
+    box.min.multiplyScalar(0.02)
+    box.max.multiplyScalar(0.02)
+    return { group, rgb, start, faces, size, box }
   })
-  function render(pose, yaw, pitch, zoom = 1, closeUp = false) {
+  let scale = 1
+  let lastFrame = 0
+  function render(pose, yaw, pitch, zoom = 1, closeUp = false, locked = true) {
     const rect = canvas.getBoundingClientRect()
     if (!rect.width || !rect.height) return
     const ratio = Math.min(2, Math.max(1.5, window.devicePixelRatio))
@@ -109,6 +116,12 @@ export async function createViewer(canvas) {
     const view = orbitView(yaw, pitch, closeUp)
     const matrices = transforms(pose).map(m => m.premultiply(view))
     const ortho = fixedProjection(rect.width / rect.height, pitch, zoom, closeUp)
+    const now = performance.now()
+    const fit = closeUp && locked
+      ? fitCloseUp(ortho, matrices, meshes, scale, Math.min(50, now - lastFrame))
+      : { scale: 1, pending: false }
+    scale = fit.scale
+    lastFrame = now
     gl.uniformMatrix4fv(projection, false, ortho.elements)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     for (const mesh of meshes) {
@@ -117,6 +130,7 @@ export async function createViewer(canvas) {
       gl.vertexAttribPointer(0, 3, gl.SHORT, false, 0, mesh.start)
       gl.drawElements(gl.TRIANGLES, mesh.size, gl.UNSIGNED_SHORT, mesh.faces)
     }
+    return fit.pending
   }
   return {
     render,
