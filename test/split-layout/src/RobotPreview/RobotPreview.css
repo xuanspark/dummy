@@ -28,14 +28,14 @@
 }
 
 .robot-preview-header strong {
-  font-size: 11px;
+  font-size: 16px;
   white-space: nowrap;
 }
 
 .robot-preview-header small,
 .robot-preview-status {
   color: #8199ab;
-  font-size: 9px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -72,15 +72,17 @@
 }
 
 .robot-link {
-  stroke: url(#robot-link-gradient);
+  stroke: #3274a6;
   stroke-linecap: round;
   stroke-width: 12;
   filter: drop-shadow(1px 2px 1px #2d5c7a44);
 }
 
-.robot-link-2,
-.robot-link-4 {
-  stroke-width: 10;
+.robot-highlight {
+  stroke: #87c4eb;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transform: translate(-1px, -1px);
 }
 
 .robot-joint {
@@ -90,8 +92,10 @@
 }
 
 .robot-label {
-  fill: #4c7693;
-  font: 9px "Consolas", "Microsoft YaHei", sans-serif;
+  fill: #123957;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font: bold 5px "Consolas", monospace;
 }
 
 .robot-gripper {
@@ -107,7 +111,7 @@
   gap: 2px 5px;
   padding-top: 2px;
   border-top: 1px solid #e1edf5;
-  color: #7892a5;
-  font: 8px "Consolas", monospace;
+  color: #426887;
+  font: 15px/1.4 "Consolas", monospace;
   text-align: center;
 }

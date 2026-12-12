@@ -5809,7 +5809,7 @@
 	var _hoisted_10$5 = ["disabled"];
 	var _hoisted_11$5 = { class: "command-field reboot-field" };
 	var _hoisted_12$4 = ["disabled"];
-	var _hoisted_13$3 = ["value"];
+	var _hoisted_13$4 = ["value"];
 	var _hoisted_14$3 = { class: "command-field parameter-query" };
 	var _hoisted_15$3 = ["disabled"];
 	var _hoisted_16$3 = ["value"];
@@ -5911,7 +5911,7 @@
 						return createBaseVNode("option", {
 							key: n,
 							value: n
-						}, "J" + toDisplayString(n), 9, _hoisted_13$3);
+						}, "J" + toDisplayString(n), 9, _hoisted_13$4);
 					}), 64))
 				], 512), [[vModelSelect, _ctx.rebootNode]])]),
 				_cache[43] || (_cache[43] = createBaseVNode("span", { class: "line-separator" }, null, -1)),
@@ -6272,7 +6272,7 @@
 	var _hoisted_10$4 = { class: "unit-input" };
 	var _hoisted_11$4 = ["title"];
 	var _hoisted_12$3 = ["disabled"];
-	var _hoisted_13$2 = {
+	var _hoisted_13$3 = {
 		class: "joints-panel",
 		"aria-label": "关节运动控制"
 	};
@@ -6380,7 +6380,7 @@
 					onClick: _cache[7] || (_cache[7] = ($event) => _ctx.move())
 				}, [createVNode(_component_Icon, { name: "play" }), _cache[16] || (_cache[16] = createTextVNode("执行全部关节", -1))], 8, _hoisted_12$3)
 			]),
-			createBaseVNode("section", _hoisted_13$2, [
+			createBaseVNode("section", _hoisted_13$3, [
 				_cache[21] || (_cache[21] = createBaseVNode("div", { class: "joint-column-heading" }, [
 					createBaseVNode("span", null, "关节 / 实际"),
 					createBaseVNode("span", null, "目标角度调节"),
@@ -6676,7 +6676,7 @@
 	var _hoisted_10$3 = { class: "program-workspace" };
 	var _hoisted_11$3 = { class: "program-library" };
 	var _hoisted_12$2 = { class: "program-list" };
-	var _hoisted_13$1 = ["disabled", "onClick"];
+	var _hoisted_13$2 = ["disabled", "onClick"];
 	var _hoisted_14$1 = ["title"];
 	var _hoisted_15$1 = {
 		key: 0,
@@ -6785,7 +6785,7 @@
 						createBaseVNode("small", null, toDisplayString(String(index + 1).padStart(2, "0")), 1),
 						createBaseVNode("b", { title: item.name }, toDisplayString(item.name), 9, _hoisted_14$1),
 						createVNode(_component_Icon, { name: "chevron" })
-					], 10, _hoisted_13$1);
+					], 10, _hoisted_13$2);
 				}), 128)), !_ctx.programs.length ? (openBlock(), createElementBlock("div", _hoisted_15$1, [..._cache[30] || (_cache[30] = [
 					createTextVNode("暂无已保存程序", -1),
 					createBaseVNode("br", null, null, -1),
@@ -7438,38 +7438,60 @@
 	}
 	function projectArm(joints) {
 		const yaw = joints[0] * Math.PI / 180;
-		const shoulder = (joints[1] - 15) * Math.PI / 180;
-		const elbow = (joints[2] - 90) * Math.PI / 180;
+		const shoulder = (90 - joints[1]) * Math.PI / 180;
+		const elbow = shoulder - joints[2] * Math.PI / 180;
 		const wrist = (joints[3] + joints[4]) * Math.PI / 180;
 		const depth = Math.cos(yaw);
 		const side = Math.sin(yaw);
 		const points = [{
 			x: 150,
-			y: 145,
-			depth: 0
+			y: 145
 		}];
 		const lengths = [
-			28,
-			42,
-			35,
-			26
+			22,
+			64,
+			44,
+			19,
+			17
 		];
 		const angles = [
+			Math.PI / 2,
 			shoulder,
-			shoulder + elbow,
-			shoulder + elbow + wrist,
-			shoulder + elbow + wrist
+			elbow,
+			elbow,
+			elbow + wrist
 		];
 		lengths.forEach((length, index) => {
 			const previous = points[index];
 			const angle = angles[index];
 			points.push({
 				x: previous.x + Math.cos(angle) * length * depth,
-				y: previous.y - Math.sin(angle) * length,
-				depth: previous.depth + side * length
+				y: previous.y - Math.sin(angle) * length + side * Math.cos(angle) * length * .32
 			});
 		});
 		return points;
+	}
+	function toolAngle(points) {
+		const [start, tip] = points.slice(-2);
+		return Math.atan2(tip.y - start.y, tip.x - start.x);
+	}
+	function frameArm(points) {
+		const xs = points.map((point) => point.x);
+		const ys = points.map((point) => point.y);
+		const tip = points.at(-1);
+		const angle = toolAngle(points);
+		const dx = Math.cos(angle);
+		const dy = Math.sin(angle);
+		const left = Math.min(122, tip.x + 19 * dx - 8 * Math.abs(dy) - 1, Math.min(...xs) - 10);
+		const right = Math.max(178, tip.x + 19 * dx + 8 * Math.abs(dy) + 1, Math.max(...xs) + 10);
+		const top = Math.min(tip.y + 19 * dy - 8 * Math.abs(dx) - 1, Math.min(...ys) - 10);
+		const bottom = Math.max(160, tip.y + 19 * dy + 8 * Math.abs(dx) + 1, Math.max(...ys) + 10);
+		return [
+			left - 3,
+			top - 3,
+			right - left + 6,
+			bottom - top + 6
+		].join(" ");
 	}
 	var RobotPreview_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "RobotPreview",
@@ -7483,17 +7505,24 @@
 				return fallbackJoints.map((fallback, index) => finiteJoint(values[index], fallback));
 			});
 			const points = computed(() => projectArm(joints.value));
+			const segments = computed(() => points.value.slice(0, -1).map((point, index) => ({
+				start: point,
+				end: points.value[index + 1],
+				index
+			})));
+			const jointLabels = computed(() => points.value.map((point, index) => ({
+				...point,
+				name: `J${index + 1}`
+			})));
 			return {
-				points,
-				segments: computed(() => points.value.slice(0, -1).map((point, index) => ({
-					start: point,
-					end: points.value[index + 1],
-					index
-				}))),
-				jointLabels: computed(() => points.value.slice(1).map((point, index) => ({
-					...point,
-					name: `J${index + 1}`
-				}))),
+				viewBox: computed(() => frameArm(points.value)),
+				toolTransform: computed(() => {
+					const tip = points.value.at(-1);
+					const angle = toolAngle(points.value) * 180 / Math.PI;
+					return `translate(${tip.x} ${tip.y}) rotate(${angle})`;
+				}),
+				segments,
+				jointLabels,
 				joints,
 				statusText: computed(() => props.bench.state.status?.simulation ? "离线模拟" : "设备反馈")
 			};
@@ -7507,61 +7536,58 @@
 	var _hoisted_2$1 = { class: "robot-preview-header" };
 	var _hoisted_3$1 = { class: "robot-preview-status" };
 	var _hoisted_4$1 = { class: "robot-preview-stage" };
-	var _hoisted_5$1 = {
-		viewBox: "0 0 300 180",
-		role: "img",
-		"aria-label": "机械臂三维预览"
-	};
+	var _hoisted_5$1 = ["viewBox"];
 	var _hoisted_6$1 = { class: "robot-links" };
-	var _hoisted_7$1 = [
-		"x1",
-		"y1",
-		"x2",
-		"y2"
-	];
-	var _hoisted_8$1 = { class: "robot-joints" };
-	var _hoisted_9$1 = ["cx", "cy"];
-	var _hoisted_10$1 = ["x", "y"];
-	var _hoisted_11$1 = ["d"];
-	var _hoisted_12$1 = { class: "robot-preview-readout" };
+	var _hoisted_7$1 = ["d"];
+	var _hoisted_8$1 = ["d"];
+	var _hoisted_9$1 = ["transform"];
+	var _hoisted_10$1 = { class: "robot-joints" };
+	var _hoisted_11$1 = ["cx", "cy"];
+	var _hoisted_12$1 = ["x", "y"];
+	var _hoisted_13$1 = { class: "robot-preview-readout" };
 	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-		return openBlock(), createElementBlock("section", _hoisted_1$1, [createBaseVNode("header", _hoisted_2$1, [_cache[0] || (_cache[0] = createBaseVNode("div", null, [createBaseVNode("strong", null, "3D预览"), createBaseVNode("small", null, "跟随关节状态")], -1)), createBaseVNode("span", _hoisted_3$1, toDisplayString(_ctx.statusText), 1)]), createBaseVNode("div", _hoisted_4$1, [(openBlock(), createElementBlock("svg", _hoisted_5$1, [
-			_cache[1] || (_cache[1] = createStaticVNode("<defs data-v-c6059a48><linearGradient id=\"robot-link-gradient\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\" data-v-c6059a48><stop offset=\"0\" stop-color=\"#74b7e6\" data-v-c6059a48></stop><stop offset=\"1\" stop-color=\"#2e75ad\" data-v-c6059a48></stop></linearGradient><radialGradient id=\"robot-joint-gradient\" cx=\"35%\" cy=\"30%\" data-v-c6059a48><stop offset=\"0\" stop-color=\"#eaf7ff\" data-v-c6059a48></stop><stop offset=\"1\" stop-color=\"#3d88bd\" data-v-c6059a48></stop></radialGradient></defs><ellipse cx=\"150\" cy=\"151\" rx=\"58\" ry=\"14\" class=\"robot-shadow\" data-v-c6059a48></ellipse><ellipse cx=\"150\" cy=\"143\" rx=\"28\" ry=\"9\" class=\"robot-base\" data-v-c6059a48></ellipse>", 3)),
+		return openBlock(), createElementBlock("section", _hoisted_1$1, [createBaseVNode("header", _hoisted_2$1, [_cache[0] || (_cache[0] = createBaseVNode("div", null, [createBaseVNode("strong", null, "3D预览"), createBaseVNode("small", null, "跟随关节状态")], -1)), createBaseVNode("span", _hoisted_3$1, toDisplayString(_ctx.statusText), 1)]), createBaseVNode("div", _hoisted_4$1, [(openBlock(), createElementBlock("svg", {
+			viewBox: _ctx.viewBox,
+			preserveAspectRatio: "xMidYMid meet",
+			role: "img",
+			"aria-label": "机械臂三维预览"
+		}, [
+			_cache[1] || (_cache[1] = createStaticVNode("<defs data-v-eccc2825><radialGradient id=\"robot-joint-gradient\" cx=\"35%\" cy=\"30%\" data-v-eccc2825><stop offset=\"0\" stop-color=\"#eaf7ff\" data-v-eccc2825></stop><stop offset=\"1\" stop-color=\"#3d88bd\" data-v-eccc2825></stop></radialGradient></defs><ellipse cx=\"150\" cy=\"153\" rx=\"28\" ry=\"7\" class=\"robot-shadow\" data-v-eccc2825></ellipse><rect x=\"128\" y=\"144\" width=\"44\" height=\"11\" rx=\"5\" class=\"robot-base\" data-v-eccc2825></rect><ellipse cx=\"150\" cy=\"144\" rx=\"22\" ry=\"6\" class=\"robot-base\" data-v-eccc2825></ellipse>", 4)),
 			createBaseVNode("g", _hoisted_6$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.segments, (segment) => {
-				return openBlock(), createElementBlock("line", {
-					key: segment.index,
-					x1: segment.start.x,
-					y1: segment.start.y,
-					x2: segment.end.x,
-					y2: segment.end.y,
-					class: normalizeClass(["robot-link", `robot-link-${segment.index + 1}`])
-				}, null, 10, _hoisted_7$1);
+				return openBlock(), createElementBlock("g", { key: segment.index }, [createBaseVNode("path", {
+					d: `M${segment.start.x} ${segment.start.y} L${segment.end.x} ${segment.end.y}`,
+					class: "robot-link"
+				}, null, 8, _hoisted_7$1), createBaseVNode("path", {
+					d: `M${segment.start.x} ${segment.start.y} L${segment.end.x} ${segment.end.y}`,
+					class: "robot-highlight"
+				}, null, 8, _hoisted_8$1)]);
 			}), 128))]),
-			createBaseVNode("g", _hoisted_8$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.jointLabels, (joint) => {
+			createBaseVNode("path", {
+				transform: _ctx.toolTransform,
+				d: "M6 0 H10 M10 -7 V7 M10 -7 H17 L19 -5 M10 7 H17 L19 5",
+				class: "robot-gripper"
+			}, null, 8, _hoisted_9$1),
+			createBaseVNode("g", _hoisted_10$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.jointLabels, (joint) => {
 				return openBlock(), createElementBlock("circle", {
 					key: joint.name,
 					cx: joint.x,
 					cy: joint.y,
 					r: "7",
 					class: "robot-joint"
-				}, null, 8, _hoisted_9$1);
+				}, null, 8, _hoisted_11$1);
 			}), 128)), (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.jointLabels, (joint) => {
 				return openBlock(), createElementBlock("text", {
 					key: `${joint.name}-label`,
-					x: joint.x + 9,
-					y: joint.y - 7,
+					x: joint.x,
+					y: joint.y,
 					class: "robot-label"
-				}, toDisplayString(joint.name), 9, _hoisted_10$1);
-			}), 128))]),
-			createBaseVNode("path", {
-				d: `M ${_ctx.points.at(-1).x - 7} ${_ctx.points.at(-1).y} h 14 M ${_ctx.points.at(-1).x - 5} ${_ctx.points.at(-1).y + 4} h 10`,
-				class: "robot-gripper"
-			}, null, 8, _hoisted_11$1)
-		])), createBaseVNode("div", _hoisted_12$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.joints, (value, index) => {
+				}, toDisplayString(joint.name), 9, _hoisted_12$1);
+			}), 128))])
+		], 8, _hoisted_5$1)), createBaseVNode("div", _hoisted_13$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.joints, (value, index) => {
 			return openBlock(), createElementBlock("span", { key: index }, "J" + toDisplayString(index + 1) + " " + toDisplayString(value.toFixed(1)) + "°", 1);
 		}), 128))])])]);
 	}
-	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-c6059a48"]]);
+	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-eccc2825"]]);
 	// src/Workbench/Workbench.js?vue&type=script&src=true&lang.js
 	var Workbench_js_vue_type_script_src_true_lang_default = {
 		...Integrated_default,
@@ -7846,7 +7872,7 @@
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.2.7",
+			version: "0.2.8",
 			"private": true,
 			type: "module",
 			scripts: {

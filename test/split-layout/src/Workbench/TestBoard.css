@@ -42,7 +42,8 @@
 
 .test-board-content {
   display: grid;
-  grid-template-columns: 34% minmax(0, 1fr);
+  container-type: size;
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   gap: 6px;
   min-width: 0;
@@ -74,12 +75,12 @@
   aspect-ratio: 1 / 1;
   height: auto;
   align-self: center;
-  width: 100%;
+  width: min(100cqh, 44cqw);
 }
 
 .test-board-preview-pane > .robot-preview-card {
   height: 100%;
-  padding: 8px;
+  padding: 4px;
 }
 
 .test-board-preview-pane .robot-preview-stage svg {
@@ -363,7 +364,7 @@ body:has(.test-board-preview) {
     overflow-x: auto;
   }
 
-  .test-board-content {
-    grid-template-columns: 28% minmax(0, 1fr);
+  .test-board-preview-pane {
+    width: min(100cqh, max(28cqw, 100cqw - 800px));
   }
 }
