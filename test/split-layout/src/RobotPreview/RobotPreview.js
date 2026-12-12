@@ -13,6 +13,8 @@ export default defineComponent({
     const canvas = ref(null)
     const stage = ref(null)
     const error = ref('')
+    const locked = ref(true)
+    let zoom = 1
     const status = computed(() => props.bench.state.status)
     const joints = computed(() => status.value?.joints_deg ?? restPose)
     const opening = computed(() => status.value?.hand_percent ?? 0)
@@ -24,7 +26,7 @@ export default defineComponent({
       if (!viewer || frame) return
       frame = requestAnimationFrame(() => {
         frame = null
-        viewer.render([...joints.value, opening.value], yaw, pitch)
+        viewer.render([...joints.value, opening.value], yaw, pitch, zoom)
       })
     }
     watch(joints, (values, previous) => {
@@ -32,18 +34,31 @@ export default defineComponent({
     })
     watch(opening, draw)
     function start(event) {
+      if (locked.value || event.button !== 0) return
       event.target.setPointerCapture(event.pointerId)
       const { width, height } = canvas.value.getBoundingClientRect()
       pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch, width, height }
     }
     function drag(event) {
-      if (pointer?.id !== event.pointerId || !event.target.hasPointerCapture(event.pointerId)) return
+      if (locked.value || pointer?.id !== event.pointerId || !event.target.hasPointerCapture(event.pointerId)) return
       const turn = 2 * Math.PI
       yaw = (pointer.yaw - turn * (event.clientX - pointer.x) / pointer.width) % turn
       pitch = (pointer.pitch + turn * (event.clientY - pointer.y) / pointer.height) % turn
       draw()
     }
+    function scale(event) {
+      if (locked.value) return
+      zoom = Math.max(0.45, Math.min(2, zoom * Math.exp(-event.deltaY * 0.001)))
+      draw()
+    }
+    function toggleLock() {
+      pointer = null
+      locked.value = !locked.value
+    }
     function reset() {
+      pointer = null
+      locked.value = true
+      zoom = 1
       yaw = defaultYaw
       pitch = defaultPitch
       draw()
@@ -66,6 +81,6 @@ export default defineComponent({
       cancelAnimationFrame(frame)
       viewer?.dispose()
     })
-    return { canvas, stage, joints, statusText, error, start, drag, reset }
+    return { canvas, stage, joints, statusText, error, start, drag, reset, locked, toggleLock, scale }
   },
 })

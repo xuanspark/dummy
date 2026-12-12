@@ -1,7 +1,6 @@
 import model from '../../assets/arm.js'
 import { Matrix4 } from 'three/src/math/Matrix4.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
-import { Box3 } from 'three/src/math/Box3.js'
 import { orbitView } from './Orbit.js'
 
 const palette = [0xc8d9e7, 0x263e54, 0x347aab, 0x7892a8]
@@ -90,16 +89,12 @@ export async function createViewer(canvas) {
   let offset = 0
   const meshes = parts.map(([group, color, count, size]) => {
     const start = offset
-    const vertices = new Int16Array(raw, start, count * 3)
-    const bounds = new Box3().setFromArray(vertices)
-    bounds.min.multiplyScalar(0.02)
-    bounds.max.multiplyScalar(0.02)
     const faces = start + count * 6
     offset = faces + size * 2
     const rgb = [16, 8, 0].map(shift => ((palette[color] >> shift) & 255) / 255)
-    return { group, rgb, start, faces, size, bounds }
+    return { group, rgb, start, faces, size }
   })
-  function render(pose, yaw, pitch) {
+  function render(pose, yaw, pitch, zoom = 1) {
     const rect = canvas.getBoundingClientRect()
     if (!rect.width || !rect.height) return
     const ratio = Math.min(2, Math.max(1.5, window.devicePixelRatio))
@@ -112,12 +107,8 @@ export async function createViewer(canvas) {
     }
     const view = orbitView(yaw, pitch)
     const matrices = transforms(pose).map(m => m.premultiply(view))
-    const box = new Box3()
-    for (const mesh of meshes) box.union(mesh.bounds.clone().applyMatrix4(matrices[mesh.group]))
-    // 仅调整取景范围，基准点始终投影到画布中心。
-    const halfWidth = Math.max(-box.min.x, box.max.x)
-    const halfHeight = Math.max(-box.min.y, box.max.y)
-    const h = Math.max(halfHeight, halfWidth * height / width) * 1.02
+    // 固定世界坐标比例，不使用运动中的包围盒重新取景。
+    const h = Math.max(228, 258 * height / width) / zoom
     const w = h * width / height
     const ortho = new Matrix4().makeOrthographic(-w, w, h, -h, -1000, 1000)
     gl.uniformMatrix4fv(projection, false, ortho.elements)

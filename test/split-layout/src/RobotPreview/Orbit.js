@@ -1,8 +1,8 @@
 import { Matrix4 } from 'three/src/math/Matrix4.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
 
-// 取肩关节正上方的固定模型坐标为视图中心，不随夹爪或关节移动。
-export const pivot = new Vector3(0, 0, 145)
+// 在工作位夹指和休息位肘部之间选取固定中心，给两侧留出边距。
+export const pivot = new Vector3(0, -36, 145)
 const sideView = new Matrix4().set(
   0, 1, 0, 0,
   0, 0, 1, 0,

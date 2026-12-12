@@ -71,6 +71,25 @@
   cursor: grabbing;
 }
 
+.model-stage canvas.locked {
+  cursor: default;
+}
+
+.robot-preview-header .view-lock {
+  border: 1px solid #789bb9;
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 14px;
+  line-height: 1.15;
+  color: #27577c;
+  background: white;
+  cursor: pointer;
+}
+
+.view-lock[aria-pressed="true"] {
+  background: #e0effa;
+}
+
 .model-stage span {
   position: absolute;
   inset: 40% 0 auto;

@@ -5,14 +5,17 @@
     <header class="robot-preview-header">
       <div>
         <strong>3D预览</strong>
-        <small>跟随关节状态</small>
+        <button class="view-lock" :aria-pressed="locked" @click="toggleLock">
+          {{ locked ? '视角已锁定' : '锁定当前视角' }}
+        </button>
       </div>
       <span class="robot-preview-status">{{ statusText }}</span>
     </header>
     <div class="robot-preview-stage">
       <div ref="stage" class="model-stage">
-        <canvas ref="canvas" aria-label="机械臂装配体，拖动旋转，双击复位" title="拖动旋转，双击复位"
-                @pointerdown="start" @pointermove="drag" @dblclick="reset" />
+        <canvas ref="canvas" aria-label="机械臂装配体" :class="{ locked }"
+                :title="locked ? '点击视角已锁定可解锁，双击复位' : '拖动旋转，滚轮缩放，双击复位并锁定'"
+                @pointerdown="start" @pointermove="drag" @wheel.prevent="scale" @dblclick="reset" />
         <span v-if="error">{{ error }}</span>
       </div>
       <div class="robot-preview-readout">
