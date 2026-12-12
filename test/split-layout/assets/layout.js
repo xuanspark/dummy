@@ -10995,8 +10995,17 @@ THE SOFTWARE.
 		};
 	}
 	// src/RobotPreview/RobotPreview.js?vue&type=script&src=true&lang.js
-	var defaultYaw = -.32;
-	var defaultPitch = .14;
+	var defaultYaw = 0;
+	var defaultPitch = 0;
+	var restPose = [
+		0,
+		-75,
+		180,
+		0,
+		0,
+		0
+	];
+	var isRest = (angles) => restPose.every((angle, i) => angles?.[i] === angle);
 	var RobotPreview_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "RobotPreview",
 		props: { bench: {
@@ -11029,7 +11038,8 @@ THE SOFTWARE.
 				});
 			}
 			watch(pose, (values) => {
-				if (values.some((v, i) => v !== previous?.[i])) draw();
+				if (isRest(values) && !isRest(previous)) reset();
+				else if (values.some((v, i) => v !== previous?.[i])) draw();
 				previous = values;
 			});
 			function start(event) {
@@ -11572,7 +11582,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.4.2",
+			version: "0.4.3",
 			"private": true,
 			type: "module",
 			scripts: {

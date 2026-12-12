@@ -1,8 +1,11 @@
 import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { createViewer } from './Viewer.js'
 
-const defaultYaw = -0.32
-const defaultPitch = 0.14
+// 沿肩肘轴正侧视，避免透视方向掩盖折叠间隙。
+const defaultYaw = 0
+const defaultPitch = 0
+const restPose = [0, -75, 180, 0, 0, 0]
+const isRest = angles => restPose.every((angle, i) => angles?.[i] === angle)
 
 export default defineComponent({
   name: 'RobotPreview',
@@ -26,7 +29,9 @@ export default defineComponent({
       })
     }
     watch(pose, values => {
-      if (values.some((v, i) => v !== previous?.[i])) draw()
+      // 仅在进入休息位时对齐视角，后续轮询和手爪变化不打断旋转。
+      if (isRest(values) && !isRest(previous)) reset()
+      else if (values.some((v, i) => v !== previous?.[i])) draw()
       previous = values
     })
     function start(event) {
