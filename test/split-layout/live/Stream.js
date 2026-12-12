@@ -1,4 +1,4 @@
-// 仅在开启实机跟随后创建只读连接。
+// 控制台自动监听本地只读状态流，不打开串口或发送指令。
 function subscribe(receive) {
   let socket, retry, watchdog, expiry
   let stopped = false
@@ -42,5 +42,5 @@ function subscribe(receive) {
 
 if (!document.getElementById('app')) {
   const second = new URLSearchParams(location.search).get('board') === '2' || location.port === '8130'
-  location.replace(second ? '../board2/index.html?live=1' : '../index.html?live=1')
+  location.replace(second ? '../board2/index.html' : '../index.html')
 }

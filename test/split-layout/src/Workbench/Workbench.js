@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { robotStateName, controlState } from '../../../cs/source/controls.mjs'
 import { terminalDisplay } from '../../../cs/source/terminalCommands.mjs'
 import Live from '../Live/Live.vue'
@@ -34,10 +34,11 @@ export default {
     watch(bench.dialog, dialog => {
       if (dialog) bench.finishConfirm(bench.state.status?.simulation === true)
     })
-    const live = ref(new URLSearchParams(location.search).get('live') === '1')
+    const feedback = useFeedback()
+    // 首个有效实测帧接管显示。断流仍保留实测姿态，不回放模拟动作。
+    const live = computed(() => feedback.actual.value !== null)
     const dual = !document.body.classList.contains('board-two')
     const teachingPage = computed(() => dual && !live.value && view.page.value === 'teach')
-    const feedback = useFeedback(live)
     const status = computed(() => live.value ? feedback.status.value : bench.state.status)
     const state = computed(() => live.value ? { status: status.value, statusChannel: 'readonly' } : bench.state)
     const connection = computed(() => live.value ? {

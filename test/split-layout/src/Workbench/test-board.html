@@ -12,14 +12,11 @@
           <Icon name="motion" />运动控制
         </button>
         <button :class="{ active: teachingPage }" :aria-pressed="teachingPage"
-                :disabled="live" :title="live ? '切回模拟后可使用示教编程' : ''" @click="page = 'teach'">
+                :disabled="live" :title="live ? '实机只读时不可编辑示教程序' : ''" @click="page = 'teach'">
           <Icon name="teach" />示教编程
         </button>
       </nav>
       <Live v-if="live" :fresh="state.status.connected" :received="!!actual" :interval="interval" />
-      <button type="button" class="live-link" :aria-pressed="live" :disabled="!live && state.status.teaching" @click="live = !live">
-        {{ live ? '切回模拟' : '实机跟随' }}
-      </button>
     </header>
 
     <section class="connection-bar" aria-label="连接与快捷控制" :inert="live">

@@ -1,8 +1,8 @@
-import { computed, ref, watch } from 'vue'
+import { computed, ref, onScopeDispose } from 'vue'
 import { createTerminalLog } from '../../../cs/source/terminalLog.mjs'
 import { blend, sample, timing } from './Feedback.js'
 
-export function useFeedback(live) {
+export function useFeedback() {
     const actual = ref(null)
     const displayed = ref(null)
     const fresh = ref(false)
@@ -61,15 +61,10 @@ export function useFeedback(live) {
       fresh.value = true
       return next.remaining
     }
-    watch(live, (active, _, cleanup) => {
-      if (!active) return
-      const stop = window.subscribe(receive)
-      cleanup(() => {
-        stop()
-        receive(null)
-        actual.value = displayed.value = null
-        device.value = {}
-      })
-    }, { immediate: true })
+    const stop = window.subscribe(receive)
+    onScopeDispose(() => {
+      stop()
+      cancelAnimationFrame(frame)
+    })
     return { actual, bench, status, interval, rows, log }
 }
