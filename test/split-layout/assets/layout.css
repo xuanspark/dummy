@@ -1722,4 +1722,56 @@ body:has(.test-board-preview) {
   outline: 2px solid #102c46;
   outline-offset: 1px;
 }
+
+/* 输入整格响应点击，焦点仅由外框和当前格底色表示。 */
+body:not(.board-two) .test-board-preview .connection-bar .command-field.baud-field,
+body:not(.board-two) .test-board-preview .test-board-control-stack .command-field:is(.current-field, .parameter-set, .custom-light-field) {
+  border: 1px solid var(--field-edge);
+  outline: none;
+  box-shadow: none;
+}
+body:not(.board-two) .test-board-preview .integrated-shell :is(.baud-field, .current-field, .parameter-set, .custom-light-field) input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 0 2px;
+  font: 500 16px/1.1 Consolas, monospace;
+  text-align: center;
+  background: white;
+}
+body:not(.board-two) .test-board-preview .integrated-shell :is(.baud-field, .current-field, .parameter-set, .custom-light-field) input:focus {
+  background: #e1f1ff;
+}
+body:not(.board-two) .test-board-preview .test-board-control-stack :is(.parameter-set, .custom-light-field) > label {
+  position: relative;
+  align-self: stretch;
+  cursor: text;
+  background: white;
+}
+body:not(.board-two) .test-board-preview .test-board-control-stack .parameter-set label > span {
+  position: absolute;
+  inset: 2px 0 auto;
+  font: 600 12px/14px Consolas, monospace;
+  background: transparent;
+  pointer-events: none;
+}
+body:not(.board-two) .test-board-preview .test-board-control-stack .parameter-set label input {
+  padding-top: 14px;
+}
+body:not(.board-two) .test-board-preview .test-board-control-stack .current-field {
+  position: relative;
+}
+body:not(.board-two) .test-board-preview .test-board-control-stack .current-field input {
+  padding-right: 18px;
+}
+body:not(.board-two) .test-board-preview .test-board-control-stack .current-field .field-unit {
+  position: absolute;
+  right: 0;
+  align-self: center;
+  pointer-events: none;
+}
 /*$vite$:1*/
