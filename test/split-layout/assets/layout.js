@@ -5170,28 +5170,38 @@ THE SOFTWARE.
 		};
 	}
 	function timing(previous, current) {
-		if (!previous || current.log_session_id !== previous.log_session_id) return { duration: 0 };
-		if (!Number.isFinite(current.sample_ms) || !Number.isFinite(previous.sample_ms) || !Number.isInteger(current.sample_seq) || !Number.isInteger(previous.sample_seq)) return { duration: 160 };
-		if (current.sample_seq <= previous.sample_seq) return null;
+		if (!previous || current.log_session_id !== previous.log_session_id) return {};
+		if (Number.isInteger(previous.sample_seq) && Number.isInteger(current.sample_seq) && current.sample_seq <= previous.sample_seq) return null;
+		if (!Number.isFinite(previous.sample_ms) || !Number.isFinite(current.sample_ms)) return {};
 		const delta = current.sample_ms - previous.sample_ms;
-		if (delta <= 0 || delta > 750) return { duration: 0 };
-		const moving = current.active || current.teaching || current.operation?.state === "waiting";
-		return {
-			interval: delta,
-			duration: Math.min(moving ? 140 : 200, delta)
-		};
+		if (delta < 0) return null;
+		return delta > 0 && delta <= 750 ? { interval: delta } : {};
 	}
-	function blend(from, to, elapsed, duration = 160) {
-		const part = duration > 0 ? Math.min(1, Math.max(0, elapsed / duration)) : 1;
-		return to.map((value, i) => value == null || from[i] == null || part === 1 ? value : from[i] + (value - from[i]) * part);
+	// src/TeachPanel/TeachPreview.js
+	function receivePose(previous, robot) {
+		const next = sample(robot);
+		if (!next) return {
+			...previous,
+			remaining: 0,
+			interval: null
+		};
+		const tick = timing(previous.device, robot);
+		if (!tick) return null;
+		return {
+			device: robot,
+			pose: next.pose,
+			interval: previous.remaining ? tick.interval : null,
+			remaining: next.remaining
+		};
 	}
 	// src/Live/Live.js
 	function useFeedback() {
-		const actual = /* @__PURE__ */ ref(null);
-		const displayed = /* @__PURE__ */ ref(null);
-		const fresh = /* @__PURE__ */ ref(false);
-		const device = /* @__PURE__ */ ref({});
-		const interval = /* @__PURE__ */ ref(null);
+		const snapshot = /* @__PURE__ */ shallowRef({
+			pose: null,
+			remaining: 0
+		});
+		const actual = computed(() => snapshot.value.pose);
+		const interval = computed(() => snapshot.value.interval);
 		const rows = /* @__PURE__ */ ref([]);
 		const log = createTerminalLog({
 			getRows: () => rows.value,
@@ -5200,59 +5210,23 @@ THE SOFTWARE.
 			}
 		});
 		const status = computed(() => ({
-			...fresh.value ? device.value : {},
-			connected: fresh.value,
+			...snapshot.value.remaining ? snapshot.value.device : {},
+			connected: snapshot.value.remaining > 0,
 			simulation: false,
-			stale: !fresh.value,
+			stale: !snapshot.value.remaining,
 			joints_deg: actual.value?.slice(0, 6),
 			hand_percent: actual.value?.[6]
 		}));
-		const bench = computed(() => ({ state: { status: {
-			simulation: false,
-			joints_deg: displayed.value?.slice(0, 6),
-			hand_percent: displayed.value?.[6],
-			stale: !fresh.value
-		} } }));
-		let frame;
 		function receive(robot, logs) {
 			if (robot?.runtime === "serial" && robot.simulation === false && Array.isArray(logs?.entries) && logs.session_id === robot.log_session_id) log.receive(logs.entries, { sessionId: logs.session_id });
-			const tick = robot && timing(device.value, robot);
-			if (robot?.connected && !tick) return null;
-			const next = sample(robot);
-			if (!next) {
-				cancelAnimationFrame(frame);
-				fresh.value = false;
-				interval.value = null;
-				displayed.value = actual.value;
-				return 0;
-			}
-			interval.value = fresh.value ? tick.interval : null;
-			device.value = robot;
-			if (!fresh.value || !tick.duration || next.pose.some((v, i) => v !== actual.value[i])) {
-				cancelAnimationFrame(frame);
-				const from = displayed.value;
-				actual.value = next.pose;
-				if (!fresh.value || !tick.duration || document.hidden || robot.fault !== "none" || ["EMERGENCY_STOP", "PAUSED"].includes(robot.state)) displayed.value = next.pose;
-				else {
-					const start = performance.now();
-					function draw(now) {
-						displayed.value = blend(from, next.pose, now - start, tick.duration);
-						if (now - start < tick.duration) frame = requestAnimationFrame(draw);
-					}
-					draw(start);
-				}
-			}
-			fresh.value = true;
+			const next = receivePose(snapshot.value, robot);
+			if (!next) return null;
+			snapshot.value = next;
 			return next.remaining;
 		}
-		const stop = window.subscribe(receive);
-		onScopeDispose(() => {
-			stop();
-			cancelAnimationFrame(frame);
-		});
+		onScopeDispose(window.subscribe(receive));
 		return {
 			actual,
-			bench,
 			status,
 			interval,
 			rows,
@@ -11186,12 +11160,12 @@ THE SOFTWARE.
 		};
 	}
 	// src/RobotPreview/RobotPreview.js?vue&type=script&src=true&lang.js
-	var ranges$1 = [...jointLimits, handLimits];
+	var ranges = [...jointLimits, handLimits];
 	var defaultYaw = 0;
 	var defaultPitch = 0;
 	var RobotPreview_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "RobotPreview",
-		props: { bench: {
+		props: { status: {
 			type: Object,
 			required: true
 		} },
@@ -11202,14 +11176,14 @@ THE SOFTWARE.
 			const locked = /* @__PURE__ */ ref(true);
 			const closeUp = /* @__PURE__ */ ref(true);
 			let zoom = 1;
-			const status = computed(() => props.bench.state.status);
 			const pose = computed(() => {
-				const snapshot = status.value;
+				const snapshot = props.status;
+				if (snapshot.simulation !== false) return null;
 				const angles = snapshot?.joints_deg;
 				if (!Array.isArray(angles) || angles.length !== 6 || !angles.every(Number.isFinite)) return null;
 				return [...angles, snapshot.hand_percent ?? null];
 			});
-			const readings = computed(() => ranges$1.map(([min, max], index) => {
+			const readings = computed(() => ranges.map(([min, max], index) => {
 				const value = pose.value?.[index];
 				const unit = index === 6 ? "%" : "°";
 				const known = Number.isFinite(value);
@@ -11222,7 +11196,7 @@ THE SOFTWARE.
 					outside
 				};
 			}));
-			const statusText = computed(() => status.value?.previewLabel || (status.value?.simulation ? "离线模拟" : !status.value?.joints_deg ? "等待反馈" : status.value.stale ? "反馈中断" : "设备反馈"));
+			const statusText = computed(() => !pose.value ? "等待实机反馈" : props.status.stale ? "反馈中断 · 保持最后姿态" : "实机反馈");
 			let viewer, observer, frame, pointer;
 			let yaw = defaultYaw;
 			let pitch = defaultPitch;
@@ -11308,6 +11282,7 @@ THE SOFTWARE.
 				canvas,
 				stage,
 				readings,
+				pose,
 				statusText,
 				error,
 				start,
@@ -11368,12 +11343,12 @@ THE SOFTWARE.
 				onClick: _cache[2] || (_cache[2] = (...args) => _ctx.toggleLock && _ctx.toggleLock(...args))
 			}, toDisplayString(_ctx.locked ? "视角已锁定" : "锁定当前视角"), 9, _hoisted_6$5)
 		]), createBaseVNode("span", _hoisted_7$5, toDisplayString(_ctx.statusText), 1)]), createBaseVNode("div", _hoisted_8$4, [createBaseVNode("div", _hoisted_9$4, [
-			_ctx.bench.state.status.stale && !_ctx.bench.state.status.joints_deg ? (openBlock(), createElementBlock("span", _hoisted_10$3, "等待设备有效反馈")) : createCommentVNode("v-if", true),
+			!_ctx.pose && !_ctx.error ? (openBlock(), createElementBlock("span", _hoisted_10$3, "尚未收到实机姿态")) : createCommentVNode("v-if", true),
 			createBaseVNode("canvas", {
 				ref: "canvas",
 				"aria-label": "机械臂装配体",
 				class: normalizeClass({ locked: _ctx.locked }),
-				style: normalizeStyle({ visibility: _ctx.bench.state.status.stale && !_ctx.bench.state.status.joints_deg ? "hidden" : "visible" }),
+				style: normalizeStyle({ visibility: _ctx.pose ? "visible" : "hidden" }),
 				title: _ctx.locked ? "点击视角已锁定可解锁，双击复位" : "拖动旋转，滚轮缩放，双击复位并锁定",
 				onPointerdown: _cache[3] || (_cache[3] = (...args) => _ctx.start && _ctx.start(...args)),
 				onPointermove: _cache[4] || (_cache[4] = (...args) => _ctx.drag && _ctx.drag(...args)),
@@ -11397,7 +11372,7 @@ THE SOFTWARE.
 			], 2);
 		}), 128))])])]);
 	}
-	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$5], ["__scopeId", "data-v-62ce4b2f"]]);
+	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$5], ["__scopeId", "data-v-3c5421f9"]]);
 	// ../cs/source/Integrated/MotionControl/MotionControl.js
 	var MotionControl_default$1 = {
 		...MotionControl_default$3,
@@ -12280,28 +12255,9 @@ THE SOFTWARE.
 			},
 			setup(props) {
 				const view = TeachEditor_default.setup(props);
-				let keepDragPose = false;
 				function selectRow(index) {
 					view.selected.value = index;
-					if (view.mode.value === "edit") props.bench.preview(view.program.points, index);
 				}
-				watch(() => {
-					if (!props.bench.visible || view.mode.value !== "edit") return null;
-					const point = view.currentPoint.value;
-					return point && [
-						view.selected.value,
-						...point.joints_deg,
-						point.hand_action,
-						point.hand_percent
-					];
-				}, (value) => {
-					if (keepDragPose) {
-						keepDragPose = false;
-						return;
-					}
-					if (value) selectRow(view.selected.value);
-					else props.bench.preview(null);
-				});
 				const originDialog = /* @__PURE__ */ ref(null);
 				const editing = /* @__PURE__ */ ref(false);
 				const hasOrigin = computed(() => Boolean(view.program.id && view.program.recording?.origin));
@@ -12313,10 +12269,7 @@ THE SOFTWARE.
 					if (!visible) originDialog.value?.close();
 				});
 				watch(() => props.bench.state.status.teaching, (active, previous) => {
-					if (previous && !active) {
-						keepDragPose = props.bench.visible && Boolean(view.currentPoint.value);
-						view.mode.value = "edit";
-					}
+					if (previous && !active) view.mode.value = "edit";
 				});
 				const canEnter = computed(() => props.bench.ready.value && props.bench.state.status.simulation === true && !props.bench.state.status.teaching);
 				async function enter() {
@@ -12383,8 +12336,7 @@ THE SOFTWARE.
 			},
 			visible: Boolean
 		},
-		emits: ["preview"],
-		setup(props, { emit }) {
+		setup(props) {
 			const { bench } = props;
 			const draftDialog = /* @__PURE__ */ ref(null);
 			const draftQuestion = /* @__PURE__ */ ref(null);
@@ -12409,9 +12361,6 @@ THE SOFTWARE.
 				openDialog,
 				get visible() {
 					return props.visible;
-				},
-				preview(rows, index) {
-					emit("preview", rows, index);
 				},
 				ready: computed(() => bench.ready.value && !blocked.value),
 				controls: computed(() => ({
@@ -12530,90 +12479,6 @@ THE SOFTWARE.
 		]);
 	}
 	var TeachPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(TeachPanel_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$1]]);
-	// src/TeachPanel/TeachPreview.js
-	var ranges = [...jointLimits, handLimits];
-	function useTeachPreview(bench, visible) {
-		const feedback = computed(() => bench.state.status);
-		const draft = /* @__PURE__ */ shallowRef(null);
-		const allowed = computed(() => {
-			const state = feedback.value;
-			return visible.value && state.simulation && state.connected && state.state === "NORMAL" && !state.teaching && !state.active && !state.active_task_id;
-		});
-		let frame, destination;
-		function clear() {
-			cancelAnimationFrame(frame);
-			destination = null;
-			draft.value = null;
-		}
-		watch(allowed, (enabled) => {
-			if (!enabled) clear();
-		});
-		onScopeDispose(clear);
-		function previewPoint(rows, index) {
-			if (!allowed.value || !rows?.[index]) return clear();
-			const state = feedback.value;
-			let hand = state.hand_percent;
-			for (let i = index; i >= 0; i--) {
-				const row = rows[i];
-				if (row.hand_action === "none" || !row.hand_action) continue;
-				hand = row.hand_action === "open" ? 100 : row.hand_action === "close" ? 0 : row.hand_percent;
-				break;
-			}
-			const target = [...rows[index].joints_deg, hand];
-			if (target.length !== 7 || target.some((v, i) => !Number.isFinite(v) || v < ranges[i][0] || v > ranges[i][1])) {
-				cancelAnimationFrame(frame);
-				destination = null;
-				draft.value = {
-					...draft.value ?? state,
-					previewLabel: "输入无效 · 预览保持"
-				};
-				return;
-			}
-			const label = "编辑预览 · 第 " + (index + 1) + " 点";
-			if (destination?.label === label && target.every((v, i) => v === destination.target[i])) return;
-			cancelAnimationFrame(frame);
-			destination = {
-				target,
-				label
-			};
-			const source = draft.value ?? state;
-			const start = [...source.joints_deg, source.hand_percent];
-			const begin = performance.now();
-			function draw(now) {
-				if (!allowed.value) return clear();
-				const t = Math.min(1, Math.max(0, (now - begin) / 240));
-				const pose = t === 1 ? target : start.map((v, i) => v + (target[i] - v) * t * t * (3 - 2 * t));
-				draft.value = {
-					simulation: true,
-					joints_deg: pose.slice(0, 6),
-					hand_percent: pose[6],
-					previewLabel: label
-				};
-				if (t < 1) frame = requestAnimationFrame(draw);
-			}
-			draw(begin);
-		}
-		const status = computed(() => {
-			if (allowed.value && draft.value) return draft.value;
-			const state = feedback.value;
-			if (!visible.value || !state.simulation) return state;
-			if (state.teaching) return {
-				...state,
-				previewLabel: "拖动示教 · 模拟"
-			};
-			if (state.active) return {
-				...state,
-				previewLabel: state.state === "PAUSED" ? "模拟暂停" : "模拟执行"
-			};
-			return state;
-		});
-		return {
-			model: { state: { get status() {
-				return status.value;
-			} } },
-			previewPoint
-		};
-	}
 	// ../cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js
 	var DeviceDiagnostics_default = /* @__PURE__ */ defineComponent({
 		components: { Icon: _sfc_main$1 },
@@ -12765,8 +12630,7 @@ THE SOFTWARE.
 			const live = computed(() => feedback.actual.value !== null);
 			const dual = !document.body.classList.contains("board-two");
 			if (dual && location.hash === "#teach") view.page.value = "teach";
-			const teachingPage = computed(() => dual && !live.value && view.page.value === "teach");
-			const { model, previewPoint } = useTeachPreview(bench, teachingPage);
+			const teachingPage = computed(() => dual && view.page.value === "teach");
 			const status = computed(() => live.value ? feedback.status.value : bench.state.status);
 			const state = computed(() => live.value ? {
 				status: status.value,
@@ -12807,9 +12671,7 @@ THE SOFTWARE.
 				clearLive: feedback.log.clear,
 				actual: feedback.actual,
 				interval: feedback.interval,
-				preview: feedback.bench,
-				model,
-				previewPoint
+				measured: feedback.status
 			};
 		}
 	};
@@ -12826,11 +12688,7 @@ THE SOFTWARE.
 		"aria-label": "控制台功能"
 	};
 	var _hoisted_8 = ["aria-pressed"];
-	var _hoisted_9 = [
-		"aria-pressed",
-		"disabled",
-		"title"
-	];
+	var _hoisted_9 = ["aria-pressed", "title"];
 	var _hoisted_10 = ["inert"];
 	var _hoisted_11 = { class: "command-field port-field" };
 	var _hoisted_12 = ["placeholder", "disabled"];
@@ -12920,8 +12778,7 @@ THE SOFTWARE.
 				}, [createVNode(_component_Icon, { name: "motion" }), _cache[23] || (_cache[23] = createTextVNode("运动控制 ", -1))], 10, _hoisted_8), createBaseVNode("button", {
 					class: normalizeClass({ active: _ctx.teachingPage }),
 					"aria-pressed": _ctx.teachingPage,
-					disabled: _ctx.live,
-					title: _ctx.live ? "实机只读时不可编辑示教程序" : "",
+					title: _ctx.live ? "只读查看示教程序" : "",
 					onClick: _cache[2] || (_cache[2] = ($event) => _ctx.page = "teach")
 				}, [createVNode(_component_Icon, { name: "teach" }), _cache[24] || (_cache[24] = createTextVNode("示教编程 ", -1))], 10, _hoisted_9)])) : createCommentVNode("v-if", true),
 				_ctx.live ? (openBlock(), createBlock(_component_Live, {
@@ -13004,7 +12861,7 @@ THE SOFTWARE.
 				bench: _ctx.bench
 			}, null, 8, ["bench"])),
 			createBaseVNode("main", _hoisted_23, [
-				createBaseVNode("section", _hoisted_24, [createVNode(_component_RobotPreview, { bench: _ctx.live ? _ctx.preview : _ctx.model }, null, 8, ["bench"])]),
+				createBaseVNode("section", _hoisted_24, [createVNode(_component_RobotPreview, { status: _ctx.measured }, null, 8, ["status"])]),
 				withDirectives(createBaseVNode("div", {
 					class: "test-board-control-stack",
 					inert: _ctx.live
@@ -13012,12 +12869,12 @@ THE SOFTWARE.
 				_ctx.dual ? withDirectives((openBlock(), createBlock(_component_TeachPanel, {
 					key: 0,
 					bench: _ctx.offline,
-					visible: _ctx.teachingPage,
-					onPreview: _ctx.previewPoint
+					visible: _ctx.teachingPage && !_ctx.live,
+					inert: _ctx.live
 				}, null, 8, [
 					"bench",
 					"visible",
-					"onPreview"
+					"inert"
 				])), [[vShow, _ctx.teachingPage]]) : createCommentVNode("v-if", true),
 				createBaseVNode("section", _hoisted_28, [
 					createBaseVNode("div", _hoisted_29, [createBaseVNode("span", null, [
@@ -13124,7 +12981,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.16.2",
+			version: "0.16.3",
 			"private": true,
 			type: "module",
 			scripts: {

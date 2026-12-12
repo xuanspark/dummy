@@ -10,7 +10,7 @@ const defaultPitch = 0
 
 export default defineComponent({
   name: 'RobotPreview',
-  props: { bench: { type: Object, required: true } },
+  props: { status: { type: Object, required: true } },
   setup(props) {
     const canvas = ref(null)
     const stage = ref(null)
@@ -18,10 +18,10 @@ export default defineComponent({
     const locked = ref(true)
     const closeUp = ref(true)
     let zoom = 1
-    const status = computed(() => props.bench.state.status)
     // 数字与网格取同一个状态快照，不用默认姿态填补缺失帧。
     const pose = computed(() => {
-      const snapshot = status.value
+      const snapshot = props.status
+      if (snapshot.simulation !== false) return null
       const angles = snapshot?.joints_deg
       if (!Array.isArray(angles) || angles.length !== 6 || !angles.every(Number.isFinite)) return null
       return [...angles, snapshot.hand_percent ?? null]
@@ -40,8 +40,8 @@ export default defineComponent({
         outside,
       }
     }))
-    const statusText = computed(() => status.value?.previewLabel || (status.value?.simulation ? '离线模拟'
-      : !status.value?.joints_deg ? '等待反馈' : status.value.stale ? '反馈中断' : '设备反馈'))
+    const statusText = computed(() => !pose.value ? '等待实机反馈'
+      : props.status.stale ? '反馈中断 · 保持最后姿态' : '实机反馈')
     let viewer, observer, frame, pointer
     let yaw = defaultYaw
     let pitch = defaultPitch
@@ -117,7 +117,7 @@ export default defineComponent({
       cancelAnimationFrame(frame)
       viewer?.dispose()
     })
-    return { canvas, stage, readings, statusText, error, start, drag, reset, locked, toggleLock, scale,
+    return { canvas, stage, readings, pose, statusText, error, start, drag, reset, locked, toggleLock, scale,
       closeUp, switchView }
   },
 })

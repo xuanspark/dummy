@@ -541,7 +541,7 @@
   font-weight: 600;
 }
 /* 本页样式单独保存，通过双向同步与另一份文件保持一致。 */
-.robot-preview-card[data-v-62ce4b2f] {
+.robot-preview-card[data-v-3c5421f9] {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -551,7 +551,7 @@
   background: #f7fbfe;
   overflow: hidden;
 }
-.robot-preview-header[data-v-62ce4b2f] {
+.robot-preview-header[data-v-3c5421f9] {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -561,26 +561,26 @@
   border-bottom: 1px solid #dce9f2;
   color: #39749e;
 }
-.robot-preview-header > div[data-v-62ce4b2f] {
+.robot-preview-header > div[data-v-3c5421f9] {
   display: flex;
   align-items: baseline;
   gap: 6px;
   min-width: 0;
 }
-.robot-preview-header strong[data-v-62ce4b2f] {
+.robot-preview-header strong[data-v-3c5421f9] {
   font-size: 16px;
   white-space: nowrap;
 }
-.robot-preview-header small[data-v-62ce4b2f],
-.robot-preview-status[data-v-62ce4b2f] {
+.robot-preview-header small[data-v-3c5421f9],
+.robot-preview-status[data-v-3c5421f9] {
   color: #8199ab;
   font-size: 13px;
   white-space: nowrap;
 }
-.robot-preview-status[data-v-62ce4b2f] {
+.robot-preview-status[data-v-3c5421f9] {
   color: #3d8a75;
 }
-.robot-preview-stage[data-v-62ce4b2f] {
+.robot-preview-stage[data-v-3c5421f9] {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -588,26 +588,26 @@
   min-height: 0;
   padding: 2px 0 4px;
 }
-.model-stage[data-v-62ce4b2f] {
+.model-stage[data-v-3c5421f9] {
   position: relative;
   flex: 1;
   min-height: 0;
   background: radial-gradient(ellipse, #ffffff, #edf5fb);
 }
-.model-stage canvas[data-v-62ce4b2f] {
+.model-stage canvas[data-v-3c5421f9] {
   width: 100%;
   height: 100%;
   display: block;
   cursor: grab;
   touch-action: none;
 }
-.model-stage canvas[data-v-62ce4b2f]:active {
+.model-stage canvas[data-v-3c5421f9]:active {
   cursor: grabbing;
 }
-.model-stage canvas.locked[data-v-62ce4b2f] {
+.model-stage canvas.locked[data-v-3c5421f9] {
   cursor: default;
 }
-.robot-preview-header .view-lock[data-v-62ce4b2f] {
+.robot-preview-header .view-lock[data-v-3c5421f9] {
   border: 1px solid #789bb9;
   border-radius: 4px;
   padding: 1px 7px;
@@ -617,30 +617,30 @@
   background: white;
   cursor: pointer;
 }
-.view-modes[data-v-62ce4b2f] {
+.view-modes[data-v-3c5421f9] {
   display: flex;
 }
-.view-modes .view-lock[data-v-62ce4b2f]:first-child {
+.view-modes .view-lock[data-v-3c5421f9]:first-child {
   border-radius: 4px 0 0 4px;
 }
-.view-modes .view-lock[data-v-62ce4b2f]:last-child {
+.view-modes .view-lock[data-v-3c5421f9]:last-child {
   border-radius: 0 4px 4px 0;
   margin-left: -1px;
 }
-.view-modes .view-lock[aria-pressed="true"][data-v-62ce4b2f] {
+.view-modes .view-lock[aria-pressed="true"][data-v-3c5421f9] {
   background: #276da4;
   color: white;
 }
-.view-lock[aria-pressed="true"][data-v-62ce4b2f] {
+.view-lock[aria-pressed="true"][data-v-3c5421f9] {
   background: #e0effa;
 }
-.model-stage span[data-v-62ce4b2f] {
+.model-stage span[data-v-3c5421f9] {
   position: absolute;
   inset: 40% 0 auto;
   text-align: center;
   color: #536d83;
 }
-.robot-preview-readout[data-v-62ce4b2f] {
+.robot-preview-readout[data-v-3c5421f9] {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2px 5px;
@@ -650,17 +650,17 @@
   font: 15px/1.4 "Consolas", monospace;
   text-align: center;
 }
-.travel[data-v-62ce4b2f] {
+.travel[data-v-3c5421f9] {
   position: relative;
   margin: 0 6px;
   background: linear-gradient(#c1d5e5, #c1d5e5) bottom / 100% 2px no-repeat;
   white-space: nowrap;
   cursor: help;
 }
-.travel b[data-v-62ce4b2f] {
+.travel b[data-v-3c5421f9] {
   color: #1766a2;
 }
-.travel i[data-v-62ce4b2f] {
+.travel i[data-v-3c5421f9] {
   position: absolute;
   bottom: -1px;
   width: 6px;
@@ -669,14 +669,14 @@
   background: #1575bd;
   border-radius: 2px;
 }
-.travel.outside[data-v-62ce4b2f],
-.travel.outside b[data-v-62ce4b2f] {
+.travel.outside[data-v-3c5421f9],
+.travel.outside b[data-v-3c5421f9] {
   color: #b73127;
 }
-.travel.outside i[data-v-62ce4b2f] {
+.travel.outside i[data-v-3c5421f9] {
   background: #b73127;
 }
-.travel small[data-v-62ce4b2f] {
+.travel small[data-v-3c5421f9] {
   display: none;
   position: absolute;
   bottom: calc(100% + 5px);
@@ -690,14 +690,14 @@
   font-size: 14px;
   pointer-events: none;
 }
-.travel:is(:hover, :focus-visible) small[data-v-62ce4b2f] {
+.travel:is(:hover, :focus-visible) small[data-v-3c5421f9] {
   display: block;
 }
-.travel:first-child small[data-v-62ce4b2f] {
+.travel:first-child small[data-v-3c5421f9] {
   left: 0;
   transform: none;
 }
-.travel:last-child small[data-v-62ce4b2f] {
+.travel:last-child small[data-v-3c5421f9] {
   left: auto;
   right: 0;
   transform: none;

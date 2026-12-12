@@ -10,23 +10,9 @@ const Teach = {
   components: { ...TeachView.components, DeleteButton },
   setup(props) {
     const view = TeachView.setup(props)
-    let keepDragPose = false
     function selectRow(index) {
       view.selected.value = index
-      if (view.mode.value === 'edit') props.bench.preview(view.program.points, index)
     }
-    watch(() => {
-      if (!props.bench.visible || view.mode.value !== 'edit') return null
-      const point = view.currentPoint.value
-      return point && [view.selected.value, ...point.joints_deg, point.hand_action, point.hand_percent]
-    }, value => {
-      if (keepDragPose) {
-        keepDragPose = false
-        return
-      }
-      if (value) selectRow(view.selected.value)
-      else props.bench.preview(null)
-    })
     const originDialog = ref(null)
     const editing = ref(false)
     const hasOrigin = computed(() => Boolean(view.program.id && view.program.recording?.origin))
@@ -38,7 +24,6 @@ const Teach = {
     })
     watch(() => props.bench.state.status.teaching, (active, previous) => {
       if (previous && !active) {
-        keepDragPose = props.bench.visible && Boolean(view.currentPoint.value)
         view.mode.value = 'edit'
       }
     })
@@ -92,8 +77,7 @@ const Teach = {
 export default {
   components: { Teach },
   props: { bench: { type: Object, required: true }, visible: Boolean },
-  emits: ['preview'],
-  setup(props, { emit }) {
+  setup(props) {
     const { bench } = props
     const draftDialog = ref(null)
     const draftQuestion = ref(null)
@@ -119,7 +103,6 @@ export default {
       ...bench,
       openDialog,
       get visible() { return props.visible },
-      preview(rows, index) { emit('preview', rows, index) },
       ready: computed(() => bench.ready.value && !blocked.value),
       controls: computed(() => ({
         ...bench.controls.value,

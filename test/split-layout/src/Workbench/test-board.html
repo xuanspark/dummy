@@ -12,7 +12,7 @@
           <Icon name="motion" />运动控制
         </button>
         <button :class="{ active: teachingPage }" :aria-pressed="teachingPage"
-                :disabled="live" :title="live ? '实机只读时不可编辑示教程序' : ''" @click="page = 'teach'">
+                :title="live ? '只读查看示教程序' : ''" @click="page = 'teach'">
           <Icon name="teach" />示教编程
         </button>
       </nav>
@@ -42,7 +42,7 @@
 
     <main class="test-board-content" aria-label="基础控制和运动控制测试板">
       <section class="test-board-pane test-board-preview-pane" aria-label="三维预览">
-        <RobotPreview :bench="live ? preview : model" />
+        <RobotPreview :status="measured" />
       </section>
 
       <div v-show="!teachingPage" class="test-board-control-stack" :inert="live">
@@ -53,8 +53,8 @@
           <MotionControl :bench="bench" />
         </section>
       </div>
-      <TeachPanel v-if="dual" v-show="teachingPage" :bench="offline" :visible="teachingPage"
-                  @preview="previewPoint" />
+      <TeachPanel v-if="dual" v-show="teachingPage" :bench="offline" :visible="teachingPage && !live"
+                  :inert="live" />
     <section class="terminal-panel test-board-terminal" aria-label="设备终端">
       <div class="terminal-heading">
         <span><Icon name="terminal" />设备命令行<small>操作收发 · 自动轮询隐藏</small></span>
