@@ -10722,7 +10722,7 @@ THE SOFTWARE.
 		const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch));
 		const h = (closeUp ? Math.max(206, 244 / aspect) : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015) / zoom;
 		const w = h * aspect;
-		const shift = closeUp && alignBase ? Math.max(0, h * .968 - (closeHeight + 23.5)) * Math.max(0, Math.cos(pitch)) ** 4 : 0;
+		const shift = closeUp && alignBase ? Math.max(0, h * .991 - (closeHeight + 23.5)) * Math.max(0, Math.cos(pitch)) ** 4 : 0;
 		return new Matrix4().makeOrthographic(-w, w, h + shift, -h + shift, -1e3, 1e3);
 	}
 	var sideView = new Matrix4().set(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1);
@@ -11617,7 +11617,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.9.6",
+			version: "0.9.7",
 			"private": true,
 			type: "module",
 			scripts: {

@@ -20,9 +20,9 @@ export function fixedProjection(aspect, pitch, zoom, closeUp = false, alignBase 
     : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015
   const h = halfHeight / zoom
   const w = h * aspect
-  // 底座最低点为 -23.5 mm。正视近景底部留 1.6%，俯仰时平滑回到居中取景。
+  // 底座最低点为 -23.5 mm。正视近景底部留 0.45%，俯仰时平滑回到居中取景。
   const shift = closeUp && alignBase
-    ? Math.max(0, h * 0.968 - (closeHeight + 23.5)) * Math.max(0, Math.cos(pitch)) ** 4
+    ? Math.max(0, h * 0.991 - (closeHeight + 23.5)) * Math.max(0, Math.cos(pitch)) ** 4
     : 0
   return new Matrix4().makeOrthographic(-w, w, h + shift, -h + shift, -1000, 1000)
 }

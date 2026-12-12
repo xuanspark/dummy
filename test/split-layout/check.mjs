@@ -84,7 +84,7 @@ for (const aspect of [784 / 837, 784 / 783, 1.2]) {
   const aligned = fixedProjection(aspect, 0, 1, true, true)
   const centered = fixedProjection(aspect, 0, 1, true)
   const bottom = new Vector3(0, 35, baseBottom).applyMatrix4(orbitView(0, 0, true)).applyMatrix4(aligned)
-  verify(bottom.y > -0.98 && bottom.y < -0.96)
+  verify(bottom.y > -1 && bottom.y < -0.99)
   verify(aligned.elements[5] === centered.elements[5])
 }
 for (const [aspect, yaw, pitch] of [[412 / 363, 0, 0], [0.8, 1.1, 0.7], [1.8, 2.4, -1.5]]) {
