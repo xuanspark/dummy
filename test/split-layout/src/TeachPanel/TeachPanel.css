@@ -56,7 +56,17 @@
   color: inherit;
   border: none;
   padding: 0;
-  height: 30px;
+  min-height: 30px;
+  height: auto;
+  text-align: left;
+}
+
+.board-teach .program-item .pick-program b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.4;
 }
 
 .board-teach .point-table .run-col { width: 70px; }

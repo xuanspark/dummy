@@ -32,9 +32,9 @@
         <div class="program-list">
           <div v-for="(item, index) in programs" :key="item.id" class="program-item"
                :class="{ selected: item.id === program.id }">
-            <button class="pick-program" :disabled="locked" @click="select(item)">
+            <button class="pick-program" :title="item.name" :disabled="locked" @click="select(item)">
               <small>{{ String(index + 1).padStart(2, '0') }}</small>
-              <b :title="item.name">{{ item.name }}</b>
+              <b>{{ item.name }}</b>
             </button>
             <DeleteButton :disabled="locked" :aria-label="'删除程序：' + item.name" @click="ask(item)" />
           </div>
