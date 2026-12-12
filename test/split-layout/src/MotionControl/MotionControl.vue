@@ -27,7 +27,7 @@
       </button>
     </section>
     <section class="joints-panel" aria-label="关节运动控制">
-      <div class="joint-column-heading"><span>关节 / 实际</span><span>关节角度 / 手爪开度</span></div>
+      <div class="joint-column-heading"><span>关节 / 模拟值</span><span>关节角度 / 手爪开度</span></div>
       <div class="joint-rows">
         <div v-for="(bounds, axis) in jointLimits" :key="axis" class="joint-row">
           <div class="joint-name">
@@ -54,8 +54,9 @@
         </div>
       </div>
       <div class="joint-footer">
-        <label>运动速度<input v-model.number="target.speed" type="number" min="0.1" max="30" step="0.1" aria-label="运动速度" /></label>
-        <span>{{ validSpeed ? taskName : '速度范围为 0.1～30' }}</span>
+        <label>点位速度<input v-model.number="target.speed" :disabled="bench.state.status.active"
+               type="number" min="0.1" max="100" step="0.1" aria-label="点位速度" @change="changeSpeed" /></label>
+        <span>{{ execution }}</span>
       </div>
     </section>
   </div>

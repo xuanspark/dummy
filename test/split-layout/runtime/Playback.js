@@ -1,4 +1,5 @@
 import { jointMotion } from '../src/RobotPreview/JointMotion.js'
+import { home } from './api.js'
 
 // 只保存当前段和后续指令，循环程序按需读取下一点。
 export function createPlayback(status) {
@@ -8,13 +9,19 @@ export function createPlayback(status) {
 
   function begin(now) {
     const item = pending[0]
-    const point = item.points[item.index % item.points.length]
+    const requested = item.points[item.index % item.points.length]
+    const prepare = !status.homed && (item.task || requested.requiresHome)
+    const point = prepare ? { joints_deg: home, speed: 10, homed: true } : requested
     const start = [...status.joints_deg, status.hand_percent]
     const hand = { open: 100, close: 0, percent: point.hand_percent }[point.hand_action]
     const target = [...(point.joints_deg ?? status.joints_deg), hand ?? status.hand_percent]
-    const motion = jointMotion(start, target, now, point.speed)
+    if (point.setSpeed) status.joint_speed = point.speed
+    status.executing_speed = point.joints_deg ? point.speed ?? status.joint_speed : null
+    status.motion_label = prepare ? '准备 HOME' : item.label
+    const motion = jointMotion(start, target, now, status.executing_speed ?? 10,
+      status.command_mode === 3 ? 0.3 : 1)
     const end = (motion?.end ?? now) + (point.dwell_ms ?? 0)
-    segment = { target, motion, end, delay: 0 }
+    segment = { target, motion, end, delay: 0, prepare, point }
     status.active = true
     if (item.task) {
       item.task.current_loop = 1 + Math.floor(item.index / item.points.length)
@@ -29,6 +36,11 @@ export function createPlayback(status) {
     status.joints_deg = pose.slice(0, 6)
     status.hand_percent = pose[6]
     if (now < segment.end) return
+    if (segment.point.homed !== undefined) status.homed = segment.point.homed
+    if (segment.prepare) {
+      begin(now)
+      return
+    }
     item.index++
     if (item.task) item.task.completed_points = item.index
     if (item.index === item.total) {
@@ -36,13 +48,15 @@ export function createPlayback(status) {
       item.done()
     }
     segment = null
+    status.executing_speed = null
+    status.motion_label = ''
     status.active = pending.length > 0
     status.queue = Math.max(0, pending.length - 1)
     if (status.active) begin(now)
   }
 
-  function enqueue(points, done, task) {
-    pending.push({ points, done, task, index: 0, total: task?.total_points ?? points.length })
+  function enqueue(points, done, task, label = '程序回放') {
+    pending.push({ points, done, task, label, index: 0, total: task?.total_points ?? points.length })
     status.queue = pending.length - 1
     if (!segment) {
       const now = performance.now()
@@ -53,6 +67,12 @@ export function createPlayback(status) {
 
   function pause() {
     pausedAt = performance.now()
+  }
+  // 可中断模式沿用当前执行速度，从当前坐标改向，保留后续队列。
+  function replace(point, done) {
+    pending[0].points = [{ ...point, speed: status.executing_speed, setSpeed: false }]
+    pending[0].done = done
+    begin(performance.now())
   }
   function resume() {
     if (pausedAt == null) return
@@ -66,7 +86,9 @@ export function createPlayback(status) {
     segment = null
     pausedAt = null
     status.active = false
+    status.executing_speed = null
+    status.motion_label = ''
     status.queue = 0
   }
-  return { enqueue, tick, pause, resume, clear }
+  return { enqueue, tick, pause, resume, clear, replace }
 }

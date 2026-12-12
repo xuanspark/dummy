@@ -4915,29 +4915,28 @@ THE SOFTWARE.
 		};
 	}
 	// src/RobotPreview/JointMotion.js
-	function delta(index, start, end) {
-		if (index === 6) return end - start;
-		const [min, max] = jointLimits[index];
-		const diff = end - start;
-		if (max - min !== 360 || Math.abs(diff) <= 180) return diff;
-		return diff - Math.sign(diff) * 360;
-	}
-	function jointMotion(start, target, time, speed = 5) {
-		const steps = target.map((angle, i) => delta(i, start[i], angle));
-		const distance = Math.max(...steps.map(Math.abs));
-		if (!distance) return null;
-		const duration = Math.min(4e3, Math.max(320, distance * 8 * Math.sqrt(5 / speed)));
+	var reductions = [
+		50,
+		50,
+		50,
+		50,
+		50,
+		30
+	];
+	function jointMotion(start, target, time, speed = 5, ratio = 1) {
+		const steps = target.map((angle, i) => angle - start[i]);
+		const armMs = Math.max(...reductions.map((r, i) => Math.abs(steps[i]) * r)) * 1e3 / (36 * speed * ratio * ratio);
+		const handMs = Math.abs(steps[6] ?? 0) * 8;
+		const duration = Math.max(armMs, handMs);
+		if (!duration) return null;
 		return {
 			end: time + duration,
 			sample(now) {
 				if (now >= time + duration) return target;
-				const t = Math.max(0, (now - time) / duration);
-				const progress = t * t * (3 - 2 * t);
+				const elapsed = Math.max(0, now - time);
 				return steps.map((step, i) => {
-					const angle = start[i] + step * progress;
-					if (angle > 180) return angle - 360;
-					if (angle < -180) return angle + 360;
-					return angle;
+					const ms = i === 6 ? handMs : armMs;
+					return elapsed >= ms ? target[i] : start[i] + step * (elapsed / ms);
 				});
 			}
 		};
@@ -4949,7 +4948,13 @@ THE SOFTWARE.
 		let pausedAt;
 		function begin(now) {
 			const item = pending[0];
-			const point = item.points[item.index % item.points.length];
+			const requested = item.points[item.index % item.points.length];
+			const prepare = !status.homed && (item.task || requested.requiresHome);
+			const point = prepare ? {
+				joints_deg: home,
+				speed: 10,
+				homed: true
+			} : requested;
 			const start = [...status.joints_deg, status.hand_percent];
 			const hand = {
 				open: 100,
@@ -4957,12 +4962,17 @@ THE SOFTWARE.
 				percent: point.hand_percent
 			}[point.hand_action];
 			const target = [...point.joints_deg ?? status.joints_deg, hand ?? status.hand_percent];
-			const motion = jointMotion(start, target, now, point.speed);
+			if (point.setSpeed) status.joint_speed = point.speed;
+			status.executing_speed = point.joints_deg ? point.speed ?? status.joint_speed : null;
+			status.motion_label = prepare ? "准备 HOME" : item.label;
+			const motion = jointMotion(start, target, now, status.executing_speed ?? 10, status.command_mode === 3 ? .3 : 1);
 			segment = {
 				target,
 				motion,
 				end: (motion?.end ?? now) + (point.dwell_ms ?? 0),
-				delay: 0
+				delay: 0,
+				prepare,
+				point
 			};
 			status.active = true;
 			if (item.task) {
@@ -4977,6 +4987,11 @@ THE SOFTWARE.
 			status.joints_deg = pose.slice(0, 6);
 			status.hand_percent = pose[6];
 			if (now < segment.end) return;
+			if (segment.point.homed !== void 0) status.homed = segment.point.homed;
+			if (segment.prepare) {
+				begin(now);
+				return;
+			}
 			item.index++;
 			if (item.task) item.task.completed_points = item.index;
 			if (item.index === item.total) {
@@ -4984,15 +4999,18 @@ THE SOFTWARE.
 				item.done();
 			}
 			segment = null;
+			status.executing_speed = null;
+			status.motion_label = "";
 			status.active = pending.length > 0;
 			status.queue = Math.max(0, pending.length - 1);
 			if (status.active) begin(now);
 		}
-		function enqueue(points, done, task) {
+		function enqueue(points, done, task, label = "程序回放") {
 			pending.push({
 				points,
 				done,
 				task,
+				label,
 				index: 0,
 				total: task?.total_points ?? points.length
 			});
@@ -5006,6 +5024,15 @@ THE SOFTWARE.
 		function pause() {
 			pausedAt = performance.now();
 		}
+		function replace(point, done) {
+			pending[0].points = [{
+				...point,
+				speed: status.executing_speed,
+				setSpeed: false
+			}];
+			pending[0].done = done;
+			begin(performance.now());
+		}
 		function resume() {
 			if (pausedAt == null) return;
 			const delay = performance.now() - pausedAt;
@@ -5018,6 +5045,8 @@ THE SOFTWARE.
 			segment = null;
 			pausedAt = null;
 			status.active = false;
+			status.executing_speed = null;
+			status.motion_label = "";
 			status.queue = 0;
 		}
 		return {
@@ -5025,7 +5054,8 @@ THE SOFTWARE.
 			tick,
 			pause,
 			resume,
-			clear
+			clear,
+			replace
 		};
 	}
 	// node_modules/three/src/constants.js
@@ -7753,6 +7783,10 @@ THE SOFTWARE.
 		joints_deg: [...restPose],
 		hand_percent: 0,
 		hand_reference: true,
+		joint_speed: 45,
+		executing_speed: null,
+		command_mode: 2,
+		hand_enabled: true,
 		hand_online: true,
 		hand_calibrated: true,
 		status_age_ms: 0,
@@ -7828,17 +7862,21 @@ THE SOFTWARE.
 		if (point.hand_action === "percent" && (!Number.isFinite(point.hand_percent) || point.hand_percent < 0 || point.hand_percent > 100)) throw new Error("手爪开度范围为0～100");
 		if (!Number.isFinite(point.dwell_ms ?? 0) || point.dwell_ms < 0) throw new Error("停留时间无效");
 	}
-	function slideJoint(axis, angle, speed) {
+	function setPointSpeed(speed) {
+		if (status.active || !Number.isFinite(speed) || speed <= 0 || speed > 100) return;
+		status.joint_speed = speed;
+	}
+	function slideJoint(axis, angle) {
 		if (!status.simulation || status.state !== "NORMAL" || !movementAllowed(status)) return;
 		if (!Number.isInteger(axis) || !jointLimits[axis]) throw new Error("关节编号无效");
 		const joints = [...status.joints_deg];
 		joints[axis] = angle;
 		validatePoint({
 			joints_deg: joints,
-			speed
-		});
+			speed: status.joint_speed
+		}, 100);
 		status.joints_deg = joints;
-		log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°，速度 ${speed}`);
+		log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°`);
 	}
 	function slideHand(value) {
 		if (!movementAllowed(status) || !Number.isFinite(value) || value < 0 || value > 100) return;
@@ -7847,7 +7885,7 @@ THE SOFTWARE.
 	}
 	function startTask(points, loops = 1) {
 		if (status.active) throw new Error("已有离线动作正在运行");
-		if (!status.enabled || status.teaching || status.state !== "NORMAL") throw new Error("当前演示状态不允许运动");
+		if (!status.enabled || status.teaching || status.state !== "NORMAL" || status.command_mode === 4) throw new Error("当前演示状态不允许运动");
 		if (!points.length) throw new Error("请先添加点位");
 		points.forEach((point) => validatePoint(point));
 		if (!Number.isInteger(loops) || loops < 1) throw new Error("循环次数必须是正整数");
@@ -7874,18 +7912,46 @@ THE SOFTWARE.
 		};
 	}
 	function commandPoints(command) {
-		if (command === "!HOME") return [{ joints_deg: home }];
-		if (command === "!START" || command === "!RESET") return [{ joints_deg: restPose }];
-		if (command === "!CLOSE") return [{ joints_deg: restPose }, { hand_action: "close" }];
-		if (command === "!HD_O") return [{ hand_action: "open" }];
-		if (command === "!HD_C") return [{ hand_action: "close" }];
-		if (command === "!HD_ZERO") return [{ hand_action: "open" }, { hand_action: "close" }];
+		const rest = {
+			joints_deg: restPose,
+			speed: 10,
+			homed: false
+		};
+		if (command === "!HOME") return [{
+			joints_deg: home,
+			speed: 10,
+			homed: true
+		}];
+		if ([
+			"!START",
+			"!RESET",
+			"!CALIBRATION"
+		].includes(command)) return [rest];
+		if (command === "!CLOSE") return [rest, { hand_action: "close" }];
+		if (command === "!HD_O") return [{
+			hand_action: "open",
+			requiresHome: true
+		}];
+		if (command === "!HD_C") return [{
+			hand_action: "close",
+			requiresHome: true
+		}];
+		if (command === "!HD_ZERO") {
+			if (status.enabled) throw new Error("请先失能再标定手爪");
+			return [
+				"open",
+				"close",
+				"open",
+				"close"
+			].map((hand_action) => ({ hand_action }));
+		}
 		if (/^!HD_POS\b/.test(command)) {
 			const value = Number(command.split(/\s+/).slice(1).join(" ") || NaN);
 			if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error("手爪开度范围为0～100");
 			return [{
 				hand_action: "percent",
-				hand_percent: value
+				hand_percent: value,
+				requiresHome: true
 			}];
 		}
 		if (/^[&>@]/.test(command)) {
@@ -7893,9 +7959,14 @@ THE SOFTWARE.
 			if (![6, 7].includes(values.length) || !values.every(Number.isFinite)) throw new Error("请输入六个坐标及可选速度");
 			const point = {
 				joints_deg: command[0] === "@" ? solvePose(values, status.joints_deg) : values.slice(0, 6),
-				speed: values[6] ?? 5
+				speed: values[6],
+				setSpeed: values.length === 7,
+				requiresHome: true
 			};
-			validatePoint(point, 100);
+			validatePoint({
+				...point,
+				speed: point.speed ?? status.joint_speed
+			}, 100);
 			return [point];
 		}
 	}
@@ -7965,16 +8036,37 @@ THE SOFTWARE.
 			const command = String(body?.command || "").trim();
 			if (!command) throw new Error("请输入指令");
 			log(command, "tx");
+			if (/^#CMDMODE\b/.test(command)) {
+				if (status.active || !/^#CMDMODE [1-4]$/.test(command)) throw new Error("请在空闲时选择模式 1～4");
+				status.command_mode = Number(command.at(-1));
+			}
+			if (command === "!HD_EN" || command === "!HD_DIS") {
+				if (status.active || !status.enabled || status.state !== "NORMAL") throw new Error("请先启动机械臂并等待空闲");
+				status.hand_enabled = command === "!HD_EN";
+			}
 			const points = commandPoints(command);
 			if (points) {
 				if (status.state !== "NORMAL" || status.active_task_id || !status.connected || status.teaching) throw new Error("当前状态不能执行离线运动");
+				if (!status.enabled && !["!START", "!HD_ZERO"].includes(command)) throw new Error("请先启动机械臂");
+				if (status.command_mode === 4 && points[0].joints_deg) throw new Error("电机调参模式不能执行关节运动");
+				if (!status.hand_enabled && points[0].requiresHome && points[0].hand_action) throw new Error("请先使能手爪");
+				if (status.command_mode === 2 && command.startsWith("&") && status.motion_label === "点位运动") {
+					playback.replace(points[0], () => log("离线动作完成：" + command));
+					return {
+						id: sequence++,
+						command,
+						lines: [],
+						message: "已更新离线运动目标"
+					};
+				}
+				if (command === "!START") status.enabled = status.hand_enabled = true;
+				if (command === "!HD_ZERO") status.hand_enabled = true;
 				playback.enqueue(points, () => {
-					if (command === "!START") status.enabled = true;
-					if (command === "!CLOSE") status.enabled = false;
-					if (points[0].joints_deg) status.homed = command === "!HOME";
+					if (command === "!CLOSE") status.enabled = status.hand_enabled = false;
+					if (command === "!HD_ZERO") status.hand_enabled = false;
 					if (command === "!HD_O") status.hand_reference = true;
 					log("离线动作完成：" + command);
-				});
+				}, null, command.split(" ")[0].replace(/^[&>@].*/, "点位运动"));
 				return {
 					id: sequence++,
 					command,
@@ -7983,7 +8075,7 @@ THE SOFTWARE.
 				};
 			}
 			control(command);
-			const response = command === "#GETJPOS" ? `离线示例关节位置：${status.joints_deg.join(" ")}` : command === "#STATUS" ? `离线示例状态：${status.state}` : `离线演示：${command} 已处理`;
+			const response = command === "#GETJPOS" ? "模拟关节位置：" + status.joints_deg.map((v) => v.toFixed(2)).join(" ") + "，开度 " + status.hand_percent.toFixed(1) + "%" : command === "#GETSPEED" ? "GetSpeed OK SPEED:" + (status.executing_speed ?? status.joint_speed).toFixed(2) : command === "#GETCMDMODE" ? "GetCmdMode OK MODE:" + status.command_mode : command === "#STATUS" ? `离线示例状态：${status.state}` : `离线演示：${command} 已处理`;
 			log(response);
 			return {
 				id: sequence++,
@@ -8686,7 +8778,7 @@ THE SOFTWARE.
 	var _hoisted_16$4 = ["value"];
 	var _hoisted_17$4 = { class: "command-field parameter-query pid-query" };
 	var _hoisted_18$4 = ["disabled"];
-	var _hoisted_19$3 = ["value"];
+	var _hoisted_19$4 = ["value"];
 	var _hoisted_20$3 = {
 		class: "parameter-write-line",
 		"aria-label": "节点参数写入"
@@ -8824,7 +8916,7 @@ THE SOFTWARE.
 						return createBaseVNode("option", {
 							key: n,
 							value: n
-						}, "J" + toDisplayString(n), 9, _hoisted_19$3);
+						}, "J" + toDisplayString(n), 9, _hoisted_19$4);
 					}), 64))], 512), [[vModelSelect, _ctx.pidQuery.node]]),
 					withDirectives(createBaseVNode("select", {
 						"onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => _ctx.pidQuery.parameter = $event),
@@ -9157,7 +9249,7 @@ THE SOFTWARE.
 		"max",
 		"aria-label"
 	];
-	var _hoisted_19$2 = { class: "unit-input" };
+	var _hoisted_19$3 = { class: "unit-input" };
 	var _hoisted_20$2 = [
 		"onUpdate:modelValue",
 		"min",
@@ -9282,7 +9374,7 @@ THE SOFTWARE.
 							]]),
 							createBaseVNode("span", null, toDisplayString(bounds[1]) + "°", 1)
 						]),
-						createBaseVNode("label", _hoisted_19$2, [withDirectives(createBaseVNode("input", {
+						createBaseVNode("label", _hoisted_19$3, [withDirectives(createBaseVNode("input", {
 							"onUpdate:modelValue": ($event) => _ctx.target.joints_deg[axis] = $event,
 							type: "number",
 							min: bounds[0],
@@ -9556,7 +9648,7 @@ THE SOFTWARE.
 	var _hoisted_16$2 = { class: "library-tools" };
 	var _hoisted_17$2 = { title: "导入 JSON 程序" };
 	var _hoisted_18$2 = { class: "program-editor" };
-	var _hoisted_19$1 = { class: "program-heading" };
+	var _hoisted_19$2 = { class: "program-heading" };
 	var _hoisted_20$1 = ["disabled"];
 	var _hoisted_21$1 = { class: "capture-options" };
 	var _hoisted_22$1 = { key: 0 };
@@ -9669,7 +9761,7 @@ THE SOFTWARE.
 					onChange: _cache[5] || (_cache[5] = (...args) => _ctx.importProgram && _ctx.importProgram(...args))
 				}, null, 32)]), createBaseVNode("button", { onClick: _cache[6] || (_cache[6] = (...args) => _ctx.exportProgram && _ctx.exportProgram(...args)) }, "导出")])
 			]), createBaseVNode("div", _hoisted_18$2, [
-				createBaseVNode("div", _hoisted_19$1, [
+				createBaseVNode("div", _hoisted_19$2, [
 					createBaseVNode("label", null, [_cache[32] || (_cache[32] = createBaseVNode("span", null, "编辑程序名称", -1)), withDirectives(createBaseVNode("input", {
 						"onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => _ctx.program.name = $event),
 						maxlength: "100",
@@ -10520,7 +10612,7 @@ THE SOFTWARE.
 		turn(x, j2, 0, 0, 110);
 		turn(x, j3 - 180 - 90, 0, 0, 256);
 		turn(y, j4, -.7, 0, 204);
-		turn(x, -j5, 0, 115, 204);
+		turn(x, j5, 0, 115, 204);
 		turn(y, j6, -.7, 0, 204);
 		for (const side of [1, -1]) chain.push(chain[6].clone().multiply(translate(0, 0, side * opening * .2399)));
 		return chain;
@@ -10826,17 +10918,36 @@ THE SOFTWARE.
 		setup(props) {
 			const view = MotionControl_default$1.setup(props);
 			const { bench } = props;
-			const validSpeed = computed(() => view.target.speed >= .1 && view.target.speed <= 30);
+			const status = computed(() => bench.state.status);
+			watch(() => status.value.command_mode, (mode) => {
+				view.commandMode.value = mode ?? 2;
+			}, { immediate: true });
+			const execution = computed(() => {
+				const s = status.value;
+				if (s.state === "EMERGENCY_STOP") return "急停锁定";
+				if (!s.connected) return "已断开";
+				const phase = s.state === "PAUSED" ? "已暂停" : s.motion_label;
+				if (s.active) return s.executing_speed == null ? phase + " · 手爪" : phase + " · 执行速度 " + s.executing_speed;
+				return s.enabled ? "待机" : "已失能";
+			});
+			watch(() => status.value.joint_speed, (speed) => {
+				view.target.speed = speed ?? 45;
+			}, { immediate: true });
+			function changeSpeed() {
+				setPointSpeed(view.target.speed);
+				bench.refresh();
+				view.target.speed = status.value.joint_speed;
+			}
 			const ready = computed(() => bench.state.status.simulation === true && bench.state.status.state === "NORMAL" && bench.canMove.value);
-			const canSlide = computed(() => ready.value && validSpeed.value);
-			const canSlideHand = computed(() => ready.value && bench.state.status.hand_online && bench.state.status.hand_reference && bench.state.status.hand_calibrated);
+			const canSlide = computed(() => ready.value && status.value.command_mode !== 4);
+			const canSlideHand = computed(() => ready.value && bench.state.status.hand_online && bench.state.status.hand_reference && bench.state.status.hand_calibrated && status.value.hand_enabled);
 			function slideHand$1(event) {
 				if (!canSlideHand.value) return;
 				slideHand(event.target.valueAsNumber);
 				bench.refresh();
 			}
 			function slide(axis, event) {
-				if (canSlide.value) slideJoint(axis, event.target.valueAsNumber, view.target.speed);
+				if (canSlide.value) slideJoint(axis, event.target.valueAsNumber);
 				bench.refresh();
 			}
 			return {
@@ -10845,7 +10956,8 @@ THE SOFTWARE.
 				canSlide,
 				slideHand: slideHand$1,
 				canSlideHand,
-				validSpeed
+				changeSpeed,
+				execution
 			};
 		}
 	};
@@ -10887,6 +10999,7 @@ THE SOFTWARE.
 	var _hoisted_16$1 = { class: "joint-slider" };
 	var _hoisted_17$1 = ["value", "disabled"];
 	var _hoisted_18$1 = { class: "joint-footer" };
+	var _hoisted_19$1 = ["disabled"];
 	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 		return openBlock(), createElementBlock("div", _hoisted_1$1, [
 			createBaseVNode("section", _hoisted_2$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.commands, (item) => {
@@ -10900,10 +11013,10 @@ THE SOFTWARE.
 				class: "segment-label",
 				disabled: !_ctx.bench.ready.value,
 				onClick: _cache[0] || (_cache[0] = ($event) => _ctx.bench.command("#CMDMODE " + _ctx.commandMode))
-			}, [..._cache[6] || (_cache[6] = [createBaseVNode("b", null, "CMDMODE", -1), createBaseVNode("span", null, "命令模式", -1)])], 8, _hoisted_5$1), withDirectives(createBaseVNode("select", {
+			}, [..._cache[7] || (_cache[7] = [createBaseVNode("b", null, "CMDMODE", -1), createBaseVNode("span", null, "命令模式", -1)])], 8, _hoisted_5$1), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.commandMode = $event),
 				"aria-label": "命令模式"
-			}, [..._cache[7] || (_cache[7] = [
+			}, [..._cache[8] || (_cache[8] = [
 				createBaseVNode("option", { value: 1 }, "1 · 顺序点位", -1),
 				createBaseVNode("option", { value: 2 }, "2 · 可中断点位", -1),
 				createBaseVNode("option", { value: 3 }, "3 · 连续轨迹", -1),
@@ -10919,13 +11032,13 @@ THE SOFTWARE.
 				disabled: !_ctx.bench.ready.value,
 				title: "张开手爪并建立本次连接的开度参考",
 				onClick: _cache[2] || (_cache[2] = ($event) => _ctx.bench.command("!HD_O"))
-			}, [..._cache[8] || (_cache[8] = [createBaseVNode("b", null, "HD O", -1), createBaseVNode("span", null, "张开手爪", -1)])], 8, _hoisted_7$1), createBaseVNode("button", {
+			}, [..._cache[9] || (_cache[9] = [createBaseVNode("b", null, "HD O", -1), createBaseVNode("span", null, "张开手爪", -1)])], 8, _hoisted_7$1), createBaseVNode("button", {
 				class: "quick tone-blue",
 				disabled: !_ctx.bench.ready.value,
 				onClick: _cache[3] || (_cache[3] = ($event) => _ctx.bench.command("!HD_C"))
-			}, [..._cache[9] || (_cache[9] = [createBaseVNode("b", null, "HD C", -1), createBaseVNode("span", null, "闭合手爪", -1)])], 8, _hoisted_8$1)]),
+			}, [..._cache[10] || (_cache[10] = [createBaseVNode("b", null, "HD C", -1), createBaseVNode("span", null, "闭合手爪", -1)])], 8, _hoisted_8$1)]),
 			createBaseVNode("section", _hoisted_9$1, [
-				_cache[14] || (_cache[14] = createBaseVNode("div", { class: "joint-column-heading" }, [createBaseVNode("span", null, "关节 / 实际"), createBaseVNode("span", null, "关节角度 / 手爪开度")], -1)),
+				_cache[15] || (_cache[15] = createBaseVNode("div", { class: "joint-column-heading" }, [createBaseVNode("span", null, "关节 / 模拟值"), createBaseVNode("span", null, "关节角度 / 手爪开度")], -1)),
 				createBaseVNode("div", _hoisted_10$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.jointLimits, (bounds, axis) => {
 					return openBlock(), createElementBlock("div", {
 						key: axis,
@@ -10944,8 +11057,8 @@ THE SOFTWARE.
 						}, null, 40, _hoisted_13$1),
 						createBaseVNode("span", null, toDisplayString(bounds[1]) + "°", 1)
 					])]);
-				}), 128)), createBaseVNode("div", _hoisted_14$1, [createBaseVNode("div", _hoisted_15$1, [_cache[10] || (_cache[10] = createBaseVNode("b", null, "J7", -1)), createBaseVNode("small", null, toDisplayString(_ctx.bench.state.status.connected ? Math.round(_ctx.bench.state.status.hand_percent * 10) / 10 : "—") + "%", 1)]), createBaseVNode("div", _hoisted_16$1, [
-					_cache[11] || (_cache[11] = createBaseVNode("span", null, "0%", -1)),
+				}), 128)), createBaseVNode("div", _hoisted_14$1, [createBaseVNode("div", _hoisted_15$1, [_cache[11] || (_cache[11] = createBaseVNode("b", null, "J7", -1)), createBaseVNode("small", null, toDisplayString(_ctx.bench.state.status.connected ? Math.round(_ctx.bench.state.status.hand_percent * 10) / 10 : "—") + "%", 1)]), createBaseVNode("div", _hoisted_16$1, [
+					_cache[12] || (_cache[12] = createBaseVNode("span", null, "0%", -1)),
 					createBaseVNode("input", {
 						type: "range",
 						min: "0",
@@ -10956,25 +11069,27 @@ THE SOFTWARE.
 						disabled: !_ctx.canSlideHand,
 						onInput: _cache[4] || (_cache[4] = (...args) => _ctx.slideHand && _ctx.slideHand(...args))
 					}, null, 40, _hoisted_17$1),
-					_cache[12] || (_cache[12] = createBaseVNode("span", null, "100%", -1))
+					_cache[13] || (_cache[13] = createBaseVNode("span", null, "100%", -1))
 				])])]),
-				createBaseVNode("div", _hoisted_18$1, [createBaseVNode("label", null, [_cache[13] || (_cache[13] = createTextVNode("运动速度", -1)), withDirectives(createBaseVNode("input", {
+				createBaseVNode("div", _hoisted_18$1, [createBaseVNode("label", null, [_cache[14] || (_cache[14] = createTextVNode("点位速度", -1)), withDirectives(createBaseVNode("input", {
 					"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => _ctx.target.speed = $event),
+					disabled: _ctx.bench.state.status.active,
 					type: "number",
 					min: "0.1",
-					max: "30",
+					max: "100",
 					step: "0.1",
-					"aria-label": "运动速度"
-				}, null, 512), [[
+					"aria-label": "点位速度",
+					onChange: _cache[6] || (_cache[6] = (...args) => _ctx.changeSpeed && _ctx.changeSpeed(...args))
+				}, null, 40, _hoisted_19$1), [[
 					vModelText,
 					_ctx.target.speed,
 					void 0,
 					{ number: true }
-				]])]), createBaseVNode("span", null, toDisplayString(_ctx.validSpeed ? _ctx.taskName : "速度范围为 0.1～30"), 1)])
+				]])]), createBaseVNode("span", null, toDisplayString(_ctx.execution), 1)])
 			])
 		]);
 	}
-	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-bac94fd8"]]);
+	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-9131e957"]]);
 	// src/Workbench/Workbench.js?vue&type=script&src=true&lang.js
 	var Workbench_js_vue_type_script_src_true_lang_default = {
 		...Integrated_default,
@@ -11240,7 +11355,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.5.1",
+			version: "0.5.2",
 			"private": true,
 			type: "module",
 			scripts: {

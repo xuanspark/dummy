@@ -13,6 +13,7 @@ const status = {
   teaching: false, active: false, active_task_id: null, queue: 0,
   state: 'NORMAL', fault: 'none', requires_review: false,
   joints_deg: [...restPose], hand_percent: 0, hand_reference: true,
+  joint_speed: 45, executing_speed: null, command_mode: 2, hand_enabled: true,
   hand_online: true, hand_calibrated: true, status_age_ms: 0,
   port: '离线演示', port_open: false, baudrate: 115200,
   nodes: Array.from({ length: 7 }, (_, index) => ({ id: index + 1, online: true, age_ms: 0 })),
@@ -68,15 +69,20 @@ function validatePoint(point, maxSpeed = 30) {
   if (!Number.isFinite(point.dwell_ms ?? 0) || point.dwell_ms < 0) throw new Error('停留时间无效')
 }
 
-// 只调整模拟姿态，连续拖动不创建排队任务。
-export function slideJoint(axis, angle, speed) {
+export function setPointSpeed(speed) {
+  if (status.active || !Number.isFinite(speed) || speed <= 0 || speed > 100) return
+  status.joint_speed = speed
+}
+
+// 拖动直采当前姿态，不伪造带速度的下发记录。
+export function slideJoint(axis, angle) {
   if (!status.simulation || status.state !== 'NORMAL' || !movementAllowed(status)) return
   if (!Number.isInteger(axis) || !jointLimits[axis]) throw new Error('关节编号无效')
   const joints = [...status.joints_deg]
   joints[axis] = angle
-  validatePoint({ joints_deg: joints, speed })
+  validatePoint({ joints_deg: joints, speed: status.joint_speed }, 100)
   status.joints_deg = joints
-  log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°，速度 ${speed}`)
+  log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°`)
 }
 
 export function slideHand(value) {
@@ -87,7 +93,7 @@ export function slideHand(value) {
 
 function startTask(points, loops = 1) {
   if (status.active) throw new Error('已有离线动作正在运行')
-  if (!status.enabled || status.teaching || status.state !== 'NORMAL') throw new Error('当前演示状态不允许运动')
+  if (!status.enabled || status.teaching || status.state !== 'NORMAL' || status.command_mode === 4) throw new Error('当前演示状态不允许运动')
   if (!points.length) throw new Error('请先添加点位')
   points.forEach(point => validatePoint(point))
   if (!Number.isInteger(loops) || loops < 1) throw new Error('循环次数必须是正整数')
@@ -103,23 +109,27 @@ function startTask(points, loops = 1) {
 }
 
 function commandPoints(command) {
-  if (command === '!HOME') return [{ joints_deg: home }]
-  if (command === '!START' || command === '!RESET') return [{ joints_deg: restPose }]
-  if (command === '!CLOSE') return [{ joints_deg: restPose }, { hand_action: 'close' }]
-  if (command === '!HD_O') return [{ hand_action: 'open' }]
-  if (command === '!HD_C') return [{ hand_action: 'close' }]
-  if (command === '!HD_ZERO') return [{ hand_action: 'open' }, { hand_action: 'close' }]
+  const rest = { joints_deg: restPose, speed: 10, homed: false }
+  if (command === '!HOME') return [{ joints_deg: home, speed: 10, homed: true }]
+  if (['!START', '!RESET', '!CALIBRATION'].includes(command)) return [rest]
+  if (command === '!CLOSE') return [rest, { hand_action: 'close' }]
+  if (command === '!HD_O') return [{ hand_action: 'open', requiresHome: true }]
+  if (command === '!HD_C') return [{ hand_action: 'close', requiresHome: true }]
+  if (command === '!HD_ZERO') {
+    if (status.enabled) throw new Error('请先失能再标定手爪')
+    return ['open', 'close', 'open', 'close'].map(hand_action => ({ hand_action }))
+  }
   if (/^!HD_POS\b/.test(command)) {
     const value = Number(command.split(/\s+/).slice(1).join(' ') || NaN)
     if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error('手爪开度范围为0～100')
-    return [{ hand_action: 'percent', hand_percent: value }]
+    return [{ hand_action: 'percent', hand_percent: value, requiresHome: true }]
   }
   if (/^[&>@]/.test(command)) {
     const values = command.slice(1).split(',').map(s => s.trim() ? Number(s) : NaN)
     if (![6, 7].includes(values.length) || !values.every(Number.isFinite)) throw new Error('请输入六个坐标及可选速度')
     const joints = command[0] === '@' ? solvePose(values, status.joints_deg) : values.slice(0, 6)
-    const point = { joints_deg: joints, speed: values[6] ?? 5 }
-    validatePoint(point, 100)
+    const point = { joints_deg: joints, speed: values[6], setSpeed: values.length === 7, requiresHome: true }
+    validatePoint({ ...point, speed: point.speed ?? status.joint_speed }, 100)
     return [point]
   }
 }
@@ -165,22 +175,40 @@ export async function request(path, method = 'GET', body) {
     const command = String(body?.command || '').trim()
     if (!command) throw new Error('请输入指令')
     log(command, 'tx')
+    if (/^#CMDMODE\b/.test(command)) {
+      if (status.active || !/^#CMDMODE [1-4]$/.test(command)) throw new Error('请在空闲时选择模式 1～4')
+      status.command_mode = Number(command.at(-1))
+    }
+    if (command === '!HD_EN' || command === '!HD_DIS') {
+      if (status.active || !status.enabled || status.state !== 'NORMAL') throw new Error('请先启动机械臂并等待空闲')
+      status.hand_enabled = command === '!HD_EN'
+    }
     const points = commandPoints(command)
     if (points) {
       if (status.state !== 'NORMAL' || status.active_task_id || !status.connected || status.teaching) {
         throw new Error('当前状态不能执行离线运动')
       }
+      if (!status.enabled && !['!START', '!HD_ZERO'].includes(command)) throw new Error('请先启动机械臂')
+      if (status.command_mode === 4 && points[0].joints_deg) throw new Error('电机调参模式不能执行关节运动')
+      if (!status.hand_enabled && points[0].requiresHome && points[0].hand_action) throw new Error('请先使能手爪')
+      if (status.command_mode === 2 && command.startsWith('&') && status.motion_label === '点位运动') {
+        playback.replace(points[0], () => log('离线动作完成：' + command))
+        return { id: sequence++, command, lines: [], message: '已更新离线运动目标' }
+      }
+      if (command === '!START') status.enabled = status.hand_enabled = true
+      if (command === '!HD_ZERO') status.hand_enabled = true
       playback.enqueue(points, () => {
-        if (command === '!START') status.enabled = true
-        if (command === '!CLOSE') status.enabled = false
-        if (points[0].joints_deg) status.homed = command === '!HOME'
+        if (command === '!CLOSE') status.enabled = status.hand_enabled = false
+        if (command === '!HD_ZERO') status.hand_enabled = false
         if (command === '!HD_O') status.hand_reference = true
         log('离线动作完成：' + command)
-      })
+      }, null, command.split(' ')[0].replace(/^[&>@].*/, '点位运动'))
       return { id: sequence++, command, lines: [], message: '已接收离线动作' }
     }
     control(command)
-    const response = command === '#GETJPOS' ? `离线示例关节位置：${status.joints_deg.join(' ')}`
+    const response = command === '#GETJPOS' ? '模拟关节位置：' + status.joints_deg.map(v => v.toFixed(2)).join(' ') + '，开度 ' + status.hand_percent.toFixed(1) + '%'
+      : command === '#GETSPEED' ? 'GetSpeed OK SPEED:' + (status.executing_speed ?? status.joint_speed).toFixed(2)
+      : command === '#GETCMDMODE' ? 'GetCmdMode OK MODE:' + status.command_mode
       : command === '#STATUS' ? `离线示例状态：${status.state}` : `离线演示：${command} 已处理`
     log(response)
     return { id: sequence++, command, lines: [response], message: '离线交互完成，未发送设备指令' }

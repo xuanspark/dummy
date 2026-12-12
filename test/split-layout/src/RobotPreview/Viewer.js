@@ -23,7 +23,8 @@ function transforms([j1, j2, j3, j4, j5, j6, opening]) {
   const elbowFromRest = j3 - 180
   turn(x, elbowFromRest - 90, 0, 0, 256)
   turn(y, j4, -0.7, 0, 204)
-  turn(x, -j5, 0, 115, 204)
+  // 肩、肘、腕俯仰共用同向局部轴，输入已经是逻辑关节角。
+  turn(x, j5, 0, 115, 204)
   turn(y, j6, -0.7, 0, 204)
   for (const side of [1, -1]) {
     chain.push(chain[6].clone().multiply(translate(0, 0, side * opening * 0.2399)))
