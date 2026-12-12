@@ -155,3 +155,52 @@
 .test-board-preview .log-line {
   grid-template-columns: 120px 36px minmax(0, 1fr);
 }
+
+/* 轮廓画在按钮内侧，缩放后仍能分辨边界，不占用文字空间。 */
+.test-board-preview .integrated-shell button:is(.quick, .segment-label, .button,
+  .connection-refresh, .baud-toggle),
+.test-board-preview .terminal-tools button {
+  --edge: #12345280;
+  border-color: transparent;
+  outline: 2px solid var(--edge);
+  outline-offset: -2px;
+}
+
+.test-board-preview .integrated-shell button:is(.button:not(.primary), .hand-position-button,
+  .connection-refresh, .baud-toggle) {
+  --edge: #638db6;
+}
+
+.test-board-preview .integrated-shell button:disabled {
+  --edge: #294d6e;
+}
+
+.test-board-preview .command-field button.segment-label {
+  border-radius: 4px;
+}
+
+.test-board-preview .command-field button.segment-label + button.segment-label {
+  box-shadow: -2px 0 0 white;
+}
+
+.test-board-preview .terminal-tools {
+  gap: 5px;
+}
+
+.test-board-preview .terminal-tools button {
+  --edge: #91abc2;
+  background: white;
+  border-radius: 4px;
+  color: #45647f;
+  padding: 4px 8px;
+}
+
+.test-board-preview .terminal-tools button:is(.active, [aria-pressed="true"]) {
+  --edge: currentColor;
+  background: #e5f2fc;
+}
+
+.test-board-preview .integrated-shell button:focus-visible {
+  outline: 2px solid #102c46;
+  outline-offset: 1px;
+}
