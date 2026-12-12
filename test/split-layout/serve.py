@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 class PreviewHandler(SimpleHTTPRequestHandler):
     board_paths = {"/board2/index.html", "/board2/Board.css", "/assets/layout.js", "/assets/layout.css"}
+    board_paths.update({"/live/index.html", "/live/Stream.js"})
     allowed_paths = board_paths | {"/", "/index.html", "/参考整合版.html", "/参考整合版-优化.html"}
 
     board2 = False

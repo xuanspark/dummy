@@ -22,7 +22,7 @@
                 @pointerdown="start" @pointermove="drag" @wheel.prevent="scale" @dblclick="reset" />
         <span v-if="error">{{ error }}</span>
       </div>
-      <div class="robot-preview-readout">
+      <div v-if="bench.state.status.simulation" class="robot-preview-readout">
         <span v-for="(value, index) in joints" :key="index">J{{ index + 1 }} {{ value.toFixed(1) }}°</span>
       </div>
     </div>

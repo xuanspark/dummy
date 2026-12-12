@@ -1,0 +1,59 @@
+.live-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 26%);
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(100%, 1038px);
+  height: min(100dvh, 764px);
+  margin: max(0px, calc(50dvh - 382px)) auto 0;
+  padding: 10px;
+  gap: 10px;
+}
+
+header, aside, .waiting {
+  border-radius: 7px;
+  background: white;
+  padding: 16px;
+}
+
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  background: #28465f;
+}
+
+header a {
+  margin-left: auto;
+  color: white;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+
+aside strong {
+  color: #15765d;
+}
+
+.reading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  border-top: 1px solid #dce9f2;
+  font: 18px Consolas, monospace;
+}
+
+.waiting {
+  display: grid;
+  place-items: center;
+}
+
+.stale {
+  color: #a8411c;
+}

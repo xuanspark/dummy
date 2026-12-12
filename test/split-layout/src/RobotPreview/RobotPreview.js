@@ -18,8 +18,9 @@ export default defineComponent({
     let zoom = 1
     const status = computed(() => props.bench.state.status)
     const joints = computed(() => status.value?.joints_deg ?? restPose)
-    const opening = computed(() => status.value?.hand_percent ?? 0)
-    const statusText = computed(() => status.value?.simulation ? '离线模拟' : '设备反馈')
+    const opening = computed(() => status.value?.hand_percent ?? null)
+    const statusText = computed(() => status.value?.simulation ? '离线模拟'
+      : status.value?.stale ? '反馈中断' : '设备反馈')
     let viewer, observer, frame, pointer
     let yaw = defaultYaw
     let pitch = defaultPitch

@@ -25,6 +25,8 @@ export default {
     watch(bench.dialog, dialog => {
       if (dialog) bench.finishConfirm(bench.state.status?.simulation === true)
     })
-    return view
+    const second = document.body.classList.contains('board-two')
+    const liveUrl = second ? '../live/index.html?board=2' : './live/index.html'
+    return { ...view, liveUrl }
   },
 }

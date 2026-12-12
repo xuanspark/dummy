@@ -81,7 +81,7 @@ if (process.argv.includes('--check')) {
     await writeFile(join(folder, path), content)
     outputs[path] = hash(content)
   }
-  for (const path of ['index.html', '参考整合版.html', '参考整合版-优化.html', 'build.mjs', 'package.json']) {
+  for (const path of ['live/index.html', 'live/Stream.js', 'index.html', '参考整合版.html', '参考整合版-优化.html', 'build.mjs', 'package.json']) {
     sources.set(normalize(join(folder, path)), hash(await readFile(join(folder, path))))
   }
   const relative = path => normalize(path).slice(normalize(root).length + 1)

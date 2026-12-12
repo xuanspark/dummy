@@ -4,6 +4,7 @@ import { gunzipSync } from 'node:zlib'
 import { Box3 } from 'three/src/math/Box3.js'
 import model from './assets/arm.js'
 import { transforms } from './src/RobotPreview/Viewer.js'
+import { sample, blend } from './src/Live/Feedback.js'
 import { fixedProjection, wristRadius, fitCloseUp } from './src/RobotPreview/Orbit.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
 
@@ -29,6 +30,20 @@ let count = 0
 function verify(value) { assert.ok(value); count++ }
 
 verify(api.readStatus().simulation === true)
+const serial = {
+  simulation: false, runtime: 'serial', connected: true, status_age_ms: 50,
+  nodes: Array.from({ length: 7 }, (_, i) => ({ id: i + 1, online: true, age_ms: 30 })),
+  joints_deg: [0, -75, 180.17, 0, 0.72, 0.46],
+  hand_percent: 0, hand_online: true, hand_calibrated: true,
+}
+verify(sample(serial).pose[6] === 0 && sample(serial).pose[2] === 180.17)
+verify(sample({ ...serial, hand_online: false }).pose[6] === null)
+for (const patch of [{ connected: false }, { simulation: true }, { status_age_ms: 2970 },
+  { nodes: serial.nodes.slice(1) }, { joints_deg: [NaN, 0, 0, 0, 0, 0] }]) {
+  verify(sample({ ...serial, ...patch }) === null)
+}
+assert.deepEqual(blend([10, 20, 0], [20, 0, null], 80), [15, 10, null])
+assert.deepEqual(blend([10, 20, null], [20, 0, 75], 500), [20, 0, 75])
 const difference = (a, b) => Math.max(...a.elements.map((v, i) => Math.abs(v - b.elements[i])))
 const reference = orbitView(0.4, 0.2)
 verify(difference(reference, orbitView(0.4 + 2 * Math.PI, 0.2)) < 1e-9)

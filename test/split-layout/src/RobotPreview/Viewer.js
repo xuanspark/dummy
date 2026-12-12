@@ -125,6 +125,7 @@ export async function createViewer(canvas) {
     gl.uniformMatrix4fv(projection, false, ortho.elements)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     for (const mesh of meshes) {
+      if (mesh.group >= 7 && pose[6] == null) continue
       gl.uniformMatrix4fv(modelView, false, matrices[mesh.group].elements)
       gl.uniform3fv(tint, mesh.rgb)
       gl.vertexAttribPointer(0, 3, gl.SHORT, false, 0, mesh.start)
