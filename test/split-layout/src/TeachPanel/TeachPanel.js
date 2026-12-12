@@ -10,6 +10,23 @@ const Teach = {
   components: { ...TeachView.components, DeleteButton },
   setup(props) {
     const view = TeachView.setup(props)
+    let keepDragPose = false
+    function selectRow(index) {
+      view.selected.value = index
+      if (view.mode.value === 'edit') props.bench.preview(view.program.points, index)
+    }
+    watch(() => {
+      if (!props.bench.visible || view.mode.value !== 'edit') return null
+      const point = view.currentPoint.value
+      return point && [view.selected.value, ...point.joints_deg, point.hand_action, point.hand_percent]
+    }, value => {
+      if (keepDragPose) {
+        keepDragPose = false
+        return
+      }
+      if (value) selectRow(view.selected.value)
+      else props.bench.preview(null)
+    })
     const originDialog = ref(null)
     const editing = ref(false)
     const hasOrigin = computed(() => Boolean(view.program.id && view.program.recording?.origin))
@@ -20,7 +37,10 @@ const Teach = {
       if (!visible) originDialog.value?.close()
     })
     watch(() => props.bench.state.status.teaching, (active, previous) => {
-      if (previous && !active) view.mode.value = 'edit'
+      if (previous && !active) {
+        keepDragPose = props.bench.visible && Boolean(view.currentPoint.value)
+        view.mode.value = 'edit'
+      }
     })
     const canEnter = computed(() => props.bench.ready.value &&
       props.bench.state.status.simulation === true && !props.bench.state.status.teaching)
@@ -65,14 +85,15 @@ const Teach = {
       await view.finish()
       if (!props.bench.state.status.teaching) editing.value = false
     }
-    return { ...view, ...usePointTools(view, props.bench), canEnter, enter, record, finish, save, run, play, originDialog, canPreview }
+    return { ...view, ...usePointTools(view, props.bench), selectRow, canEnter, enter, record, finish, save, run, play, originDialog, canPreview }
   },
 }
 
 export default {
   components: { Teach },
   props: { bench: { type: Object, required: true }, visible: Boolean },
-  setup(props) {
+  emits: ['preview'],
+  setup(props, { emit }) {
     const { bench } = props
     const axis = ref(0)
     const status = computed(() => bench.state.status)
@@ -84,6 +105,7 @@ export default {
     const editor = {
       ...bench,
       get visible() { return props.visible },
+      preview(rows, index) { emit('preview', rows, index) },
       ready: computed(() => bench.ready.value && !blocked.value),
       controls: computed(() => ({
         ...bench.controls.value,
@@ -95,6 +117,10 @@ export default {
         return bench.confirm(title, message)
       },
     }
+    function chooseAxis({ target }) {
+      if (target.selectedIndex < 0) target.selectedIndex = axis.value
+      else axis.value = target.selectedIndex
+    }
     function drag(event) {
       dragAxis(axis.value, event.target.valueAsNumber)
       bench.refresh()
@@ -102,6 +128,6 @@ export default {
     function leave() {
       return bench.perform(() => request('/teach/mode', 'POST', { enabled: false }), '已结束模拟采点')
     }
-    return { axis, status, limits, value, blocked, editor, drag, leave }
+    return { axis, status, limits, value, blocked, editor, chooseAxis, drag, leave }
   },
 }

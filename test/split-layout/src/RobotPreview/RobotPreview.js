@@ -40,8 +40,8 @@ export default defineComponent({
         outside,
       }
     }))
-    const statusText = computed(() => status.value?.simulation ? '离线模拟'
-      : !status.value?.joints_deg ? '等待反馈' : status.value.stale ? '反馈中断' : '设备反馈')
+    const statusText = computed(() => status.value?.previewLabel || (status.value?.simulation ? '离线模拟'
+      : !status.value?.joints_deg ? '等待反馈' : status.value.stale ? '反馈中断' : '设备反馈'))
     let viewer, observer, frame, pointer
     let yaw = defaultYaw
     let pitch = defaultPitch

@@ -7,6 +7,7 @@ import Workbench from '../../../cs/source/Integrated/Integrated.js'
 import RobotPreview from '../RobotPreview/RobotPreview.vue'
 import MotionControl from '../MotionControl/MotionControl.vue'
 import TeachPanel from '../TeachPanel/TeachPanel.vue'
+import { useTeachPreview } from '../TeachPanel/TeachPreview.js'
 import DeviceDiagnostics from '../BoardDiagnostics/BoardDiagnostics.vue'
 
 // 复用离线版交互，所有测试版布局状态只保存在本窗口。
@@ -40,6 +41,7 @@ export default {
     const dual = !document.body.classList.contains('board-two')
     if (dual && location.hash === '#teach') view.page.value = 'teach'
     const teachingPage = computed(() => dual && !live.value && view.page.value === 'teach')
+    const { model, previewPoint } = useTeachPreview(bench, teachingPage)
     const status = computed(() => live.value ? feedback.status.value : bench.state.status)
     const state = computed(() => live.value ? { status: status.value, statusChannel: 'readonly' } : bench.state)
     const connection = computed(() => live.value ? {
@@ -63,6 +65,6 @@ export default {
       if (view.followOutput.value) view.terminal.value?.scrollTo({ top: view.terminal.value.scrollHeight })
     }, { flush: 'post' })
     return { ...view, bench: panel, offline: bench, dual, teachingPage, state, connection, live, lines, clearLive: feedback.log.clear,
-      actual: feedback.actual, interval: feedback.interval, preview: feedback.bench }
+      actual: feedback.actual, interval: feedback.interval, preview: feedback.bench, model, previewPoint }
   },
 }

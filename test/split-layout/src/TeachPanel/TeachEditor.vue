@@ -75,7 +75,8 @@
             </tr></thead>
             <tbody>
               <tr v-for="(point, index) in program.points" :key="index"
-                  :class="{ selected: selected === index }" @click="selected = index"
+                  :class="{ selected: selected === index }" @click="selectRow(index)"
+                  @focusin="$event.target.matches('input') && selectRow(index)"
                   @contextmenu.prevent="showMenu($event, index)" @dragover.prevent
                   @drop.prevent="edit('move', dragging, index); dragging = null">
                 <td>
@@ -102,7 +103,7 @@
                 <td>
                   <div class="point-actions">
                     <button class="button point-go" :disabled="!bench.canMove.value"
-                            :aria-label="'执行第' + (index + 1) + '点'" title="执行" @click="run(point)">
+                            :aria-label="'执行第' + (index + 1) + '点'" title="执行" @click.stop="selected = index; run(point)">
                       <Icon name="play" />
                     </button>
                     <DeleteButton :disabled="readOnly" :aria-label="'删除第' + (index + 1) + '点'"

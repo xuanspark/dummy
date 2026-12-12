@@ -4,7 +4,7 @@
   <section class="board-teach" aria-label="离线示教编程">
     <div v-if="status.teaching" class="drag-sample">
       <label>模拟拖动
-        <select v-model.number="axis" aria-label="模拟拖动关节">
+        <select :value="axis" aria-label="模拟拖动关节" @change="chooseAxis">
           <option v-for="n in 7" :key="n" :value="n - 1">J{{ n }}</option>
         </select>
       </label>
