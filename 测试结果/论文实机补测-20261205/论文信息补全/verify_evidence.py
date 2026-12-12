@@ -55,7 +55,7 @@ def verify_links():
     docs = list(BUNDLE.rglob("*.md")) + [
         DAY / "补测总报告.md", DAY / "最新需求状态.md",
         DAY / "ROS真实链路/阶段数据说明.md",
-        ROOT / "开发清单/编译指南.md", ROOT / "MD/06-整改任务列表.md",
+        ROOT / "编译指南.md", ROOT / "MD/06-整改任务列表.md",
         ROOT / "MD/07-状态机与命令仲裁.md",
     ]
     for doc in docs:
