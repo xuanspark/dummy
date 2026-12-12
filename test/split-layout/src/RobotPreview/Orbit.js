@@ -12,7 +12,7 @@ const vertical = 73 + reach
 const sphere = Math.hypot(35 + 146, 73) + reach
 
 // 只依赖视角和画布比例。取圆柱与外接球两种投影上界中较小者。
-export function fixedProjection(aspect, pitch, zoom, closeUp = false) {
+export function fixedProjection(aspect, pitch, zoom, closeUp = false, alignBase = false) {
   const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch))
   // 夹指全开时，休息到工作姿态的侧视包围盒为 Y[-266,195]、Z[-23,362] mm。
   const halfHeight = closeUp
@@ -20,7 +20,11 @@ export function fixedProjection(aspect, pitch, zoom, closeUp = false) {
     : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015
   const h = halfHeight / zoom
   const w = h * aspect
-  return new Matrix4().makeOrthographic(-w, w, h, -h, -1000, 1000)
+  // 底座最低点为 -23.5 mm。正视近景底部留 1.6%，俯仰时平滑回到居中取景。
+  const shift = closeUp && alignBase
+    ? Math.max(0, h * 0.968 - (closeHeight + 23.5)) * Math.max(0, Math.cos(pitch)) ** 4
+    : 0
+  return new Matrix4().makeOrthographic(-w, w, h + shift, -h + shift, -1000, 1000)
 }
 const sideView = new Matrix4().set(
   0, 1, 0, 0,
@@ -29,7 +33,8 @@ const sideView = new Matrix4().set(
   0, 0, 0, 1,
 )
 const center = new Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z)
-const closeCenter = new Matrix4().makeTranslation(0, 35, -170)
+const closeHeight = 170
+const closeCenter = new Matrix4().makeTranslation(0, 35, -closeHeight)
 
 // 直接组合旋转矩阵，俯仰跨过正上方、正下方时不翻转相机的上方向。
 export function orbitView(yaw, pitch, closeUp = false) {

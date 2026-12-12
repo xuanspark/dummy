@@ -74,7 +74,7 @@ export default defineComponent({
     }
     onMounted(async () => {
       try {
-        const instance = await createViewer(canvas.value)
+        const instance = await createViewer(canvas.value, !canvas.value.closest('.board-two'))
         if (!stage.value) return instance.dispose()
         viewer = instance
         observer = new ResizeObserver(draw)

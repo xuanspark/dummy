@@ -67,7 +67,7 @@ function programFor(gl) {
   return program
 }
 
-export async function createViewer(canvas) {
+export async function createViewer(canvas, alignBase = false) {
   const { parts, data } = model
   const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0))
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
@@ -108,7 +108,7 @@ export async function createViewer(canvas) {
     }
     const view = orbitView(yaw, pitch, closeUp)
     const matrices = transforms(pose).map(m => m.premultiply(view))
-    const ortho = fixedProjection(rect.width / rect.height, pitch, zoom, closeUp)
+    const ortho = fixedProjection(rect.width / rect.height, pitch, zoom, closeUp, alignBase)
     gl.uniformMatrix4fv(projection, false, ortho.elements)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     for (const mesh of meshes) {

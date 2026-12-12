@@ -79,6 +79,14 @@ const bounds = model.parts.map(([group, color, count, size]) => {
   return { group, box }
 })
 verify(maxRadius <= wristRadius)
+const baseBottom = Math.min(...bounds.filter(part => part.group === 0).map(part => part.box.min.z))
+for (const aspect of [784 / 837, 784 / 783, 1.2]) {
+  const aligned = fixedProjection(aspect, 0, 1, true, true)
+  const centered = fixedProjection(aspect, 0, 1, true)
+  const bottom = new Vector3(0, 35, baseBottom).applyMatrix4(orbitView(0, 0, true)).applyMatrix4(aligned)
+  verify(bottom.y > -0.98 && bottom.y < -0.96)
+  verify(aligned.elements[5] === centered.elements[5])
+}
 for (const [aspect, yaw, pitch] of [[412 / 363, 0, 0], [0.8, 1.1, 0.7], [1.8, 2.4, -1.5]]) {
   const camera = fixedProjection(aspect, pitch, 1).multiply(orbitView(yaw, pitch))
   const scene = new Box3()

@@ -10718,14 +10718,16 @@ THE SOFTWARE.
 	var radial = 181 + reach;
 	var vertical = 73 + reach;
 	var sphere = Math.hypot(181, 73) + reach;
-	function fixedProjection(aspect, pitch, zoom, closeUp = false) {
+	function fixedProjection(aspect, pitch, zoom, closeUp = false, alignBase = false) {
 		const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch));
 		const h = (closeUp ? Math.max(206, 244 / aspect) : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015) / zoom;
 		const w = h * aspect;
-		return new Matrix4().makeOrthographic(-w, w, h, -h, -1e3, 1e3);
+		const shift = closeUp && alignBase ? Math.max(0, h * .968 - (closeHeight + 23.5)) * Math.max(0, Math.cos(pitch)) ** 4 : 0;
+		return new Matrix4().makeOrthographic(-w, w, h + shift, -h + shift, -1e3, 1e3);
 	}
 	var sideView = new Matrix4().set(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1);
 	var center = new Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z);
+	var closeHeight = 170;
 	var closeCenter = new Matrix4().makeTranslation(0, 35, -170);
 	function orbitView(yaw, pitch, closeUp = false) {
 		return new Matrix4().makeRotationX(pitch).multiply(sideView).multiply(new Matrix4().makeRotationZ(-yaw)).multiply(closeUp ? closeCenter : center);
@@ -10789,7 +10791,7 @@ THE SOFTWARE.
 		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
 		return program;
 	}
-	async function createViewer(canvas) {
+	async function createViewer(canvas, alignBase = false) {
 		const { parts, data } = arm_default;
 		const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
 		const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
@@ -10842,7 +10844,7 @@ THE SOFTWARE.
 			}
 			const view = orbitView(yaw, pitch, closeUp);
 			const matrices = transforms(pose).map((m) => m.premultiply(view));
-			const ortho = fixedProjection(rect.width / rect.height, pitch, zoom, closeUp);
+			const ortho = fixedProjection(rect.width / rect.height, pitch, zoom, closeUp, alignBase);
 			gl.uniformMatrix4fv(projection, false, ortho.elements);
 			gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 			for (const mesh of meshes) {
@@ -10942,7 +10944,7 @@ THE SOFTWARE.
 			}
 			onMounted(async () => {
 				try {
-					const instance = await createViewer(canvas.value);
+					const instance = await createViewer(canvas.value, !canvas.value.closest(".board-two"));
 					if (!stage.value) return instance.dispose();
 					viewer = instance;
 					observer = new ResizeObserver(draw);
@@ -11615,7 +11617,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.9.4",
+			version: "0.9.5",
 			"private": true,
 			type: "module",
 			scripts: {
