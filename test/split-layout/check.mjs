@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib'
 import { Box3 } from 'three/src/math/Box3.js'
 import model from './assets/arm.js'
 import { transforms } from './src/RobotPreview/Viewer.js'
-import { sample, blend } from './src/Live/Feedback.js'
+import { sample, blend, timing } from './src/Live/Feedback.js'
 import { fixedProjection, wristRadius, fitCloseUp } from './src/RobotPreview/Orbit.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
 
@@ -44,6 +44,12 @@ for (const patch of [{ connected: false }, { simulation: true }, { status_age_ms
 }
 assert.deepEqual(blend([10, 20, 0], [20, 0, null], 80), [15, 10, null])
 assert.deepEqual(blend([10, 20, null], [20, 0, 75], 500), [20, 0, 75])
+const first = { sample_seq: 1, sample_ms: 20, log_session_id: 'a' }
+const second = { ...first, sample_ms: 120, sample_seq: 2, active: true }
+verify(timing(first, first) === null && timing(second, first) === null)
+verify(timing(second, { ...first, log_session_id: 'b' }).duration === 0)
+verify(blend([0], [2], 50, timing(first, second).duration)[0] === 1)
+verify(timing(first, { ...second, sample_ms: 1020 }).duration === 0)
 const difference = (a, b) => Math.max(...a.elements.map((v, i) => Math.abs(v - b.elements[i])))
 const reference = orbitView(0.4, 0.2)
 verify(difference(reference, orbitView(0.4 + 2 * Math.PI, 0.2)) < 1e-9)

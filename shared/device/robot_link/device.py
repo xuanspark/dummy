@@ -228,6 +228,9 @@ class SerialRobot:
             self.current.update(parse_diagnostics(status["lines"]))
             self.current.pop("last_error", None)
             self.last_update = time.monotonic()
+            # 与完整快照原子发布；同一系统时钟刻度内的独立回读也有不同序号。
+            self.current.update(sample_seq=self.current.get("sample_seq", 0) + 1,
+                                sample_ms=round(time.perf_counter() * 1000))
         return self.snapshot()
 
     def _poll(self):

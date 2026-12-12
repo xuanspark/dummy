@@ -11,12 +11,12 @@ from robot_core.simulator import SimulatedRobot
 class LocalRuntime:
     mode = "local_simulation"
 
-    def __init__(self, store, mode="local_simulation"):
+    def __init__(self, store, mode="local_simulation", *, notify=None):
         self.store = store
         self.mode = mode
         if mode == "serial":
-            from robot_link import SerialRobot
-            self.device = SerialRobot(store.path.parent / "serial")
+            from .feedback import FeedbackRobot
+            self.device = FeedbackRobot(store.path.parent / "serial", notify=notify)
         else:
             self.device = SimulatedRobot()
         self.lock = threading.RLock()

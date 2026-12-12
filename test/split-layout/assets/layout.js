@@ -8767,7 +8767,7 @@ var T3SplitPreview = (function(exports) {
 	};
 	var _hoisted_5$7 = ["disabled"];
 	var _hoisted_6$7 = { class: "command-field offset-field" };
-	var _hoisted_7$6 = ["disabled"];
+	var _hoisted_7$7 = ["disabled"];
 	var _hoisted_8$6 = ["value"];
 	var _hoisted_9$6 = ["disabled"];
 	var _hoisted_10$6 = ["disabled"];
@@ -8823,7 +8823,7 @@ var T3SplitPreview = (function(exports) {
 					class: "segment-label tone-purple",
 					disabled: !_ctx.bench.ready.value,
 					onClick: _cache[1] || (_cache[1] = ($event) => _ctx.send(`#OFFSET_J ${_ctx.offsetNode}`))
-				}, [..._cache[29] || (_cache[29] = [createBaseVNode("b", null, "OFFSET", -1), createBaseVNode("span", null, "设置零点偏移", -1)])], 8, _hoisted_7$6), withDirectives(createBaseVNode("select", {
+				}, [..._cache[29] || (_cache[29] = [createBaseVNode("b", null, "OFFSET", -1), createBaseVNode("span", null, "设置零点偏移", -1)])], 8, _hoisted_7$7), withDirectives(createBaseVNode("select", {
 					"onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.offsetNode = $event),
 					"aria-label": "偏移节点"
 				}, [_cache[30] || (_cache[30] = createBaseVNode("option", { value: "all" }, "ALL", -1)), (openBlock(), createElementBlock(Fragment, null, renderList(7, (n) => {
@@ -9230,7 +9230,7 @@ var T3SplitPreview = (function(exports) {
 		class: "hand-control-line",
 		"aria-label": "手爪控制"
 	};
-	var _hoisted_7$5 = ["disabled"];
+	var _hoisted_7$6 = ["disabled"];
 	var _hoisted_8$5 = ["disabled"];
 	var _hoisted_9$5 = ["disabled"];
 	var _hoisted_10$5 = { class: "unit-input" };
@@ -9294,7 +9294,7 @@ var T3SplitPreview = (function(exports) {
 					disabled: !_ctx.bench.ready.value,
 					title: "张开手爪并建立本次连接的开度参考",
 					onClick: _cache[2] || (_cache[2] = ($event) => _ctx.bench.command("!HD_O"))
-				}, [..._cache[12] || (_cache[12] = [createBaseVNode("b", null, "HD O", -1), createBaseVNode("span", null, "张开手爪", -1)])], 8, _hoisted_7$5),
+				}, [..._cache[12] || (_cache[12] = [createBaseVNode("b", null, "HD O", -1), createBaseVNode("span", null, "张开手爪", -1)])], 8, _hoisted_7$6),
 				createBaseVNode("button", {
 					class: "quick tone-blue",
 					disabled: !_ctx.bench.ready.value,
@@ -9634,7 +9634,7 @@ var T3SplitPreview = (function(exports) {
 	var _hoisted_4$6 = ["disabled"];
 	var _hoisted_5$5 = ["disabled"];
 	var _hoisted_6$5 = ["disabled"];
-	var _hoisted_7$4 = ["disabled"];
+	var _hoisted_7$5 = ["disabled"];
 	var _hoisted_8$4 = ["disabled"];
 	var _hoisted_9$4 = { class: "teach-mode" };
 	var _hoisted_10$4 = { class: "program-workspace" };
@@ -9725,7 +9725,7 @@ var T3SplitPreview = (function(exports) {
 					class: "quick tone-blue",
 					disabled: _ctx.bench.state.busy || _ctx.bench.state.status.teaching,
 					onClick: _cache[3] || (_cache[3] = (...args) => _ctx.create && _ctx.create(...args))
-				}, [..._cache[26] || (_cache[26] = [createBaseVNode("b", null, "NEW", -1), createBaseVNode("span", null, "新建程序", -1)])], 8, _hoisted_7$4),
+				}, [..._cache[26] || (_cache[26] = [createBaseVNode("b", null, "NEW", -1), createBaseVNode("span", null, "新建程序", -1)])], 8, _hoisted_7$5),
 				createBaseVNode("button", {
 					class: "quick tone-gray",
 					disabled: !_ctx.bench.ready.value,
@@ -10004,7 +10004,7 @@ var T3SplitPreview = (function(exports) {
 		class: "node-indicators",
 		"aria-label": "节点在线状态"
 	};
-	var _hoisted_7$3 = ["title"];
+	var _hoisted_7$4 = ["title"];
 	var _hoisted_8$3 = {
 		key: 1,
 		class: "diagnostic-alarm",
@@ -10049,7 +10049,7 @@ var T3SplitPreview = (function(exports) {
 					_cache[2] || (_cache[2] = createBaseVNode("i", null, null, -1)),
 					createTextVNode("J" + toDisplayString(node.id), 1),
 					createBaseVNode("small", null, toDisplayString(node.label), 1)
-				], 10, _hoisted_7$3);
+				], 10, _hoisted_7$4);
 			}), 128))])]),
 			_ctx.fault && _ctx.fault.key !== "stale" ? (openBlock(), createElementBlock("div", _hoisted_8$3, [
 				createVNode(_component_Icon, { name: "close" }),
@@ -11446,7 +11446,7 @@ var T3SplitPreview = (function(exports) {
 	var _hoisted_4$3 = ["aria-pressed"];
 	var _hoisted_5$3 = ["aria-pressed"];
 	var _hoisted_6$3 = ["aria-pressed"];
-	var _hoisted_7$2 = { class: "robot-preview-status" };
+	var _hoisted_7$3 = { class: "robot-preview-status" };
 	var _hoisted_8$2 = { class: "robot-preview-stage" };
 	var _hoisted_9$2 = {
 		ref: "stage",
@@ -11477,7 +11477,7 @@ var T3SplitPreview = (function(exports) {
 				"aria-pressed": _ctx.locked,
 				onClick: _cache[2] || (_cache[2] = (...args) => _ctx.toggleLock && _ctx.toggleLock(...args))
 			}, toDisplayString(_ctx.locked ? "视角已锁定" : "锁定当前视角"), 9, _hoisted_6$3)
-		]), createBaseVNode("span", _hoisted_7$2, toDisplayString(_ctx.statusText), 1)]), createBaseVNode("div", _hoisted_8$2, [createBaseVNode("div", _hoisted_9$2, [createBaseVNode("canvas", {
+		]), createBaseVNode("span", _hoisted_7$3, toDisplayString(_ctx.statusText), 1)]), createBaseVNode("div", _hoisted_8$2, [createBaseVNode("div", _hoisted_9$2, [createBaseVNode("canvas", {
 			ref: "canvas",
 			"aria-label": "机械臂装配体",
 			class: normalizeClass({ locked: _ctx.locked }),
@@ -11601,7 +11601,7 @@ var T3SplitPreview = (function(exports) {
 		class: "hand-control-line",
 		"aria-label": "手爪控制"
 	};
-	var _hoisted_7$1 = ["disabled"];
+	var _hoisted_7$2 = ["disabled"];
 	var _hoisted_8$1 = ["disabled"];
 	var _hoisted_9$1 = {
 		class: "joints-panel",
@@ -11659,7 +11659,7 @@ var T3SplitPreview = (function(exports) {
 				disabled: !_ctx.bench.ready.value,
 				title: "张开手爪并建立本次连接的开度参考",
 				onClick: _cache[2] || (_cache[2] = ($event) => _ctx.bench.command("!HD_O"))
-			}, [..._cache[9] || (_cache[9] = [createBaseVNode("b", null, "HD O", -1), createBaseVNode("span", null, "张开手爪", -1)])], 8, _hoisted_7$1), createBaseVNode("button", {
+			}, [..._cache[9] || (_cache[9] = [createBaseVNode("b", null, "HD O", -1), createBaseVNode("span", null, "张开手爪", -1)])], 8, _hoisted_7$2), createBaseVNode("button", {
 				class: "quick tone-blue",
 				disabled: !_ctx.bench.ready.value,
 				onClick: _cache[3] || (_cache[3] = ($event) => _ctx.bench.command("!HD_C"))
@@ -11750,7 +11750,7 @@ var T3SplitPreview = (function(exports) {
 	var _hoisted_4$1 = { class: "preview-label" };
 	var _hoisted_5$1 = { class: "app-header" };
 	var _hoisted_6$1 = ["href"];
-	var _hoisted_7 = { class: "brand-mark" };
+	var _hoisted_7$1 = { class: "brand-mark" };
 	var _hoisted_8 = {
 		class: "connection-bar",
 		"aria-label": "连接与快捷控制"
@@ -11825,7 +11825,7 @@ var T3SplitPreview = (function(exports) {
 				href: "#test-board",
 				onClick: _cache[0] || (_cache[0] = withModifiers(() => {}, ["prevent"]))
 			}, [
-				createBaseVNode("span", _hoisted_7, [createVNode(_component_Icon, { name: "motion" })]),
+				createBaseVNode("span", _hoisted_7$1, [createVNode(_component_Icon, { name: "motion" })]),
 				_cache[20] || (_cache[20] = createBaseVNode("b", null, "T3", -1)),
 				_cache[21] || (_cache[21] = createBaseVNode("span", null, "机械臂控制台", -1))
 			])]),
@@ -12005,8 +12005,20 @@ var T3SplitPreview = (function(exports) {
 			remaining: valid ? Math.min(remaining, ttl(7)) : remaining
 		};
 	}
-	function blend(from, to, elapsed) {
-		const part = Math.min(1, Math.max(0, elapsed / 160));
+	function timing(previous, current) {
+		if (!previous || current.log_session_id !== previous.log_session_id) return { duration: 0 };
+		if (!Number.isFinite(current.sample_ms) || !Number.isFinite(previous.sample_ms) || !Number.isInteger(current.sample_seq) || !Number.isInteger(previous.sample_seq)) return { duration: 160 };
+		if (current.sample_seq <= previous.sample_seq) return null;
+		const delta = current.sample_ms - previous.sample_ms;
+		if (delta <= 0 || delta > 750) return { duration: 0 };
+		const moving = current.active || current.teaching || current.operation?.state === "waiting";
+		return {
+			interval: delta,
+			duration: Math.min(moving ? 140 : 200, delta)
+		};
+	}
+	function blend(from, to, elapsed, duration = 160) {
+		const part = duration > 0 ? Math.min(1, Math.max(0, elapsed / duration)) : 1;
 		return to.map((value, i) => value == null || from[i] == null || part === 1 ? value : from[i] + (value - from[i]) * part);
 	}
 	// src/Live/Live.js?vue&type=script&src=true&lang.js
@@ -12021,6 +12033,7 @@ var T3SplitPreview = (function(exports) {
 			const displayed = /* @__PURE__ */ ref(null);
 			const fresh = /* @__PURE__ */ ref(false);
 			const device = /* @__PURE__ */ ref({});
+			const interval = /* @__PURE__ */ ref(null);
 			const back = new URLSearchParams(location.search).get("board") === "2" ? "../board2/index.html" : "../index.html";
 			const bench = computed(() => ({ state: { status: {
 				simulation: false,
@@ -12030,25 +12043,28 @@ var T3SplitPreview = (function(exports) {
 			} } }));
 			let frame, stop;
 			function receive(robot) {
+				const tick = robot && timing(device.value, robot);
+				if (robot?.connected && !tick) return null;
 				const next = sample(robot);
 				if (!next) {
 					cancelAnimationFrame(frame);
 					fresh.value = false;
+					interval.value = null;
 					displayed.value = actual.value;
 					return 0;
 				}
-				const changedSession = robot.log_session_id !== device.value.log_session_id;
+				interval.value = fresh.value ? tick.interval : null;
 				device.value = robot;
-				if (!fresh.value || changedSession || next.pose.some((v, i) => v !== actual.value[i])) {
+				if (!fresh.value || !tick.duration || next.pose.some((v, i) => v !== actual.value[i])) {
 					cancelAnimationFrame(frame);
 					const from = displayed.value;
 					actual.value = next.pose;
-					if (!fresh.value || changedSession || document.hidden) displayed.value = next.pose;
+					if (!fresh.value || !tick.duration || document.hidden || robot.fault !== "none" || ["EMERGENCY_STOP", "PAUSED"].includes(robot.state)) displayed.value = next.pose;
 					else {
 						const start = performance.now();
 						function draw(now) {
-							displayed.value = blend(from, next.pose, now - start);
-							if (now - start < 160) frame = requestAnimationFrame(draw);
+							displayed.value = blend(from, next.pose, now - start, tick.duration);
+							if (now - start < tick.duration) frame = requestAnimationFrame(draw);
 						}
 						draw(start);
 					}
@@ -12068,7 +12084,8 @@ var T3SplitPreview = (function(exports) {
 				bench,
 				back,
 				device,
-				fresh
+				fresh,
+				interval
 			};
 		}
 	};
@@ -12080,11 +12097,12 @@ var T3SplitPreview = (function(exports) {
 		class: "waiting"
 	};
 	var _hoisted_4 = { key: 0 };
-	var _hoisted_5 = {
+	var _hoisted_5 = { key: 0 };
+	var _hoisted_6 = {
 		key: 1,
 		class: "stale"
 	};
-	var _hoisted_6 = { key: 0 };
+	var _hoisted_7 = { key: 1 };
 	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 		const _component_RobotPreview = resolveComponent("RobotPreview");
 		return openBlock(), createElementBlock("main", _hoisted_1, [
@@ -12098,22 +12116,23 @@ var T3SplitPreview = (function(exports) {
 				bench: _ctx.bench
 			}, null, 8, ["bench"])) : (openBlock(), createElementBlock("div", _hoisted_3, "等待六轴有效反馈，请确认普通版已连接机械臂")),
 			createBaseVNode("aside", null, [
+				_ctx.fresh && _ctx.interval ? (openBlock(), createElementBlock("small", _hoisted_4, "采样间隔 " + toDisplayString(_ctx.interval) + " ms · " + toDisplayString((1e3 / _ctx.interval).toFixed(1)) + " Hz", 1)) : createCommentVNode("v-if", true),
 				createBaseVNode("strong", { class: normalizeClass({ stale: !_ctx.fresh }) }, toDisplayString(_ctx.fresh ? _ctx.device.port + " · 实机反馈" : _ctx.actual ? "反馈中断 · 已冻结" : "等待设备"), 3),
 				createBaseVNode("small", null, toDisplayString(_ctx.fresh ? (_ctx.device.enabled ? "已使能" : "已失能") + " · " + _ctx.device.state : "当前没有有效读数"), 1),
 				(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.actual, (value, i) => {
 					return openBlock(), createElementBlock("div", {
 						key: i,
 						class: "reading"
-					}, [createBaseVNode("b", null, "J" + toDisplayString(i + 1), 1), value != null ? (openBlock(), createElementBlock("span", _hoisted_4, toDisplayString(value.toFixed(2)) + toDisplayString(i === 6 ? "%" : "°"), 1)) : (openBlock(), createElementBlock("span", _hoisted_5, toDisplayString(_ctx.device.hand_online ? "开度未知" : "离线"), 1))]);
+					}, [createBaseVNode("b", null, "J" + toDisplayString(i + 1), 1), value != null ? (openBlock(), createElementBlock("span", _hoisted_5, toDisplayString(value.toFixed(2)) + toDisplayString(i === 6 ? "%" : "°"), 1)) : (openBlock(), createElementBlock("span", _hoisted_6, toDisplayString(_ctx.device.hand_online ? "开度未知" : "离线"), 1))]);
 				}), 128)),
-				_ctx.actual && !_ctx.fresh ? (openBlock(), createElementBlock("small", _hoisted_6, "显示最后一次有效读数")) : createCommentVNode("v-if", true)
+				_ctx.actual && !_ctx.fresh ? (openBlock(), createElementBlock("small", _hoisted_7, "显示最后一次有效读数")) : createCommentVNode("v-if", true)
 			])
 		]);
 	}
-	var Live_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Live_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-f44bc58f"]]);
+	var Live_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Live_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-ea5a4298"]]);
 	var package_default = {
 		name: "t3-split-layout-preview",
-		version: "0.7.0",
+		version: "0.8.0",
 		"private": true,
 		type: "module",
 		scripts: {

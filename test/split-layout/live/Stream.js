@@ -26,9 +26,10 @@ function subscribe(receive) {
       try { packet = JSON.parse(event.data) } catch { return }
       if (packet?.type !== 'status') return
       clearTimeout(watchdog)
-      clearTimeout(expiry)
       watchdog = setTimeout(reconnect, 3000)
       const ttl = receive(packet.robot)
+      if (ttl === null) return
+      clearTimeout(expiry)
       if (ttl > 0) expiry = setTimeout(() => receive(null), ttl)
     }
   }

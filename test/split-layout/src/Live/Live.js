@@ -1,6 +1,6 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import RobotPreview from '../RobotPreview/RobotPreview.vue'
-import { blend, sample } from './Feedback.js'
+import { blend, sample, timing } from './Feedback.js'
 
 export default {
   components: { RobotPreview },
@@ -10,6 +10,7 @@ export default {
     const displayed = ref(null)
     const fresh = ref(false)
     const device = ref({})
+    const interval = ref(null)
     const back = new URLSearchParams(location.search).get('board') === '2'
       ? '../board2/index.html' : '../index.html'
     const bench = computed(() => ({ state: { status: {
@@ -20,26 +21,30 @@ export default {
     } } }))
     let frame, stop
     function receive(robot) {
+      const tick = robot && timing(device.value, robot)
+      if (robot?.connected && !tick) return null
       const next = sample(robot)
       if (!next) {
         cancelAnimationFrame(frame)
         fresh.value = false
+        interval.value = null
         displayed.value = actual.value
         return 0
       }
-      const changedSession = robot.log_session_id !== device.value.log_session_id
+      interval.value = fresh.value ? tick.interval : null
       device.value = robot
-      if (!fresh.value || changedSession || next.pose.some((v, i) => v !== actual.value[i])) {
+      if (!fresh.value || !tick.duration || next.pose.some((v, i) => v !== actual.value[i])) {
         cancelAnimationFrame(frame)
         const from = displayed.value
         actual.value = next.pose
-        if (!fresh.value || changedSession || document.hidden) {
+        if (!fresh.value || !tick.duration || document.hidden || robot.fault !== 'none' ||
+            ['EMERGENCY_STOP', 'PAUSED'].includes(robot.state)) {
           displayed.value = next.pose
         } else {
           const start = performance.now()
           function draw(now) {
-            displayed.value = blend(from, next.pose, now - start)
-            if (now - start < 160) frame = requestAnimationFrame(draw)
+            displayed.value = blend(from, next.pose, now - start, tick.duration)
+            if (now - start < tick.duration) frame = requestAnimationFrame(draw)
           }
           draw(start)
         }
@@ -52,6 +57,6 @@ export default {
       stop?.()
       cancelAnimationFrame(frame)
     })
-    return { actual, bench, back, device, fresh }
+    return { actual, bench, back, device, fresh, interval }
   },
 }

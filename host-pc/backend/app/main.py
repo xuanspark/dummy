@@ -26,7 +26,14 @@ def create_app(settings=None):
         store = Store(settings.database_path)
         if settings.runtime not in ("local_simulation", "serial"):
             raise ValueError("普通版仅支持 serial 实机模式或显式 local_simulation 模式")
-        runtime = LocalRuntime(store, settings.runtime)
+        loop = asyncio.get_running_loop()
+        listeners = application.state.listeners = set()
+
+        def publish():
+            for event in listeners:
+                event.set()
+
+        runtime = LocalRuntime(store, settings.runtime, notify=lambda: loop.call_soon_threadsafe(publish))
         store.recover()
         application.state.store = store
         application.state.runtime = runtime
@@ -35,7 +42,7 @@ def create_app(settings=None):
         finally:
             await asyncio.to_thread(runtime.close)
 
-    application = FastAPI(title="机械臂普通版工作台", version="1.7.0", lifespan=lifespan)
+    application = FastAPI(title="机械臂普通版工作台", version="1.8.0", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
     application.include_router(motion_router)
@@ -59,7 +66,7 @@ def create_app(settings=None):
 
     @application.get("/api/health")
     def health(request: Request):
-        return {"ok": True, "version": "1.7.0", "runtime": request.app.state.runtime.mode}
+        return {"ok": True, "version": application.version, "runtime": request.app.state.runtime.mode}
 
     @application.get("/api/status")
     def status(request: Request):
@@ -69,8 +76,12 @@ def create_app(settings=None):
     async def status_stream(socket: WebSocket):
         await socket.accept()
         logs = DeviceLogStream()
+        changed = asyncio.Event()
+        listeners = socket.app.state.listeners
+        listeners.add(changed)
         try:
             while True:
+                changed.clear()
                 status = socket.app.state.runtime.status()
                 task_id = status.get("active_task_id")
                 task = await asyncio.to_thread(socket.app.state.store.get_task, task_id) if task_id else None
@@ -79,10 +90,15 @@ def create_app(settings=None):
                 if batch is not None:
                     packet["logs"] = batch
                 await socket.send_json(packet)
-                await asyncio.sleep(0.2)
+                # 合并慢客户端积压通知；静止时保留任务、日志和断线心跳。
+                try:
+                    await asyncio.wait_for(changed.wait(), timeout=0.2)
+                except asyncio.TimeoutError:
+                    pass
         except WebSocketDisconnect:
             pass
         finally:
+            listeners.discard(changed)
             logs.close()
 
     frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"

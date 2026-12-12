@@ -9,6 +9,7 @@
     <RobotPreview v-if="actual" :bench="bench" />
     <div v-else class="waiting">等待六轴有效反馈，请确认普通版已连接机械臂</div>
     <aside>
+      <small v-if="fresh && interval">采样间隔 {{ interval }} ms · {{ (1000 / interval).toFixed(1) }} Hz</small>
       <strong :class="{ stale: !fresh }">{{ fresh ? device.port + ' · 实机反馈' : actual ? '反馈中断 · 已冻结' : '等待设备' }}</strong>
       <small>{{ fresh ? (device.enabled ? '已使能' : '已失能') + ' · ' + device.state : '当前没有有效读数' }}</small>
       <div v-for="(value, i) in actual" :key="i" class="reading">
