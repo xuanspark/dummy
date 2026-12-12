@@ -88,12 +88,12 @@
                 <td v-for="n in 6" :key="n">
                   <input v-model.number="point.joints_deg[n - 1]" type="number" :min="jointLimits[n - 1][0]"
                          :max="jointLimits[n - 1][1]" step="0.1" :aria-label="'第' + (index + 1) + '点 J' + n"
-                         :disabled="readOnly" @input="dirty = true" />
+                         :disabled="readOnly" @input="dirty = true; selectRow(index)" />
                 </td>
                 <td>
                   <input :value="handValue(point)" type="number" min="0" max="100" step="0.1" placeholder="—"
                          :aria-label="'第' + (index + 1) + '点手爪开度'" :disabled="readOnly"
-                         @input="changeHand(point, $event.target.value)" />
+                         @input="changeHand(point, $event.target.value); selectRow(index)" />
                 </td>
                 <td>
                   <input :value="point.dwell_ms / 1000" type="number" min="0" max="3600" step="0.1"

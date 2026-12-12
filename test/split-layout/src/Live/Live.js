@@ -5,6 +5,7 @@ import { receivePose } from '../TeachPanel/TeachPreview.js'
 export function useFeedback() {
   const snapshot = shallowRef({ pose: null, remaining: 0 })
   const actual = computed(() => snapshot.value.pose)
+  const live = computed(() => snapshot.value.live === true)
   const interval = computed(() => snapshot.value.interval)
   const rows = ref([])
   const log = createTerminalLog({ getRows: () => rows.value, setRows: value => { rows.value = value } })
@@ -27,5 +28,5 @@ export function useFeedback() {
     return next.remaining
   }
   onScopeDispose(window.subscribe(receive))
-  return { actual, status, interval, rows, log }
+  return { live, actual, status, interval, rows, log }
 }

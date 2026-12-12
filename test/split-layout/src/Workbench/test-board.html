@@ -42,7 +42,7 @@
 
     <main class="test-board-content" aria-label="基础控制和运动控制测试板">
       <section class="test-board-pane test-board-preview-pane" aria-label="三维预览">
-        <RobotPreview :status="measured" />
+        <RobotPreview :status="previewState" />
       </section>
 
       <div v-show="!teachingPage" class="test-board-control-stack" :inert="live">
@@ -54,7 +54,7 @@
         </section>
       </div>
       <TeachPanel v-if="dual" v-show="teachingPage" :bench="offline" :visible="teachingPage && !live"
-                  :inert="live" />
+                  :preview="preview" :inert="live" />
     <section class="terminal-panel test-board-terminal" aria-label="设备终端">
       <div class="terminal-heading">
         <span><Icon name="terminal" />设备命令行<small>操作收发 · 自动轮询隐藏</small></span>

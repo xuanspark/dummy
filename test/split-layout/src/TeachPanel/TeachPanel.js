@@ -12,7 +12,10 @@ const Teach = {
     const view = TeachView.setup(props)
     function selectRow(index) {
       view.selected.value = index
+      if (props.bench.visible && view.mode.value === 'edit') props.bench.preview(view.program.points, index)
     }
+    watch([view.mode, () => view.program.points, () => view.program.points.length],
+      () => props.bench.preview(null))
     const originDialog = ref(null)
     const supportDialog = ref(null)
     const editing = ref(false)
@@ -88,7 +91,7 @@ const Teach = {
 
 export default {
   components: { Teach },
-  props: { bench: { type: Object, required: true }, visible: Boolean },
+  props: { bench: { type: Object, required: true }, visible: Boolean, preview: { type: Function, required: true } },
   setup(props) {
     const { bench } = props
     const draftDialog = ref(null)
@@ -113,6 +116,7 @@ export default {
       status.value.active || !status.value.connected)
     const editor = {
       ...bench,
+      preview: props.preview,
       openDialog,
       get visible() { return props.visible },
       ready: computed(() => bench.ready.value && !blocked.value),

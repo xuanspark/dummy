@@ -21,7 +21,7 @@ export default defineComponent({
     // 数字与网格取同一个状态快照，不用默认姿态填补缺失帧。
     const pose = computed(() => {
       const snapshot = props.status
-      if (snapshot.simulation !== false) return null
+      if (typeof snapshot.simulation !== 'boolean') return null
       const angles = snapshot?.joints_deg
       if (!Array.isArray(angles) || angles.length !== 6 || !angles.every(Number.isFinite)) return null
       return [...angles, snapshot.hand_percent ?? null]
@@ -40,8 +40,15 @@ export default defineComponent({
         outside,
       }
     }))
-    const statusText = computed(() => !pose.value ? '等待实机反馈'
-      : props.status.stale ? '反馈中断 · 保持最后姿态' : '实机反馈')
+    const statusText = computed(() => {
+      const s = props.status
+      if (s.simulation === false) return !pose.value ? '等待实机反馈'
+        : s.stale ? '反馈中断 · 保持最后姿态' : '实机反馈'
+      if (s.previewLabel) return s.previewLabel
+      if (s.state === 'PAUSED') return '模拟暂停'
+      if (s.teaching) return '模拟拖动示教'
+      return s.active ? '模拟执行' : '离线模拟'
+    })
     let viewer, observer, frame, pointer
     let yaw = defaultYaw
     let pitch = defaultPitch

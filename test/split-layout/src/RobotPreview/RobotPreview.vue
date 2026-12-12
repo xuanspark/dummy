@@ -17,7 +17,7 @@
     </header>
     <div class="robot-preview-stage">
       <div ref="stage" class="model-stage">
-        <span v-if="!pose && !error">尚未收到实机姿态</span>
+        <span v-if="!pose && !error">{{ status.simulation === false ? '尚未收到实机姿态' : '正在加载预览' }}</span>
         <canvas ref="canvas" aria-label="机械臂装配体" :class="{ locked }"
                 :style="{ visibility: pose ? 'visible' : 'hidden' }"
                 :title="locked ? '点击视角已锁定可解锁，双击复位' : '拖动旋转，滚轮缩放，双击复位并锁定'"
