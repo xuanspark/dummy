@@ -47,7 +47,7 @@
             <span>{{ bounds[0] }}°</span>
             <input type="range" :value="bench.state.status.joints_deg?.[axis]" :disabled="!canSlide"
                    :min="bounds[0]" :max="bounds[1]" step="0.1" :aria-label="'J' + (axis + 1) + ' 目标滑条'"
-                   @input="slide(axis, $event)" @change="slide(axis, $event)" />
+                   @input="slide(axis, $event)" />
             <span>{{ bounds[1] }}°</span>
           </div>
         </div>

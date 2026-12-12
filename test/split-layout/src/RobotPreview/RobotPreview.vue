@@ -28,9 +28,12 @@
                   class="robot-highlight" />
           </g>
         </g>
-        <path :transform="toolTransform" d="M6 0 H10 M10 -7 V7 M10 -7 H17 L19 -5 M10 7 H17 L19 5" class="robot-gripper" />
+        <path :transform="toolTransform" :d="gripperPath" class="robot-gripper" />
         <g class="robot-joints">
           <circle v-for="joint in jointLabels" :key="joint.name" :cx="joint.x" :cy="joint.y" r="7" class="robot-joint" />
+          <path v-for="joint in jointLabels" :key="joint.name + '-rotation'"
+                :transform="`translate(${joint.x} ${joint.y}) rotate(${joint.angle})`"
+                d="M0 -6 V-8" stroke="#154568" stroke-width="1.6" stroke-linecap="round" />
           <text v-for="joint in jointLabels" :key="`${joint.name}-label`" :x="joint.x" :y="joint.y" class="robot-label">{{ joint.name }}</text>
         </g>
       </svg>

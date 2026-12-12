@@ -10,12 +10,13 @@ function projectArm(joints) {
   const yaw = (joints[0] * Math.PI) / 180
   const shoulder = ((90 - joints[1]) * Math.PI) / 180
   const elbow = shoulder - (joints[2] * Math.PI) / 180
-  const wrist = ((joints[3] + joints[4]) * Math.PI) / 180
+  const roll = joints[3] * Math.PI / 180
+  const bend = joints[4] * Math.PI / 180
   const depth = Math.cos(yaw)
   const side = Math.sin(yaw)
   const points = [{ x: 150, y: 145 }]
-  const lengths = [22, 64, 44, 19, 17]
-  const angles = [Math.PI / 2, shoulder, elbow, elbow, elbow + wrist]
+  const lengths = [22, 64, 44, 19]
+  const angles = [Math.PI / 2, shoulder, elbow, elbow]
 
   lengths.forEach((length, index) => {
     const previous = points[index]
@@ -26,6 +27,15 @@ function projectArm(joints) {
     })
   })
 
+  // J4 旋转腕部弯折平面，J5 在该平面内弯折。
+  const radial = Math.cos(elbow) * Math.cos(bend) - Math.sin(elbow) * Math.sin(bend) * Math.cos(roll)
+  const vertical = Math.sin(elbow) * Math.cos(bend) + Math.cos(elbow) * Math.sin(bend) * Math.cos(roll)
+  const lateral = Math.sin(bend) * Math.sin(roll)
+  const wrist = points.at(-1)
+  points.push({
+    x: wrist.x + 17 * (radial * depth - lateral * side),
+    y: wrist.y + 17 * ((radial * side + lateral * depth) * 0.32 - vertical),
+  })
   return points
 }
 
@@ -62,14 +72,28 @@ export default defineComponent({
       end: points.value[index + 1],
       index,
     })))
-    const jointLabels = computed(() => points.value.map((point, index) => ({ ...point, name: `J${index + 1}` })))
+    const jointLabels = computed(() => points.value.map((point, index) => ({
+      ...point, name: `J${index + 1}`, angle: joints.value[index],
+    })))
     const viewBox = computed(() => frameArm(points.value))
     const toolTransform = computed(() => {
       const tip = points.value.at(-1)
       const angle = toolAngle(points.value) * 180 / Math.PI
       return `translate(${tip.x} ${tip.y}) rotate(${angle})`
     })
+    const gripperPath = computed(() => {
+      const roll = (joints.value[3] + joints.value[5]) * Math.PI / 180
+      const dx = 2 * Math.sin(roll)
+      const dy = 7 * Math.cos(roll)
+      return [
+        'M6 0 H10',
+        `M${10 - dx} ${-dy} L${10 + dx} ${dy}`,
+        ...[-1, 1].map(sign =>
+          `M${10 + sign * dx} ${sign * dy} h7 l2 ${-sign * dy * 2 / 7}`
+        ),
+      ].join(' ')
+    })
     const statusText = computed(() => props.bench.state.status?.simulation ? '离线模拟' : '设备反馈')
-    return { viewBox, toolTransform, segments, jointLabels, joints, statusText }
+    return { viewBox, toolTransform, gripperPath, segments, jointLabels, joints, statusText }
   },
 })

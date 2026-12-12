@@ -13,7 +13,7 @@ export default {
 
     function slide(axis, event) {
       if (canSlide.value) {
-        slideJoint(axis, event.target.valueAsNumber, view.target.speed, event.type === 'change')
+        slideJoint(axis, event.target.valueAsNumber, view.target.speed)
       }
       bench.refresh()
     }

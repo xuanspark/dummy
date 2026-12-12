@@ -73,14 +73,14 @@ function validatePoint(point) {
 }
 
 // 只调整模拟姿态，连续拖动不创建排队任务。
-export function slideJoint(axis, angle, speed, finished) {
+export function slideJoint(axis, angle, speed) {
   if (!status.simulation || status.state !== 'NORMAL' || !movementAllowed(status)) return
   if (!Number.isInteger(axis) || !jointLimits[axis]) throw new Error('关节编号无效')
   const joints = [...status.joints_deg]
   joints[axis] = angle
   validatePoint({ joints_deg: joints, speed })
   status.joints_deg = joints
-  if (finished) log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°，速度 ${speed}`)
+  log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°，速度 ${speed}`)
 }
 
 function startTask(points, loops = 1) {
