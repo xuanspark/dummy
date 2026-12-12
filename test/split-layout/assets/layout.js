@@ -11619,7 +11619,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.9.9",
+			version: "0.9.10",
 			"private": true,
 			type: "module",
 			scripts: {

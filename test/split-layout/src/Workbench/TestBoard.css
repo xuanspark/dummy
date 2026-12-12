@@ -19,7 +19,80 @@
 }
 
 body:not(.board-two) .test-board-preview {
+  --preview-height: 860px;
+  --panel-gap: 6px;
+  --bottom-space: 7px;
   width: 1821.296px;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* 双栏以预览高度为上限，较矮的窗口优先为七轴控件留出空间。 */
+body:not(.board-two) .test-board-preview .integrated-shell {
+  align-self: center;
+  height: 100%;
+  /* 顶栏、连接栏、诊断栏及其间距共约 147px。 */
+  max-height: calc(147px + var(--preview-height) + var(--bottom-space));
+}
+
+body:not(.board-two) .test-board-content {
+  max-height: calc(var(--preview-height) + var(--bottom-space));
+  grid-template-rows: minmax(0, 1fr) clamp(132px, calc(100% - 626px), 234px);
+  padding-bottom: var(--bottom-space);
+  gap: var(--panel-gap);
+}
+
+body:not(.board-two) .test-board-preview .connection-bar {
+  padding-inline: 6px;
+  grid-template-columns: minmax(166px, 1.6fr) minmax(148px, .85fr) 1fr
+    repeat(3, minmax(80px, 1fr)) minmax(90px, .85fr) minmax(126px, 1fr);
+}
+
+body:not(.board-two) .test-board-preview :is(.connection-status, .robot-status) {
+  padding-left: 12px;
+  justify-content: center;
+}
+
+body:not(.board-two) .test-board-preview .motion-layout .joint-footer {
+  justify-content: space-between;
+  padding-inline: 5px;
+}
+
+body:not(.board-two) .test-board-preview .joint-footer input {
+  width: 68px;
+  text-align: center;
+}
+
+body:not(.board-two) .test-board-preview .motion-layout .joint-name {
+  justify-content: space-between;
+  padding-right: 9px;
+  border-right: 1px solid #d4e2ee;
+}
+
+body:not(.board-two) .test-board-content :is(.joint-row, .joint-column-heading) {
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 12px;
+}
+
+body:not(.board-two) .test-board-preview .motion-layout .joint-slider span {
+  flex-basis: 48px;
+}
+
+body:not(.board-two) .test-board-preview .terminal-output {
+  line-height: 1.35;
+}
+
+body:not(.board-two) .test-board-preview .terminal-heading {
+  padding-inline: 6px;
+}
+
+@container (height < 740px) {
+  body:not(.board-two) .test-board-control-stack {
+    --control-height: clamp(36px, calc(16cqh - 74px), 44px);
+  }
+
+  body:not(.board-two) .test-board-preview .motion-layout .joint-name b {
+    height: 21px;
+  }
 }
 
 .test-board-preview .system-strip {
@@ -104,7 +177,7 @@ body:not(.board-two) .test-board-preview {
   grid-area: 1 / 1 / -1 / 2;
   width: 100%;
   align-self: start;
-  height: min(100%, 860px);
+  height: min(100%, var(--preview-height, 100%));
 }
 
 .test-board-preview-pane > .robot-preview-card {
