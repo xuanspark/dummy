@@ -11977,7 +11977,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.6.1",
+			version: "0.6.2",
 			"private": true,
 			type: "module",
 			scripts: {

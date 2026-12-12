@@ -972,12 +972,13 @@ input[type="checkbox"] { accent-color: #2b73bd;
   --test-board-scale: 0.72;
   position: relative;
   left: 50%;
+  top: 50%;
   width: 1441.667px;
   max-width: calc(100% / var(--test-board-scale));
   height: min(1061.111px, calc(100dvh / var(--test-board-scale)));
   margin: 0;
-  transform: translateX(-50%) scale(var(--test-board-scale));
-  transform-origin: top center;
+  transform: translate(-50%, -50%) scale(var(--test-board-scale));
+  transform-origin: center;
 }
 .test-board-preview .system-strip {
   background: #31465e;

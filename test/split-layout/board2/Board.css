@@ -4,8 +4,9 @@
 }
 
 .board-two .test-board-content {
+  --side-width: 30.5%;
   position: relative;
-  grid-template-columns: 36% minmax(0, 1fr) 25%;
+  grid-template-columns: var(--side-width) minmax(0, 1fr) var(--side-width);
 }
 
 .board-two .test-board-preview-pane {
@@ -24,9 +25,9 @@
   padding: 6px;
   gap: 6px 4px;
   --control-gap: 4px;
-  --button-width: calc((36cqw - 28px) / 5);
+  --button-width: calc((30.5cqw - 28px) / 5);
   --control-height: 100%;
-  --caption: clamp(13px, 1.05cqw, 15px);
+  --caption: clamp(12px, 0.92cqw, 13px);
 }
 
 .board-two .test-board-control-stack,
@@ -44,7 +45,7 @@
 
 .board-two .test-board-control-stack .query-line {
   grid-area: 1 / 1 / 2 / -1;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.24fr);
 }
 
 .board-two .test-board-control-stack button.quick {
@@ -68,24 +69,25 @@
 
 .board-two .reboot-field {
   grid-area: 3 / 1 / 4 / 5;
-  margin-right: 20px;
+  margin-right: 16px;
 }
 
 .board-two .online-field {
   grid-area: 3 / 5 / 4 / 9;
-  margin-inline: -20px 40px;
+  margin-inline: -16px 32px;
 }
 
 .board-two .mode-field {
   grid-area: 3 / 9 / 4 / -1;
-  margin-left: -40px;
+  margin-left: -32px;
 }
 
 .board-two .test-board-control-stack .mode-field button.segment-label {
-  flex-basis: 84px;
+  flex-basis: 72px;
 }
 
 .board-two .test-board-control-stack .mode-field select {
+  font-size: 12px;
   padding-right: 14px;
 }
 
@@ -121,10 +123,11 @@
 
 /* 七轴使用上下两行：轴号和读数在上，整行行程在下。 */
 .board-two .motion-layout > .joints-panel {
+  --caption: 15px;
   position: absolute;
   inset: 0 0 7px auto;
   grid-area: auto;
-  width: 25%;
+  width: var(--side-width);
   padding: 8px 10px;
 }
 
