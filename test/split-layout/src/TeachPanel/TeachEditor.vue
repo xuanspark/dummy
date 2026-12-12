@@ -61,7 +61,14 @@
             <input v-model="includeHand" type="checkbox" :disabled="bench.state.busy" aria-label="同时采集手爪开度" />
             同时采集手爪开度
           </label>
-          <span>{{ mode === 'drag' ? includeHand ? '默认记录六轴与手爪开度；回放时开度未变不动作' : '仅记录六轴，未采手爪的点回放不发手爪动作' : '手爪留空不动作；填写0表示闭合目标；开度未变不重复动作' }}</span>
+          <template v-if="mode === 'edit'">
+            <button class="button point-order" :disabled="readOnly || selected <= 0 || !currentPoint"
+                    @click="edit('move', selected, selected - 1)">↑ 上移</button>
+            <button class="button point-order" :disabled="readOnly || selected >= program.points.length - 1 || !currentPoint"
+                    @click="edit('move', selected, selected + 1)">↓ 下移</button>
+            <span>J7 灰字为保持，输入 0 为闭合</span>
+          </template>
+          <span v-else>{{ includeHand ? '默认记录六轴与手爪开度；回放时开度未变不动作' : '仅记录六轴，未采手爪的点回放不发手爪动作' }}</span>
         </div>
         <div class="point-sheet">
           <table class="point-table" aria-label="示教点位编辑">
@@ -88,12 +95,13 @@
                 <td v-for="n in 6" :key="n">
                   <input v-model.number="point.joints_deg[n - 1]" type="number" :min="jointLimits[n - 1][0]"
                          :max="jointLimits[n - 1][1]" step="0.1" :aria-label="'第' + (index + 1) + '点 J' + n"
-                         :disabled="readOnly" @input="dirty = true; selectRow(index)" />
+                         :disabled="readOnly" @input="dirty = true" />
                 </td>
                 <td>
-                  <input :value="handValue(point)" type="number" min="0" max="100" step="0.1" placeholder="—"
+                  <input :value="handValue(point)" type="number" min="0" max="100" step="0.1"
+                         :placeholder="openings[index]" :title="handValue(point) === '' ? '保持开度，不发送手爪动作' : '目标开度 ' + handValue(point) + '%'"
                          :aria-label="'第' + (index + 1) + '点手爪开度'" :disabled="readOnly"
-                         @input="changeHand(point, $event.target.value); selectRow(index)" />
+                         @input="changeHand(point, $event.target.value)" />
                 </td>
                 <td>
                   <input :value="point.dwell_ms / 1000" type="number" min="0" max="3600" step="0.1"

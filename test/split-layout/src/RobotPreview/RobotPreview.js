@@ -44,7 +44,6 @@ export default defineComponent({
       const s = props.status
       if (s.simulation === false) return !pose.value ? '等待实机反馈'
         : s.stale ? '反馈中断 · 保持最后姿态' : '实机反馈'
-      if (s.previewLabel) return s.previewLabel
       if (s.state === 'PAUSED') return '模拟暂停'
       if (s.teaching) return '模拟拖动示教'
       return s.active ? '模拟执行' : '离线模拟'

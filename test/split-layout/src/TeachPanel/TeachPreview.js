@@ -19,23 +19,3 @@ export function receivePose(previous, robot) {
     remaining: next.remaining,
   }
 }
-
-export function previewStatus(live, measured, offline, draft) {
-  if (live) return measured
-  if (offline.active || offline.active_task_id || offline.teaching || offline.state !== 'NORMAL') return offline
-  return draft ?? offline
-}
-
-export function pointPose(rows, index, opening, limits) {
-  const angles = rows[index]?.joints_deg
-  if (!Array.isArray(angles) || angles.length !== 6) return null
-  // 空白开度沿用上一条有效指令，零开度不能当成空白。
-  for (let i = index; i >= 0; i--) {
-    const point = rows[i]
-    if (!point.hand_action || point.hand_action === 'none') continue
-    opening = point.hand_action === 'open' ? 100 : point.hand_action === 'close' ? 0 : point.hand_percent
-    break
-  }
-  const target = [...angles, opening]
-  return target.every((v, i) => Number.isFinite(v) && v >= limits[i][0] && v <= limits[i][1]) ? target : null
-}

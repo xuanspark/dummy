@@ -37,6 +37,11 @@ export function usePointTools(view, bench) {
       selected.value = target
     } else {
       const point = action === 'copy' ? { ...rows[index], joints_deg: [...rows[index].joints_deg] } : newPoint()
+      const opening = bench.state.status.hand_percent
+      if (action !== 'copy' && Number.isFinite(opening) && opening >= 0 && opening <= 100) {
+        point.hand_action = 'percent'
+        point.hand_percent = opening
+      }
       const at = action === 'add' ? rows.length : index + Number(action !== 'before')
       rows.splice(at, 0, point)
       selected.value = at
@@ -45,7 +50,7 @@ export function usePointTools(view, bench) {
       const position = rows.indexOf(row)
       return position >= 0 ? position : Math.max(0, Math.min(fallback, rows.length - 1))
     }
-    options.start_index = follow(start, options.start_index)
+    options.start_index = options.start_index === 0 ? 0 : follow(start, options.start_index)
     if (action === 'delete' || action === 'clear') selected.value = follow(current, selected.value)
     dirty.value = true
   }

@@ -2,6 +2,7 @@ import { computed, ref, watch } from 'vue'
 import TeachView from './TeachEditor.vue'
 import { usePointTools } from './PointTools.js'
 import DeleteButton from './DeleteButton.vue'
+import { handFields } from './DraftPose.js'
 import { jointLimits, handLimits, request, dragAxis } from '../../runtime/api.js'
 
 // 复用原有表格。保存后恢复回放起点，避免载入保存结果时将起点重置为首行。
@@ -12,10 +13,8 @@ const Teach = {
     const view = TeachView.setup(props)
     function selectRow(index) {
       view.selected.value = index
-      if (props.bench.visible && view.mode.value === 'edit') props.bench.preview(view.program.points, index)
     }
-    watch([view.mode, () => view.program.points, () => view.program.points.length],
-      () => props.bench.preview(null))
+    const openings = computed(() => handFields(view.program.points, props.bench.state.status.hand_percent))
     const originDialog = ref(null)
     const supportDialog = ref(null)
     const editing = ref(false)
@@ -84,14 +83,14 @@ const Teach = {
       await view.finish()
       if (!props.bench.state.status.teaching) editing.value = false
     }
-    return { ...view, ...usePointTools(view, props.bench), selectRow, canEnter, enter, record,
+    return { ...view, ...usePointTools(view, props.bench), selectRow, openings, canEnter, enter, record,
       finish, save, run, play, originDialog, canPreview, supportDialog, startDrag }
   },
 }
 
 export default {
   components: { Teach },
-  props: { bench: { type: Object, required: true }, visible: Boolean, preview: { type: Function, required: true } },
+  props: { bench: { type: Object, required: true }, visible: Boolean },
   setup(props) {
     const { bench } = props
     const draftDialog = ref(null)
@@ -116,7 +115,6 @@ export default {
       status.value.active || !status.value.connected)
     const editor = {
       ...bench,
-      preview: props.preview,
       openDialog,
       get visible() { return props.visible },
       ready: computed(() => bench.ready.value && !blocked.value),

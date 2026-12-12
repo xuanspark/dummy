@@ -5,7 +5,8 @@ import { Box3 } from 'three/src/math/Box3.js'
 import model from './assets/arm.js'
 import { transforms } from './src/RobotPreview/Viewer.js'
 import { sample, timing } from './src/Live/Feedback.js'
-import { pointPose, previewStatus, receivePose } from './src/TeachPanel/TeachPreview.js'
+import { receivePose } from './src/TeachPanel/TeachPreview.js'
+import { handFields } from './src/TeachPanel/DraftPose.js'
 import { fixedProjection, wristRadius } from './src/RobotPreview/Orbit.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
 
@@ -58,31 +59,23 @@ verify(receivePose(frozen, api.readStatus()).pose === measured.pose)
 verify(receivePose(frozen, { ...serial, ...first, joints_deg: api.home }) === null)
 const resumed = receivePose(frozen, { ...serial, ...second, hand_percent: 58 })
 verify(resumed.remaining > 0 && resumed.pose[6] === 58 && resumed.pose[2] === 180.17)
-const offline = api.readStatus()
-const draft = { simulation: true, joints_deg: api.home, hand_percent: 25 }
-verify(previewStatus(empty.live, serial, offline, null) === offline)
-verify(previewStatus(false, serial, offline, draft) === draft)
-for (const patch of [{ active: true }, { teaching: true }, { state: 'PAUSED' }]) {
-  const running = { ...offline, ...patch }
-  verify(previewStatus(false, serial, running, draft) === running)
-}
 const waiting = receivePose(empty, { ...serial, port_open: true, connected: false })
-verify(!waiting.live && !waiting.pose && previewStatus(waiting.live, waiting, offline, null) === offline)
+verify(!waiting.live && !waiting.pose)
 const stalePort = { ...serial, port_open: true, connected: false, status_age_ms: 9114266 }
 verify(!receivePose(empty, stalePort).live)
 verify(!receivePose(empty, { ...serial, nodes: [] }).live)
 verify(receivePose(waiting, serial).live)
 for (const frame of [receivePose(measured, stalePort), measured, frozen, resumed]) {
-  verify(previewStatus(frame.live, frame, offline, draft) === frame)
+  verify(frame.live && frame.pose !== null)
 }
 const closed = receivePose(frozen, { ...serial, connected: false, port_open: false })
-verify(!closed.live && !closed.pose && previewStatus(closed.live, closed, offline, null) === offline)
+verify(!closed.live && !closed.pose)
 verify(receivePose(closed, { ...serial, ...first }).live)
-const ranges = [...api.jointLimits, api.handLimits]
 const editRows = [{ ...api.newPoint(), hand_action: 'percent', hand_percent: 0 }, api.newPoint()]
-verify(pointPose(editRows, 1, 75, ranges)[6] === 0)
-editRows[1].joints_deg[0] = 171
-verify(pointPose(editRows, 1, 75, ranges) === null)
+verify(handFields(editRows, 75).join() === '0,0')
+verify(handFields([api.newPoint()], 0)[0] === '0')
+verify(handFields([{ hand_action: 'open' }, ...editRows], 15).join() === '100,0,0')
+verify(editRows[1].hand_action === 'none')
 const difference = (a, b) => Math.max(...a.elements.map((v, i) => Math.abs(v - b.elements[i])))
 const reference = orbitView(0.4, 0.2)
 verify(difference(reference, orbitView(0.4 + 2 * Math.PI, 0.2)) < 1e-9)

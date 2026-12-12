@@ -193,6 +193,12 @@
   text-align: right;
 }
 
+.board-teach .point-table input::placeholder {
+  color: #627b91;
+  opacity: 1;
+}
+
+.board-teach .point-order,
 .board-teach .reverse-preview {
   flex: none;
   height: 26px;
@@ -201,6 +207,10 @@
   border: 1px solid #81a9cc;
   background: #edf6ff;
   font-size: 13px;
+}
+
+.board-teach .point-order:enabled:hover {
+  background: #d1e9ff;
 }
 
 .origin-choice {
