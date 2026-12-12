@@ -67,8 +67,12 @@ for (const patch of [{ active: true }, { teaching: true }, { state: 'PAUSED' }])
   verify(previewStatus(false, serial, running, draft) === running)
 }
 const waiting = receivePose(empty, { ...serial, port_open: true, connected: false })
-verify(waiting.live && !waiting.pose)
-for (const frame of [waiting, measured, frozen, resumed]) {
+verify(!waiting.live && !waiting.pose && previewStatus(waiting.live, waiting, offline, null) === offline)
+const stalePort = { ...serial, port_open: true, connected: false, status_age_ms: 9114266 }
+verify(!receivePose(empty, stalePort).live)
+verify(!receivePose(empty, { ...serial, nodes: [] }).live)
+verify(receivePose(waiting, serial).live)
+for (const frame of [receivePose(measured, stalePort), measured, frozen, resumed]) {
   verify(previewStatus(frame.live, frame, offline, draft) === frame)
 }
 const closed = receivePose(frozen, { ...serial, connected: false, port_open: false })

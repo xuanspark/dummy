@@ -5179,18 +5179,16 @@ THE SOFTWARE.
 	}
 	// src/TeachPanel/TeachPreview.js
 	function receivePose(previous, robot) {
-		const serial = robot?.runtime === "serial" && robot.simulation === false;
-		if (serial && robot.connected === false && robot.port_open === false) return {
+		if (robot?.runtime === "serial" && robot.simulation === false && robot.connected === false && robot.port_open === false) return {
 			live: false,
 			pose: null,
 			remaining: 0,
 			interval: null
 		};
-		const attached = serial && (robot.connected === true || robot.port_open === true);
 		const next = sample(robot);
 		if (!next) return {
 			...previous,
-			live: attached || !!previous.live,
+			live: previous.pose != null,
 			remaining: 0,
 			interval: null
 		};
@@ -13151,7 +13149,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.18.0",
+			version: "0.18.1",
 			"private": true,
 			type: "module",
 			scripts: {

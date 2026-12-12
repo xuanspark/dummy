@@ -6,9 +6,9 @@ export function receivePose(previous, robot) {
   if (serial && robot.connected === false && robot.port_open === false) {
     return { live: false, pose: null, remaining: 0, interval: null }
   }
-  const attached = serial && (robot.connected === true || robot.port_open === true)
   const next = sample(robot)
-  if (!next) return { ...previous, live: attached || !!previous.live, remaining: 0, interval: null }
+  // 串口句柄可能在设备断开后仍然存在；首帧有效读数之前继续显示离线模型。
+  if (!next) return { ...previous, live: previous.pose != null, remaining: 0, interval: null }
   const tick = timing(previous.device, robot)
   if (!tick) return null
   return {
