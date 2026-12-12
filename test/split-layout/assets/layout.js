@@ -11508,15 +11508,11 @@ THE SOFTWARE.
 					else state.notice = "";
 				} else hidden.value.push(key);
 			}
-			function reopen() {
-				hidden.value = [];
-			}
 			return {
 				nodes,
 				messages,
 				hidden,
-				dismiss,
-				reopen
+				dismiss
 			};
 		}
 	};
@@ -11541,26 +11537,17 @@ THE SOFTWARE.
 	var _hoisted_9$1 = ["onClick"];
 	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 		const _component_Icon = resolveComponent("Icon");
-		return openBlock(), createElementBlock("section", _hoisted_1$1, [createBaseVNode("div", _hoisted_2$1, [
-			createBaseVNode("span", _hoisted_3$1, [createVNode(_component_Icon, { name: "point" }), _cache[1] || (_cache[1] = createTextVNode("七节点状态", -1))]),
-			createBaseVNode("div", _hoisted_4$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.nodes, (node) => {
-				return openBlock(), createElementBlock("span", {
-					key: node.id,
-					class: normalizeClass(["node-indicator", node.state]),
-					title: node.title
-				}, [
-					_cache[2] || (_cache[2] = createBaseVNode("i", null, null, -1)),
-					createTextVNode("J" + toDisplayString(node.id), 1),
-					createBaseVNode("small", null, toDisplayString(node.label), 1)
-				], 10, _hoisted_5$1);
-			}), 128))]),
-			_ctx.hidden.length ? (openBlock(), createElementBlock("button", {
-				key: 0,
-				class: "reopen",
-				type: "button",
-				onClick: _cache[0] || (_cache[0] = (...args) => _ctx.reopen && _ctx.reopen(...args))
-			}, " 查看提示（" + toDisplayString(_ctx.hidden.length) + "） ", 1)) : createCommentVNode("v-if", true)
-		]), createBaseVNode("div", _hoisted_6$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.messages, (item) => {
+		return openBlock(), createElementBlock("section", _hoisted_1$1, [createBaseVNode("div", _hoisted_2$1, [createBaseVNode("span", _hoisted_3$1, [createVNode(_component_Icon, { name: "point" }), _cache[0] || (_cache[0] = createTextVNode("七节点状态", -1))]), createBaseVNode("div", _hoisted_4$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.nodes, (node) => {
+			return openBlock(), createElementBlock("span", {
+				key: node.id,
+				class: normalizeClass(["node-indicator", node.state]),
+				title: node.title
+			}, [
+				_cache[1] || (_cache[1] = createBaseVNode("i", null, null, -1)),
+				createTextVNode("J" + toDisplayString(node.id), 1),
+				createBaseVNode("small", null, toDisplayString(node.label), 1)
+			], 10, _hoisted_5$1);
+		}), 128))])]), createBaseVNode("div", _hoisted_6$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.messages, (item) => {
 			return withDirectives((openBlock(), createElementBlock("div", {
 				key: item.key,
 				class: normalizeClass(["feedback-toast", { error: item.error }]),
@@ -11576,7 +11563,7 @@ THE SOFTWARE.
 			], 10, _hoisted_7$1)), [[vShow, !_ctx.hidden.includes(item.key)]]);
 		}), 128))])]);
 	}
-	var BoardDiagnostics_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BoardDiagnostics_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-cbf131d9"]]);
+	var BoardDiagnostics_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BoardDiagnostics_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-46315881"]]);
 	// src/Workbench/Workbench.js?vue&type=script&src=true&lang.js
 	var Workbench_js_vue_type_script_src_true_lang_default = {
 		...Integrated_default,
@@ -11960,7 +11947,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.11.0",
+			version: "0.11.1",
 			"private": true,
 			type: "module",
 			scripts: {

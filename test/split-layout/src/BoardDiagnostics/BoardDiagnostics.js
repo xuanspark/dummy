@@ -57,9 +57,6 @@ export default {
         hidden.value.push(key)
       }
     }
-    function reopen() {
-      hidden.value = []
-    }
-    return { nodes, messages, hidden, dismiss, reopen }
+    return { nodes, messages, hidden, dismiss }
   },
 }

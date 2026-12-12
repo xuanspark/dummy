@@ -10,9 +10,6 @@
           <i></i>J{{ node.id }}<small>{{ node.label }}</small>
         </span>
       </div>
-      <button v-if="hidden.length" class="reopen" type="button" @click="reopen">
-        查看提示（{{ hidden.length }}）
-      </button>
     </div>
     <div class="popup-stack">
       <div v-for="item in messages" v-show="!hidden.includes(item.key)" :key="item.key"
