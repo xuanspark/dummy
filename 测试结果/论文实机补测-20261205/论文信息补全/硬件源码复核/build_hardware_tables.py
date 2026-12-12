@@ -66,7 +66,7 @@ def main():
 
     sources = [source_record(board["source"], "硬件BOM源文件") for board in boards]
     source_paths = [
-        "1.Hardware/README.md", "固件信息清单-20261122.md", "实机测试记录.md",
+        "1.Hardware/README.md", "开发清单/固件信息清单-20261122.md", "开发清单/实机测试记录.md",
         "dummy/dummy-ref-core-fw/REF-STM32F4-fw.ioc",
         "dummy/dummy-ref-core-fw/Robot/actuators/ctrl_step/ctrl_step.cpp",
         "dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.h",

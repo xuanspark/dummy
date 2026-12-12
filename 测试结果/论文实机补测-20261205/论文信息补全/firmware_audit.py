@@ -77,7 +77,7 @@ def main():
     write_csv(OUTPUT / "固件构建核对.csv", images)
     write_csv(OUTPUT / "历史零偏关联.csv", offsets)
     inputs = [ROOT / "dummy/dummy-35motor-fw/UserApp/configurations.h",
-              ROOT / "实机测试记录.md", ROOT / "固件信息清单-20261122.md"]
+              ROOT / "开发清单/实机测试记录.md", ROOT / "开发清单/固件信息清单-20261122.md"]
     manifest = [{"路径": str(path.relative_to(ROOT)).replace("\\", "/"),
                  "字节数": path.stat().st_size, "SHA256": digest(path)} for path in inputs]
     report = {"核对时间": datetime.now().astimezone().isoformat(), "范围": "离线文件核对，未连接调试器、未刷写",
