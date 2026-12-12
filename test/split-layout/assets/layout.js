@@ -10720,7 +10720,8 @@ THE SOFTWARE.
 	var sphere = Math.hypot(181, 73) + reach;
 	function fixedProjection(aspect, pitch, zoom, closeUp = false, alignBase = false) {
 		const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch));
-		const h = (closeUp ? Math.max(206, 244 / aspect) : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015) / zoom;
+		const halfWidth = alignBase ? 244 + 2 * pivot.y : 244;
+		const h = (closeUp ? Math.max(206, halfWidth / aspect) : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015) / zoom;
 		const w = h * aspect;
 		const shift = closeUp && alignBase ? Math.max(0, h * .991 - (closeHeight + 23.5)) * Math.max(0, Math.cos(pitch)) ** 4 : 0;
 		return new Matrix4().makeOrthographic(-w, w, h + shift, -h + shift, -1e3, 1e3);
@@ -10729,8 +10730,9 @@ THE SOFTWARE.
 	var center = new Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z);
 	var closeHeight = 170;
 	var closeCenter = new Matrix4().makeTranslation(0, 35, -170);
-	function orbitView(yaw, pitch, closeUp = false) {
-		return new Matrix4().makeRotationX(pitch).multiply(sideView).multiply(new Matrix4().makeRotationZ(-yaw)).multiply(closeUp ? closeCenter : center);
+	var baseCenter = new Matrix4().makeTranslation(-pivot.x, -pivot.y, -170);
+	function orbitView(yaw, pitch, closeUp = false, alignBase = false) {
+		return new Matrix4().makeRotationX(pitch).multiply(sideView).multiply(new Matrix4().makeRotationZ(-yaw)).multiply(closeUp ? alignBase ? baseCenter : closeCenter : center);
 	}
 	// src/RobotPreview/Viewer.js
 	var palette = [
@@ -10842,7 +10844,7 @@ THE SOFTWARE.
 				canvas.height = height;
 				gl.viewport(0, 0, width, height);
 			}
-			const view = orbitView(yaw, pitch, closeUp);
+			const view = orbitView(yaw, pitch, closeUp, alignBase);
 			const matrices = transforms(pose).map((m) => m.premultiply(view));
 			const ortho = fixedProjection(rect.width / rect.height, pitch, zoom, closeUp, alignBase);
 			gl.uniformMatrix4fv(projection, false, ortho.elements);
@@ -11617,7 +11619,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.9.7",
+			version: "0.9.8",
 			"private": true,
 			type: "module",
 			scripts: {

@@ -106,7 +106,7 @@ export async function createViewer(canvas, alignBase = false) {
       canvas.height = height
       gl.viewport(0, 0, width, height)
     }
-    const view = orbitView(yaw, pitch, closeUp)
+    const view = orbitView(yaw, pitch, closeUp, alignBase)
     const matrices = transforms(pose).map(m => m.premultiply(view))
     const ortho = fixedProjection(rect.width / rect.height, pitch, zoom, closeUp, alignBase)
     gl.uniformMatrix4fv(projection, false, ortho.elements)

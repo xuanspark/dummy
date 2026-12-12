@@ -15,8 +15,10 @@ const sphere = Math.hypot(35 + 146, 73) + reach
 export function fixedProjection(aspect, pitch, zoom, closeUp = false, alignBase = false) {
   const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch))
   // 夹指全开时，休息到工作姿态的侧视包围盒为 Y[-266,195]、Z[-23,362] mm。
+  // 双栏以 J1 为中心，保留原近景左边界，右侧补足同样的取景宽度。
+  const halfWidth = alignBase ? 244 + 2 * pivot.y : 244
   const halfHeight = closeUp
-    ? Math.max(206, 244 / aspect)
+    ? Math.max(206, halfWidth / aspect)
     : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015
   const h = halfHeight / zoom
   const w = h * aspect
@@ -35,11 +37,12 @@ const sideView = new Matrix4().set(
 const center = new Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z)
 const closeHeight = 170
 const closeCenter = new Matrix4().makeTranslation(0, 35, -closeHeight)
+const baseCenter = new Matrix4().makeTranslation(-pivot.x, -pivot.y, -closeHeight)
 
 // 直接组合旋转矩阵，俯仰跨过正上方、正下方时不翻转相机的上方向。
-export function orbitView(yaw, pitch, closeUp = false) {
+export function orbitView(yaw, pitch, closeUp = false, alignBase = false) {
   return new Matrix4().makeRotationX(pitch)
     .multiply(sideView)
     .multiply(new Matrix4().makeRotationZ(-yaw))
-    .multiply(closeUp ? closeCenter : center)
+    .multiply(closeUp ? (alignBase ? baseCenter : closeCenter) : center)
 }
