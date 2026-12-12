@@ -1061,6 +1061,8 @@ input[type="checkbox"] { accent-color: #2b73bd;
 .test-board-preview-pane {
   grid-area: 1 / 1 / -1 / 2;
   width: 100%;
+  align-self: start;
+  height: min(100%, 810px);
 }
 .test-board-preview-pane > .robot-preview-card {
   height: 100%;
