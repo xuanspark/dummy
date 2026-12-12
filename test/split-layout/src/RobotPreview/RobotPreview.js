@@ -83,8 +83,10 @@ export default defineComponent({
     })
     const gripperPath = computed(() => {
       const roll = (joints.value[3] + joints.value[5]) * Math.PI / 180
-      const dx = 2 * Math.sin(roll)
-      const dy = 7 * Math.cos(roll)
+      const opening = (props.bench.state.status.hand_percent ?? 0) / 100
+      const spread = 2.8 + 4.2 * opening
+      const dx = spread * Math.sin(roll) * 2 / 7
+      const dy = spread * Math.cos(roll)
       return [
         'M6 0 H10',
         `M${10 - dx} ${-dy} L${10 + dx} ${dy}`,

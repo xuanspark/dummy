@@ -5825,8 +5825,8 @@
 	var _hoisted_14$5 = { class: "command-field parameter-query" };
 	var _hoisted_15$4 = ["disabled"];
 	var _hoisted_16$4 = ["value"];
-	var _hoisted_17$3 = { class: "command-field parameter-query pid-query" };
-	var _hoisted_18$3 = ["disabled"];
+	var _hoisted_17$4 = { class: "command-field parameter-query pid-query" };
+	var _hoisted_18$4 = ["disabled"];
 	var _hoisted_19$3 = ["value"];
 	var _hoisted_20$3 = {
 		class: "parameter-write-line",
@@ -5952,12 +5952,12 @@
 						createBaseVNode("option", null, "CURRENT", -1)
 					])], 512), [[vModelSelect, _ctx.limitQuery.parameter]])
 				]),
-				createBaseVNode("div", _hoisted_17$3, [
+				createBaseVNode("div", _hoisted_17$4, [
 					createBaseVNode("button", {
 						class: "segment-label tone-purple",
 						disabled: !_ctx.bench.ready.value,
 						onClick: _cache[11] || (_cache[11] = ($event) => _ctx.queryParameters("#GETPID", _ctx.pidQuery))
-					}, [..._cache[40] || (_cache[40] = [createBaseVNode("b", null, "GETPID", -1), createBaseVNode("span", null, "查询控制参数", -1)])], 8, _hoisted_18$3),
+					}, [..._cache[40] || (_cache[40] = [createBaseVNode("b", null, "GETPID", -1), createBaseVNode("span", null, "查询控制参数", -1)])], 8, _hoisted_18$4),
 					withDirectives(createBaseVNode("select", {
 						"onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => _ctx.pidQuery.node = $event),
 						"aria-label": "控制参数查询节点"
@@ -6291,8 +6291,8 @@
 	var _hoisted_14$4 = { class: "joint-rows" };
 	var _hoisted_15$3 = ["onSubmit"];
 	var _hoisted_16$3 = { class: "joint-name" };
-	var _hoisted_17$2 = { class: "joint-slider" };
-	var _hoisted_18$2 = [
+	var _hoisted_17$3 = { class: "joint-slider" };
+	var _hoisted_18$3 = [
 		"onUpdate:modelValue",
 		"min",
 		"max",
@@ -6406,7 +6406,7 @@
 						onSubmit: withModifiers(($event) => _ctx.move(axis), ["prevent"])
 					}, [
 						createBaseVNode("div", _hoisted_16$3, [createBaseVNode("b", null, "J" + toDisplayString(axis + 1), 1), createBaseVNode("small", null, toDisplayString(_ctx.format(_ctx.bench.state.status.joints_deg?.[axis])) + "°", 1)]),
-						createBaseVNode("div", _hoisted_17$2, [
+						createBaseVNode("div", _hoisted_17$3, [
 							createBaseVNode("span", null, toDisplayString(bounds[0]) + "°", 1),
 							withDirectives(createBaseVNode("input", {
 								"onUpdate:modelValue": ($event) => _ctx.target.joints_deg[axis] = $event,
@@ -6415,7 +6415,7 @@
 								max: bounds[1],
 								step: "0.1",
 								"aria-label": `J${axis + 1} 目标滑条`
-							}, null, 8, _hoisted_18$2), [[
+							}, null, 8, _hoisted_18$3), [[
 								vModelText,
 								_ctx.target.joints_deg[axis],
 								void 0,
@@ -6695,8 +6695,8 @@
 		class: "empty-library"
 	};
 	var _hoisted_16$2 = { class: "library-tools" };
-	var _hoisted_17$1 = { title: "导入 JSON 程序" };
-	var _hoisted_18$1 = { class: "program-editor" };
+	var _hoisted_17$2 = { title: "导入 JSON 程序" };
+	var _hoisted_18$2 = { class: "program-editor" };
 	var _hoisted_19$1 = { class: "program-heading" };
 	var _hoisted_20$1 = ["disabled"];
 	var _hoisted_21$1 = { class: "capture-options" };
@@ -6803,13 +6803,13 @@
 					createBaseVNode("br", null, null, -1),
 					createTextVNode("点击 NEW 新建", -1)
 				])])) : createCommentVNode("v-if", true)]),
-				createBaseVNode("div", _hoisted_16$2, [createBaseVNode("label", _hoisted_17$1, [_cache[31] || (_cache[31] = createTextVNode("导入", -1)), createBaseVNode("input", {
+				createBaseVNode("div", _hoisted_16$2, [createBaseVNode("label", _hoisted_17$2, [_cache[31] || (_cache[31] = createTextVNode("导入", -1)), createBaseVNode("input", {
 					type: "file",
 					accept: ".json,application/json",
 					"aria-label": "导入示教程序",
 					onChange: _cache[5] || (_cache[5] = (...args) => _ctx.importProgram && _ctx.importProgram(...args))
 				}, null, 32)]), createBaseVNode("button", { onClick: _cache[6] || (_cache[6] = (...args) => _ctx.exportProgram && _ctx.exportProgram(...args)) }, "导出")])
-			]), createBaseVNode("div", _hoisted_18$1, [
+			]), createBaseVNode("div", _hoisted_18$2, [
 				createBaseVNode("div", _hoisted_19$1, [
 					createBaseVNode("label", null, [_cache[32] || (_cache[32] = createBaseVNode("span", null, "编辑程序名称", -1)), withDirectives(createBaseVNode("input", {
 						"onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => _ctx.program.name = $event),
@@ -7543,8 +7543,9 @@
 				}),
 				gripperPath: computed(() => {
 					const roll = (joints.value[3] + joints.value[5]) * Math.PI / 180;
-					const dx = 2 * Math.sin(roll);
-					const dy = 7 * Math.cos(roll);
+					const spread = 2.8 + 4.2 * ((props.bench.state.status.hand_percent ?? 0) / 100);
+					const dx = spread * Math.sin(roll) * 2 / 7;
+					const dy = spread * Math.cos(roll);
 					return [
 						"M6 0 H10",
 						`M${10 - dx} ${-dy} L${10 + dx} ${dy}`,
@@ -7687,7 +7688,14 @@
 			const view = MotionControl_default$1.setup(props);
 			const { bench } = props;
 			const validSpeed = computed(() => view.target.speed >= .1 && view.target.speed <= 30);
-			const canSlide = computed(() => bench.state.status.simulation === true && bench.state.status.state === "NORMAL" && bench.canMove.value && validSpeed.value);
+			const ready = computed(() => bench.state.status.simulation === true && bench.state.status.state === "NORMAL" && bench.canMove.value);
+			const canSlide = computed(() => ready.value && validSpeed.value);
+			const canSlideHand = computed(() => ready.value && bench.state.status.hand_online && bench.state.status.hand_reference && bench.state.status.hand_calibrated);
+			async function slideHand(event) {
+				if (!canSlideHand.value) return;
+				await request("/device/command", "POST", { command: "!HD_POS " + event.target.valueAsNumber });
+				bench.refresh();
+			}
 			function slide(axis, event) {
 				if (canSlide.value) slideJoint(axis, event.target.valueAsNumber, view.target.speed);
 				bench.refresh();
@@ -7696,6 +7704,8 @@
 				...view,
 				slide,
 				canSlide,
+				slideHand,
+				canSlideHand,
 				validSpeed
 			};
 		}
@@ -7715,16 +7725,14 @@
 	};
 	var _hoisted_7$1 = ["disabled"];
 	var _hoisted_8$1 = ["disabled"];
-	var _hoisted_9$1 = ["disabled"];
-	var _hoisted_10$1 = { class: "unit-input" };
-	var _hoisted_11$1 = {
+	var _hoisted_9$1 = {
 		class: "joints-panel",
 		"aria-label": "关节运动控制"
 	};
-	var _hoisted_12$1 = { class: "joint-rows" };
-	var _hoisted_13$1 = { class: "joint-name" };
-	var _hoisted_14$1 = { class: "joint-slider" };
-	var _hoisted_15$1 = [
+	var _hoisted_10$1 = { class: "joint-rows" };
+	var _hoisted_11$1 = { class: "joint-name" };
+	var _hoisted_12$1 = { class: "joint-slider" };
+	var _hoisted_13$1 = [
 		"value",
 		"disabled",
 		"min",
@@ -7732,7 +7740,14 @@
 		"aria-label",
 		"onInput"
 	];
-	var _hoisted_16$1 = { class: "joint-footer" };
+	var _hoisted_14$1 = {
+		class: "joint-row",
+		title: "手爪开度"
+	};
+	var _hoisted_15$1 = { class: "joint-name" };
+	var _hoisted_16$1 = { class: "joint-slider" };
+	var _hoisted_17$1 = ["value", "disabled"];
+	var _hoisted_18$1 = { class: "joint-footer" };
 	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 		return openBlock(), createElementBlock("div", _hoisted_1$1, [
 			createBaseVNode("section", _hoisted_2$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.commands, (item) => {
@@ -7746,10 +7761,10 @@
 				class: "segment-label",
 				disabled: !_ctx.bench.ready.value,
 				onClick: _cache[0] || (_cache[0] = ($event) => _ctx.bench.command("#CMDMODE " + _ctx.commandMode))
-			}, [..._cache[8] || (_cache[8] = [createBaseVNode("b", null, "CMDMODE", -1), createBaseVNode("span", null, "命令模式", -1)])], 8, _hoisted_5$1), withDirectives(createBaseVNode("select", {
+			}, [..._cache[6] || (_cache[6] = [createBaseVNode("b", null, "CMDMODE", -1), createBaseVNode("span", null, "命令模式", -1)])], 8, _hoisted_5$1), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.commandMode = $event),
 				"aria-label": "命令模式"
-			}, [..._cache[9] || (_cache[9] = [
+			}, [..._cache[7] || (_cache[7] = [
 				createBaseVNode("option", { value: 1 }, "1 · 顺序点位", -1),
 				createBaseVNode("option", { value: 2 }, "2 · 可中断点位", -1),
 				createBaseVNode("option", { value: 3 }, "3 · 连续轨迹", -1),
@@ -7760,62 +7775,23 @@
 				void 0,
 				{ number: true }
 			]])])]),
-			createBaseVNode("section", _hoisted_6$1, [
-				createBaseVNode("button", {
-					class: "quick tone-teal",
-					disabled: !_ctx.bench.ready.value,
-					title: "张开手爪并建立本次连接的开度参考",
-					onClick: _cache[2] || (_cache[2] = ($event) => _ctx.bench.command("!HD_O"))
-				}, [..._cache[10] || (_cache[10] = [createBaseVNode("b", null, "HD O", -1), createBaseVNode("span", null, "张开手爪", -1)])], 8, _hoisted_7$1),
-				createBaseVNode("button", {
-					class: "quick tone-blue",
-					disabled: !_ctx.bench.ready.value,
-					onClick: _cache[3] || (_cache[3] = ($event) => _ctx.bench.command("!HD_C"))
-				}, [..._cache[11] || (_cache[11] = [createBaseVNode("b", null, "HD C", -1), createBaseVNode("span", null, "闭合手爪", -1)])], 8, _hoisted_8$1),
-				createBaseVNode("form", {
-					class: "hand-setting-group",
-					onSubmit: _cache[6] || (_cache[6] = withModifiers(($event) => _ctx.bench.command("!HD_POS " + _ctx.hand), ["prevent"]))
-				}, [
-					createBaseVNode("button", {
-						class: "quick hand-position-button",
-						disabled: !_ctx.bench.ready.value
-					}, [..._cache[12] || (_cache[12] = [createBaseVNode("b", null, "HD_POS", -1), createBaseVNode("span", null, "设置开度", -1)])], 8, _hoisted_9$1),
-					createBaseVNode("label", _hoisted_10$1, [withDirectives(createBaseVNode("input", {
-						"onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => _ctx.hand = $event),
-						type: "number",
-						min: "0",
-						max: "100",
-						step: "1",
-						required: "",
-						"aria-label": "手爪目标开度"
-					}, null, 512), [[
-						vModelText,
-						_ctx.hand,
-						void 0,
-						{ number: true }
-					]]), _cache[13] || (_cache[13] = createBaseVNode("span", null, "%", -1))]),
-					withDirectives(createBaseVNode("input", {
-						"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => _ctx.hand = $event),
-						type: "range",
-						min: "0",
-						max: "100",
-						step: "1",
-						"aria-label": "手爪开度滑条"
-					}, null, 512), [[
-						vModelText,
-						_ctx.hand,
-						void 0,
-						{ number: true }
-					]])
-				], 32)
-			]),
-			createBaseVNode("section", _hoisted_11$1, [
-				_cache[15] || (_cache[15] = createBaseVNode("div", { class: "joint-column-heading" }, [createBaseVNode("span", null, "关节 / 实际"), createBaseVNode("span", null, "滑动调节角度")], -1)),
-				createBaseVNode("div", _hoisted_12$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.jointLimits, (bounds, axis) => {
+			createBaseVNode("section", _hoisted_6$1, [createBaseVNode("button", {
+				class: "quick tone-teal",
+				disabled: !_ctx.bench.ready.value,
+				title: "张开手爪并建立本次连接的开度参考",
+				onClick: _cache[2] || (_cache[2] = ($event) => _ctx.bench.command("!HD_O"))
+			}, [..._cache[8] || (_cache[8] = [createBaseVNode("b", null, "HD O", -1), createBaseVNode("span", null, "张开手爪", -1)])], 8, _hoisted_7$1), createBaseVNode("button", {
+				class: "quick tone-blue",
+				disabled: !_ctx.bench.ready.value,
+				onClick: _cache[3] || (_cache[3] = ($event) => _ctx.bench.command("!HD_C"))
+			}, [..._cache[9] || (_cache[9] = [createBaseVNode("b", null, "HD C", -1), createBaseVNode("span", null, "闭合手爪", -1)])], 8, _hoisted_8$1)]),
+			createBaseVNode("section", _hoisted_9$1, [
+				_cache[14] || (_cache[14] = createBaseVNode("div", { class: "joint-column-heading" }, [createBaseVNode("span", null, "关节 / 实际"), createBaseVNode("span", null, "关节角度 / 手爪开度")], -1)),
+				createBaseVNode("div", _hoisted_10$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.jointLimits, (bounds, axis) => {
 					return openBlock(), createElementBlock("div", {
 						key: axis,
 						class: "joint-row"
-					}, [createBaseVNode("div", _hoisted_13$1, [createBaseVNode("b", null, "J" + toDisplayString(axis + 1), 1), createBaseVNode("small", null, toDisplayString(_ctx.format(_ctx.bench.state.status.joints_deg?.[axis])) + "°", 1)]), createBaseVNode("div", _hoisted_14$1, [
+					}, [createBaseVNode("div", _hoisted_11$1, [createBaseVNode("b", null, "J" + toDisplayString(axis + 1), 1), createBaseVNode("small", null, toDisplayString(_ctx.format(_ctx.bench.state.status.joints_deg?.[axis])) + "°", 1)]), createBaseVNode("div", _hoisted_12$1, [
 						createBaseVNode("span", null, toDisplayString(bounds[0]) + "°", 1),
 						createBaseVNode("input", {
 							type: "range",
@@ -7826,12 +7802,25 @@
 							step: "0.1",
 							"aria-label": "J" + (axis + 1) + " 目标滑条",
 							onInput: ($event) => _ctx.slide(axis, $event)
-						}, null, 40, _hoisted_15$1),
+						}, null, 40, _hoisted_13$1),
 						createBaseVNode("span", null, toDisplayString(bounds[1]) + "°", 1)
 					])]);
-				}), 128))]),
-				createBaseVNode("div", _hoisted_16$1, [createBaseVNode("label", null, [_cache[14] || (_cache[14] = createTextVNode("运动速度", -1)), withDirectives(createBaseVNode("input", {
-					"onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => _ctx.target.speed = $event),
+				}), 128)), createBaseVNode("div", _hoisted_14$1, [createBaseVNode("div", _hoisted_15$1, [_cache[10] || (_cache[10] = createBaseVNode("b", null, "J7", -1)), createBaseVNode("small", null, toDisplayString(_ctx.bench.state.status.connected ? _ctx.bench.state.status.hand_percent : "—") + "%", 1)]), createBaseVNode("div", _hoisted_16$1, [
+					_cache[11] || (_cache[11] = createBaseVNode("span", null, "0%", -1)),
+					createBaseVNode("input", {
+						type: "range",
+						min: "0",
+						max: "100",
+						step: "1",
+						"aria-label": "J7 手爪开度滑条",
+						value: _ctx.bench.state.status.hand_percent,
+						disabled: !_ctx.canSlideHand,
+						onInput: _cache[4] || (_cache[4] = (...args) => _ctx.slideHand && _ctx.slideHand(...args))
+					}, null, 40, _hoisted_17$1),
+					_cache[12] || (_cache[12] = createBaseVNode("span", null, "100%", -1))
+				])])]),
+				createBaseVNode("div", _hoisted_18$1, [createBaseVNode("label", null, [_cache[13] || (_cache[13] = createTextVNode("运动速度", -1)), withDirectives(createBaseVNode("input", {
+					"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => _ctx.target.speed = $event),
 					type: "number",
 					min: "0.1",
 					max: "30",
@@ -7846,7 +7835,7 @@
 			])
 		]);
 	}
-	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-4c8ac621"]]);
+	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-5860f5eb"]]);
 	// src/Workbench/Workbench.js?vue&type=script&src=true&lang.js
 	var Workbench_js_vue_type_script_src_true_lang_default = {
 		...Integrated_default,
@@ -8107,7 +8096,7 @@
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.3.2",
+			version: "0.3.3",
 			"private": true,
 			type: "module",
 			scripts: {

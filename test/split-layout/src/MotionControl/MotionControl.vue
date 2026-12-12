@@ -25,19 +25,9 @@
       <button class="quick tone-blue" :disabled="!bench.ready.value" @click="bench.command('!HD_C')">
         <b>HD C</b><span>闭合手爪</span>
       </button>
-      <form class="hand-setting-group" @submit.prevent="bench.command('!HD_POS ' + hand)">
-        <button class="quick hand-position-button" :disabled="!bench.ready.value">
-          <b>HD_POS</b><span>设置开度</span>
-        </button>
-        <label class="unit-input">
-          <input v-model.number="hand" type="number" min="0" max="100" step="1" required aria-label="手爪目标开度" />
-          <span>%</span>
-        </label>
-        <input v-model.number="hand" type="range" min="0" max="100" step="1" aria-label="手爪开度滑条" />
-      </form>
     </section>
     <section class="joints-panel" aria-label="关节运动控制">
-      <div class="joint-column-heading"><span>关节 / 实际</span><span>滑动调节角度</span></div>
+      <div class="joint-column-heading"><span>关节 / 实际</span><span>关节角度 / 手爪开度</span></div>
       <div class="joint-rows">
         <div v-for="(bounds, axis) in jointLimits" :key="axis" class="joint-row">
           <div class="joint-name">
@@ -49,6 +39,17 @@
                    :min="bounds[0]" :max="bounds[1]" step="0.1" :aria-label="'J' + (axis + 1) + ' 目标滑条'"
                    @input="slide(axis, $event)" />
             <span>{{ bounds[1] }}°</span>
+          </div>
+        </div>
+        <div class="joint-row" title="手爪开度">
+          <div class="joint-name">
+            <b>J7</b><small>{{ bench.state.status.connected ? bench.state.status.hand_percent : '—' }}%</small>
+          </div>
+          <div class="joint-slider">
+            <span>0%</span>
+            <input type="range" min="0" max="100" step="1" aria-label="J7 手爪开度滑条"
+                   :value="bench.state.status.hand_percent" :disabled="!canSlideHand" @input="slideHand" />
+            <span>100%</span>
           </div>
         </div>
       </div>
