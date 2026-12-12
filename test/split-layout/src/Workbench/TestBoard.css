@@ -22,7 +22,8 @@ body:not(.board-two) .test-board-preview {
   --preview-height: 860px;
   --panel-gap: 6px;
   --bottom-space: 7px;
-  width: 1821.296px;
+  --control-width: 786px;
+  width: calc(999.296px + var(--panel-gap) + var(--control-width));
   grid-template-rows: minmax(0, 1fr);
 }
 
@@ -35,10 +36,15 @@ body:not(.board-two) .test-board-preview .integrated-shell {
 }
 
 body:not(.board-two) .test-board-content {
+  grid-template-columns: max(28%, calc(100% - var(--control-width) - var(--panel-gap))) minmax(0, 1fr);
   max-height: calc(var(--preview-height) + var(--bottom-space));
   grid-template-rows: minmax(0, 1fr) clamp(132px, calc(100% - 626px), 234px);
   padding-bottom: var(--bottom-space);
   gap: var(--panel-gap);
+}
+
+body:not(.board-two) .test-board-preview .test-board-control-stack :is(.quick, .segment-label) span {
+  font-size: 14.5px;
 }
 
 body:not(.board-two) .test-board-preview .connection-bar {
