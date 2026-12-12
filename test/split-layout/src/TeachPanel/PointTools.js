@@ -77,7 +77,7 @@ export function usePointTools(view, bench) {
     dismiss()
     if (locked.value || (!item && readOnly.value)) return
     pending.value = item || null
-    dialog.value.showModal()
+    bench.openDialog(dialog.value)
   }
   async function confirmRemoval() {
     dialog.value.close()

@@ -5,8 +5,15 @@
   overflow: hidden;
 }
 
-.test-board-preview {
+body {
   --test-board-scale: 0.72;
+  --panel-border: #b9cfe2;
+  --panel-shadow: 0 6px 20px #183c6026;
+  --panel-ink: #284c6c;
+  --panel-tint: #edf5fb;
+}
+
+.test-board-preview {
   position: relative;
   left: 50%;
   top: 50%;
@@ -369,22 +376,6 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 .test-board-preview .device-diagnostics {
   position: relative;
   z-index: 12;
-}
-
-.test-board-preview .feedback-toast {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 30;
-  width: min(420px, calc(100% - 20px));
-  border: 1px solid #f2bd65;
-  border-left-width: 4px;
-  border-radius: 6px;
-  box-shadow: 0 8px 24px #26425e2b;
-}
-
-.test-board-preview .feedback-toast.error {
-  border-color: #e78b81;
 }
 
 .test-board-content .motion-layout {

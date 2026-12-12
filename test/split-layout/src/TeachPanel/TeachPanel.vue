@@ -14,6 +14,14 @@
       <button class="button" :disabled="bench.state.busy" @click="leave">结束采点</button>
     </div>
     <Teach :bench="editor" />
+    <dialog ref="draftDialog" class="origin-choice" aria-labelledby="draft-title" @close="resolveDraft">
+      <h3 id="draft-title">{{ draftQuestion?.title }}</h3>
+      <p>{{ draftQuestion?.message }}</p>
+      <footer>
+        <button autofocus @click="draftDialog.close('cancel')">取消</button>
+        <button class="confirm-remove" @click="draftDialog.close('continue')">放弃修改并继续</button>
+      </footer>
+    </dialog>
   </section>
 </template>
 

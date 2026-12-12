@@ -13,7 +13,7 @@
     </div>
     <div class="popup-stack">
       <div v-for="item in messages" v-show="!hidden.includes(item.key)" :key="item.key"
-           class="feedback-toast" :class="{ error: item.error }"
+           class="feedback-toast" :class="{ error: item.error, notice: item.key === 'feedback' && !item.error }"
            :role="item.error ? 'alert' : 'status'">
         <Icon name="info" />
         <span tabindex="0" aria-label="提示详情">

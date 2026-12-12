@@ -144,21 +144,22 @@
     </Teleport>
     <dialog ref="dialog" class="origin-choice" aria-labelledby="remove-title">
       <h3 id="remove-title">{{ pending ? '删除程序' : '清空点位' }}</h3>
-      <p v-if="pending">删除“{{ pending.name }}”及其 {{ pending.points.length }} 个已保存点位？此操作无法撤销。</p>
+      <p v-if="pending">删除“{{ pending.name }}”及其 {{ pending.points.length }} 个已保存点位？</p>
+      <p v-if="pending" class="remove-note">删除后无法恢复。</p>
       <p v-if="pending && pending.id === program.id && dirty">当前未保存的修改也会丢失。</p>
       <p v-if="!pending">清空当前程序的 {{ program.points.length }} 个点位？保存前可按 Ctrl+Z 撤销。</p>
       <footer>
-        <button class="button" autofocus @click="dialog.close()">取消</button>
-        <button class="button confirm-remove" @click="confirmRemoval">{{ pending ? '确认删除' : '确认清空' }}</button>
+        <button autofocus @click="dialog.close()">取消</button>
+        <button class="confirm-remove" @click="confirmRemoval">{{ pending ? '确认删除' : '确认清空' }}</button>
       </footer>
     </dialog>
     <dialog ref="originDialog" class="origin-choice" aria-labelledby="origin-question">
       <h3 id="origin-question">正式回放前，是否先返回录制起点 P0？</h3>
       <p>从第 {{ options.start_index + 1 }} 点按顺序播放，共 {{ options.loops }} 轮。只在首轮前返回一次。</p>
       <footer>
-        <button class="button" autofocus @click="originDialog.close()">取消</button>
-        <button class="button" @click="play(false)">直接顺序播放</button>
-        <button class="button primary" @click="play(true)">先回 P0 再播放</button>
+        <button autofocus @click="originDialog.close()">取消</button>
+        <button @click="play(false)">直接顺序播放</button>
+        <button class="primary" @click="play(true)">先回 P0 再播放</button>
       </footer>
     </dialog>
     <section class="playback-bar" aria-label="程序回放">

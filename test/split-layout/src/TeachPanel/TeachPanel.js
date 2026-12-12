@@ -66,7 +66,7 @@ const Teach = {
     function run(point) {
       if (!props.bench.visible || !props.bench.canMove.value) return
       if (point) return view.run(point)
-      if (hasOrigin.value) return originDialog.value.showModal()
+      if (hasOrigin.value) return props.bench.openDialog(originDialog.value)
       return play(false)
     }
     async function play(returnOrigin, reverse = false) {
@@ -95,6 +95,19 @@ export default {
   emits: ['preview'],
   setup(props, { emit }) {
     const { bench } = props
+    const draftDialog = ref(null)
+    const draftQuestion = ref(null)
+    function openDialog(dialog) {
+      bench.state.notice = ''
+      dialog.showModal()
+    }
+    function resolveDraft() {
+      draftQuestion.value?.resolve(draftDialog.value.returnValue === 'continue' && props.visible)
+      draftQuestion.value = null
+    }
+    watch(() => props.visible, visible => {
+      if (!visible) draftDialog.value?.close('cancel')
+    })
     const axis = ref(0)
     const status = computed(() => bench.state.status)
     const limits = computed(() => jointLimits[axis.value] ?? handLimits)
@@ -104,6 +117,7 @@ export default {
       status.value.active || !status.value.connected)
     const editor = {
       ...bench,
+      openDialog,
       get visible() { return props.visible },
       preview(rows, index) { emit('preview', rows, index) },
       ready: computed(() => bench.ready.value && !blocked.value),
@@ -113,8 +127,13 @@ export default {
       })),
       // 模拟动作可直接执行，覆盖未保存的草稿仍需明确确认。
       confirm(title, message) {
-        if (message.includes('尚未保存')) return window.confirm(message)
-        return bench.confirm(title, message)
+        if (!message.includes('尚未保存')) return bench.confirm(title, message)
+        if (!props.visible || draftQuestion.value) return false
+        return new Promise(resolve => {
+          draftQuestion.value = { title, message, resolve }
+          draftDialog.value.returnValue = 'cancel'
+          openDialog(draftDialog.value)
+        })
       },
     }
     function chooseAxis({ target }) {
@@ -128,6 +147,7 @@ export default {
     function leave() {
       return bench.perform(() => request('/teach/mode', 'POST', { enabled: false }), '已结束模拟采点')
     }
-    return { axis, status, limits, value, blocked, editor, chooseAxis, drag, leave }
+    return { axis, status, limits, value, blocked, editor, chooseAxis, drag, leave,
+      draftDialog, draftQuestion, resolveDraft }
   },
 }
