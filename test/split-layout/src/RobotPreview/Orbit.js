@@ -14,7 +14,7 @@ const sphere = Math.hypot(35 + 146, 73) + reach
 // 只依赖视角和画布比例。取圆柱与外接球两种投影上界中较小者。
 export function fixedProjection(aspect, pitch, zoom) {
   const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch))
-  const h = Math.max(Math.min(sphere, upright), radial / aspect) * 1.045 / zoom
+  const h = Math.max(Math.min(sphere, upright), radial / aspect) * 1.015 / zoom
   const w = h * aspect
   return new Matrix4().makeOrthographic(-w, w, h, -h, -1000, 1000)
 }

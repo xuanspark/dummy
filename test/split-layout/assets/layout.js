@@ -10593,7 +10593,7 @@ THE SOFTWARE.
 	var sphere = Math.hypot(181, 73) + reach;
 	function fixedProjection(aspect, pitch, zoom) {
 		const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch));
-		const h = Math.max(Math.min(sphere, upright), radial / aspect) * 1.045 / zoom;
+		const h = Math.max(Math.min(sphere, upright), radial / aspect) * 1.015 / zoom;
 		const w = h * aspect;
 		return new Matrix4().makeOrthographic(-w, w, h, -h, -1e3, 1e3);
 	}
@@ -11367,7 +11367,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.5.3",
+			version: "0.5.4",
 			"private": true,
 			type: "module",
 			scripts: {

@@ -574,7 +574,7 @@
   flex-direction: column;
   justify-content: center;
   min-height: 0;
-  padding: 2px 7px 4px;
+  padding: 2px 0 4px;
 }
 .model-stage[data-v-eedf3ea2] {
   position: relative;
@@ -981,7 +981,7 @@ input[type="checkbox"] { accent-color: #2b73bd;
   overflow: auto;
 }
 .test-board-preview .integrated-shell {
-  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr) minmax(0, 29%);
+  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr) minmax(0, 26.5%);
 }
 .test-board-content {
   display: grid;
@@ -1015,11 +1015,11 @@ input[type="checkbox"] { accent-color: #2b73bd;
   aspect-ratio: 1 / 1;
   height: auto;
   align-self: center;
-  width: min(100cqh, 44cqw);
+  width: min(100cqh, 44cqw, calc(100cqw - 790px));
 }
 .test-board-preview-pane > .robot-preview-card {
   height: 100%;
-  padding: 4px;
+  padding: 0;
 }
 .test-board-control-stack {
   container-type: inline-size;
