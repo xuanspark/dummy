@@ -31,15 +31,18 @@
     <DeviceDiagnostics :bench="bench" />
 
     <main class="test-board-content" aria-label="基础控制和运动控制测试板">
-      <section class="test-board-pane" aria-label="基础控制">
-        <div class="test-board-basic-layout">
-          <RobotPreview :bench="bench" />
+      <section class="test-board-pane test-board-preview-pane" aria-label="三维预览">
+        <RobotPreview :bench="bench" />
+      </section>
+
+      <div class="test-board-control-stack">
+        <section class="test-board-pane" aria-label="基础控制">
           <BasicSettings :bench="bench" />
-        </div>
-      </section>
-      <section class="test-board-pane" aria-label="运动控制">
-        <MotionControl :bench="bench" />
-      </section>
+        </section>
+        <section class="test-board-pane" aria-label="运动控制">
+          <MotionControl :bench="bench" />
+        </section>
+      </div>
     </main>
 
     <section class="terminal-panel test-board-terminal" aria-label="设备终端">
