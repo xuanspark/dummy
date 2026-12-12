@@ -10869,7 +10869,7 @@ THE SOFTWARE.
 		const y = new Vector3(0, 1, 0);
 		turn(new Vector3(0, 0, 1), j1, 0, 35, 0);
 		turn(x, j2, 0, 0, 110);
-		turn(x, 90 - j3, 0, 0, 256);
+		turn(x, j3 - 180 - 90, 0, 0, 256);
 		turn(y, j4, -.7, 0, 204);
 		turn(x, -j5, 0, 115, 204);
 		turn(y, j6, -.7, 0, 204);
@@ -10995,6 +10995,8 @@ THE SOFTWARE.
 		};
 	}
 	// src/RobotPreview/RobotPreview.js?vue&type=script&src=true&lang.js
+	var defaultYaw = -.32;
+	var defaultPitch = .14;
 	var RobotPreview_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "RobotPreview",
 		props: { bench: {
@@ -11017,8 +11019,8 @@ THE SOFTWARE.
 			const pose = computed(() => [...joints.value, status.value?.hand_percent ?? 0]);
 			const statusText = computed(() => status.value?.simulation ? "离线模拟" : "设备反馈");
 			let viewer, observer, frame, previous, pointer;
-			let yaw = .56;
-			let pitch = .32;
+			let yaw = defaultYaw;
+			let pitch = defaultPitch;
 			function draw() {
 				if (!viewer || frame) return;
 				frame = requestAnimationFrame(() => {
@@ -11046,8 +11048,8 @@ THE SOFTWARE.
 				draw();
 			}
 			function reset() {
-				yaw = .56;
-				pitch = .32;
+				yaw = defaultYaw;
+				pitch = defaultPitch;
 				draw();
 			}
 			onMounted(async () => {
@@ -11570,7 +11572,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.4.1",
+			version: "0.4.2",
 			"private": true,
 			type: "module",
 			scripts: {

@@ -1,6 +1,9 @@
 import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { createViewer } from './Viewer.js'
 
+const defaultYaw = -0.32
+const defaultPitch = 0.14
+
 export default defineComponent({
   name: 'RobotPreview',
   props: { bench: { type: Object, required: true } },
@@ -13,8 +16,8 @@ export default defineComponent({
     const pose = computed(() => [...joints.value, status.value?.hand_percent ?? 0])
     const statusText = computed(() => status.value?.simulation ? '离线模拟' : '设备反馈')
     let viewer, observer, frame, previous, pointer
-    let yaw = 0.56
-    let pitch = 0.32
+    let yaw = defaultYaw
+    let pitch = defaultPitch
     function draw() {
       if (!viewer || frame) return
       frame = requestAnimationFrame(() => {
@@ -37,8 +40,8 @@ export default defineComponent({
       draw()
     }
     function reset() {
-      yaw = 0.56
-      pitch = 0.32
+      yaw = defaultYaw
+      pitch = defaultPitch
       draw()
     }
     onMounted(async () => {

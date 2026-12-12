@@ -7,7 +7,7 @@ const palette = [0xc8d9e7, 0x263e54, 0x347aab, 0x7892a8]
 const radians = Math.PI / 180
 const translate = (x, y, z) => new Matrix4().makeTranslation(x, y, z)
 
-// 网格已展开至 HOME，绕装配体坐标下的轴心逐级累乘。
+// 绕装配体坐标下的轴心逐级累乘，腕部轴心保留在网格局部坐标系中。
 function transforms([j1, j2, j3, j4, j5, j6, opening]) {
   const chain = [new Matrix4()]
   function turn(axis, degrees, x, y, z) {
@@ -19,7 +19,9 @@ function transforms([j1, j2, j3, j4, j5, j6, opening]) {
   const y = new Vector3(0, 1, 0)
   turn(new Vector3(0, 0, 1), j1, 0, 35, 0)
   turn(x, j2, 0, 0, 110)
-  turn(x, 90 - j3, 0, 0, 256)
+  // 网格从折叠位（J3=180°）预转了正 90°，先抵消预转，再按关节增量展开。
+  const elbowFromRest = j3 - 180
+  turn(x, elbowFromRest - 90, 0, 0, 256)
   turn(y, j4, -0.7, 0, 204)
   turn(x, -j5, 0, 115, 204)
   turn(y, j6, -0.7, 0, 204)
