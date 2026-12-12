@@ -46,10 +46,10 @@
             <b>J7</b><small>{{ format(bench.state.status.hand_percent) }}%</small>
           </div>
           <div class="joint-slider">
-            <span>0%</span>
-            <input type="range" min="0" max="100" step="1" aria-label="J7 手爪开度滑条"
+            <span>{{ handLimits[0] }}%</span>
+            <input type="range" :min="handLimits[0]" :max="handLimits[1]" step="1" aria-label="J7 手爪开度滑条"
                    :value="bench.state.status.hand_percent" :disabled="!canSlideHand" @input="slideHand" />
-            <span>100%</span>
+            <span>{{ handLimits[1] }}%</span>
           </div>
         </div>
       </div>

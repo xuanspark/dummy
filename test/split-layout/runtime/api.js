@@ -8,6 +8,7 @@ export { home, jointLimits, newPoint, taskNames } from '../../cs/source/api.js'
 const clone = value => JSON.parse(JSON.stringify(value))
 const storageKey = 't3-split-layout-programs-v1'
 export const restPose = Object.freeze([0, -75, 180, 0, 0, 0])
+export const handLimits = Object.freeze([0, 100])
 const status = {
   simulation: true, connected: true, enabled: true, homed: false,
   teaching: false, active: false, active_task_id: null, queue: 0,
@@ -65,7 +66,7 @@ function validatePoint(point, maxSpeed = 100) {
   }
   if (!Number.isFinite(point.speed) || point.speed <= 0 || point.speed > maxSpeed) throw new Error('运动速度超出允许范围')
   if (point.hand_action === 'percent' && (!Number.isFinite(point.hand_percent) ||
-    point.hand_percent < 0 || point.hand_percent > 100)) throw new Error('手爪开度范围为0～100')
+    point.hand_percent < handLimits[0] || point.hand_percent > handLimits[1])) throw new Error('手爪开度范围为0～100')
   if (point.dwell_ms !== undefined && (!Number.isFinite(point.dwell_ms) ||
     point.dwell_ms < 0 || point.dwell_ms > 3600000)) throw new Error('停留时间应为 0～3600 秒')
 }
@@ -87,7 +88,7 @@ export function slideJoint(axis, angle) {
 }
 
 export function slideHand(value) {
-  if (!movementAllowed(status) || !Number.isFinite(value) || value < 0 || value > 100) return
+  if (!movementAllowed(status) || !Number.isFinite(value) || value < handLimits[0] || value > handLimits[1]) return
   status.hand_percent = value
   log('离线滑动：J7 → ' + value + '%', 'tx')
 }
@@ -95,7 +96,7 @@ export function slideHand(value) {
 export function dragAxis(axis, value) {
   if (!status.simulation || !status.connected || !status.teaching || status.active ||
       status.state !== 'NORMAL' || !Number.isFinite(value)) return
-  const limits = axis === 6 ? [0, 100] : jointLimits[axis]
+  const limits = axis === 6 ? handLimits : jointLimits[axis]
   if (!limits || value < limits[0] || value > limits[1]) return
   if (axis === 6) status.hand_percent = value
   else status.joints_deg[axis] = value
@@ -134,7 +135,7 @@ function commandPoints(command) {
   }
   if (/^!HD_POS\b/.test(command)) {
     const value = Number(command.split(/\s+/).slice(1).join(' ') || NaN)
-    if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error('手爪开度范围为0～100')
+    if (!Number.isFinite(value) || value < handLimits[0] || value > handLimits[1]) throw new Error('手爪开度范围为0～100')
     return [{ hand_action: 'percent', hand_percent: value, requiresHome: true }]
   }
   if (/^[&>@]/.test(command)) {

@@ -1,6 +1,6 @@
 import { computed, watch } from 'vue'
 import MotionControl from '../../../cs/source/Integrated/MotionControl/MotionControl.js'
-import { slideHand as setOpening, slideJoint, setPointSpeed } from '../../runtime/api.js'
+import { handLimits, slideHand as setOpening, slideJoint, setPointSpeed } from '../../runtime/api.js'
 
 export default {
   ...MotionControl,
@@ -46,6 +46,6 @@ export default {
       }
       bench.refresh()
     }
-    return { ...view, slide, canSlide, slideHand, canSlideHand, changeSpeed, execution }
+    return { ...view, handLimits, slide, canSlide, slideHand, canSlideHand, changeSpeed, execution }
   },
 }

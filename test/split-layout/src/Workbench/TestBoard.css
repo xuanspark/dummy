@@ -207,7 +207,7 @@ body:not(.board-two) .test-board-preview .terminal-heading {
 
 /* 双栏读数排成一行，腾出的高度用于下移底座。 */
 body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   line-height: 16px;
   column-gap: 0;
 }

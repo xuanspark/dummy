@@ -8023,6 +8023,7 @@ THE SOFTWARE.
 		0,
 		0
 	]);
+	var handLimits = Object.freeze([0, 100]);
 	var status = {
 		simulation: true,
 		connected: true,
@@ -8114,7 +8115,7 @@ THE SOFTWARE.
 	function validatePoint(point, maxSpeed = 100) {
 		if (!Array.isArray(point.joints_deg) || point.joints_deg.length !== 6 || point.joints_deg.some((value, index) => !Number.isFinite(value) || value < jointLimits[index][0] || value > jointLimits[index][1])) throw new Error("关节目标超出允许范围");
 		if (!Number.isFinite(point.speed) || point.speed <= 0 || point.speed > maxSpeed) throw new Error("运动速度超出允许范围");
-		if (point.hand_action === "percent" && (!Number.isFinite(point.hand_percent) || point.hand_percent < 0 || point.hand_percent > 100)) throw new Error("手爪开度范围为0～100");
+		if (point.hand_action === "percent" && (!Number.isFinite(point.hand_percent) || point.hand_percent < handLimits[0] || point.hand_percent > handLimits[1])) throw new Error("手爪开度范围为0～100");
 		if (point.dwell_ms !== void 0 && (!Number.isFinite(point.dwell_ms) || point.dwell_ms < 0 || point.dwell_ms > 36e5)) throw new Error("停留时间应为 0～3600 秒");
 	}
 	function setPointSpeed(speed) {
@@ -8134,13 +8135,13 @@ THE SOFTWARE.
 		log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°`);
 	}
 	function slideHand(value) {
-		if (!movementAllowed(status) || !Number.isFinite(value) || value < 0 || value > 100) return;
+		if (!movementAllowed(status) || !Number.isFinite(value) || value < handLimits[0] || value > handLimits[1]) return;
 		status.hand_percent = value;
 		log("离线滑动：J7 → " + value + "%", "tx");
 	}
 	function dragAxis(axis, value) {
 		if (!status.simulation || !status.connected || !status.teaching || status.active || status.state !== "NORMAL" || !Number.isFinite(value)) return;
-		const limits = axis === 6 ? [0, 100] : jointLimits[axis];
+		const limits = axis === 6 ? handLimits : jointLimits[axis];
 		if (!limits || value < limits[0] || value > limits[1]) return;
 		if (axis === 6) status.hand_percent = value;
 		else status.joints_deg[axis] = value;
@@ -8212,7 +8213,7 @@ THE SOFTWARE.
 		}
 		if (/^!HD_POS\b/.test(command)) {
 			const value = Number(command.split(/\s+/).slice(1).join(" ") || NaN);
-			if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error("手爪开度范围为0～100");
+			if (!Number.isFinite(value) || value < handLimits[0] || value > handLimits[1]) throw new Error("手爪开度范围为0～100");
 			return [{
 				hand_action: "percent",
 				hand_percent: value,
@@ -10915,6 +10916,7 @@ THE SOFTWARE.
 		};
 	}
 	// src/RobotPreview/RobotPreview.js?vue&type=script&src=true&lang.js
+	var ranges = [...jointLimits, handLimits];
 	var defaultYaw = 0;
 	var defaultPitch = 0;
 	var RobotPreview_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
@@ -10937,7 +10939,19 @@ THE SOFTWARE.
 				if (!Array.isArray(angles) || angles.length !== 6 || !angles.every(Number.isFinite)) return null;
 				return [...angles, snapshot.hand_percent ?? null];
 			});
-			const joints = computed(() => pose.value?.slice(0, 6) ?? []);
+			const readings = computed(() => ranges.map(([min, max], index) => {
+				const value = pose.value?.[index];
+				const unit = index === 6 ? "%" : "°";
+				const known = Number.isFinite(value);
+				const outside = known && (value < min || value > max);
+				return {
+					label: "J" + (index + 1),
+					text: known ? value.toFixed(1) + unit : "—",
+					range: min + unit + " ～ " + max + unit,
+					position: known ? Math.max(0, Math.min(1, (value - min) / (max - min))) * 100 : null,
+					outside
+				};
+			}));
 			const statusText = computed(() => status.value?.simulation ? "离线模拟" : !status.value?.joints_deg ? "等待反馈" : status.value.stale ? "反馈中断" : "设备反馈");
 			let viewer, observer, frame, pointer;
 			let yaw = defaultYaw;
@@ -11023,7 +11037,7 @@ THE SOFTWARE.
 			return {
 				canvas,
 				stage,
-				joints,
+				readings,
 				statusText,
 				error,
 				start,
@@ -11061,8 +11075,8 @@ THE SOFTWARE.
 	var _hoisted_11$2 = ["title"];
 	var _hoisted_12$2 = { key: 1 };
 	var _hoisted_13$2 = {
-		key: 0,
-		class: "robot-preview-readout"
+		class: "robot-preview-readout",
+		"aria-label": "七通道软件行程"
 	};
 	function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
 		return openBlock(), createElementBlock("section", _hoisted_1$4, [createBaseVNode("header", _hoisted_2$4, [createBaseVNode("div", null, [
@@ -11097,11 +11111,23 @@ THE SOFTWARE.
 				onDblclick: _cache[6] || (_cache[6] = (...args) => _ctx.reset && _ctx.reset(...args))
 			}, null, 46, _hoisted_11$2),
 			_ctx.error ? (openBlock(), createElementBlock("span", _hoisted_12$2, toDisplayString(_ctx.error), 1)) : createCommentVNode("v-if", true)
-		], 512), _ctx.bench.state.status.simulation ? (openBlock(), createElementBlock("div", _hoisted_13$2, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.joints, (value, index) => {
-			return openBlock(), createElementBlock("span", { key: index }, "J" + toDisplayString(index + 1) + " " + toDisplayString(value.toFixed(1)) + "°", 1);
-		}), 128))])) : createCommentVNode("v-if", true)])]);
+		], 512), createBaseVNode("div", _hoisted_13$2, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.readings, (item) => {
+			return openBlock(), createElementBlock("div", {
+				key: item.label,
+				class: normalizeClass(["travel", { outside: item.outside }]),
+				tabindex: "0"
+			}, [
+				createBaseVNode("b", null, toDisplayString(item.label), 1),
+				createTextVNode(" " + toDisplayString(item.text) + " ", 1),
+				item.position !== null ? (openBlock(), createElementBlock("i", {
+					key: 0,
+					style: normalizeStyle({ left: item.position + "%" })
+				}, null, 4)) : createCommentVNode("v-if", true),
+				createBaseVNode("small", null, toDisplayString(item.outside ? "超出范围 · " : "") + toDisplayString(item.range), 1)
+			], 2);
+		}), 128))])])]);
 	}
-	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$3], ["__scopeId", "data-v-4439f313"]]);
+	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$3], ["__scopeId", "data-v-62ce4b2f"]]);
 	// ../cs/source/Integrated/MotionControl/MotionControl.js
 	var MotionControl_default$1 = {
 		...MotionControl_default$3,
@@ -11191,6 +11217,7 @@ THE SOFTWARE.
 			}
 			return {
 				...view,
+				handLimits,
 				slide,
 				canSlide,
 				slideHand: slideHand$1,
@@ -11237,7 +11264,12 @@ THE SOFTWARE.
 	};
 	var _hoisted_16$1 = { class: "joint-name" };
 	var _hoisted_17$1 = { class: "joint-slider" };
-	var _hoisted_18$1 = ["value", "disabled"];
+	var _hoisted_18$1 = [
+		"min",
+		"max",
+		"value",
+		"disabled"
+	];
 	var _hoisted_19$1 = { class: "joint-footer" };
 	var _hoisted_20$1 = { key: 0 };
 	var _hoisted_21$1 = { key: 1 };
@@ -11300,20 +11332,20 @@ THE SOFTWARE.
 						createBaseVNode("span", null, toDisplayString(bounds[1]) + "°", 1)
 					])]);
 				}), 128)), createBaseVNode("div", _hoisted_15$1, [createBaseVNode("div", _hoisted_16$1, [_cache[12] || (_cache[12] = createBaseVNode("b", null, "J7", -1)), createBaseVNode("small", null, toDisplayString(_ctx.format(_ctx.bench.state.status.hand_percent)) + "%", 1)]), createBaseVNode("div", _hoisted_17$1, [
-					_cache[13] || (_cache[13] = createBaseVNode("span", null, "0%", -1)),
+					createBaseVNode("span", null, toDisplayString(_ctx.handLimits[0]) + "%", 1),
 					createBaseVNode("input", {
 						type: "range",
-						min: "0",
-						max: "100",
+						min: _ctx.handLimits[0],
+						max: _ctx.handLimits[1],
 						step: "1",
 						"aria-label": "J7 手爪开度滑条",
 						value: _ctx.bench.state.status.hand_percent,
 						disabled: !_ctx.canSlideHand,
 						onInput: _cache[4] || (_cache[4] = (...args) => _ctx.slideHand && _ctx.slideHand(...args))
 					}, null, 40, _hoisted_18$1),
-					_cache[14] || (_cache[14] = createBaseVNode("span", null, "100%", -1))
+					createBaseVNode("span", null, toDisplayString(_ctx.handLimits[1]) + "%", 1)
 				])])]),
-				createBaseVNode("div", _hoisted_19$1, [_ctx.bench.state.status.simulation === false ? (openBlock(), createElementBlock("label", _hoisted_20$1, "实机只读")) : (openBlock(), createElementBlock("label", _hoisted_21$1, [_cache[15] || (_cache[15] = createTextVNode("点位速度", -1)), withDirectives(createBaseVNode("input", {
+				createBaseVNode("div", _hoisted_19$1, [_ctx.bench.state.status.simulation === false ? (openBlock(), createElementBlock("label", _hoisted_20$1, "实机只读")) : (openBlock(), createElementBlock("label", _hoisted_21$1, [_cache[13] || (_cache[13] = createTextVNode("点位速度", -1)), withDirectives(createBaseVNode("input", {
 					"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => _ctx.target.speed = $event),
 					disabled: _ctx.bench.state.status.active,
 					type: "number",
@@ -11331,7 +11363,7 @@ THE SOFTWARE.
 			])
 		]);
 	}
-	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$2], ["__scopeId", "data-v-0abcab5e"]]);
+	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$2], ["__scopeId", "data-v-8731a8bd"]]);
 	var TeachPanel_js_vue_type_script_src_true_lang_default = {
 		components: { Teach: {
 			...Teach_default,
@@ -11957,7 +11989,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.11.2",
+			version: "0.12.0",
 			"private": true,
 			type: "module",
 			scripts: {

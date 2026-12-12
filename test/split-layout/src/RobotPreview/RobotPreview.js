@@ -1,5 +1,8 @@
 import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { createViewer } from './Viewer.js'
+import { jointLimits, handLimits } from '../../runtime/api.js'
+
+const ranges = [...jointLimits, handLimits]
 
 // 沿肩肘轴正侧视，避免透视方向掩盖折叠间隙。
 const defaultYaw = 0
@@ -23,7 +26,20 @@ export default defineComponent({
       if (!Array.isArray(angles) || angles.length !== 6 || !angles.every(Number.isFinite)) return null
       return [...angles, snapshot.hand_percent ?? null]
     })
-    const joints = computed(() => pose.value?.slice(0, 6) ?? [])
+    const readings = computed(() => ranges.map(([min, max], index) => {
+      const value = pose.value?.[index]
+      const unit = index === 6 ? '%' : '°'
+      const known = Number.isFinite(value)
+      const outside = known && (value < min || value > max)
+      return {
+        label: 'J' + (index + 1),
+        text: known ? value.toFixed(1) + unit : '—',
+        range: min + unit + ' ～ ' + max + unit,
+        // 仅约束标记在刻度内，越界读数仍原样显示。
+        position: known ? Math.max(0, Math.min(1, (value - min) / (max - min))) * 100 : null,
+        outside,
+      }
+    }))
     const statusText = computed(() => status.value?.simulation ? '离线模拟'
       : !status.value?.joints_deg ? '等待反馈' : status.value.stale ? '反馈中断' : '设备反馈')
     let viewer, observer, frame, pointer
@@ -101,7 +117,7 @@ export default defineComponent({
       cancelAnimationFrame(frame)
       viewer?.dispose()
     })
-    return { canvas, stage, joints, statusText, error, start, drag, reset, locked, toggleLock, scale,
+    return { canvas, stage, readings, statusText, error, start, drag, reset, locked, toggleLock, scale,
       closeUp, switchView }
   },
 })

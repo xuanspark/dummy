@@ -117,11 +117,72 @@
 
 .robot-preview-readout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2px 5px;
   padding-top: 2px;
   border-top: 1px solid #e1edf5;
   color: #426887;
   font: 15px/1.4 "Consolas", monospace;
   text-align: center;
+}
+
+.travel {
+  position: relative;
+  margin: 0 6px;
+  background: linear-gradient(#c1d5e5, #c1d5e5) bottom / 100% 2px no-repeat;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.travel b {
+  color: #1766a2;
+}
+
+.travel i {
+  position: absolute;
+  bottom: -1px;
+  width: 6px;
+  height: 4px;
+  transform: translateX(-50%);
+  background: #1575bd;
+  border-radius: 2px;
+}
+
+.travel.outside,
+.travel.outside b {
+  color: #b73127;
+}
+
+.travel.outside i {
+  background: #b73127;
+}
+
+.travel small {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: white;
+  background: #284761;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.travel:is(:hover, :focus-visible) small {
+  display: block;
+}
+
+.travel:first-child small {
+  left: 0;
+  transform: none;
+}
+
+.travel:last-child small {
+  left: auto;
+  right: 0;
+  transform: none;
 }

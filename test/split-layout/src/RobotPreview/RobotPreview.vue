@@ -24,8 +24,13 @@
                 @pointerdown="start" @pointermove="drag" @wheel.prevent="scale" @dblclick="reset" />
         <span v-if="error">{{ error }}</span>
       </div>
-      <div v-if="bench.state.status.simulation" class="robot-preview-readout">
-        <span v-for="(value, index) in joints" :key="index">J{{ index + 1 }} {{ value.toFixed(1) }}°</span>
+      <div class="robot-preview-readout" aria-label="七通道软件行程">
+        <div v-for="item in readings" :key="item.label" class="travel" tabindex="0"
+             :class="{ outside: item.outside }">
+          <b>{{ item.label }}</b> {{ item.text }}
+          <i v-if="item.position !== null" :style="{ left: item.position + '%' }"></i>
+          <small>{{ item.outside ? '超出范围 · ' : '' }}{{ item.range }}</small>
+        </div>
       </div>
     </div>
   </section>
