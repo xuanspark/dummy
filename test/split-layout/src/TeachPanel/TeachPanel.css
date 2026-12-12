@@ -167,7 +167,19 @@
 }
 
 .board-teach .playback-bar > div {
-  flex-basis: 430px;
+  flex-basis: 495px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.board-teach .capture-options input[type="number"] {
+  width: 66px;
+  height: 29px;
+  text-align: center;
+}
+
+.board-teach .capture-options .button {
+  font-size: 13px;
+  min-height: 30px;
 }
 
 .drag-sample,

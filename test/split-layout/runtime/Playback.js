@@ -11,7 +11,7 @@ export function createPlayback(status) {
     const item = pending[0]
     const requested = item.points[item.index % item.points.length]
     const prepare = !status.homed && (item.task || requested.requiresHome)
-    const origin = !prepare && item.origin
+    const origin = !prepare && item.back?.at(-1)
     const point = prepare ? { joints_deg: home, speed: 10, homed: true } : origin || requested
     const start = [...status.joints_deg, status.hand_percent]
     const hand = { open: 100, close: 0, percent: point.hand_percent }[point.hand_action]
@@ -33,8 +33,9 @@ export function createPlayback(status) {
     segment = { target, motion, startTime: now, end, delay: 0, prepare, origin, point }
     status.active = true
     if (item.task) {
-      item.task.current_loop = 1 + Math.floor(item.index / item.points.length)
-      item.task.current_index = item.index % item.points.length
+      const index = origin ? Math.max(0, item.index - 1) : item.index
+      item.task.current_loop = 1 + Math.floor(index / item.points.length)
+      item.task.current_index = index % item.points.length
     }
   }
 
@@ -58,15 +59,18 @@ export function createPlayback(status) {
     }
     if (now < segment.end) return
     if (segment.point.homed !== undefined) status.homed = segment.point.homed
-    // 回到录制起点只在第一轮之前执行，不计入正式点位数。
+    // 回程逐段倒序执行，不重复计数或停留。
     if (segment.prepare || segment.origin) {
-      if (segment.origin) item.origin = null
-      begin(now)
-      return
+      if (segment.origin) item.back.pop()
+    } else {
+      item.index++
+      if (item.task) item.task.completed_points = item.index
+      if (item.origin && item.index % item.points.length === 0 &&
+          (item.index < item.total || item.returnLast)) {
+        item.back = returnPath(item, item.points.length - 1)
+      }
     }
-    item.index++
-    if (item.task) item.task.completed_points = item.index
-    if (item.index === item.total) {
+    if (item.index === item.total && !item.back?.length) {
       pending.shift()
       item.done()
     }
@@ -78,8 +82,19 @@ export function createPlayback(status) {
     if (status.active) begin(now)
   }
 
-  function enqueue(points, done, task, label = '程序回放', origin = null) {
-    pending.push({ points, done, task, label, origin, index: 0, total: task?.total_points ?? points.length })
+  function returnPath(item, count) {
+    return [item.origin, ...item.points.slice(0, count)].map(point => ({ ...point, dwell_ms: 0 }))
+  }
+
+  function enqueue(points, done, task, label = '程序回放', origin = null, returnLast = true) {
+    const item = { points, done, task, label, origin, returnLast, index: 0, total: task?.total_points ?? points.length }
+    if (origin) {
+      const at = point => point.joints_deg.every((angle, i) => Math.abs(angle - status.joints_deg[i]) < 0.001) &&
+        (point.hand_action === 'none' || point.hand_percent === status.hand_percent)
+      const index = at(origin) ? -1 : points.findLastIndex(at)
+      item.back = returnPath(item, Math.max(0, index))
+    }
+    pending.push(item)
     status.queue = pending.length - 1
     if (!segment) {
       const now = performance.now()

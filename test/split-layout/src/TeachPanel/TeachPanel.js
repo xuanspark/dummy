@@ -1,16 +1,22 @@
 import { computed, ref, watch } from 'vue'
-import TeachView from './TeachEditor.vue'
+import TeachView from '../../../cs/source/Integrated/Teach/Teach.js'
 import { usePointTools } from './PointTools.js'
+import { useRecorder } from './Recorder.js'
 import DeleteButton from './DeleteButton.vue'
 import { handFields } from './DraftPose.js'
-import { jointLimits, handLimits, request, dragAxis } from '../../runtime/api.js'
+import { jointLimits, handLimits, request, dragAxis, readStatus, home } from '../../runtime/api.js'
 
 // 复用原有表格。保存后恢复回放起点，避免载入保存结果时将起点重置为首行。
-const Teach = {
+export const teachingEditor = {
   ...TeachView,
   components: { ...TeachView.components, DeleteButton },
   setup(props) {
     const view = TeachView.setup(props)
+    const bench = props.bench
+    const recorder = useRecorder(view, bench)
+    const releaseDialog = ref(null)
+    const nextMode = ref('EDIT')
+    const preparing = ref(false)
     function selectRow(index) {
       view.selected.value = index
     }
@@ -25,35 +31,75 @@ const Teach = {
     watch(() => props.bench.visible, visible => {
       if (!visible) originDialog.value?.close()
       if (!visible) supportDialog.value?.close()
+      if (!visible) releaseDialog.value?.close()
     })
     watch(() => props.bench.state.status.teaching, (active, previous) => {
       if (previous && !active) {
         view.mode.value = 'edit'
       }
     })
-    const canEnter = computed(() => props.bench.ready.value &&
+    const canEnter = computed(() => !preparing.value && props.bench.ready.value &&
       props.bench.state.status.simulation === true && !props.bench.state.status.teaching)
-    async function enter() {
-      if (!canEnter.value) return
-      const result = await props.bench.perform(() => request('/teach/prepare', 'POST'))
-      if (result?.ready && props.bench.visible && canEnter.value) props.bench.openDialog(supportDialog.value)
+    async function enter(target = 'DRAG') {
+      if (!canEnter.value || !bench.visible) return
+      if (view.dirty.value && !await save()) return
+      preparing.value = true
+      try {
+        const result = await bench.perform(async () => {
+          const state = readStatus()
+          if (state.requires_review || state.fault !== 'none' || state.command_mode === 4) throw new Error('当前不可准备示教')
+          if (state.teach_mode === 'EDIT') await request('/teach/mode', 'POST', { enabled: false })
+          const steps = state.enabled ? [] : ['!START']
+          if (!state.enabled || !state.homed || home.some((v, i) => state.joints_deg[i] !== v)) steps.push('!HOME')
+          for (const command of steps) {
+            if (!bench.visible) return
+            await request('/device/command', 'POST', { command })
+            await bench.refresh()
+            while (readStatus().active) {
+              if (!bench.visible || readStatus().state !== 'NORMAL') return
+              await new Promise(resolve => setTimeout(resolve, 50))
+            }
+          }
+          if (!bench.visible) return
+          const ready = await request('/teach/prepare', 'POST')
+          if (target === 'EDIT') return request('/teach/mode', 'POST', { enabled: true, mode: target })
+          return ready
+        })
+        if (result?.ready && bench.visible) bench.openDialog(supportDialog.value)
+      } finally {
+        preparing.value = false
+      }
     }
     async function startDrag() {
       if (!supportDialog.value?.open) return
       supportDialog.value.close()
       if (!props.bench.visible || !canEnter.value) return
       await props.bench.perform(() => request('/teach/mode', 'POST', {
-        enabled: true, supported_by_operator: true,
+        enabled: true, mode: 'DRAG', supported_by_operator: true,
       }))
       if (props.bench.state.status.teaching) {
         editing.value = false
         view.mode.value = 'drag'
       }
     }
-    async function record() {
-      const count = view.program.points.length
-      await view.record()
-      if (view.program.points.length > count) editing.value = true
+    function changeMode(target) {
+      if (!bench.visible || !bench.ready.value || recorder.phase.value !== 'idle') return
+      if (!bench.state.status.teaching && target === 'EDIT') return enter(target)
+      nextMode.value = target
+      if (bench.state.status.teaching) return bench.openDialog(releaseDialog.value)
+      return release()
+    }
+    async function release() {
+      releaseDialog.value?.close()
+      if (!bench.visible || !bench.ready.value) return
+      const enabled = nextMode.value === 'EDIT'
+      const result = await bench.perform(() => request('/teach/mode', 'POST', {
+        enabled, mode: nextMode.value,
+      }), enabled ? '已同步当前位置，进入编辑示教' : '已退出示教，保持当前姿态')
+      if (result) editing.value = enabled && hasOrigin.value
+    }
+    async function stopRecording() {
+      if (await recorder.stop()) changeMode('EDIT')
     }
     async function save() {
       const start = view.options.start_index
@@ -87,16 +133,18 @@ const Teach = {
       if (result && !reverse) editing.value = false
     }
     async function finish() {
+      if (bench.state.status.teach_mode === 'EDIT') await changeMode('OFF')
+      if (bench.state.status.teach_mode !== 'OFF') return
       await view.finish()
       if (!props.bench.state.status.teaching) editing.value = false
     }
-    return { ...view, ...usePointTools(view, props.bench), selectRow, openings, canEnter, enter, record,
+    return { ...view, ...usePointTools(view, props.bench), ...recorder, selectRow, openings, canEnter, enter,
+      changeMode, releaseDialog, nextMode, release, stopRecording, preparing,
       finish, save, run, play, originDialog, canPreview, supportDialog, startDrag }
   },
 }
 
-export default {
-  components: { Teach },
+export const teachingPanel = {
   props: { bench: { type: Object, required: true }, visible: Boolean },
   setup(props) {
     const { bench } = props
@@ -148,10 +196,7 @@ export default {
       dragAxis(axis.value, event.target.valueAsNumber)
       bench.refresh()
     }
-    function leave() {
-      return bench.perform(() => request('/teach/mode', 'POST', { enabled: false }), '已结束模拟采点')
-    }
-    return { axis, status, limits, value, blocked, editor, chooseAxis, drag, leave,
+    return { axis, status, limits, value, blocked, editor, chooseAxis, drag,
       draftDialog, draftQuestion, resolveDraft }
   },
 }

@@ -1,28 +1,30 @@
-<script src="../../../cs/source/Integrated/Teach/Teach.js"></script>
+<script src="./TeachEditor.js"></script>
 
 <template>
   <div class="teach-layout">
     <section class="teach-toolbar" aria-label="示教方式与操作">
       <div class="teach-actions">
-        <button class="quick tone-green" :disabled="!canEnter" @click="enter">
-          <b>TEACH ON</b><span>进入示教</span>
+        <button class="quick tone-green" :disabled="!canEnter || bench.state.status.teach_mode === 'EDIT'" @click="enter()">
+          <b>TEACH ON</b><span>{{ preparing ? '准备 HOME' : '进入示教' }}</span>
         </button>
-        <button class="quick mode-button" :class="{ active: mode === 'edit' }" :disabled="bench.state.busy || bench.state.status.teaching" @click="mode = 'edit'">
-          <b>EDIT</b><span>编辑示教</span>
-        </button>
-        <button class="quick mode-button" :class="{ active: mode === 'drag' }" :disabled="bench.state.busy" @click="mode = 'drag'">
+        <button class="quick mode-button" :class="{ active: mode === 'drag' }" :disabled="!canEnter" @click="enter()">
           <b>DRAG</b><span>拖动示教</span>
+        </button>
+        <button class="quick mode-button" :class="{ active: bench.state.status.teach_mode === 'EDIT' }"
+                :disabled="!bench.ready.value || phase !== 'idle' || bench.state.status.teach_mode === 'EDIT'" @click="changeMode('EDIT')">
+          <b>EDIT</b><span>编辑示教</span>
         </button>
         <button class="quick tone-blue" :disabled="locked" @click="create">
           <b>NEW</b><span>新建程序</span>
         </button>
-        <button class="quick tone-gray" :disabled="!bench.ready.value" title="保存点位、退出示教、回REST、闭合手爪并失能" @click="finish">
-          <b>TEACH OFF</b><span>退出并休息</span>
+        <button class="quick tone-gray" :disabled="!bench.ready.value || phase !== 'idle' || bench.state.status.teach_mode === 'OFF'"
+                title="退出示教并保持当前位置" @click="changeMode('OFF')">
+          <b>TEACH OFF</b><span>退出示教</span>
         </button>
       </div>
       <div class="teach-mode">
         <i class="state-dot"></i>
-        <b>{{ bench.state.status.teaching ? '拖动示教中' : mode === 'drag' ? '待进入示教' : '编辑示教' }}</b>
+        <b>{{ bench.state.status.teaching ? '拖动示教中' : bench.state.status.teach_mode === 'EDIT' ? '编辑示教' : '未进入示教' }}</b>
       </div>
     </section>
 
@@ -57,10 +59,17 @@
         <div class="capture-options">
           <button v-if="canPreview" class="button reverse-preview" :disabled="!bench.canMove.value"
                   @click="play(false, true)">反向试放至 P0</button>
-          <label v-if="mode === 'drag'">
-            <input v-model="includeHand" type="checkbox" :disabled="bench.state.busy" aria-label="同时采集手爪开度" />
-            同时采集手爪开度
-          </label>
+          <template v-if="mode === 'drag'">
+            <button class="button" :disabled="!bench.ready.value || phase !== 'idle'"
+                    title="从 HOME 开始，已有点位时另建程序" @click="start">开始录制</button>
+            <button class="button" :disabled="!bench.ready.value || phase === 'idle'" @click="toggle">
+              {{ phase === 'paused' ? '继续录制' : '暂停录制' }}
+            </button>
+            <button class="button" :disabled="!bench.ready.value || phase === 'idle'" @click="stopRecording">停止录制</button>
+            <label>周期<input v-model.number="period" type="number" min="50" max="2000"
+                            aria-label="采样周期" :disabled="phase !== 'idle'" />ms</label>
+            <span>{{ phase === 'running' ? '● 录制中' : phase === 'paused' ? '已暂停' : '待录制' }} · {{ (elapsed / 1000).toFixed(1) }} 秒 · {{ count }} 帧</span>
+          </template>
           <template v-if="mode === 'edit'">
             <button class="button point-order" :disabled="readOnly || selected <= 0 || !currentPoint"
                     @click="edit('move', selected, selected - 1)">↑ 上移</button>
@@ -68,9 +77,8 @@
                     @click="edit('move', selected, selected + 1)">↓ 下移</button>
             <span>J7 灰字为保持，输入 0 为闭合</span>
           </template>
-          <span v-else>{{ includeHand ? '默认记录六轴与手爪开度；回放时开度未变不动作' : '仅记录六轴，未采手爪的点回放不发手爪动作' }}</span>
         </div>
-        <div class="point-sheet">
+        <div ref="sheet" class="point-sheet">
           <table class="point-table" aria-label="示教点位编辑">
             <colgroup>
               <col class="index-col" /><col v-for="n in 7" :key="n" class="axis-col" />
@@ -112,7 +120,10 @@
                   <div class="point-actions">
                     <button class="button point-go" :disabled="!bench.canMove.value"
                             :aria-label="'执行第' + (index + 1) + '点'" title="执行" @click.stop="selected = index; run(point, index)">
-                      <Icon name="play" />
+                      <span v-if="bench.state.status.point_progress?.number === index + 1">
+                        {{ bench.state.status.point_progress.percent }}%
+                      </span>
+                      <Icon v-else name="play" />
                     </button>
                     <DeleteButton :disabled="readOnly" :aria-label="'删除第' + (index + 1) + '点'"
                                   @click.stop="edit('delete', index)" />
@@ -123,10 +134,8 @@
           </table>
           <button v-if="mode === 'edit'" class="add-point" :disabled="readOnly || program.points.length >= 1000"
                   @click="edit('add')"><Icon name="plus" />添加示教点</button>
-          <button v-else class="add-point" :disabled="!bench.ready.value || !bench.state.status.teaching"
-                  @click="record"><Icon name="point" />记录当前位置</button>
           <div v-if="!program.points.length" class="editor-empty">
-            {{ mode === 'drag' ? '回 HOME → 扶稳确认 → 失能后拖动' : '按行编排动作，直接修改对应参数' }}
+            {{ mode === 'drag' ? '在 HOME 开始录制，再拖动关节或手爪' : '按行编排动作，直接修改对应参数' }}
           </div>
         </div>
         <div class="program-footer">
@@ -169,20 +178,32 @@
         <button class="primary" @click="startDrag">已扶稳，开始拖动示教</button>
       </footer>
     </dialog>
+    <dialog ref="releaseDialog" class="origin-choice" aria-labelledby="release-title">
+      <h3 id="release-title">{{ nextMode === 'EDIT' ? '进入编辑示教' : '退出拖动示教' }}</h3>
+      <p>请扶稳机械臂。确认后将同步当前姿态并模拟恢复使能，保持当前位置。</p>
+      <footer>
+        <button autofocus @click="releaseDialog.close()">取消</button>
+        <button class="primary" @click="release">已扶稳，恢复使能</button>
+      </footer>
+    </dialog>
     <dialog ref="originDialog" class="origin-choice" aria-labelledby="origin-question">
-      <h3 id="origin-question">正式回放前，是否先返回录制起点 P0？</h3>
-      <p>从第 {{ options.start_index + 1 }} 点按顺序播放，共 {{ options.loops }} 轮。只在首轮前返回一次。</p>
+      <h3 id="origin-question">最后一轮结束后是否返回 P0？</h3>
+      <p>共 {{ options.loops }} 轮，每轮从 P0 开始，按顺序播放，轮间沿轨迹倒序返回，手爪同步。</p>
       <footer>
         <button autofocus @click="originDialog.close()">取消</button>
-        <button @click="play(false)">直接顺序播放</button>
-        <button class="primary" @click="play(true)">先回 P0 再播放</button>
+        <button @click="play(false)">最后保持末点</button>
+        <button class="primary" @click="play(true)">结束返回 P0</button>
       </footer>
     </dialog>
     <section class="playback-bar" aria-label="程序回放">
       <span><i class="state-dot"></i><b>{{ progress }}</b><small>{{ program.points.length }} 个点位 · {{ options.loops }} 轮</small></span>
       <div>
         <button class="quick tone-green" :disabled="!bench.canMove.value || !program.points.length" @click="run()">
-          <b>RUN</b><span>运行程序</span>
+          <b>RUN</b><span>正式回放</span>
+        </button>
+        <button class="quick tone-gray" :disabled="locked || !bench.ready.value || !bench.state.status.enabled"
+                title="保存、返回 REST、闭合手爪并失能" @click="finish">
+          <b>CLOSE</b><span>结束并休息</span>
         </button>
         <button class="quick tone-orange" :disabled="!bench.controls.value.canPause || bench.controlBusy.value" @click="bench.control('pause')">
           <b>PAUSE</b><span>暂停</span>

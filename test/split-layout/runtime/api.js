@@ -11,7 +11,7 @@ export const restPose = Object.freeze([0, -75, 180, 0, 0, 0])
 export const handLimits = Object.freeze([0, 100])
 const status = {
   simulation: true, connected: true, enabled: true, homed: false,
-  teaching: false, active: false, active_task_id: null, queue: 0,
+  teaching: false, teach_mode: 'OFF', active: false, active_task_id: null, queue: 0,
   state: 'NORMAL', fault: 'none', requires_review: false,
   joints_deg: [...restPose], hand_percent: 0, hand_reference: true,
   joint_speed: 45, executing_speed: null, command_mode: 2, hand_enabled: true,
@@ -105,7 +105,7 @@ export function dragAxis(axis, value) {
   else status.joints_deg[axis] = value
 }
 
-function startTask(points, loops = 1, scale = 1, origin = null, label = '程序回放', pointNumber = null) {
+function startTask(points, loops = 1, scale = 1, origin = null, label = '程序回放', pointNumber = null, returnLast = true) {
   if (status.active) throw new Error('已有离线动作正在运行')
   if (!status.connected || !status.enabled || status.teaching || status.state !== 'NORMAL' || status.command_mode === 4) throw new Error('当前演示状态不允许运动')
   if (!points.length) throw new Error('请先添加点位')
@@ -123,7 +123,7 @@ function startTask(points, loops = 1, scale = 1, origin = null, label = '程序�
   status.active_task_id = id
   if (pointNumber) log('模拟执行第 ' + pointNumber + ' 点，速度 ' + targets[0].speed)
   else log('离线演示任务已开始；仅更新页面示例数据')
-  playback.enqueue(targets, () => finish(task, 'succeeded'), task, label, origin)
+  playback.enqueue(targets, () => finish(task, 'succeeded'), task, label, origin, returnLast)
   return { task_id: id, message: '离线演示任务已提交' }
 }
 
@@ -233,6 +233,21 @@ export async function request(path, method = 'GET', body) {
     log(response)
     return { id: sequence++, command, lines: [response], message: '离线交互完成，未发送设备指令' }
   }
+  if (path === '/teach/mode' && body.enabled && body.mode === 'EDIT') {
+    if (!status.connected || status.active || status.state !== 'NORMAL' || status.fault !== 'none' ||
+        status.requires_review || (!status.teaching && !status.enabled)) throw new Error('当前状态不可进入编辑示教')
+    if (status.teaching) {
+      previewProgramId = recording?.programId ?? null
+      recording = null
+      status.homed = true
+    }
+    status.teaching = false
+    status.enabled = status.hand_enabled = true
+    status.teach_mode = 'EDIT'
+    log('!TEACH_EDIT', 'tx')
+    log('已进入模拟编辑示教，保持当前姿态')
+    return readStatus()
+  }
   if (path === '/teach/prepare' || (path === '/teach/mode' && body.enabled)) {
     if (!status.connected || !status.enabled || status.active || status.active_task_id ||
         status.teaching || status.state !== 'NORMAL' || status.requires_review || status.fault !== 'none') {
@@ -261,6 +276,8 @@ export async function request(path, method = 'GET', body) {
       recording = null
     }
     status.teaching = Boolean(body.enabled)
+    status.teach_mode = body.enabled ? 'DRAG' : 'OFF'
+    log(body.enabled ? '!TEACH_DRAG' : '!TEACH_OFF', 'tx')
     log(status.teaching ? '已进入模拟拖动示教' : '已结束模拟拖动示教')
     return { message: status.teaching ? '已进入离线示教' : '已结束离线示教' }
   }
@@ -298,6 +315,25 @@ export async function request(path, method = 'GET', body) {
     if (method === 'GET') {
       if (!program) throw new Error('示教程序不存在')
       return clone({ recording: null, ...program })
+    }
+    if (parts[2] === 'trajectory') {
+      if (!program || program.revision !== body.expected_revision || !recording || !status.teaching ||
+          (recording.programId && recording.programId !== program.id)) throw new Error('本次录制状态已变化')
+      if (!body.points.length || body.points.length + program.points.length > 1000) throw new Error('录制点位数量超出范围')
+      body.points.forEach(point => validatePoint(point))
+      recording.programId = program.id
+      const updated = { ...program, recording: {
+        first: program.points.length, count: body.points.length,
+        origin: { ...newPoint(), joints_deg: [...recording.joints], hand_action: 'percent', hand_percent: recording.hand },
+        raw: clone(body.raw), period: body.period,
+      }, points: [...program.points, ...clone(body.points)], revision: program.revision + 1 }
+      try {
+        globalThis.localStorage.setItem(storageKey, JSON.stringify(programs.map(p => p === program ? updated : p)))
+      } catch {
+        throw new Error('本地存储空间不足或不可用，轨迹已暂停保留，请释放空间后重试停止录制')
+      }
+      Object.assign(program, updated)
+      return clone(program)
     }
     if (parts[2] === 'record') {
       if (!program) throw new Error('示教程序不存在')
@@ -338,9 +374,10 @@ export async function request(path, method = 'GET', body) {
       if (!program) throw new Error('示教程序不存在')
       const index = body.start_index ?? 0
       if (!Number.isInteger(index) || index < 0 || index >= program.points.length) throw new Error('请选择有效的回放起点')
-      const origin = body.return_origin === true ? program.recording?.origin : null
+      const origin = program.recording?.origin
       if (body.return_origin === true && !origin) throw new Error('程序未记录起始姿态 P0')
-      const result = startTask(program.points.slice(index), body.loops, body.speed_scale, origin)
+      const result = startTask(program.points.slice(index), body.loops, body.speed_scale, origin,
+        '程序回放', null, body.return_origin !== false)
       previewProgramId = null
       return result
     }

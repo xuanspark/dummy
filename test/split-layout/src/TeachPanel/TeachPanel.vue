@@ -1,4 +1,4 @@
-<script src="./TeachPanel.js"></script>
+<script src="./Panel.js"></script>
 
 <template>
   <section class="board-teach" aria-label="离线示教编程">
@@ -11,7 +11,6 @@
       <input type="range" aria-label="模拟拖动目标" :min="limits[0]" :max="limits[1]"
              :step="axis === 6 ? 1 : 0.1" :value="value" :disabled="blocked" @input="drag" />
       <output>{{ value.toFixed(1) }}{{ axis === 6 ? '%' : '°' }}</output>
-      <button class="button" :disabled="bench.state.busy" @click="leave">结束采点</button>
     </div>
     <Teach :bench="editor" />
     <dialog ref="draftDialog" class="origin-choice" aria-labelledby="draft-title" @close="resolveDraft">
