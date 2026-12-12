@@ -902,12 +902,12 @@ input[type="checkbox"] { accent-color: #2b73bd;
   margin: 0 8px;
   overflow: auto;
 }
-.test-board-shell {
-  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr) minmax(264px, 32%);
+.test-board-preview .integrated-shell {
+  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr) minmax(0, 36%);
 }
 .test-board-content {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 6px;
   min-width: 0;
   min-height: 0;
@@ -917,7 +917,8 @@ input[type="checkbox"] { accent-color: #2b73bd;
 }
 .test-board-pane {
   min-width: 0;
-  flex: 0 0 auto;
+  min-height: 0;
+  height: 100%;
   border: 1px solid #d4e2ee;
   border-radius: 7px;
   background: #fff;
@@ -925,6 +926,7 @@ input[type="checkbox"] { accent-color: #2b73bd;
 }
 .test-board-pane > * {
   min-width: 0;
+  height: 100%;
   padding: 8px 12px;
   overflow: hidden;
 }
@@ -932,7 +934,8 @@ input[type="checkbox"] { accent-color: #2b73bd;
   display: grid;
   grid-template-columns: 360px minmax(0, 1fr);
   gap: 8px;
-  height: 240px;
+  min-height: 0;
+  height: 100%;
   align-items: stretch;
 }
 .test-board-basic-layout > .basic-layout {
@@ -946,6 +949,23 @@ input[type="checkbox"] { accent-color: #2b73bd;
 .test-board-pane > * .motion-layout {
   min-width: 780px;
 }
+.test-board-basic-layout .basic-layout {
+  gap: 5px;
+  padding: 0;
+}
+.test-board-basic-layout .query-line {
+  gap: 4px;
+}
+.test-board-basic-layout .maintenance-line,
+.test-board-basic-layout .parameter-write-line,
+.test-board-basic-layout .lighting-line {
+  gap: 4px;
+  padding-top: 4px;
+}
+.test-board-content > .test-board-pane:nth-child(2) > .motion-layout {
+  height: 100%;
+  min-height: 0;
+}
 .test-board-pane input[type="range"] {
   height: 8px;
 }
@@ -958,7 +978,8 @@ input[type="checkbox"] { accent-color: #2b73bd;
   height: 16px;
 }
 .test-board-terminal {
-  min-height: 264px;
+  min-height: 0;
+  height: 100%;
   margin: 0 8px 7px;
 }
 body:has(.test-board-preview) {
