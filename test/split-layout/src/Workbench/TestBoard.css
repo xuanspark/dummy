@@ -88,6 +88,12 @@
 }
 
 .test-board-control-stack {
+  --panel-padding: 8px;
+  --query-height: 36px;
+  --control-height: 34px;
+  --control-gap: 4px;
+  --section-gap: 5px;
+  position: relative;
   display: grid;
   grid-template-rows: 270px minmax(300px, 1fr);
   gap: 6px;
@@ -110,9 +116,9 @@
 }
 
 .test-board-control-stack .basic-layout {
-  gap: 5px;
-  padding: 8px;
-  grid-template-rows: 36px 76px 76px 42px;
+  gap: var(--section-gap);
+  padding: var(--panel-padding);
+  grid-template-rows: var(--query-height) 76px 76px 42px;
 }
 
 .test-board-control-stack .query-line {
@@ -135,7 +141,7 @@
 .test-board-control-stack .command-field,
 .test-board-control-stack .hand-position-button,
 .test-board-control-stack .move-all {
-  height: 34px;
+  height: var(--control-height);
 }
 
 .test-board-control-stack .motion-command-line,
@@ -151,20 +157,48 @@
 }
 
 .test-board-control-stack .maintenance-line {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: 34px 34px;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-template-rows: repeat(2, var(--control-height));
+  gap: var(--control-gap);
+  padding-top: var(--control-gap);
+}
+
+.test-board-control-stack .maintenance-line > * {
+  grid-column: span 4;
 }
 
 .test-board-control-stack .maintenance-line .line-separator {
   display: none;
 }
 
-.test-board-control-stack .maintenance-line .current-field {
-  grid-column: span 2;
+/* 前半行留给另外两个组件的控件，保留各自的事件和状态。 */
+.test-board-control-stack .maintenance-line .parameter-query {
+  grid-column: 11 / 16;
+  grid-row: 2;
 }
 
-.test-board-control-stack .maintenance-line .parameter-query {
-  grid-column: span 3;
+.test-board-control-stack .maintenance-line .pid-query {
+  grid-column: 16 / 21;
+}
+
+.test-board-preview .test-board-control-stack .maintenance-line .parameter-query select:last-child {
+  flex: 0 0 64px;
+  padding-right: 9px;
+}
+
+.test-board-control-stack .mode-field,
+.test-board-control-stack .online-field {
+  --inset: calc(1px + var(--panel-padding));
+  --pitch: calc((100% - 2 * var(--inset) + var(--control-gap)) / 4);
+  position: absolute;
+  top: calc(var(--inset) + var(--query-height) + var(--section-gap)
+    + 1px + 2 * var(--control-gap) + var(--control-height));
+  left: var(--inset);
+  width: calc(var(--pitch) - var(--control-gap));
+}
+
+.test-board-control-stack .online-field {
+  left: calc(var(--inset) + var(--pitch));
 }
 
 .test-board-control-stack .parameter-write-line {
@@ -174,11 +208,11 @@
 
 .test-board-control-stack .lighting-line {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 108px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .test-board-control-stack .motion-command-line {
-  grid-template-columns: repeat(6, minmax(0, 1fr)) 170px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 4px;
 }
 
