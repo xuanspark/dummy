@@ -95,7 +95,7 @@
   --section-gap: 5px;
   position: relative;
   display: grid;
-  grid-template-rows: 270px minmax(300px, 1fr);
+  grid-template-rows: 232px minmax(300px, 1fr);
   gap: 6px;
   min-width: 0;
   min-height: 0;
@@ -118,7 +118,7 @@
 .test-board-control-stack .basic-layout {
   gap: var(--section-gap);
   padding: var(--panel-padding);
-  grid-template-rows: var(--query-height) 76px 76px 42px;
+  grid-template-rows: var(--query-height) 76px 38px 42px;
 }
 
 .test-board-control-stack .query-line {
@@ -202,8 +202,8 @@
 }
 
 .test-board-control-stack .parameter-write-line {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 34px 34px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: var(--control-height);
 }
 
 .test-board-control-stack .lighting-line {
