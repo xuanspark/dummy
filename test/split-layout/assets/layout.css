@@ -1010,12 +1010,12 @@ input[type="checkbox"] { accent-color: #2b73bd;
   --panel-padding: 6px;
   --button-width: calc((100cqw - 2 * var(--panel-padding) - 8 * var(--control-gap)) / 8);
   --query-height: var(--control-height);
-  --control-height: 36px;
+  --control-height: clamp(36px, calc(20cqh - 74px), 44px);
   --control-gap: 3px;
   --section-gap: 3px;
   position: relative;
   display: grid;
-  grid-template-rows: 218px minmax(300px, 1fr);
+  grid-template-rows: calc(5 * var(--control-height) + 38px) minmax(0, 1fr);
   gap: 6px;
   min-width: 0;
   min-height: 0;
@@ -1280,7 +1280,14 @@ body:has(.test-board-preview) {
   font-size: var(--caption);
   gap: 3px;
 }
-.test-board-preview .query-line .quick:nth-child(5) b {
+.test-board-preview .test-board-control-stack {
+  --caption: 15.5px;
+}
+.test-board-preview .test-board-control-stack :is(.quick, .segment-label) {
+  gap: 3px;
+  padding-inline: 1px;
+}
+.test-board-preview .integrated-shell .query-line .quick:nth-child(5) b {
   font-size: 13px;
   letter-spacing: -0.45px;
 }

@@ -52,7 +52,16 @@
   gap: 3px;
 }
 
-.test-board-preview .query-line .quick:nth-child(5) b {
+.test-board-preview .test-board-control-stack {
+  --caption: 15.5px;
+}
+
+.test-board-preview .test-board-control-stack :is(.quick, .segment-label) {
+  gap: 3px;
+  padding-inline: 1px;
+}
+
+.test-board-preview .integrated-shell .query-line .quick:nth-child(5) b {
   font-size: 13px;
   letter-spacing: -0.45px;
 }

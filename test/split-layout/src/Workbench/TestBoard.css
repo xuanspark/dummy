@@ -88,12 +88,12 @@
   --panel-padding: 6px;
   --button-width: calc((100cqw - 2 * var(--panel-padding) - 8 * var(--control-gap)) / 8);
   --query-height: var(--control-height);
-  --control-height: 36px;
+  --control-height: clamp(36px, calc(20cqh - 74px), 44px);
   --control-gap: 3px;
   --section-gap: 3px;
   position: relative;
   display: grid;
-  grid-template-rows: 218px minmax(300px, 1fr);
+  grid-template-rows: calc(5 * var(--control-height) + 38px) minmax(0, 1fr);
   gap: 6px;
   min-width: 0;
   min-height: 0;
