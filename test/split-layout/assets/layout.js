@@ -7589,56 +7589,11 @@
 	}
 	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-eccc2825"]]);
 	// src/Workbench/Workbench.js?vue&type=script&src=true&lang.js
-	var { BasicSettings, MotionControl } = Integrated_default.components;
-	var shortcuts = [
-		{
-			title: "START",
-			name: "启动机械臂",
-			command: "!START",
-			tone: "green"
-		},
-		{
-			title: "CLOSE",
-			name: "休息并失能",
-			command: "!CLOSE",
-			tone: "purple"
-		},
-		{
-			title: "HOME",
-			name: "工作姿态",
-			command: "!HOME",
-			tone: "blue"
-		}
-	];
 	var Workbench_js_vue_type_script_src_true_lang_default = {
 		...Integrated_default,
 		components: {
 			...Integrated_default.components,
-			RobotPreview: RobotPreview_default,
-			BasicSettings: {
-				...BasicSettings,
-				setup(props) {
-					const state = BasicSettings.setup(props);
-					return {
-						...state,
-						queries: [...state.queries, ...shortcuts]
-					};
-				}
-			},
-			MotionControl: {
-				...MotionControl,
-				setup(props) {
-					const state = MotionControl.setup(props);
-					const commands = state.commands.filter((item) => !shortcuts.some((shortcut) => shortcut.command === item.command));
-					return {
-						...state,
-						commands
-					};
-				}
-			}
-		},
-		setup(props, context) {
-			return { ...Integrated_default.setup(props, context) };
+			RobotPreview: RobotPreview_default
 		}
 	};
 	// src/Workbench/test-board.html?vue&type=template&src=true&lang.js
@@ -7914,7 +7869,7 @@
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.2.14",
+			version: "0.2.15",
 			"private": true,
 			type: "module",
 			scripts: {

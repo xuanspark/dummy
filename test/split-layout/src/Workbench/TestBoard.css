@@ -129,12 +129,19 @@
 }
 
 .test-board-control-stack .query-line {
-  grid-template-columns: repeat(5, var(--button-width)) 0 repeat(3, var(--button-width));
+  grid-template-columns: repeat(5, var(--button-width));
   gap: var(--control-gap);
 }
 
-.test-board-control-stack .query-line > button:nth-child(6) {
-  grid-column: 7;
+.test-board-control-stack .mode-field {
+  position: absolute;
+  top: var(--panel-padding);
+  right: var(--panel-padding);
+  width: calc(3 * var(--button-width) + 2 * var(--control-gap));
+}
+
+.test-board-control-stack .mode-field select {
+  flex: 1;
 }
 
 .test-board-control-stack .quick,
@@ -207,17 +214,16 @@
   display: none;
 }
 
-/* 前半行留给另外两个组件的控件，保留各自的事件和状态。 */
+/* 节点状态与两组参数查询各占一列。 */
 .test-board-preview .test-board-control-stack .maintenance-line .parameter-query select:last-child {
   flex: 1;
   padding-right: 9px;
 }
 
-.test-board-control-stack .mode-field,
 .test-board-control-stack .online-field,
 .test-board-control-stack .parameter-query {
   --inset: var(--panel-padding);
-  --pitch: calc((100% - 2 * var(--inset) + var(--control-gap)) / 4);
+  --pitch: calc((100% - 2 * var(--inset) + var(--control-gap)) / 3);
   position: absolute;
   top: calc(var(--inset) + var(--query-height) + var(--section-gap)
     + 1px + 2 * var(--control-gap) + var(--control-height));
@@ -225,16 +231,12 @@
   width: calc(var(--pitch) - var(--control-gap));
 }
 
-.test-board-control-stack .online-field {
+.test-board-control-stack .parameter-query {
   --column: 1;
 }
 
-.test-board-control-stack .parameter-query {
-  --column: 2;
-}
-
 .test-board-control-stack .pid-query {
-  --column: 3;
+  --column: 2;
 }
 
 .test-board-control-stack .parameter-write-line {
@@ -279,66 +281,23 @@
 }
 
 .test-board-content .motion-layout {
-  --pair-width: calc(2 * var(--button-width) + var(--control-gap));
-  grid-template-columns: var(--button-width) 1fr var(--pair-width) 1fr var(--pair-width) 1fr var(--button-width);
+  grid-template-columns: repeat(8, var(--button-width));
+  justify-content: space-between;
   grid-template-rows: repeat(2, var(--control-height)) minmax(0, 1fr);
   gap: 6px 0;
   padding-block: 6px;
 }
 
-.test-board-content .motion-command-line > button:not(:first-child) {
-  grid-area: 1 / 3;
-}
-
-.test-board-content .hand-control-line > .quick {
-  grid-area: 1 / 5;
-}
-
-.test-board-content .motion-command-line > button:last-of-type,
-.test-board-content .hand-control-line > .quick + .quick {
-  justify-self: end;
-}
-
-.test-board-content .hand-control-line > .move-all {
-  grid-area: 1 / 7;
-}
-
-.test-board-content .motion-layout::before,
-.test-board-content .motion-layout::after,
-.test-board-content .hand-control-line .line-separator {
-  content: "";
-  grid-row: 1;
-  place-self: center;
-  width: 2px;
-  height: 20px;
-  background: #d5e3ef;
-}
-
-.test-board-content .motion-layout::before {
-  grid-column: 2;
-}
-
-.test-board-content .hand-control-line .line-separator {
-  grid-column: 4;
-}
-
-.test-board-content .motion-layout::after {
-  grid-column: 6;
+.test-board-content .hand-control-line .line-separator,
+.test-board-content .hand-control-line .move-all,
+.test-board-content .hand-setting-group > small {
+  display: none;
 }
 
 .test-board-content .hand-setting-group {
   grid-row: 2;
   grid-column: 1 / -1;
   gap: 10px;
-}
-
-.test-board-content .hand-setting-group > small {
-  min-width: var(--button-width);
-  padding: 5px 6px;
-  border-radius: 5px;
-  background: #eaf3fb;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 
 .test-board-content .motion-layout > :last-child {

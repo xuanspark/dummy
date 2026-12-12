@@ -57,16 +57,6 @@
   letter-spacing: -0.45px;
 }
 
-.test-board-preview .test-board-control-stack .move-all {
-  font-size: 13px;
-  gap: 1px;
-  padding-inline: 1px;
-}
-
-.test-board-preview .move-all svg {
-  width: 11px;
-}
-
 .test-board-preview .basic-layout .command-field :is(input, select),
 .test-board-preview .motion-layout .command-field select {
   font-size: 14px;
@@ -93,7 +83,7 @@
 }
 
 .test-board-preview .motion-layout :is(.joint-column-heading, .joint-footer,
-  .joint-slider span, .unit-input span, .hand-setting-group small) {
+  .joint-slider span, .unit-input span) {
   font-size: var(--caption);
   color: var(--muted-ink);
 }
