@@ -26,6 +26,8 @@ if (process.argv.includes('--check')) {
   const { build } = await import(pathToFileURL(join(dependencies, 'vite/dist/node/index.js')))
   const { default: vue } = await import(pathToFileURL(join(dependencies, '@vitejs/plugin-vue/dist/index.mjs')))
   const sources = new Map()
+  const licenseFile = join(folder, 'node_modules/three/LICENSE')
+  const license = (await readFile(licenseFile, 'utf8')).trim()
   const bundle = await build({
     configFile: false,
     root: folder,
@@ -69,10 +71,13 @@ if (process.argv.includes('--check')) {
   })
   await mkdir(join(folder, 'assets'), { recursive: true })
   const outputs = {}
+  sources.set(normalize(join(folder, 'build_model.py')), hash(await readFile(join(folder, 'build_model.py'))))
   for (const item of (Array.isArray(bundle) ? bundle[0] : bundle).output) {
     const path = `assets/${item.fileName}`
     if (!['assets/layout.js', 'assets/layout.css'].includes(path)) throw new Error(`非预期测试版资源：${path}`)
-    const content = item.type === 'chunk' ? item.code : item.source
+    const content = item.type === 'chunk'
+      ? `/*!\n${license}\n*/\n${item.code.replace(/^[ \t]+$/gm, '')}`
+      : item.source
     await writeFile(join(folder, path), content)
     outputs[path] = hash(content)
   }
