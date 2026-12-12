@@ -1068,6 +1068,13 @@ input[type="checkbox"] { accent-color: #2b73bd;
   height: 100%;
   padding: 0;
 }
+
+/* 双栏读数排成一行，腾出的高度用于下移底座。 */
+body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  line-height: 16px;
+  column-gap: 0;
+}
 .test-board-control-stack {
   container-type: inline-size;
   --panel-padding: 6px;
