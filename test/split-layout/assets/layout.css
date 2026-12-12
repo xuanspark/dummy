@@ -880,11 +880,13 @@ input[type="checkbox"] { accent-color: #2b73bd;
 }
 .test-board-preview {
   --test-board-scale: 0.72;
+  position: relative;
+  left: 50%;
   width: 1441.667px;
   max-width: calc(100% / var(--test-board-scale));
   height: min(1061.111px, calc(100dvh / var(--test-board-scale)));
-  margin: 0 auto;
-  transform: scale(var(--test-board-scale));
+  margin: 0;
+  transform: translateX(-50%) scale(var(--test-board-scale));
   transform-origin: top center;
 }
 .test-board-preview .system-strip {
@@ -907,7 +909,7 @@ input[type="checkbox"] { accent-color: #2b73bd;
 }
 .test-board-content {
   display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
+  grid-template-columns: 34% minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   gap: 6px;
   min-width: 0;
@@ -933,13 +935,22 @@ input[type="checkbox"] { accent-color: #2b73bd;
 }
 .test-board-preview-pane {
   min-height: 0;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  align-self: center;
+  width: 100%;
 }
 .test-board-preview-pane > .robot-preview-card {
   height: 100%;
+  padding: 8px;
+}
+.test-board-preview-pane .robot-preview-stage svg {
+  height: auto;
+  flex: 1;
 }
 .test-board-control-stack {
   display: grid;
-  grid-template-rows: minmax(205px, .78fr) minmax(300px, 1.22fr);
+  grid-template-rows: 270px minmax(300px, 1fr);
   gap: 6px;
   min-width: 0;
   min-height: 0;
@@ -950,22 +961,73 @@ input[type="checkbox"] { accent-color: #2b73bd;
 .test-board-control-stack > .test-board-pane > * {
   height: 100%;
 }
-.test-board-pane > * .basic-layout,
-.test-board-pane > * .motion-layout {
-  min-width: 780px;
+.test-board-control-stack .basic-layout,
+.test-board-control-stack .motion-layout {
+  min-width: 0;
+  width: 100%;
 }
 .test-board-control-stack .basic-layout {
   gap: 5px;
-  padding: 0;
+  padding: 8px;
+  grid-template-rows: 36px 76px 76px 42px;
 }
 .test-board-control-stack .query-line {
   gap: 4px;
+}
+.test-board-control-stack .quick,
+.test-board-control-stack .button,
+.test-board-control-stack .command-field,
+.test-board-control-stack .mode-field {
+  min-width: 0;
+}
+.test-board-control-stack .quick,
+.test-board-control-stack .button {
+  white-space: nowrap;
+}
+.test-board-control-stack .quick,
+.test-board-control-stack .command-field,
+.test-board-control-stack .hand-position-button,
+.test-board-control-stack .move-all {
+  height: 34px;
+}
+.test-board-control-stack .motion-command-line,
+.test-board-control-stack .hand-control-line {
+  min-width: 0;
 }
 .test-board-control-stack .maintenance-line,
 .test-board-control-stack .parameter-write-line,
 .test-board-control-stack .lighting-line {
   gap: 4px;
   padding-top: 4px;
+}
+.test-board-control-stack .maintenance-line {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: 34px 34px;
+}
+.test-board-control-stack .maintenance-line .line-separator {
+  display: none;
+}
+.test-board-control-stack .maintenance-line .current-field {
+  grid-column: span 2;
+}
+.test-board-control-stack .maintenance-line .parameter-query {
+  grid-column: span 3;
+}
+.test-board-control-stack .parameter-write-line {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 34px 34px;
+}
+.test-board-control-stack .lighting-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 108px;
+}
+.test-board-control-stack .motion-command-line {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) 170px;
+  gap: 4px;
+}
+.test-board-control-stack .hand-control-line {
+  grid-template-columns: 76px 76px 1px minmax(0, 1fr) 110px;
+  gap: 5px;
 }
 .test-board-control-stack > .test-board-pane[aria-label="运动控制"] > .motion-layout {
   height: 100%;
@@ -1013,13 +1075,13 @@ input[type="checkbox"] { accent-color: #2b73bd;
   height: 20px;
 }
 .test-board-content .joint-slider {
-  width: 78%;
-  max-width: 78%;
+  width: 100%;
+  max-width: 100%;
   justify-self: start;
 }
 .test-board-content .hand-setting-group input[type="range"] {
-  flex: 0 1 68%;
-  max-width: 68%;
+  flex: 1 1 60px;
+  min-width: 0;
 }
 .test-board-content .joint-footer {
   min-height: 22px;
@@ -1052,12 +1114,8 @@ body:has(.test-board-preview) {
 .test-board-preview .connection-bar {
     overflow-x: auto;
 }
-.test-board-pane > * .basic-layout,
-  .test-board-pane > * .motion-layout {
-    min-width: 720px;
-}
 .test-board-content {
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 28% minmax(0, 1fr);
 }
 }
 /*$vite$:1*/
