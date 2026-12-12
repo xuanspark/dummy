@@ -28,9 +28,7 @@ export default defineComponent({
       if (!viewer || frame) return
       frame = requestAnimationFrame(() => {
         frame = null
-        const pending = viewer.render([...joints.value, opening.value], yaw, pitch, zoom,
-          closeUp.value, locked.value)
-        if (pending) draw()
+        viewer.render([...joints.value, opening.value], yaw, pitch, zoom, closeUp.value)
       })
     }
     watch(joints, (values, previous) => {
