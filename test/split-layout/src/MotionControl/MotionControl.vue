@@ -27,7 +27,7 @@
       </button>
     </section>
     <section class="joints-panel" aria-label="关节运动控制">
-      <div class="joint-column-heading"><span>关节 / 模拟值</span><span>关节角度 / 手爪开度</span></div>
+      <div class="joint-column-heading"><span>关节 / {{ bench.state.status.simulation === false ? '实测值' : '模拟值' }}</span><span>关节角度 / 手爪开度</span></div>
       <div class="joint-rows">
         <div v-for="(bounds, axis) in jointLimits" :key="axis" class="joint-row">
           <div class="joint-name">
@@ -43,7 +43,7 @@
         </div>
         <div class="joint-row" title="手爪开度">
           <div class="joint-name">
-            <b>J7</b><small>{{ bench.state.status.connected ? Math.round(bench.state.status.hand_percent * 10) / 10 : '—' }}%</small>
+            <b>J7</b><small>{{ format(bench.state.status.hand_percent) }}%</small>
           </div>
           <div class="joint-slider">
             <span>0%</span>
@@ -54,7 +54,8 @@
         </div>
       </div>
       <div class="joint-footer">
-        <label>点位速度<input v-model.number="target.speed" :disabled="bench.state.status.active"
+        <label v-if="bench.state.status.simulation === false">实机只读</label>
+        <label v-else>点位速度<input v-model.number="target.speed" :disabled="bench.state.status.active"
                type="number" min="0.1" max="100" step="0.1" aria-label="点位速度" @change="changeSpeed" /></label>
         <span>{{ execution }}</span>
       </div>

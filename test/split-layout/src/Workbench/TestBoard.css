@@ -31,6 +31,8 @@
 }
 
 .test-board-preview .live-link {
+  cursor: pointer;
+  border: 0;
   order: 1;
   margin-left: auto;
   padding: 4px 14px;
@@ -39,6 +41,18 @@
   background: #176ba5;
   text-decoration: none;
   font-size: 15px;
+}
+
+.test-board-preview .live-link[aria-pressed="true"] {
+  margin-left: 16px;
+}
+
+.test-board-preview .connection-bar[inert] .quick {
+  opacity: .5;
+}
+
+.test-board-preview .joint-slider input:disabled {
+  pointer-events: none;
 }
 
 .test-board-preview .workspace-body {

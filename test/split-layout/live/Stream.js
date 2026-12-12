@@ -1,4 +1,4 @@
-// 独立只读入口；离线测试板不加载此脚本。
+// 仅在开启实机跟随后创建只读连接。
 function subscribe(receive) {
   let socket, retry, watchdog, expiry
   let stopped = false
@@ -27,7 +27,7 @@ function subscribe(receive) {
       if (packet?.type !== 'status') return
       clearTimeout(watchdog)
       watchdog = setTimeout(reconnect, 3000)
-      const ttl = receive(packet.robot)
+      const ttl = receive(packet.robot, packet.logs)
       if (ttl === null) return
       clearTimeout(expiry)
       if (ttl > 0) expiry = setTimeout(() => receive(null), ttl)
@@ -40,4 +40,7 @@ function subscribe(receive) {
   }
 }
 
-T3SplitPreview.mountLive(subscribe)
+if (!document.getElementById('app')) {
+  const second = new URLSearchParams(location.search).get('board') === '2' || location.port === '8130'
+  location.replace(second ? '../board2/index.html?live=1' : '../index.html?live=1')
+}

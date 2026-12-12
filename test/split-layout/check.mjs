@@ -243,7 +243,13 @@ await assert.rejects(send('!HOME'))
 
 const html = await readFile(new URL('./index.html', import.meta.url), 'utf8')
 const bundle = await readFile(new URL('./assets/layout.js', import.meta.url), 'utf8')
-verify(html.includes("connect-src 'none'"))
+const boardTwoHtml = await readFile(new URL('./board2/index.html', import.meta.url), 'utf8')
+const stream = await readFile(new URL('./live/Stream.js', import.meta.url), 'utf8')
+for (const page of [html, boardTwoHtml]) {
+  verify(page.includes('connect-src ws://127.0.0.1:8136/ws/status;'))
+  verify(page.includes('live/Stream.js') && page.includes('id="app"'))
+}
+verify(!/\.send\s*\(|\bfetch\s*\(/.test(stream))
 verify(!/\bfetch\s*\(|new\s+WebSocket\s*\(/.test(bundle))
 verify(!bundle.includes('t3-html-preview-programs-v1'))
 console.log(`独立测试版${count}项交互与隔离检查通过；不代表浏览器界面实看。`)

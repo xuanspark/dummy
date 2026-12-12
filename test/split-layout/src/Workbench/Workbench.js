@@ -1,4 +1,8 @@
-import { watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { robotStateName, controlState } from '../../../cs/source/controls.mjs'
+import { terminalDisplay } from '../../../cs/source/terminalCommands.mjs'
+import Live from '../Live/Live.vue'
+import { useFeedback } from '../Live/Live.js'
 import Workbench from '../../../cs/source/Integrated/Integrated.js'
 import RobotPreview from '../RobotPreview/RobotPreview.vue'
 import MotionControl from '../MotionControl/MotionControl.vue'
@@ -10,6 +14,7 @@ export default {
     ...Workbench.components,
     RobotPreview,
     MotionControl,
+    Live,
   },
   setup(props, context) {
     const view = Workbench.setup(props, context)
@@ -25,8 +30,31 @@ export default {
     watch(bench.dialog, dialog => {
       if (dialog) bench.finishConfirm(bench.state.status?.simulation === true)
     })
-    const second = document.body.classList.contains('board-two')
-    const liveUrl = second ? '../live/index.html?board=2' : './live/index.html'
-    return { ...view, liveUrl }
+    const live = ref(new URLSearchParams(location.search).get('live') === '1')
+    const feedback = useFeedback(live)
+    const status = computed(() => live.value ? feedback.status.value : bench.state.status)
+    const state = computed(() => live.value ? { status: status.value, statusChannel: 'readonly' } : bench.state)
+    const connection = computed(() => live.value ? {
+      port: status.value.port || '', baudrate: status.value.baudrate, ports: [],
+    } : bench.connection)
+    // 保持组件实例和视角不变。实机数据不写回模拟器。
+    const panel = {
+      ...bench,
+      get state() { return state.value },
+      ready: computed(() => !live.value && bench.ready.value),
+      controls: computed(() => live.value ? controlState(status.value) : bench.controls.value),
+      robotName: computed(() => live.value ? robotStateName(status.value) : bench.robotName.value),
+    }
+    const lines = computed(() => {
+      if (!live.value) return view.lines.value
+      const filter = view.filter.value
+      return feedback.rows.value.map(terminalDisplay).filter(row =>
+        filter === 'all' || (filter === 'error' ? row.error : row.direction === filter))
+    })
+    watch(() => lines.value.at(-1)?.id, () => {
+      if (view.followOutput.value) view.terminal.value?.scrollTo({ top: view.terminal.value.scrollHeight })
+    }, { flush: 'post' })
+    return { ...view, bench: panel, state, connection, live, lines, clearLive: feedback.log.clear,
+      actual: feedback.actual, interval: feedback.interval, preview: feedback.bench }
   },
 }
