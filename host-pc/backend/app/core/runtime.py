@@ -29,6 +29,8 @@ class LocalRuntime:
             return {**self.device.snapshot(), "runtime": self.mode, "active_task_id": self.active_id}
 
     def device_operation(self, operation, payload):
+        if operation == "teach_point" and self.mode == "local_simulation":
+            return self.device.teach_point()
         if self.mode != "serial":
             if operation == "ports":
                 return {"ports": []}
@@ -49,11 +51,11 @@ class LocalRuntime:
             raise ValueError("当前设备不支持串口操作")
         return self.device.operation(operation, payload)
 
-    def set_teach(self, enabled):
+    def set_teach(self, enabled, mode=None):
         with self.lock:
             if self.active_id:
                 raise ValueError("任务执行期间不能切换示教模式")
-        self.device.set_teach(enabled)
+        self.device.set_teach(enabled, mode)
         return self.status()
 
     def submit(self, snapshot):

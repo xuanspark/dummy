@@ -43,7 +43,9 @@ def disconnect(request: Request):
 
 @router.post("/command")
 def command(body: CommandBody, request: Request):
-    if not body.command.startswith("#GET") and body.command.split()[0:1] not in (["#STATUS"], ["#ONLINE"]) and not body.confirmed:
+    if body.command.strip().upper() in {"!TEACH_ON", "!TEACH_DRAG"}:
+        raise ValueError("请从示教页面进入拖动示教，核验 HOME 并确认已扶稳")
+    if not body.command.startswith("#GET") and body.command.split()[0:1] not in (["#STATUS"], ["#ONLINE"], ["#TEACH_POINT"]) and not body.confirmed:
         raise ValueError("请先确认现场准备情况，再发送设备控制指令")
     return request.app.state.runtime.device_operation("command", {"command": body.command})
 

@@ -311,8 +311,13 @@ public:
     // !CLOSE：先回零点姿态 → 闭合手爪 → 然后失能机械臂+手爪。会重置 isHomed=false。
     bool Shutdown();
     bool Disable();
-    bool EnterTeach();
-    bool ExitTeach();
+    bool EnterTeach(bool edit = false);
+    bool ExitTeach(bool edit = false);
+    bool SyncDragPose(uint32_t epoch);
+    const char* TeachModeName() const {
+        return !teachMode ? "OFF" : teachMode == TEACH_EDIT ? "EDIT" : "DRAG";
+    }
+    static bool IsTeachSwitch(const char* command);
     bool SetHandEnable(bool enabled);
     bool EnsureHomed();
     bool WaitReady();
@@ -428,6 +433,8 @@ public:
         };
         uint8_t activeChannel = 0;
         uint32_t activeRequest = 0;
+        volatile bool teachPending = false;
+        volatile uint32_t teachEpoch = 0;
     };
     CommandHandler commandHandler = CommandHandler(this);
 
@@ -455,7 +462,8 @@ private:
     volatile bool disableAuthorized = false;
     volatile bool handDisableAuthorized = false;
     volatile bool enableTransitionActive = false;
-    volatile bool teachMode = false;
+    enum TeachMode { TEACH_OFF, TEACH_DRAG, TEACH_EDIT };
+    volatile TeachMode teachMode = TEACH_OFF;
     volatile bool restoreEnablePending = false;
     volatile bool armMotionActive = false;
     volatile bool emergencyHoldActive = false;

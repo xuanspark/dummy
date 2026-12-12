@@ -124,19 +124,22 @@ class RosRuntime(Node):
             if message.task_id == self.active_id:
                 self.last_task_status = time.monotonic()
 
-    def set_teach(self, enabled):
+    def set_teach(self, enabled, mode=None, supported_by_operator=False):
         with self.lock:
             if self.active_id or self.faulted:
                 raise ValueError("任务运行或执行结果未核对时不能切换模式")
         if not self.teach_client.wait_for_service(timeout_sec=2):
             raise TimeoutError("ROS 2 示教服务不可用")
-        response = await_future(self.teach_client.call_async(SetTeachMode.Request(enabled=enabled)))
+        target = mode or ("DRAG" if enabled else "OFF")
+        response = await_future(self.teach_client.call_async(SetTeachMode.Request(
+            enabled=enabled, mode=mode or "", supported_by_operator=supported_by_operator)))
         if not response.success:
             raise ValueError(response.message)
         deadline = time.monotonic() + 2
         while time.monotonic() < deadline:
             status = self.status()
-            if status["connected"] and status.get("teaching") == enabled:
+            if (status["connected"] and status.get("teaching") == enabled
+                    and status.get("teach_mode") == target and status.get("enabled") == (target != "DRAG")):
                 return status
             time.sleep(0.02)
         raise TimeoutError("示教请求已处理，但尚未获得匹配的设备状态")

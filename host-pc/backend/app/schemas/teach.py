@@ -38,3 +38,5 @@ class ControlBody(StrictModel):
 
 class TeachBody(StrictModel):
     enabled: bool = Field(strict=True)
+    mode: Literal["DRAG", "EDIT", "OFF"] | None = None
+    supported_by_operator: bool = Field(default=False, strict=True)

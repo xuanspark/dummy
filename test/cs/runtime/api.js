@@ -123,7 +123,20 @@ export async function request(path, method = 'GET', body) {
     log(response)
     return { id: sequence++, command, lines: [response], message: '离线交互完成，未发送设备指令' }
   }
+  if (path === '/teach/prepare' || (path === '/teach/mode' && body.enabled)) {
+    if (!status.connected || !status.enabled || status.active || status.active_task_id ||
+        status.teaching || status.state !== 'NORMAL' || status.requires_review || status.fault !== 'none') {
+      throw new Error('请先确认模拟机械臂已使能、空闲且无故障')
+    }
+    if (home.some((angle, index) => !Number.isFinite(status.joints_deg[index]) ||
+        Math.abs(angle - status.joints_deg[index]) > 0.5)) {
+      throw new Error('请先在运动控制中执行 HOME，到位后再进入拖动示教')
+    }
+    if (path === '/teach/prepare') return { ready: true, simulation: true }
+    if (body.supported_by_operator !== true) throw new Error('请先确认已扶稳机械臂')
+  }
   if (path === '/teach/mode') {
+    if (body.enabled || status.teaching) status.enabled = !body.enabled
     status.teaching = Boolean(body.enabled)
     return { message: status.teaching ? '已进入离线示教' : '已结束离线示教' }
   }

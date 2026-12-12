@@ -1,6 +1,7 @@
 """程序管理、单点采集与任务提交。"""
 
 from fastapi import APIRouter, Request
+from robot_link.teaching import check_start, read_point, target_mode
 
 from app.schemas.teach import ControlBody, ProgramBody, RunBody, TeachBody
 
@@ -33,9 +34,37 @@ def update_program(program_id: int, body: ProgramBody, request: Request):
     )
 
 
+@router.post("/teach/prepare")
+def prepare(request: Request):
+    runtime = request.app.state.runtime
+    state = runtime.status()
+    if state.get("active_task_id") or state.get("requires_review"):
+        raise ValueError("请先核对设备状态并结束当前任务")
+    if runtime.mode == "local_simulation":
+        return check_start(state)
+    return runtime.device_operation("teach_prepare", {})
+
+
+@router.get("/teach/point")
+def point(request: Request):
+    return read_point(request.app.state.runtime)
+
+
+@router.post("/teach/origin")
+def origin(request: Request):
+    return read_point(request.app.state.runtime, origin=True)
+
+
 @router.post("/teach/mode")
 def set_teach(body: TeachBody, request: Request):
-    return request.app.state.runtime.set_teach(body.enabled)
+    runtime = request.app.state.runtime
+    target = target_mode(body.enabled, body.mode)
+    if target == "DRAG" and not body.supported_by_operator:
+        if body.mode or runtime.status().get("simulation") is not True:
+            raise ValueError("请先扶稳机械臂并确认，再开始拖动示教")
+    if runtime.mode != "local_simulation":
+        return runtime.set_teach(body.enabled, body.mode, body.supported_by_operator)
+    return runtime.set_teach(body.enabled, body.mode)
 
 
 @router.post("/programs/{program_id}/record")
@@ -46,6 +75,14 @@ def record_point(program_id: int, request: Request, include_hand: bool = True):
         raise ValueError("仅允许在有效示教状态下采集当前位置")
     store = request.app.state.store
     program = store.get_program(program_id)
+    if status.get("teach_mode") == "EDIT":
+        raise ValueError("编辑示教请手动添加点位")
+    if status.get("teach_point_supported"):
+        sample = read_point(runtime)
+        if sample["teach_mode"] != "DRAG" or (include_hand and not sample["hand_valid"]):
+            raise ValueError("拖动示教反馈无效")
+        status = {**status, "joints_deg": sample["joints_deg"],
+                  "hand_percent": sample["hand_percent"] if status.get("hand_percent") is not None else None}
     if include_hand and (status.get("hand_percent") is None or status.get("hand_calibrated") is False):
         raise ValueError("手爪反馈或标定无效，无法保存完整七通道示教点")
     point = {

@@ -14,6 +14,7 @@ const Teach = {
       view.selected.value = index
     }
     const originDialog = ref(null)
+    const supportDialog = ref(null)
     const editing = ref(false)
     const hasOrigin = computed(() => Boolean(view.program.id && view.program.recording?.origin))
     const canPreview = computed(() => editing.value && hasOrigin.value && !view.dirty.value &&
@@ -21,6 +22,7 @@ const Teach = {
     watch(() => view.program.id, () => { editing.value = false })
     watch(() => props.bench.visible, visible => {
       if (!visible) originDialog.value?.close()
+      if (!visible) supportDialog.value?.close()
     })
     watch(() => props.bench.state.status.teaching, (active, previous) => {
       if (previous && !active) {
@@ -31,7 +33,16 @@ const Teach = {
       props.bench.state.status.simulation === true && !props.bench.state.status.teaching)
     async function enter() {
       if (!canEnter.value) return
-      await props.bench.perform(() => request('/teach/mode', 'POST', { enabled: true }))
+      const result = await props.bench.perform(() => request('/teach/prepare', 'POST'))
+      if (result?.ready && props.bench.visible && canEnter.value) props.bench.openDialog(supportDialog.value)
+    }
+    async function startDrag() {
+      if (!supportDialog.value?.open) return
+      supportDialog.value.close()
+      if (!props.bench.visible || !canEnter.value) return
+      await props.bench.perform(() => request('/teach/mode', 'POST', {
+        enabled: true, supported_by_operator: true,
+      }))
       if (props.bench.state.status.teaching) {
         editing.value = false
         view.mode.value = 'drag'
@@ -70,7 +81,8 @@ const Teach = {
       await view.finish()
       if (!props.bench.state.status.teaching) editing.value = false
     }
-    return { ...view, ...usePointTools(view, props.bench), selectRow, canEnter, enter, record, finish, save, run, play, originDialog, canPreview }
+    return { ...view, ...usePointTools(view, props.bench), selectRow, canEnter, enter, record,
+      finish, save, run, play, originDialog, canPreview, supportDialog, startDrag }
   },
 }
 

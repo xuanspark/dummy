@@ -1,5 +1,6 @@
 """软件模拟器：不连接串口，不能作为真实机械臂性能证据。"""
 
+import math
 import threading
 import time
 
@@ -13,6 +14,8 @@ class SimulatedRobot:
         self.joints = list(HOME_JOINTS)
         self.hand_percent = 0.0
         self.teaching = False
+        self.teach_mode = "OFF"
+        self.sample_seq = 0
         self.enabled = True
         self.active = False
         self.commands = []
@@ -25,22 +28,40 @@ class SimulatedRobot:
                 "enabled": self.enabled,
                 "homed": True,
                 "teaching": self.teaching,
+                "teach_mode": self.teach_mode,
+                "teach_point_supported": True,
                 "active": self.active,
                 "joints_deg": list(self.joints),
                 "hand_percent": self.hand_percent,
             }
 
-    def set_teach(self, enabled):
+    def teach_point(self):
         with self.lock:
+            if not self.teaching or self.active:
+                raise ValueError("请先进入示教")
+            self.sample_seq += 1
+            return {**self.snapshot(), "sample_seq": self.sample_seq,
+                    "sample_ms": time.monotonic_ns() // 1000000,
+                    "hand_valid": self.hand_percent is not None and 0 <= self.hand_percent <= 100}
+
+    def set_teach(self, enabled, mode=None):
+        with self.lock:
+            target = mode or ("DRAG" if enabled else "OFF")
+            if target not in ("DRAG", "EDIT", "OFF") or enabled != (target != "OFF"):
+                raise ValueError("示教模式无效")
             if self.active:
                 raise ValueError("运动中不能切换示教模式")
-            if enabled == self.teaching:
+            if target == self.teach_mode:
                 return
-            if enabled and not self.enabled:
+            if enabled and self.teach_mode != "DRAG" and not self.enabled:
                 raise ValueError("进入示教前必须已使能")
-            self.commands.append("!TEACH_ON" if enabled else "!TEACH_OFF")
+            if enabled and self.teach_mode != "DRAG" and (len(self.joints) != 6 or any(
+                    not math.isfinite(a) or abs(a - b) > 0.5 for a, b in zip(self.joints, HOME_JOINTS))):
+                raise ValueError("请先回 HOME")
+            self.commands.append("!TEACH_" + (mode or ("ON" if enabled else "OFF")))
+            self.teach_mode = target
             self.teaching = enabled
-            self.enabled = not enabled
+            self.enabled = target != "DRAG"
 
     def execute(self, point, speed_scale, control):
         with self.lock:

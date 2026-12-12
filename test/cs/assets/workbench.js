@@ -5165,7 +5165,17 @@
 				message: "离线交互完成，未发送设备指令"
 			};
 		}
+		if (path === "/teach/prepare" || path === "/teach/mode" && body.enabled) {
+			if (!status.connected || !status.enabled || status.active || status.active_task_id || status.teaching || status.state !== "NORMAL" || status.requires_review || status.fault !== "none") throw new Error("请先确认模拟机械臂已使能、空闲且无故障");
+			if (home.some((angle, index) => !Number.isFinite(status.joints_deg[index]) || Math.abs(angle - status.joints_deg[index]) > .5)) throw new Error("请先在运动控制中执行 HOME，到位后再进入拖动示教");
+			if (path === "/teach/prepare") return {
+				ready: true,
+				simulation: true
+			};
+			if (body.supported_by_operator !== true) throw new Error("请先确认已扶稳机械臂");
+		}
 		if (path === "/teach/mode") {
+			if (body.enabled || status.teaching) status.enabled = !body.enabled;
 			status.teaching = Boolean(body.enabled);
 			return { message: status.teaching ? "已进入离线示教" : "已结束离线示教" };
 		}
@@ -5626,11 +5636,13 @@
 				state.busy = false;
 			}
 		}
-		function confirm(title, message) {
+		function confirm(title, message, action = "确认执行") {
+			if (dialog.value) return Promise.resolve(false);
 			confirmed.value = false;
 			dialog.value = {
 				title,
-				message
+				message,
+				action
 			};
 			return new Promise((resolve) => {
 				confirmResolve = resolve;
@@ -5655,7 +5667,7 @@
 		const scan = deviceConnection.scan;
 		const connect = deviceConnection.toggle;
 		async function command(value, ask = true) {
-			const query = /^#(?:GET|STATUS|ONLINE)/.test(value);
+			const query = /^#(?:GET|STATUS|ONLINE|TEACH_POINT)/.test(value);
 			const urgent = value === "!STOP";
 			if (!query && !urgent && ask && !await confirm("确认设备操作", `即将执行 ${value}。请确认机械臂与手爪运动区域已清空；进入示教前请扶稳机械臂。`)) return;
 			const action = () => request("/device/command", "POST", {
@@ -6650,6 +6662,15 @@
 			});
 			const dirty = /* @__PURE__ */ ref(false);
 			const mode = /* @__PURE__ */ ref("edit");
+			let visible = true;
+			let awaitingSupport = false;
+			onActivated(() => {
+				visible = true;
+			});
+			onDeactivated(() => {
+				visible = false;
+				if (awaitingSupport) props.bench.finishConfirm(false);
+			});
 			const includeHand = /* @__PURE__ */ ref(true);
 			const selected = /* @__PURE__ */ ref(0);
 			const options = /* @__PURE__ */ reactive({
@@ -6722,8 +6743,19 @@
 				await reload();
 			}, "采点已保存；手爪动作以该点记录为准");
 			async function enter() {
-				if (!await props.bench.confirm("进入实体示教", "请扶稳机械臂，进入后六轴将失能。保持姿态稳定后再采点。")) return;
-				return props.bench.perform(() => request("/teach/mode", "POST", { enabled: true }), "已进入实体示教，停稳后记录点位");
+				const bench = props.bench;
+				const result = await bench.perform(() => request("/teach/prepare", "POST"), "已核验 HOME");
+				if (!result?.ready || !visible || !bench.ready.value || mode.value !== "drag") return;
+				const title = result.simulation ? "模拟已到 HOME" : "已到 HOME，请扶稳机械臂";
+				const message = "请确认手爪空载并扶稳机械臂。确认后六轴和手爪都将失能，请持续托住机械臂，待进入拖动示教后再拖动。取消将保持使能。";
+				awaitingSupport = true;
+				const accepted = await bench.confirm(title, message, "已扶稳，开始拖动示教");
+				awaitingSupport = false;
+				if (!accepted || !visible || !bench.ready.value || mode.value !== "drag" || bench.state.status.teaching) return;
+				return bench.perform(() => request("/teach/mode", "POST", {
+					enabled: true,
+					supported_by_operator: true
+				}), "已进入拖动示教，停稳后记录点位");
 			}
 			async function finish() {
 				if (!await props.bench.confirm("结束录入并休息", "已存点位会保留。请松手并清空运动区域，机械臂将退出示教、回 REST、闭合手爪并失能；这是独立收尾动作。")) return;
@@ -7862,15 +7894,16 @@
 			createBaseVNode("label", _hoisted_37, [withDirectives(createBaseVNode("input", {
 				"onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => _ctx.bench.confirmed.value = $event),
 				type: "checkbox"
-			}, null, 512), [[vModelCheckbox, _ctx.bench.confirmed.value]]), _cache[36] || (_cache[36] = createTextVNode("我已核对现场条件，可以执行", -1))]),
+			}, null, 512), [[vModelCheckbox, _ctx.bench.confirmed.value]]), _cache[36] || (_cache[36] = createTextVNode("我已核对现场条件，可以执行 ", -1))]),
 			createBaseVNode("div", _hoisted_38, [createBaseVNode("button", {
 				class: "button",
+				ref: (el) => el && !_ctx.bench.confirmed.value && el.focus(),
 				onClick: _cache[20] || (_cache[20] = ($event) => _ctx.bench.finishConfirm(false))
-			}, "返回"), createBaseVNode("button", {
+			}, "取消", 512), createBaseVNode("button", {
 				class: "button primary",
 				disabled: !_ctx.bench.confirmed.value,
 				onClick: _cache[21] || (_cache[21] = ($event) => _ctx.bench.finishConfirm(true))
-			}, "确认执行", 8, _hoisted_39)])
+			}, toDisplayString(_ctx.bench.dialog.value.action), 9, _hoisted_39)])
 		])], 32)) : createCommentVNode("v-if", true)]);
 	}
 	// ../../test/cs/source/Integrated/Integrated.vue
@@ -7879,6 +7912,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Integrated_default, {
 		edition,
-		version: edition === "ros2" ? "0.12.2" : "1.10.2"
+		version: edition === "ros2" ? "0.13.0" : "1.11.0"
 	}).mount("#app");
 })();

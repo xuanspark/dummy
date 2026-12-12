@@ -118,7 +118,7 @@
           <button v-else class="add-point" :disabled="!bench.ready.value || !bench.state.status.teaching"
                   @click="record"><Icon name="point" />记录当前位置</button>
           <div v-if="!program.points.length" class="editor-empty">
-            {{ mode === 'drag' ? '扶稳机械臂 → 进入示教 → 停稳后记录' : '按行编排动作，直接修改对应参数' }}
+            {{ mode === 'drag' ? '回 HOME → 扶稳确认 → 失能后拖动' : '按行编排动作，直接修改对应参数' }}
           </div>
         </div>
         <div class="program-footer">
@@ -151,6 +151,14 @@
       <footer>
         <button autofocus @click="dialog.close()">取消</button>
         <button class="confirm-remove" @click="confirmRemoval">{{ pending ? '确认删除' : '确认清空' }}</button>
+      </footer>
+    </dialog>
+    <dialog ref="supportDialog" class="origin-choice" aria-labelledby="support-title">
+      <h3 id="support-title">模拟已到 HOME，请扶稳机械臂</h3>
+      <p>请确认手爪空载并扶稳机械臂。确认后六轴和手爪都将模拟失能，请持续托住机械臂，待进入拖动示教后再拖动。取消将保持使能。</p>
+      <footer>
+        <button autofocus @click="supportDialog.close()">取消</button>
+        <button class="primary" @click="startDrag">已扶稳，开始拖动示教</button>
       </footer>
     </dialog>
     <dialog ref="originDialog" class="origin-choice" aria-labelledby="origin-question">

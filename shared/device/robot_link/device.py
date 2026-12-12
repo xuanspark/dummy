@@ -11,13 +11,15 @@ import time
 from serial.tools import list_ports
 
 from .transport import SerialLink
+from .teaching import check_start, parse_point, require_home, target_mode
 from .interfaces import DeviceTransport
 
 
 JOINT_LIMITS = ((-170, 170), (-75, 90), (35, 180), (-180, 180), (-100, 100), (-180, 180))
 LONG_COMMANDS = {"!START", "!HOME", "!RESET", "!CLOSE", "!HD_O", "!HD_C", "!HD_POS", "!TEACH_OFF", "!CALIBRATION"}
 NO_ARGS = {"!START", "!HOME", "!RESET", "!CLOSE", "!STOP", "!PAUSE", "!RESUME", "!TEACH_ON", "!TEACH_OFF", "!HD_O", "!HD_C", "!HD_EN", "!HD_DIS", "!RGB_ON", "!RGB_OFF", "!HD_ZERO", "!CALIBRATION"}
-QUERIES = {"#STATUS", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE", "#ONLINE", "#GETLIMIT", "#GETPID"}
+NO_ARGS.update({"!TEACH_DRAG", "!TEACH_EDIT"})
+QUERIES = {"#STATUS", "#TEACH_POINT", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE", "#ONLINE", "#GETLIMIT", "#GETPID"}
 
 
 def parse_diagnostics(lines):
@@ -226,6 +228,8 @@ class SerialRobot:
         with self.lock:
             self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
             self.current.update(parse_diagnostics(status["lines"]))
+            self.current["teach_mode"] = tag("TEACH_MODE", "DRAG" if self.current["teaching"] else "OFF")
+            self.current["teach_point_supported"] = bool(tag("TEACH_MODE"))
             self.current.pop("last_error", None)
             self.last_update = time.monotonic()
             # 与完整快照原子发布；同一系统时钟刻度内的独立回读也有不同序号。
@@ -264,6 +268,17 @@ class SerialRobot:
         if not self.link:
             raise ConnectionError("请先连接机械臂")
         name = command.split()[0]
+        if name == "#TEACH_POINT":
+            result = self.link.request(command, timeout=2)
+            return {**result, "point": parse_point(result["lines"])}
+        if name in {"!TEACH_ON", "!TEACH_EDIT", "!TEACH_DRAG"}:
+            before = self.refresh()
+            if not before["teaching"]:
+                check_start(before)
+            elif name != "!TEACH_EDIT" and before["teach_mode"] == "EDIT":
+                require_home(before["joints_deg"])
+            if name != "!TEACH_ON" and not before["teach_point_supported"]:
+                raise ValueError("当前主控未支持示教子模式")
         if name == "!RESUME" and self.review_required:
             state = self.refresh()
             if state["active"] or state["queue"] or state["teaching"]:
@@ -305,10 +320,12 @@ class SerialRobot:
             if operation is not None:
                 self._finish_operation(operation, succeeded, failure)
 
-    def set_teach(self, enabled):
-        self.command("!TEACH_ON" if enabled else "!TEACH_OFF")
+    def set_teach(self, enabled, mode=None):
+        target = target_mode(enabled, mode)
+        self.command("!TEACH_" + (mode or ("ON" if enabled else "OFF")))
         state = self.snapshot()
-        if state["teaching"] != enabled:
+        if (state["teaching"] != enabled or state["teach_mode"] != target or
+                state["enabled"] != (target != "DRAG") or state["state"] != ("TEACHING" if enabled else "NORMAL")):
             raise ValueError("示教状态与请求不一致，请核对设备")
 
     def execute(self, point, speed_scale, control):
@@ -394,6 +411,10 @@ class SerialRobot:
             self._finish_operation(operation, succeeded, failure)
 
     def operation(self, operation, payload):
+        if operation == "teach_prepare":
+            return check_start(self.refresh())
+        if operation == "teach_point":
+            return self.command("#TEACH_POINT")["point"]
         if operation == "ports":
             return self.ports()
         if operation == "connect":
@@ -401,6 +422,8 @@ class SerialRobot:
         if operation == "disconnect":
             return self.disconnect()
         if operation == "command":
+            if str(payload.get("command", "")).strip().upper() in {"!TEACH_ON", "!TEACH_DRAG"}:
+                raise ValueError("请通过示教模式接口确认已扶稳机械臂")
             return self.command(payload.get("command"))
         if operation == "logs":
             return self.link.logs(payload.get("after", 0)) if self.link else {"entries": [], "cursor": 0}

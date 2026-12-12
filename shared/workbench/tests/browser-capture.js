@@ -16,7 +16,7 @@ async () => {
     await waitFor(() => document.querySelector('[role="dialog"]'), '未显示确认窗口')
     document.querySelector('[role="dialog"] input[type="checkbox"]').click()
     await pause(30)
-    click('确认执行')
+    document.querySelector('[role="dialog"] button.primary').click()
     await waitFor(() => !document.querySelector('[role="dialog"]'), '确认窗口未关闭')
   }
   const health = await (await fetch('/api/health')).json()

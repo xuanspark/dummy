@@ -68,9 +68,10 @@ export function useWorkbench(edition) {
       state.busy = false
     }
   }
-  function confirm(title, message) {
+  function confirm(title, message, action = '确认执行') {
+    if (dialog.value) return Promise.resolve(false)
     confirmed.value = false
-    dialog.value = { title, message }
+    dialog.value = { title, message, action }
     return new Promise((resolve) => { confirmResolve = resolve })
   }
   function finishConfirm(accepted) {
@@ -92,7 +93,7 @@ export function useWorkbench(edition) {
   const scan = deviceConnection.scan
   const connect = deviceConnection.toggle
   async function command(value, ask = true) {
-    const query = /^#(?:GET|STATUS|ONLINE)/.test(value)
+    const query = /^#(?:GET|STATUS|ONLINE|TEACH_POINT)/.test(value)
     const urgent = value === '!STOP'
     if (!query && !urgent && ask && !await confirm('确认设备操作', `即将执行 ${value}。请确认机械臂与手爪运动区域已清空；进入示教前请扶稳机械臂。`)) return
     const action = () => request('/device/command', 'POST', { command: value, confirmed: !query })

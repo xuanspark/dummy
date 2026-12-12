@@ -1,4 +1,4 @@
-import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
+import { computed, defineComponent, onActivated, onDeactivated, onMounted, reactive, ref } from 'vue'
 import Icon from '../../components/Icon.vue'
 import { jointLimits, newPoint, request, taskNames } from '../../api.js'
 
@@ -10,6 +10,13 @@ export default defineComponent({
     const program = reactive({ id: null, name: '示教程序 01', note: '', points: [], revision: null })
     const dirty = ref(false)
     const mode = ref('edit')
+    let visible = true
+    let awaitingSupport = false
+    onActivated(() => { visible = true })
+    onDeactivated(() => {
+      visible = false
+      if (awaitingSupport) props.bench.finishConfirm(false)
+    })
     const includeHand = ref(true)
     const selected = ref(0)
     const options = reactive({ loops: 2, speed_scale: 1, start_index: 0 })
@@ -65,8 +72,18 @@ export default defineComponent({
       await reload()
     }, '采点已保存；手爪动作以该点记录为准')
     async function enter() {
-      if (!await props.bench.confirm('进入实体示教', '请扶稳机械臂，进入后六轴将失能。保持姿态稳定后再采点。')) return
-      return props.bench.perform(() => request('/teach/mode', 'POST', { enabled: true }), '已进入实体示教，停稳后记录点位')
+      const bench = props.bench
+      const result = await bench.perform(() => request('/teach/prepare', 'POST'), '已核验 HOME')
+      if (!result?.ready || !visible || !bench.ready.value || mode.value !== 'drag') return
+      const title = result.simulation ? '模拟已到 HOME' : '已到 HOME，请扶稳机械臂'
+      const message = '请确认手爪空载并扶稳机械臂。确认后六轴和手爪都将失能，请持续托住机械臂，待进入拖动示教后再拖动。取消将保持使能。'
+      awaitingSupport = true
+      const accepted = await bench.confirm(title, message, '已扶稳，开始拖动示教')
+      awaitingSupport = false
+      if (!accepted || !visible || !bench.ready.value || mode.value !== 'drag' || bench.state.status.teaching) return
+      return bench.perform(() => request('/teach/mode', 'POST', {
+        enabled: true, supported_by_operator: true,
+      }), '已进入拖动示教，停稳后记录点位')
     }
     async function finish() {
       if (!await props.bench.confirm('结束录入并休息', '已存点位会保留。请松手并清空运动区域，机械臂将退出示教、回 REST、闭合手爪并失能；这是独立收尾动作。')) return

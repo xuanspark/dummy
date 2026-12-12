@@ -37,6 +37,7 @@ const char* Tag(const char* command)
     struct Entry { const char* command; const char* tag; };
     static const Entry entries[] = {
         {"!START", "Started"}, {"!TEACH_ON", "TeachOn"}, {"!TEACH_OFF", "TeachOff"},
+        {"!TEACH_DRAG", "TeachDrag"}, {"!TEACH_EDIT", "TeachEdit"}, {"#TEACH_POINT", "TeachPoint"},
         {"!HOME", "Home"}, {"!RESET", "Reset"}, {"!CLOSE", "Close"},
         {"!HD_O", "HD_O"}, {"!HD_C", "HD_C"}, {"!HD_POS", "HD_POS"}, {"!HD_ZERO", "HD_ZERO"},
         {"!HD_EN", "HD_EN"}, {"!HD_DIS", "HD_DIS"}, {"!HD_I", "HD_I"},
@@ -54,7 +55,7 @@ const char* Tag(const char* command)
 }
 bool Query(const char* command)
 {
-    return Is(command, "#GETJPOS") || Is(command, "#GETLPOS") || Is(command, "#GETSPEED") ||
+    return Is(command, "#TEACH_POINT") || Is(command, "#GETJPOS") || Is(command, "#GETLPOS") || Is(command, "#GETSPEED") ||
         Is(command, "#STATUS") || Is(command, "#ONLINE") || Is(command, "#GET_DCE") ||
         Is(command, "#GETPID") || Is(command, "GETPID") || Is(command, "#GETLIMIT") || Is(command, "#GETCMDMODE");
 }
@@ -62,6 +63,7 @@ bool Action(const char* command)
 {
     return strchr("&@>", command[0]) || Is(command, "!START") ||
         Is(command, "!TEACH_ON") || Is(command, "!TEACH_OFF") || Is(command, "!HOME") ||
+        Is(command, "!TEACH_DRAG") || Is(command, "!TEACH_EDIT") ||
         Is(command, "!RESET") || Is(command, "!CLOSE") || Is(command, "!HD_O") ||
         Is(command, "!HD_C") || Is(command, "!HD_POS") || Is(command, "!HD_ZERO") ||
         Is(command, "!HD_EN") || Is(command, "!HD_DIS") || Is(command, "!CALIBRATION");
@@ -244,8 +246,8 @@ bool ReadJointAnglesFresh()
         sequences[n - 1] = dummy.motorJ[n]->angleSequence;
         dummy.motorJ[n]->UpdateAngle();
     }
-    const uint32_t deadline = HAL_GetTick() + 120;
-    while (HAL_GetTick() < deadline) {
+    const uint32_t started = HAL_GetTick();
+    while (HAL_GetTick() - started < 120) {
         bool complete = true;
         for (int n = 1; n <= 6; ++n) {
             if (dummy.motorJ[n]->angleSequence == sequences[n - 1]) {
@@ -257,6 +259,50 @@ bool ReadJointAnglesFresh()
         osDelay(2);
     }
     return false;
+}
+
+void ReadTeachPoint(StreamSink& output)
+{
+    static uint32_t sequence = 0;
+    const auto epoch = dummy.stopEpoch;
+    const auto mode = dummy.TeachModeName();
+    if (dummy.robotState != DummyRobot::STATE_TEACHING || dummy.scheduledActions) {
+        Respond(output, "TeachPoint Error: state=%s", dummy.StateName());
+        return;
+    }
+    auto* hand = dummy.hand2;
+    const auto handSequence = hand->angleSequence;
+    hand->UpdateAngle();
+    if (!ReadJointAnglesFresh()) {
+        Respond(output, "TeachPoint Error: stale_joints");
+        return;
+    }
+    for (int n = 0; n < 10 && hand->angleSequence == handSequence; ++n) osDelay(2);
+    char values[7][24] = {};
+    for (int i = 0; i < 6; ++i) {
+        auto* motor = dummy.motorJ[i + 1];
+        const float joint = motor->angle + dummy.initPose.a[i];
+        if (HAL_GetTick() - motor->lastAngleTick > 250 || !std::isfinite(joint)) {
+            Respond(output, "TeachPoint Error: invalid_joint");
+            return;
+        }
+        FormatFixed(values[i], sizeof(values[i]), joint, 3);
+    }
+    const float stroke = hand->OpenedAngle - hand->ClosedAngle;
+    const bool valid = hand->angleSequence != handSequence && HAL_GetTick() - hand->lastAngleTick <= 250 &&
+        dummy.IsHandCalibrationValid() && std::isfinite(hand->angle) && std::isfinite(stroke) && fabsf(stroke) > 1;
+    if (valid) {
+        const float percent = (hand->angle - hand->ClosedAngle) * 100 / stroke;
+        FormatFixed(values[6], sizeof(values[6]), fmaxf(0, fminf(100, percent)), 2);
+    }
+    if (dummy.robotState != DummyRobot::STATE_TEACHING || dummy.stopEpoch != epoch ||
+        dummy.scheduledActions || strcmp(mode, dummy.TeachModeName())) {
+        Respond(output, "TeachPoint Error: state_changed");
+        return;
+    }
+    Respond(output, "TeachPoint OK %s %s %s %s %s %s HAND:%s HAND_VALID:%u SEQ:%lu MS:%lu TEACH_MODE:%s",
+            values[0], values[1], values[2], values[3], values[4], values[5],
+            valid ? values[6] : "NA", valid, ++sequence, HAL_GetTick(), mode);
 }
 
 void Execute(const Message& message)
@@ -277,7 +323,10 @@ void Execute(const Message& message)
     uint32_t node = 0;
     if (count >= 2) Unsigned(arguments[1], node);
     if (query) {
-        if (!strcmp(command, "#GETCMDMODE")) {
+        if (!strcmp(command, "#TEACH_POINT")) {
+            if (count != 1) { Respond(output, "TeachPoint Error: bad_args"); return; }
+            ReadTeachPoint(output);
+        } else if (!strcmp(command, "#GETCMDMODE")) {
             if (count != 1) { Respond(output, "GetCmdMode Error: bad_args"); return; }
             char ratio[24];
             FormatFixed(ratio, sizeof(ratio), dummy.SpeedRatio(), 2);
@@ -322,7 +371,7 @@ void Execute(const Message& message)
                     can1Ctx.tx_abort_cnt, can1Ctx.tx_error_cnt, can1Ctx.tx_last_error_code,
                     can1Ctx.tx_last_node_id, can1Ctx.tx_last_command);
 #endif
-            Respond(output, "FW:%s BUILD:%s %s", CONFIG_FW_VERSION_TEXT, __DATE__, __TIME__);
+            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s", CONFIG_FW_VERSION_TEXT, __DATE__, __TIME__, dummy.TeachModeName());
             const auto fault = dummy.motionFault;
             char faultError[24];
             FormatFixed(faultError, sizeof(faultError), fault.error, 2);
@@ -341,7 +390,11 @@ void Execute(const Message& message)
             }
             Respond(output, "Status End");
         } else if (!strcmp(command, "#GETJPOS") || !strcmp(command, "#GETLPOS")) {
-            ReadJointAnglesFresh();
+            if (!ReadJointAnglesFresh()) {
+                Respond(output, "%s Error: stale_joints", Tag(command));
+                return;
+            }
+            dummy.UpdateJointAnglesCallback();
             dummy.hand2->UpdateAngle();
             osDelay(10);
             if (!strcmp(command, "#GETJPOS")) {
@@ -602,7 +655,7 @@ void Receive(const char* input, size_t length, StreamSink& baseOutput)
         Respond(output, "Resume OK FROM:%s STATE:%s", previous, dummy.StateName()); return;
     }
     const char* tag = Tag(command);
-    const bool teachExit = !strcmp(command, "!TEACH_OFF");
+    const bool teachExit = DummyRobot::IsTeachSwitch(command);
     if (!Query(command) && dummy.robotState != DummyRobot::STATE_NORMAL &&
         !(teachExit && dummy.robotState == DummyRobot::STATE_TEACHING)) {
         Respond(output, "%s Error: state=%s", tag, dummy.StateName()); return;

@@ -24,17 +24,19 @@ class LocalRuntime:
             return {**self.device.snapshot(), "runtime": self.mode, "active_task_id": self.active_id}
 
     def device_operation(self, operation, payload):
+        if operation == "teach_point" and self.mode == "local_simulation":
+            return self.device.teach_point()
         if operation == "ports":
             return {"ports": []}
         if operation == "logs":
             return {"entries": [], "cursor": 0}
         raise ValueError("当前为界面测试夹具，未启动 ROS 2 设备驱动")
 
-    def set_teach(self, enabled):
+    def set_teach(self, enabled, mode=None):
         with self.lock:
             if self.active_id:
                 raise ValueError("任务执行期间不能切换示教模式")
-            self.device.set_teach(enabled)
+            self.device.set_teach(enabled, mode)
             return self.status()
 
     def submit(self, snapshot):

@@ -161,7 +161,12 @@ class DriverNode(Node):
                     command = payload.get("command", "")
                     if request.operation != "command" or not (command == "!STOP" or command.startswith(("#GET", "#STATUS", "#ONLINE"))):
                         raise ValueError("驱动正在执行动作，请使用任务控制")
-            if self.mode != "serial":
+            if self.mode != "serial" and request.operation == "teach_point":
+                result = self.robot.teach_point()
+            elif self.mode != "serial" and request.operation == "teach_prepare":
+                from robot_link.teaching import check_start
+                result = check_start(self.robot.snapshot())
+            elif self.mode != "serial":
                 if request.operation not in {"ports", "logs"}:
                     raise ValueError("当前为模拟驱动，串口指令未发送")
                 result = {"ports": []} if request.operation == "ports" else {"entries": [], "cursor": 0}
@@ -212,7 +217,10 @@ class DriverNode(Node):
             with self.lock:
                 if self.busy:
                     raise ValueError("动作执行期间不能切换示教模式")
-                self.robot.set_teach(request.enabled)
+                if (self.mode == "serial" and request.enabled and request.mode != "EDIT"
+                        and not request.supported_by_operator):
+                    raise ValueError("请先确认已扶稳机械臂")
+                self.robot.set_teach(request.enabled, request.mode or None)
             response.success = True
             response.message = "示教模式已更新"
         except (ValueError, ConnectionError, TimeoutError) as exc:

@@ -231,16 +231,29 @@ export async function request(path, method = 'GET', body) {
     log(response)
     return { id: sequence++, command, lines: [response], message: '离线交互完成，未发送设备指令' }
   }
+  if (path === '/teach/prepare' || (path === '/teach/mode' && body.enabled)) {
+    if (!status.connected || !status.enabled || status.active || status.active_task_id ||
+        status.teaching || status.state !== 'NORMAL' || status.requires_review || status.fault !== 'none') {
+      throw new Error('请先确认模拟机械臂已使能、空闲且无故障')
+    }
+    if (home.some((angle, index) => !Number.isFinite(status.joints_deg[index]) ||
+        Math.abs(angle - status.joints_deg[index]) > 0.5)) {
+      throw new Error('请先在运动控制中执行 HOME，到位后再进入拖动示教')
+    }
+    if (path === '/teach/prepare') return { ready: true, simulation: true }
+    if (body.supported_by_operator !== true) throw new Error('请先确认已扶稳机械臂')
+  }
   if (path === '/teach/mode') {
     if (body.enabled && (!status.connected || status.active || status.state !== 'NORMAL')) {
       throw new Error('请在模拟设备已连接且空闲时进入示教')
     }
     if (body.enabled && !status.teaching) {
       previewProgramId = null
-      recording = { joints: [...status.joints_deg], hand: status.hand_percent, programId: null }
+      recording = { joints: [...home], hand: status.hand_percent, programId: null }
+      status.enabled = status.hand_enabled = false
     } else if (!body.enabled && status.teaching) {
       // 模拟固件退出拖动后同步当前姿态，避免试放前额外插入 HOME。
-      status.enabled = true
+      status.enabled = status.hand_enabled = true
       status.homed = true
       previewProgramId = recording?.programId ?? null
       recording = null

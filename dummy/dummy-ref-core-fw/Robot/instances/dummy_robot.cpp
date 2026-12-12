@@ -196,7 +196,7 @@ bool DummyRobot::CommandHandler::Pause()
 {
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
-    bool accepted = context->robotState != STATE_EMERGENCY_STOP &&
+    bool accepted = !teachPending && context->robotState != STATE_EMERGENCY_STOP &&
         context->robotState != STATE_TEACHING;
     if (accepted) {
         if (context->robotState == STATE_PAUSED) {
@@ -283,11 +283,29 @@ bool DummyRobot::Disable()
     return disabled && !isEnabled;
 }
 
-bool DummyRobot::EnterTeach()
-{
-    if (robotState != STATE_NORMAL || !isEnabled || armMotionActive || scheduledActions != 1)
-        return false;
+static const DOF6Kinematic::Joint6D_t teachHome(0, 0, 90, 0, 0, 0);
 
+bool DummyRobot::IsTeachSwitch(const char* command)
+{
+    return !strcmp(command, "!TEACH_OFF") || !strcmp(command, "!TEACH_EDIT") ||
+        !strcmp(command, "!TEACH_DRAG");
+}
+
+bool DummyRobot::EnterTeach(bool edit)
+{
+    const auto initial = robotState;
+    const auto epoch = stopEpoch;
+    if (armMotionActive || scheduledActions != 1 || pauseRequested) return false;
+    if (initial == STATE_TEACHING) {
+        if (teachMode == TEACH_DRAG) return edit ? ExitTeach(true) : !isEnabled;
+        if (teachMode != TEACH_EDIT || !isEnabled) return false;
+        if (edit) return true;
+    } else if (initial != STATE_NORMAL || !isEnabled) {
+        return false;
+    }
+
+    uint32_t before[7];
+    for (int n = 1; n <= 7; ++n) before[n - 1] = motorJ[n]->angleSequence;
     UpdateJointAngles();
     hand2->UpdateAngle();
     osDelay(30);
@@ -295,51 +313,84 @@ bool DummyRobot::EnterTeach()
 
     for (int n = 1; n <= 6; ++n) {
         auto* motor = motorJ[n];
-        if (motor->angleSequence == 0 || HAL_GetTick() - motor->lastAngleTick > 250 ||
+        if (motor->angleSequence == before[n - 1] || HAL_GetTick() - motor->lastAngleTick > 250 ||
             !std::isfinite(currentJoints.a[n - 1]) || motor->state != CtrlStepMotor::FINISH ||
             currentJoints.a[n - 1] < motor->angleLimitMin || currentJoints.a[n - 1] > motor->angleLimitMax) {
             motionFault.reason = "teach_feedback_not_ready";
             motionFault.node = static_cast<uint32_t>(n);
             return false;
         }
+        if (fabsf(currentJoints.a[n - 1] - teachHome.a[n - 1]) > 0.5f) {
+            motionFault.reason = "teach_home_required";
+            motionFault.node = static_cast<uint32_t>(n);
+            return false;
+        }
     }
-    if (hand2->angleSequence == 0 || HAL_GetTick() - hand2->lastAngleTick > 250 ||
+    if (hand2->angleSequence == before[6] || HAL_GetTick() - hand2->lastAngleTick > 250 ||
         !std::isfinite(hand2->angle) || hand2->state != CtrlStepMotor::FINISH) {
         motionFault.reason = "teach_hand_feedback_not_ready";
         motionFault.node = 7;
         return false;
     }
 
-    disableAuthorized = true;
-    const bool disabled = SetEnable(false);
-    disableAuthorized = false;
-    if (!disabled || isEnabled) {
-        motionFault.reason = "teach_disable_failed";
-        return false;
+    if (robotState != initial || stopEpoch != epoch || pauseRequested) return false;
+    // 已使能状态进入编辑只切换模式，不下发位置或回零指令。
+    if (!edit) {
+        disableAuthorized = true;
+        const bool disabled = SetEnable(false);
+        disableAuthorized = false;
+        if (!disabled || isEnabled) {
+            motionFault.reason = "teach_disable_failed";
+            return false;
+        }
     }
-
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
+    // 失能后必须登记拖动状态，不能因并发暂停留下普通模式下的失能机械臂。
+    if (robotState != initial || stopEpoch != epoch || (edit && pauseRequested)) {
+        __set_PRIMASK(mask);
+        return false;
+    }
     pauseRequested = false;
-    teachMode = true;
+    teachMode = edit ? TEACH_EDIT : TEACH_DRAG;
     robotState = STATE_TEACHING;
     __set_PRIMASK(mask);
     SetRGBAutoSubState(RGB::AUTO_TEACHING);
     return true;
 }
 
-bool DummyRobot::ExitTeach()
+bool DummyRobot::ExitTeach(bool edit)
 {
-    if (robotState != STATE_TEACHING || !teachMode || isEnabled)
+    const auto epoch = stopEpoch;
+    if (robotState != STATE_TEACHING || !teachMode || scheduledActions != 1 ||
+        armMotionActive || pauseRequested || isEnabled != (teachMode == TEACH_EDIT))
         return false;
 
+    if (teachMode == TEACH_DRAG && !SyncDragPose(epoch)) return false;
+    uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    if (stopEpoch != epoch || robotState != STATE_TEACHING || !isEnabled) {
+        __set_PRIMASK(mask);
+        return false;
+    }
+    teachMode = edit ? TEACH_EDIT : TEACH_OFF;
+    robotState = edit ? STATE_TEACHING : STATE_NORMAL;
+    __set_PRIMASK(mask);
+    SetRGBAutoSubState(edit ? RGB::AUTO_TEACHING : RGB::AUTO_STANDBY);
+    return true;
+}
+
+bool DummyRobot::SyncDragPose(uint32_t epoch)
+{
+    uint32_t before[7];
+    for (int n = 1; n <= 7; ++n) before[n - 1] = motorJ[n]->angleSequence;
     UpdateJointAngles();
     hand2->UpdateAngle();
     osDelay(30);
     UpdateJointAnglesCallback();
     for (int n = 1; n <= 6; ++n) {
         auto* motor = motorJ[n];
-        if (motor->angleSequence == 0 || HAL_GetTick() - motor->lastAngleTick > 250 ||
+        if (motor->angleSequence == before[n - 1] || HAL_GetTick() - motor->lastAngleTick > 250 ||
             !std::isfinite(motor->angle) || !std::isfinite(currentJoints.a[n - 1]) ||
             currentJoints.a[n - 1] < motor->angleLimitMin ||
             currentJoints.a[n - 1] > motor->angleLimitMax) {
@@ -348,14 +399,15 @@ bool DummyRobot::ExitTeach()
             return false;
         }
     }
-    if (hand2->angleSequence == 0 || HAL_GetTick() - hand2->lastAngleTick > 250 ||
+    if (hand2->angleSequence == before[6] || HAL_GetTick() - hand2->lastAngleTick > 250 ||
         !std::isfinite(hand2->angle)) {
         motionFault.reason = "teach_hand_position_invalid";
         motionFault.node = 7;
         return false;
     }
 
-    if (!SetEnable(true)) {
+    if (stopEpoch != epoch || robotState != STATE_TEACHING || !SetEnable(true) ||
+        stopEpoch != epoch || robotState != STATE_TEACHING) {
         motionFault.reason = "teach_enable_failed";
         return false;
     }
@@ -373,9 +425,6 @@ bool DummyRobot::ExitTeach()
 
     targetJoints = currentJoints;
     isHomed = true;
-    teachMode = false;
-    robotState = STATE_NORMAL;
-    SetRGBAutoSubState(RGB::AUTO_STANDBY);
     return true;
 }
 bool DummyRobot::SetHandEnable(bool enabled)
@@ -451,7 +500,7 @@ bool DummyRobot::Shutdown()
 bool DummyRobot::Homing()
 {
     if (!IsEnabled()) return false;
-    if (!RunPose(DOF6Kinematic::Joint6D_t(0, 0, 90, 0, 0, 0), 10)) return false;
+    if (!RunPose(teachHome, 10)) return false;
     isHomed = true;
     return true;
 }
@@ -745,7 +794,9 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
 uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, uint32_t request)
 {
     if (!command) return 0xfb;
-    const bool teachExit = strcmp(command, "!TEACH_OFF") == 0;
+    const bool teachExit = IsTeachSwitch(command);
+    if (teachExit && context->robotState == STATE_NORMAL &&
+        (!strcmp(command, "!TEACH_OFF") || !context->IsEnabled())) return 0xfe;
     if ((context->robotState != STATE_NORMAL &&
          !(teachExit && context->robotState == STATE_TEACHING)) || context->pauseRequested) return 0xfe;
     const bool handZero = strcmp(command, "!HD_ZERO") == 0;
@@ -763,6 +814,11 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     if (command[0] == '&' && !hasJointTarget) return 0xfb;
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
+    const bool switching = teachExit || !strcmp(command, "!TEACH_ON");
+    if (teachPending || (switching && context->scheduledActions)) {
+        __set_PRIMASK(mask);
+        return 0xfc;
+    }
     if (context->maintenanceActive ||
         (context->robotState != STATE_NORMAL &&
          !(teachExit && context->robotState == STATE_TEACHING)) || context->pauseRequested) {
@@ -779,6 +835,10 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     ++context->scheduledActions;
     auto status = osMessageQueuePut(commandFifo, &message, 0, 0);
     if (status != osOK) --context->scheduledActions;
+    else if (switching) {
+        teachPending = true;
+        teachEpoch = context->stopEpoch;
+    }
     __set_PRIMASK(mask);
     if (status != osOK) return 0xff;
     return GetSpace();
@@ -808,6 +868,7 @@ void DummyRobot::CommandHandler::ClearFifo()
     uint32_t removed = 16 - GetSpace();
     osMessageQueueReset(commandFifo);
     context->scheduledActions = context->scheduledActions >= removed ? context->scheduledActions - removed : 0;
+    if (!context->scheduledActions) teachPending = false;
     __set_PRIMASK(mask);
 }
 uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
@@ -816,7 +877,16 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     for (;;) {
         uint32_t mask = __get_PRIMASK();
         __disable_irq();
-        const bool teachExit = strcmp(command, "!TEACH_OFF") == 0;
+        const bool teachExit = IsTeachSwitch(command);
+        // 急停使此前的扶稳确认失效，恢复后不能延迟执行失能。
+        if (teachPending && teachEpoch != context->stopEpoch) {
+            teachPending = false;
+            --context->scheduledActions;
+            __set_PRIMASK(mask);
+            TransactionSink output(Output(activeChannel), activeRequest);
+            Respond(output, "Teach Error: interrupted");
+            return GetSpace();
+        }
         bool ready = context->robotState == STATE_NORMAL ||
             (teachExit && context->robotState == STATE_TEACHING);
         if (ready) context->taskActive = true;
@@ -832,6 +902,8 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     const char* tag = "Move";
     if (strcmp(command, "!START") == 0) { tag = "Started"; ok = context->Startup(); }
     else if (strcmp(command, "!TEACH_ON") == 0) { tag = "TeachOn"; ok = context->EnterTeach(); }
+    else if (strcmp(command, "!TEACH_DRAG") == 0) { tag = "TeachDrag"; ok = context->EnterTeach(); }
+    else if (strcmp(command, "!TEACH_EDIT") == 0) { tag = "TeachEdit"; ok = context->EnterTeach(true); }
     else if (strcmp(command, "!TEACH_OFF") == 0) { tag = "TeachOff"; ok = context->ExitTeach(); }
     else if (strcmp(command, "!HOME") == 0) { tag = "Home"; ok = context->Homing(); }
     else if (strcmp(command, "!RESET") == 0) { tag = "Reset"; ok = context->Resting(); }
@@ -862,6 +934,7 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
     context->taskActive = false;
+    teachPending = false;
     --context->scheduledActions;
     const bool pauseAfterAction = context->pauseRequested && context->robotState == STATE_NORMAL;
     if (pauseAfterAction) {
