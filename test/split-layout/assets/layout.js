@@ -10720,7 +10720,7 @@ THE SOFTWARE.
 	var sphere = Math.hypot(181, 73) + reach;
 	function fixedProjection(aspect, pitch, zoom, closeUp = false, alignBase = false) {
 		const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch));
-		const halfWidth = alignBase ? 244 + 2 * pivot.y : 244;
+		const halfWidth = alignBase ? (244 + 2 * pivot.y) * 1059 / 1009 : 244;
 		const h = (closeUp ? Math.max(206, halfWidth / aspect) : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015) / zoom;
 		const w = h * aspect;
 		const shift = closeUp && alignBase ? Math.max(0, h * .991 - (closeHeight + 23.5)) * Math.max(0, Math.cos(pitch)) ** 4 : 0;
@@ -11619,7 +11619,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.9.8",
+			version: "0.9.9",
 			"private": true,
 			type: "module",
 			scripts: {

@@ -15,8 +15,8 @@ const sphere = Math.hypot(35 + 146, 73) + reach
 export function fixedProjection(aspect, pitch, zoom, closeUp = false, alignBase = false) {
   const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch))
   // 夹指全开时，休息到工作姿态的侧视包围盒为 Y[-266,195]、Z[-23,362] mm。
-  // 双栏以 J1 为中心，保留原近景左边界，右侧补足同样的取景宽度。
-  const halfWidth = alignBase ? 244 + 2 * pivot.y : 244
+  // 双栏以 J1 为中心，取景宽度随画布从 1009 增至 1059，保持模型比例。
+  const halfWidth = alignBase ? (244 + 2 * pivot.y) * 1059 / 1009 : 244
   const halfHeight = closeUp
     ? Math.max(206, halfWidth / aspect)
     : Math.max(Math.min(sphere, upright), radial / aspect) * 1.015
