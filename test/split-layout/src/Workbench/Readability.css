@@ -175,12 +175,80 @@
   --edge: #294d6e;
 }
 
-.test-board-preview .command-field button.segment-label {
-  border-radius: 4px;
+/* 同组按钮和输入区共用轮廓，避免子控件底色遮住外框。 */
+.test-board-preview .connection-bar .command-field,
+.test-board-preview .test-board-control-stack :is(.command-field, .unit-input, .joint-footer input) {
+  --field-edge: #7193b4;
+  border-radius: 5px;
+  outline: 2px solid var(--field-edge);
+  outline-offset: -2px;
+  background-color: #f6faff;
 }
 
-.test-board-preview .command-field button.segment-label + button.segment-label {
-  box-shadow: -2px 0 0 white;
+.test-board-preview .connection-bar .command-field {
+  border: 2px solid var(--field-edge);
+  outline: none;
+}
+
+.test-board-preview .connection-bar .command-field :is(.connection-refresh, .baud-toggle):not(:focus-visible) {
+  outline: none;
+  border-left: 1px solid #93afc8;
+}
+
+.test-board-preview .test-board-control-stack .command-field button.segment-label {
+  border-radius: 0;
+  outline: none;
+  box-shadow: inset -1px 0 #203f5e55;
+}
+
+.test-board-preview .test-board-control-stack .command-field button.segment-label + button {
+  box-shadow: inset 2px 0 #ffffffbd;
+}
+
+.test-board-preview .test-board-control-stack .command-field :is(input, select) {
+  background-color: transparent;
+  min-width: 0;
+}
+
+.test-board-preview .test-board-control-stack .command-field :is(select + select, label + label, select + label) {
+  border-left: 1px solid #93afc8;
+}
+
+.test-board-preview .test-board-control-stack .parameter-set label > span {
+  background-color: #e2edf7;
+  color: #324f6a;
+}
+
+.test-board-preview .test-board-control-stack .field-unit {
+  font-size: 13px;
+  color: var(--muted-ink);
+  padding-right: 8px;
+}
+
+.test-board-preview .test-board-control-stack .command-field select {
+  background-size: 9px;
+  background-position: right 3px center;
+}
+
+.test-board-preview .connection-bar .command-field:hover,
+.test-board-preview .test-board-control-stack :is(.command-field, .unit-input, .joint-footer input):hover {
+  --field-edge: #396e9e;
+}
+
+.test-board-preview .connection-bar .command-field:focus-within,
+.test-board-preview .test-board-control-stack :is(.command-field, .unit-input, .joint-footer input):focus-within {
+  --field-edge: #126dc1;
+  box-shadow: 0 0 0 2px #c8e3ff;
+}
+
+.test-board-preview .test-board-control-stack .command-field :is(input, select):focus {
+  background-color: #e1f1ff;
+  outline: none;
+}
+
+.test-board-preview .test-board-control-stack .command-field button.segment-label:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
 }
 
 .test-board-preview .terminal-tools {
