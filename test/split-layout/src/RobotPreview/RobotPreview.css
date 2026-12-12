@@ -86,6 +86,24 @@
   cursor: pointer;
 }
 
+.view-modes {
+  display: flex;
+}
+
+.view-modes .view-lock:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.view-modes .view-lock:last-child {
+  border-radius: 0 4px 4px 0;
+  margin-left: -1px;
+}
+
+.view-modes .view-lock[aria-pressed="true"] {
+  background: #276da4;
+  color: white;
+}
+
 .view-lock[aria-pressed="true"] {
   background: #e0effa;
 }

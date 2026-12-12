@@ -71,6 +71,18 @@ for (const [aspect, yaw, pitch] of [[412 / 363, 0, 0], [0.8, 1.1, 0.7], [1.8, 2.
   verify([...scene.min.toArray(), ...scene.max.toArray()].every(n => Math.abs(n) < 1))
 }
 const unfold = jointMotion(folded, working, 0)
+for (const aspect of [0.8, 447 / 388, 1.8]) {
+  const camera = fixedProjection(aspect, 0, 1, true).multiply(orbitView(0, 0, true))
+  const scene = new Box3()
+  for (let i = 0; i <= 100; i++) {
+    const pose = unfold.sample(unfold.end * i / 100)
+    for (const opening of [0, 100]) {
+      const world = transforms([...pose, opening]).map(m => m.premultiply(camera))
+      for (const { group, box } of bounds) scene.union(box.clone().applyMatrix4(world[group]))
+    }
+  }
+  verify([...scene.min.toArray(), ...scene.max.toArray()].every(n => Math.abs(n) < 0.97))
+}
 assert.deepEqual(unfold.sample(unfold.end / 2), [0, -37.5, 135, 0, 0, 0])
 verify(jointMotion(working, folded, 0).sample(unfold.end / 2)[2] === 135)
 verify(jointMotion(folded, working, 0, 10).end === 12500)

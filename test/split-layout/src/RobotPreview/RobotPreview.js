@@ -14,6 +14,7 @@ export default defineComponent({
     const stage = ref(null)
     const error = ref('')
     const locked = ref(true)
+    const closeUp = ref(true)
     let zoom = 1
     const status = computed(() => props.bench.state.status)
     const joints = computed(() => status.value?.joints_deg ?? restPose)
@@ -26,7 +27,7 @@ export default defineComponent({
       if (!viewer || frame) return
       frame = requestAnimationFrame(() => {
         frame = null
-        viewer.render([...joints.value, opening.value], yaw, pitch, zoom)
+        viewer.render([...joints.value, opening.value], yaw, pitch, zoom, closeUp.value)
       })
     }
     watch(joints, (values, previous) => {
@@ -55,10 +56,14 @@ export default defineComponent({
       pointer = null
       locked.value = !locked.value
       // 自由查看允许放大细节，重新锁定时一次性恢复全行程所需的视野。
-      if (locked.value && zoom > 1) {
+      if (locked.value && !closeUp.value && zoom > 1) {
         zoom = 1
         draw()
       }
+    }
+    function switchView(value) {
+      closeUp.value = value
+      reset()
     }
     function reset() {
       pointer = null
@@ -86,6 +91,7 @@ export default defineComponent({
       cancelAnimationFrame(frame)
       viewer?.dispose()
     })
-    return { canvas, stage, joints, statusText, error, start, drag, reset, locked, toggleLock, scale }
+    return { canvas, stage, joints, statusText, error, start, drag, reset, locked, toggleLock, scale,
+      closeUp, switchView }
   },
 })

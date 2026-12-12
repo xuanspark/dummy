@@ -95,7 +95,7 @@ export async function createViewer(canvas) {
     const rgb = [16, 8, 0].map(shift => ((palette[color] >> shift) & 255) / 255)
     return { group, rgb, start, faces, size }
   })
-  function render(pose, yaw, pitch, zoom = 1) {
+  function render(pose, yaw, pitch, zoom = 1, closeUp = false) {
     const rect = canvas.getBoundingClientRect()
     if (!rect.width || !rect.height) return
     const ratio = Math.min(2, Math.max(1.5, window.devicePixelRatio))
@@ -106,9 +106,9 @@ export async function createViewer(canvas) {
       canvas.height = height
       gl.viewport(0, 0, width, height)
     }
-    const view = orbitView(yaw, pitch)
+    const view = orbitView(yaw, pitch, closeUp)
     const matrices = transforms(pose).map(m => m.premultiply(view))
-    const ortho = fixedProjection(width / height, pitch, zoom)
+    const ortho = fixedProjection(rect.width / rect.height, pitch, zoom, closeUp)
     gl.uniformMatrix4fv(projection, false, ortho.elements)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     for (const mesh of meshes) {

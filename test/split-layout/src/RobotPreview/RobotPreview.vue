@@ -5,6 +5,10 @@
     <header class="robot-preview-header">
       <div>
         <strong>3D预览</strong>
+        <div class="view-modes" role="group" aria-label="取景范围">
+          <button class="view-lock" :aria-pressed="closeUp" title="休息和工作姿态" @click="switchView(true)">近景</button>
+          <button class="view-lock" :aria-pressed="!closeUp" title="查看完整运动范围" @click="switchView(false)">全景</button>
+        </div>
         <button class="view-lock" :aria-pressed="locked" @click="toggleLock">
           {{ locked ? '视角已锁定' : '锁定当前视角' }}
         </button>
