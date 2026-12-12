@@ -90,15 +90,15 @@
 
 .test-board-control-stack {
   container-type: inline-size;
-  --panel-padding: 9px;
+  --panel-padding: 6px;
   --button-width: calc((100cqw - 2 * var(--panel-padding) - 8 * var(--control-gap)) / 8);
-  --query-height: 36px;
-  --control-height: 32px;
-  --control-gap: 4px;
-  --section-gap: 5px;
+  --query-height: var(--control-height);
+  --control-height: 36px;
+  --control-gap: 3px;
+  --section-gap: 3px;
   position: relative;
   display: grid;
-  grid-template-rows: 232px minmax(300px, 1fr);
+  grid-template-rows: 218px minmax(300px, 1fr);
   gap: 6px;
   min-width: 0;
   min-height: 0;
@@ -125,7 +125,7 @@
 .test-board-control-stack .basic-layout {
   gap: var(--section-gap);
   padding: var(--panel-padding);
-  grid-template-rows: var(--query-height) 76px 38px 42px;
+  grid-template-rows: var(--query-height) calc(2 * var(--control-height) + 7px) repeat(2, calc(var(--control-height) + 5px));
 }
 
 .test-board-control-stack .query-line {
@@ -284,8 +284,8 @@
   grid-template-columns: repeat(8, var(--button-width));
   justify-content: space-between;
   grid-template-rows: repeat(2, var(--control-height)) minmax(0, 1fr);
-  gap: 6px 0;
-  padding-block: 6px;
+  gap: 4px 0;
+  padding-block: 4px;
 }
 
 .test-board-content .hand-control-line .line-separator,
