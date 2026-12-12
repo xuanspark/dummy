@@ -46,12 +46,14 @@ export default defineComponent({
     watch(opening, draw)
     function start(event) {
       event.target.setPointerCapture(event.pointerId)
-      pointer = [event.clientX, event.clientY, yaw, pitch]
+      const { width, height } = canvas.value.getBoundingClientRect()
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch, width, height }
     }
     function drag(event) {
-      if (!pointer || !event.target.hasPointerCapture(event.pointerId)) return
-      yaw = pointer[2] - (event.clientX - pointer[0]) * 0.01
-      pitch = Math.max(-1.45, Math.min(1.45, pointer[3] + (event.clientY - pointer[1]) * 0.01))
+      if (pointer?.id !== event.pointerId || !event.target.hasPointerCapture(event.pointerId)) return
+      const turn = 2 * Math.PI
+      yaw = (pointer.yaw - turn * (event.clientX - pointer.x) / pointer.width) % turn
+      pitch = (pointer.pitch + turn * (event.clientY - pointer.y) / pointer.height) % turn
       draw()
     }
     function reset() {

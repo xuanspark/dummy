@@ -2,6 +2,7 @@ import model from '../../assets/arm.js'
 import { Matrix4 } from 'three/src/math/Matrix4.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
 import { Box3 } from 'three/src/math/Box3.js'
+import { orbitView } from './Orbit.js'
 
 const palette = [0xc8d9e7, 0x263e54, 0x347aab, 0x7892a8]
 const radians = Math.PI / 180
@@ -109,17 +110,16 @@ export async function createViewer(canvas) {
       canvas.height = height
       gl.viewport(0, 0, width, height)
     }
-    const eye = new Vector3(Math.cos(yaw), Math.sin(yaw), Math.tan(pitch))
-    const view = new Matrix4().lookAt(eye, new Vector3(), new Vector3(0, 0, 1)).transpose()
+    const view = orbitView(yaw, pitch)
     const matrices = transforms(pose).map(m => m.premultiply(view))
     const box = new Box3()
     for (const mesh of meshes) box.union(mesh.bounds.clone().applyMatrix4(matrices[mesh.group]))
-    const center = box.getCenter(new Vector3())
-    const extent = box.getSize(new Vector3())
-    const h = Math.max(extent.y, extent.x * height / width) * 0.51
+    // 仅调整取景范围，基准点始终投影到画布中心。
+    const halfWidth = Math.max(-box.min.x, box.max.x)
+    const halfHeight = Math.max(-box.min.y, box.max.y)
+    const h = Math.max(halfHeight, halfWidth * height / width) * 1.02
     const w = h * width / height
-    const ortho = new Matrix4().makeOrthographic(center.x - w, center.x + w,
-      center.y + h, center.y - h, -1000, 1000)
+    const ortho = new Matrix4().makeOrthographic(-w, w, h, -h, -1000, 1000)
     gl.uniformMatrix4fv(projection, false, ortho.elements)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     for (const mesh of meshes) {

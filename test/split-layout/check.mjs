@@ -11,10 +11,19 @@ globalThis.fetch = () => { throw new Error('测试中禁止网络请求') }
 globalThis.WebSocket = class { constructor() { throw new Error('测试中禁止WebSocket') } }
 const api = await import('./runtime/api.js')
 const { jointMotion } = await import('./src/RobotPreview/JointMotion.js')
+const { orbitView, pivot } = await import('./src/RobotPreview/Orbit.js')
 let count = 0
 function verify(value) { assert.ok(value); count++ }
 
 verify(api.readStatus().simulation === true)
+const difference = (a, b) => Math.max(...a.elements.map((v, i) => Math.abs(v - b.elements[i])))
+const reference = orbitView(0.4, 0.2)
+verify(difference(reference, orbitView(0.4 + 2 * Math.PI, 0.2)) < 1e-9)
+verify(difference(reference, orbitView(0.4, 0.2 - 2 * Math.PI)) < 1e-9)
+for (const pole of [Math.PI / 2, -Math.PI / 2]) {
+  verify(difference(orbitView(0.4, pole - 1e-6), orbitView(0.4, pole + 1e-6)) < 0.001)
+  verify(pivot.clone().applyMatrix4(orbitView(0.7, pole)).length() < 1e-9)
+}
 const folded = [0, -75, 180, 0, 0, 0]
 const working = [0, 0, 90, 0, 0, 0]
 const unfold = jointMotion(folded, working, 0)

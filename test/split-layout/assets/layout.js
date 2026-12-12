@@ -10855,6 +10855,13 @@ THE SOFTWARE.
 		}
 		return true;
 	}
+	// src/RobotPreview/Orbit.js
+	var pivot = new Vector3(0, 0, 145);
+	var sideView = new Matrix4().set(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1);
+	var center = new Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z);
+	function orbitView(yaw, pitch) {
+		return new Matrix4().makeRotationX(pitch).multiply(sideView).multiply(new Matrix4().makeRotationZ(-yaw)).multiply(center);
+	}
 	// src/RobotPreview/Viewer.js
 	var palette = [
 		13162983,
@@ -10970,16 +10977,15 @@ THE SOFTWARE.
 				canvas.height = height;
 				gl.viewport(0, 0, width, height);
 			}
-			const eye = new Vector3(Math.cos(yaw), Math.sin(yaw), Math.tan(pitch));
-			const view = new Matrix4().lookAt(eye, new Vector3(), new Vector3(0, 0, 1)).transpose();
+			const view = orbitView(yaw, pitch);
 			const matrices = transforms(pose).map((m) => m.premultiply(view));
 			const box = new Box3();
 			for (const mesh of meshes) box.union(mesh.bounds.clone().applyMatrix4(matrices[mesh.group]));
-			const center = box.getCenter(new Vector3());
-			const extent = box.getSize(new Vector3());
-			const h = Math.max(extent.y, extent.x * height / width) * .51;
+			const halfWidth = Math.max(-box.min.x, box.max.x);
+			const halfHeight = Math.max(-box.min.y, box.max.y);
+			const h = Math.max(halfHeight, halfWidth * height / width) * 1.02;
 			const w = h * width / height;
-			const ortho = new Matrix4().makeOrthographic(center.x - w, center.x + w, center.y + h, center.y - h, -1e3, 1e3);
+			const ortho = new Matrix4().makeOrthographic(-w, w, h, -h, -1e3, 1e3);
 			gl.uniformMatrix4fv(projection, false, ortho.elements);
 			gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 			for (const mesh of meshes) {
@@ -11066,17 +11072,22 @@ THE SOFTWARE.
 			watch(opening, draw);
 			function start(event) {
 				event.target.setPointerCapture(event.pointerId);
-				pointer = [
-					event.clientX,
-					event.clientY,
+				const { width, height } = canvas.value.getBoundingClientRect();
+				pointer = {
+					id: event.pointerId,
+					x: event.clientX,
+					y: event.clientY,
 					yaw,
-					pitch
-				];
+					pitch,
+					width,
+					height
+				};
 			}
 			function drag(event) {
-				if (!pointer || !event.target.hasPointerCapture(event.pointerId)) return;
-				yaw = pointer[2] - (event.clientX - pointer[0]) * .01;
-				pitch = Math.max(-1.45, Math.min(1.45, pointer[3] + (event.clientY - pointer[1]) * .01));
+				if (pointer?.id !== event.pointerId || !event.target.hasPointerCapture(event.pointerId)) return;
+				const turn = 2 * Math.PI;
+				yaw = (pointer.yaw - turn * (event.clientX - pointer.x) / pointer.width) % turn;
+				pitch = (pointer.pitch + turn * (event.clientY - pointer.y) / pointer.height) % turn;
 				draw();
 			}
 			function reset() {
@@ -11604,7 +11615,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.4.6",
+			version: "0.4.7",
 			"private": true,
 			type: "module",
 			scripts: {
