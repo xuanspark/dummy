@@ -1,0 +1,157 @@
+/* 测试板采用缩放画布，字号按最终显示尺寸分级。 */
+.test-board-preview {
+  --caption: 14px;
+  --reading: 16px;
+  --muted-ink: #45647f;
+  font-variant-numeric: tabular-nums;
+}
+
+.test-board-preview :is(.system-strip, .preview-label, .brand span, .diagnostic-overview,
+  .node-indicator small, .connection-status span, .robot-status span, .connection-refresh span,
+  .feedback-toast) {
+  font-size: var(--caption);
+}
+
+.test-board-preview .feedback-toast button {
+  line-height: 1;
+}
+
+.test-board-preview .connection-bar :is(input, button, b),
+.test-board-preview .robot-preview-header small,
+.test-board-preview .robot-preview-status {
+  font-size: 15px;
+}
+
+.test-board-preview .connection-bar .segment-label {
+  min-width: 56px;
+}
+
+.test-board-preview .node-indicator i {
+  width: 8px;
+  height: 8px;
+}
+
+.test-board-preview .test-board-control-stack :is(.quick, .segment-label),
+.test-board-preview .connection-bar :is(.quick, .segment-label) {
+  gap: 1px;
+  padding-block: 0;
+}
+
+.test-board-preview .integrated-shell :is(.quick, .segment-label) :is(b, span) {
+  font-size: var(--caption);
+  line-height: 1;
+}
+
+.test-board-preview .integrated-shell :is(.quick, .segment-label) b {
+  font-family: Arial, sans-serif;
+  letter-spacing: -0.2px;
+}
+
+.test-board-preview .test-board-control-stack .button {
+  font-size: var(--caption);
+  gap: 3px;
+}
+
+.test-board-preview .query-line .quick:nth-child(5) b {
+  font-size: 13px;
+  letter-spacing: -0.45px;
+}
+
+.test-board-preview .test-board-control-stack .move-all {
+  font-size: 13px;
+  gap: 1px;
+  padding-inline: 1px;
+}
+
+.test-board-preview .move-all svg {
+  width: 11px;
+}
+
+.test-board-preview .basic-layout .command-field :is(input, select),
+.test-board-preview .motion-layout .command-field select {
+  font-size: 14px;
+  padding-inline: 2px;
+}
+
+.test-board-preview .test-board-control-stack .command-field select {
+  padding-right: 9px;
+}
+
+.test-board-preview .basic-layout .parameter-set > select {
+  flex-basis: 44px;
+}
+
+.test-board-preview .basic-layout .parameter-query > select:first-of-type {
+  flex: 0 0 40px;
+  font-size: 13px;
+}
+
+.test-board-preview .basic-layout .parameter-set > label > span {
+  padding-inline: 3px;
+  color: var(--muted-ink);
+  font-size: 12px;
+}
+
+.test-board-preview .motion-layout :is(.joint-column-heading, .joint-footer,
+  .joint-slider span, .unit-input span, .hand-setting-group small) {
+  font-size: var(--caption);
+  color: var(--muted-ink);
+}
+
+.test-board-preview .motion-layout :is(.joint-row, .joint-column-heading) {
+  grid-template-columns: 108px minmax(0, 1fr) 82px var(--button-width);
+}
+
+.test-board-preview .motion-layout .joint-column-heading {
+  background: #e6f0fa;
+  font-weight: 600;
+}
+
+.test-board-preview .motion-layout .joint-name b {
+  width: 28px;
+  height: 26px;
+  font-size: 15px;
+}
+
+.test-board-preview .motion-layout :is(.joint-name small, .unit-input input, .joint-footer input) {
+  font-size: var(--reading);
+  color: #173c60;
+}
+
+.test-board-preview .motion-layout .joint-slider span {
+  flex: 0 0 42px;
+}
+
+.test-board-preview .motion-layout .unit-input {
+  height: 30px;
+}
+
+.test-board-preview .hand-setting-group .unit-input {
+  width: 76px;
+}
+
+.test-board-preview .test-board-terminal :is(.terminal-heading, .terminal-heading button,
+  .terminal-heading small, .terminal-form button, .terminal-suggestions button) {
+  font-size: var(--caption);
+}
+
+.test-board-preview .terminal-heading {
+  min-height: 34px;
+}
+
+.test-board-preview .terminal-heading small {
+  color: var(--muted-ink);
+}
+
+.test-board-preview .test-board-terminal :is(.terminal-output, .terminal-form input) {
+  font-size: var(--reading);
+  line-height: 1.55;
+}
+
+.test-board-preview .terminal-form {
+  min-height: 38px;
+}
+
+.test-board-preview .log-line {
+  grid-template-columns: 120px 36px minmax(0, 1fr);
+}
