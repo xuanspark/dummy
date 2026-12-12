@@ -956,7 +956,7 @@ input[type="checkbox"] { accent-color: #2b73bd;
 .test-board-control-stack {
   container-type: inline-size;
   --panel-padding: 9px;
-  --button-width: calc((100cqw - 2 * var(--panel-padding)) * 0.14);
+  --button-width: calc((100cqw - 2 * var(--panel-padding) - 8 * var(--control-gap)) / 8);
   --query-height: 36px;
   --control-height: 32px;
   --control-gap: 4px;
@@ -989,8 +989,11 @@ input[type="checkbox"] { accent-color: #2b73bd;
   grid-template-rows: var(--query-height) 76px 38px 42px;
 }
 .test-board-control-stack .query-line {
-  grid-template-columns: repeat(5, var(--button-width));
-  justify-content: space-between;
+  grid-template-columns: repeat(5, var(--button-width)) 0 repeat(3, var(--button-width));
+  gap: var(--control-gap);
+}
+.test-board-control-stack .query-line > button:nth-child(6) {
+  grid-column: 7;
 }
 .test-board-control-stack .quick,
 .test-board-control-stack .button,
@@ -1085,14 +1088,9 @@ input[type="checkbox"] { accent-color: #2b73bd;
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 }
-.test-board-control-stack .motion-command-line {
-  grid-template-columns: repeat(6, var(--button-width));
-  justify-content: space-between;
-  gap: 4px;
-}
+.test-board-control-stack .motion-command-line,
 .test-board-control-stack .hand-control-line {
-  grid-template-columns: repeat(2, var(--button-width)) minmax(0, 1fr) var(--button-width);
-  gap: calc((100% - 6 * var(--button-width)) / 5);
+  display: contents;
 }
 .test-board-control-stack .hand-control-line .line-separator {
   display: none;
@@ -1120,9 +1118,19 @@ input[type="checkbox"] { accent-color: #2b73bd;
   border-color: #e78b81;
 }
 .test-board-content .motion-layout {
+  grid-template-columns: repeat(6, var(--button-width));
+  justify-content: space-between;
   grid-template-rows: repeat(2, var(--control-height)) minmax(0, 1fr);
   gap: 4px;
   padding-top: 0;
+}
+.test-board-content .hand-setting-group {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+.test-board-content .motion-layout > :last-child {
+  grid-row: 3;
+  grid-column: 1 / -1;
 }
 .test-board-content .joint-column-heading,
 .test-board-content .joint-row {
