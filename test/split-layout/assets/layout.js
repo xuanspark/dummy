@@ -4917,11 +4917,19 @@ THE SOFTWARE.
 	// runtime/api.js
 	var clone = (value) => JSON.parse(JSON.stringify(value));
 	var storageKey = "t3-split-layout-programs-v1";
+	var restPose = Object.freeze([
+		0,
+		-75,
+		180,
+		0,
+		0,
+		0
+	]);
 	var status = {
 		simulation: true,
 		connected: true,
 		enabled: true,
-		homed: true,
+		homed: false,
 		teaching: false,
 		active: false,
 		active_task_id: null,
@@ -4929,7 +4937,7 @@ THE SOFTWARE.
 		state: "NORMAL",
 		fault: "none",
 		requires_review: false,
-		joints_deg: [...home],
+		joints_deg: [...restPose],
 		hand_percent: 0,
 		hand_reference: true,
 		hand_online: true,
@@ -5106,27 +5114,18 @@ THE SOFTWARE.
 			const command = String(body?.command || "").trim();
 			if (!command) throw new Error("请输入指令");
 			log(command, "tx");
-			if (command === "!START") status.enabled = true;
-			else if (command === "!CLOSE") {
-				status.enabled = false;
-				status.joints_deg = [
-					0,
-					-75,
-					180,
-					0,
-					0,
-					0
-				];
-			} else if (command === "!HOME") status.joints_deg = [...home];
-			else if (command === "!RESET") status.joints_deg = [
-				0,
-				-75,
-				180,
-				0,
-				0,
-				0
-			];
-			else if (command === "!HD_O") {
+			if ([
+				"!START",
+				"!CLOSE",
+				"!RESET"
+			].includes(command)) {
+				if (command !== "!RESET") status.enabled = command === "!START";
+				status.homed = false;
+				status.joints_deg = [...restPose];
+			} else if (command === "!HOME") {
+				status.joints_deg = [...home];
+				status.homed = true;
+			} else if (command === "!HD_O") {
 				status.hand_percent = 100;
 				status.hand_reference = true;
 			} else if (command === "!HD_C") status.hand_percent = 0;
@@ -10997,14 +10996,6 @@ THE SOFTWARE.
 	// src/RobotPreview/RobotPreview.js?vue&type=script&src=true&lang.js
 	var defaultYaw = 0;
 	var defaultPitch = 0;
-	var restPose = [
-		0,
-		-75,
-		180,
-		0,
-		0,
-		0
-	];
 	var isRest = (angles) => restPose.every((angle, i) => angles?.[i] === angle);
 	var RobotPreview_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "RobotPreview",
@@ -11017,14 +11008,7 @@ THE SOFTWARE.
 			const stage = /* @__PURE__ */ ref(null);
 			const error = /* @__PURE__ */ ref("");
 			const status = computed(() => props.bench.state.status);
-			const joints = computed(() => status.value?.joints_deg ?? [
-				0,
-				0,
-				90,
-				0,
-				0,
-				0
-			]);
+			const joints = computed(() => status.value?.joints_deg ?? restPose);
 			const pose = computed(() => [...joints.value, status.value?.hand_percent ?? 0]);
 			const statusText = computed(() => status.value?.simulation ? "离线模拟" : "设备反馈");
 			let viewer, observer, frame, previous, pointer;
@@ -11582,7 +11566,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.4.4",
+			version: "0.4.5",
 			"private": true,
 			type: "module",
 			scripts: {

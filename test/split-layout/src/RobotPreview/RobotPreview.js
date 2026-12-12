@@ -1,10 +1,10 @@
 import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { createViewer } from './Viewer.js'
+import { restPose } from '../../runtime/api.js'
 
 // 沿肩肘轴正侧视，避免透视方向掩盖折叠间隙。
 const defaultYaw = 0
 const defaultPitch = 0
-const restPose = [0, -75, 180, 0, 0, 0]
 const isRest = angles => restPose.every((angle, i) => angles?.[i] === angle)
 
 export default defineComponent({
@@ -15,7 +15,7 @@ export default defineComponent({
     const stage = ref(null)
     const error = ref('')
     const status = computed(() => props.bench.state.status)
-    const joints = computed(() => status.value?.joints_deg ?? [0, 0, 90, 0, 0, 0])
+    const joints = computed(() => status.value?.joints_deg ?? restPose)
     const pose = computed(() => [...joints.value, status.value?.hand_percent ?? 0])
     const statusText = computed(() => status.value?.simulation ? '离线模拟' : '设备反馈')
     let viewer, observer, frame, previous, pointer

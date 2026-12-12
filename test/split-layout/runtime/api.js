@@ -5,11 +5,12 @@ export { home, jointLimits, newPoint, taskNames } from '../../cs/source/api.js'
 
 const clone = value => JSON.parse(JSON.stringify(value))
 const storageKey = 't3-split-layout-programs-v1'
+export const restPose = Object.freeze([0, -75, 180, 0, 0, 0])
 const status = {
-  simulation: true, connected: true, enabled: true, homed: true,
+  simulation: true, connected: true, enabled: true, homed: false,
   teaching: false, active: false, active_task_id: null, queue: 0,
   state: 'NORMAL', fault: 'none', requires_review: false,
-  joints_deg: [...home], hand_percent: 0, hand_reference: true,
+  joints_deg: [...restPose], hand_percent: 0, hand_reference: true,
   hand_online: true, hand_calibrated: true, status_age_ms: 0,
   port: '离线演示', port_open: false, baudrate: 115200,
   nodes: Array.from({ length: 7 }, (_, index) => ({ id: index + 1, online: true, age_ms: 0 })),
@@ -124,11 +125,14 @@ export async function request(path, method = 'GET', body) {
     const command = String(body?.command || '').trim()
     if (!command) throw new Error('请输入指令')
     log(command, 'tx')
-    if (command === '!START') status.enabled = true
-    else if (command === '!CLOSE') { status.enabled = false; status.joints_deg = [0, -75, 180, 0, 0, 0] }
-    else if (command === '!HOME') status.joints_deg = [...home]
-    else if (command === '!RESET') status.joints_deg = [0, -75, 180, 0, 0, 0]
-    else if (command === '!HD_O') { status.hand_percent = 100; status.hand_reference = true }
+    if (['!START', '!CLOSE', '!RESET'].includes(command)) {
+      if (command !== '!RESET') status.enabled = command === '!START'
+      status.homed = false
+      status.joints_deg = [...restPose]
+    } else if (command === '!HOME') {
+      status.joints_deg = [...home]
+      status.homed = true
+    } else if (command === '!HD_O') { status.hand_percent = 100; status.hand_reference = true }
     else if (command === '!HD_C') status.hand_percent = 0
     else if (command.startsWith('!HD_POS ')) {
       const value = Number(command.split(' ')[1])

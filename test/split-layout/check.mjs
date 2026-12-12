@@ -14,7 +14,16 @@ let count = 0
 function verify(value) { assert.ok(value); count++ }
 
 verify(api.readStatus().simulation === true)
-verify(api.readStatus().joints_deg.length === 6)
+function verifyPosture(enabled, homed) {
+  const state = api.readStatus()
+  assert.deepEqual(state.joints_deg, homed ? [0, 0, 90, 0, 0, 0] : [0, -75, 180, 0, 0, 0])
+  verify(state.enabled === enabled && state.homed === homed)
+}
+verifyPosture(true, false)
+for (const command of ['!HOME', '!START', '!HOME', '!RESET', '!CLOSE', '!START', '!HOME']) {
+  await api.request('/device/command', 'POST', { command })
+  verifyPosture(command !== '!CLOSE', command === '!HOME')
+}
 await api.request('/device/disconnect', 'POST')
 verify(api.readStatus().connected === false)
 await api.request('/device/connect', 'POST')
