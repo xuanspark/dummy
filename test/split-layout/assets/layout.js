@@ -4940,6 +4940,7 @@ THE SOFTWARE.
 		joints_deg: [...restPose],
 		hand_percent: 0,
 		hand_reference: true,
+		manual_slide: false,
 		hand_online: true,
 		hand_calibrated: true,
 		status_age_ms: 0,
@@ -5002,6 +5003,7 @@ THE SOFTWARE.
 		if (state === "succeeded") {
 			task.completed_points = task.total_points;
 			status.joints_deg = [...task.target.joints_deg];
+			status.manual_slide = false;
 			if (task.target.hand_action === "percent") status.hand_percent = task.target.hand_percent;
 		}
 		log(`离线任务：${state === "succeeded" ? "完成" : "已停止"}，未连接真实设备`);
@@ -5033,6 +5035,7 @@ THE SOFTWARE.
 			speed
 		});
 		status.joints_deg = joints;
+		status.manual_slide = true;
 		log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°，速度 ${speed}`);
 	}
 	function startTask(points, loops = 1) {
@@ -5122,8 +5125,10 @@ THE SOFTWARE.
 				if (command !== "!RESET") status.enabled = command === "!START";
 				status.homed = false;
 				status.joints_deg = [...restPose];
+				status.manual_slide = false;
 			} else if (command === "!HOME") {
 				status.joints_deg = [...home];
+				status.manual_slide = false;
 				status.homed = true;
 			} else if (command === "!HD_O") {
 				status.hand_percent = 100;
@@ -10993,10 +10998,35 @@ THE SOFTWARE.
 			}
 		};
 	}
+	// src/RobotPreview/JointMotion.js
+	function delta(index, start, end) {
+		const [min, max] = jointLimits[index];
+		const diff = end - start;
+		if (max - min !== 360 || Math.abs(diff) <= 180) return diff;
+		return diff - Math.sign(diff) * 360;
+	}
+	function jointMotion(start, target, time) {
+		const steps = target.map((angle, i) => delta(i, start[i], angle));
+		const duration = Math.max(...steps.map(Math.abs)) * 5;
+		if (!duration) return null;
+		return {
+			end: time + duration,
+			sample(now) {
+				if (now >= time + duration) return target;
+				const t = Math.max(0, (now - time) / duration);
+				const progress = t * t * (3 - 2 * t);
+				return steps.map((step, i) => {
+					const angle = start[i] + step * progress;
+					if (angle > 180) return angle - 360;
+					if (angle < -180) return angle + 360;
+					return angle;
+				});
+			}
+		};
+	}
 	// src/RobotPreview/RobotPreview.js?vue&type=script&src=true&lang.js
 	var defaultYaw = 0;
 	var defaultPitch = 0;
-	var isRest = (angles) => restPose.every((angle, i) => angles?.[i] === angle);
 	var RobotPreview_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "RobotPreview",
 		props: { bench: {
@@ -11008,24 +11038,32 @@ THE SOFTWARE.
 			const stage = /* @__PURE__ */ ref(null);
 			const error = /* @__PURE__ */ ref("");
 			const status = computed(() => props.bench.state.status);
-			const joints = computed(() => status.value?.joints_deg ?? restPose);
-			const pose = computed(() => [...joints.value, status.value?.hand_percent ?? 0]);
+			const target = computed(() => status.value?.joints_deg ?? restPose);
+			const joints = /* @__PURE__ */ ref([...target.value]);
+			const opening = computed(() => status.value?.hand_percent ?? 0);
 			const statusText = computed(() => status.value?.simulation ? "离线模拟" : "设备反馈");
-			let viewer, observer, frame, previous, pointer;
+			let viewer, observer, frame, motion, pointer;
 			let yaw = defaultYaw;
 			let pitch = defaultPitch;
 			function draw() {
 				if (!viewer || frame) return;
-				frame = requestAnimationFrame(() => {
+				frame = requestAnimationFrame((now) => {
 					frame = null;
-					viewer.render(pose.value, yaw, pitch);
+					if (motion) {
+						joints.value = motion.sample(now);
+						if (now >= motion.end) motion = null;
+						else draw();
+					}
+					viewer.render([...joints.value, opening.value], yaw, pitch);
 				});
 			}
-			watch(pose, (values) => {
-				if (isRest(values) && !isRest(previous)) reset();
-				else if (values.some((v, i) => v !== previous?.[i])) draw();
-				previous = values;
+			watch(target, (values, previous) => {
+				if (values.every((v, i) => v === previous[i])) return;
+				motion = viewer && !status.value?.manual_slide ? jointMotion(joints.value, [...values], performance.now()) : null;
+				if (!motion) joints.value = [...values];
+				draw();
 			});
+			watch(opening, draw);
 			function start(event) {
 				event.target.setPointerCapture(event.pointerId);
 				pointer = [
@@ -11566,7 +11604,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.4.5",
+			version: "0.4.6",
 			"private": true,
 			type: "module",
 			scripts: {

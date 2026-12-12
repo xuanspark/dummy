@@ -10,10 +10,20 @@ globalThis.localStorage = {
 globalThis.fetch = () => { throw new Error('测试中禁止网络请求') }
 globalThis.WebSocket = class { constructor() { throw new Error('测试中禁止WebSocket') } }
 const api = await import('./runtime/api.js')
+const { jointMotion } = await import('./src/RobotPreview/JointMotion.js')
 let count = 0
 function verify(value) { assert.ok(value); count++ }
 
 verify(api.readStatus().simulation === true)
+const folded = [0, -75, 180, 0, 0, 0]
+const working = [0, 0, 90, 0, 0, 0]
+const unfold = jointMotion(folded, working, 0)
+assert.deepEqual(unfold.sample(unfold.end / 2), [0, -37.5, 135, 0, 0, 0])
+verify(jointMotion(working, folded, 0).sample(unfold.end / 2)[2] === 135)
+verify(jointMotion([0, 0, 90, 180, 0, -180], [0, 0, 90, -180, 0, 180], 0) === null)
+const crossing = jointMotion([-170, 0, 90, 179, -100, -179], [170, 0, 90, -179, 100, 179], 0)
+assert.deepEqual(crossing.sample(crossing.end / 2), [0, 0, 90, 180, 0, -180])
+verify(crossing.sample(crossing.end * 0.75)[3] < -179)
 function verifyPosture(enabled, homed) {
   const state = api.readStatus()
   assert.deepEqual(state.joints_deg, homed ? [0, 0, 90, 0, 0, 0] : [0, -75, 180, 0, 0, 0])

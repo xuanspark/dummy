@@ -1,11 +1,11 @@
 import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { createViewer } from './Viewer.js'
 import { restPose } from '../../runtime/api.js'
+import { jointMotion } from './JointMotion.js'
 
 // 沿肩肘轴正侧视，避免透视方向掩盖折叠间隙。
 const defaultYaw = 0
 const defaultPitch = 0
-const isRest = angles => restPose.every((angle, i) => angles?.[i] === angle)
 
 export default defineComponent({
   name: 'RobotPreview',
@@ -15,25 +15,35 @@ export default defineComponent({
     const stage = ref(null)
     const error = ref('')
     const status = computed(() => props.bench.state.status)
-    const joints = computed(() => status.value?.joints_deg ?? restPose)
-    const pose = computed(() => [...joints.value, status.value?.hand_percent ?? 0])
+    const target = computed(() => status.value?.joints_deg ?? restPose)
+    const joints = ref([...target.value])
+    const opening = computed(() => status.value?.hand_percent ?? 0)
     const statusText = computed(() => status.value?.simulation ? '离线模拟' : '设备反馈')
-    let viewer, observer, frame, previous, pointer
+    let viewer, observer, frame, motion, pointer
     let yaw = defaultYaw
     let pitch = defaultPitch
     function draw() {
       if (!viewer || frame) return
-      frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(now => {
         frame = null
-        viewer.render(pose.value, yaw, pitch)
+        if (motion) {
+          joints.value = motion.sample(now)
+          if (now >= motion.end) motion = null
+          else draw()
+        }
+        viewer.render([...joints.value, opening.value], yaw, pitch)
       })
     }
-    watch(pose, values => {
-      // 仅在进入休息位时对齐视角，后续轮询和手爪变化不打断旋转。
-      if (isRest(values) && !isRest(previous)) reset()
-      else if (values.some((v, i) => v !== previous?.[i])) draw()
-      previous = values
+    watch(target, (values, previous) => {
+      if (values.every((v, i) => v === previous[i])) return
+      // 滑条直接显示当前采样；预设切换从屏幕上正在显示的坐标起步。
+      motion = viewer && !status.value?.manual_slide
+        ? jointMotion(joints.value, [...values], performance.now())
+        : null
+      if (!motion) joints.value = [...values]
+      draw()
     })
+    watch(opening, draw)
     function start(event) {
       event.target.setPointerCapture(event.pointerId)
       pointer = [event.clientX, event.clientY, yaw, pitch]

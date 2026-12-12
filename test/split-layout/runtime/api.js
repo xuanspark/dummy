@@ -11,6 +11,7 @@ const status = {
   teaching: false, active: false, active_task_id: null, queue: 0,
   state: 'NORMAL', fault: 'none', requires_review: false,
   joints_deg: [...restPose], hand_percent: 0, hand_reference: true,
+  manual_slide: false,
   hand_online: true, hand_calibrated: true, status_age_ms: 0,
   port: '离线演示', port_open: false, baudrate: 115200,
   nodes: Array.from({ length: 7 }, (_, index) => ({ id: index + 1, online: true, age_ms: 0 })),
@@ -47,6 +48,7 @@ function finish(task, state) {
   if (state === 'succeeded') {
     task.completed_points = task.total_points
     status.joints_deg = [...task.target.joints_deg]
+    status.manual_slide = false
     if (task.target.hand_action === 'percent') status.hand_percent = task.target.hand_percent
   }
   log(`离线任务：${state === 'succeeded' ? '完成' : '已停止'}，未连接真实设备`)
@@ -81,6 +83,7 @@ export function slideJoint(axis, angle, speed) {
   joints[axis] = angle
   validatePoint({ joints_deg: joints, speed })
   status.joints_deg = joints
+  status.manual_slide = true
   log(`离线滑动：J${axis + 1} → ${angle.toFixed(1)}°，速度 ${speed}`)
 }
 
@@ -129,8 +132,10 @@ export async function request(path, method = 'GET', body) {
       if (command !== '!RESET') status.enabled = command === '!START'
       status.homed = false
       status.joints_deg = [...restPose]
+      status.manual_slide = false
     } else if (command === '!HOME') {
       status.joints_deg = [...home]
+      status.manual_slide = false
       status.homed = true
     } else if (command === '!HD_O') { status.hand_percent = 100; status.hand_reference = true }
     else if (command === '!HD_C') status.hand_percent = 0
