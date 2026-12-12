@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { gunzipSync } from 'node:zlib'
+import { Box3 } from 'three/src/math/Box3.js'
+import model from './assets/arm.js'
+import { transforms } from './src/RobotPreview/Viewer.js'
+import { fixedProjection, wristRadius } from './src/RobotPreview/Orbit.js'
 
 // 只使用独立内存，主动阻断任何意外网络访问。
 const storage = new Map()
@@ -33,6 +38,38 @@ for (const pole of [Math.PI / 2, -Math.PI / 2]) {
 }
 const folded = [0, -75, 180, 0, 0, 0]
 const working = [0, 0, 90, 0, 0, 0]
+// 直接核对打包后的顶点，避免换装夹指后沿用过小的取景半径。
+const raw = gunzipSync(Buffer.from(model.data, 'base64'))
+let offset = 0
+let maxRadius = 0
+const bounds = model.parts.map(([group, color, count, size]) => {
+  const vertices = new Int16Array(raw.buffer, raw.byteOffset + offset, count * 3)
+  offset += count * 6 + size * 2
+  if (group >= 4) {
+    for (let i = 0; i < vertices.length; i += 3) {
+      const z = Math.abs(vertices[i + 2] / 50 - 204) + (group >= 7 ? 23.99 : 0)
+      maxRadius = Math.max(maxRadius, Math.hypot(vertices[i] / 50 + 0.7, vertices[i + 1] / 50 - 115, z))
+    }
+  }
+  const box = new Box3().setFromArray(vertices)
+  box.min.multiplyScalar(0.02)
+  box.max.multiplyScalar(0.02)
+  return { group, box }
+})
+verify(maxRadius <= wristRadius)
+for (const [aspect, yaw, pitch] of [[412 / 363, 0, 0], [0.8, 1.1, 0.7], [1.8, 2.4, -1.5]]) {
+  const camera = fixedProjection(aspect, pitch, 1).multiply(orbitView(yaw, pitch))
+  const scene = new Box3()
+  for (const pose of [
+    [...folded, 0], [...working, 100], [-170, -3.8, 90, 0, 0, 0, 0],
+    [-170, -75, 90, 0, 0, 0, 0], [0, 90, 35, 180, -35, 90, 100],
+    [170, 0, 35, 0, -35, -180, 100], [0, 90, 180, -180, 100, 180, 100],
+  ]) {
+    const world = transforms(pose).map(m => m.premultiply(camera))
+    for (const { group, box } of bounds) scene.union(box.clone().applyMatrix4(world[group]))
+  }
+  verify([...scene.min.toArray(), ...scene.max.toArray()].every(n => Math.abs(n) < 1))
+}
 const unfold = jointMotion(folded, working, 0)
 assert.deepEqual(unfold.sample(unfold.end / 2), [0, -37.5, 135, 0, 0, 0])
 verify(jointMotion(working, folded, 0).sample(unfold.end / 2)[2] === 135)

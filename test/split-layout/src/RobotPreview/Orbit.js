@@ -1,8 +1,23 @@
 import { Matrix4 } from 'three/src/math/Matrix4.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
 
-// 在工作位夹指和休息位肘部之间选取固定中心，给两侧留出边距。
-export const pivot = new Vector3(0, -36, 145)
+// 基准点位于 J1 轴线上。J2 在 −75°～90° 内，肘心高度为 110～256 mm。
+export const pivot = new Vector3(0, 35, 183)
+
+// 腕心到张开夹指最远顶点不足 153 mm，腕心绕肘心旋转。
+export const wristRadius = 153
+const reach = Math.hypot(0.7, 115, 52) + wristRadius
+const radial = 35 + 146 + reach
+const vertical = 73 + reach
+const sphere = Math.hypot(35 + 146, 73) + reach
+
+// 只依赖视角和画布比例。取圆柱与外接球两种投影上界中较小者。
+export function fixedProjection(aspect, pitch, zoom) {
+  const upright = vertical * Math.abs(Math.cos(pitch)) + radial * Math.abs(Math.sin(pitch))
+  const h = Math.max(Math.min(sphere, upright), radial / aspect) * 1.045 / zoom
+  const w = h * aspect
+  return new Matrix4().makeOrthographic(-w, w, h, -h, -1000, 1000)
+}
 const sideView = new Matrix4().set(
   0, 1, 0, 0,
   0, 0, 1, 0,

@@ -1,14 +1,14 @@
 import model from '../../assets/arm.js'
 import { Matrix4 } from 'three/src/math/Matrix4.js'
 import { Vector3 } from 'three/src/math/Vector3.js'
-import { orbitView } from './Orbit.js'
+import { fixedProjection, orbitView } from './Orbit.js'
 
 const palette = [0xc8d9e7, 0x263e54, 0x347aab, 0x7892a8]
 const radians = Math.PI / 180
 const translate = (x, y, z) => new Matrix4().makeTranslation(x, y, z)
 
 // 绕装配体坐标下的轴心逐级累乘，腕部轴心保留在网格局部坐标系中。
-function transforms([j1, j2, j3, j4, j5, j6, opening]) {
+export function transforms([j1, j2, j3, j4, j5, j6, opening]) {
   const chain = [new Matrix4()]
   function turn(axis, degrees, x, y, z) {
     chain.push(chain.at(-1).clone().multiply(translate(x, y, z))
@@ -108,10 +108,7 @@ export async function createViewer(canvas) {
     }
     const view = orbitView(yaw, pitch)
     const matrices = transforms(pose).map(m => m.premultiply(view))
-    // 固定世界坐标比例，不使用运动中的包围盒重新取景。
-    const h = Math.max(228, 258 * height / width) / zoom
-    const w = h * width / height
-    const ortho = new Matrix4().makeOrthographic(-w, w, h, -h, -1000, 1000)
+    const ortho = fixedProjection(width / height, pitch, zoom)
     gl.uniformMatrix4fv(projection, false, ortho.elements)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     for (const mesh of meshes) {

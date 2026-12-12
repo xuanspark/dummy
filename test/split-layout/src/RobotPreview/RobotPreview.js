@@ -54,6 +54,11 @@ export default defineComponent({
     function toggleLock() {
       pointer = null
       locked.value = !locked.value
+      // 自由查看允许放大细节，重新锁定时一次性恢复全行程所需的视野。
+      if (locked.value && zoom > 1) {
+        zoom = 1
+        draw()
+      }
     }
     function reset() {
       pointer = null
