@@ -61,9 +61,16 @@ const Teach = {
       if (saved) view.options.start_index = start
       return saved
     }
-    function run(point) {
+    function run(point, index) {
       if (!props.bench.visible || !props.bench.canMove.value) return
-      if (point) return view.run(point)
+      if (point) {
+        const bench = props.bench
+        if (bench.state.status.simulation !== true || bench.state.status.teaching) return
+        const target = { ...point, joints_deg: [...point.joints_deg] }
+        return bench.perform(() => request('/motion', 'POST', {
+          ...target, point_number: index + 1, speed_scale: view.options.speed_scale,
+        }))
+      }
       if (hasOrigin.value) return props.bench.openDialog(originDialog.value)
       return play(false)
     }

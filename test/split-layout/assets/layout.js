@@ -5408,10 +5408,23 @@ THE SOFTWARE.
 			status.executing_speed = point.joints_deg ? point.speed ?? status.joint_speed : null;
 			status.motion_label = prepare ? "准备 HOME" : origin ? "返回录制起点 P0" : item.label;
 			const motion = jointMotion(start, target, now, status.executing_speed ?? 10, status.command_mode === 3 ? .3 : 1);
+			const end = (motion?.end ?? now) + (point.dwell_ms ?? 0);
+			if (item.task?.point_number) {
+				const distance = start.map((v, i) => Math.abs(target[i] - v));
+				const axis = distance.indexOf(Math.max(...distance));
+				status.point_progress = {
+					number: item.task.point_number,
+					axis,
+					target: target[axis],
+					percent: 0,
+					phase: prepare ? "准备 HOME" : "执行中"
+				};
+			} else status.point_progress = null;
 			segment = {
 				target,
 				motion,
-				end: (motion?.end ?? now) + (point.dwell_ms ?? 0),
+				startTime: now,
+				end,
 				delay: 0,
 				prepare,
 				origin,
@@ -5429,6 +5442,18 @@ THE SOFTWARE.
 			const pose = segment.motion?.sample(now - segment.delay) ?? segment.target;
 			status.joints_deg = pose.slice(0, 6);
 			status.hand_percent = pose[6];
+			const progress = status.point_progress;
+			if (progress) {
+				const { motion, startTime, delay } = segment;
+				const elapsed = now - delay - startTime;
+				progress.percent = motion ? Math.min(100, Math.floor(100 * elapsed / (motion.end - startTime))) : 100;
+				if (progress.percent === 100 && now < segment.end) progress.phase = "停留中";
+				if (now >= segment.end) {
+					progress.phase = motion || item.prepared ? "已到位" : "已在该点";
+					if (segment.prepare) item.prepared = true;
+					progress.expires = now + 2500;
+				}
+			}
 			if (now < segment.end) return;
 			if (segment.point.homed !== void 0) status.homed = segment.point.homed;
 			if (segment.prepare || segment.origin) {
@@ -5493,6 +5518,7 @@ THE SOFTWARE.
 			status.executing_speed = null;
 			status.motion_label = "";
 			status.queue = 0;
+			status.point_progress = null;
 		}
 		return {
 			enqueue,
@@ -8299,6 +8325,7 @@ THE SOFTWARE.
 	}
 	function readStatus() {
 		playback.tick();
+		if (status.point_progress?.expires <= performance.now()) status.point_progress = null;
 		return clone(status);
 	}
 	function readTask(id) {
@@ -8338,7 +8365,7 @@ THE SOFTWARE.
 		if (axis === 6) status.hand_percent = value;
 		else status.joints_deg[axis] = value;
 	}
-	function startTask(points, loops = 1, scale = 1, origin = null, label = "程序回放") {
+	function startTask(points, loops = 1, scale = 1, origin = null, label = "程序回放", pointNumber = null) {
 		if (status.active) throw new Error("已有离线动作正在运行");
 		if (!status.connected || !status.enabled || status.teaching || status.state !== "NORMAL" || status.command_mode === 4) throw new Error("当前演示状态不允许运动");
 		if (!points.length) throw new Error("请先添加点位");
@@ -8359,12 +8386,14 @@ THE SOFTWARE.
 			loops,
 			started_ms: Date.now(),
 			target: clone(points.at(-1)),
-			error: null
+			error: null,
+			point_number: pointNumber
 		};
 		tasks.set(id, task);
 		status.active_task_id = id;
+		if (pointNumber) log("模拟执行第 " + pointNumber + " 点，速度 " + targets[0].speed);
+		else log("离线演示任务已开始；仅更新页面示例数据");
 		playback.enqueue(targets, () => finish(task, "succeeded"), task, label, origin);
-		log("离线演示任务已开始；仅更新页面示例数据");
 		return {
 			task_id: id,
 			message: "离线演示任务已提交"
@@ -8573,7 +8602,10 @@ THE SOFTWARE.
 			log(status.teaching ? "已进入模拟拖动示教" : "已结束模拟拖动示教");
 			return { message: status.teaching ? "已进入离线示教" : "已结束离线示教" };
 		}
-		if (path === "/motion" && method === "POST") return startTask([body]);
+		if (path === "/motion" && method === "POST") {
+			const { point_number, speed_scale, ...point } = body;
+			return startTask([point], 1, speed_scale, null, "单点执行", point_number);
+		}
 		if (parts[0] === "tasks") {
 			const task = tasks.get(parts[1]);
 			if (!task) throw new Error("离线任务不存在");
@@ -9261,7 +9293,7 @@ THE SOFTWARE.
 	var _hoisted_10$7 = ["disabled"];
 	var _hoisted_11$7 = { class: "command-field reboot-field" };
 	var _hoisted_12$6 = ["disabled"];
-	var _hoisted_13$6 = ["value"];
+	var _hoisted_13$5 = ["value"];
 	var _hoisted_14$5 = { class: "command-field parameter-query" };
 	var _hoisted_15$5 = ["disabled"];
 	var _hoisted_16$5 = ["value"];
@@ -9363,7 +9395,7 @@ THE SOFTWARE.
 						return createBaseVNode("option", {
 							key: n,
 							value: n
-						}, "J" + toDisplayString(n), 9, _hoisted_13$6);
+						}, "J" + toDisplayString(n), 9, _hoisted_13$5);
 					}), 64))
 				], 512), [[vModelSelect, _ctx.rebootNode]])]),
 				_cache[43] || (_cache[43] = createBaseVNode("span", { class: "line-separator" }, null, -1)),
@@ -9718,7 +9750,7 @@ THE SOFTWARE.
 	var _hoisted_10$6 = { class: "unit-input" };
 	var _hoisted_11$6 = ["title"];
 	var _hoisted_12$5 = ["disabled"];
-	var _hoisted_13$5 = {
+	var _hoisted_13$4 = {
 		class: "joints-panel",
 		"aria-label": "关节运动控制"
 	};
@@ -9826,7 +9858,7 @@ THE SOFTWARE.
 					onClick: _cache[7] || (_cache[7] = ($event) => _ctx.move())
 				}, [createVNode(_component_Icon, { name: "play" }), _cache[16] || (_cache[16] = createTextVNode("执行全部关节", -1))], 8, _hoisted_12$5)
 			]),
-			createBaseVNode("section", _hoisted_13$5, [
+			createBaseVNode("section", _hoisted_13$4, [
 				_cache[21] || (_cache[21] = createBaseVNode("div", { class: "joint-column-heading" }, [
 					createBaseVNode("span", null, "关节 / 实际"),
 					createBaseVNode("span", null, "目标角度调节"),
@@ -10142,7 +10174,7 @@ THE SOFTWARE.
 	var _hoisted_10$5 = { class: "program-workspace" };
 	var _hoisted_11$5 = { class: "program-library" };
 	var _hoisted_12$4 = { class: "program-list" };
-	var _hoisted_13$4 = ["disabled", "onClick"];
+	var _hoisted_13$3 = ["disabled", "onClick"];
 	var _hoisted_14$3 = ["title"];
 	var _hoisted_15$3 = {
 		key: 0,
@@ -10251,7 +10283,7 @@ THE SOFTWARE.
 						createBaseVNode("small", null, toDisplayString(String(index + 1).padStart(2, "0")), 1),
 						createBaseVNode("b", { title: item.name }, toDisplayString(item.name), 9, _hoisted_14$3),
 						createVNode(_component_Icon, { name: "chevron" })
-					], 10, _hoisted_13$4);
+					], 10, _hoisted_13$3);
 				}), 128)), !_ctx.programs.length ? (openBlock(), createElementBlock("div", _hoisted_15$3, [..._cache[30] || (_cache[30] = [
 					createTextVNode("暂无已保存程序", -1),
 					createBaseVNode("br", null, null, -1),
@@ -11242,6 +11274,14 @@ THE SOFTWARE.
 				const s = props.status;
 				if (s.simulation === false) return !pose.value ? "等待实机反馈" : s.stale ? "反馈中断 · 保持最后姿态" : "实机反馈";
 				if (s.state === "PAUSED") return "模拟暂停";
+				const progress = s.point_progress;
+				if (progress) {
+					const { number, axis, target, phase, percent } = progress;
+					const label = "模拟 · 第 " + number + " 点 · " + phase;
+					if (!s.active || phase === "停留中") return label;
+					const unit = axis === 6 ? "%" : "°";
+					return label + " · J" + (axis + 1) + " " + pose.value[axis].toFixed(1) + unit + " → " + target.toFixed(1) + unit + " · " + percent + "%";
+				}
 				if (s.teaching) return "模拟拖动示教";
 				return s.active ? "模拟执行" : "离线模拟";
 			});
@@ -11349,49 +11389,51 @@ THE SOFTWARE.
 		class: "robot-preview-card",
 		"aria-label": "三维预览"
 	};
-	var _hoisted_2$5 = { class: "robot-preview-header" };
-	var _hoisted_3$5 = {
+	var _hoisted_2$5 = {
 		class: "view-modes",
 		role: "group",
 		"aria-label": "取景范围"
 	};
+	var _hoisted_3$5 = ["aria-pressed"];
 	var _hoisted_4$5 = ["aria-pressed"];
 	var _hoisted_5$5 = ["aria-pressed"];
-	var _hoisted_6$5 = ["aria-pressed"];
-	var _hoisted_7$5 = { class: "robot-preview-status" };
-	var _hoisted_8$4 = { class: "robot-preview-stage" };
-	var _hoisted_9$4 = {
+	var _hoisted_6$5 = { class: "robot-preview-status" };
+	var _hoisted_7$5 = { class: "robot-preview-stage" };
+	var _hoisted_8$4 = {
 		ref: "stage",
 		class: "model-stage"
 	};
-	var _hoisted_10$3 = { key: 0 };
-	var _hoisted_11$3 = ["title"];
-	var _hoisted_12$3 = { key: 1 };
-	var _hoisted_13$3 = {
+	var _hoisted_9$4 = { key: 0 };
+	var _hoisted_10$3 = ["title"];
+	var _hoisted_11$3 = { key: 1 };
+	var _hoisted_12$3 = {
 		class: "robot-preview-readout",
 		"aria-label": "七通道软件行程"
 	};
 	function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
-		return openBlock(), createElementBlock("section", _hoisted_1$6, [createBaseVNode("header", _hoisted_2$5, [createBaseVNode("div", null, [
+		return openBlock(), createElementBlock("section", _hoisted_1$6, [createBaseVNode("header", {
+			class: "robot-preview-header",
+			style: normalizeStyle({ "--progress": (_ctx.status.point_progress?.percent ?? 0) + "%" })
+		}, [createBaseVNode("div", null, [
 			_cache[7] || (_cache[7] = createBaseVNode("strong", null, "3D预览", -1)),
-			createBaseVNode("div", _hoisted_3$5, [createBaseVNode("button", {
+			createBaseVNode("div", _hoisted_2$5, [createBaseVNode("button", {
 				class: "view-lock",
 				"aria-pressed": _ctx.closeUp,
 				title: "休息和工作姿态",
 				onClick: _cache[0] || (_cache[0] = ($event) => _ctx.switchView(true))
-			}, "近景", 8, _hoisted_4$5), createBaseVNode("button", {
+			}, "近景", 8, _hoisted_3$5), createBaseVNode("button", {
 				class: "view-lock",
 				"aria-pressed": !_ctx.closeUp,
 				title: "查看完整运动范围",
 				onClick: _cache[1] || (_cache[1] = ($event) => _ctx.switchView(false))
-			}, "全景", 8, _hoisted_5$5)]),
+			}, "全景", 8, _hoisted_4$5)]),
 			createBaseVNode("button", {
 				class: "view-lock",
 				"aria-pressed": _ctx.locked,
 				onClick: _cache[2] || (_cache[2] = (...args) => _ctx.toggleLock && _ctx.toggleLock(...args))
-			}, toDisplayString(_ctx.locked ? "视角已锁定" : "锁定当前视角"), 9, _hoisted_6$5)
-		]), createBaseVNode("span", _hoisted_7$5, toDisplayString(_ctx.statusText), 1)]), createBaseVNode("div", _hoisted_8$4, [createBaseVNode("div", _hoisted_9$4, [
-			!_ctx.pose && !_ctx.error ? (openBlock(), createElementBlock("span", _hoisted_10$3, toDisplayString(_ctx.status.simulation === false ? "尚未收到实机姿态" : "正在加载预览"), 1)) : createCommentVNode("v-if", true),
+			}, toDisplayString(_ctx.locked ? "视角已锁定" : "锁定当前视角"), 9, _hoisted_5$5)
+		]), createBaseVNode("span", _hoisted_6$5, toDisplayString(_ctx.statusText), 1)], 4), createBaseVNode("div", _hoisted_7$5, [createBaseVNode("div", _hoisted_8$4, [
+			!_ctx.pose && !_ctx.error ? (openBlock(), createElementBlock("span", _hoisted_9$4, toDisplayString(_ctx.status.simulation === false ? "尚未收到实机姿态" : "正在加载预览"), 1)) : createCommentVNode("v-if", true),
 			createBaseVNode("canvas", {
 				ref: "canvas",
 				"aria-label": "机械臂装配体",
@@ -11402,9 +11444,9 @@ THE SOFTWARE.
 				onPointermove: _cache[4] || (_cache[4] = (...args) => _ctx.drag && _ctx.drag(...args)),
 				onWheel: _cache[5] || (_cache[5] = withModifiers((...args) => _ctx.scale && _ctx.scale(...args), ["prevent"])),
 				onDblclick: _cache[6] || (_cache[6] = (...args) => _ctx.reset && _ctx.reset(...args))
-			}, null, 46, _hoisted_11$3),
-			_ctx.error ? (openBlock(), createElementBlock("span", _hoisted_12$3, toDisplayString(_ctx.error), 1)) : createCommentVNode("v-if", true)
-		], 512), createBaseVNode("div", _hoisted_13$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.readings, (item) => {
+			}, null, 46, _hoisted_10$3),
+			_ctx.error ? (openBlock(), createElementBlock("span", _hoisted_11$3, toDisplayString(_ctx.error), 1)) : createCommentVNode("v-if", true)
+		], 512), createBaseVNode("div", _hoisted_12$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.readings, (item) => {
 			return openBlock(), createElementBlock("div", {
 				key: item.label,
 				class: normalizeClass(["travel", { outside: item.outside }]),
@@ -11420,7 +11462,7 @@ THE SOFTWARE.
 			], 2);
 		}), 128))])])]);
 	}
-	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$5], ["__scopeId", "data-v-ea3f2682"]]);
+	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$5], ["__scopeId", "data-v-c085c88a"]]);
 	// ../cs/source/Integrated/MotionControl/MotionControl.js
 	var MotionControl_default$1 = {
 		...MotionControl_default$3,
@@ -11985,7 +12027,7 @@ THE SOFTWARE.
 									title: "执行",
 									onClick: withModifiers(($event) => {
 										_ctx.selected = index;
-										_ctx.run(point);
+										_ctx.run(point, index);
 									}, ["stop"])
 								}, [createVNode(_component_Icon, { name: "play" })], 8, _hoisted_36$1), createVNode(_component_DeleteButton, {
 									disabled: _ctx.readOnly,
@@ -12170,7 +12212,7 @@ THE SOFTWARE.
 			])])
 		]);
 	}
-	var TeachEditor_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teach_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$3], ["__scopeId", "data-v-88f8ba8f"]]);
+	var TeachEditor_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teach_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$3], ["__scopeId", "data-v-4c859c59"]]);
 	// src/TeachPanel/PointTools.js
 	function usePointTools(view, bench) {
 		const { program, programs, selected, options, dirty } = view;
@@ -12399,9 +12441,21 @@ THE SOFTWARE.
 					if (saved) view.options.start_index = start;
 					return saved;
 				}
-				function run(point) {
+				function run(point, index) {
 					if (!props.bench.visible || !props.bench.canMove.value) return;
-					if (point) return view.run(point);
+					if (point) {
+						const bench = props.bench;
+						if (bench.state.status.simulation !== true || bench.state.status.teaching) return;
+						const target = {
+							...point,
+							joints_deg: [...point.joints_deg]
+						};
+						return bench.perform(() => request("/motion", "POST", {
+							...target,
+							point_number: index + 1,
+							speed_scale: view.options.speed_scale
+						}));
+					}
 					if (hasOrigin.value) return props.bench.openDialog(originDialog.value);
 					return play(false);
 				}
@@ -13091,7 +13145,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.19.0",
+			version: "0.19.1",
 			"private": true,
 			type: "module",
 			scripts: {

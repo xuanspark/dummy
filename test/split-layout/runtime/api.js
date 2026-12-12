@@ -56,6 +56,7 @@ function finish(task, state) {
 
 export function readStatus() {
   playback.tick()
+  if (status.point_progress?.expires <= performance.now()) status.point_progress = null
   return clone(status)
 }
 
@@ -104,7 +105,7 @@ export function dragAxis(axis, value) {
   else status.joints_deg[axis] = value
 }
 
-function startTask(points, loops = 1, scale = 1, origin = null, label = '程序回放') {
+function startTask(points, loops = 1, scale = 1, origin = null, label = '程序回放', pointNumber = null) {
   if (status.active) throw new Error('已有离线动作正在运行')
   if (!status.connected || !status.enabled || status.teaching || status.state !== 'NORMAL' || status.command_mode === 4) throw new Error('当前演示状态不允许运动')
   if (!points.length) throw new Error('请先添加点位')
@@ -117,11 +118,12 @@ function startTask(points, loops = 1, scale = 1, origin = null, label = '程序�
   const id = `offline-${Date.now()}-${sequence++}`
   const task = { id, state: 'running', completed_points: 0, current_index: 0, current_loop: 1,
     total_points: points.length * loops, loops, started_ms: Date.now(),
-    target: clone(points.at(-1)), error: null }
+    target: clone(points.at(-1)), error: null, point_number: pointNumber }
   tasks.set(id, task)
   status.active_task_id = id
+  if (pointNumber) log('模拟执行第 ' + pointNumber + ' 点，速度 ' + targets[0].speed)
+  else log('离线演示任务已开始；仅更新页面示例数据')
   playback.enqueue(targets, () => finish(task, 'succeeded'), task, label, origin)
-  log('离线演示任务已开始；仅更新页面示例数据')
   return { task_id: id, message: '离线演示任务已提交' }
 }
 
@@ -262,7 +264,10 @@ export async function request(path, method = 'GET', body) {
     log(status.teaching ? '已进入模拟拖动示教' : '已结束模拟拖动示教')
     return { message: status.teaching ? '已进入离线示教' : '已结束离线示教' }
   }
-  if (path === '/motion' && method === 'POST') return startTask([body])
+  if (path === '/motion' && method === 'POST') {
+    const { point_number, speed_scale, ...point } = body
+    return startTask([point], 1, speed_scale, null, '单点执行', point_number)
+  }
   if (parts[0] === 'tasks') {
     const task = tasks.get(parts[1])
     if (!task) throw new Error('离线任务不存在')

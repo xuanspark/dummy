@@ -2,7 +2,7 @@
 
 <template>
   <section class="robot-preview-card" aria-label="三维预览">
-    <header class="robot-preview-header">
+    <header class="robot-preview-header" :style="{ '--progress': (status.point_progress?.percent ?? 0) + '%' }">
       <div>
         <strong>3D预览</strong>
         <div class="view-modes" role="group" aria-label="取景范围">

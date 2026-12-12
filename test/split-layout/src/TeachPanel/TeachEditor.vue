@@ -111,7 +111,7 @@
                 <td>
                   <div class="point-actions">
                     <button class="button point-go" :disabled="!bench.canMove.value"
-                            :aria-label="'执行第' + (index + 1) + '点'" title="执行" @click.stop="selected = index; run(point)">
+                            :aria-label="'执行第' + (index + 1) + '点'" title="执行" @click.stop="selected = index; run(point, index)">
                       <Icon name="play" />
                     </button>
                     <DeleteButton :disabled="readOnly" :aria-label="'删除第' + (index + 1) + '点'"

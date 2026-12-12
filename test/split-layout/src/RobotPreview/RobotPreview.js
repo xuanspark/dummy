@@ -45,6 +45,15 @@ export default defineComponent({
       if (s.simulation === false) return !pose.value ? '等待实机反馈'
         : s.stale ? '反馈中断 · 保持最后姿态' : '实机反馈'
       if (s.state === 'PAUSED') return '模拟暂停'
+      const progress = s.point_progress
+      if (progress) {
+        const { number, axis, target, phase, percent } = progress
+        const label = '模拟 · 第 ' + number + ' 点 · ' + phase
+        if (!s.active || phase === '停留中') return label
+        const unit = axis === 6 ? '%' : '°'
+        return label + ' · J' + (axis + 1) + ' ' + pose.value[axis].toFixed(1) + unit +
+          ' → ' + target.toFixed(1) + unit + ' · ' + percent + '%'
+      }
       if (s.teaching) return '模拟拖动示教'
       return s.active ? '模拟执行' : '离线模拟'
     })

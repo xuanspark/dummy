@@ -254,6 +254,20 @@ const saved = await api.request('/programs', 'POST', {
 })
 verify(storage.size === 1 && storage.has('t3-split-layout-programs-v1'))
 const testProgram = await api.request('/programs', 'POST', { name: '拖动采点', points: [] })
+const executeRow = point => api.request('/motion', 'POST', { ...point, point_number: 2, speed_scale: 2 })
+const row = { ...api.newPoint(), joints_deg: [10, 0, 90, 0, 0, 0], dwell_ms: 150 }
+await executeRow(row)
+row.joints_deg[0] = 40
+const moving = advance(695)
+verify(moving.point_progress.number === 2 && moving.point_progress.axis === 0)
+verify(moving.point_progress.percent === 50 && Math.abs(moving.joints_deg[0] - 5) < 0.1)
+verify(advance(700).point_progress.phase === '停留中')
+verify(advance(150).point_progress.phase === '已到位')
+await executeRow({ ...row, joints_deg: [10, 0, 90, 0, 0, 0], dwell_ms: 0 })
+verify(api.readStatus().point_progress.phase === '已在该点')
+await executeRow(api.newPoint())
+verify(advance(1400).joints_deg[0] === 0)
+verify(advance(2501).point_progress === null)
 const path = '/programs/' + testProgram.id
 const beginDrag = () => api.request('/teach/mode', 'POST', { enabled: true, supported_by_operator: true })
 verify((await api.request('/teach/prepare', 'POST')).ready && api.readStatus().enabled)

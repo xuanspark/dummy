@@ -22,7 +22,15 @@ export function createPlayback(status) {
     const motion = jointMotion(start, target, now, status.executing_speed ?? 10,
       status.command_mode === 3 ? 0.3 : 1)
     const end = (motion?.end ?? now) + (point.dwell_ms ?? 0)
-    segment = { target, motion, end, delay: 0, prepare, origin, point }
+    if (item.task?.point_number) {
+      const distance = start.map((v, i) => Math.abs(target[i] - v))
+      const axis = distance.indexOf(Math.max(...distance))
+      status.point_progress = {
+        number: item.task.point_number, axis, target: target[axis], percent: 0,
+        phase: prepare ? '准备 HOME' : '执行中',
+      }
+    } else status.point_progress = null
+    segment = { target, motion, startTime: now, end, delay: 0, prepare, origin, point }
     status.active = true
     if (item.task) {
       item.task.current_loop = 1 + Math.floor(item.index / item.points.length)
@@ -36,6 +44,18 @@ export function createPlayback(status) {
     const pose = segment.motion?.sample(now - segment.delay) ?? segment.target
     status.joints_deg = pose.slice(0, 6)
     status.hand_percent = pose[6]
+    const progress = status.point_progress
+    if (progress) {
+      const { motion, startTime, delay } = segment
+      const elapsed = now - delay - startTime
+      progress.percent = motion ? Math.min(100, Math.floor(100 * elapsed / (motion.end - startTime))) : 100
+      if (progress.percent === 100 && now < segment.end) progress.phase = '停留中'
+      if (now >= segment.end) {
+        progress.phase = motion || item.prepared ? '已到位' : '已在该点'
+        if (segment.prepare) item.prepared = true
+        progress.expires = now + 2500
+      }
+    }
     if (now < segment.end) return
     if (segment.point.homed !== undefined) status.homed = segment.point.homed
     // 回到录制起点只在第一轮之前执行，不计入正式点位数。
@@ -92,6 +112,7 @@ export function createPlayback(status) {
     status.executing_speed = null
     status.motion_label = ''
     status.queue = 0
+    status.point_progress = null
   }
   return { enqueue, tick, pause, resume, clear, replace }
 }
