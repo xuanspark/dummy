@@ -47,8 +47,6 @@
           <MotionControl :bench="bench" />
         </section>
       </div>
-    </main>
-
     <section class="terminal-panel test-board-terminal" aria-label="设备终端">
       <div class="terminal-heading">
         <span><Icon name="terminal" />设备命令行<small>操作收发 · 自动轮询隐藏</small></span>
@@ -75,6 +73,7 @@
         <button class="button" :disabled="live || state.busy || !input.trim() || !state.status.connected">发送<Icon name="arrow" /></button>
       </form>
     </section>
+    </main>
 
   </div>
 </div>

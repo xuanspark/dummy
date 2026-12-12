@@ -10,9 +10,9 @@
   position: relative;
   left: 50%;
   top: 50%;
-  width: 1441.667px;
+  width: 1566.667px;
   max-width: calc(100% / var(--test-board-scale));
-  height: min(1061.111px, calc(100dvh / var(--test-board-scale)));
+  height: calc(100dvh / var(--test-board-scale));
   margin: 0;
   transform: translate(-50%, -50%) scale(var(--test-board-scale));
   transform-origin: center;
@@ -63,14 +63,14 @@
 }
 
 .test-board-preview .integrated-shell {
-  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr) minmax(0, 26.5%);
+  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr);
 }
 
 .test-board-content {
   display: grid;
   container-type: size;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: clamp(28%, calc(100% - 806px), 47%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) clamp(148px, min(31%, 100% - 596px), 34%);
   gap: 6px;
   min-width: 0;
   min-height: 0;
@@ -97,11 +97,8 @@
 }
 
 .test-board-preview-pane {
-  min-height: 0;
-  aspect-ratio: 1 / 1;
-  height: auto;
-  align-self: center;
-  width: min(100cqh, 44cqw, calc(100cqw - 790px));
+  grid-area: 1 / 1 / -1 / 2;
+  width: 100%;
 }
 
 .test-board-preview-pane > .robot-preview-card {
@@ -363,9 +360,11 @@
 }
 
 .test-board-terminal {
+  grid-area: 2 / 2;
+  min-width: 0;
   min-height: 0;
   height: 100%;
-  margin: 0 8px 7px;
+  margin: 0;
 }
 
 body:has(.test-board-preview) {
@@ -382,7 +381,4 @@ body:has(.test-board-preview) {
     overflow-x: auto;
   }
 
-  .test-board-preview-pane {
-    width: min(100cqh, max(28cqw, 100cqw - 800px));
-  }
 }

@@ -12087,106 +12087,109 @@ THE SOFTWARE.
 				createBaseVNode("div", _hoisted_20, [_cache[29] || (_cache[29] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("b", null, [createBaseVNode("i", { class: normalizeClass({ online: _ctx.state.status.enabled }) }, null, 2), createTextVNode(toDisplayString(_ctx.bench.robotName.value), 1)])])
 			], 8, _hoisted_8),
 			createVNode(_component_DeviceDiagnostics, { bench: _ctx.bench }, null, 8, ["bench"]),
-			createBaseVNode("main", _hoisted_21, [createBaseVNode("section", _hoisted_22, [createVNode(_component_RobotPreview, { bench: _ctx.live ? _ctx.preview : _ctx.bench }, null, 8, ["bench"])]), createBaseVNode("div", {
-				class: "test-board-control-stack",
-				inert: _ctx.live
-			}, [createBaseVNode("section", _hoisted_24, [createVNode(_component_BasicSettings, { bench: _ctx.bench }, null, 8, ["bench"])]), createBaseVNode("section", _hoisted_25, [createVNode(_component_MotionControl, { bench: _ctx.bench }, null, 8, ["bench"])])], 8, _hoisted_23)]),
-			createBaseVNode("section", _hoisted_26, [
-				createBaseVNode("div", _hoisted_27, [createBaseVNode("span", null, [
-					createVNode(_component_Icon, { name: "terminal" }),
-					_cache[30] || (_cache[30] = createTextVNode("设备命令行", -1)),
-					_cache[31] || (_cache[31] = createBaseVNode("small", null, "操作收发 · 自动轮询隐藏", -1))
-				]), createBaseVNode("div", _hoisted_28, [
-					(openBlock(), createElementBlock(Fragment, null, renderList([
-						{
-							key: "all",
-							name: "全部"
-						},
-						{
-							key: "tx",
-							name: "发送"
-						},
-						{
-							key: "rx",
-							name: "接收"
-						},
-						{
-							key: "error",
-							name: "异常"
-						}
-					], (item) => {
-						return createBaseVNode("button", {
-							key: item.key,
-							class: normalizeClass({ active: _ctx.filter === item.key }),
-							onClick: ($event) => _ctx.filter = item.key
-						}, toDisplayString(item.name), 11, _hoisted_29);
-					}), 64)),
-					createBaseVNode("button", {
-						"aria-pressed": _ctx.followOutput,
-						onClick: _cache[9] || (_cache[9] = (...args) => _ctx.toggleFollow && _ctx.toggleFollow(...args))
-					}, toDisplayString(_ctx.followOutput ? "跟随回显" : "暂停滚动"), 9, _hoisted_30),
-					createBaseVNode("button", {
-						disabled: _ctx.live,
-						onClick: _cache[10] || (_cache[10] = (...args) => _ctx.bench.exportLogs && _ctx.bench.exportLogs(...args))
-					}, "导出", 8, _hoisted_31),
-					createBaseVNode("button", { onClick: _cache[11] || (_cache[11] = ($event) => _ctx.live ? _ctx.clearLive() : _ctx.bench.clearLogs()) }, "清空")
-				])]),
+			createBaseVNode("main", _hoisted_21, [
+				createBaseVNode("section", _hoisted_22, [createVNode(_component_RobotPreview, { bench: _ctx.live ? _ctx.preview : _ctx.bench }, null, 8, ["bench"])]),
 				createBaseVNode("div", {
-					ref: "terminal",
-					class: "terminal-output",
-					role: "log",
-					"aria-live": "off",
-					onScroll: _cache[12] || (_cache[12] = (...args) => _ctx.trackScroll && _ctx.trackScroll(...args))
-				}, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.lines, (row) => {
-					return openBlock(), createElementBlock("div", {
-						key: row.id,
-						class: normalizeClass(["log-line", [row.direction, { "device-error": row.error }]]),
-						title: row.text,
-						"data-transaction": row.transactionId
+					class: "test-board-control-stack",
+					inert: _ctx.live
+				}, [createBaseVNode("section", _hoisted_24, [createVNode(_component_BasicSettings, { bench: _ctx.bench }, null, 8, ["bench"])]), createBaseVNode("section", _hoisted_25, [createVNode(_component_MotionControl, { bench: _ctx.bench }, null, 8, ["bench"])])], 8, _hoisted_23),
+				createBaseVNode("section", _hoisted_26, [
+					createBaseVNode("div", _hoisted_27, [createBaseVNode("span", null, [
+						createVNode(_component_Icon, { name: "terminal" }),
+						_cache[30] || (_cache[30] = createTextVNode("设备命令行", -1)),
+						_cache[31] || (_cache[31] = createBaseVNode("small", null, "操作收发 · 自动轮询隐藏", -1))
+					]), createBaseVNode("div", _hoisted_28, [
+						(openBlock(), createElementBlock(Fragment, null, renderList([
+							{
+								key: "all",
+								name: "全部"
+							},
+							{
+								key: "tx",
+								name: "发送"
+							},
+							{
+								key: "rx",
+								name: "接收"
+							},
+							{
+								key: "error",
+								name: "异常"
+							}
+						], (item) => {
+							return createBaseVNode("button", {
+								key: item.key,
+								class: normalizeClass({ active: _ctx.filter === item.key }),
+								onClick: ($event) => _ctx.filter = item.key
+							}, toDisplayString(item.name), 11, _hoisted_29);
+						}), 64)),
+						createBaseVNode("button", {
+							"aria-pressed": _ctx.followOutput,
+							onClick: _cache[9] || (_cache[9] = (...args) => _ctx.toggleFollow && _ctx.toggleFollow(...args))
+						}, toDisplayString(_ctx.followOutput ? "跟随回显" : "暂停滚动"), 9, _hoisted_30),
+						createBaseVNode("button", {
+							disabled: _ctx.live,
+							onClick: _cache[10] || (_cache[10] = (...args) => _ctx.bench.exportLogs && _ctx.bench.exportLogs(...args))
+						}, "导出", 8, _hoisted_31),
+						createBaseVNode("button", { onClick: _cache[11] || (_cache[11] = ($event) => _ctx.live ? _ctx.clearLive() : _ctx.bench.clearLogs()) }, "清空")
+					])]),
+					createBaseVNode("div", {
+						ref: "terminal",
+						class: "terminal-output",
+						role: "log",
+						"aria-live": "off",
+						onScroll: _cache[12] || (_cache[12] = (...args) => _ctx.trackScroll && _ctx.trackScroll(...args))
+					}, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.lines, (row) => {
+						return openBlock(), createElementBlock("div", {
+							key: row.id,
+							class: normalizeClass(["log-line", [row.direction, { "device-error": row.error }]]),
+							title: row.text,
+							"data-transaction": row.transactionId
+						}, [
+							createBaseVNode("time", null, toDisplayString(row.at), 1),
+							createBaseVNode("b", { "aria-label": {
+								tx: "发送",
+								rx: "接收",
+								error: "异常",
+								system: "系统"
+							}[row.direction] }, toDisplayString(row.marker), 9, _hoisted_33),
+							createBaseVNode("span", null, toDisplayString(row.displayText), 1)
+						], 10, _hoisted_32);
+					}), 128)), !_ctx.lines.length ? (openBlock(), createElementBlock("div", _hoisted_34, "暂无匹配信息")) : createCommentVNode("v-if", true)], 544),
+					!_ctx.live && _ctx.suggestions.length ? (openBlock(), createElementBlock("div", _hoisted_35, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.suggestions, (item) => {
+						return openBlock(), createElementBlock("button", {
+							key: item.name,
+							type: "button",
+							title: item.description,
+							onClick: ($event) => _ctx.choose(item)
+						}, toDisplayString(item.name), 9, _hoisted_36);
+					}), 128))])) : createCommentVNode("v-if", true),
+					createBaseVNode("form", {
+						class: "terminal-form",
+						inert: _ctx.live,
+						onSubmit: _cache[19] || (_cache[19] = withModifiers(($event) => !_ctx.live && _ctx.submit(), ["prevent"]))
 					}, [
-						createBaseVNode("time", null, toDisplayString(row.at), 1),
-						createBaseVNode("b", { "aria-label": {
-							tx: "发送",
-							rx: "接收",
-							error: "异常",
-							system: "系统"
-						}[row.direction] }, toDisplayString(row.marker), 9, _hoisted_33),
-						createBaseVNode("span", null, toDisplayString(row.displayText), 1)
-					], 10, _hoisted_32);
-				}), 128)), !_ctx.lines.length ? (openBlock(), createElementBlock("div", _hoisted_34, "暂无匹配信息")) : createCommentVNode("v-if", true)], 544),
-				!_ctx.live && _ctx.suggestions.length ? (openBlock(), createElementBlock("div", _hoisted_35, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.suggestions, (item) => {
-					return openBlock(), createElementBlock("button", {
-						key: item.name,
-						type: "button",
-						title: item.description,
-						onClick: ($event) => _ctx.choose(item)
-					}, toDisplayString(item.name), 9, _hoisted_36);
-				}), 128))])) : createCommentVNode("v-if", true),
-				createBaseVNode("form", {
-					class: "terminal-form",
-					inert: _ctx.live,
-					onSubmit: _cache[19] || (_cache[19] = withModifiers(($event) => !_ctx.live && _ctx.submit(), ["prevent"]))
-				}, [
-					_cache[33] || (_cache[33] = createBaseVNode("span", null, "›", -1)),
-					_ctx.live ? (openBlock(), createElementBlock("input", _hoisted_38)) : withDirectives((openBlock(), createElementBlock("input", {
-						key: 1,
-						"onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => _ctx.input = $event),
-						"aria-label": "终端命令",
-						placeholder: "输入命令，例如 #STATUS；↑ ↓ 历史，Tab 补全",
-						spellcheck: "false",
-						onInput: _cache[14] || (_cache[14] = ($event) => _ctx.suggestions = []),
-						onKeydown: [
-							_cache[15] || (_cache[15] = withKeys(withModifiers((...args) => _ctx.complete && _ctx.complete(...args), ["prevent"]), ["tab"])),
-							_cache[16] || (_cache[16] = withKeys(($event) => _ctx.suggestions = [], ["esc"])),
-							_cache[17] || (_cache[17] = withKeys(withModifiers(($event) => _ctx.recall(-1), ["prevent"]), ["up"])),
-							_cache[18] || (_cache[18] = withKeys(withModifiers(($event) => _ctx.recall(1), ["prevent"]), ["down"]))
-						]
-					}, null, 544)), [[vModelText, _ctx.input]]),
-					createBaseVNode("button", {
-						class: "button",
-						disabled: _ctx.live || _ctx.state.busy || !_ctx.input.trim() || !_ctx.state.status.connected
-					}, [_cache[32] || (_cache[32] = createTextVNode("发送", -1)), createVNode(_component_Icon, { name: "arrow" })], 8, _hoisted_39)
-				], 40, _hoisted_37)
+						_cache[33] || (_cache[33] = createBaseVNode("span", null, "›", -1)),
+						_ctx.live ? (openBlock(), createElementBlock("input", _hoisted_38)) : withDirectives((openBlock(), createElementBlock("input", {
+							key: 1,
+							"onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => _ctx.input = $event),
+							"aria-label": "终端命令",
+							placeholder: "输入命令，例如 #STATUS；↑ ↓ 历史，Tab 补全",
+							spellcheck: "false",
+							onInput: _cache[14] || (_cache[14] = ($event) => _ctx.suggestions = []),
+							onKeydown: [
+								_cache[15] || (_cache[15] = withKeys(withModifiers((...args) => _ctx.complete && _ctx.complete(...args), ["prevent"]), ["tab"])),
+								_cache[16] || (_cache[16] = withKeys(($event) => _ctx.suggestions = [], ["esc"])),
+								_cache[17] || (_cache[17] = withKeys(withModifiers(($event) => _ctx.recall(-1), ["prevent"]), ["up"])),
+								_cache[18] || (_cache[18] = withKeys(withModifiers(($event) => _ctx.recall(1), ["prevent"]), ["down"]))
+							]
+						}, null, 544)), [[vModelText, _ctx.input]]),
+						createBaseVNode("button", {
+							class: "button",
+							disabled: _ctx.live || _ctx.state.busy || !_ctx.input.trim() || !_ctx.state.status.connected
+						}, [_cache[32] || (_cache[32] = createTextVNode("发送", -1)), createVNode(_component_Icon, { name: "arrow" })], 8, _hoisted_39)
+					], 40, _hoisted_37)
+				])
 			])
 		], 8, _hoisted_2)]);
 	}
@@ -12195,7 +12198,7 @@ THE SOFTWARE.
 		edition: "local",
 		version: {
 			name: "t3-split-layout-preview",
-			version: "0.9.0",
+			version: "0.9.1",
 			"private": true,
 			type: "module",
 			scripts: {
