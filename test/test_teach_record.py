@@ -8,8 +8,8 @@
   2. 回放模式: 读取录制文件，逐帧发送关节运动指令
   3. 压力测试: 连续发送 #GETJPOS 测试通信稳定性
 
-响应格式: GetJPos OK J1 J2 J3 J4 J5 J6 H:<0|1>
-  H:1 = 手爪开, H:0 = 手爪关
+响应格式: GetJPos OK J1 J2 J3 J4 J5 J6 H:方向:比例 或 H:2
+  手爪反馈无效时不录制该帧。
 
 用法：
   python test_teach_record.py                    # 自动检测串口 → 菜单
@@ -114,14 +114,16 @@ class RobotConnection:
             # 剥离前缀 'GetJPos OK '
             parts = line[len("GetJPos OK "):].strip().split()
             # 找 H: 字段
-            hand = 0
+            hand = None
             joint_parts = []
             for p in parts:
+                if p == "HAND_VALID:0":
+                    return None
                 if p.startswith("H:"):
                     hand = int(p.split(":")[1])
                 else:
                     joint_parts.append(float(p))
-            if len(joint_parts) < 6:
+            if len(joint_parts) < 6 or hand not in (0, 1, 2):
                 return None
             return {
                 'joints': joint_parts[:6],
@@ -450,7 +452,7 @@ def stress_test(conn: RobotConnection):
     if data:
         print(f"    响应: {data['raw']}")
         if 'H:' in data['raw']:
-            print(f"    手爪状态: H:{data['hand']} ({'开' if data['hand'] else '关'}) ✓")
+            print(f"    手爪状态: {data['raw'].split()[-1]} ✓")
         else:
             print("    !! 响应中没有 H: 字段，固件未更新 !!")
     else:

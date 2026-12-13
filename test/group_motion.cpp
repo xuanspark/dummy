@@ -25,9 +25,15 @@ int main()
     JointHand::format(field, 2, -80, 0, -200, true);
     assert(!std::strcmp(field, "H:2"));
     JointHand::format(field, 1, -80, 0, -200, false);
-    assert(!std::strcmp(field, "H:1:NA"));
+    assert(!std::strcmp(field, "HAND_VALID:0"));
     JointHand::format(field, 0, 0, 0, 0, true);
-    assert(!std::strcmp(field, "H:0:NA"));
+    assert(!std::strcmp(field, "HAND_VALID:0"));
+    for (int state : {-1, 0, 1, 2, 3}) {
+        assert(!JointHand::format(field, state, -80, 0, -200, false));
+        assert(!std::strcmp(field, "HAND_VALID:0"));
+        assert(!JointHand::format(field, state, NAN, 0, -200, true));
+    }
+    assert(!JointHand::format(field, -1, -80, 0, -200, true));
     // 复现从比例全关到 1% 的两种反馈，不能把 0.59% 当成已经到位。
     HandPosition::Confirmation confirmation;
     for (float actual : {0.58f, 0.59f, 0.59f})

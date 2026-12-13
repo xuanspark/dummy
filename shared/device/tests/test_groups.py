@@ -25,7 +25,7 @@ class GroupLink:
         if command == "#STATUS":
             return {"lines": [
                 "Status OK STATE:TEACHING HAND_CAL:1 CLOSED:20 OPENED:-174",
-                f"FW:1.10.1 HAND_PAIR:1 TEACH_MODE:{self.mode} GROUP8:{int(self.supported)}",
+                f"FW:1.10.2 HAND_PAIR:2 TEACH_MODE:{self.mode} GROUP8:{int(self.supported)}",
                 "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
                 *(f"J[{i}] OL age=4ms angle=0" for i in range(1, 7)),
                 "CAN_BUS CALLBACKS:2 TEC:0 REC:0 WARN:0 PASSIVE:0 OFFLINE:0",
@@ -66,14 +66,18 @@ def test_percent_command_identity():
         assert validate_command(command) == command
 
 
-def test_legacy_point():
-    point = parse_point(["TeachPoint OK 0 0 90 0 0 0 HAND:2 HAND_VALID:1 SEQ:3 MS:4 TEACH_MODE:DRAG"])
-    assert point["hand_percent"] == 2 and "group" not in point
+@pytest.mark.parametrize("field", ["H:-1", "H:1:NA", "H:0:NA", "HAND_VALID:0"])
+def test_bad_hand_cannot_complete_or_record(device, field):
+    with pytest.raises(ValueError):
+        parse_point([f"TeachPoint OK 0 0 90 0 0 0 HAND:0 HAND_VALID:1 SEQ:3 MS:4 TEACH_MODE:DRAG ACTION:0 {field} SPEED:10"])
+    device.link.reply = lambda cmd: [f"Move OK STATE:TEACHING ACTION:0 {field}"]
+    with pytest.raises(ValueError):
+        device.execute_group("0,0,90,0,0,0,0,10")
 
 
 def test_five_groups_and_repeated_rows(device):
     rows = [f"0,0,90,0,0,0,{n},10" for n in (0, 1, 2, 1, 0, 0)]
-    replies = iter(["0", "1", "0", "1", "0", "0"])
+    replies = iter(["0:100.00", "1:100.00", "0:100.00", "1:100.00", "0:100.00", "0:100.00"])
     device.link.reply = lambda cmd: [
         "Task Executing", "Move Accepted Q:1",
         f"Move OK STATE:TEACHING ACTION:{cmd.split(',')[6]} H:{next(replies)}"]
@@ -85,7 +89,7 @@ def test_five_groups_and_repeated_rows(device):
 @pytest.mark.parametrize("field,opening", [("1:1", 1), ("0:1", 99), ("1:50", 50), ("0:100", 0), ("0:0", 100)])
 def test_round_trip(field, opening):
     point = parse_point([f"TeachPoint OK 0 0 90 0 0 0 HAND:{opening} HAND_VALID:1 SEQ:3 MS:4 "
-                         f"TEACH_MODE:EDIT ACTION:{field} H:-1 SPEED:10"])
+                         f"TEACH_MODE:EDIT ACTION:{field} H:{field}.00 SPEED:10"])
     assert group_command(",".join(map(str, point["group"]))).split(",")[6] == field
 
 
@@ -98,7 +102,7 @@ def test_no_ambiguous_action(field):
 @pytest.mark.parametrize("action,raw", [("1:1", 18.06), ("0:1", -172.06)])
 def test_percent_actual_position(device, action, raw):
     def reply(cmd):
-        return [f"Move OK STATE:TEACHING ACTION:{action} H:-1"]
+        return [f"Move OK STATE:TEACHING ACTION:{action} H:{action}.00"]
     device.link.reply = reply
     device.link.raw = raw
     result = device.execute_group(f"0,0,90,0,0,0,{action},10")

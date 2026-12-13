@@ -328,6 +328,7 @@ public:
     bool IsEditMode() const { return robotState == STATE_TEACHING && teachMode == TEACH_EDIT; }
     bool EditInterrupted() const { return (teachMode == TEACH_EDIT || groupActive) && editEpoch != stopEpoch; }
     int HandFeedback() const;
+    bool FormatHandFeedback(char (&out)[16], bool fresh = true, float* opening = nullptr) const;
     void RecordedAction(char* text, size_t capacity, float percent, int actual) const;
     bool GroupReady(int action, int amount);
     bool RunGroupHand(int action, int amount);

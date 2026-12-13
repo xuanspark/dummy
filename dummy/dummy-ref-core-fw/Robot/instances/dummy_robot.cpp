@@ -3,6 +3,7 @@
 #include "teach_commands.hpp"
 #include "group_action.hpp"
 #include "hand_position.hpp"
+#include "joint_hand.hpp"
 #include "eeprom_interface.h"
 #include "fixed_format.hpp"
 #include "motion_parser.hpp"
@@ -755,16 +756,35 @@ int DummyRobot::HandFeedback() const
                                  hand2->GetState() == StepHand::HS_GRIPPED);
 }
 
+bool DummyRobot::FormatHandFeedback(char (&out)[16], bool fresh, float* opening) const
+{
+    const auto seq = hand2->angleSequence;
+    const float angle = hand2->angle;
+    const float closed = hand2->ClosedAngle, opened = hand2->OpenedAngle;
+    const int state = hand2->GetState();
+    const bool valid = fresh && handCalibrationValid && HasHandReference() &&
+        !hand2->safetyLatched && HAL_GetTick() - hand2->lastAngleTick <= 250 &&
+        (state != StepHand::HS_GRIPPED || HandFeedback() == 2) && seq == hand2->angleSequence;
+    if (!JointHand::format(out, state, angle, closed, opened, valid)) return false;
+    if (opening) *opening = fmaxf(0, fminf(100, (angle - closed) * 100 / (opened - closed)));
+    return true;
+}
+
 void DummyRobot::RecordedAction(char* text, size_t capacity, float percent, int actual) const
 {
     const int previous = lastGroupAction;
     const int amount = lastGroupAmount;
-    if (previous >= 0 && amount >= 0 && fabsf(percent - GroupAction::opening(previous, amount)) <= 1)
+    if (actual == 2)
+        snprintf(text, capacity, "2");
+    else if (previous == actual && amount >= 0 && fabsf(percent - GroupAction::opening(previous, amount)) <= 0.5f)
         snprintf(text, capacity, "%d:%d", previous, amount);
-    else if (actual >= 0)
-        snprintf(text, capacity, "%d", GroupAction::matches(previous, actual) ? previous : actual);
-    else if (std::isfinite(percent) && percent >= 0 && percent <= 100)
-        snprintf(text, capacity, "1:%d", static_cast<int>(percent + 0.5f));
+    else if (amount < 0 && GroupAction::matches(previous, actual) &&
+             fabsf(percent - 100 * actual) <= 0.5f)
+        snprintf(text, capacity, "%d", previous);
+    else {
+        const int rounded = static_cast<int>(percent + 0.5f);
+        snprintf(text, capacity, "%d:%d", actual, actual == 0 ? 100 - rounded : rounded);
+    }
 }
 
 bool DummyRobot::GroupReady(int action, int amount)
@@ -1120,10 +1140,15 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     }
     else if (ok && TeachCommands::isSwitch(command))
         Respond(output, "%s OK STATE:%s TEACH_MODE:%s", tag, context->StateName(), context->TeachModeName());
-    else if (ok && amount >= 0)
-        Respond(output, "Move OK STATE:%s ACTION:%d:%d H:%d", context->StateName(), action, amount, context->HandFeedback());
-    else if (ok && action >= 0)
-        Respond(output, "Move OK STATE:%s ACTION:%d H:%d", context->StateName(), action, context->HandFeedback());
+    else if (ok && action >= 0) {
+        char feedback[16];
+        if (!context->FormatHandFeedback(feedback))
+            Respond(output, "Move Error: hand_feedback_invalid");
+        else if (amount >= 0)
+            Respond(output, "Move OK STATE:%s ACTION:%d:%d %s", context->StateName(), action, amount, feedback);
+        else
+            Respond(output, "Move OK STATE:%s ACTION:%d %s", context->StateName(), action, feedback);
+    }
     else if (ok) Respond(output, "%s OK STATE:%s", tag, context->StateName());
     else {
         const auto& fault = context->motionFault;

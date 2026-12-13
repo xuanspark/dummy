@@ -47,16 +47,27 @@ def check_group_ready(state):
         raise ValueError("请确认七节点在线、已回 HOME，且处于空闲普通或编辑模式")
 
 
+def hand_feedback(field):
+    if field == "H:2":
+        return 2, None
+    match = re.fullmatch(r"H:([01]):([0-9]{1,3}\.[0-9]{2})", field)
+    if not match or float(match[2]) > 100:
+        raise ValueError("手爪比例反馈格式错误")
+    amount = float(match[2])
+    return int(match[1]), amount if match[1] == "1" else round(100 - amount, 2)
+
+
 def group_result(command, lines, state):
     fields = command[1:].split(",")
     action, amount, opening = hand_field(fields[6])
-    match = re.fullmatch(r"Move OK STATE:(NORMAL|TEACHING) ACTION:(\S+) H:(-1|[012])", lines[-1] if lines else "")
+    match = re.fullmatch(r"Move OK STATE:(NORMAL|TEACHING) ACTION:(\S+) (\S+)", lines[-1] if lines else "")
     if not match or match[1] != state["state"] or match[2] != fields[6]:
         raise ValueError("示教组完成回执与请求不符")
-    actual = int(match[3])
+    actual, measured = hand_feedback(match[3])
     if opening is not None:
         percent = state["hand_percent"]
-        if percent is None or not math.isfinite(percent) or abs(percent - opening) > 2:
+        if (actual != action or measured is None or abs(measured - opening) > 2
+                or percent is None or not math.isfinite(percent) or abs(percent - opening) > 2):
             raise ValueError("手爪开度回读与目标不符")
     elif actual != action and (action, actual) != (2, 0):
         raise ValueError("手爪未达到动作要求")
@@ -64,4 +75,4 @@ def group_result(command, lines, state):
             not math.isfinite(a) or abs(a - float(b)) > 0.5 for a, b in zip(state["joints_deg"], fields)):
         raise ValueError("组内关节未到位")
     return {"hand_action_code": action, "hand_amount": amount, "target_opening": opening,
-            "hand_state": None if actual < 0 else actual, "empty_grip": action == 2 and actual == 0}
+            "hand_state": actual, "empty_grip": action == 2 and actual == 0}

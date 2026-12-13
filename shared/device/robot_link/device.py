@@ -13,7 +13,7 @@ from serial.tools import list_ports
 from .transport import SerialLink
 from .teaching import check_start, parse_point, require_home, target_mode
 from .interfaces import DeviceTransport
-from .groups import JOINT_LIMITS, check_group_ready, group_command, group_result
+from .groups import JOINT_LIMITS, check_group_ready, group_command, group_result, hand_feedback
 
 
 LONG_COMMANDS = {"!START", "!HOME", "!RESET", "!CLOSE", "!HD_O", "!HD_C", "!HD_POS", "!TEACH_OFF", "!CALIBRATION"}
@@ -227,20 +227,17 @@ class SerialRobot:
         closed, opened = float(tag("CLOSED", "0")), float(tag("OPENED", "0"))
         raw = float(hand[2]) if hand else None
         hand_online = bool(hand and hand[1] == "OL")
-        if tag("HAND_PAIR") != "1":
+        if tag("HAND_PAIR") != "2":
             raise ValueError("主控未支持开度关度互补协议，请更新 REF 固件")
         feedback = fields[6] if len(fields) == 7 else ""
         percent = None
         if feedback == "H:2":
             if raw is not None and hand_online and calibration and abs(opened - closed) > 1:
                 percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100))
-        else:
-            match = re.fullmatch(r"H:([01]):(NA|[0-9]{1,3}(?:\.[0-9]{1,2})?)", feedback)
-            if not match:
-                raise ValueError("手爪比例反馈格式错误")
-            if match[2] != "NA" and hand_online and calibration:
-                amount = finite(match[2], 0, 100)
-                percent = amount if match[1] == "1" else round(100 - amount, 2)
+        elif feedback != "HAND_VALID:0":
+            _, measured = hand_feedback(feedback)
+            if hand_online and calibration:
+                percent = measured
         with self.lock:
             self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
             self.current.update(parse_diagnostics(status["lines"]))

@@ -20,7 +20,7 @@ class FakeLink:
         self.hand_online = True
         self.hand_raw = -100
         self.hand_field = None
-        self.pair = "1"
+        self.pair = "2"
 
     def request(self, command, timeout: float = 8, *, source="operation"):
         self.commands.append(command)
@@ -75,7 +75,7 @@ def test_invalid_commands_rejected_before_send(robot, command):
 
 @pytest.mark.parametrize("field, expected", [
     ("H:1:49.96", 49.96), ("H:0:49.96", 50.04), ("H:2", 50),
-    ("H:0:NA", None), ("H:1:NA", None), ("H:1:0.00", 0),
+    ("HAND_VALID:0", None), ("H:1:0.00", 0),
     ("H:0:0.00", 100), ("H:0:100.00", 0), ("H:1:100.00", 100),
 ])
 def test_joint_hand_feedback(robot, field, expected):
@@ -86,13 +86,13 @@ def test_joint_hand_feedback(robot, field, expected):
 
 
 def test_ambiguous_old_feedback_rejected(robot):
-    robot.link.pair = "0"
+    robot.link.pair = "1"
     robot.link.hand_field = "H:0:30.00"
     with pytest.raises(ValueError, match="互补"):
         robot.refresh()
 
 
-@pytest.mark.parametrize("field", ["H:1:101", "H:0:nan", "H:2:50", "H:1", "H:0", ""])
+@pytest.mark.parametrize("field", ["H:1:101.00", "H:0:nan", "H:2:50", "H:1", "H:0", "", "H:-1", "H:0:NA", "H:1:NA"])
 def test_invalid_joint_hand_feedback(robot, field):
     robot.link.hand_field = field
     with pytest.raises(ValueError):

@@ -2,7 +2,6 @@
 #include "runtime_failure.hpp"
 #include "ascii_processor.hpp"
 #include "fixed_format.hpp"
-#include "joint_hand.hpp"
 #include "motion_parser.hpp"
 #include <cctype>
 #include <cmath>
@@ -291,15 +290,13 @@ void ReadTeachPoint(StreamSink& output)
         }
         FormatFixed(values[i], sizeof(values[i]), joint, 3);
     }
-    const float stroke = hand->OpenedAngle - hand->ClosedAngle;
-    const bool valid = hand->angleSequence != handSequence && HAL_GetTick() - hand->lastAngleTick <= 250 &&
-        dummy.IsHandCalibrationValid() && dummy.HasHandReference() &&
-        std::isfinite(hand->angle) && std::isfinite(stroke) && fabsf(stroke) > 1;
+    char feedback[16];
     float percent = 0;
-    if (valid) {
-        percent = (hand->angle - hand->ClosedAngle) * 100 / stroke;
-        FormatFixed(values[6], sizeof(values[6]), fmaxf(0, fminf(100, percent)), 2);
+    if (!dummy.FormatHandFeedback(feedback, hand->angleSequence != handSequence, &percent)) {
+        Respond(output, "TeachPoint Error: hand_feedback_invalid");
+        return;
     }
+    FormatFixed(values[6], sizeof(values[6]), percent, 2);
     if (dummy.robotState != DummyRobot::STATE_TEACHING || dummy.stopEpoch != epoch ||
         dummy.scheduledActions || strcmp(mode, dummy.TeachModeName())) {
         Respond(output, "TeachPoint Error: state_changed");
@@ -307,13 +304,11 @@ void ReadTeachPoint(StreamSink& output)
     }
     char speed[16];
     FormatFixed(speed, sizeof(speed), dummy.GetJointSpeed(), 4);
-    char action[8] = "-1";
-    const int actual = valid ? dummy.HandFeedback() : -1;
-    if (valid) dummy.RecordedAction(action, sizeof(action), percent, actual);
-    Respond(output, "TeachPoint OK %s %s %s %s %s %s HAND:%s HAND_VALID:%u SEQ:%lu MS:%lu TEACH_MODE:%s ACTION:%s H:%d SPEED:%s",
+    char action[8] = {};
+    dummy.RecordedAction(action, sizeof(action), percent, feedback[2] - '0');
+    Respond(output, "TeachPoint OK %s %s %s %s %s %s HAND:%s HAND_VALID:1 SEQ:%lu MS:%lu TEACH_MODE:%s ACTION:%s %s SPEED:%s",
             values[0], values[1], values[2], values[3], values[4], values[5],
-            valid ? values[6] : "NA", valid, ++sequence, HAL_GetTick(), mode,
-            action, actual, speed);
+            values[6], ++sequence, HAL_GetTick(), mode, action, feedback, speed);
 }
 
 void Execute(const Message& message)
@@ -382,7 +377,7 @@ void Execute(const Message& message)
                     can1Ctx.tx_abort_cnt, can1Ctx.tx_error_cnt, can1Ctx.tx_last_error_code,
                     can1Ctx.tx_last_node_id, can1Ctx.tx_last_command);
 #endif
-            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1 HAND_PAIR:1",
+            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1 HAND_PAIR:2",
                     CONFIG_FW_VERSION_TEXT, __DATE__, __TIME__, dummy.TeachModeName(),
                     static_cast<unsigned>(dummy.GetRGBEnabled()), dummy.GetRGBMode());
             const auto fault = dummy.motionFault;
@@ -399,6 +394,9 @@ void Execute(const Message& message)
                     (esr & CAN_ESR_REC) >> CAN_ESR_REC_Pos, unsigned(!!(esr & CAN_ESR_EWGF)),
                     unsigned(!!(esr & CAN_ESR_EPVF)), unsigned(!!(esr & CAN_ESR_BOFF)));
 #endif
+            char feedback[16];
+            dummy.FormatHandFeedback(feedback, dummy.hand2->isOnline);
+            Respond(output, "GRIP %s", feedback);
             for (int n = 1; n <= 7; ++n) {
                 auto* motor = dummy.motorJ[n];
                 const uint32_t received = motor->lastResponseTick;
@@ -419,21 +417,14 @@ void Execute(const Message& message)
             const auto previousHand = dummy.hand2->angleSequence;
             dummy.hand2->UpdateAngle();
             osDelay(10);
+            auto* hand = dummy.hand2;
+            for (int i = 0; i < 5 && previousHand == hand->angleSequence; ++i) osDelay(2);
+            char feedback[16];
+            dummy.FormatHandFeedback(feedback, previousHand != hand->angleSequence);
             if (!strcmp(command, "#GETJPOS")) {
                 auto& j = dummy.currentJoints;
                 char value[6][24];
                 for (int i = 0; i < 6; ++i) FormatFixed(value[i], sizeof(value[i]), j.a[i], 2);
-                auto* hand = dummy.hand2;
-                for (int i = 0; i < 5 && previousHand == hand->angleSequence; ++i) osDelay(2);
-                const bool valid = previousHand != hand->angleSequence &&
-                    HAL_GetTick() - hand->lastAngleTick <= 250 && !hand->safetyLatched &&
-                    dummy.IsHandCalibrationValid() && dummy.HasHandReference();
-                char feedback[16];
-                const auto state = hand->GetState();
-                const int reported = state == StepHand::HS_GRIPPED && dummy.HandFeedback() != 2 ?
-                    StepHand::HS_CLOSED : state;
-                JointHand::format(feedback, reported, hand->angle, hand->ClosedAngle,
-                                  hand->OpenedAngle, valid);
                 Respond(output, "GetJPos OK %s %s %s %s %s %s %s", value[0], value[1], value[2],
                         value[3], value[4], value[5], feedback);
             } else {
@@ -442,8 +433,8 @@ void Execute(const Message& message)
                 char value[6][24];
                 const float pose[6] = {p.X, p.Y, p.Z, p.A, p.B, p.C};
                 for (int i = 0; i < 6; ++i) FormatFixed(value[i], sizeof(value[i]), pose[i], 2);
-                Respond(output, "GetLPos OK %s %s %s %s %s %s H:%d", value[0], value[1], value[2],
-                        value[3], value[4], value[5], dummy.hand2->GetState());
+                Respond(output, "GetLPos OK %s %s %s %s %s %s %s", value[0], value[1], value[2],
+                        value[3], value[4], value[5], feedback);
             }
         } else if (!strcmp(command, "#GETSPEED")) {
             char speed[24];

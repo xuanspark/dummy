@@ -14,10 +14,10 @@ class Link:
 
     def request(self, command, **kwargs):
         if command == "#GETJPOS":
-            return {"lines": ["GetJPos OK 0.1 0 90 0 0 0 H:0:NA"]}
+            return {"lines": ["GetJPos OK 0.1 0 90 0 0 0 HAND_VALID:0"]}
         if self.broken:
             raise TimeoutError("状态超时")
-        return {"lines": ["STATE:NORMAL HAND_PAIR:1 FAULT:none ENABLED:1 HOMED:1 ACTIVE:1 QUEUE:0"]}
+        return {"lines": ["STATE:NORMAL HAND_PAIR:2 FAULT:none ENABLED:1 HOMED:1 ACTIVE:1 QUEUE:0"]}
 
     def close(self):
         pass

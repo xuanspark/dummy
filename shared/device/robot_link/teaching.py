@@ -2,7 +2,7 @@
 
 import math
 import re
-from .groups import hand_field
+from .groups import hand_field, hand_feedback
 
 HOME = (0, 0, 90, 0, 0, 0)
 
@@ -34,25 +34,23 @@ def parse_point(lines):
     line = next((s for s in lines if s.startswith("TeachPoint OK ")), "")
     match = re.fullmatch(
         r"TeachPoint OK ((?:\S+ ){6})HAND:(\S+) HAND_VALID:([01]) SEQ:(\d+) MS:(\d+) TEACH_MODE:(DRAG|EDIT)"
-        r"(?: ACTION:(\S+) H:(-1|[012]) SPEED:(\S+))?", line)
+        r" ACTION:(\S+) (\S+) SPEED:(\S+)", line)
     if not match:
         raise ValueError("示教反馈字段不完整")
     joints = [float(v) for v in match[1].split()]
     valid = match[3] == "1"
     hand = float(match[2]) if valid else None
-    if not all(map(math.isfinite, joints)) or (valid and not 0 <= hand <= 100) or (not valid and match[2] != "NA"):
+    if not valid or not all(map(math.isfinite, joints)) or not 0 <= hand <= 100:
         raise ValueError("示教反馈数值无效")
-    extra = {}
-    if match[7] is not None:
-        action, amount, opening = hand_field(match[7]) if match[7] != "-1" else (-1, None, None)
-        actual, speed = int(match[8]), float(match[9])
-        if (not 0 < speed <= 100 or (not valid and (action, actual) != (-1, -1))
-                or (opening is not None and (hand is None or abs(hand - opening) > 2))
-                or (opening is None and action != actual and (action, actual) != (2, 0))):
-            raise ValueError("手爪动作或速度反馈无效")
-        extra = dict(hand_action_code=None if action < 0 else action, hand_amount=amount,
-                     hand_state=None if actual < 0 else actual, speed=speed,
-                     group=[*joints, match[7] if amount is not None else action, speed] if action >= 0 else None)
+    action, amount, opening = hand_field(match[7])
+    actual, measured = hand_feedback(match[8])
+    speed = float(match[9])
+    if (not 0 < speed <= 100 or (measured is not None and abs(hand - measured) > 0.011)
+            or (opening is not None and (actual == 2 or abs(hand - opening) > 2))
+            or (opening is None and action != actual and (action, actual) != (2, 0))):
+        raise ValueError("手爪动作或速度反馈无效")
+    extra = dict(hand_action_code=action, hand_amount=amount, hand_state=actual, speed=speed,
+                 group=[*joints, match[7] if amount is not None else action, speed])
     return dict(**extra, joints_deg=joints, hand_percent=hand, hand_valid=valid, sample_seq=int(match[4]),
                 sample_ms=int(match[5]), teach_mode=match[6], simulation=False)
 

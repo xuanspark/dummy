@@ -131,9 +131,11 @@ class RobotSerial:
     def _parse_jpos(self, line: str) -> Optional[dict]:
         try:
             parts = line[len("GetJPos OK "):].strip().split()
-            hand = -1
+            hand = None
             joint_parts = []
             for p in parts:
+                if p == "HAND_VALID:0":
+                    continue
                 if p.startswith("H:"):
                     hand = int(p.split(":")[1])
                 else:
@@ -403,8 +405,7 @@ class RobotControllerApp:
     def _update_pos_display(self, data):
         for i, v in enumerate(data['joints'][:6]):
             self.pos_labels[i].config(text=f"{v:.1f}°")
-        if data['hand'] >= 0:
-            self.pos_labels[6].config(text="Open" if data['hand'] else "Closed")
+        self.pos_labels[6].config(text={0: "关", 1: "开", 2: "夹持"}.get(data['hand'], "未就绪"))
 
     def _toggle_auto_query(self):
         self.auto_query = self.auto_query_var.get()

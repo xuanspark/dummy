@@ -34,8 +34,9 @@ def test_support_before_disable(client):
 
 
 def test_point_protocol():
-    frame = "TeachPoint OK 0 0 90 0 0 0 HAND:0 HAND_VALID:1 SEQ:1 MS:90 TEACH_MODE:DRAG"
+    frame = "TeachPoint OK 0 0 90 0 0 0 HAND:0 HAND_VALID:1 SEQ:1 MS:90 TEACH_MODE:DRAG ACTION:0 H:0:100.00 SPEED:10"
     assert parse_point([frame])["hand_percent"] == 0
-    assert parse_point([frame.replace("HAND:0 HAND_VALID:1", "HAND:NA HAND_VALID:0")])["hand_percent"] is None
+    with pytest.raises(ValueError):
+        parse_point(["TeachPoint Error: hand_feedback_invalid"])
     with pytest.raises(ValueError):
         parse_point([frame.replace("90", "nan", 1)])
