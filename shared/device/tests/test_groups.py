@@ -28,6 +28,7 @@ class GroupLink:
                 f"FW:1.9.0 TEACH_MODE:{self.mode} GROUP8:{int(self.supported)}",
                 "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
                 *(f"J[{i}] OL age=4ms angle=0" for i in range(1, 7)),
+                "CAN_BUS CALLBACKS:2 TEC:0 REC:0 WARN:0 PASSIVE:0 OFFLINE:0",
                 f"HD[7] OL age=5ms angle={self.raw}", "Status End"]}
         self.sent.append(command)
         return {"lines": self.reply(command)}

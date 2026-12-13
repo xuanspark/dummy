@@ -390,6 +390,14 @@ void Execute(const Message& message)
             Respond(output, "FAULT:%s NODE:%lu AGE_MS:%lu ERROR_DEG:%s FINISHED:%lu STALLED:%lu",
                     fault.reason, fault.node, fault.feedbackAge, faultError, fault.finished, fault.stalled);
             Respond(output, "ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu", dummy.IsEnabled(), dummy.IsHomed(), dummy.TaskActive(), 16 - dummy.commandHandler.GetSpace());
+#if defined(STM32F4)
+            // LAST_ERR 是历史值。一次读取当前总线状态，回调计数用于跨查询比较。
+            const uint32_t esr = CAN1->ESR;
+            Respond(output, "CAN_BUS CALLBACKS:%lu TEC:%lu REC:%lu WARN:%u PASSIVE:%u OFFLINE:%u",
+                    can1Ctx.ErrorCallbackCnt, (esr & CAN_ESR_TEC) >> CAN_ESR_TEC_Pos,
+                    (esr & CAN_ESR_REC) >> CAN_ESR_REC_Pos, unsigned(!!(esr & CAN_ESR_EWGF)),
+                    unsigned(!!(esr & CAN_ESR_EPVF)), unsigned(!!(esr & CAN_ESR_BOFF)));
+#endif
             for (int n = 1; n <= 7; ++n) {
                 auto* motor = dummy.motorJ[n];
                 const uint32_t received = motor->lastResponseTick;

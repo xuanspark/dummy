@@ -50,7 +50,7 @@ struct CAN_context
     int RxFifo1FullCallbackCnt = 0;              // FIFO1 满
     int SleepCallbackCnt = 0;                    // CAN 进入睡眠
     int WakeUpFromRxMsgCallbackCnt = 0;          // 由 RX 唤醒
-    int ErrorCallbackCnt = 0;                    // ErrorCallback 命中次数
+    volatile uint32_t ErrorCallbackCnt = 0;      // 错误中断回调累计次数
 
     uint32_t received_msg_cnt = 0;               // 收到的总消息数
     uint32_t received_ack = 0;                   // 收到的 ACK 计数

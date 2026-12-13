@@ -1,11 +1,28 @@
 #include "../dummy/dummy-ref-core-fw/Bsp/communication/motion_parser.hpp"
 #include "../dummy/dummy-ref-core-fw/Robot/instances/group_action.hpp"
+#include "../dummy/dummy-ref-core-fw/Robot/instances/hand_position.hpp"
 #include <cassert>
 #include <cstdio>
 #include <initializer_list>
 
 int main()
 {
+    // 复现从比例全关到 1% 的两种反馈，不能把 0.59% 当成已经到位。
+    HandPosition::Confirmation confirmation;
+    for (float actual : {0.58f, 0.59f, 0.59f})
+        assert(!confirmation.update(1, (actual - 1) * 1.9377f, true));
+    assert(!confirmation.update(1, 0.13f, true));
+    assert(!confirmation.update(1, 0.12f, true));
+    assert(!confirmation.update(1, 0.12f, false));
+    assert(!confirmation.update(1, 0.13f, true));
+    assert(!confirmation.update(1, 0.14f, true));
+    assert(confirmation.update(1, 0.12f, true));
+    assert(!confirmation.update(1, -0.21f, true));
+    assert(!confirmation.update(1, 0.11f, true));
+    assert(HandPosition::within(0, -0.99f));
+    assert(HandPosition::within(100, 0.99f));
+    assert(!HandPosition::within(100, 1.01f));
+    assert(!HandPosition::within(99, -0.99f));
     float joints[6]{}, speed = 10;
     int hand = 0;
     for (auto cmd : {"&0,0,90,0,0,0,2", "@0,0,90,0,0,0,2", ">0,0,90,0,0,0,2"}) {

@@ -2,6 +2,7 @@
 #include "dummy_robot.h"
 #include "teach_commands.hpp"
 #include "group_action.hpp"
+#include "hand_position.hpp"
 #include "eeprom_interface.h"
 #include "fixed_format.hpp"
 #include "motion_parser.hpp"
@@ -788,9 +789,10 @@ bool DummyRobot::RunGroupHand(int action, int amount)
     const auto arrived = [&]() {
         if (amount < 0) return GroupAction::matches(action, HandFeedback());
         const float target = hand2->ClosedAngle + (hand2->OpenedAngle - hand2->ClosedAngle) * opening / 100;
-        return HasHandReference() && fabsf(hand2->angle - target) <= 1;
+        return HasHandReference() && HandPosition::within(opening, hand2->angle - target);
     };
-    if (lastGroupAction == action && lastGroupAmount == amount && arrived()) return true;
+    if (lastGroupAction == action && lastGroupAmount == amount &&
+        (amount < 0 || hand2->state == CtrlStepMotor::FINISH) && arrived()) return true;
     char position[16];
     if (amount >= 0) snprintf(position, sizeof(position), "!HD_POS %d", opening);
     const char* cmd = amount >= 0 ? position : (action == 1 ? "!HD_O" : "!HD_C");
@@ -832,6 +834,7 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
     uint32_t activeTime = 0;
     bool send = true;
     uint32_t settlingTime = 0;
+    HandPosition::Confirmation confirmation;
     for (;;) {
         if (EditInterrupted()) return false;
         if (robotState == STATE_EMERGENCY_STOP || seenStop != stopEpoch) {
@@ -845,6 +848,7 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
         }
         if (send) {
             settlingTime = 0;
+            confirmation.count = 0;
             const bool sent = positionMode ? hand2->SetPercentToAngle(percent) :
                 hand2->SetAngleWithCurrentLimit(opening ? -1 : 1);
             if (!sent) {
@@ -862,11 +866,18 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
         if (seenStop != stopEpoch || robotState == STATE_EMERGENCY_STOP) continue;
         bool fresh = hand2->angleSequence != sequence && HAL_GetTick() - hand2->lastAngleTick <= 250;
         float target = hand2->ClosedAngle + percent / 100 * (hand2->OpenedAngle - hand2->ClosedAngle);
-        bool arrived = positionMode ? (fabsf(hand2->angle - target) <= 1 && hand2->state == CtrlStepMotor::FINISH) :
-            hand2->isStalled;
+        bool arrived = hand2->isStalled;
+        if (positionMode) {
+            const auto sample = hand2->angleSequence;
+            arrived = confirmation.update(percent, hand2->angle - target,
+                fresh && sample != sequence && hand2->state == CtrlStepMotor::FINISH);
+            sequence = sample;
+        }
         // 电流模式的 FINISH 只表示电流爬升完成，不能当成机械动作已经结束。
         if (fresh && arrived && settlingTime >= 350 && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP) {
-            const bool held = positionMode ? hand2->SetAngleWithVelocityLimit(hand2->angle, 1) :
+            // 中间位置保持原目标，不把首次进入容差时的偏差写成新的设定值。
+            const bool held = positionMode ? (HandPosition::interior(percent) ||
+                hand2->SetAngleWithVelocityLimit(hand2->angle, 1)) :
                 hand2->HoldWithCurrent(!opening);
             if (!held) {
                 TryMotionFault("hand_hold_send_failed", 7, 0, seenStop);
