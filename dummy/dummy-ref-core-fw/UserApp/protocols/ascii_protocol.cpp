@@ -373,7 +373,9 @@ void Execute(const Message& message)
                     can1Ctx.tx_abort_cnt, can1Ctx.tx_error_cnt, can1Ctx.tx_last_error_code,
                     can1Ctx.tx_last_node_id, can1Ctx.tx_last_command);
 #endif
-            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s", CONFIG_FW_VERSION_TEXT, __DATE__, __TIME__, dummy.TeachModeName());
+            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu",
+                    CONFIG_FW_VERSION_TEXT, __DATE__, __TIME__, dummy.TeachModeName(),
+                    static_cast<unsigned>(dummy.GetRGBEnabled()), dummy.GetRGBMode());
             const auto fault = dummy.motionFault;
             char faultError[24];
             FormatFixed(faultError, sizeof(faultError), fault.error, 2);
@@ -450,6 +452,21 @@ void Execute(const Message& message)
         return;
     }
 
+    struct MaintenanceGuard {
+        bool owned = false;
+        ~MaintenanceGuard() { if (owned) dummy.maintenanceActive = false; }
+    } guard;
+    uint32_t interruptMask = __get_PRIMASK();
+    __disable_irq();
+    if (!dummy.maintenanceActive && !dummy.scheduledActions && !dummy.TaskActive() &&
+        dummy.robotState == DummyRobot::STATE_NORMAL) {
+        dummy.maintenanceActive = true;
+        guard.owned = true;
+    }
+    __set_PRIMASK(interruptMask);
+    if (!guard.owned) {
+        Respond(output, "%s Error: busy", tag); return;
+    }
     // 灯效、手爪标定作废会立即擦写 REF Flash（约 1～2 秒，期间 CAN 暂停，子板看门狗会锁存停机），
     // 只允许在整机和手爪都失能、没有任务时执行。
     const bool offsetAll = count == 2 && (!strcmp(arguments[1], "all") || !strcmp(arguments[1], "ALL"));
@@ -459,8 +476,13 @@ void Execute(const Message& message)
         Respond(output, "%s Error: disable_first", tag); return;
     }
     // RGB 不进入运动队列，也不触发 HOME。
-    if (!strcmp(command, "!RGB_ON") && count == 1) { dummy.SetRGBEnable(true); Respond(output, "RGB_ON OK"); return; }
-    if (!strcmp(command, "!RGB_OFF") && count == 1) { dummy.SetRGBEnable(false); Respond(output, "RGB_OFF OK"); return; }
+    if ((!strcmp(command, "!RGB_ON") || !strcmp(command, "!RGB_OFF")) && count == 1) {
+        const auto result = dummy.SetRGBEnable(!strcmp(command, "!RGB_ON"));
+        if (result == RgbMemory::Result::Saved) Respond(output, "%s OK", tag);
+        else if (result == RgbMemory::Result::DisableFirst) Respond(output, "%s Error: disable_first", tag);
+        else Respond(output, "%s Error: save_failed", tag);
+        return;
+    }
     if (!strcmp(command, "!RGB_MODE") && count == 2 && Unsigned(arguments[1], node) && node <= 11) {
         dummy.SetRGBMode(node); Respond(output, "RGB_MODE OK mode=%lu", node); return;
     }
@@ -472,20 +494,6 @@ void Execute(const Message& message)
             rgb.customR = colors[0]; rgb.customG = colors[1]; rgb.customB = colors[2];
             dummy.SetRGBMode(8); Respond(output, "RGB_CUSTOM OK"); return;
         }
-    }
-    struct MaintenanceGuard {
-        bool owned = false;
-        ~MaintenanceGuard() { if (owned) dummy.maintenanceActive = false; }
-    } guard;
-    uint32_t interruptMask = __get_PRIMASK();
-    __disable_irq();
-    if (!dummy.scheduledActions && !dummy.TaskActive() && dummy.robotState == DummyRobot::STATE_NORMAL) {
-        dummy.maintenanceActive = true;
-        guard.owned = true;
-    }
-    __set_PRIMASK(interruptMask);
-    if (!guard.owned) {
-        Respond(output, "%s Error: busy", tag); return;
     }
     if (!strcmp(command, "!HD_I") && count == 2) {
         float current;

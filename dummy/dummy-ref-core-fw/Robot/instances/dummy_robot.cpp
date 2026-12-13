@@ -1274,11 +1274,47 @@ bool DummyRobot::CheckAllNodesOnline()
     return allNodesOnline;
 }
 void DummyRobot::OnlineCheckTick(uint32_t) { /* 查询由通信工作线程负责，RGB 线程不等待 CAN。 */ }
-void DummyRobot::SetRGBEnable(bool enabled) { isRGBEnabled = enabled; }
+namespace {
+struct RgbStorage {
+    uint32_t read(uint32_t pos) const {
+        uint32_t value;
+        return eeprom.get(pos, value);
+    }
+    bool append(uint32_t pos, uint32_t value) const {
+        return eeprom_append_word(pos, value);
+    }
+    bool compact(uint32_t value) const {
+        // 仅整机失能且持有维护锁时允许整理，保留前 64 字节中的其他配置。
+        for (uint32_t pos = RgbMemory::first; pos < RgbMemory::end; ++pos)
+            eeprom.update(pos, 0xff);
+        eeprom.put(RgbMemory::first, value);
+        if (eeprom_matches_flash()) return true;
+        eeprom_buffer_fill();
+        return false;
+    }
+};
+static_assert(RgbMemory::end <= E2END + 1);
+static_assert(EEPROM_ADDR_HAND_CALIBRATION + sizeof(HandCalibrationRecord) <= RgbMemory::first);
+}
+
+RgbMemory::Result DummyRobot::SetRGBEnable(bool enabled)
+{
+    RgbStorage storage;
+    const bool canErase = maintenanceActive && !IsEnabled() && !hand2->isEnabled() &&
+        !scheduledActions && !TaskActive() && robotState == STATE_NORMAL;
+    const auto result = RgbMemory::store(storage, enabled, canErase);
+    if (result == RgbMemory::Result::Saved) isRGBEnabled = enabled;
+    return result;
+}
 bool DummyRobot::GetRGBEnabled() { return isRGBEnabled; }
 void DummyRobot::SetRGBMode(uint32_t mode) { if (mode <= 11) { rgbMode = mode; SaveRGBModeToEEPROM(); } }
 uint32_t DummyRobot::GetRGBMode() { return rgbMode; }
-void DummyRobot::LoadRGBModeFromEEPROM() { uint8_t mode = eeprom.read(EEPROM_ADDR_RGB_MODE); rgbMode = mode <= 11 ? mode : 11; }
+void DummyRobot::LoadRGBModeFromEEPROM()
+{
+    const auto mode = eeprom.read(EEPROM_ADDR_RGB_MODE);
+    rgbMode = mode <= 11 ? mode : 11;
+    isRGBEnabled = RgbMemory::load([](uint32_t pos) { return RgbStorage{}.read(pos); }).enabled;
+}
 void DummyRobot::LoadHandCalibrationFromEEPROM()
 {
     HandCalibrationRecord record = {};

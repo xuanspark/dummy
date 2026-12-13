@@ -13,6 +13,7 @@
 #include "actuators/ctrl_step/ctrl_step.hpp"
 #include "string"
 #include "rgb.hpp"
+#include "rgb_memory.hpp"
 #include "runtime_failure.hpp"
 #define ALL 0
 
@@ -285,7 +286,7 @@ public:
     void UpdateJointPose6D();
     void Reboot();
     bool SetEnable(bool _enable);
-    void SetRGBEnable(bool _enable);
+    RgbMemory::Result SetRGBEnable(bool enabled);
     bool GetRGBEnabled();
     void SetRGBMode(uint32_t mode);
     uint32_t GetRGBMode();
@@ -478,7 +479,7 @@ private:
     // 是否已执行过 !HOME 校位。!START / SetEnable(false) 会复位为 false。
     // 运动和手爪命令在未 HOME 时先静默归位。
     volatile bool isHomed = false;
-    bool isRGBEnabled = true;
+    volatile bool isRGBEnabled = true;
     bool handCalibrationValid = false;
     uint32_t rgbMode = 11;          // 默认自动模式
     uint32_t autoIdleTickMs = 0;     // 空闲计时（ms），5秒无指令回待机

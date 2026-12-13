@@ -199,6 +199,30 @@ void eeprom_buffer_fill(void)
     memcpy(eeprom_buffer, (uint8_t*) (FLASH_BASE_ADDRESS), E2END + 1);
 }
 
+#if defined(STM32F4xx)
+int eeprom_matches_flash()
+{
+    return memcmp(eeprom_buffer, reinterpret_cast<const void*>(FLASH_BASE_ADDRESS), E2END + 1) == 0;
+}
+
+// 只写一个尚未使用的字，不擦扇区；同步镜像，后续保存灯效或标定时不会覆盖开关。
+int eeprom_append_word(uint32_t pos, uint32_t value)
+{
+    if ((pos & 3u) || pos > E2END - 3u) return 0;
+    const uint32_t address = FLASH_BASE_ADDRESS + pos;
+    auto flash = reinterpret_cast<volatile const uint32_t*>(address);
+    if (*flash != 0xffffffffu || HAL_FLASH_Unlock() != HAL_OK) return 0;
+    const auto result = HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, address, value);
+    HAL_FLASH_Lock();
+    __HAL_FLASH_DATA_CACHE_DISABLE();
+    __HAL_FLASH_DATA_CACHE_RESET();
+    __HAL_FLASH_DATA_CACHE_ENABLE();
+    const uint32_t actual = *flash;
+    memcpy(eeprom_buffer + pos, &actual, sizeof(actual));
+    return result == HAL_OK && actual == value;
+}
+#endif
+
 #if defined(EEPROM_RETRAM_MODE)
 
 /**

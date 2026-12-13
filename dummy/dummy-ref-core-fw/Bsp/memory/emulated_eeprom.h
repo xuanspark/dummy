@@ -79,6 +79,10 @@ void eeprom_write_byte(uint32_t pos, uint8_t value);
 #if !defined(DATA_EEPROM_BASE)
 // 以下函数仅在“无集成 EEPROM、需 Flash 模拟”的芯片上存在：
 void eeprom_buffer_fill();                                       // Flash → 内存缓冲区
+#if defined(STM32F4xx)
+int eeprom_append_word(uint32_t pos, uint32_t value);
+int eeprom_matches_flash();
+#endif
 void eeprom_buffer_flush();                                      // 内存缓冲区 → Flash（抹除扬屣谌扬区）
 uint8_t eeprom_buffered_read_byte(uint32_t pos);                 // 读内存缓冲区
 void eeprom_buffered_write_byte(uint32_t pos, uint8_t value);    // 写内存缓冲区（未刷入 Flash）

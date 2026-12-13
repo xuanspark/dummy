@@ -225,7 +225,7 @@ void Main(void)
 
     // Init Robot.
     dummy.Init();
-    // 从 EEPROM 加载上次保存的 RGB 模式
+    // 灯光线程启动前同时恢复总开关及灯效，避免关灯状态先亮一帧。
     dummy.LoadRGBModeFromEEPROM();
     // 初始化异步系统命令线程（HOME/START/RESET/CLOSE 非阻塞执行）
     dummy.InitSysCmdThread();
