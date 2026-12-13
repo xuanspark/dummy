@@ -324,9 +324,13 @@ bool DummyRobot::EnterTeach(bool edit)
     uint32_t before[7];
     for (int n = 1; n <= 7; ++n) before[n - 1] = motorJ[n]->angleSequence;
     UpdateJointAngles();
-    hand2->UpdateAngle();
+    const uint32_t handBefore = hand2->angleSequence;
+    const bool handRequested = hand2->RequestAngle();
     osDelay(30);
     UpdateJointAnglesCallback();
+    const uint32_t handWaitStart = HAL_GetTick();
+    while (handRequested && hand2->angleSequence == handBefore && HAL_GetTick() - handWaitStart < 50)
+        osDelay(1);
 
     for (int n = 1; n <= 6; ++n) {
         auto* motor = motorJ[n];
@@ -343,7 +347,7 @@ bool DummyRobot::EnterTeach(bool edit)
             return false;
         }
     }
-    if (hand2->angleSequence == before[6] || HAL_GetTick() - hand2->lastAngleTick > 250 ||
+    if (!handRequested || hand2->angleSequence == handBefore || HAL_GetTick() - hand2->lastAngleTick > 250 ||
         !std::isfinite(hand2->angle) || hand2->state != CtrlStepMotor::FINISH) {
         motionFault.reason = "teach_hand_feedback_not_ready";
         motionFault.node = 7;
@@ -409,9 +413,13 @@ bool DummyRobot::SyncDragPose(uint32_t epoch)
     uint32_t before[7];
     for (int n = 1; n <= 7; ++n) before[n - 1] = motorJ[n]->angleSequence;
     UpdateJointAngles();
-    hand2->UpdateAngle();
+    const uint32_t handBefore = hand2->angleSequence;
+    const bool handRequested = hand2->RequestAngle();
     osDelay(30);
     UpdateJointAnglesCallback();
+    const uint32_t handWaitStart = HAL_GetTick();
+    while (handRequested && hand2->angleSequence == handBefore && HAL_GetTick() - handWaitStart < 50)
+        osDelay(1);
     for (int n = 1; n <= 6; ++n) {
         auto* motor = motorJ[n];
         if (motor->angleSequence == before[n - 1] || HAL_GetTick() - motor->lastAngleTick > 250 ||
@@ -423,7 +431,7 @@ bool DummyRobot::SyncDragPose(uint32_t epoch)
             return false;
         }
     }
-    if (hand2->angleSequence == before[6] || HAL_GetTick() - hand2->lastAngleTick > 250 ||
+    if (!handRequested || hand2->angleSequence == handBefore || HAL_GetTick() - hand2->lastAngleTick > 250 ||
         !std::isfinite(hand2->angle)) {
         motionFault.reason = "teach_hand_position_invalid";
         motionFault.node = 7;
