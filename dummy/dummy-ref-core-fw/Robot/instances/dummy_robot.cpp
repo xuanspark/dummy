@@ -756,18 +756,37 @@ int DummyRobot::HandFeedback() const
                                  hand2->GetState() == StepHand::HS_GRIPPED);
 }
 
-bool DummyRobot::FormatHandFeedback(char (&out)[16], bool fresh, float* opening) const
+const char* DummyRobot::ReadHandFeedback(char (&out)[16], float* opening, float* raw) const
 {
+    // 只接受发出请求后的新角度帧；在线心跳、温度回包与先前角度均不算。
+    std::strcpy(out, "HAND_VALID:0");
+    if (raw) *raw = NAN;
+    if (!hand2->RequestAngle()) return "send_failed";
+    const auto before = hand2->angleSequence;
+    const auto start = HAL_GetTick();
+    while (before == hand2->angleSequence && HAL_GetTick() - start < 40) osDelay(1);
+    const auto mask = __get_PRIMASK();
+    __disable_irq();
     const auto seq = hand2->angleSequence;
     const float angle = hand2->angle;
     const float closed = hand2->ClosedAngle, opened = hand2->OpenedAngle;
     const int state = hand2->GetState();
-    const bool valid = fresh && handCalibrationValid && HasHandReference() &&
-        !hand2->safetyLatched && HAL_GetTick() - hand2->lastAngleTick <= 250 &&
-        (state != StepHand::HS_GRIPPED || HandFeedback() == 2) && seq == hand2->angleSequence;
-    if (!JointHand::format(out, state, angle, closed, opened, valid)) return false;
+    const bool contact = hand2->isEnabled() && hand2->isStalled;
+    const bool latched = hand2->safetyLatched;
+    const bool calibrated = handCalibrationValid;
+    const bool referenced = HasHandReference();
+    const auto elapsed = HAL_GetTick() - start;
+    __set_PRIMASK(mask);
+    if (seq == before || elapsed > 40) return "timeout";
+    if (raw) *raw = angle;
+    if (latched) return "safety_latched";
+    if (!calibrated) return "calibration_required";
+    if (!referenced) return "reference_required";
+    if (state == StepHand::HS_GRIPPED &&
+        GroupAction::feedback(angle, closed, opened, contact, true) != 2) return "contact_invalid";
+    if (!JointHand::format(out, state, angle, closed, opened, true)) return "angle_invalid";
     if (opening) *opening = fmaxf(0, fminf(100, (angle - closed) * 100 / (opened - closed)));
-    return true;
+    return nullptr;
 }
 
 void DummyRobot::RecordedAction(char* text, size_t capacity, float percent, int actual) const
@@ -907,17 +926,19 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
         if (positionMode || openHold) {
             const float error = hand2->angle - target;
             const bool endpoint = openHold || !HandPosition::interior(percent);
-            if (endpoint && (nearEndMs || (fresh && fabsf(error) <= 1))) nearEndMs += 20;
+            if (endpoint && (openHold || nearEndMs || (fresh && fabsf(error) <= 1))) nearEndMs += 20;
             if (hand2->safetyLatched || !HasHandReference()) {
                 TryMotionFault("hand_reference_lost", 7, error, seenStop);
                 return false;
             }
-            if (endpoint && (nearEndMs >= 900 || (fresh && hand2->isStalled && settlingTime >= 350))) {
+            // 张开限位低电流保持时接触属于预期；位置模式堵转仍按故障处理。
+            if (endpoint && (nearEndMs >= 900 || (!openHold && fresh && hand2->isStalled && settlingTime >= 350))) {
                 TryMotionFault("hand_endpoint_unstable", 7, error, seenStop);
                 return false;
             }
-            arrived = confirmation.update(openHold ? 100 : percent, error,
-                fresh && hand2->state == CtrlStepMotor::FINISH);
+            const bool finished = fresh && hand2->state == CtrlStepMotor::FINISH;
+            arrived = openHold ? confirmation.updateOpenHold(error, finished, hand2->isStalled)
+                               : confirmation.update(percent, error, finished);
         }
         // 电流模式的 FINISH 只表示电流爬升完成，不能当成机械动作已经结束。
         if (fresh && arrived && settlingTime >= 350 && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP) {
@@ -936,11 +957,12 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
                 if (handCalibrationActive || !handCalibrationValid) {
                     if (hand2->HoldWithCurrent(false)) return true;
                 } else {
-                    // 使用刚测得的接触位置，不向机械限位外追加位移。
+                    // 保持接触时不切换位置环，避免切换时卸力回弹。仍按实际角度确认。
                     const float contact = hand2->angle;
                     if (HasHandReference() && fabsf(contact - hand2->OpenedAngle) <= 0.2f &&
-                        hand2->SetAngleWithVelocityLimit(contact, 1)) {
+                        hand2->HoldWithCurrent(false)) {
                         openHold = true;
+                        nearEndMs = 0;
                         settlingTime = 0;
                         confirmation.count = 0;
                         sequence = hand2->angleSequence;
@@ -1142,8 +1164,8 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
         Respond(output, "%s OK STATE:%s TEACH_MODE:%s", tag, context->StateName(), context->TeachModeName());
     else if (ok && action >= 0) {
         char feedback[16];
-        if (!context->FormatHandFeedback(feedback))
-            Respond(output, "Move Error: hand_feedback_invalid");
+        if (const char* reason = context->ReadHandFeedback(feedback))
+            Respond(output, "Move Error: hand_feedback_invalid HAND_REASON:%s", reason);
         else if (amount >= 0)
             Respond(output, "Move OK STATE:%s ACTION:%d:%d %s", context->StateName(), action, amount, feedback);
         else

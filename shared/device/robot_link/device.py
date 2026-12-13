@@ -229,7 +229,15 @@ class SerialRobot:
         hand_online = bool(hand and hand[1] == "OL")
         if tag("HAND_PAIR") != "2":
             raise ValueError("主控未支持开度关度互补协议，请更新 REF 固件")
-        feedback = fields[6] if len(fields) == 7 else ""
+        feedback = fields[6] if len(fields) >= 7 else ""
+        reason = tag("HAND_REASON", "none")
+        if feedback == "HAND_VALID:0":
+            extra = " ".join(fields[7:])
+            if extra and not re.fullmatch(r"HAND_REASON:[a-z_]+(?: J7_RAW:-?\d+(?:\.\d+)?)?", extra):
+                raise ValueError("手爪诊断字段错误")
+            reason = fields[7].split(":")[1] if extra else "invalid"
+        elif len(fields) != 7:
+            raise ValueError("手爪反馈字段错误")
         percent = None
         if feedback == "H:2":
             if raw is not None and hand_online and calibration and abs(opened - closed) > 1:
@@ -238,7 +246,13 @@ class SerialRobot:
             _, measured = hand_feedback(feedback)
             if hand_online and calibration:
                 percent = measured
+        reference = tag("HAND_REF")
+        if reference == "0" or reason != "none" or "GRIP HAND_VALID:0" in text:
+            percent = None
         with self.lock:
+            if reference in ("0", "1"):
+                self.reference = reference == "1" and percent is not None
+            self.current["hand_feedback_reason"] = reason
             self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
             self.current.update(parse_diagnostics(status["lines"]))
             self.current["teach_mode"] = tag("TEACH_MODE", "DRAG" if self.current["teaching"] else "OFF")

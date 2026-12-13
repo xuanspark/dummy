@@ -271,14 +271,10 @@ void ReadTeachPoint(StreamSink& output)
         Respond(output, "TeachPoint Error: state=%s", dummy.StateName());
         return;
     }
-    auto* hand = dummy.hand2;
-    const auto handSequence = hand->angleSequence;
-    hand->UpdateAngle();
     if (!ReadJointAnglesFresh()) {
         Respond(output, "TeachPoint Error: stale_joints");
         return;
     }
-    for (int n = 0; n < 10 && hand->angleSequence == handSequence; ++n) osDelay(2);
     char values[7][24] = {};
     for (int i = 0; i < 6; ++i) {
         auto* motor = dummy.motorJ[i + 1];
@@ -292,8 +288,8 @@ void ReadTeachPoint(StreamSink& output)
     }
     char feedback[16];
     float percent = 0;
-    if (!dummy.FormatHandFeedback(feedback, hand->angleSequence != handSequence, &percent)) {
-        Respond(output, "TeachPoint Error: hand_feedback_invalid");
+    if (const char* reason = dummy.ReadHandFeedback(feedback, &percent)) {
+        Respond(output, "TeachPoint Error: hand_feedback_invalid HAND_REASON:%s", reason);
         return;
     }
     FormatFixed(values[6], sizeof(values[6]), percent, 2);
@@ -395,14 +391,18 @@ void Execute(const Message& message)
                     unsigned(!!(esr & CAN_ESR_EPVF)), unsigned(!!(esr & CAN_ESR_BOFF)));
 #endif
             char feedback[16];
-            dummy.FormatHandFeedback(feedback, dummy.hand2->isOnline);
+            float measured;
+            const char* reason = dummy.ReadHandFeedback(feedback, nullptr, &measured);
             Respond(output, "GRIP %s", feedback);
+            Respond(output, "HAND_REF:%u HAND_REASON:%s", unsigned(dummy.HasHandReference()),
+                    reason ? reason : "none");
             for (int n = 1; n <= 7; ++n) {
                 auto* motor = dummy.motorJ[n];
                 const uint32_t received = motor->lastResponseTick;
                 const uint32_t age = HAL_GetTick() - received;
                 char angle[24];
-                FormatFixed(angle, sizeof(angle), motor->angle, 2);
+                if (n == 7 && !std::isfinite(measured)) strcpy(angle, "NA");
+                else FormatFixed(angle, sizeof(angle), n == 7 ? measured : motor->angle, 2);
                 Respond(output, "%s[%d] %s age=%lums angle=%s finished=%u stalled=%u", n == 7 ? "HD" : "J", n,
                     motor->isOnline ? "OL" : "NL", motor->isOnline ? static_cast<unsigned long>(age) : 0xfffffffful,
                     angle, motor->state == CtrlStepMotor::FINISH, motor->isStalled);
@@ -414,13 +414,15 @@ void Execute(const Message& message)
                 return;
             }
             dummy.UpdateJointAnglesCallback();
-            const auto previousHand = dummy.hand2->angleSequence;
-            dummy.hand2->UpdateAngle();
-            osDelay(10);
-            auto* hand = dummy.hand2;
-            for (int i = 0; i < 5 && previousHand == hand->angleSequence; ++i) osDelay(2);
-            char feedback[16];
-            dummy.FormatHandFeedback(feedback, previousHand != hand->angleSequence);
+            char field[16], feedback[80];
+            float measured;
+            const char* reason = dummy.ReadHandFeedback(field, nullptr, &measured);
+            if (reason && std::isfinite(measured)) {
+                char raw[24];
+                FormatFixed(raw, sizeof(raw), measured, 2);
+                snprintf(feedback, sizeof(feedback), "%s HAND_REASON:%s J7_RAW:%s", field, reason, raw);
+            } else if (reason) snprintf(feedback, sizeof(feedback), "%s HAND_REASON:%s", field, reason);
+            else strcpy(feedback, field);
             if (!strcmp(command, "#GETJPOS")) {
                 auto& j = dummy.currentJoints;
                 char value[6][24];

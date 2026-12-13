@@ -36,6 +36,16 @@ int main()
     assert(!JointHand::format(field, -1, -80, 0, -200, true));
     // 复现从比例全关到 1% 的两种反馈，不能把 0.59% 当成已经到位。
     HandPosition::Confirmation confirmation;
+    // 电流爬升完成不能替代接触；复现旧版 0.74° 回弹并验证断帧重计。
+    for (int n = 0; n < 6; ++n) {
+        assert(!confirmation.updateOpenHold(0.74f, true, true));
+        assert(!confirmation.updateOpenHold(0.01f, true, false));
+    }
+    assert(!confirmation.updateOpenHold(0.12f, true, true));
+    assert(!confirmation.updateOpenHold(0.12f, false, true));
+    assert(!confirmation.updateOpenHold(0.12f, true, true));
+    assert(!confirmation.updateOpenHold(0.12f, true, true));
+    assert(confirmation.updateOpenHold(0.12f, true, true));
     for (float actual : {0.58f, 0.59f, 0.59f})
         assert(!confirmation.update(1, (actual - 1) * 1.9377f, true));
     assert(!confirmation.update(1, 0.13f, true));

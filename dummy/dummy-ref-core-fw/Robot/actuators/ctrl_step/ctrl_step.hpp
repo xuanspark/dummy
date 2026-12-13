@@ -112,6 +112,7 @@ public:
     void EraseConfigs();
 
     void UpdateAngle();
+    bool RequestAngle() { return Send(0x23); }
     void UpdateAngleCallback(float _pos, bool _isFinished, bool _isStalled = false);
 
 

@@ -85,6 +85,35 @@ def test_joint_hand_feedback(robot, field, expected):
     assert robot.refresh()["hand_percent"] is None
 
 
+def test_live_hand_reference_and_timeout(robot, monkeypatch):
+    original = robot.link.request
+    status = ["HAND_REF:0 HAND_REASON:reference_required"]
+
+    def request(command, **options):
+        result = original(command, **options)
+        if command == "#STATUS":
+            result["lines"][-1:-1] = status
+        return result
+
+    monkeypatch.setattr(robot.link, "request", request)
+    robot.link.hand_raw = -0.68
+    robot.link.hand_field = "HAND_VALID:0 HAND_REASON:reference_required J7_RAW:-0.68"
+    sample = robot.refresh()
+    assert sample["hand_feedback_reason"] == "reference_required"
+    assert sample["hand_raw_deg"] == -0.68 and sample["hand_percent"] is None
+    assert not sample["hand_reference"]
+    status[:] = ["HAND_REF:1 HAND_REASON:none"]
+    robot.link.hand_field = "H:0:99.58"
+    sample = robot.refresh()
+    assert sample["hand_reference"] and sample["hand_percent"] == 0.42
+    status[:] = ["HAND_REF:1 HAND_REASON:timeout", "GRIP HAND_VALID:0"]
+    robot.link.hand_raw = "NA"
+    sample = robot.refresh()
+    assert sample["hand_percent"] is None and sample["hand_raw_deg"] is None
+    assert not sample["hand_reference"] and sample["hand_feedback_reason"] == "timeout"
+    assert set(robot.link.commands) == {"#GETJPOS", "#STATUS"}
+
+
 def test_ambiguous_old_feedback_rejected(robot):
     robot.link.pair = "1"
     robot.link.hand_field = "H:0:30.00"

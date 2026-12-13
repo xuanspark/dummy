@@ -12,6 +12,10 @@ inline bool within(float percent, float error)
 
 struct Confirmation {
     unsigned count = 0;
+    bool updateOpenHold(float error, bool freshFinished, bool contact)
+    {
+        return update(100, error, freshFinished && contact);
+    }
     bool update(float percent, float error, bool freshFinished)
     {
         if (!freshFinished || !within(percent, error)) count = 0;

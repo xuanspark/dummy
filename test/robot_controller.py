@@ -134,7 +134,7 @@ class RobotSerial:
             hand = None
             joint_parts = []
             for p in parts:
-                if p == "HAND_VALID:0":
+                if p == "HAND_VALID:0" or p.startswith(("HAND_REASON:", "J7_RAW:")):
                     continue
                 if p.startswith("H:"):
                     hand = int(p.split(":")[1])
