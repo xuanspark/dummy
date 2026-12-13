@@ -53,6 +53,8 @@ void OnCanMessage(CAN_context* canCtx, CAN_RxHeaderTypeDef* rxHeader, uint8_t* d
             motor->StatusFlagsCallback(data[7]);
             motor->UpdateAngleCallback(position, data[4], id == 7 && data[5]);
             motor->OnlineCallback();
+            // 运动判断直接使用六轴坐标，不能等上位机下一次查询才刷新。
+            if (id <= 6) dummy.UpdateJointAnglesCallback();
             canCtx->angles.complete(id);
             return;
         }
