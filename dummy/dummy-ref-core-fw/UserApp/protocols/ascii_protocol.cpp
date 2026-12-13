@@ -2,6 +2,7 @@
 #include "runtime_failure.hpp"
 #include "ascii_processor.hpp"
 #include "fixed_format.hpp"
+#include "joint_hand.hpp"
 #include "motion_parser.hpp"
 #include <cctype>
 #include <cmath>
@@ -415,14 +416,23 @@ void Execute(const Message& message)
                 return;
             }
             dummy.UpdateJointAnglesCallback();
+            const auto previousHand = dummy.hand2->angleSequence;
             dummy.hand2->UpdateAngle();
             osDelay(10);
             if (!strcmp(command, "#GETJPOS")) {
                 auto& j = dummy.currentJoints;
                 char value[6][24];
                 for (int i = 0; i < 6; ++i) FormatFixed(value[i], sizeof(value[i]), j.a[i], 2);
-                Respond(output, "GetJPos OK %s %s %s %s %s %s H:%d", value[0], value[1], value[2],
-                        value[3], value[4], value[5], dummy.hand2->GetState());
+                auto* hand = dummy.hand2;
+                for (int i = 0; i < 5 && previousHand == hand->angleSequence; ++i) osDelay(2);
+                const bool valid = previousHand != hand->angleSequence &&
+                    HAL_GetTick() - hand->lastAngleTick <= 250 && !hand->safetyLatched &&
+                    dummy.IsHandCalibrationValid() && dummy.HasHandReference();
+                char feedback[16];
+                JointHand::format(feedback, hand->GetState(), hand->angle, hand->ClosedAngle,
+                                  hand->OpenedAngle, valid);
+                Respond(output, "GetJPos OK %s %s %s %s %s %s %s", value[0], value[1], value[2],
+                        value[3], value[4], value[5], feedback);
             } else {
                 dummy.UpdateJointPose6D();
                 auto& p = dummy.currentPose6D;

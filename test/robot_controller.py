@@ -135,7 +135,7 @@ class RobotSerial:
             joint_parts = []
             for p in parts:
                 if p.startswith("H:"):
-                    hand = int(p[2:])
+                    hand = int(p.split(":")[1])
                 else:
                     joint_parts.append(float(p))
             if len(joint_parts) < 6:

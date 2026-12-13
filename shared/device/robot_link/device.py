@@ -210,7 +210,8 @@ class SerialRobot:
         position = link.request("#GETJPOS", timeout=2, source="poll")
         status = link.request("#STATUS", timeout=2, source="poll")
         line = next((s for s in position["lines"] if s.startswith("GetJPos OK ")), "")
-        values = line.removeprefix("GetJPos OK ").split()[:6]
+        fields = line.removeprefix("GetJPos OK ").split()
+        values = fields[:6]
         if len(values) != 6:
             raise ValueError("设备未返回完整六轴位置")
         joints = [finite(v, -10000, 10000) for v in values]
@@ -227,6 +228,14 @@ class SerialRobot:
         raw = float(hand[2]) if hand else None
         hand_online = bool(hand and hand[1] == "OL")
         percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100)) if raw is not None and hand_online and calibration and abs(opened - closed) > 1 else None
+        # 旧版三态与夹持没有比例，沿用状态换算；显式 NA 不得被旧值覆盖。
+        feedback = next((s for s in fields[6:] if s.startswith("H:")), "")
+        if feedback.count(":") >= 2:
+            match = re.fullmatch(r"H:([01]):(NA|[0-9]{1,3}(?:\.[0-9]{1,2})?)", feedback)
+            if not match:
+                raise ValueError("手爪比例反馈格式错误")
+            amount = None if match[2] == "NA" else finite(match[2], 0, 100)
+            percent = amount if hand_online and calibration else None
         with self.lock:
             self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
             self.current.update(parse_diagnostics(status["lines"]))

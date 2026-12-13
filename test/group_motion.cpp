@@ -1,4 +1,5 @@
 #include "../dummy/dummy-ref-core-fw/Bsp/communication/motion_parser.hpp"
+#include "../dummy/dummy-ref-core-fw/Bsp/communication/joint_hand.hpp"
 #include "../dummy/dummy-ref-core-fw/Robot/instances/group_action.hpp"
 #include "../dummy/dummy-ref-core-fw/Robot/instances/hand_position.hpp"
 #include <cassert>
@@ -7,6 +8,17 @@
 
 int main()
 {
+    char field[16];
+    JointHand::format(field, 1, -99.92f, 0, -200, true);
+    assert(!std::strcmp(field, "H:1:49.96"));
+    JointHand::format(field, 0, 99.92f, 0, 200, true);
+    assert(!std::strcmp(field, "H:0:49.96"));
+    JointHand::format(field, 2, -80, 0, -200, true);
+    assert(!std::strcmp(field, "H:2"));
+    JointHand::format(field, 1, -80, 0, -200, false);
+    assert(!std::strcmp(field, "H:1:NA"));
+    JointHand::format(field, 0, 0, 0, 0, true);
+    assert(!std::strcmp(field, "H:0:NA"));
     // 复现从比例全关到 1% 的两种反馈，不能把 0.59% 当成已经到位。
     HandPosition::Confirmation confirmation;
     for (float actual : {0.58f, 0.59f, 0.59f})

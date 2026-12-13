@@ -93,7 +93,7 @@ def main(base, output):
         teaching.append(dict(record_id=f"P{index+1:02}", timestamp=times[start],
                              **{f"j{i+1}_deg": samples[0][i] for i in range(6)},
                              hand_action="none", hand_percent=None, hand_angle_deg=None,
-                             hand_state=int(by_id[start]["terminal"].split("H:")[1]),
+                             hand_state=int(by_id[start]["terminal"].split("H:")[1].split(":")[0]),
                              speed=5, dwell_ms=0, source="TEACH", transport="串口实验采集",
                              record_result="成功；手爪原始角度未采集", request_ids=list(range(start, start+5)),
                              repeat_read_range_deg=[max(row[i] for row in samples)-min(row[i] for row in samples) for i in range(6)]))

@@ -19,12 +19,13 @@ class FakeLink:
         self.closed = False
         self.hand_online = True
         self.hand_raw = -100
+        self.hand_field = "H:0"
 
     def request(self, command, timeout: float = 8, *, source="operation"):
         self.commands.append(command)
         self.sources.append(source)
         if command == "#GETJPOS":
-            lines = ["GetJPos OK 0 0 90 0 0 0 H:0"]
+            lines = [f"GetJPos OK 0 0 90 0 0 0 {self.hand_field}"]
         elif command == "#STATUS":
             online = "OL" if self.hand_online else "NL"
             lines = ["Status OK STATE:NORMAL HAND_CAL:1 CLOSED:0 OPENED:-200", "FW:1.6.4", "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0", f"HD[7] {online} age=2ms angle={self.hand_raw}", "Status End"]
@@ -68,6 +69,24 @@ def test_invalid_commands_rejected_before_send(robot, command):
     with pytest.raises(ValueError):
         robot.command(command)
     assert robot.link.commands == before
+
+
+@pytest.mark.parametrize("field, expected", [
+    ("H:1:49.96", 49.96), ("H:0:49.96", 49.96), ("H:2", 50),
+    ("H:0:NA", None), ("H:1:NA", None), ("H:1", 50), ("H:1:0.00", 0),
+])
+def test_joint_hand_feedback(robot, field, expected):
+    robot.link.hand_field = field
+    assert robot.refresh()["hand_percent"] == expected
+    robot.link.hand_online = False
+    assert robot.refresh()["hand_percent"] is None
+
+
+@pytest.mark.parametrize("field", ["H:1:101", "H:0:nan", "H:2:50"])
+def test_invalid_joint_hand_feedback(robot, field):
+    robot.link.hand_field = field
+    with pytest.raises(ValueError):
+        robot.refresh()
 
 
 def test_connection_only_queries_and_offline_hand_has_no_percent(robot):
