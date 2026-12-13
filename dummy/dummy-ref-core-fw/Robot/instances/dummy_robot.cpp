@@ -756,11 +756,11 @@ int DummyRobot::HandFeedback() const
 
 const char* DummyRobot::ReadHandFeedback(char (&out)[16], float* opening, float* raw) const
 {
-    // 只接受发出请求后的新角度帧；在线心跳、温度回包与先前角度均不算。
+    // 在申请角度前取序号，避免漏掉快速应答；合并在途请求也必须等到新角度帧。
     std::strcpy(out, "HAND_VALID:0");
     if (raw) *raw = NAN;
-    if (!hand2->RequestAngle()) return "send_failed";
     const auto before = hand2->angleSequence;
+    if (!hand2->RequestAngle()) return "send_failed";
     const auto start = HAL_GetTick();
     while (before == hand2->angleSequence && HAL_GetTick() - start < 40) osDelay(1);
     const auto mask = __get_PRIMASK();

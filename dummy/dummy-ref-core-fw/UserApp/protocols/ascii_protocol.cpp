@@ -390,11 +390,22 @@ void Execute(const Message& message)
                     active, active && pending ? pending - 1 : pending);
 #if defined(STM32F4)
             // LAST_ERR 是历史值。一次读取当前总线状态，回调计数用于跨查询比较。
+            const auto irqMask = __get_PRIMASK();
+            __disable_irq();
             const uint32_t esr = CAN1->ESR;
+            const bool captured = can1Ctx.errorCaptured;
+            const uint32_t callbacks = can1Ctx.ErrorCallbackCnt;
+            const uint32_t tick = can1Ctx.errorTick, errorEsr = can1Ctx.errorEsr, tsr = can1Ctx.errorTsr;
+            const uint32_t tir[] = {can1Ctx.errorMailbox[0], can1Ctx.errorMailbox[1], can1Ctx.errorMailbox[2]};
+            __set_PRIMASK(irqMask);
             Respond(output, "CAN_BUS CALLBACKS:%lu TEC:%lu REC:%lu WARN:%u PASSIVE:%u OFFLINE:%u",
-                    can1Ctx.ErrorCallbackCnt, (esr & CAN_ESR_TEC) >> CAN_ESR_TEC_Pos,
+                    callbacks, (esr & CAN_ESR_TEC) >> CAN_ESR_TEC_Pos,
                     (esr & CAN_ESR_REC) >> CAN_ESR_REC_Pos, unsigned(!!(esr & CAN_ESR_EWGF)),
                     unsigned(!!(esr & CAN_ESR_EPVF)), unsigned(!!(esr & CAN_ESR_BOFF)));
+            Respond(output, "CAN_ANGLE MERGED:%lu EXPIRED:%lu", can1Ctx.angles.merged, can1Ctx.angles.expired);
+            if (captured)
+                Respond(output, "CAN_EVENT MS:%lu ESR:%08lX TSR:%08lX TIR:%08lX,%08lX,%08lX",
+                        tick, errorEsr, tsr, tir[0], tir[1], tir[2]);
 #endif
             char feedback[16];
             float measured;

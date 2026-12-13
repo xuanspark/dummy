@@ -212,6 +212,18 @@ void HAL_CAN_SleepCallback(CAN_HandleTypeDef* hcan)
 void HAL_CAN_WakeUpFromRxMsgCallback(CAN_HandleTypeDef* hcan)
 { if (get_can_ctx(hcan)) get_can_ctx(hcan)->WakeUpFromRxMsgCallbackCnt++; }
 
+// HAL 会在错误回调前清掉 LEC。发送和接收中断也可能先处理错误。
+extern "C" void CaptureCan1Error(void)
+{
+    if (!(CAN1->MSR & CAN_MSR_ERRI)) return;
+    can1Ctx.errorEsr = CAN1->ESR;
+    can1Ctx.errorTsr = CAN1->TSR;
+    for (unsigned i = 0; i < 3; ++i)
+        can1Ctx.errorMailbox[i] = CAN1->sTxMailBox[i].TIR;
+    can1Ctx.errorTick = HAL_GetTick();
+    can1Ctx.errorCaptured = true;
+}
+
 void HAL_CAN_ErrorCallback(CAN_HandleTypeDef* hcan)
 {
     //__asm volatile ("bkpt");
@@ -311,8 +323,18 @@ bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* t
         __disable_irq();
         bool allowed = canCtx->handle->Instance != CAN1 || dummy.CanTransmit(command, txData);
         if (!allowed) canCtx->tx_policy_reject_cnt++;
+        const uint8_t node = txHeader->StdId >> 7;
+        const bool angle = allowed && canCtx->handle->Instance == CAN1 && command == 0x23 &&
+                           txHeader->IDE == CAN_ID_STD && txHeader->RTR == CAN_RTR_DATA;
+        // 在取得邮箱后判断，避免等待信号量期间已有回包到达。
+        if (angle && canCtx->angles.join(node, HAL_GetTick())) {
+            __set_PRIMASK(mask);
+            osSemaphoreRelease(sem_can1_tx);
+            return true;
+        }
         HAL_StatusTypeDef result = allowed ?
             HAL_CAN_AddTxMessage(canCtx->handle, txHeader, txData, &canCtx->last_heartbeat_mailbox) : HAL_ERROR;
+        if (angle && result == HAL_OK) canCtx->angles.submitted(node, HAL_GetTick());
         __set_PRIMASK(mask);
         if (result != HAL_OK) {
             if (allowed) {

@@ -8,6 +8,7 @@
 #define __INTERFACE_CAN_HPP
 
 #include "fibre/protocol.hpp"
+#include "angle_requests.hpp"
 #include <stm32f4xx_hal.h>
 #include <cmsis_os.h>
 
@@ -15,6 +16,12 @@
 // 心跳信号量、回调统计计数等运行期状态。
 struct CAN_context
 {
+    AngleRequests angles;
+    volatile bool errorCaptured = false;
+    volatile uint32_t errorTick = 0;
+    volatile uint32_t errorEsr = 0;
+    volatile uint32_t errorTsr = 0;
+    volatile uint32_t errorMailbox[3] = {};
     // CAN1 发送链路诊断，供 #STATUS 定位发送失败和节点未回应。
     volatile uint32_t tx_attempt_cnt = 0;
     volatile uint32_t tx_semaphore_timeout_cnt = 0;

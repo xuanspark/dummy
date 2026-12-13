@@ -39,6 +39,23 @@ void OnCanMessage(CAN_context* canCtx, CAN_RxHeaderTypeDef* rxHeader, uint8_t* d
             return;
         }
 
+        if (cmd == 0x23) {
+            uint32_t bits;
+            memcpy(&bits, data, sizeof(bits));
+            if (rxHeader->IDE != CAN_ID_STD || rxHeader->RTR != CAN_RTR_DATA ||
+                rxHeader->DLC != 8 || !dummy.motorJ[id] || (bits & 0x7f800000u) == 0x7f800000u) {
+                ++dummy.canDroppedFrames;
+                return;
+            }
+            float position;
+            memcpy(&position, &bits, sizeof(position));
+            auto* motor = dummy.motorJ[id];
+            motor->StatusFlagsCallback(data[7]);
+            motor->UpdateAngleCallback(position, data[4], id == 7 && data[5]);
+            motor->OnlineCallback();
+            canCtx->angles.complete(id);
+            return;
+        }
         if (cmd >= 0x2c && cmd <= 0x2e) {
             if (rxHeader->DLC != 8 || !dummy.motorJ[id]) { ++dummy.canDroppedFrames; return; }
             float configured, applied;
@@ -55,12 +72,6 @@ void OnCanMessage(CAN_context* canCtx, CAN_RxHeaderTypeDef* rxHeader, uint8_t* d
             {
                 case 0x2b:
                     dummy.hand2->ConfigSavedCallback(data[0] != 0);
-                    break;
-                case 0x23:
-                    // 35motor 的手爪拨码节点在 data[5] 填 isStalled，关节节点该字节恒为 0
-                    dummy.hand2->StatusFlagsCallback(data[7]);
-                    dummy.hand2->UpdateAngleCallback(*(float*) (data), data[4], data[5]);
-                    dummy.hand2->OnlineCallback();
                     break;
                 case 0x25:
                     memcpy(&dummy.hand2->temperature, data, sizeof(uint32_t));
@@ -84,11 +95,6 @@ void OnCanMessage(CAN_context* canCtx, CAN_RxHeaderTypeDef* rxHeader, uint8_t* d
         {
             case 0x2b:
                 dummy.motorJ[id]->ConfigSavedCallback(data[0] != 0);
-                break;
-            case 0x23:
-                dummy.motorJ[id]->StatusFlagsCallback(data[7]);
-                dummy.motorJ[id]->UpdateAngleCallback(*(float*) (data), data[4]);
-                dummy.motorJ[id]->OnlineCallback();
                 break;
             case 0x25:
                  memcpy(&dummy.motorJ[id]->temperature, data, sizeof(uint32_t));
