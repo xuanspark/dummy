@@ -200,7 +200,7 @@ public:
         STATE_NORMAL = 0,        // 正常运行
         STATE_EMERGENCY_STOP,    // 急停（全轴同步机械停止，保持使能，保留队列）
         STATE_PAUSED,            // 暂停（当前指令完成后等待，保持使能，保留队列）
-        STATE_TEACHING           // 示教（六轴失能，持续保留编码器反馈）
+        STATE_TEACHING           // 拖动失能，编辑保持使能
     };
 
     volatile RobotState robotState = STATE_NORMAL;
@@ -317,7 +317,10 @@ public:
     const char* TeachModeName() const {
         return !teachMode ? "OFF" : teachMode == TEACH_EDIT ? "EDIT" : "DRAG";
     }
-    static bool IsTeachSwitch(const char* command);
+    bool AllowsTeachCommand(const char* command) const;
+    bool IsEditMode() const { return robotState == STATE_TEACHING && teachMode == TEACH_EDIT; }
+    bool EditInterrupted() const { return teachMode == TEACH_EDIT && editEpoch != stopEpoch; }
+    bool HasHandReference() const { return handReferenced && !hand2->positionUnreferenced; }
     bool SetHandEnable(bool enabled);
     bool EnsureHomed();
     bool WaitReady();
@@ -464,6 +467,7 @@ private:
     volatile bool enableTransitionActive = false;
     enum TeachMode { TEACH_OFF, TEACH_DRAG, TEACH_EDIT };
     volatile TeachMode teachMode = TEACH_OFF;
+    volatile uint32_t editEpoch = 0;
     volatile bool restoreEnablePending = false;
     volatile bool armMotionActive = false;
     volatile bool emergencyHoldActive = false;

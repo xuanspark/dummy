@@ -282,7 +282,8 @@ void ReadTeachPoint(StreamSink& output)
     for (int i = 0; i < 6; ++i) {
         auto* motor = dummy.motorJ[i + 1];
         const float joint = motor->angle + dummy.initPose.a[i];
-        if (HAL_GetTick() - motor->lastAngleTick > 250 || !std::isfinite(joint)) {
+        if (HAL_GetTick() - motor->lastAngleTick > 250 || !std::isfinite(joint) ||
+            joint < motor->angleLimitMin || joint > motor->angleLimitMax) {
             Respond(output, "TeachPoint Error: invalid_joint");
             return;
         }
@@ -290,7 +291,8 @@ void ReadTeachPoint(StreamSink& output)
     }
     const float stroke = hand->OpenedAngle - hand->ClosedAngle;
     const bool valid = hand->angleSequence != handSequence && HAL_GetTick() - hand->lastAngleTick <= 250 &&
-        dummy.IsHandCalibrationValid() && std::isfinite(hand->angle) && std::isfinite(stroke) && fabsf(stroke) > 1;
+        dummy.IsHandCalibrationValid() && dummy.HasHandReference() &&
+        std::isfinite(hand->angle) && std::isfinite(stroke) && fabsf(stroke) > 1;
     if (valid) {
         const float percent = (hand->angle - hand->ClosedAngle) * 100 / stroke;
         FormatFixed(values[6], sizeof(values[6]), fmaxf(0, fminf(100, percent)), 2);
@@ -655,9 +657,8 @@ void Receive(const char* input, size_t length, StreamSink& baseOutput)
         Respond(output, "Resume OK FROM:%s STATE:%s", previous, dummy.StateName()); return;
     }
     const char* tag = Tag(command);
-    const bool teachExit = DummyRobot::IsTeachSwitch(command);
     if (!Query(command) && dummy.robotState != DummyRobot::STATE_NORMAL &&
-        !(teachExit && dummy.robotState == DummyRobot::STATE_TEACHING)) {
+        !dummy.AllowsTeachCommand(command)) {
         Respond(output, "%s Error: state=%s", tag, dummy.StateName()); return;
     }
     message.channel = output.channelType;

@@ -1,5 +1,6 @@
 #include "communication.hpp"
 #include "dummy_robot.h"
+#include "teach_commands.hpp"
 #include "eeprom_interface.h"
 #include "fixed_format.hpp"
 #include "motion_parser.hpp"
@@ -149,6 +150,7 @@ bool DummyRobot::CanTransmit(uint8_t command, const uint8_t* data) const
         std::memcpy(&value, data, sizeof(value));
         return command == 0x04 && value == 0;
     }
+    if (EditInterrupted() && taskActive) return false;
     if (command == 0x01) {
         uint32_t enabled;
         std::memcpy(&enabled, data, sizeof(enabled));
@@ -232,6 +234,8 @@ void DummyRobot::CommandHandler::Resume()
 
 bool DummyRobot::WaitReady()
 {
+    if (teachMode == TEACH_EDIT)
+        return IsEditMode() && taskActive && !EditInterrupted() && IsEnabled() && isHomed;
     while (robotState == STATE_EMERGENCY_STOP || robotState == STATE_TEACHING ||
            (robotState == STATE_PAUSED && !taskActive)) osDelay(5);
     return IsEnabled();
@@ -285,17 +289,19 @@ bool DummyRobot::Disable()
 
 static const DOF6Kinematic::Joint6D_t teachHome(0, 0, 90, 0, 0, 0);
 
-bool DummyRobot::IsTeachSwitch(const char* command)
+bool DummyRobot::AllowsTeachCommand(const char* command) const
 {
-    return !strcmp(command, "!TEACH_OFF") || !strcmp(command, "!TEACH_EDIT") ||
-        !strcmp(command, "!TEACH_DRAG");
+    return robotState == STATE_TEACHING &&
+        TeachCommands::allowed(command, teachMode == TEACH_EDIT, isEnabled, isHomed,
+                               commandMode == COMMAND_MOTOR_TUNING);
 }
 
 bool DummyRobot::EnterTeach(bool edit)
 {
     const auto initial = robotState;
     const auto epoch = stopEpoch;
-    if (armMotionActive || scheduledActions != 1 || pauseRequested) return false;
+    if (armMotionActive || scheduledActions != 1 || pauseRequested || commandMode == COMMAND_MOTOR_TUNING ||
+        epoch != editEpoch) return false;
     if (initial == STATE_TEACHING) {
         if (teachMode == TEACH_DRAG) return edit ? ExitTeach(true) : !isEnabled;
         if (teachMode != TEACH_EDIT || !isEnabled) return false;
@@ -348,11 +354,17 @@ bool DummyRobot::EnterTeach(bool edit)
     __disable_irq();
     // 失能后必须登记拖动状态，不能因并发暂停留下普通模式下的失能机械臂。
     if (robotState != initial || stopEpoch != epoch || (edit && pauseRequested)) {
+        // 广播已完成而急停恰好介入时，恢复仍须走拖动姿态同步，不能沿用旧编辑状态。
+        if (!edit && !isEnabled && robotState == STATE_EMERGENCY_STOP) teachMode = TEACH_DRAG;
         __set_PRIMASK(mask);
         return false;
     }
     pauseRequested = false;
     teachMode = edit ? TEACH_EDIT : TEACH_DRAG;
+    if (edit) {
+        isHomed = true; // 进入前已核验六轴 HOME，禁止执行首点时再次自动回零。
+        editEpoch = epoch;
+    }
     robotState = STATE_TEACHING;
     __set_PRIMASK(mask);
     SetRGBAutoSubState(RGB::AUTO_TEACHING);
@@ -362,7 +374,7 @@ bool DummyRobot::EnterTeach(bool edit)
 bool DummyRobot::ExitTeach(bool edit)
 {
     const auto epoch = stopEpoch;
-    if (robotState != STATE_TEACHING || !teachMode || scheduledActions != 1 ||
+    if (epoch != editEpoch || robotState != STATE_TEACHING || !teachMode || scheduledActions != 1 ||
         armMotionActive || pauseRequested || isEnabled != (teachMode == TEACH_EDIT))
         return false;
 
@@ -374,6 +386,7 @@ bool DummyRobot::ExitTeach(bool edit)
         return false;
     }
     teachMode = edit ? TEACH_EDIT : TEACH_OFF;
+    if (edit) editEpoch = epoch;
     robotState = edit ? STATE_TEACHING : STATE_NORMAL;
     __set_PRIMASK(mask);
     SetRGBAutoSubState(edit ? RGB::AUTO_TEACHING : RGB::AUTO_STANDBY);
@@ -511,7 +524,11 @@ bool DummyRobot::Resting()
     if (complete) isHomed = false;
     return complete;
 }
-bool DummyRobot::EnsureHomed() { return IsEnabled() && (isHomed || Homing()); }
+bool DummyRobot::EnsureHomed()
+{
+    if (teachMode) return IsEditMode() && isHomed && IsEnabled() && !EditInterrupted();
+    return IsEnabled() && (isHomed || Homing());
+}
 
 bool DummyRobot::MoveJ(float j1, float j2, float j3, float j4, float j5, float j6)
 {
@@ -565,7 +582,7 @@ bool DummyRobot::MoveL(float x, float y, float z, float a, float b, float c)
 }
 bool DummyRobot::MoveJoints(DOF6Kinematic::Joint6D_t pose)
 {
-    if (!IsEnabled() || !armMotionActive || robotState == STATE_EMERGENCY_STOP) return false;
+    if (!IsEnabled() || !armMotionActive || robotState == STATE_EMERGENCY_STOP || EditInterrupted()) return false;
     const uint8_t node = motionSendNode;
     if (robotState == STATE_EMERGENCY_STOP) return false;
     const bool sent = motorJ[node]->SetAngleWithVelocityLimit(
@@ -632,7 +649,9 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
                 }
             }
         }
+        if (EditInterrupted()) break;
         if (robotState == STATE_EMERGENCY_STOP || seenStop != stopEpoch) {
+            if (teachMode == TEACH_EDIT) break;
             while (robotState != STATE_NORMAL) osDelay(5);
             seenStop = stopEpoch;
             // 急停期间不计入动作超时；恢复后从零开始统计本次实际执行时间。
@@ -742,7 +761,9 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
     bool send = true;
     uint32_t settlingTime = 0;
     for (;;) {
+        if (EditInterrupted()) return false;
         if (robotState == STATE_EMERGENCY_STOP || seenStop != stopEpoch) {
+            if (teachMode == TEACH_EDIT) return false;
             while (robotState != STATE_NORMAL) osDelay(5);
             seenStop = stopEpoch;
             // 急停期间不计入动作超时；恢复后从零开始统计本次实际执行时间。
@@ -794,13 +815,12 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
 uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, uint32_t request)
 {
     if (!command) return 0xfb;
-    const bool teachExit = IsTeachSwitch(command);
-    if (teachExit && context->robotState == STATE_NORMAL &&
-        (!strcmp(command, "!TEACH_OFF") || !context->IsEnabled())) return 0xfe;
+    const bool switching = TeachCommands::isSwitch(command);
+    if (context->robotState == STATE_NORMAL && !strcmp(command, "!TEACH_OFF")) return 0xfe;
     if ((context->robotState != STATE_NORMAL &&
-         !(teachExit && context->robotState == STATE_TEACHING)) || context->pauseRequested) return 0xfe;
+         !context->AllowsTeachCommand(command)) || context->pauseRequested) return 0xfe;
     const bool handZero = strcmp(command, "!HD_ZERO") == 0;
-    if (strcmp(command, "!START") != 0 && !teachExit && !handZero && !context->IsEnabled()) return 0xfd;
+    if (strcmp(command, "!START") != 0 && !context->IsTeaching() && !handZero && !context->IsEnabled()) return 0xfd;
     const size_t length = strnlen(command, sizeof(CommandMessage::text));
     if (length == 0 || length >= sizeof(CommandMessage::text)) return 0xfb;
     CommandMessage message{};
@@ -814,14 +834,14 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     if (command[0] == '&' && !hasJointTarget) return 0xfb;
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
-    const bool switching = teachExit || !strcmp(command, "!TEACH_ON");
-    if (teachPending || (switching && context->scheduledActions)) {
+    const bool exclusive = switching || context->IsTeaching();
+    if (teachPending || (exclusive && (context->scheduledActions || context->taskActive || context->armMotionActive))) {
         __set_PRIMASK(mask);
         return 0xfc;
     }
     if (context->maintenanceActive ||
         (context->robotState != STATE_NORMAL &&
-         !(teachExit && context->robotState == STATE_TEACHING)) || context->pauseRequested) {
+         !context->AllowsTeachCommand(command)) || context->pauseRequested) {
         bool busy = context->maintenanceActive;
         __set_PRIMASK(mask);
         return busy ? 0xfc : 0xfe;
@@ -835,7 +855,7 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     ++context->scheduledActions;
     auto status = osMessageQueuePut(commandFifo, &message, 0, 0);
     if (status != osOK) --context->scheduledActions;
-    else if (switching) {
+    else if (exclusive) {
         teachPending = true;
         teachEpoch = context->stopEpoch;
     }
@@ -877,9 +897,9 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     for (;;) {
         uint32_t mask = __get_PRIMASK();
         __disable_irq();
-        const bool teachExit = IsTeachSwitch(command);
         // 急停使此前的扶稳确认失效，恢复后不能延迟执行失能。
-        if (teachPending && teachEpoch != context->stopEpoch) {
+        if (teachPending && (teachEpoch != context->stopEpoch ||
+            (context->IsTeaching() && !context->AllowsTeachCommand(command)))) {
             teachPending = false;
             --context->scheduledActions;
             __set_PRIMASK(mask);
@@ -887,15 +907,19 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
             Respond(output, "Teach Error: interrupted");
             return GetSpace();
         }
-        bool ready = context->robotState == STATE_NORMAL ||
-            (teachExit && context->robotState == STATE_TEACHING);
+        bool ready = context->robotState == STATE_NORMAL || context->AllowsTeachCommand(command);
+        if (ready && teachPending) context->editEpoch = teachEpoch;
         if (ready) context->taskActive = true;
         __set_PRIMASK(mask);
         if (ready) break;
         osDelay(5);
     }
     context->NotifyWorkStart();
-    context->motionFault = {};
+    uint32_t faultMask = __get_PRIMASK();
+    __disable_irq();
+    if (context->robotState != STATE_EMERGENCY_STOP && (!teachPending || context->stopEpoch == teachEpoch))
+        context->motionFault = {};
+    __set_PRIMASK(faultMask);
     TransactionSink executionOutput(Output(activeChannel), activeRequest);
     Respond(executionOutput, "Task Executing");
     bool ok = false;
@@ -933,6 +957,11 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     }
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
+    if (teachPending && context->stopEpoch != teachEpoch) {
+        ok = false;
+        context->hasPendingResumeTarget = false;
+        if (!strcmp(context->motionFault.reason, "none")) context->motionFault.reason = "teach_interrupted";
+    }
     context->taskActive = false;
     teachPending = false;
     --context->scheduledActions;
@@ -952,6 +981,8 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
         FormatFixed(opened, sizeof(opened), context->hand2->OpenedAngle, 2);
         Respond(output, "HD_ZERO OK MIN:%s MAX:%s STATE:%s", closed, opened, context->StateName());
     }
+    else if (ok && TeachCommands::isSwitch(command))
+        Respond(output, "%s OK STATE:%s TEACH_MODE:%s", tag, context->StateName(), context->TeachModeName());
     else if (ok) Respond(output, "%s OK STATE:%s", tag, context->StateName());
     else {
         const auto& fault = context->motionFault;
@@ -1016,7 +1047,7 @@ void DummyRobot::MonitorSafetyLatch()
 {
     // 子板锁存后电机停机但仍应答查询，REF 不处理就会出现“整机使能、某个电机已失能”。
     if (!isEnabled || enableTransitionActive ||
-        (robotState != STATE_NORMAL && robotState != STATE_PAUSED)) return;
+        (robotState != STATE_NORMAL && robotState != STATE_PAUSED && !IsEditMode())) return;
     const uint32_t now = HAL_GetTick();
     // 用户已执行 !RESUME：整机本来就是使能状态，直接清除锁存，不需要再 !START。
     const bool clearing = static_cast<int32_t>(latchClearUntil - now) > 0;
@@ -1027,7 +1058,7 @@ void DummyRobot::MonitorSafetyLatch()
         // 只信任使能指令发出 50 ms 后收到的状态，避免使能前的旧锁存状态误报。
         const bool afterEnable = static_cast<int32_t>(motor->lastAngleTick - motor->enableTick) > 50;
         if (!fresh || !afterEnable || !motor->safetyLatched) continue;
-        if (clearing) {
+        if (clearing && !IsEditMode()) {
             // 锁存只能由失能指令清除：对该节点先失能再使能，恢复原有使能状态。
             if (n == 7) handDisableAuthorized = true; else disableAuthorized = true;
             motor->CtrlStepMotor::SetEnable(false);
@@ -1043,9 +1074,8 @@ void DummyRobot::MonitorSafetyLatch()
 }
 void DummyRobot::MonitorIdleHolding()
 {
-    // 只在使能、正常状态且没有任何任务、维护或使能切换进行时监视；
-    // 运动过程由 RunPose 自行判定，示教、急停、暂停和调参模式下关节本来就可能不在保持。
-    const bool idle = isEnabled && robotState == STATE_NORMAL && !taskActive && !armMotionActive &&
+    // 编辑与普通模式均要求空闲时保持，拖动失能时不检测。
+    const bool idle = isEnabled && (robotState == STATE_NORMAL || IsEditMode()) && !taskActive && !armMotionActive &&
         !maintenanceActive && !enableTransitionActive && !pauseRequested &&
         commandMode != COMMAND_MOTOR_TUNING;
     const uint32_t now = HAL_GetTick();
