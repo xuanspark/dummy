@@ -45,6 +45,7 @@ node_modules/
 host-pc/backend/exe.log
 host-pc/frontend/dev.log
 host-pc/frontend/dev.err
+host-pc/backend/*.log
 
 # ===== 文档和测试文件夹 =====
 MD/
@@ -139,6 +140,7 @@ host-pc/data/ui-*.db
 /test/*
 !/test/cs/
 !/test/split-layout/
+/test/split-layout/models/
 
 # 恢复资料移至 recovered 根目录后，继续保留原始字节码与反汇编为本地资料。
 /recovered/bytecode/
@@ -159,3 +161,6 @@ host-pc/data/ui-*.db
 /测试结果/ROS实机链路复测-20261206-1430/sources.tar
 /测试结果/ROS实机链路复测-20261206-1430/虚拟机原始证据-1442.tar.gz
 /测试结果/ROS实机链路复测-20261206-1430/虚拟机最终原件.tar.gz
+
+# 本轮 REF 实机串口记录仅保留本地，避免把原始日志和事务文件提交到远端。
+/测试结果/REF1111*/
