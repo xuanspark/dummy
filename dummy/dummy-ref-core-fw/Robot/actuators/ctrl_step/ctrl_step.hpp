@@ -57,7 +57,7 @@ public:
     bool SetEnable(bool _enable);
     void SetEnableTemp(bool _enable);
     void DoCalibration();
-    void SetCurrentSetPoint(float _val);
+    bool SetCurrentSetPoint(float _val);
     void SetVelocitySetPoint(float _val);
     void SetPositionSetPoint(float _val);
     bool SetPositionWithVelocityLimit(float _pos, float _vel);

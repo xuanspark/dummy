@@ -31,7 +31,7 @@ bool CtrlStepMotor::SetEnable(bool enabled)
 }
 void CtrlStepMotor::SetEnableTemp(bool enabled) { uint32_t v = enabled; Send(0x7d, &v); }
 void CtrlStepMotor::DoCalibration() { Send(0x02); }
-void CtrlStepMotor::SetCurrentSetPoint(float v) { state = RUNNING; Send(0x03, &v); }
+bool CtrlStepMotor::SetCurrentSetPoint(float v) { state = RUNNING; return Send(0x03, &v); }
 void CtrlStepMotor::SetVelocitySetPoint(float v) { state = RUNNING; Send(0x04, &v); }
 void CtrlStepMotor::SetPositionSetPoint(float v) { Send(0x05, &v, 1); }
 bool CtrlStepMotor::SetPositionWithVelocityLimit(float position, float velocity)

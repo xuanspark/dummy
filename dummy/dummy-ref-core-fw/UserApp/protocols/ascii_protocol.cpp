@@ -102,7 +102,8 @@ bool ValidAction(const char* command)
     if (strchr("&@>", command[0])) {
         float values[6] = {};
         float speed = dummy.GetJointSpeed();
-        if (!MotionParser::Parse(command, values, speed)) return false;
+        int action, amount;
+        if (!MotionParser::Parse(command, values, speed, &action, &amount)) return false;
         if (command[0] != '@') {
             for (int n = 1; n <= 6; ++n)
                 if (values[n - 1] < dummy.motorJ[n]->angleLimitMin || values[n - 1] > dummy.motorJ[n]->angleLimitMax) return false;
@@ -293,8 +294,9 @@ void ReadTeachPoint(StreamSink& output)
     const bool valid = hand->angleSequence != handSequence && HAL_GetTick() - hand->lastAngleTick <= 250 &&
         dummy.IsHandCalibrationValid() && dummy.HasHandReference() &&
         std::isfinite(hand->angle) && std::isfinite(stroke) && fabsf(stroke) > 1;
+    float percent = 0;
     if (valid) {
-        const float percent = (hand->angle - hand->ClosedAngle) * 100 / stroke;
+        percent = (hand->angle - hand->ClosedAngle) * 100 / stroke;
         FormatFixed(values[6], sizeof(values[6]), fmaxf(0, fminf(100, percent)), 2);
     }
     if (dummy.robotState != DummyRobot::STATE_TEACHING || dummy.stopEpoch != epoch ||
@@ -302,9 +304,15 @@ void ReadTeachPoint(StreamSink& output)
         Respond(output, "TeachPoint Error: state_changed");
         return;
     }
-    Respond(output, "TeachPoint OK %s %s %s %s %s %s HAND:%s HAND_VALID:%u SEQ:%lu MS:%lu TEACH_MODE:%s",
+    char speed[16];
+    FormatFixed(speed, sizeof(speed), dummy.GetJointSpeed(), 4);
+    char action[8] = "-1";
+    const int actual = valid ? dummy.HandFeedback() : -1;
+    if (valid) dummy.RecordedAction(action, sizeof(action), percent, actual);
+    Respond(output, "TeachPoint OK %s %s %s %s %s %s HAND:%s HAND_VALID:%u SEQ:%lu MS:%lu TEACH_MODE:%s ACTION:%s H:%d SPEED:%s",
             values[0], values[1], values[2], values[3], values[4], values[5],
-            valid ? values[6] : "NA", valid, ++sequence, HAL_GetTick(), mode);
+            valid ? values[6] : "NA", valid, ++sequence, HAL_GetTick(), mode,
+            action, actual, speed);
 }
 
 void Execute(const Message& message)
@@ -373,7 +381,7 @@ void Execute(const Message& message)
                     can1Ctx.tx_abort_cnt, can1Ctx.tx_error_cnt, can1Ctx.tx_last_error_code,
                     can1Ctx.tx_last_node_id, can1Ctx.tx_last_command);
 #endif
-            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu",
+            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1",
                     CONFIG_FW_VERSION_TEXT, __DATE__, __TIME__, dummy.TeachModeName(),
                     static_cast<unsigned>(dummy.GetRGBEnabled()), dummy.GetRGBMode());
             const auto fault = dummy.motionFault;

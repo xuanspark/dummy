@@ -1,10 +1,12 @@
 #include "communication.hpp"
 #include "dummy_robot.h"
 #include "teach_commands.hpp"
+#include "group_action.hpp"
 #include "eeprom_interface.h"
 #include "fixed_format.hpp"
 #include "motion_parser.hpp"
 #include <cmath>
+#include <cstdio>
 #include <cstring>
 
 extern RGB rgb;
@@ -80,6 +82,7 @@ const char* DummyRobot::StateName() const
 // 中断只锁存状态并唤醒最高优先级任务，不在中断内等待 CAN 或打印。
 void DummyRobot::CaptureEmergencyHoldPose()
 {
+    lastGroupAction = -1;
     for (int n = 1; n <= 6; ++n) {
         emergencyHoldPose.a[n - 1] = motorJ[n]->angle;
     }
@@ -234,6 +237,7 @@ void DummyRobot::CommandHandler::Resume()
 
 bool DummyRobot::WaitReady()
 {
+    if (groupActive && (EditInterrupted() || robotState == STATE_EMERGENCY_STOP)) return false;
     if (teachMode == TEACH_EDIT)
         return IsEditMode() && taskActive && !EditInterrupted() && IsEnabled() && isHomed;
     while (robotState == STATE_EMERGENCY_STOP || robotState == STATE_TEACHING ||
@@ -264,7 +268,10 @@ bool DummyRobot::SetEnable(bool enabled)
         if (enabled) MarkNodesEnabled(1, 7);
         isEnabled = enabled;
         hand2->enabledFlag = enabled;
-        if (!enabled) isHomed = false;
+        if (!enabled) {
+            isHomed = false;
+            lastGroupAction = -1;
+        }
     }
     enableTransitionActive = false;
     __set_PRIMASK(mask);
@@ -442,6 +449,7 @@ bool DummyRobot::SyncDragPose(uint32_t epoch)
 }
 bool DummyRobot::SetHandEnable(bool enabled)
 {
+    lastGroupAction = -1;
     if (robotState != STATE_NORMAL || !IsEnabled() || armMotionActive) return false;
     if (enabled) {
         if (hand2->isEnabled() && !hand2->safetyLatched) return true;
@@ -651,7 +659,7 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
         }
         if (EditInterrupted()) break;
         if (robotState == STATE_EMERGENCY_STOP || seenStop != stopEpoch) {
-            if (teachMode == TEACH_EDIT) break;
+            if (teachMode == TEACH_EDIT || groupActive) break;
             while (robotState != STATE_NORMAL) osDelay(5);
             seenStop = stopEpoch;
             // 急停期间不计入动作超时；恢复后从零开始统计本次实际执行时间。
@@ -734,8 +742,72 @@ bool DummyRobot::RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed)
     return false;
 }
 
+int DummyRobot::HandFeedback() const
+{
+    if (!handCalibrationValid || !HasHandReference() || hand2->safetyLatched ||
+        HAL_GetTick() - hand2->lastAngleTick > 250) return -1;
+    return GroupAction::feedback(hand2->angle, hand2->ClosedAngle, hand2->OpenedAngle,
+                                 hand2->isEnabled() && hand2->isStalled,
+                                 hand2->GetState() == StepHand::HS_GRIPPED);
+}
+
+void DummyRobot::RecordedAction(char* text, size_t capacity, float percent, int actual) const
+{
+    const int previous = lastGroupAction;
+    const int amount = lastGroupAmount;
+    if (previous >= 0 && amount >= 0 && fabsf(percent - GroupAction::opening(previous, amount)) <= 1)
+        snprintf(text, capacity, "%d:%d", previous, amount);
+    else if (actual >= 0)
+        snprintf(text, capacity, "%d", GroupAction::matches(previous, actual) ? previous : actual);
+    else if (std::isfinite(percent) && percent >= 0 && percent <= 100)
+        snprintf(text, capacity, "1:%d", static_cast<int>(percent + 0.5f));
+}
+
+bool DummyRobot::GroupReady(int action, int amount)
+{
+    const auto previous = hand2->angleSequence;
+    hand2->UpdateAngle();
+    for (int i = 0; i < 10 && previous == hand2->angleSequence; ++i) osDelay(2);
+    if (!isHomed || !isEnabled || EditInterrupted() || !hand2->isEnabled() ||
+        previous == hand2->angleSequence ||
+        !(fabsf(hand2->OpenedAngle - hand2->ClosedAngle) > 10) ||
+        hand2->safetyLatched || !handCalibrationValid ||
+        !std::isfinite(hand2->angle) || HAL_GetTick() - hand2->lastAngleTick > 250 ||
+        ((action != 1 || amount >= 0) && !HasHandReference())) {
+        motionFault.reason = "group_not_ready";
+        motionFault.node = 7;
+        return false;
+    }
+    return true;
+}
+
+bool DummyRobot::RunGroupHand(int action, int amount)
+{
+    if (!GroupReady(action, amount)) return false;
+    const int opening = GroupAction::opening(action, amount);
+    const auto arrived = [&]() {
+        if (amount < 0) return GroupAction::matches(action, HandFeedback());
+        const float target = hand2->ClosedAngle + (hand2->OpenedAngle - hand2->ClosedAngle) * opening / 100;
+        return HasHandReference() && fabsf(hand2->angle - target) <= 1;
+    };
+    if (lastGroupAction == action && lastGroupAmount == amount && arrived()) return true;
+    char position[16];
+    if (amount >= 0) snprintf(position, sizeof(position), "!HD_POS %d", opening);
+    const char* cmd = amount >= 0 ? position : (action == 1 ? "!HD_O" : "!HD_C");
+    if (!RunHand(cmd, false) || EditInterrupted()) return false;
+    if (!arrived()) {
+        motionFault.reason = "hand_state_mismatch";
+        motionFault.node = 7;
+        return false;
+    }
+    lastGroupAmount = amount;
+    lastGroupAction = action;
+    return true;
+}
+
 bool DummyRobot::RunHand(const char* command, bool ensureHomed)
 {
+    lastGroupAction = -1;
     if ((ensureHomed && !EnsureHomed()) || !MotionReady() || !hand2->isEnabled()) return false;
     float percent = 0;
     const bool opening = strcmp(command, "!HD_O") == 0;
@@ -763,7 +835,7 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
     for (;;) {
         if (EditInterrupted()) return false;
         if (robotState == STATE_EMERGENCY_STOP || seenStop != stopEpoch) {
-            if (teachMode == TEACH_EDIT) return false;
+            if (teachMode == TEACH_EDIT || groupActive) return false;
             while (robotState != STATE_NORMAL) osDelay(5);
             seenStop = stopEpoch;
             // 急停期间不计入动作超时；恢复后从零开始统计本次实际执行时间。
@@ -773,8 +845,13 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
         }
         if (send) {
             settlingTime = 0;
-            if (positionMode) hand2->SetPercentToAngle(percent);
-            else hand2->SetAngleWithCurrentLimit(opening ? -1 : 1);
+            const bool sent = positionMode ? hand2->SetPercentToAngle(percent) :
+                hand2->SetAngleWithCurrentLimit(opening ? -1 : 1);
+            if (!sent) {
+                TryMotionFault("hand_command_send_failed", 7, 0, seenStop);
+                return false;
+            }
+            sequence = hand2->angleSequence;
             send = false;
         }
         hand2->UpdateAngle();
@@ -789,12 +866,13 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
             hand2->isStalled;
         // 电流模式的 FINISH 只表示电流爬升完成，不能当成机械动作已经结束。
         if (fresh && arrived && settlingTime >= 350 && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP) {
-            if (positionMode) {
-                // 中间开度：位置模式保持当前位置。
-                hand2->SetAngleWithVelocityLimit(hand2->angle, 1);
-            } else {
-                // 张合到硬限位或夹住物体：改为小电流保持，不再用位置模式以额定电流顶限位。
+            const bool held = positionMode ? hand2->SetAngleWithVelocityLimit(hand2->angle, 1) :
                 hand2->HoldWithCurrent(!opening);
+            if (!held) {
+                TryMotionFault("hand_hold_send_failed", 7, 0, seenStop);
+                return false;
+            }
+            if (!positionMode) {
                 // 张开限位是固定的机械参考，借此修正子板重启后的整圈角度偏差。
                 if (opening) {
                     if (handCalibrationValid) ReReferenceHandAtOpenLimit();
@@ -830,11 +908,12 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     // 浮点解析放在临界区外，避免阻塞 USB、CAN 与急停中断。
     float values[6] = {};
     float speed = context->GetJointSpeed();
-    const bool hasJointTarget = command[0] == '&' && MotionParser::Parse(command, values, speed);
+    int action = -1, amount = -1;
+    const bool hasJointTarget = command[0] == '&' && MotionParser::Parse(command, values, speed, &action, &amount);
     if (command[0] == '&' && !hasJointTarget) return 0xfb;
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
-    const bool exclusive = switching || context->IsTeaching();
+    const bool exclusive = switching || context->IsTeaching() || action >= 0;
     if (teachPending || (exclusive && (context->scheduledActions || context->taskActive || context->armMotionActive))) {
         __set_PRIMASK(mask);
         return 0xfc;
@@ -894,6 +973,9 @@ void DummyRobot::CommandHandler::ClearFifo()
 uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
 {
     if (!command || !command[0]) return GetSpace();
+    float values[6] = {}, speed = context->GetJointSpeed();
+    int action = -1, amount = -1;
+    const bool valid = MotionParser::Parse(command, values, speed, &action, &amount);
     for (;;) {
         uint32_t mask = __get_PRIMASK();
         __disable_irq();
@@ -909,7 +991,10 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
         }
         bool ready = context->robotState == STATE_NORMAL || context->AllowsTeachCommand(command);
         if (ready && teachPending) context->editEpoch = teachEpoch;
-        if (ready) context->taskActive = true;
+        if (ready) {
+            context->groupActive = valid && action >= 0;
+            context->taskActive = true;
+        }
         __set_PRIMASK(mask);
         if (ready) break;
         osDelay(5);
@@ -943,15 +1028,15 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
         tag = strncmp(command, "!HD_POS", 7) == 0 ? "HD_POS" : (strcmp(command, "!HD_O") == 0 ? "HD_O" : "HD_C");
         ok = context->RunHand(command);
     } else {
-        float values[6] = {}, speed = context->GetJointSpeed();
-        const bool valid = MotionParser::Parse(command, values, speed);
-        if (valid && context->EnsureHomed() && context->WaitReady()) {
+        if (valid && (action < 0 || context->GroupReady(action, amount)) &&
+            context->EnsureHomed() && context->WaitReady()) {
             context->SetJointSpeed(speed);
             bool targetOk = command[0] == '@' ? context->MoveL(values[0], values[1], values[2], values[3], values[4], values[5]) :
                 context->MoveJ(values[0], values[1], values[2], values[3], values[4], values[5]);
             if (targetOk) {
                 auto target = context->targetJoints;
                 ok = context->RunPose(target, speed);
+                if (ok && action >= 0) ok = context->RunGroupHand(action, amount);
             }
         }
     }
@@ -963,6 +1048,7 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
         if (!strcmp(context->motionFault.reason, "none")) context->motionFault.reason = "teach_interrupted";
     }
     context->taskActive = false;
+    context->groupActive = false;
     teachPending = false;
     --context->scheduledActions;
     const bool pauseAfterAction = context->pauseRequested && context->robotState == STATE_NORMAL;
@@ -983,6 +1069,10 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     }
     else if (ok && TeachCommands::isSwitch(command))
         Respond(output, "%s OK STATE:%s TEACH_MODE:%s", tag, context->StateName(), context->TeachModeName());
+    else if (ok && amount >= 0)
+        Respond(output, "Move OK STATE:%s ACTION:%d:%d H:%d", context->StateName(), action, amount, context->HandFeedback());
+    else if (ok && action >= 0)
+        Respond(output, "Move OK STATE:%s ACTION:%d H:%d", context->StateName(), action, context->HandFeedback());
     else if (ok) Respond(output, "%s OK STATE:%s", tag, context->StateName());
     else {
         const auto& fault = context->motionFault;

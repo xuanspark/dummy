@@ -13,9 +13,9 @@ from serial.tools import list_ports
 from .transport import SerialLink
 from .teaching import check_start, parse_point, require_home, target_mode
 from .interfaces import DeviceTransport
+from .groups import JOINT_LIMITS, check_group_ready, group_command, group_result
 
 
-JOINT_LIMITS = ((-170, 170), (-75, 90), (35, 180), (-180, 180), (-100, 100), (-180, 180))
 LONG_COMMANDS = {"!START", "!HOME", "!RESET", "!CLOSE", "!HD_O", "!HD_C", "!HD_POS", "!TEACH_OFF", "!CALIBRATION"}
 NO_ARGS = {"!START", "!HOME", "!RESET", "!CLOSE", "!STOP", "!PAUSE", "!RESUME", "!TEACH_ON", "!TEACH_OFF", "!HD_O", "!HD_C", "!HD_EN", "!HD_DIS", "!RGB_ON", "!RGB_OFF", "!HD_ZERO", "!CALIBRATION"}
 NO_ARGS.update({"!TEACH_DRAG", "!TEACH_EDIT"})
@@ -59,6 +59,8 @@ def validate_command(command):
     if not isinstance(command, str) or not command.strip() or any(c in command for c in "\r\n\x00"):
         raise ValueError("每次只能发送一条非空命令")
     command = command.strip()
+    if command.startswith("&"):
+        return group_command(command)
     tokens = command.split()
     name, arguments = tokens[0], tokens[1:]
     if name in NO_ARGS:
@@ -230,6 +232,7 @@ class SerialRobot:
             self.current.update(parse_diagnostics(status["lines"]))
             self.current["teach_mode"] = tag("TEACH_MODE", "DRAG" if self.current["teaching"] else "OFF")
             self.current["teach_point_supported"] = bool(tag("TEACH_MODE"))
+            self.current["group8"] = tag("GROUP8") == "1"
             self.current.pop("last_error", None)
             self.last_update = time.monotonic()
             # 与完整快照原子发布；同一系统时钟刻度内的独立回读也有不同序号。
@@ -246,6 +249,9 @@ class SerialRobot:
             except Exception as exc:
                 with self.lock:
                     self.current["last_error"] = str(exc)
+
+    def execute_group(self, row):
+        return self.command(group_command(row))
 
     def command(self, command):
         command = validate_command(command)
@@ -294,11 +300,14 @@ class SerialRobot:
             raise ValueError("上次运动结果待核对，请先核对设备状态并重新连接")
         if name == "!HD_POS" and not self.reference:
             raise ValueError("请先执行手爪张开，建立本次连接的开度参考")
+        group = command.startswith("&")
+        if group:
+            check_group_ready(self.refresh())
         operation = self._begin_operation(command) if name not in QUERIES else None
         succeeded = False
         failure = None
         try:
-            result = self.link.request(command, timeout=90 if name in LONG_COMMANDS else 8)
+            result = self.link.request(command, timeout=90 if group or name in LONG_COMMANDS else 8)
             if name == "!HD_O":
                 self.reference = True
             if name in {"!HD_ZERO", "#REBOOT", "#OFFSET_J", "!CALIBRATION"}:
@@ -306,6 +315,11 @@ class SerialRobot:
             if name == "!STOP":
                 self.review_required = True
             state = self.refresh()
+            if group:
+                check_group_ready(state)
+                result = {**result, **group_result(command, result["lines"], state)}
+                if result["hand_action_code"] == 1 and result["hand_amount"] is None:
+                    self.reference = True
             if name == "!CLOSE" and (state["enabled"] or state["active"] or state["queue"] or state["fault"] != "none" or max(abs(a - b) for a, b in zip(state["joints_deg"], (0, -75, 180, 0, 0, 0))) > 0.5):
                 self.review_required = True
                 raise ValueError("休息指令已应答，但 REST、失能或故障状态未通过回读核验")

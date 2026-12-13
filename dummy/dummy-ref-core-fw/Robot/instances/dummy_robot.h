@@ -56,10 +56,10 @@ public:
     float holdCurrent=0.2;
 
     // 动作完成后的电流保持：闭合保持动作电流（与原版一致，防止夹持物掉落），张开只保持小电流。
-    void HoldWithCurrent(bool closing)
+    bool HoldWithCurrent(bool closing)
     {
         const float hold = holdCurrent < current ? holdCurrent : current;
-        SetCurrentSetPoint(closing ? current : -hold);
+        return SetCurrentSetPoint(closing ? current : -hold);
     }
 
     float OpenedAngle=-115;
@@ -72,7 +72,7 @@ public:
         SetAngleWithVelocityLimit(ag,70);
     }
 
-    void SetPercentToAngle (float _percent)
+    bool SetPercentToAngle(float _percent)
     {
         // 约定：_percent = 0 → 完全关闭，_percent = 100 → 完全张开
         // 公式自适应任意符号的 OpenedAngle / ClosedAngle（不依赖固定 230° 行程）
@@ -81,13 +81,13 @@ public:
         lastCloseRequested = (_percent < 50.0f);
         // 速度限制 10 r/s：手爪 dce_kp=195 偏低、负载较大，过快会让位置环跟不上软轨迹
         // 触发 300 ms 估计速度阈值堵转保护，电机被 driver->Sleep() 切断，看起来"几乎不动 + LED 闪烁"。
-        SetAngleWithVelocityLimit(angle_, 10);
+        return SetAngleWithVelocityLimit(angle_, 10);
     }
     //电流控制位置：inverse > 0 = 闭合（+电流），inverse < 0 = 张开（-电流）
-    void SetAngleWithCurrentLimit(float inverse)
+    bool SetAngleWithCurrentLimit(float inverse)
     {
         lastCloseRequested = (inverse > 0);
-        SetCurrentSetPoint(inverse*current);
+        return SetCurrentSetPoint(inverse*current);
     }
 
     //
@@ -320,7 +320,11 @@ public:
     }
     bool AllowsTeachCommand(const char* command) const;
     bool IsEditMode() const { return robotState == STATE_TEACHING && teachMode == TEACH_EDIT; }
-    bool EditInterrupted() const { return teachMode == TEACH_EDIT && editEpoch != stopEpoch; }
+    bool EditInterrupted() const { return (teachMode == TEACH_EDIT || groupActive) && editEpoch != stopEpoch; }
+    int HandFeedback() const;
+    void RecordedAction(char* text, size_t capacity, float percent, int actual) const;
+    bool GroupReady(int action, int amount);
+    bool RunGroupHand(int action, int amount);
     bool HasHandReference() const { return handReferenced && !hand2->positionUnreferenced; }
     bool SetHandEnable(bool enabled);
     bool EnsureHomed();
@@ -469,6 +473,9 @@ private:
     enum TeachMode { TEACH_OFF, TEACH_DRAG, TEACH_EDIT };
     volatile TeachMode teachMode = TEACH_OFF;
     volatile uint32_t editEpoch = 0;
+    volatile bool groupActive = false;
+    volatile int lastGroupAction = -1;
+    volatile int lastGroupAmount = -1;
     volatile bool restoreEnablePending = false;
     volatile bool armMotionActive = false;
     volatile bool emergencyHoldActive = false;
