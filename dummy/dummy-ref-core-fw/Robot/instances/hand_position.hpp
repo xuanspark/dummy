@@ -10,6 +10,11 @@ inline bool within(float percent, float error)
     return percent >= 0 && percent <= 100 && std::fabs(error) <= 0.2f;
 }
 
+inline bool withinEndpoint(float percent, float error)
+{
+    return (percent == 0 || percent == 100) && std::fabs(error) <= 1.0f;
+}
+
 // 接触时严格核对标定值；首次定位只允许按整圈找回多圈偏移。
 inline bool openOffset(float error, float turn, bool referenced, float& offset)
 {
@@ -46,6 +51,12 @@ struct Confirmation {
     bool update(float percent, float error, bool freshFinished)
     {
         if (!freshFinished || !within(percent, error)) count = 0;
+        else if (count < 3) ++count;
+        return count == 3;
+    }
+    bool updateEndpoint(float percent, float error, bool freshFinished)
+    {
+        if (!freshFinished || !withinEndpoint(percent, error)) count = 0;
         else if (count < 3) ++count;
         return count == 3;
     }

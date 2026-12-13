@@ -949,13 +949,15 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
                 return false;
             }
             // 张开限位低电流保持时接触属于预期；位置模式堵转仍按故障处理。
-            if (endpoint && (nearEndMs >= 900 || (!openHold && fresh && hand2->isStalled && settlingTime >= 350))) {
+            if (endpoint && !HandPosition::withinEndpoint(percent, error) &&
+                (nearEndMs >= 900 || (!openHold && fresh && hand2->isStalled && settlingTime >= 350))) {
                 TryMotionFault("hand_endpoint_unstable", 7, error, seenStop);
                 return false;
             }
             const bool finished = fresh && hand2->state == CtrlStepMotor::FINISH;
-            arrived = openHold ? confirmation.updateOpenHold(error, finished, hand2->isStalled)
-                               : confirmation.update(percent, error, finished);
+        arrived = openHold ? confirmation.updateOpenHold(error, finished, hand2->isStalled)
+                           : endpoint ? confirmation.updateEndpoint(percent, error, finished)
+                                      : confirmation.update(percent, error, finished);
         }
         // 电流模式的 FINISH 只表示电流爬升完成，不能当成机械动作已经结束。
         if (fresh && arrived && settlingTime >= 350 && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP) {

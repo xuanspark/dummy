@@ -94,6 +94,9 @@ int main()
     assert(GroupAction::feedback(-96.81f, 0, -193.77f, true, false) == -1);
     assert(!HandPosition::within(100, 1.01f));
     assert(!HandPosition::within(99, -0.99f));
+    assert(HandPosition::withinEndpoint(0, -0.99f));
+    assert(HandPosition::withinEndpoint(100, 0.99f));
+    assert(!HandPosition::withinEndpoint(0, -1.01f));
     float joints[6]{}, speed = 10;
     int hand = 0;
     for (auto cmd : {"&0,0,90,0,0,0,2", "@0,0,90,0,0,0,2", ">0,0,90,0,0,0,2"}) {
