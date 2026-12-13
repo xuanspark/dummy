@@ -47,6 +47,7 @@ public:
     bool SetEnable(bool _enable)
     {
         if (!CtrlStepMotor::SetEnable(_enable)) return false;
+        ClearClosingContact();
         enabledFlag = _enable;
         return true;
     }
@@ -72,23 +73,28 @@ public:
         SetAngleWithVelocityLimit(ag,70);
     }
 
-    bool SetPercentToAngle(float _percent)
+    bool SetPercentToAngle(float _percent, bool closing)
     {
         // 约定：_percent = 0 → 完全关闭，_percent = 100 → 完全张开
         // 公式自适应任意符号的 OpenedAngle / ClosedAngle（不依赖固定 230° 行程）
         float angle_ = ClosedAngle + (_percent / 100.0f) * (OpenedAngle - ClosedAngle);
-        // 中点以下视为偏向闭合（用于 GetState 三态判别）
-        lastCloseRequested = (_percent < 50.0f);
         // 速度限制 10 r/s：手爪 dce_kp=195 偏低、负载较大，过快会让位置环跟不上软轨迹
         // 触发 300 ms 估计速度阈值堵转保护，电机被 driver->Sleep() 切断，看起来"几乎不动 + LED 闪烁"。
-        return SetAngleWithVelocityLimit(angle_, 10);
+        if (!SetAngleWithVelocityLimit(angle_, 10)) return false;
+        currentClosing = false;
+        lastCloseRequested = closing;
+        return true;
     }
     //电流控制位置：inverse > 0 = 闭合（+电流），inverse < 0 = 张开（-电流）
     bool SetAngleWithCurrentLimit(float inverse)
     {
+        if (!SetCurrentSetPoint(inverse*current)) return false;
+        currentClosing = false;
         lastCloseRequested = (inverse > 0);
-        return SetCurrentSetPoint(inverse*current);
+        return true;
     }
+    void ConfirmClosingContact() { currentClosing = true; }
+    void ClearClosingContact() { currentClosing = false; }
 
     //
     // 校准：用电流模式顶到机械限位，再读编码器 → 不依赖任何旧的 OpenedAngle/ClosedAngle 值，
@@ -159,7 +165,7 @@ public:
         if (!enabledFlag)
             return lastCloseRequested ? HS_CLOSED : HS_OPEN;
 
-        if (isStalled && lastCloseRequested) {
+        if (isStalled && currentClosing) {
             // 堵转点距离闭合零点的距离（与符号无关，适配任意安装方向）
             float dist = angle - ClosedAngle;
             if (dist < 0) dist = -dist;
@@ -173,9 +179,9 @@ public:
 
 private:
     bool is_cali = 0;
-    // 最后一次发出的方向语义：true = 关爪意图（!HD_C / SetPercentToAngle<50），false = 张爪意图。
-    // 默认 true：上电后未发命令时若被外力推开，#GETJPOS 报 H:0（比报 H:1 更安全）。
-    bool lastCloseRequested = true;
+    // 关度命令与电流夹持分开，位置模式堵转不能判为夹住物体。
+    volatile bool currentClosing = false;
+    volatile bool lastCloseRequested = true;
 };
 
 
@@ -331,7 +337,7 @@ public:
     bool WaitReady();
     bool RunPose(const DOF6Kinematic::Joint6D_t& pose, float speed);
     // ensureHomed=false 仅用于 CLOSE 回零后的手爪收拢，避免再次触发工作姿态 HOME。
-    bool RunHand(const char* command, bool ensureHomed = true);
+    bool RunHand(const char* command, bool ensureHomed = true, bool reportClosing = false);
     bool TaskActive() const { return taskActive; }
     const char* StateName() const;
     struct MotionFault {

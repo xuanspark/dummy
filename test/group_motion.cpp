@@ -12,7 +12,16 @@ int main()
     JointHand::format(field, 1, -99.92f, 0, -200, true);
     assert(!std::strcmp(field, "H:1:49.96"));
     JointHand::format(field, 0, 99.92f, 0, 200, true);
-    assert(!std::strcmp(field, "H:0:49.96"));
+    assert(!std::strcmp(field, "H:0:50.04"));
+    for (int n = 0; n <= 100; ++n) {
+        char expected[16];
+        for (int action : {0, 1}) {
+            const int opening = GroupAction::opening(action, n);
+            JointHand::format(field, action, -1.9377f * opening, 0, -193.77f, true);
+            std::snprintf(expected, sizeof(expected), "H:%d:%d.00", action, n);
+            assert(!std::strcmp(field, expected));
+        }
+    }
     JointHand::format(field, 2, -80, 0, -200, true);
     assert(!std::strcmp(field, "H:2"));
     JointHand::format(field, 1, -80, 0, -200, false);
@@ -31,8 +40,14 @@ int main()
     assert(confirmation.update(1, 0.12f, true));
     assert(!confirmation.update(1, -0.21f, true));
     assert(!confirmation.update(1, 0.11f, true));
-    assert(HandPosition::within(0, -0.99f));
-    assert(HandPosition::within(100, 0.99f));
+    assert(!HandPosition::within(0, -0.99f));
+    assert(!HandPosition::within(100, 0.99f));
+    assert(HandPosition::within(0, -0.19f));
+    assert(HandPosition::within(100, 0.19f));
+    assert(!HandPosition::within(100, 0.83f));
+    assert(GroupAction::feedback(-0.01f, 0, -193.77f, true, true) == 0);
+    assert(GroupAction::feedback(-96.81f, 0, -193.77f, true, true) == 2);
+    assert(GroupAction::feedback(-96.81f, 0, -193.77f, true, false) == -1);
     assert(!HandPosition::within(100, 1.01f));
     assert(!HandPosition::within(99, -0.99f));
     float joints[6]{}, speed = 10;

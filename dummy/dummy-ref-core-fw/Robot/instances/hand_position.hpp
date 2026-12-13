@@ -2,12 +2,12 @@
 #include <cmath>
 
 namespace HandPosition {
-// 机械端点保留原容差，避免为了消除末端余量而持续顶压。
+// 端点与中间位置使用同一精度，端点另设有界的稳定确认窗口。
 inline bool interior(float percent) { return percent > 0 && percent < 100; }
 
 inline bool within(float percent, float error)
 {
-    return std::fabs(error) <= (interior(percent) ? 0.2f : 1.0f);
+    return percent >= 0 && percent <= 100 && std::fabs(error) <= 0.2f;
 }
 
 struct Confirmation {

@@ -227,15 +227,20 @@ class SerialRobot:
         closed, opened = float(tag("CLOSED", "0")), float(tag("OPENED", "0"))
         raw = float(hand[2]) if hand else None
         hand_online = bool(hand and hand[1] == "OL")
-        percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100)) if raw is not None and hand_online and calibration and abs(opened - closed) > 1 else None
-        # 旧版三态与夹持没有比例，沿用状态换算；显式 NA 不得被旧值覆盖。
-        feedback = next((s for s in fields[6:] if s.startswith("H:")), "")
-        if feedback.count(":") >= 2:
+        if tag("HAND_PAIR") != "1":
+            raise ValueError("主控未支持开度关度互补协议，请更新 REF 固件")
+        feedback = fields[6] if len(fields) == 7 else ""
+        percent = None
+        if feedback == "H:2":
+            if raw is not None and hand_online and calibration and abs(opened - closed) > 1:
+                percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100))
+        else:
             match = re.fullmatch(r"H:([01]):(NA|[0-9]{1,3}(?:\.[0-9]{1,2})?)", feedback)
             if not match:
                 raise ValueError("手爪比例反馈格式错误")
-            amount = None if match[2] == "NA" else finite(match[2], 0, 100)
-            percent = amount if hand_online and calibration else None
+            if match[2] != "NA" and hand_online and calibration:
+                amount = finite(match[2], 0, 100)
+                percent = amount if match[1] == "1" else round(100 - amount, 2)
         with self.lock:
             self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
             self.current.update(parse_diagnostics(status["lines"]))

@@ -382,7 +382,7 @@ void Execute(const Message& message)
                     can1Ctx.tx_abort_cnt, can1Ctx.tx_error_cnt, can1Ctx.tx_last_error_code,
                     can1Ctx.tx_last_node_id, can1Ctx.tx_last_command);
 #endif
-            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1",
+            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1 HAND_PAIR:1",
                     CONFIG_FW_VERSION_TEXT, __DATE__, __TIME__, dummy.TeachModeName(),
                     static_cast<unsigned>(dummy.GetRGBEnabled()), dummy.GetRGBMode());
             const auto fault = dummy.motionFault;
@@ -429,7 +429,10 @@ void Execute(const Message& message)
                     HAL_GetTick() - hand->lastAngleTick <= 250 && !hand->safetyLatched &&
                     dummy.IsHandCalibrationValid() && dummy.HasHandReference();
                 char feedback[16];
-                JointHand::format(feedback, hand->GetState(), hand->angle, hand->ClosedAngle,
+                const auto state = hand->GetState();
+                const int reported = state == StepHand::HS_GRIPPED && dummy.HandFeedback() != 2 ?
+                    StepHand::HS_CLOSED : state;
+                JointHand::format(feedback, reported, hand->angle, hand->ClosedAngle,
                                   hand->OpenedAngle, valid);
                 Respond(output, "GetJPos OK %s %s %s %s %s %s %s", value[0], value[1], value[2],
                         value[3], value[4], value[5], feedback);

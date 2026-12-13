@@ -13,8 +13,11 @@ inline void format(char (&out)[16], int state, float angle, float closed, float 
         std::strcpy(out, "H:2");
         return;
     }
+    // 先把开度量化到百分之一，再取补数，避免两个方向分别舍入。
     const float percent = (angle - closed) * 100 / stroke;
+    const int openedUnits = int(fmaxf(0, fminf(100, percent)) * 100 + 0.5f);
+    const int units = state == 1 ? openedUnits : 10000 - openedUnits;
     std::snprintf(out, sizeof(out), "H:%d:", state);
-    FormatFixed(out + 4, sizeof(out) - 4, fmaxf(0, fminf(100, percent)), 2);
+    std::snprintf(out + 4, sizeof(out) - 4, "%d.%02d", units / 100, units % 100);
 }
 }

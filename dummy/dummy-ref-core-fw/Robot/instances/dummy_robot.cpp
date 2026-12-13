@@ -94,6 +94,7 @@ void DummyRobot::RequestEmergencyStopFromISR()
     if (robotState != STATE_EMERGENCY_STOP) {
         restoreEnablePending = enableTransitionActive;
         CaptureEmergencyHoldPose();
+        hand2->ClearClosingContact();
         ++stopEpoch;
         emergencyHoldActive = true;
         emergencyBrakeEpoch = 0xffffffffu;
@@ -269,6 +270,7 @@ bool DummyRobot::SetEnable(bool enabled)
         if (enabled) MarkNodesEnabled(1, 7);
         isEnabled = enabled;
         hand2->enabledFlag = enabled;
+        hand2->ClearClosingContact();
         if (!enabled) {
             isHomed = false;
             lastGroupAction = -1;
@@ -435,6 +437,7 @@ bool DummyRobot::SyncDragPose(uint32_t epoch)
     bool synchronized = true;
     for (int n = 1; n <= 6; ++n)
         synchronized = motorJ[n]->SetAngleWithVelocityLimit(motorJ[n]->angle, 1.0f) && synchronized;
+    hand2->ClearClosingContact();
     synchronized = hand2->SetAngleWithVelocityLimit(hand2->angle, 1.0f) && synchronized;
     if (!synchronized) {
         disableAuthorized = true;
@@ -787,6 +790,8 @@ bool DummyRobot::RunGroupHand(int action, int amount)
     if (!GroupReady(action, amount)) return false;
     const int opening = GroupAction::opening(action, amount);
     const auto arrived = [&]() {
+        if (amount < 0 && action == 1)
+            return HandFeedback() == 1 && HandPosition::within(100, hand2->angle - hand2->OpenedAngle);
         if (amount < 0) return GroupAction::matches(action, HandFeedback());
         const float target = hand2->ClosedAngle + (hand2->OpenedAngle - hand2->ClosedAngle) * opening / 100;
         return HasHandReference() && HandPosition::within(opening, hand2->angle - target);
@@ -796,7 +801,7 @@ bool DummyRobot::RunGroupHand(int action, int amount)
     char position[16];
     if (amount >= 0) snprintf(position, sizeof(position), "!HD_POS %d", opening);
     const char* cmd = amount >= 0 ? position : (action == 1 ? "!HD_O" : "!HD_C");
-    if (!RunHand(cmd, false) || EditInterrupted()) return false;
+    if (!RunHand(cmd, false, action == 0) || EditInterrupted()) return false;
     if (!arrived()) {
         motionFault.reason = "hand_state_mismatch";
         motionFault.node = 7;
@@ -807,7 +812,7 @@ bool DummyRobot::RunGroupHand(int action, int amount)
     return true;
 }
 
-bool DummyRobot::RunHand(const char* command, bool ensureHomed)
+bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosing)
 {
     lastGroupAction = -1;
     if ((ensureHomed && !EnsureHomed()) || !MotionReady() || !hand2->isEnabled()) return false;
@@ -835,6 +840,8 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
     bool send = true;
     uint32_t settlingTime = 0;
     HandPosition::Confirmation confirmation;
+    bool openHold = false;
+    uint32_t nearEndMs = 0;
     for (;;) {
         if (EditInterrupted()) return false;
         if (robotState == STATE_EMERGENCY_STOP || seenStop != stopEpoch) {
@@ -849,7 +856,9 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
         if (send) {
             settlingTime = 0;
             confirmation.count = 0;
-            const bool sent = positionMode ? hand2->SetPercentToAngle(percent) :
+            nearEndMs = 0;
+            openHold = false;
+            const bool sent = positionMode ? hand2->SetPercentToAngle(percent, reportClosing) :
                 hand2->SetAngleWithCurrentLimit(opening ? -1 : 1);
             if (!sent) {
                 TryMotionFault("hand_command_send_failed", 7, 0, seenStop);
@@ -864,39 +873,70 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed)
         settlingTime += 20;
         // 等待期间可能收到 STOP 和 RESUME，必须先按新代次恢复，再判断旧动作超时。
         if (seenStop != stopEpoch || robotState == STATE_EMERGENCY_STOP) continue;
-        bool fresh = hand2->angleSequence != sequence && HAL_GetTick() - hand2->lastAngleTick <= 250;
-        float target = hand2->ClosedAngle + percent / 100 * (hand2->OpenedAngle - hand2->ClosedAngle);
+        const auto sample = hand2->angleSequence;
+        const uint32_t age = HAL_GetTick() - hand2->lastAngleTick;
+        const bool fresh = sample != sequence && age <= 250;
+        if (settlingTime >= 260 && age > 250) {
+            TryMotionFault("hand_feedback_timeout", 7, 0, seenStop);
+            return false;
+        }
+        sequence = sample;
+        const float target = openHold ? hand2->OpenedAngle :
+            hand2->ClosedAngle + percent / 100 * (hand2->OpenedAngle - hand2->ClosedAngle);
         bool arrived = hand2->isStalled;
-        if (positionMode) {
-            const auto sample = hand2->angleSequence;
-            arrived = confirmation.update(percent, hand2->angle - target,
-                fresh && sample != sequence && hand2->state == CtrlStepMotor::FINISH);
-            sequence = sample;
+        if (positionMode || openHold) {
+            const float error = hand2->angle - target;
+            const bool endpoint = openHold || !HandPosition::interior(percent);
+            if (endpoint && (nearEndMs || (fresh && fabsf(error) <= 1))) nearEndMs += 20;
+            if (hand2->safetyLatched || !HasHandReference()) {
+                TryMotionFault("hand_reference_lost", 7, error, seenStop);
+                return false;
+            }
+            if (endpoint && (nearEndMs >= 900 || (fresh && hand2->isStalled && settlingTime >= 350))) {
+                TryMotionFault("hand_endpoint_unstable", 7, error, seenStop);
+                return false;
+            }
+            arrived = confirmation.update(openHold ? 100 : percent, error,
+                fresh && hand2->state == CtrlStepMotor::FINISH);
         }
         // 电流模式的 FINISH 只表示电流爬升完成，不能当成机械动作已经结束。
         if (fresh && arrived && settlingTime >= 350 && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP) {
-            // 中间位置保持原目标，不把首次进入容差时的偏差写成新的设定值。
-            const bool held = positionMode ? (HandPosition::interior(percent) ||
-                hand2->SetAngleWithVelocityLimit(hand2->angle, 1)) :
-                hand2->HoldWithCurrent(!opening);
-            if (!held) {
+            // 闭合已在目标电流，重复发送会清掉子板的接触标志。
+            if (closing) {
+                if (hand2->safetyLatched || !hand2->isEnabled()) {
+                    TryMotionFault("hand_disabled", 7, 0, seenStop);
+                    return false;
+                }
+                hand2->ConfirmClosingContact();
+                return true;
+            }
+            if (opening && !openHold) {
+                if (handCalibrationValid) ReReferenceHandAtOpenLimit();
+                handReferenced = true;
+                if (handCalibrationActive || !handCalibrationValid) {
+                    if (hand2->HoldWithCurrent(false)) return true;
+                } else {
+                    // 使用刚测得的接触位置，不向机械限位外追加位移。
+                    const float contact = hand2->angle;
+                    if (HasHandReference() && fabsf(contact - hand2->OpenedAngle) <= 0.2f &&
+                        hand2->SetAngleWithVelocityLimit(contact, 1)) {
+                        openHold = true;
+                        settlingTime = 0;
+                        confirmation.count = 0;
+                        sequence = hand2->angleSequence;
+                        continue;
+                    }
+                }
                 TryMotionFault("hand_hold_send_failed", 7, 0, seenStop);
                 return false;
-            }
-            if (!positionMode) {
-                // 张开限位是固定的机械参考，借此修正子板重启后的整圈角度偏差。
-                if (opening) {
-                    if (handCalibrationValid) ReReferenceHandAtOpenLimit();
-                    handReferenced = true;
-                }
             }
             return true;
         }
         const bool enabledNow = handCalibrationActive ? hand2->isEnabled() : IsEnabled();
         if (activeTime >= 10000 || !enabledNow) {
             const char* reason = !enabledNow ? "hand_disabled" : !fresh ? "hand_feedback_timeout" :
-                positionMode ? "hand_not_arrived" : "hand_contact_not_reported";
-            if (TryMotionFault(reason, 7, positionMode ? target - hand2->angle : 0, seenStop)) return false;
+                (positionMode || openHold) ? "hand_not_arrived" : "hand_contact_not_reported";
+            if (TryMotionFault(reason, 7, (positionMode || openHold) ? target - hand2->angle : 0, seenStop)) return false;
         }
     }
 }

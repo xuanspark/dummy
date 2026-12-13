@@ -21,11 +21,11 @@ class GroupLink:
 
     def request(self, command, timeout=8, *, source="operation"):
         if command == "#GETJPOS":
-            return {"lines": ["GetJPos OK 0 0 90 0 0 0 H:0"]}
+            return {"lines": [f"GetJPos OK 0 0 90 0 0 0 H:0:{(self.raw + 174) / 1.94:.2f}"]}
         if command == "#STATUS":
             return {"lines": [
                 "Status OK STATE:TEACHING HAND_CAL:1 CLOSED:20 OPENED:-174",
-                f"FW:1.9.0 TEACH_MODE:{self.mode} GROUP8:{int(self.supported)}",
+                f"FW:1.10.1 HAND_PAIR:1 TEACH_MODE:{self.mode} GROUP8:{int(self.supported)}",
                 "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
                 *(f"J[{i}] OL age=4ms angle=0" for i in range(1, 7)),
                 "CAN_BUS CALLBACKS:2 TEC:0 REC:0 WARN:0 PASSIVE:0 OFFLINE:0",
