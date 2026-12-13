@@ -495,8 +495,26 @@ bool DummyRobot::Startup()
     while (robotState != STATE_NORMAL) osDelay(5);
     if (!enabled && !SetEnable(true)) return false;
     isHomed = false;
-    // START 只使能手爪，不附带意外闭合动作。
-    return Resting();
+    if (!Resting()) return false;
+    // 只有显式 START 才建立缺失的手爪多圈参考；查询和上电初始化不驱动手爪。
+    if (!HasHandReference()) {
+        if (!handCalibrationValid) {
+            motionFault.reason = "hand_calibration_required";
+            motionFault.node = 7;
+            return false;
+        }
+        if (!RunHand("!HD_O", false)) return false;
+        // 建参考后必须收回闭合端，避免 START 留在张开端。
+        if (!RunHand("!HD_C", false)) return false;
+        hand2->UpdateAngle();
+        if (!std::isfinite(hand2->angle) ||
+            std::fabs(hand2->angle - hand2->ClosedAngle) > 1.5f) {
+            motionFault.reason = "hand_close_not_confirmed";
+            motionFault.node = 7;
+            return false;
+        }
+    }
+    return true;
 }
 bool DummyRobot::Shutdown()
 {
