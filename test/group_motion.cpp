@@ -2,12 +2,28 @@
 #include "../dummy/dummy-ref-core-fw/Bsp/communication/joint_hand.hpp"
 #include "../dummy/dummy-ref-core-fw/Robot/instances/group_action.hpp"
 #include "../dummy/dummy-ref-core-fw/Robot/instances/hand_position.hpp"
+#include "../dummy/dummy-ref-core-fw/Robot/instances/pending_actions.hpp"
 #include <cassert>
 #include <cstdio>
 #include <initializer_list>
 
 int main()
 {
+    // HD_O 运行时 CLOSE 已入队，故障恢复不应使旧票据重新有效。
+    PendingActions pending;
+    const auto oldClose = pending.generation;
+    pending.accepted(true);
+    assert(pending.blocked(true, true));
+    pending.fault();
+    assert(pending.cancelled(oldClose));
+    pending.complete(true);
+    assert(!pending.blocked(true, true));
+    const auto newClose = pending.generation;
+    pending.accepted(true);
+    assert(pending.cancelled(oldClose) && !pending.cancelled(newClose));
+    assert(pending.blocked(true, true) && pending.blocked(true, false));
+    pending.complete(true);
+    assert(pending.blocked(false, true) && !pending.blocked(false, false));
     char field[16];
     JointHand::format(field, 1, -99.92f, 0, -200, true);
     assert(!std::strcmp(field, "H:1:49.96"));
@@ -36,16 +52,28 @@ int main()
     assert(!JointHand::format(field, -1, -80, 0, -200, true));
     // 复现从比例全关到 1% 的两种反馈，不能把 0.59% 当成已经到位。
     HandPosition::Confirmation confirmation;
-    // 电流爬升完成不能替代接触；复现旧版 0.74° 回弹并验证断帧重计。
+    // 首次接触必须在标定端点附近，不能将途中卡阻直接重定义成端点。
+    float offset = 0;
+    assert(HandPosition::openOffset(180.06f, 45, false, offset) && offset == 180);
+    assert(!HandPosition::openOffset(180.06f, 45, true, offset));
+    assert(!HandPosition::openOffset(0.78f, 45, false, offset));
+    assert(!HandPosition::openOffset(19.5f, 45, false, offset));
+    assert(HandPosition::openOffset(-0.11f, 45, true, offset) && offset == 0);
+    // 电流爬升完成不能替代接触，断帧或漂移需要重新累积。
     for (int n = 0; n < 6; ++n) {
         assert(!confirmation.updateOpenHold(0.74f, true, true));
         assert(!confirmation.updateOpenHold(0.01f, true, false));
     }
     assert(!confirmation.updateOpenHold(0.12f, true, true));
     assert(!confirmation.updateOpenHold(0.12f, false, true));
-    assert(!confirmation.updateOpenHold(0.12f, true, true));
-    assert(!confirmation.updateOpenHold(0.12f, true, true));
-    assert(confirmation.updateOpenHold(0.12f, true, true));
+    for (float e : {0.78f, 0.76f, 0.79f, 0.78f, 0.77f})
+        assert(!confirmation.updateOpenHold(e, true, true));
+    assert(confirmation.updateOpenHold(0.78f, true, true));
+    assert(!confirmation.updateOpenHold(1.01f, true, true));
+    for (float e : {0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f})
+        assert(!confirmation.updateOpenHold(e, true, true));
+    assert(!confirmation.updateOpenHold(NAN, true, true));
+    assert(!confirmation.updateOpenHold(-0.21f, true, true));
     for (float actual : {0.58f, 0.59f, 0.59f})
         assert(!confirmation.update(1, (actual - 1) * 1.9377f, true));
     assert(!confirmation.update(1, 0.13f, true));

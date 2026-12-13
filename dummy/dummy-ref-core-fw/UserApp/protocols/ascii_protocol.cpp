@@ -381,7 +381,13 @@ void Execute(const Message& message)
             FormatFixed(faultError, sizeof(faultError), fault.error, 2);
             Respond(output, "FAULT:%s NODE:%lu AGE_MS:%lu ERROR_DEG:%s FINISHED:%lu STALLED:%lu",
                     fault.reason, fault.node, fault.feedbackAge, faultError, fault.finished, fault.stalled);
-            Respond(output, "ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu", dummy.IsEnabled(), dummy.IsHomed(), dummy.TaskActive(), 16 - dummy.commandHandler.GetSpace());
+            const auto mask = __get_PRIMASK();
+            __disable_irq();
+            const bool active = dummy.TaskActive();
+            const uint32_t pending = dummy.scheduledActions;
+            __set_PRIMASK(mask);
+            Respond(output, "ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu", dummy.IsEnabled(), dummy.IsHomed(),
+                    active, active && pending ? pending - 1 : pending);
 #if defined(STM32F4)
             // LAST_ERR 是历史值。一次读取当前总线状态，回调计数用于跨查询比较。
             const uint32_t esr = CAN1->ESR;

@@ -601,11 +601,8 @@ bool DummyRobot::MoveJoints(DOF6Kinematic::Joint6D_t pose)
     const bool sent = motorJ[node]->SetAngleWithVelocityLimit(
         pose.a[node - 1] - initPose.a[node - 1], dynamicJointSpeeds.a[node - 1]);
     if (!sent) {
-        motionFault = {"arm_command_send_failed", node,
-                       motorJ[node]->angleSequence ? HAL_GetTick() - motorJ[node]->lastAngleTick : 0xffffffffu,
-                       pose.a[node - 1] - currentJoints.a[node - 1],
-                       motorJ[node]->state == CtrlStepMotor::FINISH, motorJ[node]->isStalled};
-        RequestEmergencyStop();
+        TryMotionFault("arm_command_send_failed", node,
+                       pose.a[node - 1] - currentJoints.a[node - 1], stopEpoch);
         return false;
     }
     motionSendNode = node == 6 ? 1 : node + 1;
@@ -622,6 +619,7 @@ bool DummyRobot::TryMotionFault(const char* reason, uint8_t node, float error, u
     auto* motor = motorJ[node];
     motionFault = {reason, node, motor->angleSequence ? HAL_GetTick() - motor->lastAngleTick : 0xffffffffu,
                    error, motor->state == CtrlStepMotor::FINISH, motor->isStalled};
+    pendingActions.fault();
     RequestEmergencyStop();
     __set_PRIMASK(mask);
     SetRGBAutoSubState(RGB::AUTO_ESTOP);
@@ -830,7 +828,8 @@ bool DummyRobot::RunGroupHand(int action, int amount)
     const int opening = GroupAction::opening(action, amount);
     const auto arrived = [&]() {
         if (amount < 0 && action == 1)
-            return HandFeedback() == 1 && HandPosition::within(100, hand2->angle - hand2->OpenedAngle);
+            return HandFeedback() == 1 && hand2->isStalled &&
+                   HandPosition::inHoldRange(hand2->angle - hand2->OpenedAngle);
         if (amount < 0) return GroupAction::matches(action, HandFeedback());
         const float target = hand2->ClosedAngle + (hand2->OpenedAngle - hand2->ClosedAngle) * opening / 100;
         return HasHandReference() && HandPosition::within(opening, hand2->angle - target);
@@ -952,7 +951,10 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
                 return true;
             }
             if (opening && !openHold) {
-                if (handCalibrationValid) ReReferenceHandAtOpenLimit();
+                if (handCalibrationValid && !ReReferenceHandAtOpenLimit()) {
+                    TryMotionFault("hand_open_contact_mismatch", 7, hand2->angle - hand2->OpenedAngle, seenStop);
+                    return false;
+                }
                 handReferenced = true;
                 if (handCalibrationActive || !handCalibrationValid) {
                     if (hand2->HoldWithCurrent(false)) return true;
@@ -1007,6 +1009,11 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
     const bool exclusive = switching || context->IsTeaching() || action >= 0;
+    const bool close = !strcmp(command, "!CLOSE");
+    if (context->pendingActions.blocked(context->IsEnabled(), close)) {
+        __set_PRIMASK(mask);
+        return 0xfc;
+    }
     if (teachPending || (exclusive && (context->scheduledActions || context->taskActive || context->armMotionActive))) {
         __set_PRIMASK(mask);
         return 0xfc;
@@ -1024,8 +1031,10 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
         __set_PRIMASK(mask);
         return 0xfa;
     }
+    message.faultEpoch = context->pendingActions.generation;
     ++context->scheduledActions;
     auto status = osMessageQueuePut(commandFifo, &message, 0, 0);
+    if (status == osOK) context->pendingActions.accepted(close);
     if (status != osOK) --context->scheduledActions;
     else if (exclusive) {
         teachPending = true;
@@ -1042,6 +1051,7 @@ bool DummyRobot::CommandHandler::Pop(char* buffer, size_t capacity, uint32_t tim
     if (osMessageQueueGet(commandFifo, &message, nullptr, timeout) != osOK) return false;
     activeChannel = message.channel;
     activeRequest = message.request;
+    activeFaultEpoch = message.faultEpoch;
     message.text[sizeof(message.text) - 1] = 0;
     strncpy(buffer, message.text, capacity - 1);
     buffer[capacity - 1] = 0;
@@ -1061,6 +1071,8 @@ void DummyRobot::CommandHandler::ClearFifo()
     osMessageQueueReset(commandFifo);
     context->scheduledActions = context->scheduledActions >= removed ? context->scheduledActions - removed : 0;
     if (!context->scheduledActions) teachPending = false;
+    // 关闭入队后不再接受其他动作，因此只要清掉了队尾就不存在排队中的关闭。
+    if (removed || !context->scheduledActions) context->pendingActions.complete(true);
     __set_PRIMASK(mask);
 }
 uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
@@ -1072,6 +1084,16 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     for (;;) {
         uint32_t mask = __get_PRIMASK();
         __disable_irq();
+        // 已出队但尚未执行的命令同样作废；即使已经恢复也不能重放故障前的任务。
+        if (context->pendingActions.cancelled(activeFaultEpoch)) {
+            context->pendingActions.complete(!strcmp(command, "!CLOSE"));
+            teachPending = false;
+            --context->scheduledActions;
+            __set_PRIMASK(mask);
+            TransactionSink output(Output(activeChannel), activeRequest);
+            Respond(output, "%s Error: cancelled_after_fault", !strcmp(command, "!CLOSE") ? "Close" : "Task");
+            return GetSpace();
+        }
         // 急停使此前的扶稳确认失效，恢复后不能延迟执行失能。
         if (teachPending && (teachEpoch != context->stopEpoch ||
             (context->IsTeaching() && !context->AllowsTeachCommand(command)))) {
@@ -1142,6 +1164,7 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     }
     context->taskActive = false;
     context->groupActive = false;
+    context->pendingActions.complete(!strcmp(command, "!CLOSE"));
     teachPending = false;
     --context->scheduledActions;
     const bool pauseAfterAction = context->pauseRequested && context->robotState == STATE_NORMAL;
@@ -1421,17 +1444,14 @@ bool DummyRobot::StoreHandCalibration()
         fabsf(verify.opened - verify.closed) >= 1 &&
         verify.checksum == HandCalibrationChecksum(verify);
 }
-void DummyRobot::ReReferenceHandAtOpenLimit()
+bool DummyRobot::ReReferenceHandAtOpenLimit()
 {
-    // 手爪行程约 4 圈电机，子板重启后只能确定单圈内位置，角度读数会差整圈。
-    // 张开限位是固定的机械位置，每次张开到位后按标定行程平移两端角度，使 HD_POS 始终对得上。
-    // 只修正内存，不写 Flash：使能期间擦写 Flash 会让子板看门狗锁存；标定保存的行程不变，
-    // REF 重启后首次 !HD_O 会再次修正。
-    const float stroke = hand2->OpenedAngle - hand2->ClosedAngle;
-    const float opened = hand2->angle;
-    if (!std::isfinite(opened) || fabsf(opened - hand2->OpenedAngle) <= 1) return;
-    hand2->OpenedAngle = opened;
-    hand2->ClosedAngle = opened - stroke;
+    float offset = 0;
+    if (!hand2->reduction || !HandPosition::openOffset(hand2->angle - hand2->OpenedAngle,
+            360.0f / hand2->reduction, handReferenced, offset)) return false;
+    hand2->OpenedAngle += offset;
+    hand2->ClosedAngle += offset;
+    return true;
 }
 void DummyRobot::InvalidateHandCalibration()
 {

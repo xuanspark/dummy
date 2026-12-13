@@ -15,6 +15,7 @@
 #include "rgb.hpp"
 #include "rgb_memory.hpp"
 #include "runtime_failure.hpp"
+#include "pending_actions.hpp"
 #define ALL 0
 
 // EEPROM 地址分配
@@ -362,6 +363,7 @@ public:
     void ApplyEmergencyBrake();
     bool CanTransmit(uint8_t command, const uint8_t* data) const;
     volatile uint32_t stopEpoch = 0;
+    PendingActions pendingActions;
     volatile bool taskActive = false;
     // 运动中的暂停先登记，当前指令完成后再切换到 PAUSED。
     volatile bool pauseRequested = false;
@@ -445,7 +447,9 @@ public:
             char text[128];
             uint8_t channel;
             uint32_t request;
+            uint32_t faultEpoch;
         };
+        uint32_t activeFaultEpoch = 0;
         uint8_t activeChannel = 0;
         uint32_t activeRequest = 0;
         volatile bool teachPending = false;
@@ -461,7 +465,7 @@ private:
     uint32_t idleNotHoldingSince[6] = {};
     void MarkNodesEnabled(uint8_t first, uint8_t last);
     bool StoreHandCalibration();
-    void ReReferenceHandAtOpenLimit();
+    bool ReReferenceHandAtOpenLimit();
     // 手爪标定期间整机失能、只使能手爪；动作判定改为检查手爪使能。
     volatile bool handCalibrationActive = false;
     // 本次 REF 上电后手爪已在张开限位定位过；HD_POS 需要该条件。
