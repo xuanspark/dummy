@@ -7,6 +7,7 @@
 ```powershell
 cd host-pc/backend
 python -m pip install -r requirements-dev.txt
+$env:PYTHONPATH = "../../shared/device"
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8017
 ```
 
