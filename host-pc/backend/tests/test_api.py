@@ -46,6 +46,14 @@ def test_limit_validation_and_missing_records(client, point_data):
     assert client.get("/api/programs").json() == []
 
 
+def test_delete_program(client, point_data):
+    program = client.post("/api/programs", json={"name": "删除程序", "points": [point_data]}).json()
+    response = client.delete(f"/api/programs/{program['id']}")
+    assert response.status_code == 200
+    assert response.json()["deleted"] is True
+    assert client.get(f"/api/programs/{program['id']}").status_code == 404
+
+
 def test_concurrent_submission_and_cancel(client, point_data):
     point = {**point_data, "dwell_ms": 2000}
     first = client.post("/api/motion", json=point).json()["task_id"]

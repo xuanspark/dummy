@@ -34,6 +34,14 @@ def update_program(program_id: int, body: ProgramBody, request: Request):
     )
 
 
+@router.delete("/programs/{program_id}")
+def delete_program(program_id: int, request: Request):
+    status = request.app.state.runtime.status()
+    if status.get("active_task_id") or status.get("teaching"):
+        raise ValueError("程序执行或示教期间不能删除程序")
+    return request.app.state.store.delete_program(program_id)
+
+
 @router.post("/teach/prepare")
 def prepare(request: Request):
     runtime = request.app.state.runtime

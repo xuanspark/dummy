@@ -14,6 +14,14 @@ def test_program_persistence_and_order(tmp_path, point_data):
     assert [point["joints_deg"][0] for point in loaded["points"]] == [0, 10]
 
 
+def test_delete_program_removes_points(tmp_path, point_data):
+    store = Store(tmp_path / "test.db")
+    program = store.save_program("待删除程序", "", [point_data])
+    assert store.delete_program(program["id"]) == {"id": program["id"], "deleted": True}
+    with pytest.raises(KeyError):
+        store.get_program(program["id"])
+
+
 def test_invalid_update_and_name_conflict_keep_old_data(tmp_path, point_data):
     store = Store(tmp_path / "test.db")
     old = store.save_program("原程序", "", [point_data])

@@ -5200,7 +5200,10 @@
 		}
 		if (parts[0] === "programs") {
 			const program = programs.find((item) => item.id === parts[1]);
-			if (parts.length === 1 && method === "GET") return clone(programs);
+			if (parts.length === 1 && method === "GET") return clone(programs.map((item) => ({
+				...item,
+				point_count: item.points.length
+			})));
 			if (method === "GET") {
 				if (!program) throw new Error("示教程序不存在");
 				return clone(program);
@@ -5220,6 +5223,15 @@
 			if (parts[2] === "run") {
 				if (!program) throw new Error("示教程序不存在");
 				return startTask(program.points.slice(body.start_index || 0), body.loops || 1);
+			}
+			if (method === "DELETE") {
+				if (!program) throw new Error("示教程序不存在");
+				programs = programs.filter((item) => item.id !== program.id);
+				save();
+				return {
+					id: program.id,
+					deleted: true
+				};
 			}
 			if (!["POST", "PUT"].includes(method)) throw new Error("离线预览暂不支持该操作");
 			if (method === "PUT" && (!program || body.expected_revision !== program.revision)) throw new Error("程序已变化，请重新载入");
@@ -6709,6 +6721,25 @@
 				if (dirty.value && !await props.bench.confirm("切换程序", "当前修改尚未保存，确认切换？")) return;
 				return props.bench.perform(async () => apply(await request(`/programs/${item.id}`)), "程序已载入");
 			}
+			async function removeProgram(item) {
+				if (!item?.id || props.bench.state.busy) return;
+				if (!await props.bench.confirm("删除示教程序", `将删除“${item.name}”及其中的 ${item.point_count ?? "所有"} 个点位，是否继续？`)) return;
+				await props.bench.perform(async () => {
+					await request(`/programs/${item.id}`, "DELETE");
+					await reload();
+					if (program.id === item.id) {
+						const next = programs.value[0];
+						if (next) apply(await request(`/programs/${next.id}`));
+						else apply({
+							id: null,
+							name: "示教程序 01",
+							note: "",
+							points: [],
+							revision: null
+						});
+					}
+				}, "示教程序已删除");
+			}
 			async function saveData() {
 				const body = {
 					name: program.name,
@@ -6728,6 +6759,22 @@
 				if (program.points.length >= 1e3) return;
 				program.points.push(newPoint());
 				selected.value = program.points.length - 1;
+				dirty.value = true;
+			}
+			async function removePoint(index) {
+				if (mode.value !== "edit" || props.bench.state.busy) return;
+				if (!await props.bench.confirm("删除示教点位", `确定删除第 ${index + 1} 个点位吗？`)) return;
+				program.points.splice(index, 1);
+				selected.value = Math.min(selected.value, Math.max(0, program.points.length - 1));
+				dirty.value = true;
+			}
+			function movePoint(index, offset) {
+				if (mode.value !== "edit" || props.bench.state.busy) return;
+				const target = index + offset;
+				if (target < 0 || target >= program.points.length) return;
+				const [point] = program.points.splice(index, 1);
+				program.points.splice(target, 0, point);
+				selected.value = target;
 				dirty.value = true;
 			}
 			function changeHand(point, value) {
@@ -6838,8 +6885,11 @@
 				jointLimits,
 				create,
 				select,
+				removeProgram,
 				save,
 				add,
+				removePoint,
+				movePoint,
 				changeHand,
 				handValue,
 				record,

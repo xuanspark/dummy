@@ -5,6 +5,10 @@
 .program-library .icon-button { width: 24px; height: 24px; }
 .program-list { flex: 1; min-height: 0; overflow: auto; padding: 0 7px 9px; }
 .program-item { display: flex; align-items: center; width: 100%; gap: 9px; padding: 13px 9px; text-align: left; background: none; border: 1px solid transparent; border-radius: 6px; margin-bottom: 4px; }
+.program-row { display: flex; align-items: center; gap: 2px; }
+.program-row .program-item { flex: 1; min-width: 0; }
+.program-delete, .point-delete { border: 0; background: transparent; color: #d27b83; cursor: pointer; font-size: 17px; line-height: 1; }
+.program-delete:disabled, .point-delete:disabled, .point-action:disabled { opacity: .35; cursor: not-allowed; }
 .program-item.active { background: #eef4fd; border-color: #dee9f8; }
 .program-number { font: 11px "Consolas", monospace; color: #aab8ca; }
 .program-item.active .program-number { color: #6390ce; }
@@ -39,7 +43,7 @@
 .point-table th { font-size: 10px; font-weight: 400; color: #8a9eb6; height: 32px; background: #f9fbfe; position: sticky; top: 0; z-index: 1; }
 .point-table th small { font-size: 8px; color: #b3c0d0; }
 .point-table th:first-child { width: 46px; }
-.point-table th:last-child { width: 36px; }
+.point-table th:last-child { width: 128px; }
 .point-table td { padding: 6px 3px; border-bottom: 1px solid #eef2f7; }
 .point-table input { width: 100%; background: transparent; border-color: transparent; padding: 5px 3px; text-align: center; border-radius: 3px; font: 11px "Consolas", monospace; appearance: textfield; }
 .point-table input::-webkit-inner-spin-button { appearance: none; }
@@ -51,6 +55,8 @@
 .selected .point-number i { background: #6498de; }
 .point-play { display: grid; place-items: center; width: 25px; height: 25px; background: #fff; border: 1px solid #dfebfb; border-radius: 5px; color: #75a0dc; }
 .point-play > svg { width: 11px; height: 11px; }
+.point-actions { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.point-action { border: 0; background: transparent; color: #779bc9; cursor: pointer; font-size: 13px; padding: 2px 3px; }
 .points-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 150px; height: calc(100% - 32px); color: #a9b7ca; font-size: 10px; }
 .empty-cross { display: grid; place-items: center; width: 46px; height: 46px; border: 1px dashed #c8d7ec; border-radius: 12px; margin-bottom: 3px; }
 .empty-cross svg { width: 25px; height: 25px; stroke-width: 1; color: #92aecf; }

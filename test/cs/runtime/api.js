@@ -161,7 +161,7 @@ export async function request(path, method = 'GET', body) {
   }
   if (parts[0] === 'programs') {
     const program = programs.find(item => item.id === parts[1])
-    if (parts.length === 1 && method === 'GET') return clone(programs)
+    if (parts.length === 1 && method === 'GET') return clone(programs.map(item => ({ ...item, point_count: item.points.length })))
     if (method === 'GET') {
       if (!program) throw new Error('示教程序不存在')
       return clone(program)
@@ -176,6 +176,12 @@ export async function request(path, method = 'GET', body) {
     if (parts[2] === 'run') {
       if (!program) throw new Error('示教程序不存在')
       return startTask(program.points.slice(body.start_index || 0), body.loops || 1)
+    }
+    if (method === 'DELETE') {
+      if (!program) throw new Error('示教程序不存在')
+      programs = programs.filter(item => item.id !== program.id)
+      save()
+      return { id: program.id, deleted: true }
     }
     if (!['POST', 'PUT'].includes(method)) throw new Error('离线预览暂不支持该操作')
     if (method === 'PUT' && (!program || body.expected_revision !== program.revision)) throw new Error('程序已变化，请重新载入')
