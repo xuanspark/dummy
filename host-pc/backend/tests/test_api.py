@@ -54,6 +54,16 @@ def test_delete_program(client, point_data):
     assert client.get(f"/api/programs/{program['id']}").status_code == 404
 
 
+def test_delete_program_is_blocked_while_teaching_or_running(client, point_data):
+    program = client.post("/api/programs", json={"name": "锁定程序", "points": [point_data]}).json()
+    assert client.post("/api/teach/mode", json={"enabled": True}).status_code == 200
+    assert client.delete(f"/api/programs/{program['id']}").status_code == 422
+    assert client.post("/api/teach/mode", json={"enabled": False}).status_code == 200
+    task = client.post(f"/api/programs/{program['id']}/run", json={}).json()
+    assert client.delete(f"/api/programs/{program['id']}").status_code == 422
+    client.post(f"/api/tasks/{task['task_id']}/control", json={"command": "cancel"})
+
+
 def test_concurrent_submission_and_cancel(client, point_data):
     point = {**point_data, "dwell_ms": 2000}
     first = client.post("/api/motion", json=point).json()["task_id"]
