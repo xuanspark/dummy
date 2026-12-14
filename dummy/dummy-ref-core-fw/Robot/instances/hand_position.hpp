@@ -20,7 +20,8 @@ inline bool openOffset(float error, float turn, bool referenced, float& offset)
 {
     if (!std::isfinite(error) || !std::isfinite(turn) || turn <= 0) return false;
     offset = referenced ? 0 : std::round(error / turn) * turn;
-    return within(100, error - offset);
+    // 已建立参考后，开端点存在机械接触回差，使用端点容差；首次整圈校正仍使用位置精度。
+    return referenced ? withinEndpoint(100, error) : within(100, error - offset);
 }
 
 // 降电流后的机械回弹与位置模式的目标误差分开。须持续接触且读数稳定。

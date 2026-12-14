@@ -989,7 +989,8 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
                 } else {
                     // 保持接触时不切换位置环，避免切换时卸力回弹。仍按实际角度确认。
                     const float contact = hand2->angle;
-                    if (HasHandReference() && fabsf(contact - hand2->OpenedAngle) <= 0.2f &&
+                    if (HasHandReference() &&
+                        HandPosition::inHoldRange(contact - hand2->OpenedAngle) &&
                         hand2->HoldWithCurrent(false)) {
                         openHold = true;
                         nearEndMs = 0;
