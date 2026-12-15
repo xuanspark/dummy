@@ -13,11 +13,14 @@ async () => {
   const button = code => buttons().find(item => item.querySelector('b')?.textContent === code)
   const statusName = () => document.querySelector('.robot-status b').textContent.trim()
   const dialog = () => document.querySelector('[role="dialog"]')
+  const dialogButton = primary => dialog().querySelector(primary
+    ? '.dialog-actions .button.primary'
+    : '.dialog-actions .button:not(.primary)')
   const confirm = async () => {
     await waitFor(dialog, '未显示恢复确认窗口')
     dialog().querySelector('input[type="checkbox"]').click()
     await pause(30)
-    Array.from(dialog().querySelectorAll('button')).find(item => item.textContent === '确认执行').click()
+    dialogButton(true).click()
     await waitFor(() => !dialog(), '恢复确认窗口未关闭')
   }
   const controls = []
@@ -61,7 +64,7 @@ async () => {
   button('RESUME').click()
   await waitFor(dialog, '暂停恢复缺少确认')
   const pauseTitle = dialog().querySelector('h2').textContent
-  Array.from(dialog().querySelectorAll('button')).find(item => item.textContent === '返回').click()
+  dialogButton(false).click()
   await waitFor(() => !button('RESUME').disabled, '取消确认后恢复按钮未复原')
   if (controls.length) throw new Error('取消确认不应提交恢复指令')
   button('RESUME').click()

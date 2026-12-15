@@ -6,6 +6,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import sys
 from threading import Thread
 from urllib.parse import urlsplit
 
@@ -13,6 +14,8 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "shared/device"))
+from robot_link.catalog import command_catalog
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -62,6 +65,8 @@ def verify(browser, edition, folder):
                 body = {"ports": list(available_ports)}
         elif path == "/api/device/logs":
             body = {"cursor": 0, "entries": []}
+        elif path == "/api/device/commands":
+            body = command_catalog()
         elif path in ("/api/device/connect", "/api/device/disconnect"):
             calls.append({"path": path, "body": route.request.post_data_json})
             if path.endswith("/connect") and failures["connect"]:
