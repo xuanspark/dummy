@@ -6,7 +6,7 @@ import MotionControl from './MotionControl/MotionControl.vue'
 import Teach from './Teach/Teach.vue'
 import DeviceDiagnostics from './DeviceDiagnostics/DeviceDiagnostics.vue'
 import BaudRate from './BaudRate/BaudRate.vue'
-import { completeCommand, terminalDisplay } from '../terminalCommands.mjs'
+import { completeCommand, createCommandHistory, terminalDisplay } from '../terminalCommands.mjs'
 
 export default defineComponent({
   components: { Icon, BasicSettings, MotionControl, Teach, DeviceDiagnostics, BaudRate },
@@ -25,8 +25,7 @@ export default defineComponent({
     const filter = ref('all')
     const followOutput = ref(true)
     const suggestions = ref([])
-    const history = []
-    let historyIndex = 0
+    const commandHistory = createCommandHistory()
     const lines = computed(() => bench.state.logs
       .map(terminalDisplay)
       .filter(item => filter.value === 'all' || (filter.value === 'error' ? item.error : item.direction === filter.value)))
@@ -38,15 +37,13 @@ export default defineComponent({
       const value = input.value.trim()
       if (!value) return
       suggestions.value = []
-      history.push(value)
-      historyIndex = history.length
+      commandHistory.push(value)
       input.value = ''
       bench.command(value)
     }
     function recall(step) {
       suggestions.value = []
-      historyIndex = Math.max(0, Math.min(history.length, historyIndex + step))
-      input.value = history[historyIndex] || ''
+      input.value = commandHistory.recall(step, input.value)
     }
     function complete() {
       const result = completeCommand(input.value, bench.state.commands)

@@ -1,5 +1,6 @@
 import { computed, defineComponent, nextTick, ref, watch } from 'vue'
 import { useWorkbench } from './useWorkbench.js'
+import { createCommandHistory } from './terminalCommands.mjs'
 import Icon from './components/Icon.vue'
 import BasicSettings from './views/BasicSettings/BasicSettings.vue'
 import MotionControl from './views/MotionControl/MotionControl.vue'
@@ -14,8 +15,7 @@ export default defineComponent({
     const terminal = ref(null)
     const input = ref('')
     const filter = ref('all')
-    const logHistory = []
-    let historyIndex = 0
+    const commandHistory = createCommandHistory()
     const pages = [
       { key: 'settings', name: '基础配置', detail: '设备维护与参数管理', component: 'BasicSettings', icon: 'sliders' },
       { key: 'motion', name: '运动控制', detail: '六轴运动与末端控制', component: 'MotionControl', icon: 'motion' },
@@ -30,14 +30,12 @@ export default defineComponent({
     function submit() {
       const value = input.value.trim()
       if (!value) return
-      logHistory.push(value)
-      historyIndex = logHistory.length
+      commandHistory.push(value)
       input.value = ''
       bench.command(value)
     }
     function recall(direction) {
-      historyIndex = Math.max(0, Math.min(logHistory.length, historyIndex + direction))
-      input.value = logHistory[historyIndex] || ''
+      input.value = commandHistory.recall(direction, input.value)
     }
     return { bench, state: bench.state, connection: bench.connection, page, current, pages, terminal, input, lines, filter, submit, recall }
   },

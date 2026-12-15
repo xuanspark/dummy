@@ -1,6 +1,6 @@
 {
   "versions": {
-    "local": "1.11.0",
+    "local": "1.11.1",
     "ros2": "0.13.0"
   },
   "sources": {
@@ -8,7 +8,7 @@
     "devtools/html_preview/plugin.mjs": "2f7dae10a92c3c5558d376ec1b446c22869e17ee6b75a15b219747a1970c4fc3",
     "devtools/html_preview/sync.mjs": "bb955dd3f23b20f7553670658624e5768e368ee2e63de43fdd2ac3dbc56b0f54",
     "host-pc/frontend/LiveApp.vue": "d3ebf5e7d5e4434a3eac3fab3df0d591041cba12e1dba19d267f04d04c358040",
-    "host-pc/frontend/package.json": "18baafd986b6dfbfbbbcb5266015f464d17f2446d9f4d2ec48f987ebf2634325",
+    "host-pc/frontend/package.json": "3502c6c6e29781e8bb70d3a686cb88282c604eb30e011760f7459d691332e0f0",
     "shared/pages/BasicSettings/page.css": "30147d9dcdf7d7b92356360e7715929d082b5212c9d25ede497873c613b67e70",
     "shared/pages/BasicSettings/page.html": "478dd23b57b629aa405d5923c1d53350df0d05bac14aff727a07dc5fed294c2b",
     "shared/pages/BaudRate/page.css": "30147d9dcdf7d7b92356360e7715929d082b5212c9d25ede497873c613b67e70",
@@ -31,7 +31,7 @@
     "shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.js": "e72c230fc873804b007d0bf669a35a7f909089943339d81f3fe2cdc8ffe71ebb",
     "shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue": "c6d46e29112461d8df0ee6bbfb985056a7128eb270071f5e8f6970a1eb0e880e",
     "shared/workbench/Integrated/Integrated.css": "a4fd0a88a5a7985f0d1e412e8fb00212d142d71b8d2aa59741e91129e80a3208",
-    "shared/workbench/Integrated/Integrated.js": "1865f7610c51540855afe712dd3c7faeb56b82ddd2950c52680aa3b5e49b81ea",
+    "shared/workbench/Integrated/Integrated.js": "940e7d1d7e9cb48a813771567def5ac252bfa18e730bbdc9dce23fce56f8c61f",
     "shared/workbench/Integrated/Integrated.vue": "d14c61ce3e8588d4d7e1869ba9fec4de0f6a6b2f84440ffd2de008e3ff37ef22",
     "shared/workbench/Integrated/MotionControl/MotionControl.css": "15b7bbf39372537178d0153022661ee4325174b938c90306a4e636b40a21c42b",
     "shared/workbench/Integrated/MotionControl/MotionControl.js": "bcfc8bd349473417939580cfa94cae647149ca5e4b3fb222a46fe4b2f2f451d6",
@@ -40,7 +40,7 @@
     "shared/workbench/Integrated/Teach/Teach.js": "ca9ceb8abb2630f397d8cdb5cae885fba038c6a8d9eebbac3f89e8a57ef7421e",
     "shared/workbench/Integrated/Teach/Teach.vue": "e3ed4650f0e826c09572720d3a35b760dd8268fbf390f58fd6f659e882de264d",
     "shared/workbench/Workbench.css": "327ebe67bf5fece89e25d4230fa4a67fcc40c217cc0d1176f56a41e4cab3c402",
-    "shared/workbench/Workbench.js": "23e8f99b48863e26bd7cbe1ac896b2fd6100a1e0466309f9c65333ae7a0eb125",
+    "shared/workbench/Workbench.js": "9959fcc75004af1d4ab6018182dd95c46dd90af1dfe922dafc71eed267fefec2",
     "shared/workbench/Workbench.vue": "a2424de984dcb57194f9134d850b04955c34aba34d603525fb258e2cb7e268fd",
     "shared/workbench/api.js": "bd44c4a9d6a9984bafcaf1f71079508964f7c140bdeac9ccb8afcc3bd6d481f7",
     "shared/workbench/components/Icon.vue": "13a032e3e69379c2067dfdfd4745619ca88a9c23486012f3ad2c78c0b37cac73",
@@ -49,7 +49,7 @@
     "shared/workbench/diagnostics.mjs": "b34e7e92792838f3a60688f8c644eb58856e1c3068b8eb7a8ad72699d1eac32b",
     "shared/workbench/statusChannel.mjs": "f5ac276ffe21f211088818ad33e461d5316b6efcde080dd50fb18f06d090a3b1",
     "shared/workbench/statusUpdates.mjs": "da60c2f7a990fb6aa137494837c96c9e327f7d386e4f2fe8811e066065e7ffb2",
-    "shared/workbench/terminalCommands.mjs": "d05a9f7c485f43d1a56a16ac8eaa896c080ab384c0783d8ee8775adc5b3964bf",
+    "shared/workbench/terminalCommands.mjs": "ae0e35a511058cea8322d4d32c855e6bfbeb6028e6d2c7ad790b060d5e24f66f",
     "shared/workbench/terminalLog.mjs": "fe645a1c2ea27d7052fdc45a861253af18581609d271975cf8867a9bec04ee0b",
     "shared/workbench/useWorkbench.js": "c5f9516f62fb3339072a95f72adeca4d802da3d91fea2b18fadf2b1bde363ba8",
     "shared/workbench/views/BasicSettings/BasicSettings.css": "f3e2bfdc896ef750d4909e5c66602003d3630ed7fb7833a95f237ac70a10d190",
@@ -88,7 +88,7 @@
     "test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js": "e72c230fc873804b007d0bf669a35a7f909089943339d81f3fe2cdc8ffe71ebb",
     "test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue": "c6d46e29112461d8df0ee6bbfb985056a7128eb270071f5e8f6970a1eb0e880e",
     "test/cs/source/Integrated/Integrated.css": "a4fd0a88a5a7985f0d1e412e8fb00212d142d71b8d2aa59741e91129e80a3208",
-    "test/cs/source/Integrated/Integrated.js": "1865f7610c51540855afe712dd3c7faeb56b82ddd2950c52680aa3b5e49b81ea",
+    "test/cs/source/Integrated/Integrated.js": "940e7d1d7e9cb48a813771567def5ac252bfa18e730bbdc9dce23fce56f8c61f",
     "test/cs/source/Integrated/Integrated.vue": "d14c61ce3e8588d4d7e1869ba9fec4de0f6a6b2f84440ffd2de008e3ff37ef22",
     "test/cs/source/Integrated/MotionControl/MotionControl.css": "15b7bbf39372537178d0153022661ee4325174b938c90306a4e636b40a21c42b",
     "test/cs/source/Integrated/MotionControl/MotionControl.js": "bcfc8bd349473417939580cfa94cae647149ca5e4b3fb222a46fe4b2f2f451d6",
@@ -97,7 +97,7 @@
     "test/cs/source/Integrated/Teach/Teach.js": "ca9ceb8abb2630f397d8cdb5cae885fba038c6a8d9eebbac3f89e8a57ef7421e",
     "test/cs/source/Integrated/Teach/Teach.vue": "e3ed4650f0e826c09572720d3a35b760dd8268fbf390f58fd6f659e882de264d",
     "test/cs/source/Workbench.css": "327ebe67bf5fece89e25d4230fa4a67fcc40c217cc0d1176f56a41e4cab3c402",
-    "test/cs/source/Workbench.js": "23e8f99b48863e26bd7cbe1ac896b2fd6100a1e0466309f9c65333ae7a0eb125",
+    "test/cs/source/Workbench.js": "9959fcc75004af1d4ab6018182dd95c46dd90af1dfe922dafc71eed267fefec2",
     "test/cs/source/Workbench.vue": "a2424de984dcb57194f9134d850b04955c34aba34d603525fb258e2cb7e268fd",
     "test/cs/source/api.js": "bd44c4a9d6a9984bafcaf1f71079508964f7c140bdeac9ccb8afcc3bd6d481f7",
     "test/cs/source/components/Icon.vue": "13a032e3e69379c2067dfdfd4745619ca88a9c23486012f3ad2c78c0b37cac73",
@@ -106,7 +106,7 @@
     "test/cs/source/diagnostics.mjs": "b34e7e92792838f3a60688f8c644eb58856e1c3068b8eb7a8ad72699d1eac32b",
     "test/cs/source/statusChannel.mjs": "f5ac276ffe21f211088818ad33e461d5316b6efcde080dd50fb18f06d090a3b1",
     "test/cs/source/statusUpdates.mjs": "da60c2f7a990fb6aa137494837c96c9e327f7d386e4f2fe8811e066065e7ffb2",
-    "test/cs/source/terminalCommands.mjs": "d05a9f7c485f43d1a56a16ac8eaa896c080ab384c0783d8ee8775adc5b3964bf",
+    "test/cs/source/terminalCommands.mjs": "ae0e35a511058cea8322d4d32c855e6bfbeb6028e6d2c7ad790b060d5e24f66f",
     "test/cs/source/terminalLog.mjs": "fe645a1c2ea27d7052fdc45a861253af18581609d271975cf8867a9bec04ee0b",
     "test/cs/source/useWorkbench.js": "c5f9516f62fb3339072a95f72adeca4d802da3d91fea2b18fadf2b1bde363ba8",
     "test/cs/source/views/BasicSettings/BasicSettings.css": "f3e2bfdc896ef750d4909e5c66602003d3630ed7fb7833a95f237ac70a10d190",
@@ -120,7 +120,7 @@
     "test/cs/source/views/Teach/Teach.vue": "4bd97472b1ad48465e3946794fc6d1ecc151dc6418981b747af92c9c94f2ef9c"
   },
   "outputs": {
-    "assets/workbench.js": "c66895d75666283bdd2f41f15d1aef5d29f58ec7341a2b84e3907e8ce729f49d",
-    "assets/workbench.css": "1a582347c643d11ef1af9c01602217b51233205a7d0e6d551e354009877afba6"
+    "assets/workbench.js": "f4243e2b0d684c81d4d7234a3b296ea2cfeba8282a0d294a701cef35877e2498",
+    "assets/workbench.css": "6f48e3c98e4a8bb4004c54adaae3b99c1d76d226540daf50c478aea5db750f0d"
   }
 }

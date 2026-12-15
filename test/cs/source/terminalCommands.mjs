@@ -10,6 +10,30 @@ export function completeCommand(value, commands) {
   return { value: common, matches }
 }
 
+export function createCommandHistory(limit = 100) {
+  const entries = []
+  let index = 0
+  let draft = ''
+
+  function push(value) {
+    const command = value.trim()
+    if (!command) return
+    if (entries.at(-1) !== command) entries.push(command)
+    if (entries.length > limit) entries.shift()
+    index = entries.length
+    draft = ''
+  }
+
+  function recall(step, currentValue = '') {
+    if (!entries.length) return currentValue
+    if (index === entries.length && step < 0) draft = currentValue
+    index = Math.max(0, Math.min(entries.length, index + step))
+    return index === entries.length ? draft : entries[index]
+  }
+
+  return { push, recall, size: () => entries.length }
+}
+
 export function terminalDisplay(row) {
   const markers = { tx: '>>>', rx: '<<<', error: '!!!', system: '·' }
   const envelope = row.direction === 'tx' ? /^T:(\d+) / : row.direction === 'rx' ? /^R:(\d+) / : null
