@@ -453,11 +453,13 @@ body:has(.test-board-preview) {
 
 /* ROS 正式窗口直接占满可用视口，避免测试版缩放外壳在浏览器中产生左右裁切。 */
 body:not(.board-two) .test-board-preview {
+  position: fixed;
   left: 0;
   top: 0;
   width: 1440px;
   max-width: none;
   height: 970px;
+  overflow: hidden;
   margin: 0;
   transform: scale(0.72);
   transform-origin: top left;
@@ -467,6 +469,30 @@ body:not(.board-two) .test-board-preview {
 body:not(.board-two) .test-board-preview .integrated-shell {
   height: 100%;
   max-height: none;
+}
+
+/* 正式运动组件保留目标角度输入和单轴执行按钮，四列必须保留完整空间。 */
+body:not(.board-two) .test-board-content :is(.joint-column-heading, .joint-row) {
+  grid-template-columns: 92px minmax(0, 1fr) 78px 64px;
+  gap: 7px;
+}
+
+body:not(.board-two) .test-board-content .joint-name {
+  gap: 5px;
+}
+
+body:not(.board-two) .test-board-content .joint-name small {
+  min-width: 0;
+}
+
+body:not(.board-two) .test-board-content .joint-row .unit-input {
+  min-width: 0;
+}
+
+body:not(.board-two) .test-board-content .joint-row .button {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 2px;
 }
 
 @media (max-width: 980px) {
