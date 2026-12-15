@@ -37,6 +37,7 @@
       <div v-if="state.notice" class="page-alert notice" role="status">{{ state.notice }}</div>
 
       <main class="page-content">
+        <RobotPreview :status="state.status" />
         <KeepAlive>
           <component :is="currentPage.component" :execute-command="executeCommand" />
         </KeepAlive>

@@ -27,6 +27,7 @@
         </div>
       </header>
       <main>
+        <RobotPreview :status="state.status" />
         <div v-if="state.error" class="alert error" role="alert">{{ state.error }}</div>
         <div v-if="state.notice" class="alert notice" role="status">{{ state.notice }}</div>
         <div v-if="state.status.simulation" class="simulation-note">当前连接软件模拟设备，运动结果不代表真实机械臂性能。</div>

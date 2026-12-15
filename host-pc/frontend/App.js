@@ -5,10 +5,11 @@ import Teach from './views/Teach/Teach.vue'
 import ControlToolbar from './components/ControlToolbar/ControlToolbar.vue'
 import { request } from './api/client.js'
 import { state, refresh, perform, logMessage } from './stores/workbench.js'
+import RobotPreview from './RobotPreview/RobotPreview.vue'
 
 export default defineComponent({
   name: 'App',
-  components: { BasicSettings, MotionControl, Teach, ControlToolbar },
+  components: { BasicSettings, MotionControl, Teach, ControlToolbar, RobotPreview },
   setup() {
     const connection = reactive({ endpoint: 'COM3', baudRate: '115200' })
     const terminalCommand = ref('')

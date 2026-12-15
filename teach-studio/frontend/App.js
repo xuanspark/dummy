@@ -3,10 +3,11 @@ import BasicSettings from './views/BasicSettings/BasicSettings.vue'
 import MotionControl from './views/MotionControl/MotionControl.vue'
 import Teach from './views/Teach/Teach.vue'
 import { state, stateNames, refresh, control } from './stores/workbench.js'
+import RobotPreview from './RobotPreview/RobotPreview.vue'
 
 export default defineComponent({
   name: 'App',
-  components: { BasicSettings, MotionControl, Teach },
+  components: { BasicSettings, MotionControl, Teach, RobotPreview },
   setup() {
     let timer
     onMounted(() => {
