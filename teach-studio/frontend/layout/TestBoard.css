@@ -1,0 +1,482 @@
+#app {
+  display: block;
+  min-width: 720px;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body {
+  --test-board-scale: 0.72;
+  --panel-border: #b9cfe2;
+  --panel-shadow: 0 6px 20px #183c6026;
+  --panel-ink: #284c6c;
+  --panel-tint: #edf5fb;
+}
+
+.test-board-preview {
+  position: relative;
+  left: 50%;
+  top: 50%;
+  width: 1566.667px;
+  max-width: calc(100% / var(--test-board-scale));
+  height: calc(100dvh / var(--test-board-scale));
+  margin: 0;
+  transform: translate(-50%, -50%) scale(var(--test-board-scale));
+  transform-origin: center;
+}
+
+body:not(.board-two) .test-board-preview {
+  --preview-height: 860px;
+  --panel-gap: 6px;
+  --bottom-space: 7px;
+  --control-width: 786px;
+  width: calc(999.296px + var(--panel-gap) + var(--control-width));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.test-board-preview .app-header .board-pages {
+  margin-right: auto;
+}
+
+.test-board-preview .app-header .board-pages button {
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.test-board-preview .app-header .board-pages button.active {
+  background: #e6f1fc;
+}
+
+/* 双栏以预览高度为上限，较矮的窗口优先为七轴控件留出空间。 */
+body:not(.board-two) .test-board-preview .integrated-shell {
+  align-self: center;
+  height: 100%;
+  /* 顶栏、连接栏、诊断栏及其间距共约 147px。 */
+  max-height: calc(147px + var(--preview-height) + var(--bottom-space));
+}
+
+body:not(.board-two) .test-board-content {
+  grid-template-columns: max(28%, calc(100% - var(--control-width) - var(--panel-gap))) minmax(0, 1fr);
+  max-height: calc(var(--preview-height) + var(--bottom-space));
+  grid-template-rows: minmax(0, 1fr) clamp(132px, calc(100% - 626px), 234px);
+  padding-bottom: var(--bottom-space);
+  gap: var(--panel-gap);
+}
+
+body:not(.board-two) .test-board-preview .test-board-control-stack :is(.quick, .segment-label) span {
+  font-size: 14.5px;
+}
+
+body:not(.board-two) .test-board-preview .connection-bar {
+  padding-inline: 6px;
+  grid-template-columns: minmax(166px, 1.6fr) minmax(148px, .85fr) 1fr
+    repeat(3, minmax(80px, 1fr)) minmax(90px, .85fr) minmax(126px, 1fr);
+}
+
+body:not(.board-two) .test-board-preview :is(.connection-status, .robot-status) {
+  padding-left: 12px;
+  justify-content: center;
+}
+
+body:not(.board-two) .test-board-preview .motion-layout .joint-footer {
+  justify-content: space-between;
+  padding-inline: 5px;
+}
+
+body:not(.board-two) .test-board-preview .joint-footer input {
+  width: 68px;
+  text-align: center;
+}
+
+body:not(.board-two) .test-board-preview .motion-layout .joint-name {
+  justify-content: space-between;
+  padding-right: 9px;
+  border-right: 1px solid #d4e2ee;
+}
+
+body:not(.board-two) .test-board-content :is(.joint-row, .joint-column-heading) {
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 12px;
+}
+
+body:not(.board-two) .test-board-preview .motion-layout .joint-slider span {
+  flex-basis: 48px;
+}
+
+body:not(.board-two) .test-board-preview .terminal-output {
+  line-height: 1.35;
+}
+
+body:not(.board-two) .test-board-preview .terminal-heading {
+  padding-inline: 6px;
+}
+
+@container (height < 740px) {
+  body:not(.board-two) .test-board-control-stack {
+    --control-height: clamp(36px, calc(16cqh - 74px), 44px);
+  }
+
+  body:not(.board-two) .test-board-preview .motion-layout .joint-name b {
+    height: 21px;
+  }
+}
+
+.test-board-preview .system-strip {
+  background: #31465e;
+}
+
+.test-board-preview .preview-label {
+  color: #ffe0a3;
+}
+
+.test-board-preview .app-header {
+  min-height: 34px;
+}
+
+.test-board-preview .connection-bar[inert] .quick {
+  opacity: .5;
+}
+
+.test-board-preview .joint-slider input:disabled {
+  pointer-events: none;
+}
+
+.test-board-preview .workspace-body {
+  display: block;
+  min-height: 0;
+  margin: 0 8px;
+  overflow: auto;
+}
+
+.test-board-preview .integrated-shell {
+  grid-template-rows: 20px 34px 48px auto minmax(0, 1fr);
+}
+
+.test-board-content {
+  display: grid;
+  container-type: size;
+  grid-template-columns: max(28%, calc(100% - 822px)) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) clamp(148px, min(31%, 100% - 596px), 34%);
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 8px;
+  padding: 0 0 7px;
+  overflow: hidden;
+}
+
+.test-board-pane {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid #d4e2ee;
+  border-radius: 7px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.test-board-pane > * {
+  min-width: 0;
+  height: 100%;
+  padding: 8px 12px;
+  overflow: hidden;
+}
+
+.test-board-preview-pane {
+  grid-area: 1 / 1 / -1 / 2;
+  width: 100%;
+  align-self: start;
+  height: min(100%, var(--preview-height, 100%));
+}
+
+.test-board-preview-pane > .robot-preview-card {
+  height: 100%;
+  padding: 0;
+}
+
+/* 双栏读数排成一行，腾出的高度用于下移底座。 */
+body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  line-height: 16px;
+  column-gap: 0;
+}
+
+.test-board-control-stack {
+  container-type: inline-size;
+  --panel-padding: 6px;
+  --button-width: calc((100cqw - 2 * var(--panel-padding) - 8 * var(--control-gap)) / 8);
+  --query-height: var(--control-height);
+  --control-height: clamp(36px, calc(20cqh - 74px), 44px);
+  --control-gap: 3px;
+  --section-gap: 3px;
+  position: relative;
+  display: grid;
+  grid-template-rows: calc(5 * var(--control-height) + 38px) minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.test-board-control-stack > .test-board-pane {
+  min-height: 0;
+  /* 内描边避免不同屏幕缩放比例下边框取整造成行宽偏差。 */
+  border: 0;
+  box-shadow: inset 0 0 0 1px #d4e2ee;
+}
+
+.test-board-control-stack > .test-board-pane > * {
+  height: 100%;
+}
+
+.test-board-control-stack .basic-layout,
+.test-board-control-stack .motion-layout {
+  min-width: 0;
+  width: 100%;
+  padding-inline: var(--panel-padding);
+}
+
+.test-board-control-stack .basic-layout {
+  gap: var(--section-gap);
+  padding: var(--panel-padding);
+  grid-template-rows: var(--query-height) calc(2 * var(--control-height) + 7px) repeat(2, calc(var(--control-height) + 5px));
+}
+
+.test-board-control-stack .query-line {
+  grid-template-columns: repeat(5, var(--button-width));
+  gap: var(--control-gap);
+}
+
+.test-board-control-stack .mode-field {
+  position: absolute;
+  top: var(--panel-padding);
+  right: var(--panel-padding);
+  width: calc(3 * var(--button-width) + 2 * var(--control-gap));
+}
+
+.test-board-control-stack .mode-field select {
+  flex: 1;
+}
+
+.test-board-control-stack .quick,
+.test-board-control-stack .button,
+.test-board-control-stack .command-field,
+.test-board-control-stack .mode-field {
+  min-width: 0;
+}
+
+.test-board-control-stack .quick,
+.test-board-control-stack .button {
+  white-space: nowrap;
+}
+
+.test-board-control-stack .quick,
+.test-board-control-stack .command-field,
+.test-board-control-stack .button {
+  height: var(--control-height);
+}
+
+/* 各行使用同一按钮宽度，输入框和下拉框占用剩余空间。 */
+.test-board-preview .test-board-control-stack button {
+  width: var(--button-width);
+  min-width: 0;
+  padding-inline: 3px;
+  flex: none;
+}
+
+.test-board-preview .test-board-control-stack .command-field {
+  border: 0;
+}
+
+.test-board-preview .test-board-control-stack .command-field .segment-label {
+  flex: 0 0 var(--button-width);
+  min-width: 0;
+}
+
+.test-board-control-stack .segment-label b {
+  font-size: 11px;
+}
+
+.test-board-control-stack .segment-label span {
+  font-size: 10px;
+}
+
+.test-board-control-stack .motion-command-line,
+.test-board-control-stack .hand-control-line {
+  min-width: 0;
+}
+
+.test-board-control-stack .maintenance-line,
+.test-board-control-stack .parameter-write-line,
+.test-board-control-stack .lighting-line {
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.test-board-control-stack .maintenance-line {
+  grid-template-columns: var(--button-width) 1fr var(--button-width) 1fr 1fr;
+  grid-template-rows: repeat(2, var(--control-height));
+  gap: var(--control-gap);
+  padding-top: var(--control-gap);
+}
+
+.test-board-control-stack .maintenance-line .command-field:not(.parameter-query) > select {
+  flex: 1;
+}
+
+.test-board-control-stack .maintenance-line .line-separator {
+  display: none;
+}
+
+/* 节点状态与两组参数查询各占一列。 */
+.test-board-preview .test-board-control-stack .maintenance-line .parameter-query select:last-child {
+  flex: 1;
+  padding-right: 9px;
+}
+
+.test-board-control-stack .online-field,
+.test-board-control-stack .parameter-query {
+  --inset: var(--panel-padding);
+  --pitch: calc((100% - 2 * var(--inset) + var(--control-gap)) / 3);
+  position: absolute;
+  top: calc(var(--inset) + var(--query-height) + var(--section-gap)
+    + 1px + 2 * var(--control-gap) + var(--control-height));
+  left: calc(var(--inset) + var(--column, 0) * var(--pitch));
+  width: calc(var(--pitch) - var(--control-gap));
+}
+
+.test-board-control-stack .parameter-query {
+  --column: 1;
+}
+
+.test-board-control-stack .pid-query {
+  --column: 2;
+}
+
+.test-board-control-stack .parameter-write-line {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: var(--control-height);
+}
+
+.test-board-control-stack .lighting-line {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.test-board-control-stack .motion-command-line,
+.test-board-control-stack .hand-control-line {
+  display: contents;
+}
+
+.test-board-control-stack > .test-board-pane[aria-label="运动控制"] > .motion-layout {
+  height: 100%;
+  min-height: 0;
+}
+
+.test-board-preview .device-diagnostics {
+  position: relative;
+  z-index: 12;
+}
+
+.test-board-content .motion-layout {
+  grid-template-columns: repeat(8, var(--button-width));
+  justify-content: space-between;
+  grid-template-rows: var(--control-height) minmax(0, 1fr);
+  gap: 4px 0;
+  padding-block: 4px;
+}
+
+.test-board-content .motion-layout > .joints-panel {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.test-board-content .joint-column-heading,
+.test-board-content .joint-row {
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.test-board-content .joint-column-heading {
+  padding: 2px 0;
+}
+
+.test-board-content .joint-row {
+  padding: 1px 0;
+}
+
+.test-board-content .joint-rows {
+  grid-template-rows: repeat(7, minmax(20px, 1fr));
+}
+
+.test-board-content .joint-name b {
+  width: 20px;
+  height: 20px;
+}
+
+.test-board-content .joint-slider {
+  width: 100%;
+  max-width: 100%;
+  justify-self: start;
+}
+
+.test-board-content .joint-footer {
+  min-height: 22px;
+  padding-top: 2px;
+}
+
+.test-board-pane input[type="range"] {
+  height: 8px;
+}
+
+.test-board-pane input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+}
+
+.test-board-pane input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+}
+
+.test-board-terminal {
+  grid-area: 2 / 2;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+}
+
+body:has(.test-board-preview) {
+  overflow: hidden;
+}
+
+/* ROS 正式窗口直接占满可用视口，避免测试版缩放外壳在浏览器中产生左右裁切。 */
+body:not(.board-two) .test-board-preview {
+  left: 0;
+  top: 0;
+  width: 1440px;
+  max-width: none;
+  height: 970px;
+  margin: 0;
+  transform: scale(0.72);
+  transform-origin: top left;
+  --preview-height: 860px;
+}
+
+body:not(.board-two) .test-board-preview .integrated-shell {
+  height: 100%;
+  max-height: none;
+}
+
+@media (max-width: 980px) {
+  #app,
+  .test-board-preview {
+    min-width: 0;
+  }
+
+  .test-board-preview .connection-bar {
+    overflow-x: auto;
+  }
+
+}
