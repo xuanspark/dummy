@@ -30,7 +30,10 @@ export default defineComponent({
       if (state.busy) return
       logMessage(`命令：${command}`, 'sent')
       return perform(async () => {
-        if (command === '!STOP' || command === '!PAUSE' || command === '!RESUME') {
+        if (command === '#CONNECT') {
+          if (state.status.connected) return request('/device/disconnect')
+          return request('/device/connect', 'POST', { port: connection.endpoint, baudrate: Number(connection.baudRate) })
+        } else if (command === '!STOP' || command === '!PAUSE' || command === '!RESUME') {
           const activeTaskId = state.status.active_task_id
           if (!activeTaskId) throw new Error('当前没有可控制的模拟任务，未发送设备命令')
           return request(`/tasks/${activeTaskId}/control`, 'POST', {
@@ -39,12 +42,22 @@ export default defineComponent({
         } else if (command === '!TEACH_ON' || command === '!TEACH_OFF') {
           await request('/teach/mode', 'POST', { enabled: command === '!TEACH_ON' })
           return { message: command === '!TEACH_ON' ? '已进入模拟示教' : '已退出模拟示教' }
-        } else if (command === '#STATUS' || command === '#GETJPOS' || command === '#CONNECT') {
+        } else if (command === '#STATUS' || command === '#GETJPOS' || command === '#GETLPOS' || command === '#GETSPEED' || command === '#GETCMDMODE' || command === '#ONLINE') {
+          if (!state.status.simulation) {
+            const result = await request('/device/command', 'POST', { command, confirmed: true })
+            logMessage(`设备回读：${(result.lines || []).join('\\n')}`)
+            return { message: '设备查询完成，已更新实时状态' }
+          }
           const status = await request('/status')
           logMessage(`模拟返回：${JSON.stringify(command === '#GETJPOS' ? status.joints_deg : status)}`)
-          return { message: command === '#CONNECT' ? `已检查模拟连接；${connection.endpoint} / ${connection.baudRate} 尚未接入串口` : '模拟查询完成' }
+          return { message: '模拟查询完成' }
         }
-        return { message: `命令预览：${command}；当前普通版未接入此设备指令，未发送` }
+        if (!state.status.simulation) {
+          const result = await request('/device/command', 'POST', { command, confirmed: true })
+          logMessage(`设备回执：${(result.lines || []).join('\\n')}`)
+          return { message: '设备命令已发送并完成回读' }
+        }
+        return { message: `命令预览：${command}；模拟设备未发送实机指令` }
       })
     }
 

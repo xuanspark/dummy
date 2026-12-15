@@ -26,6 +26,14 @@
           <button class="danger" :disabled="!state.status.active_task_id || state.busy" @click="control('stop')">停止任务</button>
         </div>
       </header>
+      <ControlToolbar
+        :status="state.status"
+        :endpoint="connection.endpoint"
+        :baud-rate="connection.baudRate"
+        @update:endpoint="connection.endpoint = $event"
+        @update:baud-rate="connection.baudRate = $event"
+        @command="executeCommand"
+      />
       <main>
         <RobotPreview :status="state.status" />
         <div v-if="state.error" class="alert error" role="alert">{{ state.error }}</div>

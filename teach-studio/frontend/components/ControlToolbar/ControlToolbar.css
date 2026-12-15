@@ -1,0 +1,75 @@
+.control-toolbar {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar-cell {
+  min-height: 80px;
+  padding: 10px;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+  font-size: 14px;
+}
+
+.toolbar-cell:last-child {
+  border-right: 0;
+}
+
+.toolbar-cell > span {
+  font-size: 15px;
+}
+
+.toolbar-cell input,
+.toolbar-cell select {
+  width: 100%;
+  border: 1px solid #6e956e;
+  border-radius: 2px;
+  background: #e7f4e7;
+  padding: 5px 6px;
+  color: #111;
+  text-align: center;
+}
+
+.toolbar-action button {
+  min-height: 30px;
+  border: 1px solid #234623;
+  border-radius: 2px;
+  background: #d7edd7;
+  color: #111;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.toolbar-action button:hover {
+  background: #b8dbb8;
+}
+
+.toolbar-action .danger {
+  background: #f0c2bd;
+}
+
+.toolbar-action .warning {
+  background: #f0e1b7;
+}
+
+.toolbar-action .success {
+  background: #b9dfbd;
+}
+
+.status-cell strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-online {
+  color: #1e6d2b;
+}
+
+.status-offline {
+  color: #8a2b20;
+}
