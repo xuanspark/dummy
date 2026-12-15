@@ -49,7 +49,13 @@
                 </td>
                 <td><input :value="handValue(point)" type="number" min="0" max="100" placeholder="不动作" :aria-label="`第 ${index + 1} 点 J7 手爪开度`" @input="setHand(point, $event.target.value)"></td>
                 <td><input v-model.number="point.time_ms" type="number" min="0" max="4294967295" step="1" :aria-label="`第 ${index + 1} 点运行时间`" @input="dirty = true"></td>
-                <td><button class="command-button" :disabled="!canRun" :aria-label="`执行第 ${index + 1} 点`" @click="runPoint(point)">执行</button></td>
+                <td class="point-actions">
+                  <button class="command-button" :disabled="!canRun" @click.stop="runPoint(point)">执行</button>
+                  <button class="text-button" :disabled="index === 0 || state.busy" @click.stop="movePoint(index, -1)">上移</button>
+                  <button class="text-button" :disabled="index === program.points.length - 1 || state.busy" @click.stop="movePoint(index, 1)">下移</button>
+                  <button class="text-button" :disabled="state.busy" @click.stop="copyPoint(index)">复制</button>
+                  <button class="text-button" :disabled="state.busy || program.points.length <= 1" @click.stop="removePoint(index)">删除</button>
+                </td>
               </tr>
               <tr>
                 <td colspan="10" class="add-cell"><button class="add-point" @click="add"><span aria-hidden="true">＋</span> 新增点位</button></td>

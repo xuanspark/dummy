@@ -44,6 +44,19 @@ export default defineComponent({
     const save = () => perform(saveData, '程序已保存')
     const add = () => { program.points.push(point()); dirty.value = true }
     const remove = (index) => { program.points.splice(index, 1); dirty.value = true }
+    const copy = (index) => {
+      const source = program.points[index]
+      program.points.splice(index + 1, 0, { ...source, joints_deg: [...source.joints_deg] })
+      dirty.value = true
+    }
+    const move = (index, offset) => {
+      const target = index + offset
+      if (target < 0 || target >= program.points.length) return
+      const [item] = program.points.splice(index, 1)
+      program.points.splice(target, 0, item)
+      dirty.value = true
+    }
+    const executePoint = (value) => perform(() => request('/motion', 'POST', value), '单点执行已提交')
     const record = () => perform(async () => {
       await saveData()
       apply(await request(`/programs/${program.id}/record`, 'POST'))
@@ -56,6 +69,6 @@ export default defineComponent({
     const loadHistory = () => perform(async () => { history.value = await request('/tasks') }, '执行记录已读取')
     const inspectTask = (taskId) => perform(async () => { state.task = await request(`/tasks/${taskId}`) }, '已读取执行记录')
     onMounted(() => perform(reload, '程序列表已读取'))
-    return { state, stateNames, programs, selectedId, program, options, dirty, history, load, newProgram, save, add, remove, record, teach, run, control, loadHistory, inspectTask }
+    return { state, stateNames, programs, selectedId, program, options, dirty, history, load, newProgram, save, add, remove, copy, move, executePoint, record, teach, run, control, loadHistory, inspectTask }
   },
 })

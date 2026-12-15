@@ -72,6 +72,26 @@ export default defineComponent({
       selectedPoint.value = program.points.length - 1
       dirty.value = true
     }
+    const copyPoint = (index) => {
+      const source = program.points[index]
+      program.points.splice(index + 1, 0, { ...source, joints_deg: [...source.joints_deg] })
+      selectedPoint.value = index + 1
+      dirty.value = true
+    }
+    const removePoint = (index) => {
+      if (program.points.length <= 1) return
+      program.points.splice(index, 1)
+      selectedPoint.value = Math.min(index, program.points.length - 1)
+      dirty.value = true
+    }
+    const movePoint = (index, offset) => {
+      const target = index + offset
+      if (target < 0 || target >= program.points.length) return
+      const [item] = program.points.splice(index, 1)
+      program.points.splice(target, 0, item)
+      selectedPoint.value = target
+      dirty.value = true
+    }
     const handValue = (value) => value.hand_action === 'none' ? '' : value.hand_action === 'open' ? 100 : value.hand_action === 'close' ? 0 : value.hand_percent
     const setHand = (value, input) => {
       value.hand_action = input === '' ? 'none' : 'percent'
@@ -98,7 +118,7 @@ export default defineComponent({
     }, '程序列表已读取'))
     return {
       state, stateNames, programSlots, program, options, dirty, history, selectProgram,
-      newProgram, save, add, record, run, runPoint, loadHistory, inspectTask, editorMode,
+      newProgram, save, add, copyPoint, removePoint, movePoint, record, run, runPoint, loadHistory, inspectTask, editorMode,
       selectedPoint, currentPoint, canTeach, canRun, jointLimits, handValue, setHand,
     }
   },

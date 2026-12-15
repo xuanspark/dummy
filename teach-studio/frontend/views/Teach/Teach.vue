@@ -33,7 +33,13 @@
               <td><input v-model.number="point.hand_percent" type="number" min="0" max="100" :disabled="point.hand_action !== 'percent'" aria-label="手爪开度" @input="dirty = true"></td>
               <td><input v-model.number="point.speed" type="number" min="0.1" max="100" step="0.1" aria-label="点位速度" @input="dirty = true"></td>
               <td><input v-model.number="point.dwell_ms" type="number" min="0" max="3600000" aria-label="停留时间" @input="dirty = true"></td>
-              <td><button class="text-button" @click="remove(index)">移除</button></td>
+              <td class="point-actions">
+                <button class="text-button" :disabled="index === 0" @click="move(index, -1)">上移</button>
+                <button class="text-button" :disabled="index === program.points.length - 1" @click="move(index, 1)">下移</button>
+                <button class="text-button" @click="copy(index)">复制</button>
+                <button class="text-button" :disabled="state.busy" @click="executePoint(point)">执行</button>
+                <button class="text-button" :disabled="program.points.length <= 1" @click="remove(index)">删除</button>
+              </td>
             </tr>
             <tr v-if="!program.points.length"><td colspan="12" class="empty">尚无点位。可以添加编辑点，或进入示教后记录当前位置。</td></tr>
           </tbody>
