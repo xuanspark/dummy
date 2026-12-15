@@ -1,8 +1,4 @@
-.control-toolbar {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  border-bottom: 1px solid var(--line);
-}
+.control-toolbar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-bottom: 1px solid #dfe7ed; background: #fff; }
 
 .toolbar-cell {
   min-height: 80px;
@@ -10,7 +6,7 @@
   display: grid;
   align-content: center;
   gap: 8px;
-  border-right: 1px solid var(--line);
+  border-right: 1px solid #e3e9ef;
   text-align: center;
   font-size: 14px;
 }
@@ -26,39 +22,40 @@
 .toolbar-cell input,
 .toolbar-cell select {
   width: 100%;
-  border: 1px solid #6e956e;
-  border-radius: 2px;
-  background: #e7f4e7;
-  padding: 5px 6px;
-  color: #111;
+  border: 1px solid #d8e0e7;
+  border-radius: 6px;
+  background: #fff;
+  padding: 7px 8px;
+  color: #21354b;
   text-align: center;
 }
 
 .toolbar-action button {
   min-height: 30px;
-  border: 1px solid #234623;
-  border-radius: 2px;
-  background: #d7edd7;
-  color: #111;
+  border: 1px solid #dce3e9;
+  border-radius: 6px;
+  background: #f4f7f9;
+  color: #344b5d;
   padding: 6px 8px;
   cursor: pointer;
   font-size: 13px;
 }
 
 .toolbar-action button:hover {
-  background: #b8dbb8;
+  background: #e7eef2;
 }
 
 .toolbar-action .danger {
-  background: #f0c2bd;
+  background: #fff1ef;
+  color: #a2392c;
 }
 
 .toolbar-action .warning {
-  background: #f0e1b7;
+  background: #fff7df;
 }
 
 .toolbar-action .success {
-  background: #b9dfbd;
+  background: #e6f4ee;
 }
 
 .status-cell strong {
@@ -67,9 +64,13 @@
 }
 
 .status-online {
-  color: #1e6d2b;
+  color: #23654d;
 }
 
 .status-offline {
-  color: #8a2b20;
+  color: #a2392c;
+}
+
+@media (max-width: 1200px) {
+  .control-toolbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
