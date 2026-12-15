@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"显示行 1 起","summary":"","text":"<component name=\"InspectionProjectProfileManager\">\n  <settings>\n    <option name=\"USE_PROJECT_PROFILE\" value=\"false\" />\n    <version value=\"1.0\" />\n  </settings>\n</component>"}]});

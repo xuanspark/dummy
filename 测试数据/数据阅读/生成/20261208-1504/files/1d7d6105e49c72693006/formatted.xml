@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="6" time="0.129" timestamp="2026-12-08T15:04:07.207769+08:00" hostname="ikun">
+    <testcase classname="devtools.data_reader.test_build" name="test_json_preserves_all_tokens" time="0.001" />
+    <testcase classname="devtools.data_reader.test_build" name="test_invalid_json_is_not_silently_accepted" time="0.001" />
+    <testcase classname="devtools.data_reader.test_build" name="test_xml_preserves_entities_and_mixed_text" time="0.001" />
+    <testcase classname="devtools.data_reader.test_build" name="test_jsonl_keeps_bad_record_and_pages" time="0.015" />
+    <testcase classname="devtools.data_reader.test_build" name="test_csv_multiline_cell_is_preserved" time="0.006" />
+    <testcase classname="devtools.data_reader.test_build" name="test_utf16_and_empty_files" time="0.010" />
+  </testsuite>
+</testsuites>

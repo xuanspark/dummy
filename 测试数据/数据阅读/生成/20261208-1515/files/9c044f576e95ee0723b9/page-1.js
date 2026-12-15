@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"显示行 1 起","summary":"","text":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"ProjectModuleManager\">\n    <modules>\n      <module fileurl=\"file://$PROJECT_DIR$/.idea/cmd_tool.iml\" filepath=\"$PROJECT_DIR$/.idea/cmd_tool.iml\" />\n    </modules>\n  </component>\n</project>"}]});

@@ -1,0 +1,211 @@
+[
+  {
+    "at": "2026-12-05T13:10:45.264920+08:00",
+    "case": "conditions",
+    "version": "1.1.0",
+    "scenario": "cancel",
+    "base": "http://192.168.2.5:8017",
+    "monitored": true,
+    "unloaded": true,
+    "ballbar_disconnected": true,
+    "source": "HTTP接口驱动真实ROS任务，不作为人工GUI录入计时"
+  },
+  {
+    "at": "2026-12-05T13:10:45.389993+08:00",
+    "case": "task_submitted",
+    "scenario": "cancel",
+    "task_id": "061338ae84b34541b7eb91904ccc97c4",
+    "program": {
+      "id": 6,
+      "name": "论文ROS实机-cancel-1796447445323239000",
+      "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+      "revision": 1,
+      "created_at": "2026-12-05T05:10:44.526747+00:00",
+      "updated_at": "2026-12-05T05:10:44.526747+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 2.0,
+          "dwell_ms": 5000,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 2.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "loops": 1
+  },
+  {
+    "at": "2026-12-05T13:10:45.715461+08:00",
+    "case": "task_result",
+    "scenario": "cancel",
+    "task_id": "061338ae84b34541b7eb91904ccc97c4",
+    "passed": true,
+    "expected": "canceled",
+    "result": {
+      "id": "061338ae84b34541b7eb91904ccc97c4",
+      "snapshot": {
+        "program": {
+          "id": 6,
+          "name": "论文ROS实机-cancel-1796447445323239000",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:44.526747+00:00",
+          "updated_at": "2026-12-05T05:10:44.526747+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "canceled",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:44.575169+00:00",
+      "updated_at": "2026-12-05T05:10:44.885703+00:00",
+      "progress": {
+        "state": "canceled",
+        "message": "任务已取消",
+        "completed_points": 0
+      },
+      "events": [
+        {
+          "id": 34,
+          "created_at": "2026-12-05T05:10:44.575441+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 35,
+          "created_at": "2026-12-05T05:10:44.588164+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 36,
+          "created_at": "2026-12-05T05:10:44.804819+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 219,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 37,
+          "created_at": "2026-12-05T05:10:44.885775+00:00",
+          "state": "canceled",
+          "message": "任务已取消",
+          "completed_points": 0
+        }
+      ]
+    },
+    "status": {
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_percent": 99.49066213921903,
+      "hand_raw_deg": -148.86,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 44.52,
+      "hand_opened_deg": -149.85,
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/paper-20261205/evidence/serial/session_20261205_130228_555336",
+      "port_open": true,
+      "status_age_ms": 20,
+      "hand_reference": true,
+      "requires_review": false,
+      "runtime": "ros2",
+      "active_task_id": null
+    }
+  },
+  {
+    "at": "2026-12-05T13:10:45.715670+08:00",
+    "case": "scenario_completed",
+    "scenario": "cancel",
+    "passed": true
+  }
+]

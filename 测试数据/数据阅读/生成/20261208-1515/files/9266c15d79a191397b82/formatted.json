@@ -1,0 +1,82 @@
+{
+  "steps": [
+    {
+      "command": "!START",
+      "terminal": "Started OK STATE:NORMAL"
+    },
+    {
+      "command": "!HOME",
+      "terminal": "Home OK STATE:NORMAL"
+    },
+    {
+      "command": "!HD_O",
+      "terminal": "HD_O OK STATE:NORMAL"
+    },
+    {
+      "command": "!HD_POS 50",
+      "terminal": "HD_POS OK STATE:NORMAL"
+    },
+    {
+      "command": "!HD_POS 100",
+      "terminal": "HD_POS OK STATE:NORMAL"
+    },
+    {
+      "command": "!HD_POS 0",
+      "terminal": "HD_POS OK STATE:NORMAL"
+    },
+    {
+      "command": "!CLOSE",
+      "terminal": "Close OK STATE:NORMAL"
+    }
+  ],
+  "passed": true,
+  "initial_status": [
+    "Status OK STATE:NORMAL CAN_RX:5434 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "CAN_TX TRY:5440 SENT:5440 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:5440 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+    "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "J[1] OL age=10ms angle=-3.05 finished=0 stalled=0",
+    "J[2] OL age=5ms angle=-2.74 finished=0 stalled=0",
+    "J[3] OL age=0ms angle=1.50 finished=0 stalled=0",
+    "J[4] OL age=9ms angle=-3.31 finished=0 stalled=0",
+    "J[5] OL age=7ms angle=0.14 finished=0 stalled=0",
+    "J[6] OL age=5ms angle=-0.01 finished=0 stalled=0",
+    "HD[7] OL age=3ms angle=-0.85 finished=0 stalled=0",
+    "Status End"
+  ],
+  "rest_feedback": "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 0.00 H:0",
+  "home_feedback": "GetJPos OK 0.00 0.00 90.00 0.00 0.00 0.00 H:0",
+  "working_status": [
+    "Status OK STATE:NORMAL CAN_RX:10509 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "CAN_TX TRY:10519 SENT:10519 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:10519 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+    "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+    "J[1] OL age=1ms angle=0.00 finished=1 stalled=0",
+    "J[2] OL age=16ms angle=75.00 finished=1 stalled=0",
+    "J[3] OL age=14ms angle=-90.00 finished=1 stalled=0",
+    "J[4] OL age=12ms angle=0.00 finished=1 stalled=0",
+    "J[5] OL age=10ms angle=0.00 finished=1 stalled=0",
+    "J[6] OL age=8ms angle=0.00 finished=1 stalled=0",
+    "HD[7] OL age=7ms angle=-0.82 finished=1 stalled=0",
+    "Status End"
+  ],
+  "final_status": [
+    "Status OK STATE:NORMAL CAN_RX:14763 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "CAN_TX TRY:14777 SENT:14777 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:14776 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:2 LAST_CMD:35",
+    "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "J[1] OL age=7ms angle=-0.00 finished=0 stalled=0",
+    "J[2] OL age=2ms angle=0.00 finished=0 stalled=0",
+    "J[3] OL age=13ms angle=-0.00 finished=0 stalled=0",
+    "J[4] OL age=11ms angle=-0.00 finished=0 stalled=0",
+    "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+    "J[6] OL age=7ms angle=-0.01 finished=0 stalled=0",
+    "HD[7] OL age=5ms angle=-0.85 finished=0 stalled=0",
+    "Status End"
+  ],
+  "final_feedback": "GetJPos OK -0.01 -75.00 180.00 -0.00 0.00 -0.01 H:0",
+  "finished_at": "2026-12-05T17:08:01.924364+08:00"
+}

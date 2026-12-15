@@ -1,0 +1,62 @@
+[
+  {
+    "request": 96442765,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:EMERGENCY_STOP CAN_RX:686845 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1205138 SENT:1205138 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1205138 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:4 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=18ms angle=-2.00 finished=1 stalled=0",
+      "J[2] OL age=14ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=9ms angle=-89.99 finished=1 stalled=0",
+      "J[4] OL age=4ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=9ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=7ms angle=5.34 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96442766,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -2.00 -0.00 90.01 0.00 0.00 -0.01 H:0",
+    "lines": [
+      "GetJPos OK -2.00 -0.00 90.01 0.00 0.00 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96442767,
+    "command": "!RESUME",
+    "elapsed": 0.001,
+    "terminal": "Resume OK FROM:EMERGENCY_STOP STATE:NORMAL",
+    "lines": [
+      "Resume OK FROM:EMERGENCY_STOP STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96442768,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:688562 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1208551 SENT:1208551 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1208551 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=-2.00 finished=1 stalled=0",
+      "J[2] OL age=16ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=14ms angle=-89.99 finished=1 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=11ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=6ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=1ms angle=5.34 finished=1 stalled=0",
+      "Status End"
+    ]
+  }
+]

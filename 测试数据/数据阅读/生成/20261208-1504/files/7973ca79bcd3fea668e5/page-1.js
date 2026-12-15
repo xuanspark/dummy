@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"set pagination off\nset confirm off\nfile out/ref/ref.11230001/ref.11230001.elf\ninfo address dummy\nptype DummyRobot\np/x &dummy\nquit"}]});

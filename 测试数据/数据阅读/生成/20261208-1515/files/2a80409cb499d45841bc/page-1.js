@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"launcher\": 53556,\n  \"frontend\": 54080,\n  \"backend_guard\": 6424,\n  \"combined_cpu_cap_percent\": 4\n}"}]});

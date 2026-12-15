@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"application\": \"t3-sidecar\",\n  \"version\": \"0.1.1\",\n  \"pid\": 17476,\n  \"edition\": \"ros2\",\n  \"url\": \"http://127.0.0.1:8003\",\n  \"mode\": \"proxy\",\n  \"token\": \"afe68c0e15de0e9213029b789b7a9af0a461901ccb9c937ebe434ca6cf719c5f\"\n}"}]});

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"INFO:     Started server process [6416]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8136 (Press CTRL+C to quit)\nINFO:     127.0.0.1:1805 - \"WebSocket /ws/status\" [accepted]\nINFO:     connection open"}]});

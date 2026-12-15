@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"Starting >>> robot_core\nStarting >>> robot_interfaces\nFinished <<< robot_core [1.80s]\nFinished <<< robot_interfaces [16.2s]\nStarting >>> robot_nodes\nFinished <<< robot_nodes [1.56s]\n\nSummary: 3 packages finished [18.5s]\n"}]});

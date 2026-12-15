@@ -1,0 +1,3080 @@
+[
+  {
+    "at": "2026-12-05T11:53:22.147926+08:00",
+    "case": "test_conditions",
+    "requested_minutes": 60.0,
+    "supervised": true,
+    "unloaded": true,
+    "motion_path": "HOME姿态，仅J1依次2°、−2°、0°",
+    "speed_parameter": 2,
+    "max_joint_error_deg": 0.5,
+    "query_timeout_s": 2,
+    "motion_timeout_s": 60,
+    "online_nodes_required": 7,
+    "stop_file": "测试结果\\论文实机补测-20261205\\连续运行-1153\\停止请求.flag",
+    "power_supply": "操作者提供12V/6A规格，未作为实测电压电流",
+    "fixture": "操作者确认物理配重固定",
+    "observer_scope": "发热及机械异常由现场监护确认；程序采集控制器状态，不假定具有温度传感器",
+    "page_observation": "本试验是独立串口运动链路，未驱动Web页面，不报告页面无响应次数为0"
+  },
+  {
+    "at": "2026-12-05T11:53:47.635730+08:00",
+    "case": "C04_started",
+    "requested_minutes": 60.0,
+    "scope": "有人监护的空载J1小幅往返；不等于带物抓取稳定性"
+  },
+  {
+    "at": "2026-12-05T11:53:49.188268+08:00",
+    "case": "C04_cycle_1_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802158,
+      "position_request": 442802159
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:53:52.134916+08:00",
+    "case": "C04_cycle_1_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802163,
+      "position_request": 442802164
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:53:53.705942+08:00",
+    "case": "C04_cycle_1_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802168,
+      "position_request": 442802169
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:53:53.706000+08:00",
+    "case": "C04_cycle",
+    "cycle": 1,
+    "elapsed_s": 6.070272700002533,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:53:55.465915+08:00",
+    "case": "C04_cycle_2_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802173,
+      "position_request": 442802174
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:53:58.435131+08:00",
+    "case": "C04_cycle_2_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802178,
+      "position_request": 442802179
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:00.008070+08:00",
+    "case": "C04_cycle_2_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802183,
+      "position_request": 442802184
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:00.008230+08:00",
+    "case": "C04_cycle",
+    "cycle": 2,
+    "elapsed_s": 12.372501899997587,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:01.800842+08:00",
+    "case": "C04_cycle_3_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802188,
+      "position_request": 442802189
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:04.769410+08:00",
+    "case": "C04_cycle_3_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802193,
+      "position_request": 442802194
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:06.345763+08:00",
+    "case": "C04_cycle_3_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802198,
+      "position_request": 442802199
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:06.345832+08:00",
+    "case": "C04_cycle",
+    "cycle": 3,
+    "elapsed_s": 18.710103999997955,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:08.125504+08:00",
+    "case": "C04_cycle_4_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802203,
+      "position_request": 442802204
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:11.094470+08:00",
+    "case": "C04_cycle_4_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802208,
+      "position_request": 442802209
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:12.680236+08:00",
+    "case": "C04_cycle_4_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802213,
+      "position_request": 442802214
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:12.680294+08:00",
+    "case": "C04_cycle",
+    "cycle": 4,
+    "elapsed_s": 25.044566399999894,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:14.462511+08:00",
+    "case": "C04_cycle_5_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802218,
+      "position_request": 442802219
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:17.403300+08:00",
+    "case": "C04_cycle_5_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802223,
+      "position_request": 442802224
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:18.982436+08:00",
+    "case": "C04_cycle_5_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802228,
+      "position_request": 442802229
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:18.982521+08:00",
+    "case": "C04_cycle",
+    "cycle": 5,
+    "elapsed_s": 31.34679260000121,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:20.761782+08:00",
+    "case": "C04_cycle_6_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802233,
+      "position_request": 442802234
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:23.705594+08:00",
+    "case": "C04_cycle_6_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802238,
+      "position_request": 442802239
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:25.282867+08:00",
+    "case": "C04_cycle_6_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802243,
+      "position_request": 442802244
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:25.282940+08:00",
+    "case": "C04_cycle",
+    "cycle": 6,
+    "elapsed_s": 37.64721200000349,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:27.098649+08:00",
+    "case": "C04_cycle_7_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802248,
+      "position_request": 442802249
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:30.076048+08:00",
+    "case": "C04_cycle_7_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802253,
+      "position_request": 442802254
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:31.653619+08:00",
+    "case": "C04_cycle_7_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802258,
+      "position_request": 442802259
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:31.653682+08:00",
+    "case": "C04_cycle",
+    "cycle": 7,
+    "elapsed_s": 44.017954000002646,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:33.434056+08:00",
+    "case": "C04_cycle_8_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802263,
+      "position_request": 442802264
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:36.409802+08:00",
+    "case": "C04_cycle_8_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802268,
+      "position_request": 442802269
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:37.985868+08:00",
+    "case": "C04_cycle_8_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802273,
+      "position_request": 442802274
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:37.985923+08:00",
+    "case": "C04_cycle",
+    "cycle": 8,
+    "elapsed_s": 50.3501952000006,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:39.766912+08:00",
+    "case": "C04_cycle_9_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802278,
+      "position_request": 442802279
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:42.769991+08:00",
+    "case": "C04_cycle_9_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802283,
+      "position_request": 442802284
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:44.326204+08:00",
+    "case": "C04_cycle_9_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802288,
+      "position_request": 442802289
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:44.326342+08:00",
+    "case": "C04_cycle",
+    "cycle": 9,
+    "elapsed_s": 56.690612400001555,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:46.103958+08:00",
+    "case": "C04_cycle_10_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802293,
+      "position_request": 442802294
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:49.044121+08:00",
+    "case": "C04_cycle_10_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802298,
+      "position_request": 442802299
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:50.645162+08:00",
+    "case": "C04_cycle_10_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802303,
+      "position_request": 442802304
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:50.645231+08:00",
+    "case": "C04_cycle",
+    "cycle": 10,
+    "elapsed_s": 63.00950300000113,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:52.403188+08:00",
+    "case": "C04_cycle_11_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802308,
+      "position_request": 442802309
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:55.349300+08:00",
+    "case": "C04_cycle_11_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802313,
+      "position_request": 442802314
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:56.917328+08:00",
+    "case": "C04_cycle_11_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802318,
+      "position_request": 442802319
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:56.917416+08:00",
+    "case": "C04_cycle",
+    "cycle": 11,
+    "elapsed_s": 69.281687900002,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:54:58.699200+08:00",
+    "case": "C04_cycle_12_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802323,
+      "position_request": 442802324
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:01.669404+08:00",
+    "case": "C04_cycle_12_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802328,
+      "position_request": 442802329
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:03.256451+08:00",
+    "case": "C04_cycle_12_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802333,
+      "position_request": 442802334
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:03.256510+08:00",
+    "case": "C04_cycle",
+    "cycle": 12,
+    "elapsed_s": 75.62078279999696,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:05.038547+08:00",
+    "case": "C04_cycle_13_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802338,
+      "position_request": 442802339
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:08.007972+08:00",
+    "case": "C04_cycle_13_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802343,
+      "position_request": 442802344
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:09.556528+08:00",
+    "case": "C04_cycle_13_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802348,
+      "position_request": 442802349
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:09.556600+08:00",
+    "case": "C04_cycle",
+    "cycle": 13,
+    "elapsed_s": 81.92087190000166,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:11.347748+08:00",
+    "case": "C04_cycle_14_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802353,
+      "position_request": 442802354
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:14.316661+08:00",
+    "case": "C04_cycle_14_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802358,
+      "position_request": 442802359
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:15.914939+08:00",
+    "case": "C04_cycle_14_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802363,
+      "position_request": 442802364
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:15.915010+08:00",
+    "case": "C04_cycle",
+    "cycle": 14,
+    "elapsed_s": 88.27928129999782,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:17.673379+08:00",
+    "case": "C04_cycle_15_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802368,
+      "position_request": 442802369
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:20.623720+08:00",
+    "case": "C04_cycle_15_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802373,
+      "position_request": 442802374
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:22.191919+08:00",
+    "case": "C04_cycle_15_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802378,
+      "position_request": 442802379
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:22.191998+08:00",
+    "case": "C04_cycle",
+    "cycle": 15,
+    "elapsed_s": 94.5562695999979,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:23.970779+08:00",
+    "case": "C04_cycle_16_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802383,
+      "position_request": 442802384
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:26.948819+08:00",
+    "case": "C04_cycle_16_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802388,
+      "position_request": 442802389
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:28.525951+08:00",
+    "case": "C04_cycle_16_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802393,
+      "position_request": 442802394
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:28.526022+08:00",
+    "case": "C04_cycle",
+    "cycle": 16,
+    "elapsed_s": 100.89029470000241,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:30.315069+08:00",
+    "case": "C04_cycle_17_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802398,
+      "position_request": 442802399
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:33.284293+08:00",
+    "case": "C04_cycle_17_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802403,
+      "position_request": 442802404
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:34.864373+08:00",
+    "case": "C04_cycle_17_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802408,
+      "position_request": 442802409
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:34.864447+08:00",
+    "case": "C04_cycle",
+    "cycle": 17,
+    "elapsed_s": 107.22871950000263,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:36.643431+08:00",
+    "case": "C04_cycle_18_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802413,
+      "position_request": 442802414
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:39.620102+08:00",
+    "case": "C04_cycle_18_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802418,
+      "position_request": 442802419
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:41.185715+08:00",
+    "case": "C04_cycle_18_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802423,
+      "position_request": 442802424
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:41.185782+08:00",
+    "case": "C04_cycle",
+    "cycle": 18,
+    "elapsed_s": 113.55005459999666,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:42.952613+08:00",
+    "case": "C04_cycle_19_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802428,
+      "position_request": 442802429
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:45.920251+08:00",
+    "case": "C04_cycle_19_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802433,
+      "position_request": 442802434
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:47.531308+08:00",
+    "case": "C04_cycle_19_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802438,
+      "position_request": 442802439
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:47.531367+08:00",
+    "case": "C04_cycle",
+    "cycle": 19,
+    "elapsed_s": 119.89563939999789,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:49.280708+08:00",
+    "case": "C04_cycle_20_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802443,
+      "position_request": 442802444
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:52.257446+08:00",
+    "case": "C04_cycle_20_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802448,
+      "position_request": 442802449
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:53.832449+08:00",
+    "case": "C04_cycle_20_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802453,
+      "position_request": 442802454
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:53.832530+08:00",
+    "case": "C04_cycle",
+    "cycle": 20,
+    "elapsed_s": 126.19680240000162,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:55.614724+08:00",
+    "case": "C04_cycle_21_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802458,
+      "position_request": 442802459
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:55:58.584592+08:00",
+    "case": "C04_cycle_21_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802463,
+      "position_request": 442802464
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:00.168088+08:00",
+    "case": "C04_cycle_21_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802468,
+      "position_request": 442802469
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:00.168173+08:00",
+    "case": "C04_cycle",
+    "cycle": 21,
+    "elapsed_s": 132.53244429999904,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:01.957578+08:00",
+    "case": "C04_cycle_22_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802473,
+      "position_request": 442802474
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:04.925666+08:00",
+    "case": "C04_cycle_22_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802478,
+      "position_request": 442802479
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:06.504878+08:00",
+    "case": "C04_cycle_22_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802483,
+      "position_request": 442802484
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:06.504958+08:00",
+    "case": "C04_cycle",
+    "cycle": 22,
+    "elapsed_s": 138.86922990000312,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:08.298891+08:00",
+    "case": "C04_cycle_23_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802488,
+      "position_request": 442802489
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:11.263056+08:00",
+    "case": "C04_cycle_23_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802493,
+      "position_request": 442802494
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:12.831140+08:00",
+    "case": "C04_cycle_23_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802498,
+      "position_request": 442802499
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:12.831219+08:00",
+    "case": "C04_cycle",
+    "cycle": 23,
+    "elapsed_s": 145.19549089999782,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:14.628133+08:00",
+    "case": "C04_cycle_24_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802503,
+      "position_request": 442802504
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:17.603404+08:00",
+    "case": "C04_cycle_24_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802508,
+      "position_request": 442802509
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:19.170993+08:00",
+    "case": "C04_cycle_24_j1_0",
+    "target_deg": [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        0.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802513,
+      "position_request": 442802514
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:19.171071+08:00",
+    "case": "C04_cycle",
+    "cycle": 24,
+    "elapsed_s": 151.5353432999982,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:20.953017+08:00",
+    "case": "C04_cycle_25_j1_2",
+    "target_deg": [
+      2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802518,
+      "position_request": 442802519
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-05T11:56:23.938064+08:00",
+    "case": "C04_cycle_25_j1_-2",
+    "target_deg": [
+      -2,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": true,
+      "homed": true,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": 5.34,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442802523,
+      "position_request": 442802524
+    },
+    "max_error_deg": 0.0,
+    "passed": true
+  }
+]

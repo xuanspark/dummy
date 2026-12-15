@@ -1,0 +1,2810 @@
+[
+  {
+    "at_utc": "2026-12-06T06:34:42.527618+00:00",
+    "monotonic_ns": 99187641177079,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 526804086
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 10, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 7.65}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.527873+00:00",
+    "monotonic_ns": 99187641425003,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 526804086
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.577969+00:00",
+    "monotonic_ns": 99187691532765,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 577156340
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 60, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 7.7}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.578354+00:00",
+    "monotonic_ns": 99187691910571,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 577156340
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.628588+00:00",
+    "monotonic_ns": 99187742146895,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 627478299
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 111, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 7.75}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.629235+00:00",
+    "monotonic_ns": 99187742793325,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 627478299
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.678078+00:00",
+    "monotonic_ns": 99187791640697,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 676700778
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 160, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 7.8}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.678744+00:00",
+    "monotonic_ns": 99187792300531,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 676700778
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.688193+00:00",
+    "monotonic_ns": 99187801758704,
+    "topic": "/bridge/fastapi_health",
+    "message": {
+      "data": "{\"ok\": true, \"version\": \"0.6.1\", \"runtime\": \"ros2_embedded\"}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.688943+00:00",
+    "monotonic_ns": 99187802500603,
+    "topic": "/bridge/robot_status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 687734765
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": ""
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.728119+00:00",
+    "monotonic_ns": 99187841680056,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 727072764
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 210, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 7.85}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.728701+00:00",
+    "monotonic_ns": 99187842257997,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 727072764
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.778406+00:00",
+    "monotonic_ns": 99187891968668,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 777364873
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 261, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 7.9}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.779093+00:00",
+    "monotonic_ns": 99187892650223,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 777364873
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.828920+00:00",
+    "monotonic_ns": 99187942481537,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 827381265
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 311, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 7.95}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.829249+00:00",
+    "monotonic_ns": 99187942803479,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 827381265
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.878452+00:00",
+    "monotonic_ns": 99187992015311,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 877360004
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 361, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.0}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.879232+00:00",
+    "monotonic_ns": 99187992790456,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 877360004
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.885530+00:00",
+    "monotonic_ns": 99187999100117,
+    "topic": "/task/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 884720763
+      },
+      "task_id": "",
+      "state": "idle",
+      "point_index": 0,
+      "loop_index": 0,
+      "completed_points": 0,
+      "elapsed_ms": 0,
+      "message": "调度节点已就绪"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.928011+00:00",
+    "monotonic_ns": 99188041570329,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 927118559
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 410, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.05}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.928262+00:00",
+    "monotonic_ns": 99188041814426,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 927118559
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.979151+00:00",
+    "monotonic_ns": 99188092715137,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538882,
+        "nanosec": 978151617
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        -0.0,
+        -30.05,
+        125.72,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [-0.0, -30.05, 125.72, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 3, \"angle_deg\": 45.2, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 4, \"angle_deg\": -54.54, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 11, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 7, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 461, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.1}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:42.979545+00:00",
+    "monotonic_ns": 99188093101019,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538882,
+          "nanosec": 978151617
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        -0.0,
+        -0.524471440224296,
+        2.194227935607271,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.027545+00:00",
+    "monotonic_ns": 99188141103597,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 26573967
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 17, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.15}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.027810+00:00",
+    "monotonic_ns": 99188141362571,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 26573967
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.078316+00:00",
+    "monotonic_ns": 99188191875104,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 77358057
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 68, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.2}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.078580+00:00",
+    "monotonic_ns": 99188192132816,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 77358057
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.128009+00:00",
+    "monotonic_ns": 99188241569662,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 127044864
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 118, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.25}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.128339+00:00",
+    "monotonic_ns": 99188241893407,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 127044864
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.179599+00:00",
+    "monotonic_ns": 99188293160505,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 178750709
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 169, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.3}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.180211+00:00",
+    "monotonic_ns": 99188293772309,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 178750709
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.191074+00:00",
+    "monotonic_ns": 99188304635536,
+    "topic": "/bridge/robot_status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 190125664
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": ""
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.191282+00:00",
+    "monotonic_ns": 99188304837464,
+    "topic": "/bridge/fastapi_health",
+    "message": {
+      "data": "{\"ok\": true, \"version\": \"0.6.1\", \"runtime\": \"ros2_embedded\"}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.228076+00:00",
+    "monotonic_ns": 99188341638732,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 227004540
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 218, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.35}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.228383+00:00",
+    "monotonic_ns": 99188341936669,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 227004540
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.277985+00:00",
+    "monotonic_ns": 99188391544061,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 276695640
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 267, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.4}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.278266+00:00",
+    "monotonic_ns": 99188391819577,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 276695640
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.327804+00:00",
+    "monotonic_ns": 99188441361924,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 326958309
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 318, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.45}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.328244+00:00",
+    "monotonic_ns": 99188441797890,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 326958309
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.378164+00:00",
+    "monotonic_ns": 99188491723479,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 377301710
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 368, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.5}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.378414+00:00",
+    "monotonic_ns": 99188491966854,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 377301710
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.382528+00:00",
+    "monotonic_ns": 99188496088430,
+    "topic": "/task/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 381905259
+      },
+      "task_id": "",
+      "state": "idle",
+      "point_index": 0,
+      "loop_index": 0,
+      "completed_points": 0,
+      "elapsed_ms": 0,
+      "message": "调度节点已就绪"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.427766+00:00",
+    "monotonic_ns": 99188541325382,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 426835835
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -27.27,
+        122.34,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -27.27, 122.34, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 15, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 10, \"angle_deg\": 47.89, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 5, \"angle_deg\": -57.81, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 0, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 417, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.55}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.428208+00:00",
+    "monotonic_ns": 99188541763232,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 426835835
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.47595128701885364,
+        2.1352358068898627,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.478475+00:00",
+    "monotonic_ns": 99188592033285,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 477678266
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 8, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.6}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.478805+00:00",
+    "monotonic_ns": 99188592359164,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 477678266
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.527817+00:00",
+    "monotonic_ns": 99188641376804,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 526945157
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 58, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.65}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.528061+00:00",
+    "monotonic_ns": 99188641613226,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 526945157
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.577803+00:00",
+    "monotonic_ns": 99188691366999,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 576556437
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 107, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.7}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.578328+00:00",
+    "monotonic_ns": 99188691883015,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 576556437
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.627799+00:00",
+    "monotonic_ns": 99188741357965,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 626860594
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 158, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.75}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.628083+00:00",
+    "monotonic_ns": 99188741636737,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 626860594
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.679989+00:00",
+    "monotonic_ns": 99188793546878,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 679285959
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 210, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.8}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.680302+00:00",
+    "monotonic_ns": 99188793860224,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 679285959
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.684392+00:00",
+    "monotonic_ns": 99188797957081,
+    "topic": "/bridge/fastapi_health",
+    "message": {
+      "data": "{\"ok\": true, \"version\": \"0.6.1\", \"runtime\": \"ros2_embedded\"}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.685139+00:00",
+    "monotonic_ns": 99188798698959,
+    "topic": "/bridge/robot_status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 683975596
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": ""
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.727804+00:00",
+    "monotonic_ns": 99188841367569,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 726772515
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 258, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.85}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.728384+00:00",
+    "monotonic_ns": 99188841940791,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 726772515
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.777551+00:00",
+    "monotonic_ns": 99188891109630,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 776624967
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 307, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.9}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.777963+00:00",
+    "monotonic_ns": 99188891516451,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 776624967
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.827835+00:00",
+    "monotonic_ns": 99188941394099,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 827015927
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 358, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 8.95}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.828076+00:00",
+    "monotonic_ns": 99188941628568,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 827015927
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.878514+00:00",
+    "monotonic_ns": 99188992072773,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 877417232
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 408, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.0}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.879173+00:00",
+    "monotonic_ns": 99188992729522,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 877417232
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.879449+00:00",
+    "monotonic_ns": 99188993002152,
+    "topic": "/task/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 878823297
+      },
+      "task_id": "",
+      "state": "idle",
+      "point_index": 0,
+      "loop_index": 0,
+      "completed_points": 0,
+      "elapsed_ms": 0,
+      "message": "调度节点已就绪"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.928189+00:00",
+    "monotonic_ns": 99189041749771,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 927133441
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -24.36,
+        118.89,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -24.36, 118.89, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 13, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 8, \"angle_deg\": 50.83, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 3, \"angle_deg\": -61.34, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 9, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 4, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 3, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 458, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.05}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.928738+00:00",
+    "monotonic_ns": 99189042295532,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 927133441
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.42516220578581865,
+        2.0750219476960585,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.978337+00:00",
+    "monotonic_ns": 99189091898652,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538883,
+        "nanosec": 977311960
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 13, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.1}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:43.978653+00:00",
+    "monotonic_ns": 99189092206708,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538883,
+          "nanosec": 977311960
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.028315+00:00",
+    "monotonic_ns": 99189141874255,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 26727399
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 63, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.15}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.028652+00:00",
+    "monotonic_ns": 99189142207148,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 26727399
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.078930+00:00",
+    "monotonic_ns": 99189192497834,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 76620931
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 113, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.2}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.079502+00:00",
+    "monotonic_ns": 99189193061057,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 76620931
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.127846+00:00",
+    "monotonic_ns": 99189241412973,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 126399657
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 163, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.25}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.128347+00:00",
+    "monotonic_ns": 99189241907418,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 126399657
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.179577+00:00",
+    "monotonic_ns": 99189293136268,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 178702878
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 215, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.3}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.180133+00:00",
+    "monotonic_ns": 99189293692169,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 178702878
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.183464+00:00",
+    "monotonic_ns": 99189297031547,
+    "topic": "/bridge/fastapi_health",
+    "message": {
+      "data": "{\"ok\": true, \"version\": \"0.6.1\", \"runtime\": \"ros2_embedded\"}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.184227+00:00",
+    "monotonic_ns": 99189297786239,
+    "topic": "/bridge/robot_status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 183069047
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": ""
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.228546+00:00",
+    "monotonic_ns": 99189342111410,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 227219984
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 263, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.35}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.229128+00:00",
+    "monotonic_ns": 99189342686848,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 227219984
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.278018+00:00",
+    "monotonic_ns": 99189391577348,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 276971509
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 313, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.4}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.278636+00:00",
+    "monotonic_ns": 99189392190485,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 276971509
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.328489+00:00",
+    "monotonic_ns": 99189442052111,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 327428123
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 364, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.45}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.329029+00:00",
+    "monotonic_ns": 99189442585369,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 327428123
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.378002+00:00",
+    "monotonic_ns": 99189491564244,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 376966720
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 413, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.5}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.378332+00:00",
+    "monotonic_ns": 99189491887619,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 376966720
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.378744+00:00",
+    "monotonic_ns": 99189492297777,
+    "topic": "/task/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 378428466
+      },
+      "task_id": "",
+      "state": "idle",
+      "point_index": 0,
+      "loop_index": 0,
+      "completed_points": 0,
+      "elapsed_ms": 0,
+      "message": "调度节点已就绪"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.427550+00:00",
+    "monotonic_ns": 99189541107825,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 426713322
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -21.44,
+        115.38,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -21.44, 115.38, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 8, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 12, \"angle_deg\": 53.77, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 7, \"angle_deg\": -64.87, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 2, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 9, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 7, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 6, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 463, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.55}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.427870+00:00",
+    "monotonic_ns": 99189541424939,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 426713322
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3741985916275843,
+        2.0137608909510574,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.477895+00:00",
+    "monotonic_ns": 99189591455156,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 476976519
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -18.6,
+        111.94,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -18.6, 111.94, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 18, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 16, \"angle_deg\": 56.55, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 14, \"angle_deg\": -68.19, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 10, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 3, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 1, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 43, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.6}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.478438+00:00",
+    "monotonic_ns": 99189591994725,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 476976519
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3246312408709453,
+        1.9537215646824524,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.528414+00:00",
+    "monotonic_ns": 99189641977773,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 526802615
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -18.6,
+        111.94,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -18.6, 111.94, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 18, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 16, \"angle_deg\": 56.55, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 14, \"angle_deg\": -68.19, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 10, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 3, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 1, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 93, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.65}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.528968+00:00",
+    "monotonic_ns": 99189642526359,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 526802615
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3246312408709453,
+        1.9537215646824524,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.577730+00:00",
+    "monotonic_ns": 99189691291159,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 576759333
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -18.6,
+        111.94,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -18.6, 111.94, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 18, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 16, \"angle_deg\": 56.55, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 14, \"angle_deg\": -68.19, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 10, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 3, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 1, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 143, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.7}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.578164+00:00",
+    "monotonic_ns": 99189691718940,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 576759333
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3246312408709453,
+        1.9537215646824524,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.627650+00:00",
+    "monotonic_ns": 99189741209267,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 626737108
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -18.6,
+        111.94,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -18.6, 111.94, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 18, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 16, \"angle_deg\": 56.55, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 14, \"angle_deg\": -68.19, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 10, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 3, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 1, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 193, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.75}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.628007+00:00",
+    "monotonic_ns": 99189741562568,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 626737108
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3246312408709453,
+        1.9537215646824524,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.677388+00:00",
+    "monotonic_ns": 99189790945874,
+    "topic": "/robot/status",
+    "message": {
+      "stamp": {
+        "sec": 1796538884,
+        "nanosec": 676516065
+      },
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -18.6,
+        111.94,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.5247453441712111,
+      "device_json": "{\"simulation\": false, \"connected\": true, \"enabled\": true, \"homed\": false, \"teaching\": false, \"active\": true, \"joints_deg\": [0.0, -18.6, 111.94, 0.0, 0.0, 0.0], \"hand_percent\": 0.5247453441712111, \"hand_raw_deg\": -1.02, \"fault\": \"none\", \"queue\": 0, \"state\": \"NORMAL\", \"firmware\": \"1.6.4\", \"hand_online\": true, \"hand_calibrated\": true, \"hand_closed_deg\": 0.0, \"hand_opened_deg\": -194.38, \"nodes\": [{\"id\": 1, \"online\": true, \"age_ms\": 18, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 2, \"online\": true, \"age_ms\": 16, \"angle_deg\": 56.55, \"finished\": false, \"stalled\": false}, {\"id\": 3, \"online\": true, \"age_ms\": 14, \"angle_deg\": -68.19, \"finished\": false, \"stalled\": false}, {\"id\": 4, \"online\": true, \"age_ms\": 12, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 5, \"online\": true, \"age_ms\": 10, \"angle_deg\": -0.0, \"finished\": true, \"stalled\": false}, {\"id\": 6, \"online\": true, \"age_ms\": 3, \"angle_deg\": 0.0, \"finished\": true, \"stalled\": false}, {\"id\": 7, \"online\": true, \"age_ms\": 1, \"angle_deg\": -1.02, \"finished\": true, \"stalled\": false}], \"fault_detail\": {\"fault\": \"none\", \"node\": \"0\", \"age_ms\": \"0\", \"error_deg\": \"0.00\", \"finished\": \"0\", \"stalled\": \"0\"}, \"fault_raw\": \"FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\", \"port\": \"/dev/pts/0\", \"baudrate\": 115200, \"log_directory\": \"/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_143333_269072\", \"port_open\": true, \"status_age_ms\": 243, \"hand_reference\": false, \"requires_review\": false, \"operation\": {\"command\": \"!HOME\", \"request_id\": null, \"state\": \"waiting\", \"started_at\": \"2026-12-06T14:34:34.875565+08:00\", \"elapsed_s\": 9.8}}"
+    }
+  },
+  {
+    "at_utc": "2026-12-06T06:34:44.677768+00:00",
+    "monotonic_ns": 99189791325174,
+    "topic": "/joint_states",
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1796538884,
+          "nanosec": 676516065
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        -0.3246312408709453,
+        1.9537215646824524,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    }
+  }
+]

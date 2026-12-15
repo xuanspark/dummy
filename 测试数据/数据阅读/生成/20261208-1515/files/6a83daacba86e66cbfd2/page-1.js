@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"description\": \"Microsoft CRLSet\",\n  \"name\": \"MicrosoftCRLSet\",\n  \"version\": \"6498.2026.10.20\"\n}"}]});

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="52" time="1.159" timestamp="2026-12-08T12:44:49.381352+08:00" hostname="ikun">
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[#ONLINE 1.2]" time="0.011" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[#ONLINE 1 ACC]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[#GETPID 1 ACC]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[#GETLIMIT all ACC]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[#SETLIMIT 1 SPEED 31]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[#SETLIMIT 1 CURRENT 4]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[#SETPID 1 KP 1.5]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[!HD_POS nan]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[!RGB_MODE 12]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[!HOME\n!START]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_commands_rejected_before_send[#REBOOT -1]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_connection_only_queries_and_offline_hand_has_no_percent" time="0.005" />
+    <testcase classname="tests.test_device" name="test_custom_baudrate_reaches_transport_without_motion[9600]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_custom_baudrate_reaches_transport_without_motion[230400]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_custom_baudrate_reaches_transport_without_motion[250000]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_custom_baudrate_reaches_transport_without_motion[921600]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_invalid_baudrate_rejected_before_opening_port[0]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_baudrate_rejected_before_opening_port[-9600]" time="0.003" />
+    <testcase classname="tests.test_device" name="test_invalid_baudrate_rejected_before_opening_port[9600.5]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_invalid_baudrate_rejected_before_opening_port[9600]" time="0.003" />
+    <testcase classname="tests.test_device" name="test_invalid_baudrate_rejected_before_opening_port[True]" time="0.003" />
+    <testcase classname="tests.test_device" name="test_invalid_baudrate_rejected_before_opening_port[None]" time="0.003" />
+    <testcase classname="tests.test_device" name="test_manual_query_and_automatic_refresh_have_distinct_sources" time="0.004" />
+    <testcase classname="tests.test_device" name="test_motion_mutex_still_allows_emergency_stop" time="0.005" />
+    <testcase classname="tests.test_device" name="test_hand_percent_requires_reference" time="0.004" />
+    <testcase classname="tests.test_device" name="test_cancel_racing_completed_motion_still_requests_stop" time="0.005" />
+    <testcase classname="tests.test_device" name="test_pause_resume_reaches_device" time="0.046" />
+    <testcase classname="tests.test_device" name="test_diagnostics_preserve_offline_node_and_fault_fields" time="0.000" />
+    <testcase classname="tests.test_device" name="test_waiting_operation_visible_during_blocking_command" time="0.005" />
+    <testcase classname="tests.test_device" name="test_failed_control_retains_error_and_requires_review" time="0.004" />
+    <testcase classname="tests.test_device" name="test_replay_rejects_offline_hand_before_sending_motion" time="0.004" />
+    <testcase classname="tests.test_device" name="test_resume_waits_for_poll_but_urgent_controls_send_immediately[!RESUME-True]" time="0.205" />
+    <testcase classname="tests.test_device" name="test_resume_waits_for_poll_but_urgent_controls_send_immediately[!PAUSE-False]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_resume_waits_for_poll_but_urgent_controls_send_immediately[!STOP-False]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_home_wait_allows_pause_resume_and_stop_but_blocks_new_motion" time="0.005" />
+    <testcase classname="tests.test_device" name="test_replay_uses_latest_quantized_feedback[50-50-expected0]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_replay_uses_latest_quantized_feedback[50.2-50.1-expected1]" time="0.004" />
+    <testcase classname="tests.test_device" name="test_replay_uses_latest_quantized_feedback[50.6-50-expected2]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_replay_uses_latest_quantized_feedback[50-0-expected3]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_replay_uses_latest_quantized_feedback[0-0-expected4]" time="0.005" />
+    <testcase classname="tests.test_device" name="test_replay_does_not_treat_invalid_hand_feedback_as_unchanged" time="0.005" />
+    <testcase classname="tests.test_device" name="test_open_at_limit_still_establishes_reference_without_faking_it" time="0.004" />
+    <testcase classname="tests.test_transport" name="test_out_of_order_replies_and_multiline_terminal" time="0.059" />
+    <testcase classname="tests.test_transport" name="test_timeout_does_not_retry_and_late_reply_cannot_match_next" time="0.073" />
+    <testcase classname="tests.test_transport" name="test_disconnect_wakes_pending_and_rejects_new_write" time="0.005" />
+    <testcase classname="tests.test_transport" name="test_replaced_or_error_is_not_success" time="0.065" />
+    <testcase classname="tests.test_transport" name="test_invalid_wire_command_never_written[]" time="0.069" />
+    <testcase classname="tests.test_transport" name="test_invalid_wire_command_never_written[!HOME\n!START]" time="0.071" />
+    <testcase classname="tests.test_transport" name="test_invalid_wire_command_never_written[!HOME\x00]" time="0.073" />
+    <testcase classname="tests.test_transport" name="test_invalid_wire_command_never_written[\u4e2d\u6587]" time="0.056" />
+    <testcase classname="tests.test_transport" name="test_poll_source_and_raw_events_are_preserved_after_completion" time="0.070" />
+    <testcase classname="tests.test_transport" name="test_failed_poll_records_error_without_retry" time="0.070" />
+  </testsuite>
+</testsuites>

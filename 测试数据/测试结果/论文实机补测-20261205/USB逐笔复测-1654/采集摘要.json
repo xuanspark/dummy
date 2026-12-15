@@ -1,0 +1,72 @@
+{
+  "started_at": "2026-12-05T16:51:27.650+08:00",
+  "port": "COM3",
+  "scope": "只读USB查询，不执行运动",
+  "historical_evidence_replaced": false,
+  "completed": true,
+  "response_base_bytes": 60,
+  "initial_status": [
+    "Status OK STATE:NORMAL CAN_RX:18357 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "CAN_TX TRY:18363 SENT:18363 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:18363 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:3 LAST_CMD:35",
+    "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "J[1] OL age=14ms angle=-0.00 finished=0 stalled=0",
+    "J[2] OL age=10ms angle=-0.00 finished=0 stalled=0",
+    "J[3] OL age=5ms angle=0.00 finished=0 stalled=0",
+    "J[4] OL age=0ms angle=0.00 finished=0 stalled=0",
+    "J[5] OL age=11ms angle=0.00 finished=0 stalled=0",
+    "J[6] OL age=9ms angle=-0.01 finished=0 stalled=0",
+    "HD[7] OL age=7ms angle=-0.88 finished=0 stalled=0",
+    "Status End"
+  ],
+  "final_status": [
+    "Status OK STATE:NORMAL CAN_RX:19688 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "CAN_TX TRY:19696 SENT:19696 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:19696 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+    "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "J[1] OL age=18ms angle=-0.00 finished=0 stalled=0",
+    "J[2] OL age=15ms angle=-0.00 finished=0 stalled=0",
+    "J[3] OL age=13ms angle=0.00 finished=0 stalled=0",
+    "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+    "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+    "J[6] OL age=7ms angle=-0.01 finished=0 stalled=0",
+    "HD[7] OL age=2ms angle=-0.88 finished=0 stalled=0",
+    "Status End"
+  ],
+  "ended_at": "2026-12-05T16:51:29.967+08:00",
+  "groups": {
+    "length_63": {
+      "attempts": 30,
+      "passed": 30,
+      "mean_ms": 18.3336,
+      "max_ms": 46.9795
+    },
+    "length_64": {
+      "attempts": 30,
+      "passed": 30,
+      "mean_ms": 17.5812,
+      "max_ms": 19.4886
+    },
+    "length_65": {
+      "attempts": 30,
+      "passed": 30,
+      "mean_ms": 18.175,
+      "max_ms": 20.0843
+    },
+    "status_control": {
+      "attempts": 30,
+      "passed": 30,
+      "mean_ms": 18.915,
+      "max_ms": 21.0098
+    }
+  },
+  "transaction_count": 126,
+  "passed": true,
+  "sha256": {
+    "transactions.jsonl": "61fa938e0bb007a9142de5daa568587b9f7188d4ae89b00f6c6c4f0443f2a051",
+    "wire.jsonl": "a42c1283aa0ee70ff36bf8e275022f6487f744741c65d94368fb162068ee5de3",
+    "逐笔通信记录.csv": "e0ea323a3a764b32e9696bc77c8b10e2c41c0c454583832b35e3b739cc0c4ece"
+  }
+}

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"fastapi>=0.115,<1\nuvicorn[standard]>=0.30,<1\npydantic>=2.8,<3"}]});

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"28322\": \"SIGTERM\",\n  \"28181\": \"SIGTERM\",\n  \"cpu_max\": \"80000 100000\",\n  \"cgroup_pids\": []\n}"}]});

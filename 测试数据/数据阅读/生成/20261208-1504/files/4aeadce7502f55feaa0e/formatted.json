@@ -1,0 +1,167 @@
+{
+  "at": "2026-12-06T03:16:07.667Z",
+  "state": {
+    "simulation": false,
+    "connected": true,
+    "enabled": false,
+    "homed": false,
+    "teaching": false,
+    "active": false,
+    "joints_deg": [
+      0,
+      -74.99,
+      180,
+      0,
+      0,
+      0
+    ],
+    "hand_percent": 0.4218541002160716,
+    "hand_raw_deg": -0.82,
+    "fault": "none",
+    "queue": 0,
+    "state": "NORMAL",
+    "firmware": "1.6.4",
+    "hand_online": true,
+    "hand_calibrated": true,
+    "hand_closed_deg": 0,
+    "hand_opened_deg": -194.38,
+    "nodes": [
+      {
+        "id": 1,
+        "online": true,
+        "age_ms": 12,
+        "angle_deg": 0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 2,
+        "online": true,
+        "age_ms": 7,
+        "angle_deg": 0.01,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 3,
+        "online": true,
+        "age_ms": 2,
+        "angle_deg": 0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 4,
+        "online": true,
+        "age_ms": 9,
+        "angle_deg": 0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 5,
+        "online": true,
+        "age_ms": 7,
+        "angle_deg": 0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 6,
+        "online": true,
+        "age_ms": 5,
+        "angle_deg": 0,
+        "finished": false,
+        "stalled": false
+      },
+      {
+        "id": 7,
+        "online": true,
+        "age_ms": 3,
+        "angle_deg": -0.82,
+        "finished": false,
+        "stalled": false
+      }
+    ],
+    "fault_detail": {
+      "fault": "none",
+      "node": "0",
+      "age_ms": "0",
+      "error_deg": "0.00",
+      "finished": "0",
+      "stalled": "0"
+    },
+    "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "port": "COM3",
+    "baudrate": 115200,
+    "log_directory": "D:\\Desktop\\t3\\测试结果\\论文实机补测-20261206\\追加专项补测\\页面专项-1112\\serial\\session_20261206_111214_737679",
+    "port_open": true,
+    "status_age_ms": 202,
+    "hand_reference": false,
+    "requires_review": false,
+    "operation": {
+      "command": "!CLOSE",
+      "request_id": null,
+      "state": "succeeded",
+      "started_at": "2026-12-06T11:15:35.096583+08:00",
+      "elapsed_s": 13.41,
+      "error": null,
+      "ended_at": "2026-12-06T11:15:48.508622+08:00"
+    },
+    "runtime": "serial",
+    "active_task_id": null
+  },
+  "tasks": [
+    {
+      "id": "33e5a1648297439ca1912198aef87ea7",
+      "state": "succeeded",
+      "runtime": "serial",
+      "created_at": "2026-12-06T03:13:48.688298+00:00",
+      "updated_at": "2026-12-06T03:13:59.642758+00:00",
+      "progress": {
+        "state": "succeeded",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 10946,
+        "message": "程序执行完成"
+      }
+    },
+    {
+      "id": "49f142ac49834be9bcb614d0f286a32f",
+      "state": "succeeded",
+      "runtime": "serial",
+      "created_at": "2026-12-06T03:13:31.424298+00:00",
+      "updated_at": "2026-12-06T03:13:42.361219+00:00",
+      "progress": {
+        "state": "succeeded",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 10929,
+        "message": "程序执行完成"
+      }
+    },
+    {
+      "id": "326c4d56e6bf40ab8fbca6346e330521",
+      "state": "succeeded",
+      "runtime": "serial",
+      "created_at": "2026-12-06T03:13:17.317684+00:00",
+      "updated_at": "2026-12-06T03:13:28.349638+00:00",
+      "progress": {
+        "state": "succeeded",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 11027,
+        "message": "程序执行完成"
+      }
+    }
+  ],
+  "disconnect": {
+    "status": 200,
+    "result": {
+      "message": "串口已断开"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+[
+  {
+    "request": 95435121,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:1948393 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:1993792 SENT:1993792 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1993791 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=2ms angle=-0.00 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-1.05 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95435123,
+    "command": "!STOP",
+    "elapsed": 0.001,
+    "terminal": "Stop OK STATE:EMERGENCY_STOP",
+    "lines": [
+      "Stop OK STATE:EMERGENCY_STOP"
+    ]
+  },
+  {
+    "request": 95435124,
+    "command": "!RESUME",
+    "elapsed": 0.001,
+    "terminal": "Resume OK FROM:EMERGENCY_STOP STATE:NORMAL",
+    "lines": [
+      "Resume OK FROM:EMERGENCY_STOP STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95435127,
+    "command": "!RESUME",
+    "elapsed": 0.001,
+    "terminal": "Resume OK FROM:EMERGENCY_STOP STATE:NORMAL",
+    "lines": [
+      "Resume OK FROM:EMERGENCY_STOP STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95435130,
+    "command": "!RESUME",
+    "elapsed": 0.001,
+    "terminal": "Resume OK FROM:PAUSED STATE:NORMAL",
+    "lines": [
+      "Resume OK FROM:PAUSED STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95435131,
+    "command": "!HD_DIS",
+    "elapsed": 0.002,
+    "terminal": "HD_DIS OK STATE:NORMAL",
+    "lines": [
+      "HD_DIS Accepted Q:1",
+      "Task Executing",
+      "HD_DIS OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95435132,
+    "command": "!HD_EN",
+    "elapsed": 0.003,
+    "terminal": "HD_EN OK STATE:NORMAL",
+    "lines": [
+      "HD_EN Accepted Q:1",
+      "Task Executing",
+      "HD_EN OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95435133,
+    "command": "!HOME",
+    "elapsed": 4.363,
+    "terminal": "Home OK STATE:NORMAL",
+    "lines": [
+      "Home Accepted Q:1",
+      "Task Executing",
+      "Home OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95435134,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:2074610 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:2139687 SENT:2139687 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:2139687 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:4 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=18ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=10ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=5ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=1ms angle=-0.00 finished=1 stalled=0",
+      "J[6] OL age=9ms angle=-0.00 finished=1 stalled=0",
+      "HD[7] OL age=7ms angle=-2.81 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95435135,
+    "command": "#ONLINE",
+    "elapsed": 0.018,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95435136,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 -0.00 -0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 -0.00 -0.00 H:0"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"manifest_version\": 2,\n  \"name\": \"Subresource Filter Rules\",\n  \"ruleset_format\": 1,\n  \"version\": \"10.34.0.84\"\n}"}]});

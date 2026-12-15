@@ -1,0 +1,133 @@
+{
+  "at": "2026-12-06T22:15:17.038881+08:00",
+  "results": [
+    {
+      "edition": "host-pc",
+      "passed": true,
+      "initial_port": "COM3",
+      "disconnect_reconnect": true,
+      "retry": true,
+      "refresh_preserves_input": true,
+      "calls": [
+        {
+          "path": "/api/device/disconnect",
+          "body": null
+        },
+        {
+          "path": "/api/device/connect",
+          "body": {
+            "port": "COM3",
+            "baudrate": 57600
+          }
+        },
+        {
+          "path": "/api/device/disconnect",
+          "body": null
+        },
+        {
+          "path": "/api/device/connect",
+          "body": {
+            "port": "COM3",
+            "baudrate": 57600
+          }
+        },
+        {
+          "path": "/api/device/connect",
+          "body": {
+            "port": "COM3",
+            "baudrate": 57600
+          }
+        },
+        {
+          "path": "/api/device/disconnect",
+          "body": null
+        }
+      ],
+      "layouts": [
+        {
+          "width": 1036,
+          "client": 774,
+          "scroll": 774,
+          "childrenInside": true
+        },
+        {
+          "width": 780,
+          "client": 748,
+          "scroll": 748,
+          "childrenInside": true
+        },
+        {
+          "width": 720,
+          "client": 688,
+          "scroll": 688,
+          "childrenInside": true
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "edition": "teach-studio",
+      "passed": true,
+      "initial_port": "/dev/pts/7",
+      "disconnect_reconnect": true,
+      "retry": true,
+      "refresh_preserves_input": true,
+      "calls": [
+        {
+          "path": "/api/device/disconnect",
+          "body": null
+        },
+        {
+          "path": "/api/device/connect",
+          "body": {
+            "port": "/dev/pts/7",
+            "baudrate": 57600
+          }
+        },
+        {
+          "path": "/api/device/disconnect",
+          "body": null
+        },
+        {
+          "path": "/api/device/connect",
+          "body": {
+            "port": "/dev/pts/7",
+            "baudrate": 57600
+          }
+        },
+        {
+          "path": "/api/device/connect",
+          "body": {
+            "port": "/dev/pts/7",
+            "baudrate": 57600
+          }
+        },
+        {
+          "path": "/api/device/disconnect",
+          "body": null
+        }
+      ],
+      "layouts": [
+        {
+          "width": 1036,
+          "client": 774,
+          "scroll": 774,
+          "childrenInside": true
+        },
+        {
+          "width": 780,
+          "client": 748,
+          "scroll": 748,
+          "childrenInside": true
+        },
+        {
+          "width": 720,
+          "client": 688,
+          "scroll": 688,
+          "childrenInside": true
+        }
+      ],
+      "page_errors": []
+    }
+  ]
+}

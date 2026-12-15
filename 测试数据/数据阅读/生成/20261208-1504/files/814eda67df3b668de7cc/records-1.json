@@ -1,0 +1,52 @@
+[
+  {
+    "at": "2026-12-04T22:26:03.295823+08:00",
+    "group": "motion_initial",
+    "request": 394363259,
+    "command": "#STATUS",
+    "timeout_s": 2,
+    "id": 394363259,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:233987 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:246049 SENT:246049 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:246049 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=5ms angle=-1.97 finished=0 stalled=0",
+      "J[3] OL age=0ms angle=-3.59 finished=0 stalled=0",
+      "J[4] OL age=30ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=25ms angle=-3.17 finished=0 stalled=0",
+      "J[6] OL age=20ms angle=-0.02 finished=0 stalled=0",
+      "HD[7] NL age=4294967295ms angle=88.47 finished=0 stalled=0",
+      "Status End"
+    ],
+    "elapsed_ms": 108,
+    "success": true,
+    "sent_ns": 3276109382400,
+    "first_rx_ns": 3276205391900,
+    "last_rx_ns": 3276217669900,
+    "call_elapsed_ms": 108.3405,
+    "first_response_ms": 96.0095,
+    "terminal_response_ms": 108.2875
+  },
+  {
+    "at": "2026-12-04T22:26:03.404585+08:00",
+    "group": "motion_initial",
+    "request": 394363260,
+    "command": "#GETJPOS",
+    "timeout_s": 2,
+    "id": 394363260,
+    "lines": [
+      "GetJPos OK 0.00 -76.97 176.41 0.00 -3.17 -0.02 H:0"
+    ],
+    "elapsed_ms": 20,
+    "success": true,
+    "sent_ns": 3276218141900,
+    "first_rx_ns": 3276238135200,
+    "last_rx_ns": 3276238135200,
+    "call_elapsed_ms": 20.1079,
+    "first_response_ms": 19.9933,
+    "terminal_response_ms": 19.9933
+  }
+]

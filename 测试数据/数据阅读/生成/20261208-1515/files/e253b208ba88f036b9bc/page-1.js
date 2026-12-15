@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"at: 2026-12-07T22:11:57.181502+08:00","text":"{\n  \"at\": \"2026-12-07T22:11:57.181502+08:00\",\n  \"vm_process_alive\": false,\n  \"tunnel_process_alive\": false,\n  \"available_mib\": 4360.44140625,\n  \"host_memory_percent\": 72.0\n}"}]});

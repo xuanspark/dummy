@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"description\": \"AutoLaunch Protocols Preregistration\",\n  \"name\": \"Protocol Preregistration\",\n  \"version\": \"1.0.0.12\"\n}"}]});

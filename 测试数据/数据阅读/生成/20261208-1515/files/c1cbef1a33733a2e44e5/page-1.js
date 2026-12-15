@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"home = E:\\Python\\313\ninclude-system-site-packages = false\nversion = 3.13.13\nexecutable = E:\\Python\\313\\python.exe\ncommand = E:\\Python\\313\\python.exe -m venv D:\\Desktop\\t3\\test\\qt-reference-env"}]});

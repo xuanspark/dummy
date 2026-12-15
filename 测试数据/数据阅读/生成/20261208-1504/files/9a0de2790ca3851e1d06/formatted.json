@@ -1,0 +1,1895 @@
+{
+  "kind": "真实浏览器表单自动化",
+  "rows": [
+    {
+      "input": {
+        "id": "GN1",
+        "expected": 201,
+        "joints": [
+          0,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": 5,
+        "dwell": 0,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN1\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 29,
+          "name": "浏览器-GN1",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:34.705765+00:00",
+          "updated_at": "2026-11-24T17:23:34.705765+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0,
+                0,
+                90,
+                0,
+                0,
+                0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:35.545Z",
+        "latency_ms": 13
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN2",
+        "expected": 201,
+        "joints": [
+          1,
+          1,
+          91,
+          -1,
+          1,
+          1
+        ],
+        "speed": 6,
+        "dwell": 20,
+        "hand": 10
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN2\",\"note\":\"\",\"points\":[{\"joints_deg\":[1,1,91,-1,1,1],\"hand_action\":\"percent\",\"hand_percent\":10,\"speed\":6,\"dwell_ms\":20,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 30,
+          "name": "浏览器-GN2",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:35.040275+00:00",
+          "updated_at": "2026-11-24T17:23:35.040275+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                1,
+                1,
+                91,
+                -1,
+                1,
+                1
+              ],
+              "hand_action": "percent",
+              "hand_percent": 10,
+              "speed": 6,
+              "dwell_ms": 20,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:35.881Z",
+        "latency_ms": 11.099999964237213
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN3",
+        "expected": 201,
+        "joints": [
+          2,
+          2,
+          92,
+          -2,
+          2,
+          2
+        ],
+        "speed": 7,
+        "dwell": 40,
+        "hand": 20
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN3\",\"note\":\"\",\"points\":[{\"joints_deg\":[2,2,92,-2,2,2],\"hand_action\":\"percent\",\"hand_percent\":20,\"speed\":7,\"dwell_ms\":40,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 31,
+          "name": "浏览器-GN3",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:35.378603+00:00",
+          "updated_at": "2026-11-24T17:23:35.378603+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2,
+                2,
+                92,
+                -2,
+                2,
+                2
+              ],
+              "hand_action": "percent",
+              "hand_percent": 20,
+              "speed": 7,
+              "dwell_ms": 40,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:36.220Z",
+        "latency_ms": 12.300000011920929
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN4",
+        "expected": 201,
+        "joints": [
+          3,
+          3,
+          93,
+          -3,
+          3,
+          3
+        ],
+        "speed": 8,
+        "dwell": 60,
+        "hand": 30
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN4\",\"note\":\"\",\"points\":[{\"joints_deg\":[3,3,93,-3,3,3],\"hand_action\":\"percent\",\"hand_percent\":30,\"speed\":8,\"dwell_ms\":60,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 32,
+          "name": "浏览器-GN4",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:35.719345+00:00",
+          "updated_at": "2026-11-24T17:23:35.719345+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                3,
+                3,
+                93,
+                -3,
+                3,
+                3
+              ],
+              "hand_action": "percent",
+              "hand_percent": 30,
+              "speed": 8,
+              "dwell_ms": 60,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:36.557Z",
+        "latency_ms": 8.399999976158142
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN5",
+        "expected": 201,
+        "joints": [
+          4,
+          4,
+          94,
+          -4,
+          4,
+          4
+        ],
+        "speed": 9,
+        "dwell": 80,
+        "hand": 40
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN5\",\"note\":\"\",\"points\":[{\"joints_deg\":[4,4,94,-4,4,4],\"hand_action\":\"percent\",\"hand_percent\":40,\"speed\":9,\"dwell_ms\":80,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 33,
+          "name": "浏览器-GN5",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:36.069379+00:00",
+          "updated_at": "2026-11-24T17:23:36.069379+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                4,
+                4,
+                94,
+                -4,
+                4,
+                4
+              ],
+              "hand_action": "percent",
+              "hand_percent": 40,
+              "speed": 9,
+              "dwell_ms": 80,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:36.909Z",
+        "latency_ms": 20.30000001192093
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN6",
+        "expected": 201,
+        "joints": [
+          5,
+          5,
+          95,
+          -5,
+          5,
+          5
+        ],
+        "speed": 10,
+        "dwell": 100,
+        "hand": 50
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN6\",\"note\":\"\",\"points\":[{\"joints_deg\":[5,5,95,-5,5,5],\"hand_action\":\"percent\",\"hand_percent\":50,\"speed\":10,\"dwell_ms\":100,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 34,
+          "name": "浏览器-GN6",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:36.400058+00:00",
+          "updated_at": "2026-11-24T17:23:36.400058+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                5,
+                5,
+                95,
+                -5,
+                5,
+                5
+              ],
+              "hand_action": "percent",
+              "hand_percent": 50,
+              "speed": 10,
+              "dwell_ms": 100,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:37.237Z",
+        "latency_ms": 8.600000023841858
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN7",
+        "expected": 201,
+        "joints": [
+          6,
+          6,
+          96,
+          -6,
+          6,
+          6
+        ],
+        "speed": 11,
+        "dwell": 120,
+        "hand": 60
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN7\",\"note\":\"\",\"points\":[{\"joints_deg\":[6,6,96,-6,6,6],\"hand_action\":\"percent\",\"hand_percent\":60,\"speed\":11,\"dwell_ms\":120,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 35,
+          "name": "浏览器-GN7",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:36.724217+00:00",
+          "updated_at": "2026-11-24T17:23:36.724217+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                6,
+                6,
+                96,
+                -6,
+                6,
+                6
+              ],
+              "hand_action": "percent",
+              "hand_percent": 60,
+              "speed": 11,
+              "dwell_ms": 120,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:37.561Z",
+        "latency_ms": 8.5
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN8",
+        "expected": 201,
+        "joints": [
+          7,
+          7,
+          97,
+          -7,
+          7,
+          7
+        ],
+        "speed": 12,
+        "dwell": 140,
+        "hand": 70
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN8\",\"note\":\"\",\"points\":[{\"joints_deg\":[7,7,97,-7,7,7],\"hand_action\":\"percent\",\"hand_percent\":70,\"speed\":12,\"dwell_ms\":140,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 36,
+          "name": "浏览器-GN8",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:37.063556+00:00",
+          "updated_at": "2026-11-24T17:23:37.063556+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                7,
+                7,
+                97,
+                -7,
+                7,
+                7
+              ],
+              "hand_action": "percent",
+              "hand_percent": 70,
+              "speed": 12,
+              "dwell_ms": 140,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:37.900Z",
+        "latency_ms": 8.599999964237213
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN9",
+        "expected": 201,
+        "joints": [
+          8,
+          8,
+          98,
+          -8,
+          8,
+          8
+        ],
+        "speed": 13,
+        "dwell": 160,
+        "hand": 80
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN9\",\"note\":\"\",\"points\":[{\"joints_deg\":[8,8,98,-8,8,8],\"hand_action\":\"percent\",\"hand_percent\":80,\"speed\":13,\"dwell_ms\":160,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 37,
+          "name": "浏览器-GN9",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:37.388580+00:00",
+          "updated_at": "2026-11-24T17:23:37.388580+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                8,
+                8,
+                98,
+                -8,
+                8,
+                8
+              ],
+              "hand_action": "percent",
+              "hand_percent": 80,
+              "speed": 13,
+              "dwell_ms": 160,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:38.225Z",
+        "latency_ms": 8.5
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GN10",
+        "expected": 201,
+        "joints": [
+          9,
+          9,
+          99,
+          -9,
+          9,
+          9
+        ],
+        "speed": 14,
+        "dwell": 180,
+        "hand": 90
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GN10\",\"note\":\"\",\"points\":[{\"joints_deg\":[9,9,99,-9,9,9],\"hand_action\":\"percent\",\"hand_percent\":90,\"speed\":14,\"dwell_ms\":180,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 38,
+          "name": "浏览器-GN10",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:37.714879+00:00",
+          "updated_at": "2026-11-24T17:23:37.714879+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                9,
+                9,
+                99,
+                -9,
+                9,
+                9
+              ],
+              "hand_action": "percent",
+              "hand_percent": 90,
+              "speed": 14,
+              "dwell_ms": 180,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:38.551Z",
+        "latency_ms": 8.5
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GB1",
+        "expected": 201,
+        "joints": [
+          -170,
+          -75,
+          35,
+          -180,
+          -100,
+          -180
+        ],
+        "speed": 5,
+        "dwell": 0,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GB1\",\"note\":\"\",\"points\":[{\"joints_deg\":[-170,-75,35,-180,-100,-180],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 39,
+          "name": "浏览器-GB1",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:38.053603+00:00",
+          "updated_at": "2026-11-24T17:23:38.053603+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                -170,
+                -75,
+                35,
+                -180,
+                -100,
+                -180
+              ],
+              "hand_action": "percent",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:38.890Z",
+        "latency_ms": 8.300000011920929
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GB2",
+        "expected": 201,
+        "joints": [
+          170,
+          90,
+          180,
+          180,
+          100,
+          180
+        ],
+        "speed": 5,
+        "dwell": 0,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GB2\",\"note\":\"\",\"points\":[{\"joints_deg\":[170,90,180,180,100,180],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 40,
+          "name": "浏览器-GB2",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:38.399781+00:00",
+          "updated_at": "2026-11-24T17:23:38.399781+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                170,
+                90,
+                180,
+                180,
+                100,
+                180
+              ],
+              "hand_action": "percent",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:39.236Z",
+        "latency_ms": 13.599999964237213
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GB3",
+        "expected": 201,
+        "joints": [
+          0,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": 100,
+        "dwell": 0,
+        "hand": 100
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GB3\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":100,\"speed\":100,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 41,
+          "name": "浏览器-GB3",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:38.705414+00:00",
+          "updated_at": "2026-11-24T17:23:38.705414+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0,
+                0,
+                90,
+                0,
+                0,
+                0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 100,
+              "speed": 100,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:39.542Z",
+        "latency_ms": 9.800000011920929
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GB4",
+        "expected": 201,
+        "joints": [
+          0,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": 5,
+        "dwell": 3600000,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GB4\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":3600000,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 42,
+          "name": "浏览器-GB4",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:39.044951+00:00",
+          "updated_at": "2026-11-24T17:23:39.044951+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0,
+                0,
+                90,
+                0,
+                0,
+                0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 3600000,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:39.901Z",
+        "latency_ms": 28.899999976158142
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GB5",
+        "expected": 201,
+        "joints": [
+          0,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": 0.1,
+        "dwell": 0,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GB5\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":0.1,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 201,
+        "response": {
+          "id": 43,
+          "name": "浏览器-GB5",
+          "note": "",
+          "revision": 1,
+          "created_at": "2026-11-24T17:23:39.400627+00:00",
+          "updated_at": "2026-11-24T17:23:39.400627+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0,
+                0,
+                90,
+                0,
+                0,
+                0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 0,
+              "speed": 0.1,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "edit",
+              "note": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:40.238Z",
+        "latency_ms": 9.300000011920929
+      },
+      "passed": true,
+      "displayed_message": "程序已保存"
+    },
+    {
+      "input": {
+        "id": "GI1",
+        "expected": 422,
+        "joints": [
+          171,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": 5,
+        "dwell": 0,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GI1\",\"note\":\"\",\"points\":[{\"joints_deg\":[171,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 422,
+        "response": {
+          "detail": "J1必须在 -170～170 之间"
+        },
+        "timestamp": "2026-11-24T17:23:40.571Z",
+        "latency_ms": 4
+      },
+      "passed": true,
+      "displayed_message": "J1必须在 -170～170 之间\n当前连接软件模拟设备，运动结果不代表真实机械臂性能。\n示教程序\n有未保存修改\n选择已保存程序\nN01\nN02\nN03\nN04\nN05\nN06\nN07\nN08\nN09\nN10\nB01\nB02\nB03\nB04\nB05\nT01\nT02\nT03\nT04\nT05\nC01\nC02\nC03\nC04\nC05\nD01\nD02\nE-record\n浏览器-GN1\n浏览器-GN2\n浏览器-GN3\n浏览器-GN4\n浏览器-GN5\n浏览器-GN6\n浏览器-GN7\n浏览器-GN8\n浏览器-"
+    },
+    {
+      "input": {
+        "id": "GI2",
+        "expected": 422,
+        "joints": [
+          0,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": "",
+        "dwell": 0,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GI2\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":\"\",\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 422,
+        "response": {
+          "detail": [
+            {
+              "type": "float_parsing",
+              "loc": [
+                "body",
+                "points",
+                0,
+                "speed"
+              ],
+              "msg": "Input should be a valid number, unable to parse string as a number",
+              "input": ""
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:40.897Z",
+        "latency_ms": 4.5
+      },
+      "passed": true,
+      "displayed_message": "参数不符合要求，请检查输入值和范围\n当前连接软件模拟设备，运动结果不代表真实机械臂性能。\n示教程序\n有未保存修改\n选择已保存程序\nN01\nN02\nN03\nN04\nN05\nN06\nN07\nN08\nN09\nN10\nB01\nB02\nB03\nB04\nB05\nT01\nT02\nT03\nT04\nT05\nC01\nC02\nC03\nC04\nC05\nD01\nD02\nE-record\n浏览器-GN1\n浏览器-GN2\n浏览器-GN3\n浏览器-GN4\n浏览器-GN5\n浏览器-GN6\n浏览器-GN7\n浏览器-GN8\n浏览器-"
+    },
+    {
+      "input": {
+        "id": "GI3",
+        "expected": 422,
+        "joints": [
+          0,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": 5,
+        "dwell": -1,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GI3\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":-1,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 422,
+        "response": {
+          "detail": [
+            {
+              "type": "greater_than_equal",
+              "loc": [
+                "body",
+                "points",
+                0,
+                "dwell_ms"
+              ],
+              "msg": "Input should be greater than or equal to 0",
+              "input": -1,
+              "ctx": {
+                "ge": 0
+              }
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:41.246Z",
+        "latency_ms": 15.399999976158142
+      },
+      "passed": true,
+      "displayed_message": "参数不符合要求，请检查输入值和范围\n当前连接软件模拟设备，运动结果不代表真实机械臂性能。\n示教程序\n有未保存修改\n选择已保存程序\nN01\nN02\nN03\nN04\nN05\nN06\nN07\nN08\nN09\nN10\nB01\nB02\nB03\nB04\nB05\nT01\nT02\nT03\nT04\nT05\nC01\nC02\nC03\nC04\nC05\nD01\nD02\nE-record\n浏览器-GN1\n浏览器-GN2\n浏览器-GN3\n浏览器-GN4\n浏览器-GN5\n浏览器-GN6\n浏览器-GN7\n浏览器-GN8\n浏览器-"
+    },
+    {
+      "input": {
+        "id": "GI4",
+        "expected": 422,
+        "joints": [
+          0,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": 5,
+        "dwell": 0,
+        "hand": 101
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GI4\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":101,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 422,
+        "response": {
+          "detail": [
+            {
+              "type": "less_than_equal",
+              "loc": [
+                "body",
+                "points",
+                0,
+                "hand_percent"
+              ],
+              "msg": "Input should be less than or equal to 100",
+              "input": 101,
+              "ctx": {
+                "le": 100
+              }
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:41.558Z",
+        "latency_ms": 5.199999988079071
+      },
+      "passed": true,
+      "displayed_message": "参数不符合要求，请检查输入值和范围\n当前连接软件模拟设备，运动结果不代表真实机械臂性能。\n示教程序\n有未保存修改\n选择已保存程序\nN01\nN02\nN03\nN04\nN05\nN06\nN07\nN08\nN09\nN10\nB01\nB02\nB03\nB04\nB05\nT01\nT02\nT03\nT04\nT05\nC01\nC02\nC03\nC04\nC05\nD01\nD02\nE-record\n浏览器-GN1\n浏览器-GN2\n浏览器-GN3\n浏览器-GN4\n浏览器-GN5\n浏览器-GN6\n浏览器-GN7\n浏览器-GN8\n浏览器-"
+    },
+    {
+      "input": {
+        "id": "GI5",
+        "expected": 422,
+        "joints": [
+          0,
+          0,
+          90,
+          0,
+          0,
+          0
+        ],
+        "speed": 5,
+        "dwell": 0.5,
+        "hand": 0
+      },
+      "request": {
+        "url": "/api/programs",
+        "request": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"name\":\"浏览器-GI5\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0.5,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+          "signal": {}
+        },
+        "status": 422,
+        "response": {
+          "detail": [
+            {
+              "type": "int_type",
+              "loc": [
+                "body",
+                "points",
+                0,
+                "dwell_ms"
+              ],
+              "msg": "Input should be a valid integer",
+              "input": 0.5
+            }
+          ]
+        },
+        "timestamp": "2026-11-24T17:23:41.895Z",
+        "latency_ms": 4.900000035762787
+      },
+      "passed": true,
+      "displayed_message": "参数不符合要求，请检查输入值和范围\n当前连接软件模拟设备，运动结果不代表真实机械臂性能。\n示教程序\n有未保存修改\n选择已保存程序\nN01\nN02\nN03\nN04\nN05\nN06\nN07\nN08\nN09\nN10\nB01\nB02\nB03\nB04\nB05\nT01\nT02\nT03\nT04\nT05\nC01\nC02\nC03\nC04\nC05\nD01\nD02\nE-record\n浏览器-GN1\n浏览器-GN2\n浏览器-GN3\n浏览器-GN4\n浏览器-GN5\n浏览器-GN6\n浏览器-GN7\n浏览器-GN8\n浏览器-"
+    }
+  ],
+  "requests": [
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN1\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 29,
+        "name": "浏览器-GN1",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:34.705765+00:00",
+        "updated_at": "2026-11-24T17:23:34.705765+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              0,
+              0,
+              90,
+              0,
+              0,
+              0
+            ],
+            "hand_action": "percent",
+            "hand_percent": 0,
+            "speed": 5,
+            "dwell_ms": 0,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:35.545Z",
+      "latency_ms": 13
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN2\",\"note\":\"\",\"points\":[{\"joints_deg\":[1,1,91,-1,1,1],\"hand_action\":\"percent\",\"hand_percent\":10,\"speed\":6,\"dwell_ms\":20,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 30,
+        "name": "浏览器-GN2",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:35.040275+00:00",
+        "updated_at": "2026-11-24T17:23:35.040275+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              1,
+              1,
+              91,
+              -1,
+              1,
+              1
+            ],
+            "hand_action": "percent",
+            "hand_percent": 10,
+            "speed": 6,
+            "dwell_ms": 20,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:35.881Z",
+      "latency_ms": 11.099999964237213
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN3\",\"note\":\"\",\"points\":[{\"joints_deg\":[2,2,92,-2,2,2],\"hand_action\":\"percent\",\"hand_percent\":20,\"speed\":7,\"dwell_ms\":40,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 31,
+        "name": "浏览器-GN3",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:35.378603+00:00",
+        "updated_at": "2026-11-24T17:23:35.378603+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              2,
+              2,
+              92,
+              -2,
+              2,
+              2
+            ],
+            "hand_action": "percent",
+            "hand_percent": 20,
+            "speed": 7,
+            "dwell_ms": 40,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:36.220Z",
+      "latency_ms": 12.300000011920929
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN4\",\"note\":\"\",\"points\":[{\"joints_deg\":[3,3,93,-3,3,3],\"hand_action\":\"percent\",\"hand_percent\":30,\"speed\":8,\"dwell_ms\":60,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 32,
+        "name": "浏览器-GN4",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:35.719345+00:00",
+        "updated_at": "2026-11-24T17:23:35.719345+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              3,
+              3,
+              93,
+              -3,
+              3,
+              3
+            ],
+            "hand_action": "percent",
+            "hand_percent": 30,
+            "speed": 8,
+            "dwell_ms": 60,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:36.557Z",
+      "latency_ms": 8.399999976158142
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN5\",\"note\":\"\",\"points\":[{\"joints_deg\":[4,4,94,-4,4,4],\"hand_action\":\"percent\",\"hand_percent\":40,\"speed\":9,\"dwell_ms\":80,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 33,
+        "name": "浏览器-GN5",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:36.069379+00:00",
+        "updated_at": "2026-11-24T17:23:36.069379+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              4,
+              4,
+              94,
+              -4,
+              4,
+              4
+            ],
+            "hand_action": "percent",
+            "hand_percent": 40,
+            "speed": 9,
+            "dwell_ms": 80,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:36.909Z",
+      "latency_ms": 20.30000001192093
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN6\",\"note\":\"\",\"points\":[{\"joints_deg\":[5,5,95,-5,5,5],\"hand_action\":\"percent\",\"hand_percent\":50,\"speed\":10,\"dwell_ms\":100,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 34,
+        "name": "浏览器-GN6",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:36.400058+00:00",
+        "updated_at": "2026-11-24T17:23:36.400058+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              5,
+              5,
+              95,
+              -5,
+              5,
+              5
+            ],
+            "hand_action": "percent",
+            "hand_percent": 50,
+            "speed": 10,
+            "dwell_ms": 100,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:37.237Z",
+      "latency_ms": 8.600000023841858
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN7\",\"note\":\"\",\"points\":[{\"joints_deg\":[6,6,96,-6,6,6],\"hand_action\":\"percent\",\"hand_percent\":60,\"speed\":11,\"dwell_ms\":120,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 35,
+        "name": "浏览器-GN7",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:36.724217+00:00",
+        "updated_at": "2026-11-24T17:23:36.724217+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              6,
+              6,
+              96,
+              -6,
+              6,
+              6
+            ],
+            "hand_action": "percent",
+            "hand_percent": 60,
+            "speed": 11,
+            "dwell_ms": 120,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:37.561Z",
+      "latency_ms": 8.5
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN8\",\"note\":\"\",\"points\":[{\"joints_deg\":[7,7,97,-7,7,7],\"hand_action\":\"percent\",\"hand_percent\":70,\"speed\":12,\"dwell_ms\":140,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 36,
+        "name": "浏览器-GN8",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:37.063556+00:00",
+        "updated_at": "2026-11-24T17:23:37.063556+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              7,
+              7,
+              97,
+              -7,
+              7,
+              7
+            ],
+            "hand_action": "percent",
+            "hand_percent": 70,
+            "speed": 12,
+            "dwell_ms": 140,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:37.900Z",
+      "latency_ms": 8.599999964237213
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN9\",\"note\":\"\",\"points\":[{\"joints_deg\":[8,8,98,-8,8,8],\"hand_action\":\"percent\",\"hand_percent\":80,\"speed\":13,\"dwell_ms\":160,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 37,
+        "name": "浏览器-GN9",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:37.388580+00:00",
+        "updated_at": "2026-11-24T17:23:37.388580+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              8,
+              8,
+              98,
+              -8,
+              8,
+              8
+            ],
+            "hand_action": "percent",
+            "hand_percent": 80,
+            "speed": 13,
+            "dwell_ms": 160,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:38.225Z",
+      "latency_ms": 8.5
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GN10\",\"note\":\"\",\"points\":[{\"joints_deg\":[9,9,99,-9,9,9],\"hand_action\":\"percent\",\"hand_percent\":90,\"speed\":14,\"dwell_ms\":180,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 38,
+        "name": "浏览器-GN10",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:37.714879+00:00",
+        "updated_at": "2026-11-24T17:23:37.714879+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              9,
+              9,
+              99,
+              -9,
+              9,
+              9
+            ],
+            "hand_action": "percent",
+            "hand_percent": 90,
+            "speed": 14,
+            "dwell_ms": 180,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:38.551Z",
+      "latency_ms": 8.5
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GB1\",\"note\":\"\",\"points\":[{\"joints_deg\":[-170,-75,35,-180,-100,-180],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 39,
+        "name": "浏览器-GB1",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:38.053603+00:00",
+        "updated_at": "2026-11-24T17:23:38.053603+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              -170,
+              -75,
+              35,
+              -180,
+              -100,
+              -180
+            ],
+            "hand_action": "percent",
+            "hand_percent": 0,
+            "speed": 5,
+            "dwell_ms": 0,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:38.890Z",
+      "latency_ms": 8.300000011920929
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GB2\",\"note\":\"\",\"points\":[{\"joints_deg\":[170,90,180,180,100,180],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 40,
+        "name": "浏览器-GB2",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:38.399781+00:00",
+        "updated_at": "2026-11-24T17:23:38.399781+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              170,
+              90,
+              180,
+              180,
+              100,
+              180
+            ],
+            "hand_action": "percent",
+            "hand_percent": 0,
+            "speed": 5,
+            "dwell_ms": 0,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:39.236Z",
+      "latency_ms": 13.599999964237213
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GB3\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":100,\"speed\":100,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 41,
+        "name": "浏览器-GB3",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:38.705414+00:00",
+        "updated_at": "2026-11-24T17:23:38.705414+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              0,
+              0,
+              90,
+              0,
+              0,
+              0
+            ],
+            "hand_action": "percent",
+            "hand_percent": 100,
+            "speed": 100,
+            "dwell_ms": 0,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:39.542Z",
+      "latency_ms": 9.800000011920929
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GB4\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":3600000,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 42,
+        "name": "浏览器-GB4",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:39.044951+00:00",
+        "updated_at": "2026-11-24T17:23:39.044951+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              0,
+              0,
+              90,
+              0,
+              0,
+              0
+            ],
+            "hand_action": "percent",
+            "hand_percent": 0,
+            "speed": 5,
+            "dwell_ms": 3600000,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:39.901Z",
+      "latency_ms": 28.899999976158142
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GB5\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":0.1,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 201,
+      "response": {
+        "id": 43,
+        "name": "浏览器-GB5",
+        "note": "",
+        "revision": 1,
+        "created_at": "2026-11-24T17:23:39.400627+00:00",
+        "updated_at": "2026-11-24T17:23:39.400627+00:00",
+        "points": [
+          {
+            "joints_deg": [
+              0,
+              0,
+              90,
+              0,
+              0,
+              0
+            ],
+            "hand_action": "percent",
+            "hand_percent": 0,
+            "speed": 0.1,
+            "dwell_ms": 0,
+            "time_ms": 0,
+            "kind": "edit",
+            "note": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:40.238Z",
+      "latency_ms": 9.300000011920929
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GI1\",\"note\":\"\",\"points\":[{\"joints_deg\":[171,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 422,
+      "response": {
+        "detail": "J1必须在 -170～170 之间"
+      },
+      "timestamp": "2026-11-24T17:23:40.571Z",
+      "latency_ms": 4
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GI2\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":\"\",\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "float_parsing",
+            "loc": [
+              "body",
+              "points",
+              0,
+              "speed"
+            ],
+            "msg": "Input should be a valid number, unable to parse string as a number",
+            "input": ""
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:40.897Z",
+      "latency_ms": 4.5
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GI3\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":-1,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "points",
+              0,
+              "dwell_ms"
+            ],
+            "msg": "Input should be greater than or equal to 0",
+            "input": -1,
+            "ctx": {
+              "ge": 0
+            }
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:41.246Z",
+      "latency_ms": 15.399999976158142
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GI4\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":101,\"speed\":5,\"dwell_ms\":0,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "less_than_equal",
+            "loc": [
+              "body",
+              "points",
+              0,
+              "hand_percent"
+            ],
+            "msg": "Input should be less than or equal to 100",
+            "input": 101,
+            "ctx": {
+              "le": 100
+            }
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:41.558Z",
+      "latency_ms": 5.199999988079071
+    },
+    {
+      "url": "/api/programs",
+      "request": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"浏览器-GI5\",\"note\":\"\",\"points\":[{\"joints_deg\":[0,0,90,0,0,0],\"hand_action\":\"percent\",\"hand_percent\":0,\"speed\":5,\"dwell_ms\":0.5,\"time_ms\":0,\"kind\":\"edit\",\"note\":\"\"}],\"expected_revision\":null}",
+        "signal": {}
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "points",
+              0,
+              "dwell_ms"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": 0.5
+          }
+        ]
+      },
+      "timestamp": "2026-11-24T17:23:41.895Z",
+      "latency_ms": 4.900000035762787
+    }
+  ]
+}

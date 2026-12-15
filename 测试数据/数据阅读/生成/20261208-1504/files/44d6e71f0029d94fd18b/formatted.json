@@ -1,0 +1,59 @@
+{
+  "typeCheckingMode": "basic",
+  "executionEnvironments": [
+    {
+      "root": "host-pc/backend",
+      "extraPaths": [
+        "host-pc/backend",
+        "shared/device"
+      ]
+    },
+    {
+      "root": "teach-studio/backend",
+      "extraPaths": [
+        "teach-studio/backend",
+        "teach-studio/ros2_ws/src/robot_core",
+        "teach-studio/ros2_ws/src/robot_nodes",
+        "shared/device",
+        ".ros-editor/humble-20261208/site-packages"
+      ],
+      "pythonVersion": "3.10",
+      "pythonPlatform": "Linux"
+    },
+    {
+      "root": "desktop",
+      "extraPaths": [
+        ".",
+        "teach-studio/scripts",
+        "host-pc/backend",
+        "shared/device",
+        "teach-studio/ros2_ws/src/robot_core"
+      ]
+    },
+    {
+      "root": "recovered/src",
+      "extraPaths": [
+        "recovered/src"
+      ]
+    },
+    {
+      "root": "recovered/decompiled",
+      "extraPaths": [
+        "recovered/decompiled"
+      ]
+    },
+    {
+      "root": ".",
+      "extraPaths": [
+        ".",
+        "shared/device",
+        "test",
+        "recovered/src",
+        "teach-studio/scripts",
+        "teach-studio/ros2_ws/src/robot_core",
+        "teach-studio/ros2_ws/src/robot_nodes",
+        ".ros-editor/humble-20261208/site-packages"
+      ]
+    }
+  ]
+}

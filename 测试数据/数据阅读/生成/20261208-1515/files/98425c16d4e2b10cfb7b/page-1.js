@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"at: 2026-12-05T12:54:02.401895+08:00","text":"{\n  \"at\": \"2026-12-05T12:54:02.401895+08:00\",\n  \"case\": \"session_complete\",\n  \"passed\": true,\n  \"max_joint_readback_error_deg\": 0.01,\n  \"elapsed_s\": 3614.7661568999974,\n  \"process_cpu_s\": 62.453125,\n  \"process_id\": 38836\n}"}]});

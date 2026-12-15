@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"set pagination off\nset confirm off\ntarget remote :3333\nmonitor reset halt\nx/24wx 0x2000123c\nx/96wx 0x20001610\ndetach\nquit"}]});

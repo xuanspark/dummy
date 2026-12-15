@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"[\n  {\n    \"name\": \"local-serial\",\n    \"pid\": 42520,\n    \"port\": 8037\n  },\n  {\n    \"name\": \"local-simulation\",\n    \"pid\": 43884,\n    \"port\": 8038\n  },\n  {\n    \"name\": \"ros-preview\",\n    \"pid\": 33724,\n    \"port\": 8036\n  }\n]"}]});

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"               total        used        free      shared  buff/cache   available\nMem:            1212         293         558           2         360         773\nSwap:           2047           0        2047"}]});

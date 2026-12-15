@@ -1,0 +1,36 @@
+{
+  "session_id": "session_20261126_152943_formal",
+  "trial_id": "1795679476235923400",
+  "observed_at": "2026-11-26T16:19:50.410+08:00",
+  "cancel_while_recording_verified": false,
+  "rest_and_disabled_cleanup_verified": false,
+  "source_trial_log": "test/field_runtime/session_20261126_152943_formal/trials.jsonl",
+  "source_raw_serial_log": "test/field_runtime/session_20261126_152943_formal/serial/串口原始日志.txt",
+  "latest_state_transaction": {
+    "request": 95688693,
+    "command": "#STATUS",
+    "elapsed": 0.019,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1472406 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1472534 SENT:1472534 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1472534 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=9ms angle=77.23 finished=0 stalled=0",
+      "J[3] OL age=4ms angle=-89.99 finished=0 stalled=0",
+      "J[4] OL age=10ms angle=-0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=4.03 finished=0 stalled=0",
+      "J[6] OL age=6ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=5ms angle=-112.11 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  "last_trial_event": {
+    "event": "undo",
+    "timestamp": "2026-11-26T16:00:48.718338+08:00",
+    "trial_id": 1795679476235923400
+  },
+  "result": "保存过的一个点随后撤回；未见取消、回放或收尾事件，状态回读仍为示教、失能。"
+}

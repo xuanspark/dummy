@@ -1,0 +1,50 @@
+[
+  {
+    "seq": 1001,
+    "at": "2026-12-06T11:34:59.867986+08:00",
+    "monotonic_ns": 137013886439700,
+    "event": "forwarding_ended",
+    "reason": "远端连接关闭"
+  },
+  {
+    "seq": 1002,
+    "at": "2026-12-06T11:34:59.868108+08:00",
+    "monotonic_ns": 137013886532500,
+    "event": "disconnect_stop_tx",
+    "bytes": 19,
+    "data_b64": "VDoxNTAwNTI4MDk5ICFTVE9QCg==",
+    "text": "T:1500528099 !STOP\n"
+  },
+  {
+    "seq": 1003,
+    "at": "2026-12-06T11:34:59.868435+08:00",
+    "monotonic_ns": 137013886864000,
+    "event": "disconnect_stop_rx",
+    "bytes": 1,
+    "data_b64": "Ug==",
+    "text": "R"
+  },
+  {
+    "seq": 1004,
+    "at": "2026-12-06T11:34:59.868547+08:00",
+    "monotonic_ns": 137013886970400,
+    "event": "disconnect_stop_rx",
+    "bytes": 42,
+    "data_b64": "OjE1MDA1MjgwOTkgU3RvcCBPSyBTVEFURTpFTUVSR0VOQ1lfU1RPUA0K",
+    "text": ":1500528099 Stop OK STATE:EMERGENCY_STOP\r\n"
+  },
+  {
+    "seq": 1005,
+    "at": "2026-12-06T11:34:59.868589+08:00",
+    "monotonic_ns": 137013887010300,
+    "event": "disconnect_stop_result",
+    "request": 1500528099,
+    "acknowledged": true
+  },
+  {
+    "seq": 1006,
+    "at": "2026-12-06T11:34:59.870141+08:00",
+    "monotonic_ns": 137013888571800,
+    "event": "session_closed"
+  }
+]

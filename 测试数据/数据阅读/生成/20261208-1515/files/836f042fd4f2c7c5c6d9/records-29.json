@@ -1,0 +1,902 @@
+[
+  {
+    "seq": 2801,
+    "at": "2026-12-07T21:52:07.296212+08:00",
+    "monotonic_ns": 260441314714200,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNjkgI0dFVEpQT1MK",
+    "text": "T:651313369 #GETJPOS\n"
+  },
+  {
+    "seq": 2802,
+    "at": "2026-12-07T21:52:07.296427+08:00",
+    "monotonic_ns": 260441314909500,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNjkgI0dFVEpQT1MK",
+    "text": "T:651313369 #GETJPOS\n"
+  },
+  {
+    "seq": 2803,
+    "at": "2026-12-07T21:52:07.323436+08:00",
+    "monotonic_ns": 260441341959100,
+    "event": "serial_to_network",
+    "bytes": 60,
+    "data_b64": "Ujo2NTEzMTMzNjkgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgMC4wMCAtMC4wMCAwLjAwIEg6MQ0K",
+    "text": "R:651313369 GetJPos OK 0.00 0.00 90.00 0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2804,
+    "at": "2026-12-07T21:52:07.325393+08:00",
+    "monotonic_ns": 260441343893300,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzAgI1NUQVRVUwo=",
+    "text": "T:651313370 #STATUS\n"
+  },
+  {
+    "seq": 2805,
+    "at": "2026-12-07T21:52:07.325597+08:00",
+    "monotonic_ns": 260441344081300,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzAgI1NUQVRVUwo=",
+    "text": "T:651313370 #STATUS\n"
+  },
+  {
+    "seq": 2806,
+    "at": "2026-12-07T21:52:07.354463+08:00",
+    "monotonic_ns": 260441372985400,
+    "event": "serial_to_network",
+    "bytes": 876,
+    "data_b64": "Ujo2NTEzMTMzNzAgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6NzczMTQ4IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzcwIENBTl9UWCBUUlk6NzczMjIwIFNFTlQ6NzczMjIwIFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3MzIyMCBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzcwIEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM3MCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzNzAgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzNzAgSlsxXSBPTCBhZ2U9NW1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzcwIEpbMl0gT0wgYWdlPTBtcyBhbmdsZT03NS4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzAgSlszXSBPTCBhZ2U9MTNtcyBhbmdsZT0tOTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzcwIEpbNF0gT0wgYWdlPTExbXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzAgSls1XSBPTCBhZ2U9MTBtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3MCBKWzZdIE9MIGFnZT04bXMgYW5nbGU9LTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzcwIEhEWzddIE9MIGFnZT02bXMgYW5nbGU9LTE3My41MCBmaW5pc2hlZD0xIHN0YWxsZWQ9MQ0KUjo2NTEzMTMzNzAgU3RhdHVzIEVuZA0K",
+    "text": "R:651313370 Status OK STATE:NORMAL CAN_RX:773148 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313370 CAN_TX TRY:773220 SENT:773220 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:773220 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313370 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313370 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313370 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313370 J[1] OL age=5ms angle=0.00 finished=1 stalled=0\r\nR:651313370 J[2] OL age=0ms angle=75.00 finished=1 stalled=0\r\nR:651313370 J[3] OL age=13ms angle=-90.00 finished=1 stalled=0\r\nR:651313370 J[4] OL age=11ms angle=0.00 finished=1 stalled=0\r\nR:651313370 J[5] OL age=10ms angle=0.00 finished=1 stalled=0\r\nR:651313370 J[6] OL age=8ms angle=-0.00 finished=1 stalled=0\r\nR:651313370 HD[7] OL age=6ms angle=-173.50 finished=1 stalled=1\r\nR:651313370 Status End\r\n"
+  },
+  {
+    "seq": 2807,
+    "at": "2026-12-07T21:52:07.761858+08:00",
+    "monotonic_ns": 260441780368900,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzEgI0dFVEpQT1MK",
+    "text": "T:651313371 #GETJPOS\n"
+  },
+  {
+    "seq": 2808,
+    "at": "2026-12-07T21:52:07.762117+08:00",
+    "monotonic_ns": 260441780603300,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzEgI0dFVEpQT1MK",
+    "text": "T:651313371 #GETJPOS\n"
+  },
+  {
+    "seq": 2809,
+    "at": "2026-12-07T21:52:07.785462+08:00",
+    "monotonic_ns": 260441803980100,
+    "event": "serial_to_network",
+    "bytes": 64,
+    "data_b64": "Ujo2NTEzMTMzNzEgR2V0SlBvcyBPSyAtMC4wMCAtMC4wMCA5MC4wMCAtMC4wMCAtMC4wMCAtMC4wMCBIOjENCg==",
+    "text": "R:651313371 GetJPos OK -0.00 -0.00 90.00 -0.00 -0.00 -0.00 H:1\r\n"
+  },
+  {
+    "seq": 2810,
+    "at": "2026-12-07T21:52:07.790010+08:00",
+    "monotonic_ns": 260441808559900,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzIgI1NUQVRVUwo=",
+    "text": "T:651313372 #STATUS\n"
+  },
+  {
+    "seq": 2811,
+    "at": "2026-12-07T21:52:07.790291+08:00",
+    "monotonic_ns": 260441808780800,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzIgI1NUQVRVUwo=",
+    "text": "T:651313372 #STATUS\n"
+  },
+  {
+    "seq": 2812,
+    "at": "2026-12-07T21:52:07.815702+08:00",
+    "monotonic_ns": 260441834220400,
+    "event": "serial_to_network",
+    "bytes": 875,
+    "data_b64": "Ujo2NTEzMTMzNzIgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6NzczMjU1IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzcyIENBTl9UWCBUUlk6NzczMzI3IFNFTlQ6NzczMzI3IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3MzMyNyBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzcyIEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM3MiBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzNzIgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzNzIgSlsxXSBPTCBhZ2U9MTVtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3MiBKWzJdIE9MIGFnZT0xMG1zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3MiBKWzNdIE9MIGFnZT01bXMgYW5nbGU9LTkwLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3MiBKWzRdIE9MIGFnZT0wbXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzIgSls1XSBPTCBhZ2U9MTBtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3MiBKWzZdIE9MIGFnZT04bXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzIgSERbN10gT0wgYWdlPTZtcyBhbmdsZT0tMTczLjUwIGZpbmlzaGVkPTEgc3RhbGxlZD0xDQpSOjY1MTMxMzM3MiBTdGF0dXMgRW5kDQo=",
+    "text": "R:651313372 Status OK STATE:NORMAL CAN_RX:773255 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313372 CAN_TX TRY:773327 SENT:773327 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:773327 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313372 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313372 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313372 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313372 J[1] OL age=15ms angle=0.00 finished=1 stalled=0\r\nR:651313372 J[2] OL age=10ms angle=75.00 finished=1 stalled=0\r\nR:651313372 J[3] OL age=5ms angle=-90.00 finished=1 stalled=0\r\nR:651313372 J[4] OL age=0ms angle=0.00 finished=1 stalled=0\r\nR:651313372 J[5] OL age=10ms angle=0.00 finished=1 stalled=0\r\nR:651313372 J[6] OL age=8ms angle=0.00 finished=1 stalled=0\r\nR:651313372 HD[7] OL age=6ms angle=-173.50 finished=1 stalled=1\r\nR:651313372 Status End\r\n"
+  },
+  {
+    "seq": 2813,
+    "at": "2026-12-07T21:52:08.223154+08:00",
+    "monotonic_ns": 260442241659400,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzMgI0dFVEpQT1MK",
+    "text": "T:651313373 #GETJPOS\n"
+  },
+  {
+    "seq": 2814,
+    "at": "2026-12-07T21:52:08.223377+08:00",
+    "monotonic_ns": 260442241867800,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzMgI0dFVEpQT1MK",
+    "text": "T:651313373 #GETJPOS\n"
+  },
+  {
+    "seq": 2815,
+    "at": "2026-12-07T21:52:08.249216+08:00",
+    "monotonic_ns": 260442267736800,
+    "event": "serial_to_network",
+    "bytes": 60,
+    "data_b64": "Ujo2NTEzMTMzNzMgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgMC4wMCAtMC4wMCAwLjAwIEg6MQ0K",
+    "text": "R:651313373 GetJPos OK 0.00 0.00 90.00 0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2816,
+    "at": "2026-12-07T21:52:08.251292+08:00",
+    "monotonic_ns": 260442269791100,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzQgI1NUQVRVUwo=",
+    "text": "T:651313374 #STATUS\n"
+  },
+  {
+    "seq": 2817,
+    "at": "2026-12-07T21:52:08.251491+08:00",
+    "monotonic_ns": 260442269972700,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzQgI1NUQVRVUwo=",
+    "text": "T:651313374 #STATUS\n"
+  },
+  {
+    "seq": 2818,
+    "at": "2026-12-07T21:52:08.279909+08:00",
+    "monotonic_ns": 260442298432000,
+    "event": "serial_to_network",
+    "bytes": 876,
+    "data_b64": "Ujo2NTEzMTMzNzQgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6NzczMzYxIENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzc0IENBTl9UWCBUUlk6NzczNDMzIFNFTlQ6NzczNDMzIFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3MzQzMyBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzc0IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM3NCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzNzQgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzNzQgSlsxXSBPTCBhZ2U9MTdtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3NCBKWzJdIE9MIGFnZT0xNW1zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3NCBKWzNdIE9MIGFnZT0xMW1zIGFuZ2xlPS05MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzQgSls0XSBPTCBhZ2U9Nm1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzc0IEpbNV0gT0wgYWdlPTJtcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzQgSls2XSBPTCBhZ2U9OG1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzc0IEhEWzddIE9MIGFnZT02bXMgYW5nbGU9LTE3My41MCBmaW5pc2hlZD0xIHN0YWxsZWQ9MQ0KUjo2NTEzMTMzNzQgU3RhdHVzIEVuZA0K",
+    "text": "R:651313374 Status OK STATE:NORMAL CAN_RX:773361 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313374 CAN_TX TRY:773433 SENT:773433 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:773433 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313374 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313374 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313374 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313374 J[1] OL age=17ms angle=0.00 finished=1 stalled=0\r\nR:651313374 J[2] OL age=15ms angle=75.00 finished=1 stalled=0\r\nR:651313374 J[3] OL age=11ms angle=-90.00 finished=1 stalled=0\r\nR:651313374 J[4] OL age=6ms angle=0.00 finished=1 stalled=0\r\nR:651313374 J[5] OL age=2ms angle=-0.00 finished=1 stalled=0\r\nR:651313374 J[6] OL age=8ms angle=0.00 finished=1 stalled=0\r\nR:651313374 HD[7] OL age=6ms angle=-173.50 finished=1 stalled=1\r\nR:651313374 Status End\r\n"
+  },
+  {
+    "seq": 2819,
+    "at": "2026-12-07T21:52:08.691952+08:00",
+    "monotonic_ns": 260442710457400,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzUgI0dFVEpQT1MK",
+    "text": "T:651313375 #GETJPOS\n"
+  },
+  {
+    "seq": 2820,
+    "at": "2026-12-07T21:52:08.692199+08:00",
+    "monotonic_ns": 260442710692300,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzUgI0dFVEpQT1MK",
+    "text": "T:651313375 #GETJPOS\n"
+  },
+  {
+    "seq": 2821,
+    "at": "2026-12-07T21:52:08.715610+08:00",
+    "monotonic_ns": 260442734129900,
+    "event": "serial_to_network",
+    "bytes": 62,
+    "data_b64": "Ujo2NTEzMTMzNzUgR2V0SlBvcyBPSyAtMC4wMCAwLjAwIDkwLjAwIC0wLjAwIC0wLjAwIDAuMDAgSDoxDQo=",
+    "text": "R:651313375 GetJPos OK -0.00 0.00 90.00 -0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2822,
+    "at": "2026-12-07T21:52:08.717414+08:00",
+    "monotonic_ns": 260442735913000,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzYgI1NUQVRVUwo=",
+    "text": "T:651313376 #STATUS\n"
+  },
+  {
+    "seq": 2823,
+    "at": "2026-12-07T21:52:08.717612+08:00",
+    "monotonic_ns": 260442736097900,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzYgI1NUQVRVUwo=",
+    "text": "T:651313376 #STATUS\n"
+  },
+  {
+    "seq": 2824,
+    "at": "2026-12-07T21:52:08.746657+08:00",
+    "monotonic_ns": 260442765183300,
+    "event": "serial_to_network",
+    "bytes": 880,
+    "data_b64": "Ujo2NTEzMTMzNzYgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6NzczNDY4IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzc2IENBTl9UWCBUUlk6NzczNTQxIFNFTlQ6NzczNTQxIFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3MzU0MCBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzc2IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM3NiBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzNzYgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzNzYgSlsxXSBPTCBhZ2U9MTdtcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzYgSlsyXSBPTCBhZ2U9MTRtcyBhbmdsZT03NS4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzYgSlszXSBPTCBhZ2U9MTNtcyBhbmdsZT0tOTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzc2IEpbNF0gT0wgYWdlPTExbXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzYgSls1XSBPTCBhZ2U9MTBtcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzYgSls2XSBPTCBhZ2U9OG1zIGFuZ2xlPS0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3NiBIRFs3XSBPTCBhZ2U9M21zIGFuZ2xlPS0xNzMuNTAgZmluaXNoZWQ9MSBzdGFsbGVkPTENClI6NjUxMzEzMzc2IFN0YXR1cyBFbmQNCg==",
+    "text": "R:651313376 Status OK STATE:NORMAL CAN_RX:773468 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313376 CAN_TX TRY:773541 SENT:773541 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:773540 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313376 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313376 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313376 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313376 J[1] OL age=17ms angle=-0.00 finished=1 stalled=0\r\nR:651313376 J[2] OL age=14ms angle=75.00 finished=1 stalled=0\r\nR:651313376 J[3] OL age=13ms angle=-90.00 finished=1 stalled=0\r\nR:651313376 J[4] OL age=11ms angle=0.00 finished=1 stalled=0\r\nR:651313376 J[5] OL age=10ms angle=-0.00 finished=1 stalled=0\r\nR:651313376 J[6] OL age=8ms angle=-0.00 finished=1 stalled=0\r\nR:651313376 HD[7] OL age=3ms angle=-173.50 finished=1 stalled=1\r\nR:651313376 Status End\r\n"
+  },
+  {
+    "seq": 2825,
+    "at": "2026-12-07T21:52:09.155233+08:00",
+    "monotonic_ns": 260443173738100,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzcgI0dFVEpQT1MK",
+    "text": "T:651313377 #GETJPOS\n"
+  },
+  {
+    "seq": 2826,
+    "at": "2026-12-07T21:52:09.155477+08:00",
+    "monotonic_ns": 260443173963500,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzcgI0dFVEpQT1MK",
+    "text": "T:651313377 #GETJPOS\n"
+  },
+  {
+    "seq": 2827,
+    "at": "2026-12-07T21:52:09.181840+08:00",
+    "monotonic_ns": 260443200364500,
+    "event": "serial_to_network",
+    "bytes": 60,
+    "data_b64": "Ujo2NTEzMTMzNzcgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgMC4wMCAtMC4wMCAwLjAwIEg6MQ0K",
+    "text": "R:651313377 GetJPos OK 0.00 0.00 90.00 0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2828,
+    "at": "2026-12-07T21:52:09.184150+08:00",
+    "monotonic_ns": 260443202653900,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzggI1NUQVRVUwo=",
+    "text": "T:651313378 #STATUS\n"
+  },
+  {
+    "seq": 2829,
+    "at": "2026-12-07T21:52:09.184371+08:00",
+    "monotonic_ns": 260443202853300,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzNzggI1NUQVRVUwo=",
+    "text": "T:651313378 #STATUS\n"
+  },
+  {
+    "seq": 2830,
+    "at": "2026-12-07T21:52:09.213212+08:00",
+    "monotonic_ns": 260443231726300,
+    "event": "serial_to_network",
+    "bytes": 874,
+    "data_b64": "Ujo2NTEzMTMzNzggU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6NzczNTc1IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzc4IENBTl9UWCBUUlk6NzczNjQ3IFNFTlQ6NzczNjQ3IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3MzY0NyBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzc4IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM3OCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzNzggRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzNzggSlsxXSBPTCBhZ2U9NW1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzc4IEpbMl0gT0wgYWdlPTBtcyBhbmdsZT03NS4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzNzggSlszXSBPTCBhZ2U9MTFtcyBhbmdsZT0tOTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzc4IEpbNF0gT0wgYWdlPTltcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3OCBKWzVdIE9MIGFnZT03bXMgYW5nbGU9LTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzc4IEpbNl0gT0wgYWdlPTVtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM3OCBIRFs3XSBPTCBhZ2U9M21zIGFuZ2xlPS0xNzMuNTAgZmluaXNoZWQ9MSBzdGFsbGVkPTENClI6NjUxMzEzMzc4IFN0YXR1cyBFbmQNCg==",
+    "text": "R:651313378 Status OK STATE:NORMAL CAN_RX:773575 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313378 CAN_TX TRY:773647 SENT:773647 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:773647 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313378 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313378 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313378 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313378 J[1] OL age=5ms angle=0.00 finished=1 stalled=0\r\nR:651313378 J[2] OL age=0ms angle=75.00 finished=1 stalled=0\r\nR:651313378 J[3] OL age=11ms angle=-90.00 finished=1 stalled=0\r\nR:651313378 J[4] OL age=9ms angle=0.00 finished=1 stalled=0\r\nR:651313378 J[5] OL age=7ms angle=-0.00 finished=1 stalled=0\r\nR:651313378 J[6] OL age=5ms angle=0.00 finished=1 stalled=0\r\nR:651313378 HD[7] OL age=3ms angle=-173.50 finished=1 stalled=1\r\nR:651313378 Status End\r\n"
+  },
+  {
+    "seq": 2831,
+    "at": "2026-12-07T21:52:09.620845+08:00",
+    "monotonic_ns": 260443639367200,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzkgI0dFVEpQT1MK",
+    "text": "T:651313379 #GETJPOS\n"
+  },
+  {
+    "seq": 2832,
+    "at": "2026-12-07T21:52:09.621289+08:00",
+    "monotonic_ns": 260443639779200,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzNzkgI0dFVEpQT1MK",
+    "text": "T:651313379 #GETJPOS\n"
+  },
+  {
+    "seq": 2833,
+    "at": "2026-12-07T21:52:09.647083+08:00",
+    "monotonic_ns": 260443665592600,
+    "event": "serial_to_network",
+    "bytes": 60,
+    "data_b64": "Ujo2NTEzMTMzNzkgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgMC4wMCAtMC4wMCAwLjAwIEg6MQ0K",
+    "text": "R:651313379 GetJPos OK 0.00 0.00 90.00 0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2834,
+    "at": "2026-12-07T21:52:09.648497+08:00",
+    "monotonic_ns": 260443666985100,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODAgI1NUQVRVUwo=",
+    "text": "T:651313380 #STATUS\n"
+  },
+  {
+    "seq": 2835,
+    "at": "2026-12-07T21:52:09.648658+08:00",
+    "monotonic_ns": 260443667140000,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODAgI1NUQVRVUwo=",
+    "text": "T:651313380 #STATUS\n"
+  },
+  {
+    "seq": 2836,
+    "at": "2026-12-07T21:52:09.677898+08:00",
+    "monotonic_ns": 260443696425400,
+    "event": "serial_to_network",
+    "bytes": 876,
+    "data_b64": "Ujo2NTEzMTMzODAgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6NzczNjgzIENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzgwIENBTl9UWCBUUlk6NzczNzU1IFNFTlQ6NzczNzU1IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3Mzc1NSBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjQgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzgwIEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM4MCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzODAgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzODAgSlsxXSBPTCBhZ2U9MThtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4MCBKWzJdIE9MIGFnZT0xNG1zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4MCBKWzNdIE9MIGFnZT05bXMgYW5nbGU9LTkwLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4MCBKWzRdIE9MIGFnZT00bXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzODAgSls1XSBPTCBhZ2U9MG1zIGFuZ2xlPS0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4MCBKWzZdIE9MIGFnZT05bXMgYW5nbGU9LTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzgwIEhEWzddIE9MIGFnZT03bXMgYW5nbGU9LTE3My41MCBmaW5pc2hlZD0xIHN0YWxsZWQ9MQ0KUjo2NTEzMTMzODAgU3RhdHVzIEVuZA0K",
+    "text": "R:651313380 Status OK STATE:NORMAL CAN_RX:773683 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313380 CAN_TX TRY:773755 SENT:773755 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:773755 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:4 LAST_CMD:35\r\nR:651313380 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313380 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313380 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313380 J[1] OL age=18ms angle=0.00 finished=1 stalled=0\r\nR:651313380 J[2] OL age=14ms angle=75.00 finished=1 stalled=0\r\nR:651313380 J[3] OL age=9ms angle=-90.00 finished=1 stalled=0\r\nR:651313380 J[4] OL age=4ms angle=0.00 finished=1 stalled=0\r\nR:651313380 J[5] OL age=0ms angle=-0.00 finished=1 stalled=0\r\nR:651313380 J[6] OL age=9ms angle=-0.00 finished=1 stalled=0\r\nR:651313380 HD[7] OL age=7ms angle=-173.50 finished=1 stalled=1\r\nR:651313380 Status End\r\n"
+  },
+  {
+    "seq": 2837,
+    "at": "2026-12-07T21:52:10.086635+08:00",
+    "monotonic_ns": 260444105150700,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODEgI0dFVEpQT1MK",
+    "text": "T:651313381 #GETJPOS\n"
+  },
+  {
+    "seq": 2838,
+    "at": "2026-12-07T21:52:10.086931+08:00",
+    "monotonic_ns": 260444105421700,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODEgI0dFVEpQT1MK",
+    "text": "T:651313381 #GETJPOS\n"
+  },
+  {
+    "seq": 2839,
+    "at": "2026-12-07T21:52:10.109132+08:00",
+    "monotonic_ns": 260444127646000,
+    "event": "serial_to_network",
+    "bytes": 60,
+    "data_b64": "Ujo2NTEzMTMzODEgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgMC4wMCAtMC4wMCAwLjAwIEg6MQ0K",
+    "text": "R:651313381 GetJPos OK 0.00 0.00 90.00 0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2840,
+    "at": "2026-12-07T21:52:10.110692+08:00",
+    "monotonic_ns": 260444129180200,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODIgI1NUQVRVUwo=",
+    "text": "T:651313382 #STATUS\n"
+  },
+  {
+    "seq": 2841,
+    "at": "2026-12-07T21:52:10.110915+08:00",
+    "monotonic_ns": 260444129398400,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODIgI1NUQVRVUwo=",
+    "text": "T:651313382 #STATUS\n"
+  },
+  {
+    "seq": 2842,
+    "at": "2026-12-07T21:52:10.139173+08:00",
+    "monotonic_ns": 260444157682100,
+    "event": "serial_to_network",
+    "bytes": 877,
+    "data_b64": "Ujo2NTEzMTMzODIgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6NzczNzg5IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzgyIENBTl9UWCBUUlk6NzczODYxIFNFTlQ6NzczODYxIFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3Mzg2MSBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzgyIEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM4MiBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzODIgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzODIgSlsxXSBPTCBhZ2U9MTdtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4MiBKWzJdIE9MIGFnZT0xNW1zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4MiBKWzNdIE9MIGFnZT0xM21zIGFuZ2xlPS05MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzODIgSls0XSBPTCBhZ2U9MTBtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4MiBKWzVdIE9MIGFnZT02bXMgYW5nbGU9LTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzgyIEpbNl0gT0wgYWdlPTFtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4MiBIRFs3XSBPTCBhZ2U9Nm1zIGFuZ2xlPS0xNzMuNTAgZmluaXNoZWQ9MSBzdGFsbGVkPTENClI6NjUxMzEzMzgyIFN0YXR1cyBFbmQNCg==",
+    "text": "R:651313382 Status OK STATE:NORMAL CAN_RX:773789 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313382 CAN_TX TRY:773861 SENT:773861 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:773861 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313382 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313382 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313382 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313382 J[1] OL age=17ms angle=0.00 finished=1 stalled=0\r\nR:651313382 J[2] OL age=15ms angle=75.00 finished=1 stalled=0\r\nR:651313382 J[3] OL age=13ms angle=-90.00 finished=1 stalled=0\r\nR:651313382 J[4] OL age=10ms angle=0.00 finished=1 stalled=0\r\nR:651313382 J[5] OL age=6ms angle=-0.00 finished=1 stalled=0\r\nR:651313382 J[6] OL age=1ms angle=0.00 finished=1 stalled=0\r\nR:651313382 HD[7] OL age=6ms angle=-173.50 finished=1 stalled=1\r\nR:651313382 Status End\r\n"
+  },
+  {
+    "seq": 2843,
+    "at": "2026-12-07T21:52:10.545537+08:00",
+    "monotonic_ns": 260444564044100,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODMgI0dFVEpQT1MK",
+    "text": "T:651313383 #GETJPOS\n"
+  },
+  {
+    "seq": 2844,
+    "at": "2026-12-07T21:52:10.545785+08:00",
+    "monotonic_ns": 260444564272900,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODMgI0dFVEpQT1MK",
+    "text": "T:651313383 #GETJPOS\n"
+  },
+  {
+    "seq": 2845,
+    "at": "2026-12-07T21:52:10.569919+08:00",
+    "monotonic_ns": 260444588446800,
+    "event": "serial_to_network",
+    "bytes": 61,
+    "data_b64": "Ujo2NTEzMTMzODMgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgMC4wMCAtMC4wMCAtMC4wMCBIOjENCg==",
+    "text": "R:651313383 GetJPos OK 0.00 0.00 90.00 0.00 -0.00 -0.00 H:1\r\n"
+  },
+  {
+    "seq": 2846,
+    "at": "2026-12-07T21:52:10.571637+08:00",
+    "monotonic_ns": 260444590133700,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODQgI1NUQVRVUwo=",
+    "text": "T:651313384 #STATUS\n"
+  },
+  {
+    "seq": 2847,
+    "at": "2026-12-07T21:52:10.571839+08:00",
+    "monotonic_ns": 260444590325600,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODQgI1NUQVRVUwo=",
+    "text": "T:651313384 #STATUS\n"
+  },
+  {
+    "seq": 2848,
+    "at": "2026-12-07T21:52:10.601090+08:00",
+    "monotonic_ns": 260444619597000,
+    "event": "serial_to_network",
+    "bytes": 878,
+    "data_b64": "Ujo2NTEzMTMzODQgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6NzczODk1IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzg0IENBTl9UWCBUUlk6NzczOTY3IFNFTlQ6NzczOTY3IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3Mzk2NyBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzg0IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM4NCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzODQgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzODQgSlsxXSBPTCBhZ2U9MTdtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4NCBKWzJdIE9MIGFnZT0xNW1zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4NCBKWzNdIE9MIGFnZT0xM21zIGFuZ2xlPS05MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzODQgSls0XSBPTCBhZ2U9MTFtcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzODQgSls1XSBPTCBhZ2U9OW1zIGFuZ2xlPS0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4NCBKWzZdIE9MIGFnZT03bXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzODQgSERbN10gT0wgYWdlPTJtcyBhbmdsZT0tMTczLjUwIGZpbmlzaGVkPTEgc3RhbGxlZD0xDQpSOjY1MTMxMzM4NCBTdGF0dXMgRW5kDQo=",
+    "text": "R:651313384 Status OK STATE:NORMAL CAN_RX:773895 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313384 CAN_TX TRY:773967 SENT:773967 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:773967 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313384 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313384 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313384 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313384 J[1] OL age=17ms angle=0.00 finished=1 stalled=0\r\nR:651313384 J[2] OL age=15ms angle=75.00 finished=1 stalled=0\r\nR:651313384 J[3] OL age=13ms angle=-90.00 finished=1 stalled=0\r\nR:651313384 J[4] OL age=11ms angle=-0.00 finished=1 stalled=0\r\nR:651313384 J[5] OL age=9ms angle=-0.00 finished=1 stalled=0\r\nR:651313384 J[6] OL age=7ms angle=0.00 finished=1 stalled=0\r\nR:651313384 HD[7] OL age=2ms angle=-173.50 finished=1 stalled=1\r\nR:651313384 Status End\r\n"
+  },
+  {
+    "seq": 2849,
+    "at": "2026-12-07T21:52:11.008497+08:00",
+    "monotonic_ns": 260445027004000,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODUgI0dFVEpQT1MK",
+    "text": "T:651313385 #GETJPOS\n"
+  },
+  {
+    "seq": 2850,
+    "at": "2026-12-07T21:52:11.008715+08:00",
+    "monotonic_ns": 260445027197100,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODUgI0dFVEpQT1MK",
+    "text": "T:651313385 #GETJPOS\n"
+  },
+  {
+    "seq": 2851,
+    "at": "2026-12-07T21:52:11.034658+08:00",
+    "monotonic_ns": 260445053177400,
+    "event": "serial_to_network",
+    "bytes": 62,
+    "data_b64": "Ujo2NTEzMTMzODUgR2V0SlBvcyBPSyAtMC4wMCAwLjAwIDkwLjAwIC0wLjAwIC0wLjAwIDAuMDAgSDoxDQo=",
+    "text": "R:651313385 GetJPos OK -0.00 0.00 90.00 -0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2852,
+    "at": "2026-12-07T21:52:11.040839+08:00",
+    "monotonic_ns": 260445059346000,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODYgI1NUQVRVUwo=",
+    "text": "T:651313386 #STATUS\n"
+  },
+  {
+    "seq": 2853,
+    "at": "2026-12-07T21:52:11.041070+08:00",
+    "monotonic_ns": 260445059556300,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODYgI1NUQVRVUwo=",
+    "text": "T:651313386 #STATUS\n"
+  },
+  {
+    "seq": 2854,
+    "at": "2026-12-07T21:52:11.065350+08:00",
+    "monotonic_ns": 260445083870600,
+    "event": "serial_to_network",
+    "bytes": 875,
+    "data_b64": "Ujo2NTEzMTMzODYgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6Nzc0MDAzIENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzg2IENBTl9UWCBUUlk6Nzc0MDc1IFNFTlQ6Nzc0MDc1IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3NDA3NSBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzg2IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM4NiBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzODYgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzODYgSlsxXSBPTCBhZ2U9MTFtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4NiBKWzJdIE9MIGFnZT02bXMgYW5nbGU9NzUuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzg2IEpbM10gT0wgYWdlPTFtcyBhbmdsZT0tOTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzg2IEpbNF0gT0wgYWdlPTExbXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzODYgSls1XSBPTCBhZ2U9OW1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzg2IEpbNl0gT0wgYWdlPTdtcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzODYgSERbN10gT0wgYWdlPTZtcyBhbmdsZT0tMTczLjUwIGZpbmlzaGVkPTEgc3RhbGxlZD0xDQpSOjY1MTMxMzM4NiBTdGF0dXMgRW5kDQo=",
+    "text": "R:651313386 Status OK STATE:NORMAL CAN_RX:774003 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313386 CAN_TX TRY:774075 SENT:774075 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:774075 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313386 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313386 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313386 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313386 J[1] OL age=11ms angle=0.00 finished=1 stalled=0\r\nR:651313386 J[2] OL age=6ms angle=75.00 finished=1 stalled=0\r\nR:651313386 J[3] OL age=1ms angle=-90.00 finished=1 stalled=0\r\nR:651313386 J[4] OL age=11ms angle=0.00 finished=1 stalled=0\r\nR:651313386 J[5] OL age=9ms angle=0.00 finished=1 stalled=0\r\nR:651313386 J[6] OL age=7ms angle=-0.00 finished=1 stalled=0\r\nR:651313386 HD[7] OL age=6ms angle=-173.50 finished=1 stalled=1\r\nR:651313386 Status End\r\n"
+  },
+  {
+    "seq": 2855,
+    "at": "2026-12-07T21:52:11.473162+08:00",
+    "monotonic_ns": 260445491672300,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODcgI0dFVEpQT1MK",
+    "text": "T:651313387 #GETJPOS\n"
+  },
+  {
+    "seq": 2856,
+    "at": "2026-12-07T21:52:11.473411+08:00",
+    "monotonic_ns": 260445491897400,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODcgI0dFVEpQT1MK",
+    "text": "T:651313387 #GETJPOS\n"
+  },
+  {
+    "seq": 2857,
+    "at": "2026-12-07T21:52:11.495681+08:00",
+    "monotonic_ns": 260445514205600,
+    "event": "serial_to_network",
+    "bytes": 60,
+    "data_b64": "Ujo2NTEzMTMzODcgR2V0SlBvcyBPSyAwLjAwIC0wLjAwIDkwLjAwIDAuMDAgMC4wMCAwLjAwIEg6MQ0K",
+    "text": "R:651313387 GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2858,
+    "at": "2026-12-07T21:52:11.497606+08:00",
+    "monotonic_ns": 260445516097100,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODggI1NUQVRVUwo=",
+    "text": "T:651313388 #STATUS\n"
+  },
+  {
+    "seq": 2859,
+    "at": "2026-12-07T21:52:11.497774+08:00",
+    "monotonic_ns": 260445516256200,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzODggI1NUQVRVUwo=",
+    "text": "T:651313388 #STATUS\n"
+  },
+  {
+    "seq": 2860,
+    "at": "2026-12-07T21:52:11.525907+08:00",
+    "monotonic_ns": 260445544423700,
+    "event": "serial_to_network",
+    "bytes": 874,
+    "data_b64": "Ujo2NTEzMTMzODggU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6Nzc0MTA4IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzg4IENBTl9UWCBUUlk6Nzc0MTgwIFNFTlQ6Nzc0MTgwIFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3NDE4MCBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzg4IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM4OCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzODggRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzODggSlsxXSBPTCBhZ2U9OG1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzg4IEpbMl0gT0wgYWdlPTNtcyBhbmdsZT03NS4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzODggSlszXSBPTCBhZ2U9MTFtcyBhbmdsZT0tOTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzg4IEpbNF0gT0wgYWdlPTltcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4OCBKWzVdIE9MIGFnZT04bXMgYW5nbGU9LTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzg4IEpbNl0gT0wgYWdlPTZtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM4OCBIRFs3XSBPTCBhZ2U9NG1zIGFuZ2xlPS0xNzMuNTAgZmluaXNoZWQ9MSBzdGFsbGVkPTENClI6NjUxMzEzMzg4IFN0YXR1cyBFbmQNCg==",
+    "text": "R:651313388 Status OK STATE:NORMAL CAN_RX:774108 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313388 CAN_TX TRY:774180 SENT:774180 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:774180 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313388 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313388 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313388 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313388 J[1] OL age=8ms angle=0.00 finished=1 stalled=0\r\nR:651313388 J[2] OL age=3ms angle=75.00 finished=1 stalled=0\r\nR:651313388 J[3] OL age=11ms angle=-90.00 finished=1 stalled=0\r\nR:651313388 J[4] OL age=9ms angle=0.00 finished=1 stalled=0\r\nR:651313388 J[5] OL age=8ms angle=-0.00 finished=1 stalled=0\r\nR:651313388 J[6] OL age=6ms angle=0.00 finished=1 stalled=0\r\nR:651313388 HD[7] OL age=4ms angle=-173.50 finished=1 stalled=1\r\nR:651313388 Status End\r\n"
+  },
+  {
+    "seq": 2861,
+    "at": "2026-12-07T21:52:11.933976+08:00",
+    "monotonic_ns": 260445952477500,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODkgI0dFVEpQT1MK",
+    "text": "T:651313389 #GETJPOS\n"
+  },
+  {
+    "seq": 2862,
+    "at": "2026-12-07T21:52:11.934185+08:00",
+    "monotonic_ns": 260445952672000,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzODkgI0dFVEpQT1MK",
+    "text": "T:651313389 #GETJPOS\n"
+  },
+  {
+    "seq": 2863,
+    "at": "2026-12-07T21:52:11.960343+08:00",
+    "monotonic_ns": 260445978858500,
+    "event": "serial_to_network",
+    "bytes": 59,
+    "data_b64": "Ujo2NTEzMTMzODkgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgMC4wMCAwLjAwIDAuMDAgSDoxDQo=",
+    "text": "R:651313389 GetJPos OK 0.00 0.00 90.00 0.00 0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2864,
+    "at": "2026-12-07T21:52:11.962268+08:00",
+    "monotonic_ns": 260445980765100,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTAgI1NUQVRVUwo=",
+    "text": "T:651313390 #STATUS\n"
+  },
+  {
+    "seq": 2865,
+    "at": "2026-12-07T21:52:11.962472+08:00",
+    "monotonic_ns": 260445980959600,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTAgI1NUQVRVUwo=",
+    "text": "T:651313390 #STATUS\n"
+  },
+  {
+    "seq": 2866,
+    "at": "2026-12-07T21:52:11.990654+08:00",
+    "monotonic_ns": 260446009162600,
+    "event": "serial_to_network",
+    "bytes": 875,
+    "data_b64": "Ujo2NTEzMTMzOTAgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6Nzc0MjE1IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzkwIENBTl9UWCBUUlk6Nzc0Mjg3IFNFTlQ6Nzc0Mjg3IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3NDI4NyBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzkwIEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM5MCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzOTAgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzOTAgSlsxXSBPTCBhZ2U9MTZtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5MCBKWzJdIE9MIGFnZT0xNW1zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5MCBKWzNdIE9MIGFnZT0xMG1zIGFuZ2xlPS05MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTAgSls0XSBPTCBhZ2U9NW1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzkwIEpbNV0gT0wgYWdlPTFtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5MCBKWzZdIE9MIGFnZT04bXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTAgSERbN10gT0wgYWdlPTZtcyBhbmdsZT0tMTczLjUwIGZpbmlzaGVkPTEgc3RhbGxlZD0xDQpSOjY1MTMxMzM5MCBTdGF0dXMgRW5kDQo=",
+    "text": "R:651313390 Status OK STATE:NORMAL CAN_RX:774215 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313390 CAN_TX TRY:774287 SENT:774287 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:774287 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313390 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313390 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313390 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313390 J[1] OL age=16ms angle=0.00 finished=1 stalled=0\r\nR:651313390 J[2] OL age=15ms angle=75.00 finished=1 stalled=0\r\nR:651313390 J[3] OL age=10ms angle=-90.00 finished=1 stalled=0\r\nR:651313390 J[4] OL age=5ms angle=0.00 finished=1 stalled=0\r\nR:651313390 J[5] OL age=1ms angle=0.00 finished=1 stalled=0\r\nR:651313390 J[6] OL age=8ms angle=0.00 finished=1 stalled=0\r\nR:651313390 HD[7] OL age=6ms angle=-173.50 finished=1 stalled=1\r\nR:651313390 Status End\r\n"
+  },
+  {
+    "seq": 2867,
+    "at": "2026-12-07T21:52:12.397765+08:00",
+    "monotonic_ns": 260446416292700,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTEgI0dFVEpQT1MK",
+    "text": "T:651313391 #GETJPOS\n"
+  },
+  {
+    "seq": 2868,
+    "at": "2026-12-07T21:52:12.398091+08:00",
+    "monotonic_ns": 260446416582400,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTEgI0dFVEpQT1MK",
+    "text": "T:651313391 #GETJPOS\n"
+  },
+  {
+    "seq": 2869,
+    "at": "2026-12-07T21:52:12.424918+08:00",
+    "monotonic_ns": 260446443432500,
+    "event": "serial_to_network",
+    "bytes": 60,
+    "data_b64": "Ujo2NTEzMTMzOTEgR2V0SlBvcyBPSyAwLjAwIC0wLjAwIDkwLjAwIDAuMDAgMC4wMCAwLjAwIEg6MQ0K",
+    "text": "R:651313391 GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2870,
+    "at": "2026-12-07T21:52:12.428230+08:00",
+    "monotonic_ns": 260446446742300,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTIgI1NUQVRVUwo=",
+    "text": "T:651313392 #STATUS\n"
+  },
+  {
+    "seq": 2871,
+    "at": "2026-12-07T21:52:12.428484+08:00",
+    "monotonic_ns": 260446446970700,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTIgI1NUQVRVUwo=",
+    "text": "T:651313392 #STATUS\n"
+  },
+  {
+    "seq": 2872,
+    "at": "2026-12-07T21:52:12.455589+08:00",
+    "monotonic_ns": 260446474105700,
+    "event": "serial_to_network",
+    "bytes": 879,
+    "data_b64": "Ujo2NTEzMTMzOTIgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6Nzc0MzIyIENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzkyIENBTl9UWCBUUlk6Nzc0Mzk1IFNFTlQ6Nzc0Mzk1IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3NDM5NCBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzkyIEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM5MiBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzOTIgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzOTIgSlsxXSBPTCBhZ2U9MTdtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5MiBKWzJdIE9MIGFnZT0xNW1zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5MiBKWzNdIE9MIGFnZT0xM21zIGFuZ2xlPS05MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTIgSls0XSBPTCBhZ2U9MTFtcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTIgSls1XSBPTCBhZ2U9MTBtcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTIgSls2XSBPTCBhZ2U9OG1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzkyIEhEWzddIE9MIGFnZT0zbXMgYW5nbGU9LTE3My41MCBmaW5pc2hlZD0xIHN0YWxsZWQ9MQ0KUjo2NTEzMTMzOTIgU3RhdHVzIEVuZA0K",
+    "text": "R:651313392 Status OK STATE:NORMAL CAN_RX:774322 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313392 CAN_TX TRY:774395 SENT:774395 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:774394 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313392 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313392 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313392 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313392 J[1] OL age=17ms angle=0.00 finished=1 stalled=0\r\nR:651313392 J[2] OL age=15ms angle=75.00 finished=1 stalled=0\r\nR:651313392 J[3] OL age=13ms angle=-90.00 finished=1 stalled=0\r\nR:651313392 J[4] OL age=11ms angle=-0.00 finished=1 stalled=0\r\nR:651313392 J[5] OL age=10ms angle=-0.00 finished=1 stalled=0\r\nR:651313392 J[6] OL age=8ms angle=0.00 finished=1 stalled=0\r\nR:651313392 HD[7] OL age=3ms angle=-173.50 finished=1 stalled=1\r\nR:651313392 Status End\r\n"
+  },
+  {
+    "seq": 2873,
+    "at": "2026-12-07T21:52:12.862761+08:00",
+    "monotonic_ns": 260446881261300,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTMgI0dFVEpQT1MK",
+    "text": "T:651313393 #GETJPOS\n"
+  },
+  {
+    "seq": 2874,
+    "at": "2026-12-07T21:52:12.862974+08:00",
+    "monotonic_ns": 260446881455700,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTMgI0dFVEpQT1MK",
+    "text": "T:651313393 #GETJPOS\n"
+  },
+  {
+    "seq": 2875,
+    "at": "2026-12-07T21:52:12.888384+08:00",
+    "monotonic_ns": 260446906895000,
+    "event": "serial_to_network",
+    "bytes": 61,
+    "data_b64": "Ujo2NTEzMTMzOTMgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgLTAuMDAgLTAuMDAgMC4wMCBIOjENCg==",
+    "text": "R:651313393 GetJPos OK 0.00 0.00 90.00 -0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2876,
+    "at": "2026-12-07T21:52:12.890105+08:00",
+    "monotonic_ns": 260446908609200,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTQgI1NUQVRVUwo=",
+    "text": "T:651313394 #STATUS\n"
+  },
+  {
+    "seq": 2877,
+    "at": "2026-12-07T21:52:12.890333+08:00",
+    "monotonic_ns": 260446908820200,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTQgI1NUQVRVUwo=",
+    "text": "T:651313394 #STATUS\n"
+  },
+  {
+    "seq": 2878,
+    "at": "2026-12-07T21:52:12.918844+08:00",
+    "monotonic_ns": 260446937362200,
+    "event": "serial_to_network",
+    "bytes": 875,
+    "data_b64": "Ujo2NTEzMTMzOTQgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6Nzc0NDI5IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzk0IENBTl9UWCBUUlk6Nzc0NTAxIFNFTlQ6Nzc0NTAxIFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3NDUwMSBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzk0IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM5NCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzOTQgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzOTQgSlsxXSBPTCBhZ2U9NW1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzk0IEpbMl0gT0wgYWdlPTBtcyBhbmdsZT03NS4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTQgSlszXSBPTCBhZ2U9MTNtcyBhbmdsZT0tOTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzk0IEpbNF0gT0wgYWdlPTExbXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTQgSls1XSBPTCBhZ2U9OW1zIGFuZ2xlPS0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5NCBKWzZdIE9MIGFnZT03bXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTQgSERbN10gT0wgYWdlPTZtcyBhbmdsZT0tMTczLjUwIGZpbmlzaGVkPTEgc3RhbGxlZD0xDQpSOjY1MTMxMzM5NCBTdGF0dXMgRW5kDQo=",
+    "text": "R:651313394 Status OK STATE:NORMAL CAN_RX:774429 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313394 CAN_TX TRY:774501 SENT:774501 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:774501 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313394 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313394 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313394 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313394 J[1] OL age=5ms angle=0.00 finished=1 stalled=0\r\nR:651313394 J[2] OL age=0ms angle=75.00 finished=1 stalled=0\r\nR:651313394 J[3] OL age=13ms angle=-90.00 finished=1 stalled=0\r\nR:651313394 J[4] OL age=11ms angle=0.00 finished=1 stalled=0\r\nR:651313394 J[5] OL age=9ms angle=-0.00 finished=1 stalled=0\r\nR:651313394 J[6] OL age=7ms angle=0.00 finished=1 stalled=0\r\nR:651313394 HD[7] OL age=6ms angle=-173.50 finished=1 stalled=1\r\nR:651313394 Status End\r\n"
+  },
+  {
+    "seq": 2879,
+    "at": "2026-12-07T21:52:13.327257+08:00",
+    "monotonic_ns": 260447345765400,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTUgI0dFVEpQT1MK",
+    "text": "T:651313395 #GETJPOS\n"
+  },
+  {
+    "seq": 2880,
+    "at": "2026-12-07T21:52:13.327500+08:00",
+    "monotonic_ns": 260447345986000,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTUgI0dFVEpQT1MK",
+    "text": "T:651313395 #GETJPOS\n"
+  },
+  {
+    "seq": 2881,
+    "at": "2026-12-07T21:52:13.352403+08:00",
+    "monotonic_ns": 260447370909900,
+    "event": "serial_to_network",
+    "bytes": 61,
+    "data_b64": "Ujo2NTEzMTMzOTUgR2V0SlBvcyBPSyAwLjAwIC0wLjAwIDkwLjAwIDAuMDAgMC4wMCAtMC4wMCBIOjENCg==",
+    "text": "R:651313395 GetJPos OK 0.00 -0.00 90.00 0.00 0.00 -0.00 H:1\r\n"
+  },
+  {
+    "seq": 2882,
+    "at": "2026-12-07T21:52:13.354013+08:00",
+    "monotonic_ns": 260447372505900,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTYgI1NUQVRVUwo=",
+    "text": "T:651313396 #STATUS\n"
+  },
+  {
+    "seq": 2883,
+    "at": "2026-12-07T21:52:13.354248+08:00",
+    "monotonic_ns": 260447372734100,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTYgI1NUQVRVUwo=",
+    "text": "T:651313396 #STATUS\n"
+  },
+  {
+    "seq": 2884,
+    "at": "2026-12-07T21:52:13.383128+08:00",
+    "monotonic_ns": 260447401636600,
+    "event": "serial_to_network",
+    "bytes": 875,
+    "data_b64": "Ujo2NTEzMTMzOTYgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6Nzc0NTM2IENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzk2IENBTl9UWCBUUlk6Nzc0NjA4IFNFTlQ6Nzc0NjA4IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3NDYwOCBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjMgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzk2IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM5NiBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzOTYgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzOTYgSlsxXSBPTCBhZ2U9MTRtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5NiBKWzJdIE9MIGFnZT0xMG1zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5NiBKWzNdIE9MIGFnZT01bXMgYW5nbGU9LTkwLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5NiBKWzRdIE9MIGFnZT0wbXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTYgSls1XSBPTCBhZ2U9MTFtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5NiBKWzZdIE9MIGFnZT05bXMgYW5nbGU9MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTYgSERbN10gT0wgYWdlPTdtcyBhbmdsZT0tMTczLjUwIGZpbmlzaGVkPTEgc3RhbGxlZD0xDQpSOjY1MTMxMzM5NiBTdGF0dXMgRW5kDQo=",
+    "text": "R:651313396 Status OK STATE:NORMAL CAN_RX:774536 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313396 CAN_TX TRY:774608 SENT:774608 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:774608 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:3 LAST_CMD:35\r\nR:651313396 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313396 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313396 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313396 J[1] OL age=14ms angle=0.00 finished=1 stalled=0\r\nR:651313396 J[2] OL age=10ms angle=75.00 finished=1 stalled=0\r\nR:651313396 J[3] OL age=5ms angle=-90.00 finished=1 stalled=0\r\nR:651313396 J[4] OL age=0ms angle=0.00 finished=1 stalled=0\r\nR:651313396 J[5] OL age=11ms angle=0.00 finished=1 stalled=0\r\nR:651313396 J[6] OL age=9ms angle=0.00 finished=1 stalled=0\r\nR:651313396 HD[7] OL age=7ms angle=-173.50 finished=1 stalled=1\r\nR:651313396 Status End\r\n"
+  },
+  {
+    "seq": 2885,
+    "at": "2026-12-07T21:52:13.794516+08:00",
+    "monotonic_ns": 260447813026000,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTcgI0dFVEpQT1MK",
+    "text": "T:651313397 #GETJPOS\n"
+  },
+  {
+    "seq": 2886,
+    "at": "2026-12-07T21:52:13.794790+08:00",
+    "monotonic_ns": 260447813281700,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTcgI0dFVEpQT1MK",
+    "text": "T:651313397 #GETJPOS\n"
+  },
+  {
+    "seq": 2887,
+    "at": "2026-12-07T21:52:13.818311+08:00",
+    "monotonic_ns": 260447836826000,
+    "event": "serial_to_network",
+    "bytes": 60,
+    "data_b64": "Ujo2NTEzMTMzOTcgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgMC4wMCAwLjAwIC0wLjAwIEg6MQ0K",
+    "text": "R:651313397 GetJPos OK 0.00 0.00 90.00 0.00 0.00 -0.00 H:1\r\n"
+  },
+  {
+    "seq": 2888,
+    "at": "2026-12-07T21:52:13.820434+08:00",
+    "monotonic_ns": 260447838935900,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTggI1NUQVRVUwo=",
+    "text": "T:651313398 #STATUS\n"
+  },
+  {
+    "seq": 2889,
+    "at": "2026-12-07T21:52:13.820651+08:00",
+    "monotonic_ns": 260447839133800,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTMzOTggI1NUQVRVUwo=",
+    "text": "T:651313398 #STATUS\n"
+  },
+  {
+    "seq": 2890,
+    "at": "2026-12-07T21:52:13.849084+08:00",
+    "monotonic_ns": 260447867606100,
+    "event": "serial_to_network",
+    "bytes": 876,
+    "data_b64": "Ujo2NTEzMTMzOTggU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6Nzc0NjQzIENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzMzk4IENBTl9UWCBUUlk6Nzc0NzE1IFNFTlQ6Nzc0NzE1IFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3NDcxNSBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjcgTEFTVF9DTUQ6MzUNClI6NjUxMzEzMzk4IEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzM5OCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTMzOTggRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTMzOTggSlsxXSBPTCBhZ2U9MTVtcyBhbmdsZT0wLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5OCBKWzJdIE9MIGFnZT0xM21zIGFuZ2xlPTc1LjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzM5OCBKWzNdIE9MIGFnZT0xMW1zIGFuZ2xlPS05MC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTggSls0XSBPTCBhZ2U9OG1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzk4IEpbNV0gT0wgYWdlPTNtcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTMzOTggSls2XSBPTCBhZ2U9NW1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzMzk4IEhEWzddIE9MIGFnZT0zbXMgYW5nbGU9LTE3My41MCBmaW5pc2hlZD0xIHN0YWxsZWQ9MQ0KUjo2NTEzMTMzOTggU3RhdHVzIEVuZA0K",
+    "text": "R:651313398 Status OK STATE:NORMAL CAN_RX:774643 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313398 CAN_TX TRY:774715 SENT:774715 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:774715 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35\r\nR:651313398 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313398 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313398 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313398 J[1] OL age=15ms angle=0.00 finished=1 stalled=0\r\nR:651313398 J[2] OL age=13ms angle=75.00 finished=1 stalled=0\r\nR:651313398 J[3] OL age=11ms angle=-90.00 finished=1 stalled=0\r\nR:651313398 J[4] OL age=8ms angle=0.00 finished=1 stalled=0\r\nR:651313398 J[5] OL age=3ms angle=-0.00 finished=1 stalled=0\r\nR:651313398 J[6] OL age=5ms angle=0.00 finished=1 stalled=0\r\nR:651313398 HD[7] OL age=3ms angle=-173.50 finished=1 stalled=1\r\nR:651313398 Status End\r\n"
+  },
+  {
+    "seq": 2891,
+    "at": "2026-12-07T21:52:14.256494+08:00",
+    "monotonic_ns": 260448274996600,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTkgI0dFVEpQT1MK",
+    "text": "T:651313399 #GETJPOS\n"
+  },
+  {
+    "seq": 2892,
+    "at": "2026-12-07T21:52:14.256751+08:00",
+    "monotonic_ns": 260448275241800,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTMzOTkgI0dFVEpQT1MK",
+    "text": "T:651313399 #GETJPOS\n"
+  },
+  {
+    "seq": 2893,
+    "at": "2026-12-07T21:52:14.284948+08:00",
+    "monotonic_ns": 260448303455900,
+    "event": "serial_to_network",
+    "bytes": 61,
+    "data_b64": "Ujo2NTEzMTMzOTkgR2V0SlBvcyBPSyAwLjAwIDAuMDAgOTAuMDAgLTAuMDAgLTAuMDAgMC4wMCBIOjENCg==",
+    "text": "R:651313399 GetJPos OK 0.00 0.00 90.00 -0.00 -0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2894,
+    "at": "2026-12-07T21:52:14.289707+08:00",
+    "monotonic_ns": 260448308213100,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTM0MDAgI1NUQVRVUwo=",
+    "text": "T:651313400 #STATUS\n"
+  },
+  {
+    "seq": 2895,
+    "at": "2026-12-07T21:52:14.289926+08:00",
+    "monotonic_ns": 260448308409300,
+    "event": "serial_write",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTM0MDAgI1NUQVRVUwo=",
+    "text": "T:651313400 #STATUS\n"
+  },
+  {
+    "seq": 2896,
+    "at": "2026-12-07T21:52:14.315290+08:00",
+    "monotonic_ns": 260448333812900,
+    "event": "serial_to_network",
+    "bytes": 876,
+    "data_b64": "Ujo2NTEzMTM0MDAgU3RhdHVzIE9LIFNUQVRFOk5PUk1BTCBDQU5fUlg6Nzc0NzUwIENBTl9EUk9QOjAgSEFORF9DQUw6MSBDTE9TRUQ6MjAuMzkgT1BFTkVEOi0xNzMuOTgNClI6NjUxMzEzNDAwIENBTl9UWCBUUlk6Nzc0ODIzIFNFTlQ6Nzc0ODIzIFRJTUVPVVQ6MCBBRERfRkFJTDowIFBPTElDWTowIENPTVBMRVRFOjc3NDgyMiBBQk9SVDowIEVSUk9SOjAgTEFTVF9FUlI6NjcgTEFTVF9OT0RFOjEgTEFTVF9DTUQ6MzUNClI6NjUxMzEzNDAwIEZXOjEuNi40IEJVSUxEOk5vdiAyMyAyMDI2IDIxOjQ1OjE1DQpSOjY1MTMxMzQwMCBGQVVMVDpub25lIE5PREU6MCBBR0VfTVM6MCBFUlJPUl9ERUc6MC4wMCBGSU5JU0hFRDowIFNUQUxMRUQ6MA0KUjo2NTEzMTM0MDAgRU5BQkxFRDoxIEhPTUVEOjEgQUNUSVZFOjAgUVVFVUU6MA0KUjo2NTEzMTM0MDAgSlsxXSBPTCBhZ2U9Mm1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzNDAwIEpbMl0gT0wgYWdlPTE1bXMgYW5nbGU9NzUuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzNDAwIEpbM10gT0wgYWdlPTEzbXMgYW5nbGU9LTkwLjAwIGZpbmlzaGVkPTEgc3RhbGxlZD0wDQpSOjY1MTMxMzQwMCBKWzRdIE9MIGFnZT0xMW1zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzNDAwIEpbNV0gT0wgYWdlPTltcyBhbmdsZT0tMC4wMCBmaW5pc2hlZD0xIHN0YWxsZWQ9MA0KUjo2NTEzMTM0MDAgSls2XSBPTCBhZ2U9N21zIGFuZ2xlPTAuMDAgZmluaXNoZWQ9MSBzdGFsbGVkPTANClI6NjUxMzEzNDAwIEhEWzddIE9MIGFnZT01bXMgYW5nbGU9LTE3My41MCBmaW5pc2hlZD0xIHN0YWxsZWQ9MQ0KUjo2NTEzMTM0MDAgU3RhdHVzIEVuZA0K",
+    "text": "R:651313400 Status OK STATE:NORMAL CAN_RX:774750 CAN_DROP:0 HAND_CAL:1 CLOSED:20.39 OPENED:-173.98\r\nR:651313400 CAN_TX TRY:774823 SENT:774823 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:774822 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:1 LAST_CMD:35\r\nR:651313400 FW:1.6.4 BUILD:Nov 23 2026 21:45:15\r\nR:651313400 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0\r\nR:651313400 ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0\r\nR:651313400 J[1] OL age=2ms angle=0.00 finished=1 stalled=0\r\nR:651313400 J[2] OL age=15ms angle=75.00 finished=1 stalled=0\r\nR:651313400 J[3] OL age=13ms angle=-90.00 finished=1 stalled=0\r\nR:651313400 J[4] OL age=11ms angle=0.00 finished=1 stalled=0\r\nR:651313400 J[5] OL age=9ms angle=-0.00 finished=1 stalled=0\r\nR:651313400 J[6] OL age=7ms angle=0.00 finished=1 stalled=0\r\nR:651313400 HD[7] OL age=5ms angle=-173.50 finished=1 stalled=1\r\nR:651313400 Status End\r\n"
+  },
+  {
+    "seq": 2897,
+    "at": "2026-12-07T21:52:14.723069+08:00",
+    "monotonic_ns": 260448741580100,
+    "event": "network_to_serial",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTM0MDEgI0dFVEpQT1MK",
+    "text": "T:651313401 #GETJPOS\n"
+  },
+  {
+    "seq": 2898,
+    "at": "2026-12-07T21:52:14.723309+08:00",
+    "monotonic_ns": 260448741794400,
+    "event": "serial_write",
+    "bytes": 21,
+    "data_b64": "VDo2NTEzMTM0MDEgI0dFVEpQT1MK",
+    "text": "T:651313401 #GETJPOS\n"
+  },
+  {
+    "seq": 2899,
+    "at": "2026-12-07T21:52:14.749334+08:00",
+    "monotonic_ns": 260448767848700,
+    "event": "serial_to_network",
+    "bytes": 61,
+    "data_b64": "Ujo2NTEzMTM0MDEgR2V0SlBvcyBPSyAwLjAwIC0wLjAwIDkwLjAwIC0wLjAwIDAuMDAgMC4wMCBIOjENCg==",
+    "text": "R:651313401 GetJPos OK 0.00 -0.00 90.00 -0.00 0.00 0.00 H:1\r\n"
+  },
+  {
+    "seq": 2900,
+    "at": "2026-12-07T21:52:14.751349+08:00",
+    "monotonic_ns": 260448769861000,
+    "event": "network_to_serial",
+    "bytes": 20,
+    "data_b64": "VDo2NTEzMTM0MDIgI1NUQVRVUwo=",
+    "text": "T:651313402 #STATUS\n"
+  }
+]

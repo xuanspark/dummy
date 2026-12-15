@@ -1,0 +1,1410 @@
+[
+  {
+    "timestamp": "2026-12-05T16:51:27.651+08:00",
+    "group": "initial_status",
+    "request": 700000001,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 22.8994,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:18357 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:18363 SENT:18363 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:18363 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=10ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=9ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=7ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.674+08:00",
+    "group": "length_probe",
+    "request": 1,
+    "command": "#GETLPOS",
+    "expected_bytes": null,
+    "response_bytes": 61,
+    "latency_ms": 18.8772,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.693+08:00",
+    "group": "length_63",
+    "request": 100,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.9574,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.712+08:00",
+    "group": "length_63",
+    "request": 101,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 12.9808,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.725+08:00",
+    "group": "length_63",
+    "request": 102,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 14.0187,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.739+08:00",
+    "group": "length_63",
+    "request": 103,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 13.8893,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.753+08:00",
+    "group": "length_63",
+    "request": 104,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.0264,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.772+08:00",
+    "group": "length_63",
+    "request": 105,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.9227,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.791+08:00",
+    "group": "length_63",
+    "request": 106,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.9689,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.810+08:00",
+    "group": "length_63",
+    "request": 107,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.9622,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.829+08:00",
+    "group": "length_63",
+    "request": 108,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.0766,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.848+08:00",
+    "group": "length_63",
+    "request": 109,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.8696,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.867+08:00",
+    "group": "length_63",
+    "request": 110,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.0342,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.886+08:00",
+    "group": "length_63",
+    "request": 111,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.8588,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.905+08:00",
+    "group": "length_63",
+    "request": 112,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.9719,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.924+08:00",
+    "group": "length_63",
+    "request": 113,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 12.9926,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.937+08:00",
+    "group": "length_63",
+    "request": 114,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 13.0262,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.950+08:00",
+    "group": "length_63",
+    "request": 115,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 46.9795,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:27.997+08:00",
+    "group": "length_63",
+    "request": 116,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.89,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.016+08:00",
+    "group": "length_63",
+    "request": 117,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.0055,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.035+08:00",
+    "group": "length_63",
+    "request": 118,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.9137,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.054+08:00",
+    "group": "length_63",
+    "request": 119,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.0118,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.073+08:00",
+    "group": "length_63",
+    "request": 120,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.9185,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.092+08:00",
+    "group": "length_63",
+    "request": 121,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.0005,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.111+08:00",
+    "group": "length_63",
+    "request": 122,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.052,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.130+08:00",
+    "group": "length_63",
+    "request": 123,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 17.0334,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.147+08:00",
+    "group": "length_63",
+    "request": 124,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 13.7704,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.161+08:00",
+    "group": "length_63",
+    "request": 125,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 13.0057,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.174+08:00",
+    "group": "length_63",
+    "request": 126,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 12.9671,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.187+08:00",
+    "group": "length_63",
+    "request": 127,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.0559,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.206+08:00",
+    "group": "length_63",
+    "request": 128,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 18.839,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.225+08:00",
+    "group": "length_63",
+    "request": 129,
+    "command": "#GETLPOS",
+    "expected_bytes": 63,
+    "response_bytes": 63,
+    "latency_ms": 19.0074,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.244+08:00",
+    "group": "between_lengths",
+    "request": 700000073,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 20.5945,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:18697 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:18705 SENT:18705 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:18705 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=11ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=6ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=1ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.265+08:00",
+    "group": "length_64",
+    "request": 1000,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 19.321,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.284+08:00",
+    "group": "length_64",
+    "request": 1001,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9642,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.303+08:00",
+    "group": "length_64",
+    "request": 1002,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 19.002,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.322+08:00",
+    "group": "length_64",
+    "request": 1003,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9556,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.341+08:00",
+    "group": "length_64",
+    "request": 1004,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.957,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.360+08:00",
+    "group": "length_64",
+    "request": 1005,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 13.9405,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.374+08:00",
+    "group": "length_64",
+    "request": 1006,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 12.9728,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.387+08:00",
+    "group": "length_64",
+    "request": 1007,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 13.007,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.400+08:00",
+    "group": "length_64",
+    "request": 1008,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 13.9281,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.414+08:00",
+    "group": "length_64",
+    "request": 1009,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9423,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.433+08:00",
+    "group": "length_64",
+    "request": 1010,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9936,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.452+08:00",
+    "group": "length_64",
+    "request": 1011,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9552,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.471+08:00",
+    "group": "length_64",
+    "request": 1012,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 19.0157,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.490+08:00",
+    "group": "length_64",
+    "request": 1013,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 19.4886,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.510+08:00",
+    "group": "length_64",
+    "request": 1014,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 19.4655,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.529+08:00",
+    "group": "length_64",
+    "request": 1015,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9286,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.548+08:00",
+    "group": "length_64",
+    "request": 1016,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9843,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.567+08:00",
+    "group": "length_64",
+    "request": 1017,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 15.9447,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.583+08:00",
+    "group": "length_64",
+    "request": 1018,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 12.9603,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.596+08:00",
+    "group": "length_64",
+    "request": 1019,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 12.9869,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.609+08:00",
+    "group": "length_64",
+    "request": 1020,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 13.0303,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.622+08:00",
+    "group": "length_64",
+    "request": 1021,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9068,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.641+08:00",
+    "group": "length_64",
+    "request": 1022,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 19.0277,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.660+08:00",
+    "group": "length_64",
+    "request": 1023,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9252,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.679+08:00",
+    "group": "length_64",
+    "request": 1024,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9141,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.698+08:00",
+    "group": "length_64",
+    "request": 1025,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 19.0286,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.717+08:00",
+    "group": "length_64",
+    "request": 1026,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9164,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.736+08:00",
+    "group": "length_64",
+    "request": 1027,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.9622,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.755+08:00",
+    "group": "length_64",
+    "request": 1028,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 18.977,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.774+08:00",
+    "group": "length_64",
+    "request": 1029,
+    "command": "#GETLPOS",
+    "expected_bytes": 64,
+    "response_bytes": 64,
+    "latency_ms": 19.0349,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.793+08:00",
+    "group": "between_lengths",
+    "request": 700000074,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 15.1943,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:19024 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:19032 SENT:19032 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:19032 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=13ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=1ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.809+08:00",
+    "group": "length_65",
+    "request": 10000,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 13.7197,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.822+08:00",
+    "group": "length_65",
+    "request": 10001,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 13.9231,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.836+08:00",
+    "group": "length_65",
+    "request": 10002,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 17.5043,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.854+08:00",
+    "group": "length_65",
+    "request": 10003,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9556,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.874+08:00",
+    "group": "length_65",
+    "request": 10004,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9713,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.894+08:00",
+    "group": "length_65",
+    "request": 10005,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 20.0843,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.914+08:00",
+    "group": "length_65",
+    "request": 10006,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.8354,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.934+08:00",
+    "group": "length_65",
+    "request": 10007,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9545,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.954+08:00",
+    "group": "length_65",
+    "request": 10008,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9919,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.974+08:00",
+    "group": "length_65",
+    "request": 10009,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.988,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:28.994+08:00",
+    "group": "length_65",
+    "request": 10010,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.4124,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.013+08:00",
+    "group": "length_65",
+    "request": 10011,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 13.0501,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.026+08:00",
+    "group": "length_65",
+    "request": 10012,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 13.895,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.040+08:00",
+    "group": "length_65",
+    "request": 10013,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 15.5025,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.056+08:00",
+    "group": "length_65",
+    "request": 10014,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 18.9566,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.075+08:00",
+    "group": "length_65",
+    "request": 10015,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.0063,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.094+08:00",
+    "group": "length_65",
+    "request": 10016,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9722,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.114+08:00",
+    "group": "length_65",
+    "request": 10017,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9188,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.134+08:00",
+    "group": "length_65",
+    "request": 10018,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9824,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.154+08:00",
+    "group": "length_65",
+    "request": 10019,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9594,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.174+08:00",
+    "group": "length_65",
+    "request": 10020,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9707,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.194+08:00",
+    "group": "length_65",
+    "request": 10021,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9826,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.214+08:00",
+    "group": "length_65",
+    "request": 10022,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.3975,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.233+08:00",
+    "group": "length_65",
+    "request": 10023,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 14.0033,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.247+08:00",
+    "group": "length_65",
+    "request": 10024,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 13.9532,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.261+08:00",
+    "group": "length_65",
+    "request": 10025,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 14.4553,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.276+08:00",
+    "group": "length_65",
+    "request": 10026,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.0071,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.295+08:00",
+    "group": "length_65",
+    "request": 10027,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9669,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.315+08:00",
+    "group": "length_65",
+    "request": 10028,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9857,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.335+08:00",
+    "group": "length_65",
+    "request": 10029,
+    "command": "#GETLPOS",
+    "expected_bytes": 65,
+    "response_bytes": 65,
+    "latency_ms": 19.9451,
+    "success": true,
+    "lines": [
+      "GetLPos OK 80.81 -0.00 175.55 -179.96 75.00 -179.96 H:0"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.355+08:00",
+    "group": "between_lengths",
+    "request": 700000075,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 20.9984,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:19353 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:19362 SENT:19362 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:19361 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:1 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=2ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.376+08:00",
+    "group": "status_control",
+    "request": 710000001,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 19.9344,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:19364 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:19373 SENT:19373 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:19372 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:5 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=14ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=2ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.396+08:00",
+    "group": "status_control",
+    "request": 710000002,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 19.9631,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:19375 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:19384 SENT:19384 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:19383 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=7ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=2ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=5ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.416+08:00",
+    "group": "status_control",
+    "request": 710000003,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 19.9473,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:19386 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:19395 SENT:19395 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:19394 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=2ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.436+08:00",
+    "group": "status_control",
+    "request": 710000004,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 16.69,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:19397 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:19405 SENT:19405 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:19405 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=10ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=5ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "timestamp": "2026-12-05T16:51:29.453+08:00",
+    "group": "status_control",
+    "request": 710000005,
+    "command": "#STATUS",
+    "expected_bytes": null,
+    "response_bytes": 24,
+    "latency_ms": 15.9806,
+    "success": true,
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:19408 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:19416 SENT:19416 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:19416 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=15ms angle=-0.00 finished=0 stalled=0",
+      "J[2] OL age=13ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=6ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=1ms angle=-0.01 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.88 finished=0 stalled=0",
+      "Status End"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"pid\": 49080,\n  \"edition\": \"ros2\",\n  \"frontend\": \"http://127.0.0.1:5186\",\n  \"backend\": \"http://127.0.0.1:8196\",\n  \"frontend_reused\": false,\n  \"owned_frontend_pid\": 31396\n}"}]});

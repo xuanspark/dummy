@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"   0.034 LOG D:\\Desktop\\t3\\test\\results\\estop-20261122-230439.log\n   0.035 TX #STATUS\n   0.035 TX #GETJPOS\n   0.035 RX Command Error: state=EMERGENCY_STOP\n   0.048 RX GetJPos OK -0.00 -34.29 179.95 -0.00 -0.01 0.01 H:0\n   2.098 TX #STATUS\n   2.098 TX #GETJPOS"}]});

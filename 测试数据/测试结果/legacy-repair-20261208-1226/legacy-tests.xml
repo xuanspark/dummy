@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="5" time="2.276" timestamp="2026-12-08T12:40:22.751629+08:00" hostname="ikun"><testcase classname="test.test_legacy_tools" name="test_crc_and_delayed_event[3.Software/CLI-Tool]" time="0.287" /><testcase classname="test.test_legacy_tools" name="test_crc_and_delayed_event[1.Dummy V2\u4efb\u540c\u5b66\u6574\u7406/3.Software/CLI-Tool]" time="0.244" /><testcase classname="test.test_legacy_tools" name="test_crc_and_delayed_event[dummy-backup/3.Software/CLI-Tool]" time="0.236" /><testcase classname="test.test_legacy_tools" name="test_recovered_gui_first_start_and_quoted_config[src]" time="0.672"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 11, in &lt;module&gt;&#10;    File &quot;D:\Desktop\t3\recovered\src\main_NEW_NOTEBOOK.py&quot;, line 207, in __init__&#10;      self.ui_init()&#10;    File &quot;D:\Desktop\t3\recovered\src\main_NEW_NOTEBOOK.py&quot;, line 423, in ui_init&#10;      self.refresh_serial_ports()&#10;    File &quot;D:\Desktop\t3\recovered\src\main_NEW_NOTEBOOK.py&quot;, line 977, in refresh_serial_ports&#10;      new_ports = self.serial_ports_plus()&#10;                  ^^^^^^^^^^^^^^^^^^^^^^^^&#10;[+15 more lines; full report in element text]">folder = 'src'
+tmp_path = WindowsPath('C:/Users/ikun/AppData/Local/Temp/pytest-of-ikun/pytest-35/test_recovered_gui_first_start0')
+
+    @pytest.mark.parametrize("folder", ["src", "decompiled"])
+    def test_recovered_gui_first_start_and_quoted_config(folder, tmp_path):
+        source = """
+    import sys
+    from pathlib import Path
+    from unittest.mock import patch
+    sys.path.insert(0, sys.argv[1])
+    from PyQt5.QtWidgets import QApplication
+    from PyQt5.QtCore import QTimer
+    import main_NEW_NOTEBOOK as module
+    app = QApplication([])
+    with patch('serial.Serial', side_effect=AssertionError('Unexpected serial open')):
+        window = module.MainWindow()
+        window.show()
+        window.config.set('UI', 'Teaching_time_interval_ms', '"200"')
+        window.update_ui_from_config()
+        assert window.Teaching_time_interval == 200
+        assert callable(window.thread)
+        assert window.serial is None
+        window.grab().save(str(Path.cwd() / 'window.png'))
+        QTimer.singleShot(200, window.close)
+        QTimer.singleShot(500, app.quit)
+        app.exec_()
+    assert (Path.cwd() / 'config/settings.ini').is_file()
+    """
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", "-c", source, str(ROOT / "recovered" / folder)],
+            cwd=tmp_path, env={**os.environ, "QT_QPA_PLATFORM": "offscreen"},
+            capture_output=True, text=True, encoding="utf-8", timeout=30,
+        )
+&gt;       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "&lt;string&gt;", line 11, in &lt;module&gt;
+E           File "D:\Desktop\t3\recovered\src\main_NEW_NOTEBOOK.py", line 207, in __init__
+E             self.ui_init()
+E           File "D:\Desktop\t3\recovered\src\main_NEW_NOTEBOOK.py", line 423, in ui_init
+E             self.refresh_serial_ports()
+E           File "D:\Desktop\t3\recovered\src\main_NEW_NOTEBOOK.py", line 977, in refresh_serial_ports
+E             new_ports = self.serial_ports_plus()
+E                         ^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "D:\Desktop\t3\recovered\src\main_NEW_NOTEBOOK.py", line 1004, in serial_ports_plus
+E             with serial.Serial(port, timeout=0.02, write_timeout=0.02) as s:
+E                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "E:\Python\311\Lib\unittest\mock.py", line 1124, in __call__
+E             return self._mock_call(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "E:\Python\311\Lib\unittest\mock.py", line 1128, in _mock_call
+E             return self._execute_mock_call(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "E:\Python\311\Lib\unittest\mock.py", line 1183, in _execute_mock_call
+E             raise effect
+E         AssertionError: Unexpected serial open
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['E:\\Python\\311\\python.exe', '-X', 'utf8', '-c', '\nimport sys\nfrom pathlib import Path\nfro...Lib\\unittest\\mock.py", line 1183, in _execute_mock_call\n    raise effect\nAssertionError: Unexpected serial open\n').returncode
+
+test\test_legacy_tools.py:74: AssertionError</failure></testcase><testcase classname="test.test_legacy_tools" name="test_recovered_gui_first_start_and_quoted_config[decompiled]" time="0.579"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 11, in &lt;module&gt;&#10;    File &quot;D:\Desktop\t3\recovered\decompiled\main_NEW_NOTEBOOK.py&quot;, line 207, in __init__&#10;      self.ui_init()&#10;    File &quot;D:\Desktop\t3\recovered\decompiled\main_NEW_NOTEBOOK.py&quot;, line 423, in ui_init&#10;      self.refresh_serial_ports()&#10;    File &quot;D:\Desktop\t3\recovered\decompiled\main_NEW_NOTEBOOK.py&quot;, line 977, in refresh_serial_ports&#10;      new_ports = self.serial_ports_plus()&#10;[+16 more lines; full report in element text]">folder = 'decompiled'
+tmp_path = WindowsPath('C:/Users/ikun/AppData/Local/Temp/pytest-of-ikun/pytest-35/test_recovered_gui_first_start1')
+
+    @pytest.mark.parametrize("folder", ["src", "decompiled"])
+    def test_recovered_gui_first_start_and_quoted_config(folder, tmp_path):
+        source = """
+    import sys
+    from pathlib import Path
+    from unittest.mock import patch
+    sys.path.insert(0, sys.argv[1])
+    from PyQt5.QtWidgets import QApplication
+    from PyQt5.QtCore import QTimer
+    import main_NEW_NOTEBOOK as module
+    app = QApplication([])
+    with patch('serial.Serial', side_effect=AssertionError('Unexpected serial open')):
+        window = module.MainWindow()
+        window.show()
+        window.config.set('UI', 'Teaching_time_interval_ms', '"200"')
+        window.update_ui_from_config()
+        assert window.Teaching_time_interval == 200
+        assert callable(window.thread)
+        assert window.serial is None
+        window.grab().save(str(Path.cwd() / 'window.png'))
+        QTimer.singleShot(200, window.close)
+        QTimer.singleShot(500, app.quit)
+        app.exec_()
+    assert (Path.cwd() / 'config/settings.ini').is_file()
+    """
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", "-c", source, str(ROOT / "recovered" / folder)],
+            cwd=tmp_path, env={**os.environ, "QT_QPA_PLATFORM": "offscreen"},
+            capture_output=True, text=True, encoding="utf-8", timeout=30,
+        )
+&gt;       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "&lt;string&gt;", line 11, in &lt;module&gt;
+E           File "D:\Desktop\t3\recovered\decompiled\main_NEW_NOTEBOOK.py", line 207, in __init__
+E             self.ui_init()
+E           File "D:\Desktop\t3\recovered\decompiled\main_NEW_NOTEBOOK.py", line 423, in ui_init
+E             self.refresh_serial_ports()
+E           File "D:\Desktop\t3\recovered\decompiled\main_NEW_NOTEBOOK.py", line 977, in refresh_serial_ports
+E             new_ports = self.serial_ports_plus()
+E                         ^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "D:\Desktop\t3\recovered\decompiled\main_NEW_NOTEBOOK.py", line 1004, in serial_ports_plus
+E             with serial.Serial(port, timeout=0.02, write_timeout=0.02) as s:
+E                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "E:\Python\311\Lib\unittest\mock.py", line 1124, in __call__
+E             return self._mock_call(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "E:\Python\311\Lib\unittest\mock.py", line 1128, in _mock_call
+E             return self._execute_mock_call(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "E:\Python\311\Lib\unittest\mock.py", line 1183, in _execute_mock_call
+E             raise effect
+E         AssertionError: Unexpected serial open
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['E:\\Python\\311\\python.exe', '-X', 'utf8', '-c', '\nimport sys\nfrom pathlib import Path\nfro...Lib\\unittest\\mock.py", line 1183, in _execute_mock_call\n    raise effect\nAssertionError: Unexpected serial open\n').returncode
+
+test\test_legacy_tools.py:74: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文第 1 行","summary":"","text":"{\n  \"edition\": \"local\",\n  \"version\": \"1.5.1\",\n  \"passed\": true\n}"},{"number":2,"label":"原文第 2 行","summary":"","text":"{\n  \"edition\": \"ros2\",\n  \"version\": \"0.7.1\",\n  \"passed\": true\n}"}]});

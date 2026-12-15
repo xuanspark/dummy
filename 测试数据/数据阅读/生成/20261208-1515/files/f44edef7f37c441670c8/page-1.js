@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文第 1 行","summary":"at: 2026-12-04T22:21:03.554922+08:00","text":"{\n  \"at\": \"2026-12-04T22:21:03.554922+08:00\",\n  \"case\": \"session_aborted\",\n  \"error\": \"设备状态不满足继续测试条件\",\n  \"passed\": false\n}"}]});

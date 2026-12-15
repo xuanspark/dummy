@@ -1,0 +1,6844 @@
+[
+  {
+    "sent_at": "2026-11-24T17:20:19.761876+00:00",
+    "received_at": "2026-11-24T17:20:19.780874+00:00",
+    "method": "POST",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38/control",
+    "request": {
+      "command": "resume"
+    },
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "message": "控制请求已接收，以后续状态为准"
+    },
+    "latency_ms": 19.010200048796833
+  },
+  {
+    "sent_at": "2026-11-24T17:20:19.780958+00:00",
+    "received_at": "2026-11-24T17:20:19.784604+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "paused",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:18.320302+00:00",
+      "progress": {
+        "state": "paused",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 183,
+        "message": "停留计时已暂停"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        }
+      ]
+    },
+    "latency_ms": 3.658000030554831
+  },
+  {
+    "sent_at": "2026-11-24T17:20:19.834977+00:00",
+    "received_at": "2026-11-24T17:20:19.859406+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:18.727613+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 584,
+        "message": "继续点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        }
+      ]
+    },
+    "latency_ms": 24.442899972200394
+  },
+  {
+    "sent_at": "2026-11-24T17:20:19.909940+00:00",
+    "received_at": "2026-11-24T17:20:19.940260+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:18.727613+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 584,
+        "message": "继续点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        }
+      ]
+    },
+    "latency_ms": 30.3433999652043
+  },
+  {
+    "sent_at": "2026-11-24T17:20:19.990968+00:00",
+    "received_at": "2026-11-24T17:20:20.012648+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:18.908812+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 761,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 21.69830002821982
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.062896+00:00",
+    "received_at": "2026-11-24T17:20:20.090474+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.005191+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 870,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 27.599599969107658
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.140759+00:00",
+    "received_at": "2026-11-24T17:20:20.167596+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.005191+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 870,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 26.854700001422316
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.217913+00:00",
+    "received_at": "2026-11-24T17:20:20.222111+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.005191+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 870,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 4.213400010485202
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.272676+00:00",
+    "received_at": "2026-11-24T17:20:20.290083+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.005191+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 870,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 17.424700025003403
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.340723+00:00",
+    "received_at": "2026-11-24T17:20:20.367270+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.259628+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 2,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 1121,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 108,
+          "created_at": "2026-11-24T17:20:19.259691+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1121,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 26.576000032946467
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.417852+00:00",
+    "received_at": "2026-11-24T17:20:20.465641+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.360777+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 2,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 1229,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 108,
+          "created_at": "2026-11-24T17:20:19.259691+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1121,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 109,
+          "created_at": "2026-11-24T17:20:19.360866+00:00",
+          "state": "dwelling",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1229,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 47.811899974476546
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.516279+00:00",
+    "received_at": "2026-11-24T17:20:20.537509+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.360777+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 2,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 1229,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 108,
+          "created_at": "2026-11-24T17:20:19.259691+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1121,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 109,
+          "created_at": "2026-11-24T17:20:19.360866+00:00",
+          "state": "dwelling",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1229,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 21.254800027236342
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.588135+00:00",
+    "received_at": "2026-11-24T17:20:20.626414+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.360777+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 2,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 1229,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 108,
+          "created_at": "2026-11-24T17:20:19.259691+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1121,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 109,
+          "created_at": "2026-11-24T17:20:19.360866+00:00",
+          "state": "dwelling",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1229,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 38.29499997664243
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.676996+00:00",
+    "received_at": "2026-11-24T17:20:20.712928+00:00",
+    "method": "GET",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "02731e100ed64b33a8641b417f4dfb38",
+      "snapshot": {
+        "program": {
+          "id": 24,
+          "name": "C04",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:18.072855+00:00",
+          "updated_at": "2026-11-24T17:20:18.072855+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "succeeded",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:18.122040+00:00",
+      "updated_at": "2026-11-24T17:20:19.615200+00:00",
+      "progress": {
+        "state": "succeeded",
+        "message": "程序执行完成",
+        "completed_points": 3
+      },
+      "events": [
+        {
+          "id": 101,
+          "created_at": "2026-11-24T17:20:18.122408+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 102,
+          "created_at": "2026-11-24T17:20:18.130749+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 103,
+          "created_at": "2026-11-24T17:20:18.277926+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 104,
+          "created_at": "2026-11-24T17:20:18.320390+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 183,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 105,
+          "created_at": "2026-11-24T17:20:18.727667+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 584,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 106,
+          "created_at": "2026-11-24T17:20:18.908876+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 761,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 107,
+          "created_at": "2026-11-24T17:20:19.005252+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 870,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 108,
+          "created_at": "2026-11-24T17:20:19.259691+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1121,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 109,
+          "created_at": "2026-11-24T17:20:19.360866+00:00",
+          "state": "dwelling",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 1229,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 110,
+          "created_at": "2026-11-24T17:20:19.615261+00:00",
+          "state": "succeeded",
+          "message": "程序执行完成",
+          "completed_points": 3
+        }
+      ]
+    },
+    "latency_ms": 35.948900040239096
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.713051+00:00",
+    "received_at": "2026-11-24T17:20:20.736138+00:00",
+    "method": "POST",
+    "path": "/api/tasks/02731e100ed64b33a8641b417f4dfb38/control",
+    "request": {
+      "command": "resume"
+    },
+    "status": 422,
+    "response": {
+      "detail": "任务尚未被调度节点接收或已经结束"
+    },
+    "latency_ms": 23.098900041077286
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.737090+00:00",
+    "received_at": "2026-11-24T17:20:20.756656+00:00",
+    "method": "POST",
+    "path": "/api/programs",
+    "request": {
+      "name": "C05",
+      "note": "论文补测隔离数据",
+      "points": [
+        {
+          "joints_deg": [
+            0,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "dwell_ms": 250,
+          "speed": 5
+        },
+        {
+          "joints_deg": [
+            1,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "dwell_ms": 250,
+          "speed": 5
+        },
+        {
+          "joints_deg": [
+            2,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "dwell_ms": 250,
+          "speed": 5
+        }
+      ]
+    },
+    "status": 201,
+    "response": {
+      "id": 25,
+      "name": "C05",
+      "note": "论文补测隔离数据",
+      "revision": 1,
+      "created_at": "2026-11-24T17:20:19.697814+00:00",
+      "updated_at": "2026-11-24T17:20:19.697814+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0,
+          "speed": 5.0,
+          "dwell_ms": 250,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            1.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0,
+          "speed": 5.0,
+          "dwell_ms": 250,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0,
+          "speed": 5.0,
+          "dwell_ms": 250,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 19.580600026529282
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.756753+00:00",
+    "received_at": "2026-11-24T17:20:20.781806+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 31,
+      "requires_review": false
+    },
+    "latency_ms": 25.067000009585172
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.781905+00:00",
+    "received_at": "2026-11-24T17:20:20.809247+00:00",
+    "method": "POST",
+    "path": "/api/programs/25/run",
+    "request": {
+      "loops": 1,
+      "speed_scale": 1
+    },
+    "status": 202,
+    "response": {
+      "task_id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "message": "任务已提交，请查询最终结果"
+    },
+    "latency_ms": 27.353100012987852
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.809328+00:00",
+    "received_at": "2026-11-24T17:20:20.831702+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "accepted",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:19.744161+00:00",
+      "progress": {
+        "state": "accepted",
+        "message": "任务已保存，等待执行"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        }
+      ]
+    },
+    "latency_ms": 22.388199984561652
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.882041+00:00",
+    "received_at": "2026-11-24T17:20:20.907519+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:19.776325+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 25.504999968688935
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.958182+00:00",
+    "received_at": "2026-11-24T17:20:20.985439+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:19.885345+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 109,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 27.272199979051948
+  },
+  {
+    "sent_at": "2026-11-24T17:20:20.985545+00:00",
+    "received_at": "2026-11-24T17:20:21.011113+00:00",
+    "method": "POST",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1/control",
+    "request": {
+      "command": "pause"
+    },
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "message": "控制请求已接收，以后续状态为准"
+    },
+    "latency_ms": 25.57980001438409
+  },
+  {
+    "sent_at": "2026-11-24T17:20:21.011195+00:00",
+    "received_at": "2026-11-24T17:20:21.032185+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "paused",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:19.958082+00:00",
+      "progress": {
+        "state": "paused",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 191,
+        "message": "停留计时已暂停"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        }
+      ]
+    },
+    "latency_ms": 21.00750000681728
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.032959+00:00",
+    "received_at": "2026-11-24T17:20:31.077857+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "paused",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:19.958082+00:00",
+      "progress": {
+        "state": "paused",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 191,
+        "message": "停留计时已暂停"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        }
+      ]
+    },
+    "latency_ms": 44.923200039193034
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.078003+00:00",
+    "received_at": "2026-11-24T17:20:31.157626+00:00",
+    "method": "POST",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1/control",
+    "request": {
+      "command": "resume"
+    },
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "message": "控制请求已接收，以后续状态为准"
+    },
+    "latency_ms": 79.6402000123635
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.157732+00:00",
+    "received_at": "2026-11-24T17:20:31.183257+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.103946+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 10306,
+        "message": "继续点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        }
+      ]
+    },
+    "latency_ms": 25.543400028254837
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.233967+00:00",
+    "received_at": "2026-11-24T17:20:31.258784+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.103946+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 10306,
+        "message": "继续点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        }
+      ]
+    },
+    "latency_ms": 24.84050003113225
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.309259+00:00",
+    "received_at": "2026-11-24T17:20:31.335488+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.240271+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 10475,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 26.246899971738458
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.385836+00:00",
+    "received_at": "2026-11-24T17:20:31.391388+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.240271+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 10475,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 5.572399997618049
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.441737+00:00",
+    "received_at": "2026-11-24T17:20:31.458539+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.348272+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 10588,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 16.82489999802783
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.508979+00:00",
+    "received_at": "2026-11-24T17:20:31.538663+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.348272+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 10588,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 29.70020001521334
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.588907+00:00",
+    "received_at": "2026-11-24T17:20:31.611833+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.348272+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 10588,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 22.950500017032027
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.662442+00:00",
+    "received_at": "2026-11-24T17:20:31.667764+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.348272+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 1,
+        "loop_index": 1,
+        "completed_points": 1,
+        "elapsed_ms": 10588,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 5.340199975762516
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.718349+00:00",
+    "received_at": "2026-11-24T17:20:31.738591+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.610923+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 2,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 10839,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 118,
+          "created_at": "2026-11-24T17:20:30.611192+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10839,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 20.2669000136666
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.789121+00:00",
+    "received_at": "2026-11-24T17:20:31.815083+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.714104+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 2,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 10951,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 118,
+          "created_at": "2026-11-24T17:20:30.611192+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10839,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 119,
+          "created_at": "2026-11-24T17:20:30.714178+00:00",
+          "state": "dwelling",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10951,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 25.981999991927296
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.865491+00:00",
+    "received_at": "2026-11-24T17:20:31.892269+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.714104+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 2,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 10951,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 118,
+          "created_at": "2026-11-24T17:20:30.611192+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10839,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 119,
+          "created_at": "2026-11-24T17:20:30.714178+00:00",
+          "state": "dwelling",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10951,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 26.794500008691102
+  },
+  {
+    "sent_at": "2026-11-24T17:20:31.942571+00:00",
+    "received_at": "2026-11-24T17:20:31.969598+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.714104+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 2,
+        "loop_index": 1,
+        "completed_points": 2,
+        "elapsed_ms": 10951,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 118,
+          "created_at": "2026-11-24T17:20:30.611192+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10839,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 119,
+          "created_at": "2026-11-24T17:20:30.714178+00:00",
+          "state": "dwelling",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10951,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 27.045700000599027
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.019917+00:00",
+    "received_at": "2026-11-24T17:20:32.047239+00:00",
+    "method": "GET",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "0b0e2aa4cd124b63b58906ad946ac6b1",
+      "snapshot": {
+        "program": {
+          "id": 25,
+          "name": "C05",
+          "note": "论文补测隔离数据",
+          "revision": 1,
+          "created_at": "2026-11-24T17:20:19.697814+00:00",
+          "updated_at": "2026-11-24T17:20:19.697814+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                1.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5.0,
+              "dwell_ms": 250,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "succeeded",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:19.744147+00:00",
+      "updated_at": "2026-11-24T17:20:30.969785+00:00",
+      "progress": {
+        "state": "succeeded",
+        "message": "程序执行完成",
+        "completed_points": 3
+      },
+      "events": [
+        {
+          "id": 111,
+          "created_at": "2026-11-24T17:20:19.744393+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 112,
+          "created_at": "2026-11-24T17:20:19.776401+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 113,
+          "created_at": "2026-11-24T17:20:19.885409+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 109,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 114,
+          "created_at": "2026-11-24T17:20:19.958167+00:00",
+          "state": "paused",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 191,
+          "message": "停留计时已暂停"
+        },
+        {
+          "id": 115,
+          "created_at": "2026-11-24T17:20:30.104030+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 10306,
+          "message": "继续点位停留"
+        },
+        {
+          "id": 116,
+          "created_at": "2026-11-24T17:20:30.240417+00:00",
+          "state": "running",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10475,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 117,
+          "created_at": "2026-11-24T17:20:30.348368+00:00",
+          "state": "dwelling",
+          "point_index": 1,
+          "loop_index": 1,
+          "completed_points": 1,
+          "elapsed_ms": 10588,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 118,
+          "created_at": "2026-11-24T17:20:30.611192+00:00",
+          "state": "running",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10839,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 119,
+          "created_at": "2026-11-24T17:20:30.714178+00:00",
+          "state": "dwelling",
+          "point_index": 2,
+          "loop_index": 1,
+          "completed_points": 2,
+          "elapsed_ms": 10951,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 120,
+          "created_at": "2026-11-24T17:20:30.969855+00:00",
+          "state": "succeeded",
+          "message": "程序执行完成",
+          "completed_points": 3
+        }
+      ]
+    },
+    "latency_ms": 27.346300019416958
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.047479+00:00",
+    "received_at": "2026-11-24T17:20:32.077372+00:00",
+    "method": "POST",
+    "path": "/api/tasks/0b0e2aa4cd124b63b58906ad946ac6b1/control",
+    "request": {
+      "command": "resume"
+    },
+    "status": 422,
+    "response": {
+      "detail": "任务尚未被调度节点接收或已经结束"
+    },
+    "latency_ms": 29.90490000229329
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.078183+00:00",
+    "received_at": "2026-11-24T17:20:32.120208+00:00",
+    "method": "POST",
+    "path": "/api/programs",
+    "request": {
+      "name": "D01",
+      "note": "论文补测隔离数据",
+      "points": [
+        {
+          "joints_deg": [
+            0,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_action": "percent",
+          "hand_percent": 37
+        }
+      ]
+    },
+    "status": 201,
+    "response": {
+      "id": 26,
+      "name": "D01",
+      "note": "论文补测隔离数据",
+      "revision": 1,
+      "created_at": "2026-11-24T17:20:31.059498+00:00",
+      "updated_at": "2026-11-24T17:20:31.059498+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "percent",
+          "hand_percent": 37.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 42.04690002370626
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.120379+00:00",
+    "received_at": "2026-11-24T17:20:32.139018+00:00",
+    "method": "GET",
+    "path": "/api/programs/26",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 26,
+      "name": "D01",
+      "note": "论文补测隔离数据",
+      "revision": 1,
+      "created_at": "2026-11-24T17:20:31.059498+00:00",
+      "updated_at": "2026-11-24T17:20:31.059498+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "percent",
+          "hand_percent": 37.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 18.651000049430877
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.139761+00:00",
+    "received_at": "2026-11-24T17:20:32.171482+00:00",
+    "method": "POST",
+    "path": "/api/programs",
+    "request": {
+      "name": "D02",
+      "note": "论文补测隔离数据",
+      "points": [
+        {
+          "joints_deg": [
+            0,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 0
+        },
+        {
+          "joints_deg": [
+            1,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 10
+        },
+        {
+          "joints_deg": [
+            2,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 20
+        },
+        {
+          "joints_deg": [
+            3,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 30
+        },
+        {
+          "joints_deg": [
+            4,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 40
+        }
+      ]
+    },
+    "status": 201,
+    "response": {
+      "id": 27,
+      "name": "D02",
+      "note": "论文补测隔离数据",
+      "revision": 1,
+      "created_at": "2026-11-24T17:20:31.111674+00:00",
+      "updated_at": "2026-11-24T17:20:31.111674+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            1.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 10.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 20.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            3.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 30.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            4.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 40.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 31.73609997611493
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.171605+00:00",
+    "received_at": "2026-11-24T17:20:32.198930+00:00",
+    "method": "GET",
+    "path": "/api/programs/27",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 27,
+      "name": "D02",
+      "note": "论文补测隔离数据",
+      "revision": 1,
+      "created_at": "2026-11-24T17:20:31.111674+00:00",
+      "updated_at": "2026-11-24T17:20:31.111674+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            1.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 10.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 20.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            3.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 30.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            4.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 40.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 27.341100038029253
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.200080+00:00",
+    "received_at": "2026-11-24T17:20:32.219330+00:00",
+    "method": "PUT",
+    "path": "/api/programs/27",
+    "request": {
+      "name": "D02",
+      "note": "修改后的备注",
+      "points": [
+        {
+          "joints_deg": [
+            0,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 0
+        },
+        {
+          "joints_deg": [
+            1,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 10
+        }
+      ],
+      "expected_revision": 1
+    },
+    "status": 200,
+    "response": {
+      "id": 27,
+      "name": "D02",
+      "note": "修改后的备注",
+      "revision": 2,
+      "created_at": "2026-11-24T17:20:31.111674+00:00",
+      "updated_at": "2026-11-24T17:20:31.158562+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            1.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 10.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 19.26370000001043
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.220294+00:00",
+    "received_at": "2026-11-24T17:20:32.245069+00:00",
+    "method": "PUT",
+    "path": "/api/programs/27",
+    "request": {
+      "name": "D02",
+      "note": "修改后的备注",
+      "points": [
+        {
+          "joints_deg": [
+            0,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 0
+        },
+        {
+          "joints_deg": [
+            1,
+            0,
+            90,
+            0,
+            0,
+            0
+          ],
+          "hand_percent": 10
+        }
+      ],
+      "expected_revision": 1
+    },
+    "status": 422,
+    "response": {
+      "detail": "程序不存在或已被修改，请重新读取后保存"
+    },
+    "latency_ms": 24.796599987894297
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.246194+00:00",
+    "received_at": "2026-11-24T17:20:32.275566+00:00",
+    "method": "POST",
+    "path": "/api/programs",
+    "request": {
+      "name": "D02",
+      "points": []
+    },
+    "status": 422,
+    "response": {
+      "detail": "程序名称已存在"
+    },
+    "latency_ms": 29.39199999673292
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.276748+00:00",
+    "received_at": "2026-11-24T17:20:32.290512+00:00",
+    "method": "PUT",
+    "path": "/api/programs/27",
+    "request": {
+      "name": "D02",
+      "note": "修改后的备注",
+      "points": [
+        {
+          "joints_deg": [
+            999,
+            0,
+            90,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "expected_revision": 2
+    },
+    "status": 422,
+    "response": {
+      "detail": "J1必须在 -170～170 之间"
+    },
+    "latency_ms": 13.778400025330484
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.290634+00:00",
+    "received_at": "2026-11-24T17:20:32.328037+00:00",
+    "method": "GET",
+    "path": "/api/programs/27",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 27,
+      "name": "D02",
+      "note": "修改后的备注",
+      "revision": 2,
+      "created_at": "2026-11-24T17:20:31.111674+00:00",
+      "updated_at": "2026-11-24T17:20:31.158562+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            1.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 10.0,
+          "speed": 5,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 37.420100008603185
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.329516+00:00",
+    "received_at": "2026-11-24T17:20:32.371656+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 45,
+      "requires_review": false
+    },
+    "latency_ms": 42.15999995358288
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.371759+00:00",
+    "received_at": "2026-11-24T17:20:32.431550+00:00",
+    "method": "POST",
+    "path": "/api/programs",
+    "request": {
+      "name": "E-record",
+      "note": "论文补测隔离数据",
+      "points": []
+    },
+    "status": 201,
+    "response": {
+      "id": 28,
+      "name": "E-record",
+      "note": "论文补测隔离数据",
+      "revision": 1,
+      "created_at": "2026-11-24T17:20:31.343099+00:00",
+      "updated_at": "2026-11-24T17:20:31.343099+00:00",
+      "points": []
+    },
+    "latency_ms": 59.80330001330003
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.431634+00:00",
+    "received_at": "2026-11-24T17:20:32.446471+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {},
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "joints_deg"
+          ],
+          "msg": "Field required",
+          "input": {}
+        }
+      ]
+    },
+    "latency_ms": 14.85169999068603
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.447197+00:00",
+    "received_at": "2026-11-24T17:20:32.474959+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        999,
+        999,
+        999,
+        999,
+        999,
+        999
+      ]
+    },
+    "status": 422,
+    "response": {
+      "detail": "J1必须在 -170～170 之间"
+    },
+    "latency_ms": 27.77720004087314
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.475801+00:00",
+    "received_at": "2026-11-24T17:20:32.492501+00:00",
+    "method": "POST",
+    "path": "/api/programs/28/run",
+    "request": {},
+    "status": 422,
+    "response": {
+      "detail": "程序必须包含 1～1000 个点位"
+    },
+    "latency_ms": 16.712799959350377
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.493471+00:00",
+    "received_at": "2026-11-24T17:20:32.510958+00:00",
+    "method": "POST",
+    "path": "/api/programs/28/record",
+    "request": {},
+    "status": 422,
+    "response": {
+      "detail": "仅允许在有效示教状态下采集当前位置"
+    },
+    "latency_ms": 17.49940001172945
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.511949+00:00",
+    "received_at": "2026-11-24T17:20:32.537311+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      "speed": 0
+    },
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "greater_than",
+          "loc": [
+            "body",
+            "speed"
+          ],
+          "msg": "Input should be greater than 0",
+          "input": 0,
+          "ctx": {
+            "gt": 0.0
+          }
+        }
+      ]
+    },
+    "latency_ms": 25.379099999554455
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.538089+00:00",
+    "received_at": "2026-11-24T17:20:32.541216+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      "dwell_ms": 0.5
+    },
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "int_type",
+          "loc": [
+            "body",
+            "dwell_ms"
+          ],
+          "msg": "Input should be a valid integer",
+          "input": 0.5
+        }
+      ]
+    },
+    "latency_ms": 3.1471000402234495
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.542178+00:00",
+    "received_at": "2026-11-24T17:20:32.617361+00:00",
+    "method": "POST",
+    "path": "/api/teach/mode",
+    "request": {
+      "enabled": true
+    },
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": false,
+      "homed": true,
+      "teaching": true,
+      "active": false,
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 0,
+      "requires_review": false
+    },
+    "latency_ms": 75.19889995455742
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.617529+00:00",
+    "received_at": "2026-11-24T17:20:32.631483+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ]
+    },
+    "status": 422,
+    "response": {
+      "detail": "设备状态过期或尚未退出示教模式"
+    },
+    "latency_ms": 13.96549999481067
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.632372+00:00",
+    "received_at": "2026-11-24T17:20:32.662940+00:00",
+    "method": "POST",
+    "path": "/api/programs/28/record",
+    "request": {},
+    "status": 200,
+    "response": {
+      "id": 28,
+      "name": "E-record",
+      "note": "论文补测隔离数据",
+      "revision": 2,
+      "created_at": "2026-11-24T17:20:31.343099+00:00",
+      "updated_at": "2026-11-24T17:20:31.591383+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 30.584299995098263
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.663791+00:00",
+    "received_at": "2026-11-24T17:20:32.681798+00:00",
+    "method": "POST",
+    "path": "/api/programs/28/record",
+    "request": {},
+    "status": 200,
+    "response": {
+      "id": 28,
+      "name": "E-record",
+      "note": "论文补测隔离数据",
+      "revision": 3,
+      "created_at": "2026-11-24T17:20:31.343099+00:00",
+      "updated_at": "2026-11-24T17:20:31.622312+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 18.021899973973632
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.682711+00:00",
+    "received_at": "2026-11-24T17:20:32.712123+00:00",
+    "method": "POST",
+    "path": "/api/programs/28/record",
+    "request": {},
+    "status": 200,
+    "response": {
+      "id": 28,
+      "name": "E-record",
+      "note": "论文补测隔离数据",
+      "revision": 4,
+      "created_at": "2026-11-24T17:20:31.343099+00:00",
+      "updated_at": "2026-11-24T17:20:31.652981+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 29.42909998819232
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.713053+00:00",
+    "received_at": "2026-11-24T17:20:32.764397+00:00",
+    "method": "POST",
+    "path": "/api/teach/mode",
+    "request": {
+      "enabled": false
+    },
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 0,
+      "requires_review": false
+    },
+    "latency_ms": 51.35940003674477
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.764492+00:00",
+    "received_at": "2026-11-24T17:20:32.789267+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      "dwell_ms": 2000
+    },
+    "status": 202,
+    "response": {
+      "task_id": "dbc7a3a63657415e92cde005e468ba39",
+      "message": "单点运动已提交"
+    },
+    "latency_ms": 24.787000031210482
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.789377+00:00",
+    "received_at": "2026-11-24T17:20:32.816592+00:00",
+    "method": "GET",
+    "path": "/api/tasks/dbc7a3a63657415e92cde005e468ba39",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "dbc7a3a63657415e92cde005e468ba39",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 2000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:31.729570+00:00",
+      "updated_at": "2026-11-24T17:20:31.738433+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 121,
+          "created_at": "2026-11-24T17:20:31.729827+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 122,
+          "created_at": "2026-11-24T17:20:31.738490+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 27.231100015342236
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.867140+00:00",
+    "received_at": "2026-11-24T17:20:32.894976+00:00",
+    "method": "GET",
+    "path": "/api/tasks/dbc7a3a63657415e92cde005e468ba39",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "dbc7a3a63657415e92cde005e468ba39",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 2000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:31.729570+00:00",
+      "updated_at": "2026-11-24T17:20:31.738433+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 121,
+          "created_at": "2026-11-24T17:20:31.729827+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 122,
+          "created_at": "2026-11-24T17:20:31.738490+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 27.851999970152974
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.945664+00:00",
+    "received_at": "2026-11-24T17:20:32.971525+00:00",
+    "method": "GET",
+    "path": "/api/tasks/dbc7a3a63657415e92cde005e468ba39",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "dbc7a3a63657415e92cde005e468ba39",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 2000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:31.729570+00:00",
+      "updated_at": "2026-11-24T17:20:31.868614+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 110,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 121,
+          "created_at": "2026-11-24T17:20:31.729827+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 122,
+          "created_at": "2026-11-24T17:20:31.738490+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 123,
+          "created_at": "2026-11-24T17:20:31.868688+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 110,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 25.87800001492724
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.971625+00:00",
+    "received_at": "2026-11-24T17:20:32.986938+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ]
+    },
+    "status": 422,
+    "response": {
+      "detail": "已有任务执行或结果未核对，不能提交新任务"
+    },
+    "latency_ms": 15.329599962569773
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.987777+00:00",
+    "received_at": "2026-11-24T17:20:32.990878+00:00",
+    "method": "POST",
+    "path": "/api/teach/mode",
+    "request": {
+      "enabled": true
+    },
+    "status": 422,
+    "response": {
+      "detail": "任务运行或执行结果未核对时不能切换模式"
+    },
+    "latency_ms": 3.117899992503226
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.991752+00:00",
+    "received_at": "2026-11-24T17:20:32.994243+00:00",
+    "method": "POST",
+    "path": "/api/tasks/dbc7a3a63657415e92cde005e468ba39/control",
+    "request": {
+      "command": "invalid"
+    },
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "literal_error",
+          "loc": [
+            "body",
+            "command"
+          ],
+          "msg": "Input should be 'pause', 'resume', 'stop' or 'cancel'",
+          "input": "invalid",
+          "ctx": {
+            "expected": "'pause', 'resume', 'stop' or 'cancel'"
+          }
+        }
+      ]
+    },
+    "latency_ms": 2.502900024410337
+  },
+  {
+    "sent_at": "2026-11-24T17:20:32.994975+00:00",
+    "received_at": "2026-11-24T17:20:33.021238+00:00",
+    "method": "POST",
+    "path": "/api/tasks/dbc7a3a63657415e92cde005e468ba39/control",
+    "request": {
+      "command": "cancel"
+    },
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "message": "取消请求已接收"
+    },
+    "latency_ms": 26.278100034687668
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.021326+00:00",
+    "received_at": "2026-11-24T17:20:33.115311+00:00",
+    "method": "GET",
+    "path": "/api/tasks/dbc7a3a63657415e92cde005e468ba39",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "dbc7a3a63657415e92cde005e468ba39",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 2000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:31.729570+00:00",
+      "updated_at": "2026-11-24T17:20:31.868614+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 110,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 121,
+          "created_at": "2026-11-24T17:20:31.729827+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 122,
+          "created_at": "2026-11-24T17:20:31.738490+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 123,
+          "created_at": "2026-11-24T17:20:31.868688+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 110,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "latency_ms": 94.00079998886213
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.165783+00:00",
+    "received_at": "2026-11-24T17:20:33.169860+00:00",
+    "method": "GET",
+    "path": "/api/tasks/dbc7a3a63657415e92cde005e468ba39",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "dbc7a3a63657415e92cde005e468ba39",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0,
+              "speed": 5,
+              "dwell_ms": 2000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "canceled",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:20:31.729570+00:00",
+      "updated_at": "2026-11-24T17:20:32.054818+00:00",
+      "progress": {
+        "state": "canceled",
+        "message": "任务已取消",
+        "completed_points": 0
+      },
+      "events": [
+        {
+          "id": 121,
+          "created_at": "2026-11-24T17:20:31.729827+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 122,
+          "created_at": "2026-11-24T17:20:31.738490+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 123,
+          "created_at": "2026-11-24T17:20:31.868688+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 110,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 124,
+          "created_at": "2026-11-24T17:20:32.055044+00:00",
+          "state": "canceled",
+          "message": "任务已取消",
+          "completed_points": 0
+        }
+      ]
+    },
+    "latency_ms": 4.097200057003647
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.169994+00:00",
+    "received_at": "2026-11-24T17:20:33.186086+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 30,
+      "requires_review": false
+    },
+    "latency_ms": 16.10499998787418
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.186171+00:00",
+    "received_at": "2026-11-24T17:20:33.219880+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      "hand_action": "percent",
+      "hand_percent": 37
+    },
+    "status": 202,
+    "response": {
+      "task_id": "d32a4c6d1eba451a8ce45483a5ff7bbd",
+      "message": "单点运动已提交"
+    },
+    "latency_ms": 33.725899993442
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.220002+00:00",
+    "received_at": "2026-11-24T17:20:33.249573+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.0,
+      "runtime": "ros2",
+      "active_task_id": "d32a4c6d1eba451a8ce45483a5ff7bbd",
+      "status_age_ms": 35,
+      "requires_review": false
+    },
+    "latency_ms": 29.590099991764873
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.300107+00:00",
+    "received_at": "2026-11-24T17:20:33.327759+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 0.0,
+      "runtime": "ros2",
+      "active_task_id": "d32a4c6d1eba451a8ce45483a5ff7bbd",
+      "status_age_ms": 22,
+      "requires_review": false
+    },
+    "latency_ms": 27.669999981299043
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.378147+00:00",
+    "received_at": "2026-11-24T17:20:33.416529+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 3,
+      "requires_review": false
+    },
+    "latency_ms": 38.40419999323785
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.616867+00:00",
+    "received_at": "2026-11-24T17:20:33.637701+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 32,
+      "requires_review": false
+    },
+    "latency_ms": 20.8509000367485
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.637944+00:00",
+    "received_at": "2026-11-24T17:20:33.718816+00:00",
+    "method": "POST",
+    "path": "/api/teach/mode",
+    "request": {
+      "enabled": true
+    },
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": false,
+      "homed": true,
+      "teaching": true,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 16,
+      "requires_review": false
+    },
+    "latency_ms": 80.88429999770597
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.718893+00:00",
+    "received_at": "2026-11-24T17:20:33.761900+00:00",
+    "method": "POST",
+    "path": "/api/programs/28/record",
+    "request": {},
+    "status": 200,
+    "response": {
+      "id": 28,
+      "name": "E-record",
+      "note": "论文补测隔离数据",
+      "revision": 5,
+      "created_at": "2026-11-24T17:20:31.343099+00:00",
+      "updated_at": "2026-11-24T17:20:32.692259+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 43.02540002390742
+  },
+  {
+    "sent_at": "2026-11-24T17:20:33.763720+00:00",
+    "received_at": "2026-11-24T17:20:33.816298+00:00",
+    "method": "POST",
+    "path": "/api/teach/mode",
+    "request": {
+      "enabled": false
+    },
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 16,
+      "requires_review": false
+    },
+    "latency_ms": 52.596299967262894
+  }
+]

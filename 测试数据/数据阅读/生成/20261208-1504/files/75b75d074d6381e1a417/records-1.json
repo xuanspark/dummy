@@ -1,0 +1,1171 @@
+[
+  {
+    "request": 95436267,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:2179474 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:2244551 SENT:2244551 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:2244551 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=6ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=1ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=1 stalled=0",
+      "HD[7] OL age=5ms angle=-2.80 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95436268,
+    "command": "#GETLIMIT all",
+    "elapsed": 0.013,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:0.999961",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:0.999961",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:1.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:0.999980",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:0.999980",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:9.999981",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:0.599980",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:1.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436269,
+    "command": "#GETPID all",
+    "elapsed": 0.087,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "J3  OL:",
+      "KP:2000",
+      "KI:200",
+      "KD:300",
+      "KV:120",
+      "J4  OL:",
+      "KP:2000",
+      "KI:200",
+      "KD:300",
+      "KV:120",
+      "J5  OL:",
+      "KP:1000",
+      "KI:300",
+      "KD:250",
+      "KV:80",
+      "J6  OL:",
+      "KP:200",
+      "KI:300",
+      "KD:250",
+      "KV:80",
+      "J7  OL:",
+      "KP:200",
+      "KI:3",
+      "KD:2",
+      "KV:80",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436270,
+    "command": "#SETLIMIT 1 10 30 2",
+    "elapsed": 0.363,
+    "terminal": "SetLimit OK node=1 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=1 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436271,
+    "command": "#SETLIMIT 1 10 30 2",
+    "elapsed": 0.367,
+    "terminal": "SetLimit OK node=1 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=1 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436272,
+    "command": "#GETLIMIT 1",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436273,
+    "command": "#SETLIMIT 1 SPEED 30",
+    "elapsed": 0.124,
+    "terminal": "SetLimit OK node=1 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=1 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436274,
+    "command": "#GETLIMIT 1",
+    "elapsed": 0.006,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436275,
+    "command": "#ACC_J 1 10",
+    "elapsed": 0.129,
+    "terminal": "AccJ OK node=1 saved=1 verified=1",
+    "lines": [
+      "AccJ OK node=1 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436276,
+    "command": "#GETLIMIT 1",
+    "elapsed": 0.009,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436277,
+    "command": "#SPEED_J 1 30",
+    "elapsed": 0.126,
+    "terminal": "SpeedJ OK node=1 saved=1 verified=1",
+    "lines": [
+      "SpeedJ OK node=1 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436278,
+    "command": "#GETLIMIT 1",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436279,
+    "command": "#I_LIMIT_J 1 2",
+    "elapsed": 0.128,
+    "terminal": "ILimitJ OK node=1 saved=1 verified=1",
+    "lines": [
+      "ILimitJ OK node=1 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436280,
+    "command": "#GETLIMIT 1",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436281,
+    "command": "#SETLIMIT 2 9.999981 30 1",
+    "elapsed": 0.334,
+    "terminal": "SetLimit OK node=2 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=2 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436282,
+    "command": "#GETLIMIT 2",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436283,
+    "command": "#SETLIMIT 2 SPEED 30",
+    "elapsed": 0.128,
+    "terminal": "SetLimit OK node=2 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=2 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436284,
+    "command": "#GETLIMIT 2",
+    "elapsed": 0.007,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436285,
+    "command": "#ACC_J 2 9.999981",
+    "elapsed": 0.121,
+    "terminal": "AccJ OK node=2 saved=1 verified=1",
+    "lines": [
+      "AccJ OK node=2 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436286,
+    "command": "#GETLIMIT 2",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436287,
+    "command": "#SPEED_J 2 30",
+    "elapsed": 0.114,
+    "terminal": "SpeedJ OK node=2 saved=1 verified=1",
+    "lines": [
+      "SpeedJ OK node=2 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436288,
+    "command": "#GETLIMIT 2",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436289,
+    "command": "#I_LIMIT_J 2 1",
+    "elapsed": 0.124,
+    "terminal": "ILimitJ OK node=2 saved=1 verified=1",
+    "lines": [
+      "ILimitJ OK node=2 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436290,
+    "command": "#GETLIMIT 2",
+    "elapsed": 0.006,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436291,
+    "command": "#SETLIMIT 3 9.999981 30 1",
+    "elapsed": 0.366,
+    "terminal": "SetLimit OK node=3 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=3 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436292,
+    "command": "#GETLIMIT 3",
+    "elapsed": 0.007,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436293,
+    "command": "#SETLIMIT 3 SPEED 30",
+    "elapsed": 0.126,
+    "terminal": "SetLimit OK node=3 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=3 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436294,
+    "command": "#GETLIMIT 3",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436295,
+    "command": "#ACC_J 3 9.999981",
+    "elapsed": 0.128,
+    "terminal": "AccJ OK node=3 saved=1 verified=1",
+    "lines": [
+      "AccJ OK node=3 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436296,
+    "command": "#GETLIMIT 3",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436297,
+    "command": "#SPEED_J 3 30",
+    "elapsed": 0.128,
+    "terminal": "SpeedJ OK node=3 saved=1 verified=1",
+    "lines": [
+      "SpeedJ OK node=3 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436298,
+    "command": "#GETLIMIT 3",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436299,
+    "command": "#I_LIMIT_J 3 1",
+    "elapsed": 0.124,
+    "terminal": "ILimitJ OK node=3 saved=1 verified=1",
+    "lines": [
+      "ILimitJ OK node=3 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436300,
+    "command": "#GETLIMIT 3",
+    "elapsed": 0.006,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436301,
+    "command": "#SETLIMIT 4 19.999981 30 1",
+    "elapsed": 0.358,
+    "terminal": "SetLimit OK node=4 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=4 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436302,
+    "command": "#GETLIMIT 4",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436303,
+    "command": "#SETLIMIT 4 SPEED 30",
+    "elapsed": 0.12,
+    "terminal": "SetLimit OK node=4 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=4 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436304,
+    "command": "#GETLIMIT 4",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436305,
+    "command": "#ACC_J 4 19.999981",
+    "elapsed": 0.129,
+    "terminal": "AccJ OK node=4 saved=1 verified=1",
+    "lines": [
+      "AccJ OK node=4 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436306,
+    "command": "#GETLIMIT 4",
+    "elapsed": 0.009,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436307,
+    "command": "#SPEED_J 4 30",
+    "elapsed": 0.125,
+    "terminal": "SpeedJ OK node=4 saved=1 verified=1",
+    "lines": [
+      "SpeedJ OK node=4 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436308,
+    "command": "#GETLIMIT 4",
+    "elapsed": 0.006,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436309,
+    "command": "#I_LIMIT_J 4 1",
+    "elapsed": 0.113,
+    "terminal": "ILimitJ OK node=4 saved=1 verified=1",
+    "lines": [
+      "ILimitJ OK node=4 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436310,
+    "command": "#GETLIMIT 4",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436311,
+    "command": "#SETLIMIT 5 19.999981 30 1",
+    "elapsed": 0.341,
+    "terminal": "SetLimit OK node=5 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=5 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436312,
+    "command": "#GETLIMIT 5",
+    "elapsed": 0.009,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436313,
+    "command": "#SETLIMIT 5 SPEED 30",
+    "elapsed": 0.124,
+    "terminal": "SetLimit OK node=5 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=5 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436314,
+    "command": "#GETLIMIT 5",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436315,
+    "command": "#ACC_J 5 19.999981",
+    "elapsed": 0.127,
+    "terminal": "AccJ OK node=5 saved=1 verified=1",
+    "lines": [
+      "AccJ OK node=5 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436316,
+    "command": "#GETLIMIT 5",
+    "elapsed": 0.006,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436317,
+    "command": "#SPEED_J 5 30",
+    "elapsed": 0.12,
+    "terminal": "SpeedJ OK node=5 saved=1 verified=1",
+    "lines": [
+      "SpeedJ OK node=5 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436318,
+    "command": "#GETLIMIT 5",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436319,
+    "command": "#I_LIMIT_J 5 1",
+    "elapsed": 0.128,
+    "terminal": "ILimitJ OK node=5 saved=1 verified=1",
+    "lines": [
+      "ILimitJ OK node=5 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436320,
+    "command": "#GETLIMIT 5",
+    "elapsed": 0.009,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436321,
+    "command": "#SETLIMIT 6 10 30 1",
+    "elapsed": 0.365,
+    "terminal": "SetLimit OK node=6 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=6 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436322,
+    "command": "#GETLIMIT 6",
+    "elapsed": 0.011,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:9.999981",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436323,
+    "command": "#SETLIMIT 6 SPEED 30",
+    "elapsed": 0.113,
+    "terminal": "SetLimit OK node=6 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=6 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436324,
+    "command": "#GETLIMIT 6",
+    "elapsed": 0.006,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:9.999981",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436325,
+    "command": "#ACC_J 6 10",
+    "elapsed": 0.12,
+    "terminal": "AccJ OK node=6 saved=1 verified=1",
+    "lines": [
+      "AccJ OK node=6 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436326,
+    "command": "#GETLIMIT 6",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:9.999981",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436327,
+    "command": "#SPEED_J 6 30",
+    "elapsed": 0.128,
+    "terminal": "SpeedJ OK node=6 saved=1 verified=1",
+    "lines": [
+      "SpeedJ OK node=6 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436328,
+    "command": "#GETLIMIT 6",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:9.999981",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436329,
+    "command": "#I_LIMIT_J 6 1",
+    "elapsed": 0.124,
+    "terminal": "ILimitJ OK node=6 saved=1 verified=1",
+    "lines": [
+      "ILimitJ OK node=6 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436330,
+    "command": "#GETLIMIT 6",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:9.999981",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436331,
+    "command": "#SETLIMIT 7 100 30 1",
+    "elapsed": 0.366,
+    "terminal": "SetLimit OK node=7 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=7 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436332,
+    "command": "#GETLIMIT 7",
+    "elapsed": 0.006,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436333,
+    "command": "#SETLIMIT 7 SPEED 30",
+    "elapsed": 0.12,
+    "terminal": "SetLimit OK node=7 saved=1 verified=1",
+    "lines": [
+      "SetLimit OK node=7 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436334,
+    "command": "#GETLIMIT 7",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436335,
+    "command": "#ACC_J 7 100",
+    "elapsed": 0.128,
+    "terminal": "AccJ OK node=7 saved=1 verified=1",
+    "lines": [
+      "AccJ OK node=7 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436336,
+    "command": "#GETLIMIT 7",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436337,
+    "command": "#SPEED_J 7 30",
+    "elapsed": 0.124,
+    "terminal": "SpeedJ OK node=7 saved=1 verified=1",
+    "lines": [
+      "SpeedJ OK node=7 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436338,
+    "command": "#GETLIMIT 7",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436339,
+    "command": "#I_LIMIT_J 7 1",
+    "elapsed": 0.125,
+    "terminal": "ILimitJ OK node=7 saved=1 verified=1",
+    "lines": [
+      "ILimitJ OK node=7 saved=1 verified=1"
+    ]
+  },
+  {
+    "request": 95436340,
+    "command": "#GETLIMIT 7",
+    "elapsed": 0.006,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95436341,
+    "command": "#SETLIMIT 2 SPEED 31",
+    "elapsed": 0.003,
+    "terminal": "SetLimit Error: bad_args",
+    "lines": [
+      "SetLimit Error: bad_args"
+    ]
+  },
+  {
+    "request": 95436342,
+    "command": "#SETPID 1 1200 250 300 105",
+    "elapsed": 0.465,
+    "terminal": "SetPid OK node=1",
+    "lines": [
+      "SetPid OK node=1"
+    ]
+  },
+  {
+    "request": 95436343,
+    "command": "#GETPID 1",
+    "elapsed": 0.018,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436344,
+    "command": "#SETPID 1 KP 1200",
+    "elapsed": 0.134,
+    "terminal": "SetPid OK node=1",
+    "lines": [
+      "SetPid OK node=1"
+    ]
+  },
+  {
+    "request": 95436345,
+    "command": "#GETPID 1",
+    "elapsed": 0.012,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436346,
+    "command": "#SET_DCE_KP 1 1200",
+    "elapsed": 0.131,
+    "terminal": "SetDceKp OK node=1",
+    "lines": [
+      "SetDceKp OK node=1"
+    ]
+  },
+  {
+    "request": 95436347,
+    "command": "#GETPID 1",
+    "elapsed": 0.016,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436348,
+    "command": "#SET_DCE_KI 1 250",
+    "elapsed": 0.134,
+    "terminal": "SetDceKi OK node=1",
+    "lines": [
+      "SetDceKi OK node=1"
+    ]
+  },
+  {
+    "request": 95436349,
+    "command": "#GETPID 1",
+    "elapsed": 0.017,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436350,
+    "command": "#SET_DCE_KD 1 300",
+    "elapsed": 0.133,
+    "terminal": "SetDceKd OK node=1",
+    "lines": [
+      "SetDceKd OK node=1"
+    ]
+  },
+  {
+    "request": 95436351,
+    "command": "#GETPID 1",
+    "elapsed": 0.018,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436352,
+    "command": "#SET_DCE_KV 1 105",
+    "elapsed": 0.128,
+    "terminal": "SetDceKv OK node=1",
+    "lines": [
+      "SetDceKv OK node=1"
+    ]
+  },
+  {
+    "request": 95436353,
+    "command": "#GETPID 1",
+    "elapsed": 0.012,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436354,
+    "command": "#SETPID 2 2000 50 300 120",
+    "elapsed": 0.485,
+    "terminal": "SetPid OK node=2",
+    "lines": [
+      "SetPid OK node=2"
+    ]
+  },
+  {
+    "request": 95436355,
+    "command": "#GETPID 2",
+    "elapsed": 0.017,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436356,
+    "command": "#SETPID 2 KP 2000",
+    "elapsed": 0.132,
+    "terminal": "SetPid OK node=2",
+    "lines": [
+      "SetPid OK node=2"
+    ]
+  },
+  {
+    "request": 95436357,
+    "command": "#GETPID 2",
+    "elapsed": 0.018,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436358,
+    "command": "#SET_DCE_KP 2 2000",
+    "elapsed": 0.128,
+    "terminal": "SetDceKp OK node=2",
+    "lines": [
+      "SetDceKp OK node=2"
+    ]
+  },
+  {
+    "request": 95436359,
+    "command": "#GETPID 2",
+    "elapsed": 0.012,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436360,
+    "command": "#SET_DCE_KI 2 50",
+    "elapsed": 0.13,
+    "terminal": "SetDceKi OK node=2",
+    "lines": [
+      "SetDceKi OK node=2"
+    ]
+  },
+  {
+    "request": 95436361,
+    "command": "#GETPID 2",
+    "elapsed": 0.016,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436362,
+    "command": "#SET_DCE_KD 2 300",
+    "elapsed": 0.118,
+    "terminal": "SetDceKd OK node=2",
+    "lines": [
+      "SetDceKd OK node=2"
+    ]
+  },
+  {
+    "request": 95436363,
+    "command": "#GETPID 2",
+    "elapsed": 0.017,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436364,
+    "command": "#SET_DCE_KV 2 120",
+    "elapsed": 0.133,
+    "terminal": "SetDceKv OK node=2",
+    "lines": [
+      "SetDceKv OK node=2"
+    ]
+  },
+  {
+    "request": 95436365,
+    "command": "#GETPID 2",
+    "elapsed": 0.018,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95436366,
+    "command": "#SETPID 3 2000 200 300 120",
+    "elapsed": 0.478,
+    "terminal": "SetPid OK node=3",
+    "lines": [
+      "SetPid OK node=3"
+    ]
+  }
+]

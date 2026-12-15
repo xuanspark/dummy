@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="3" tests="44" time="5.249" timestamp="2026-12-08T12:46:20.942194+08:00" hostname="ikun">
+    <testcase classname="" name="tests.test_ros_bridge" time="0.000">
+      <skipped message="collection skipped">('D:\\Desktop\\t3\\teach-studio\\backend\\tests\\test_ros_bridge.py', 10, 'Skipped: 缺少 ROS 2，不能验证实际桥接通信')</skipped>
+    </testcase>
+    <testcase classname="" name="tests.test_ros_gateway" time="0.000">
+      <skipped message="collection skipped">('D:\\Desktop\\t3\\teach-studio\\backend\\tests\\test_ros_gateway.py', 7, 'Skipped: 本机未安装 ROS 2，不能执行节点集成测试')</skipped>
+    </testcase>
+    <testcase classname="" name="tests.test_ros_status_freshness" time="0.000">
+      <skipped message="collection skipped">('D:\\Desktop\\t3\\teach-studio\\backend\\tests\\test_ros_status_freshness.py', 7, 'Skipped: 需要ROS 2运行库加载真实网关实现')</skipped>
+    </testcase>
+    <testcase classname="tests.test_api" name="test_program_run_history_and_settings" time="0.333" />
+    <testcase classname="tests.test_api" name="test_teach_record_and_motion_exclusion" time="0.062" />
+    <testcase classname="tests.test_api" name="test_limit_validation_and_missing_records" time="0.039" />
+    <testcase classname="tests.test_api" name="test_recorded_hand_position_is_restored_on_replay" time="0.486" />
+    <testcase classname="tests.test_api" name="test_concurrent_submission_and_cancel" time="0.062" />
+    <testcase classname="tests.test_api" name="test_pause_resume_and_edit_limit" time="0.536" />
+    <testcase classname="tests.test_api" name="test_websocket_status" time="0.031" />
+    <testcase classname="tests.test_api" name="test_production_entry_rejects_non_ros_runtime" time="0.019" />
+    <testcase classname="tests.test_api" name="test_missing_ros_does_not_silently_fallback" time="0.027" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_joints[joints0]" time="0.001" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_joints[joints1]" time="0.001" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_joints[joints2]" time="0.001" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_joints[joints3]" time="0.000" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_joints[joints4]" time="0.001" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_joints[joints5]" time="0.001" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_joints[joints6]" time="0.000" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_joints[joints7]" time="0.000" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_point_fields[fields0]" time="0.001" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_point_fields[fields1]" time="0.000" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_point_fields[fields2]" time="0.001" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_point_fields[fields3]" time="0.000" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_point_fields[fields4]" time="0.000" />
+    <testcase classname="tests.test_core" name="test_reject_invalid_point_fields[fields5]" time="0.000" />
+    <testcase classname="tests.test_core" name="test_program_validation_and_speed_clamp" time="0.000" />
+    <testcase classname="tests.test_core" name="test_sequence_hand_actions_and_loops" time="0.027" />
+    <testcase classname="tests.test_core" name="test_teach_uses_required_commands_and_blocks_motion" time="0.000" />
+    <testcase classname="tests.test_core" name="test_failure_does_not_execute_next_point" time="0.001" />
+    <testcase classname="tests.test_core" name="test_interrupt_active_motion[stop-stopped]" time="0.007" />
+    <testcase classname="tests.test_core" name="test_interrupt_active_motion[cancel-canceled]" time="0.007" />
+    <testcase classname="tests.test_core" name="test_pause_waits_at_boundary_and_resume_completes" time="0.018" />
+    <testcase classname="tests.test_core" name="test_pause_during_dwell_does_not_finish_early" time="0.267" />
+    <testcase classname="tests.test_optional_hand" name="test_arm_only_capture_does_not_require_hand_calibration" time="0.084" />
+    <testcase classname="tests.test_optional_hand" name="test_arm_only_replay_preserves_current_hand_without_sending_hand_command" time="0.345" />
+    <testcase classname="tests.test_optional_hand" name="test_mixed_capture_keeps_zero_as_valid_target_and_skips_other_hand_actions" time="0.850" />
+    <testcase classname="tests.test_optional_hand" name="test_default_capture_keeps_repeated_targets_and_replay_skips_unchanged_hand" time="1.606" />
+    <testcase classname="tests.test_store" name="test_program_persistence_and_order" time="0.042" />
+    <testcase classname="tests.test_store" name="test_invalid_update_and_name_conflict_keep_old_data" time="0.047" />
+    <testcase classname="tests.test_store" name="test_revision_conflict" time="0.052" />
+    <testcase classname="tests.test_store" name="test_task_snapshot_does_not_follow_program_edits" time="0.063" />
+    <testcase classname="tests.test_store" name="test_recovery_marks_only_incomplete_tasks" time="0.069" />
+    <testcase classname="tests.test_store" name="test_settings_are_validated_and_persisted" time="0.040" />
+  </testsuite>
+</testsuites>

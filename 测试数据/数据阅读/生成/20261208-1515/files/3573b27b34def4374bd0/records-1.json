@@ -1,0 +1,929 @@
+[
+  {
+    "request": 95423417,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:273284 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.05",
+      "CAN_TX TRY:273290 SENT:273290 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:273290 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-0.00 finished=0 stalled=0",
+      "J[4] OL age=6ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=1ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=-0.03 finished=0 stalled=0",
+      "HD[7] OL age=5ms angle=-0.99 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95423418,
+    "command": "#ONLINE",
+    "elapsed": 0.016,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95423419,
+    "command": "#ONLINE 2",
+    "elapsed": 0.003,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK node=2 OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95423420,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0"
+    ]
+  },
+  {
+    "request": 95423421,
+    "command": "#GETLPOS",
+    "elapsed": 0.02,
+    "terminal": "GetLPos OK 80.82 0.00 175.56 -179.89 75.00 -179.88 H:0",
+    "lines": [
+      "GetLPos OK 80.82 0.00 175.56 -179.89 75.00 -179.88 H:0"
+    ]
+  },
+  {
+    "request": 95423422,
+    "command": "#GETSPEED",
+    "elapsed": 0.001,
+    "terminal": "GetSpeed OK SPEED:45.00",
+    "lines": [
+      "GetSpeed OK SPEED:45.00"
+    ]
+  },
+  {
+    "request": 95423423,
+    "command": "#GETCMDMODE",
+    "elapsed": 0.004,
+    "terminal": "GetCmdMode OK MODE:2 NAME:可中断点位 RATIO:1.00 STATE:NORMAL",
+    "lines": [
+      "GetCmdMode OK MODE:2 NAME:可中断点位 RATIO:1.00 STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423424,
+    "command": "#GETLIMIT all",
+    "elapsed": 0.031,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:9.999981",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95423425,
+    "command": "#GETLIMIT 2 SPEED",
+    "elapsed": 0.008,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95423426,
+    "command": "#GETPID all",
+    "elapsed": 0.083,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "J3  OL:",
+      "KP:2000",
+      "KI:200",
+      "KD:300",
+      "KV:120",
+      "J4  OL:",
+      "KP:2000",
+      "KI:200",
+      "KD:300",
+      "KV:120",
+      "J5  OL:",
+      "KP:1000",
+      "KI:300",
+      "KD:250",
+      "KV:80",
+      "J6  OL:",
+      "KP:200",
+      "KI:300",
+      "KD:250",
+      "KV:80",
+      "J7  OL:",
+      "KP:200",
+      "KI:3",
+      "KD:2",
+      "KV:80",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423427,
+    "command": "#GETPID 2 KP",
+    "elapsed": 0.013,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423428,
+    "command": "#GET_DCE 2",
+    "elapsed": 0.016,
+    "terminal": "GetDce OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "GetDce OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423429,
+    "command": "#CMDMODE 1",
+    "elapsed": 0.007,
+    "terminal": "CmdMode OK mode=1",
+    "lines": [
+      "CmdMode OK mode=1"
+    ]
+  },
+  {
+    "request": 95423430,
+    "command": "#GETCMDMODE",
+    "elapsed": 0.002,
+    "terminal": "GetCmdMode OK MODE:1 NAME:顺序点位 RATIO:1.00 STATE:NORMAL",
+    "lines": [
+      "GetCmdMode OK MODE:1 NAME:顺序点位 RATIO:1.00 STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423431,
+    "command": "!HOME",
+    "elapsed": 0.001,
+    "terminal": "Home Error: not_enabled",
+    "lines": [
+      "Home Error: not_enabled"
+    ]
+  },
+  {
+    "request": 95423432,
+    "command": "!DISABLE",
+    "elapsed": 0.002,
+    "terminal": "Command Error: bad_args",
+    "lines": [
+      "Command Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423433,
+    "command": "&0,0,200,0,0,0,20",
+    "elapsed": 0.001,
+    "terminal": "Move Error: bad_args",
+    "lines": [
+      "Move Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423434,
+    "command": "#GETLIMIT 9",
+    "elapsed": 0.002,
+    "terminal": "GetLimit Error: bad_args",
+    "lines": [
+      "GetLimit Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423435,
+    "command": "!RGB_MODE 1",
+    "elapsed": 0.979,
+    "terminal": "RGB_MODE OK mode=1",
+    "lines": [
+      "RGB_MODE OK mode=1"
+    ]
+  },
+  {
+    "request": 95423436,
+    "command": "!RGB_ON",
+    "elapsed": 0.001,
+    "terminal": "RGB_ON OK",
+    "lines": [
+      "RGB_ON OK"
+    ]
+  },
+  {
+    "request": 95423437,
+    "command": "!RGB_OFF",
+    "elapsed": 0.002,
+    "terminal": "RGB_OFF OK",
+    "lines": [
+      "RGB_OFF OK"
+    ]
+  },
+  {
+    "request": 95423438,
+    "command": "!RGB_ON",
+    "elapsed": 0.001,
+    "terminal": "RGB_ON OK",
+    "lines": [
+      "RGB_ON OK"
+    ]
+  },
+  {
+    "request": 95423439,
+    "command": "!RGB_MODE 0",
+    "elapsed": 0.978,
+    "terminal": "RGB_MODE OK mode=0",
+    "lines": [
+      "RGB_MODE OK mode=0"
+    ]
+  },
+  {
+    "request": 95423440,
+    "command": "!RGB_MODE 1",
+    "elapsed": 0.979,
+    "terminal": "RGB_MODE OK mode=1",
+    "lines": [
+      "RGB_MODE OK mode=1"
+    ]
+  },
+  {
+    "request": 95423441,
+    "command": "!RGB_MODE 2",
+    "elapsed": 0.976,
+    "terminal": "RGB_MODE OK mode=2",
+    "lines": [
+      "RGB_MODE OK mode=2"
+    ]
+  },
+  {
+    "request": 95423442,
+    "command": "!RGB_MODE 3",
+    "elapsed": 0.978,
+    "terminal": "RGB_MODE OK mode=3",
+    "lines": [
+      "RGB_MODE OK mode=3"
+    ]
+  },
+  {
+    "request": 95423443,
+    "command": "!RGB_MODE 4",
+    "elapsed": 0.972,
+    "terminal": "RGB_MODE OK mode=4",
+    "lines": [
+      "RGB_MODE OK mode=4"
+    ]
+  },
+  {
+    "request": 95423444,
+    "command": "!RGB_MODE 5",
+    "elapsed": 0.978,
+    "terminal": "RGB_MODE OK mode=5",
+    "lines": [
+      "RGB_MODE OK mode=5"
+    ]
+  },
+  {
+    "request": 95423445,
+    "command": "!RGB_MODE 6",
+    "elapsed": 0.977,
+    "terminal": "RGB_MODE OK mode=6",
+    "lines": [
+      "RGB_MODE OK mode=6"
+    ]
+  },
+  {
+    "request": 95423446,
+    "command": "!RGB_MODE 7",
+    "elapsed": 0.979,
+    "terminal": "RGB_MODE OK mode=7",
+    "lines": [
+      "RGB_MODE OK mode=7"
+    ]
+  },
+  {
+    "request": 95423447,
+    "command": "!RGB_CUSTOM 30 80 120",
+    "elapsed": 0.973,
+    "terminal": "RGB_CUSTOM OK",
+    "lines": [
+      "RGB_CUSTOM OK"
+    ]
+  },
+  {
+    "request": 95423448,
+    "command": "!RGB_MODE 8",
+    "elapsed": 0.001,
+    "terminal": "RGB_MODE OK mode=8",
+    "lines": [
+      "RGB_MODE OK mode=8"
+    ]
+  },
+  {
+    "request": 95423449,
+    "command": "!RGB_MODE 9",
+    "elapsed": 0.981,
+    "terminal": "RGB_MODE OK mode=9",
+    "lines": [
+      "RGB_MODE OK mode=9"
+    ]
+  },
+  {
+    "request": 95423450,
+    "command": "!RGB_MODE 10",
+    "elapsed": 0.977,
+    "terminal": "RGB_MODE OK mode=10",
+    "lines": [
+      "RGB_MODE OK mode=10"
+    ]
+  },
+  {
+    "request": 95423451,
+    "command": "!RGB_MODE 11",
+    "elapsed": 0.977,
+    "terminal": "RGB_MODE OK mode=11",
+    "lines": [
+      "RGB_MODE OK mode=11"
+    ]
+  },
+  {
+    "request": 95423452,
+    "command": "!RGB_CUSTOM 255 0 0",
+    "elapsed": 0.975,
+    "terminal": "RGB_CUSTOM OK",
+    "lines": [
+      "RGB_CUSTOM OK"
+    ]
+  },
+  {
+    "request": 95423453,
+    "command": "!RGB_CUSTOM 0 255 0",
+    "elapsed": 0.002,
+    "terminal": "RGB_CUSTOM OK",
+    "lines": [
+      "RGB_CUSTOM OK"
+    ]
+  },
+  {
+    "request": 95423454,
+    "command": "!RGB_CUSTOM 0 0 255",
+    "elapsed": 0.002,
+    "terminal": "RGB_CUSTOM OK",
+    "lines": [
+      "RGB_CUSTOM OK"
+    ]
+  },
+  {
+    "request": 95423455,
+    "command": "!RGB_CUSTOM 255 255 255",
+    "elapsed": 0.001,
+    "terminal": "RGB_CUSTOM OK",
+    "lines": [
+      "RGB_CUSTOM OK"
+    ]
+  },
+  {
+    "request": 95423456,
+    "command": "!RGB_CUSTOM 0 0 0",
+    "elapsed": 0.001,
+    "terminal": "RGB_CUSTOM OK",
+    "lines": [
+      "RGB_CUSTOM OK"
+    ]
+  },
+  {
+    "request": 95423457,
+    "command": "!RGB_CUSTOM 30 80 120",
+    "elapsed": 0.001,
+    "terminal": "RGB_CUSTOM OK",
+    "lines": [
+      "RGB_CUSTOM OK"
+    ]
+  },
+  {
+    "request": 95423458,
+    "command": "!RGB_MODE 12",
+    "elapsed": 0.002,
+    "terminal": "RGB_MODE Error: bad_args",
+    "lines": [
+      "RGB_MODE Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423459,
+    "command": "!RGB_MODE -1",
+    "elapsed": 0.002,
+    "terminal": "RGB_MODE Error: bad_args",
+    "lines": [
+      "RGB_MODE Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423460,
+    "command": "!RGB_MODE 100",
+    "elapsed": 0.001,
+    "terminal": "RGB_MODE Error: bad_args",
+    "lines": [
+      "RGB_MODE Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423461,
+    "command": "!RGB_CUSTOM 256 0 0",
+    "elapsed": 0.002,
+    "terminal": "RGB_CUSTOM Error: bad_args",
+    "lines": [
+      "RGB_CUSTOM Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423462,
+    "command": "!RGB_CUSTOM -1 0 0",
+    "elapsed": 0.002,
+    "terminal": "RGB_CUSTOM Error: bad_args",
+    "lines": [
+      "RGB_CUSTOM Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423463,
+    "command": "!RGB_CUSTOM 255 0",
+    "elapsed": 0.001,
+    "terminal": "RGB_CUSTOM Error: bad_args",
+    "lines": [
+      "RGB_CUSTOM Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423464,
+    "command": "!RGB_MODE 11",
+    "elapsed": 0.981,
+    "terminal": "RGB_MODE OK mode=11",
+    "lines": [
+      "RGB_MODE OK mode=11"
+    ]
+  },
+  {
+    "request": 95423465,
+    "command": "!RGB_ON",
+    "elapsed": 0.002,
+    "terminal": "RGB_ON OK",
+    "lines": [
+      "RGB_ON OK"
+    ]
+  },
+  {
+    "request": 95423466,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:335111 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.05",
+      "CAN_TX TRY:335123 SENT:335123 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:335123 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-0.00 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=-0.03 finished=0 stalled=0",
+      "HD[7] OL age=5ms angle=-0.99 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95423467,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0"
+    ]
+  },
+  {
+    "request": 95423468,
+    "command": "#ONLINE",
+    "elapsed": 0.015,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95423469,
+    "command": "!HD_ZERO",
+    "elapsed": 5.986,
+    "terminal": "HD_ZERO OK MIN:0.00 MAX:-195.17 STATE:NORMAL",
+    "lines": [
+      "HD_ZERO Accepted Q:1",
+      "Task Executing",
+      "HD_ZERO OK MIN:0.00 MAX:-195.17 STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423470,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:358802 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:358826 SENT:358826 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:358826 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=10ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=5ms angle=-0.00 finished=0 stalled=0",
+      "J[4] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=9ms angle=-0.03 finished=0 stalled=0",
+      "HD[7] OL age=7ms angle=-1.08 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95423471,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0"
+    ]
+  },
+  {
+    "request": 95423472,
+    "command": "#ONLINE",
+    "elapsed": 0.015,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95423473,
+    "command": "!START",
+    "elapsed": 0.154,
+    "terminal": "Started OK STATE:NORMAL",
+    "lines": [
+      "Started Accepted Q:1",
+      "Task Executing",
+      "Started OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423474,
+    "command": "#STATUS",
+    "elapsed": 0.018,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:511389 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:511415 SENT:511415 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:511415 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=12ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=7ms angle=0.00 finished=1 stalled=0",
+      "J[3] OL age=2ms angle=-0.00 finished=1 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=8ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=6ms angle=-0.00 finished=1 stalled=0",
+      "HD[7] OL age=4ms angle=-1.08 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95423475,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:513400 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:513427 SENT:513427 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:513426 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=16ms angle=0.00 finished=1 stalled=0",
+      "J[3] OL age=14ms angle=-0.00 finished=1 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=8ms angle=-0.00 finished=1 stalled=0",
+      "J[6] OL age=4ms angle=-0.00 finished=1 stalled=0",
+      "HD[7] OL age=7ms angle=-1.08 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95423476,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -75.00 180.00 0.00 -0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -75.00 180.00 0.00 -0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95423477,
+    "command": "#ONLINE",
+    "elapsed": 0.017,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95423478,
+    "command": "!HOME",
+    "elapsed": 12.676,
+    "terminal": "Home OK STATE:NORMAL",
+    "lines": [
+      "Home Accepted Q:1",
+      "Task Executing",
+      "Home OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423479,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:535834 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:535860 SENT:535860 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:535860 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=16ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=11ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=6ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=1ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=9ms angle=-0.00 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=-0.00 finished=1 stalled=0",
+      "HD[7] OL age=7ms angle=-1.08 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95423480,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 -0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95423481,
+    "command": "&30,30,120,30,30,30,20",
+    "elapsed": 2.343,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423483,
+    "command": ">0,0,90,0,0,0,20",
+    "elapsed": 2.332,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423484,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 -0.00 90.00 -0.00 -0.00 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 -0.00 90.00 -0.00 -0.00 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95423485,
+    "command": "#GETLPOS",
+    "elapsed": 0.019,
+    "terminal": "GetLPos OK 214.50 -0.00 332.00 0.00 90.00 0.00 H:0",
+    "lines": [
+      "GetLPos OK 214.50 -0.00 332.00 0.00 90.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95423486,
+    "command": "@214.50,0,312.00,0,90,0,10",
+    "elapsed": 1.852,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423487,
+    "command": "#GETLPOS",
+    "elapsed": 0.018,
+    "terminal": "GetLPos OK 214.49 0.00 312.00 0.00 90.00 0.00 H:0",
+    "lines": [
+      "GetLPos OK 214.49 0.00 312.00 0.00 90.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95423488,
+    "command": "@214.50,0,332.00,0,90,0,10",
+    "elapsed": 1.853,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95423489,
+    "command": "#GETLPOS",
+    "elapsed": 0.014,
+    "terminal": "GetLPos OK 214.49 0.00 332.01 0.00 90.00 0.00 H:0",
+    "lines": [
+      "GetLPos OK 214.49 0.00 332.01 0.00 90.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95423490,
+    "command": "&0,0,90,0,0,0,0",
+    "elapsed": 0.001,
+    "terminal": "Move Error: bad_args",
+    "lines": [
+      "Move Error: bad_args"
+    ]
+  },
+  {
+    "request": 95423491,
+    "command": "#STATUS",
+    "elapsed": 0.104,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:569426 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:572195 SENT:572195 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:572195 ABORT:0 ERROR:0 LAST_ERR:80 LAST_NODE:5 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=24ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=20ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=15ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=6ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=1ms angle=-0.00 finished=1 stalled=0",
+      "HD[7] NL age=4294967295ms angle=-1.08 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95423492,
+    "command": "#ONLINE",
+    "elapsed": 0.099,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK has_offline",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] NL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95423493,
+    "command": "!STOP",
+    "elapsed": 0.002,
+    "terminal": "Stop OK STATE:EMERGENCY_STOP",
+    "lines": [
+      "Stop OK STATE:EMERGENCY_STOP"
+    ]
+  },
+  {
+    "request": 95423494,
+    "command": "#STATUS",
+    "elapsed": 0.103,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:EMERGENCY_STOP CAN_RX:589602 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.17",
+      "CAN_TX TRY:598454 SENT:598454 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:598454 ABORT:0 ERROR:0 LAST_ERR:336 LAST_NODE:5 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:node_safety_latched NODE:7 AGE_MS:4 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=24ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=20ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=15ms angle=-89.99 finished=1 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=6ms angle=-0.00 finished=1 stalled=0",
+      "J[6] OL age=1ms angle=0.00 finished=1 stalled=0",
+      "HD[7] NL age=4294967295ms angle=-1.08 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95423495,
+    "command": "#ONLINE",
+    "elapsed": 0.1,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK has_offline",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] NL",
+      "Online End"
+    ]
+  }
+]

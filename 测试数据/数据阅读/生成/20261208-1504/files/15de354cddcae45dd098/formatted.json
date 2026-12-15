@@ -1,0 +1,786 @@
+{
+  "scope": "参考设计核对；原件保留本地并排除Git；未连接设备或修改固件",
+  "source_priority": "2026年12月5日用户要求以参考资料为准；此前实物口述降为历史说明",
+  "bom": {
+    "path": "1.Dummy V2任同学整理/5.Bom/dummy V2版本_bom.xlsx",
+    "sheet": "其它",
+    "rows": [
+      {
+        "row": 2,
+        "item": "42 电机",
+        "model": "l=40 ",
+        "quantity": 3
+      },
+      {
+        "row": 3,
+        "item": "35 电机",
+        "model": "l=28",
+        "quantity": 2
+      },
+      {
+        "row": 4,
+        "item": "J6 35电机",
+        "model": "l=20",
+        "quantity": 1
+      },
+      {
+        "row": 5,
+        "item": "减速器",
+        "model": "mini11",
+        "quantity": 4
+      },
+      {
+        "row": 6,
+        "item": "减速器",
+        "model": "mini8",
+        "quantity": 1
+      },
+      {
+        "row": 7,
+        "item": "同步轮",
+        "model": "20齿内孔5mm外径18",
+        "quantity": 6
+      },
+      {
+        "row": 8,
+        "item": "同步皮带",
+        "model": "已经实测130X2 150X1",
+        "quantity": 1
+      },
+      {
+        "row": 9,
+        "item": "电源开关",
+        "model": "开孔直径：16mm，12-24v",
+        "quantity": 1
+      },
+      {
+        "row": 10,
+        "item": "DC电源插座",
+        "model": "DC5.5*2.5mm，10cm，插座带线",
+        "quantity": 1
+      },
+      {
+        "row": 11,
+        "item": "电源",
+        "model": "24v 6a ",
+        "quantity": 1
+      },
+      {
+        "row": 12,
+        "item": "6pin排线",
+        "model": "zh1.5mm 50CM(定做) 6P-22AWG",
+        "quantity": 1
+      },
+      {
+        "row": 13,
+        "item": "6pin排线",
+        "model": "zh1.5mm 30CM(定做) 6P-22AWG",
+        "quantity": 6
+      },
+      {
+        "row": 14,
+        "item": "圆柱销",
+        "model": "5X35",
+        "quantity": 4
+      },
+      {
+        "row": 15,
+        "item": "轴承",
+        "model": "5X13X4",
+        "quantity": 4
+      },
+      {
+        "row": 16,
+        "item": "轴承",
+        "model": "5X10X4",
+        "quantity": 1
+      },
+      {
+        "row": 17,
+        "item": "LED灯",
+        "model": 505,
+        "quantity": 1
+      },
+      {
+        "row": 18,
+        "item": "螺丝安装下图买即可",
+        "model": null,
+        "quantity": null
+      }
+    ]
+  },
+  "models": [
+    {
+      "path": "1.Dummy V2任同学整理/4.Model/Dummy V2 版本 视频款/Dummy-B v2装配体.step",
+      "product_count": 71,
+      "assembly_edge_count": 197,
+      "named_part_instances": {
+        "J1": 1,
+        "42-34步进电机": 2,
+        "42-40步进电机": 1,
+        "TB 同步轮 GPA20GT2060-B-H5": 3,
+        "普赢 减速机 minif-11-50": 4,
+        "TB 同步轮 GPA20GT2060-A-H5": 3,
+        "TB 同步带 GBN1302GT-60": 2,
+        "J4": 1,
+        "35-28步进电机": 1,
+        "J5": 1,
+        "普赢min8-50 谐波减速器": 1,
+        "35-20步进电机": 2,
+        "TB 同步带 GBN1502GT-60": 1,
+        "J6": 1
+      },
+      "selected_instances": [
+        {
+          "definition": "329098",
+          "name": "J1",
+          "assembly_path": [
+            "Dummy-B",
+            "J1"
+          ]
+        },
+        {
+          "definition": "329153",
+          "name": "42-34步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "42-34Motor Assembly",
+            "42-34步进电机"
+          ]
+        },
+        {
+          "definition": "329104",
+          "name": "42-40步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "42-40Motor Assembly",
+            "42-40步进电机"
+          ]
+        },
+        {
+          "definition": "329131",
+          "name": "TB 同步轮 GPA20GT2060-B-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步轮 GPA20GT2060-B-H5"
+          ]
+        },
+        {
+          "definition": "329131",
+          "name": "TB 同步轮 GPA20GT2060-B-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步轮 GPA20GT2060-B-H5"
+          ]
+        },
+        {
+          "definition": "329156",
+          "name": "普赢 减速机 minif-11-50",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "普赢 减速机 minif-11-50"
+          ]
+        },
+        {
+          "definition": "329156",
+          "name": "普赢 减速机 minif-11-50",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "普赢 减速机 minif-11-50"
+          ]
+        },
+        {
+          "definition": "329122",
+          "name": "TB 同步轮 GPA20GT2060-A-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步轮 GPA20GT2060-A-H5"
+          ]
+        },
+        {
+          "definition": "329122",
+          "name": "TB 同步轮 GPA20GT2060-A-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步轮 GPA20GT2060-A-H5"
+          ]
+        },
+        {
+          "definition": "329107",
+          "name": "TB 同步带 GBN1302GT-60",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步带 GBN1302GT-60"
+          ]
+        },
+        {
+          "definition": "329107",
+          "name": "TB 同步带 GBN1302GT-60",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步带 GBN1302GT-60"
+          ]
+        },
+        {
+          "definition": "329112",
+          "name": "J4",
+          "assembly_path": [
+            "Dummy-B",
+            "J4"
+          ]
+        },
+        {
+          "definition": "329115",
+          "name": "35-28步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J4",
+            "35-28Motor Assembly",
+            "35-28步进电机"
+          ]
+        },
+        {
+          "definition": "329156",
+          "name": "普赢 减速机 minif-11-50",
+          "assembly_path": [
+            "Dummy-B",
+            "J4",
+            "普赢 减速机 minif-11-50"
+          ]
+        },
+        {
+          "definition": "329119",
+          "name": "J5",
+          "assembly_path": [
+            "Dummy-B",
+            "J5"
+          ]
+        },
+        {
+          "definition": "329122",
+          "name": "TB 同步轮 GPA20GT2060-A-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "普赢改轴输入",
+            "TB 同步轮 GPA20GT2060-A-H5"
+          ]
+        },
+        {
+          "definition": "329124",
+          "name": "普赢min8-50 谐波减速器",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "普赢改轴输入",
+            "普赢min8-50 谐波减速器"
+          ]
+        },
+        {
+          "definition": "329144",
+          "name": "35-20步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "35-20Motor Assembly",
+            "35-20步进电机"
+          ]
+        },
+        {
+          "definition": "329131",
+          "name": "TB 同步轮 GPA20GT2060-B-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "TB 同步轮 GPA20GT2060-B-H5"
+          ]
+        },
+        {
+          "definition": "329135",
+          "name": "TB 同步带 GBN1502GT-60",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "TB 同步带 GBN1502GT-60"
+          ]
+        },
+        {
+          "definition": "329137",
+          "name": "J6",
+          "assembly_path": [
+            "Dummy-B",
+            "J6"
+          ]
+        },
+        {
+          "definition": "329144",
+          "name": "35-20步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J6",
+            "35-20Motor Assembly-1",
+            "35-20步进电机"
+          ]
+        },
+        {
+          "definition": "329153",
+          "name": "42-34步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "BASE Moudle-普赢",
+            "42-34Motor Assembly-1",
+            "42-34步进电机"
+          ]
+        },
+        {
+          "definition": "329156",
+          "name": "普赢 减速机 minif-11-50",
+          "assembly_path": [
+            "Dummy-B",
+            "BASE Moudle-普赢",
+            "普赢 减速机 minif-11-50"
+          ]
+        }
+      ],
+      "method": "STEP产品名称与装配引用解析；非几何尺寸测量或实物识别"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/4.Model/Dummy V2 版本 视频款/改版/Dummy-B.STEP",
+      "product_count": 72,
+      "assembly_edge_count": 198,
+      "named_part_instances": {
+        "J1": 1,
+        "42-34步进电机": 2,
+        "42-40步进电机": 1,
+        "TB 同步轮 GPA20GT2060-B-H5": 3,
+        "普赢 减速机 minif-11-50": 4,
+        "TB 同步轮 GPA20GT2060-A-H5": 3,
+        "TB 同步带 GBN1302GT-60": 2,
+        "J4": 1,
+        "35-28步进电机": 1,
+        "J5": 1,
+        "普赢min8-50 谐波减速器": 1,
+        "35-20步进电机": 2,
+        "TB 同步带 GBN1502GT-60": 1,
+        "J6": 1
+      },
+      "selected_instances": [
+        {
+          "definition": "309783",
+          "name": "J1",
+          "assembly_path": [
+            "Dummy-B",
+            "J1"
+          ]
+        },
+        {
+          "definition": "195255",
+          "name": "42-34步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "42-34Motor Assembly",
+            "42-34步进电机"
+          ]
+        },
+        {
+          "definition": "69108",
+          "name": "42-40步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "42-40Motor Assembly",
+            "42-40步进电机"
+          ]
+        },
+        {
+          "definition": "328801",
+          "name": "TB 同步轮 GPA20GT2060-B-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步轮 GPA20GT2060-B-H5"
+          ]
+        },
+        {
+          "definition": "328801",
+          "name": "TB 同步轮 GPA20GT2060-B-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步轮 GPA20GT2060-B-H5"
+          ]
+        },
+        {
+          "definition": "298507",
+          "name": "普赢 减速机 minif-11-50",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "普赢 减速机 minif-11-50"
+          ]
+        },
+        {
+          "definition": "298507",
+          "name": "普赢 减速机 minif-11-50",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "普赢 减速机 minif-11-50"
+          ]
+        },
+        {
+          "definition": "10851",
+          "name": "TB 同步轮 GPA20GT2060-A-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步轮 GPA20GT2060-A-H5"
+          ]
+        },
+        {
+          "definition": "10851",
+          "name": "TB 同步轮 GPA20GT2060-A-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步轮 GPA20GT2060-A-H5"
+          ]
+        },
+        {
+          "definition": "230771",
+          "name": "TB 同步带 GBN1302GT-60",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步带 GBN1302GT-60"
+          ]
+        },
+        {
+          "definition": "230771",
+          "name": "TB 同步带 GBN1302GT-60",
+          "assembly_path": [
+            "Dummy-B",
+            "J2&J3",
+            "TB 同步带 GBN1302GT-60"
+          ]
+        },
+        {
+          "definition": "167607",
+          "name": "J4",
+          "assembly_path": [
+            "Dummy-B",
+            "J4"
+          ]
+        },
+        {
+          "definition": "186641",
+          "name": "35-28步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J4",
+            "35-28Motor Assembly",
+            "35-28步进电机"
+          ]
+        },
+        {
+          "definition": "298507",
+          "name": "普赢 减速机 minif-11-50",
+          "assembly_path": [
+            "Dummy-B",
+            "J4",
+            "普赢 减速机 minif-11-50"
+          ]
+        },
+        {
+          "definition": "165886",
+          "name": "J5",
+          "assembly_path": [
+            "Dummy-B",
+            "J5"
+          ]
+        },
+        {
+          "definition": "10851",
+          "name": "TB 同步轮 GPA20GT2060-A-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "普赢改轴输入",
+            "TB 同步轮 GPA20GT2060-A-H5"
+          ]
+        },
+        {
+          "definition": "69593",
+          "name": "普赢min8-50 谐波减速器",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "普赢改轴输入",
+            "普赢min8-50 谐波减速器"
+          ]
+        },
+        {
+          "definition": "16129",
+          "name": "35-20步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "35-20Motor Assembly",
+            "35-20步进电机"
+          ]
+        },
+        {
+          "definition": "328801",
+          "name": "TB 同步轮 GPA20GT2060-B-H5",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "TB 同步轮 GPA20GT2060-B-H5"
+          ]
+        },
+        {
+          "definition": "83930",
+          "name": "TB 同步带 GBN1502GT-60",
+          "assembly_path": [
+            "Dummy-B",
+            "J5",
+            "TB 同步带 GBN1502GT-60"
+          ]
+        },
+        {
+          "definition": "95997",
+          "name": "J6",
+          "assembly_path": [
+            "Dummy-B",
+            "J6"
+          ]
+        },
+        {
+          "definition": "16129",
+          "name": "35-20步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "J6",
+            "35-20Motor Assembly-1",
+            "35-20步进电机"
+          ]
+        },
+        {
+          "definition": "195255",
+          "name": "42-34步进电机",
+          "assembly_path": [
+            "Dummy-B",
+            "BASE Moudle-普赢",
+            "42-34Motor Assembly-1",
+            "42-34步进电机"
+          ]
+        },
+        {
+          "definition": "298507",
+          "name": "普赢 减速机 minif-11-50",
+          "assembly_path": [
+            "Dummy-B",
+            "BASE Moudle-普赢",
+            "普赢 减速机 minif-11-50"
+          ]
+        }
+      ],
+      "method": "STEP产品名称与装配引用解析；非几何尺寸测量或实物识别"
+    }
+  ],
+  "firmware": [
+    {
+      "path": "1.Dummy V2任同学整理/2.Firmware/dummy-ref-core-fw/Robot/instances/dummy_robot.cpp",
+      "axes": [
+        {
+          "axis": "J1",
+          "inverse": true,
+          "ratio": 30,
+          "minimum": -170.0,
+          "maximum": 170.0
+        },
+        {
+          "axis": "J2",
+          "inverse": false,
+          "ratio": 30,
+          "minimum": -73.0,
+          "maximum": 90.0
+        },
+        {
+          "axis": "J3",
+          "inverse": true,
+          "ratio": 30,
+          "minimum": 35.0,
+          "maximum": 180.0
+        },
+        {
+          "axis": "J4",
+          "inverse": false,
+          "ratio": 24,
+          "minimum": -180.0,
+          "maximum": 180.0
+        },
+        {
+          "axis": "J5",
+          "inverse": true,
+          "ratio": 30,
+          "minimum": -120.0,
+          "maximum": 120.0
+        },
+        {
+          "axis": "J6",
+          "inverse": true,
+          "ratio": 50,
+          "minimum": -720.0,
+          "maximum": 720.0
+        }
+      ],
+      "kinematic_constructor": [
+        "0.109f, 0.035f, 0.146f, 0.115f, 0.052f, 0.072f"
+      ]
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.cpp",
+      "axes": [
+        {
+          "axis": "J1",
+          "inverse": false,
+          "ratio": 50,
+          "minimum": -170.0,
+          "maximum": 170.0
+        },
+        {
+          "axis": "J2",
+          "inverse": true,
+          "ratio": 50,
+          "minimum": -75.0,
+          "maximum": 90.0
+        },
+        {
+          "axis": "J3",
+          "inverse": true,
+          "ratio": 50,
+          "minimum": 35.0,
+          "maximum": 180.0
+        },
+        {
+          "axis": "J4",
+          "inverse": true,
+          "ratio": 50,
+          "minimum": -180.0,
+          "maximum": 180.0
+        },
+        {
+          "axis": "J5",
+          "inverse": true,
+          "ratio": 50,
+          "minimum": -100.0,
+          "maximum": 100.0
+        },
+        {
+          "axis": "J6",
+          "inverse": true,
+          "ratio": 30,
+          "minimum": -180.0,
+          "maximum": 180.0
+        }
+      ],
+      "kinematic_constructor": [
+        "0.134f, 0.035f, 0.146f, 0.117f, 0.052f, 0.0625f"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "1.Dummy V2任同学整理/README.md",
+      "bytes": 1251,
+      "sha256": "284df89c2a57cd2458b76772ea95214b24a5f488308e758cc494f0e5fe43b51a"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/LICENSE",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/1.Hardware/README.md",
+      "bytes": 818,
+      "sha256": "4c23eb83a3dcea9b9e5d8fb4ed9e3063f238c86e74ac34010c95b5a2c66a0457"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/2.Firmware/README.md",
+      "bytes": 406,
+      "sha256": "318fa7b5a2b7967d5ce0b753849348c78ceb10683e614a3f67f6c0ed4419fb0e"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/dummy使用指南v1.3.pdf",
+      "bytes": 851134,
+      "sha256": "b2d6d785ae3170bce951f682b9b6f71901c89e5b43a4e7b9548268cb2e73fc23"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/5.Bom/dummy V2版本_bom.xlsx",
+      "bytes": 210580,
+      "sha256": "43f3914a067008976d39d7649ead39ff69a809d7dc9deb30760edad4a007ad06"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/2.Firmware/dummy-ref-core-fw/Robot/instances/dummy_robot.cpp",
+      "bytes": 15614,
+      "sha256": "c270028ccefb47adb87f53295cbc8a57fc627b3d2c97afebfbd22269d368be73"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/2.Firmware/dummy-ref-core-fw/Robot/instances/dummy_robot.h",
+      "bytes": 7826,
+      "sha256": "a39469560d56acaf8363437b1c90fa6f1b8e6caf2909f69b0068d43149ee647f"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/4.Model/木子晓汶版本3D模型/README.md",
+      "bytes": 260,
+      "sha256": "b93c66a9b8b2ce51c770178556e81b2c8cadc0025b5b61fc84cb06b976368fce"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/4.Model/木子晓汶版本3D模型/latest/README.md",
+      "bytes": 41,
+      "sha256": "4c0be9445c21fe2a187788c451a45b49bf60b2bdd6da21b25c14e1220677545d"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/6.Docs/DH参数/dummy V2 版本 DH参数.png",
+      "bytes": 165446,
+      "sha256": "eafa5de600e531499c5230f919260246dbb6f903f99373900b05154bb139dd1b"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/6.Docs/减速器参数/mini8_parameters.JPG",
+      "bytes": 135947,
+      "sha256": "53178a2c0f281012fc92e21db47e7402ef42c1e363a00646bc6dda838a6d9ca9"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/6.Docs/减速器参数/mini11_parameters.JPG",
+      "bytes": 132001,
+      "sha256": "680d67b4e8c612c41e8a3fc80acdd1e29bc205ef05ba49eaeaba5cf03c1d24c7"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/4.Model/Dummy V2 版本 视频款/Dummy-B v2装配体.step",
+      "bytes": 23398524,
+      "sha256": "7099178daac19d822df14ca0495921032a858feabcb8ffb8678c8b06c68b5682"
+    },
+    {
+      "path": "1.Dummy V2任同学整理/4.Model/Dummy V2 版本 视频款/改版/Dummy-B.STEP",
+      "bytes": 35501055,
+      "sha256": "fe391497487593b04f12ed011a4bf1f76516c2e16e852d3e872e9b8f2b01acfc"
+    },
+    {
+      "path": "dummy/dummy-ref-core-fw/Robot/instances/dummy_robot.cpp",
+      "bytes": 53746,
+      "sha256": "85a66e12493e885802c526ada907a7ec73ab57317c06352237ff28e62d9a3268"
+    }
+  ]
+}

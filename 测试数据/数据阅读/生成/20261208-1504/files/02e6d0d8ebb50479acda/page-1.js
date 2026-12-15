@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文第 1 行","summary":"","text":"{\n  \"edition\": \"host-pc\",\n  \"passed\": true\n}"},{"number":2,"label":"原文第 2 行","summary":"","text":"{\n  \"edition\": \"teach-studio\",\n  \"passed\": true\n}"}]});

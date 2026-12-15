@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: #17263c;
+  background: #f3f6fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main { max-width: 1500px; margin: auto; padding: 24px 32px; }
+header { padding-top: 40px; border-bottom: 1px solid #d7e0eb; }
+h1 { font-size: 30px; margin: 12px 0; overflow-wrap: anywhere; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+p { line-height: 1.7; }
+a { color: #155bb5; text-underline-offset: 3px; }
+.eyebrow { color: #155bb5; font-weight: 700; letter-spacing: 2px; }
+.toolbar, .navigation { display: flex; gap: 16px; align-items: end; flex-wrap: wrap; }
+.toolbar { padding: 20px; background: white; border: 1px solid #d7e0eb; border-radius: 12px; }
+.navigation { align-items: center; margin: 20px 0; }
+.navigation > span:first-child { margin-right: auto; }
+label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
+.grow { flex: 1; min-width: 260px; }
+input, select, button { font: inherit; padding: 10px 12px; border: 1px solid #bdcad9; border-radius: 6px; background: white; color: inherit; }
+input:focus, select:focus, button:focus-visible { outline: 3px solid #b4d2f9; outline-offset: 2px; }
+button { cursor: pointer; }
+button:hover { background: #eaf2ff; }
+button:disabled { cursor: default; opacity: .45; }
+#jump { width: 100px; }
+.navigation label { flex-direction: row; align-items: center; }
+.table-wrap { overflow-x: auto; background: white; border: 1px solid #d7e0eb; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { color: #526278; background: #edf2f8; font-size: 13px; }
+th, td { padding: 14px; border-bottom: 1px solid #e1e7ee; vertical-align: top; }
+td { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+th:first-child { width: 42%; }
+.filename { font-weight: 700; margin-bottom: 4px; }
+.muted { color: #62748b; font-size: 12px; }
+.path { overflow-wrap: anywhere; }
+.warning { color: #9c3c00; }
+article { margin: 16px 0; background: white; border: 1px solid #d7e0eb; border-radius: 10px; padding: 20px; overflow: auto; }
+.record-summary { color: #155bb5; font-size: 13px; overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; font: 14px/1.7 Consolas, "Microsoft YaHei", monospace; margin: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  header, main { padding: 20px 14px; }
+  h1 { font-size: 24px; }
+  .toolbar { padding: 14px; }
+}

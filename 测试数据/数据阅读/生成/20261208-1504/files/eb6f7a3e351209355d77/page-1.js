@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# Web device dashboard on NUCLEO-F746ZG, built on Keil MDK using RTX and the MDK Plus stack\n\nSee https://mongoose.ws/tutorials/stm32/nucleo-f746zg-keil-rtx-mdk/"}]});

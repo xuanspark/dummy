@@ -1,0 +1,1282 @@
+[
+  {
+    "sent_at": "2026-11-24T17:33:42.184267+00:00",
+    "received_at": "2026-11-24T17:33:42.262139+00:00",
+    "method": "GET",
+    "path": "/api/health",
+    "request": null,
+    "status": 200,
+    "response": {
+      "ok": true,
+      "version": "0.3.2",
+      "runtime": "ros2"
+    },
+    "latency_ms": 77.89479999337345
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.262422+00:00",
+    "received_at": "2026-11-24T17:33:42.282308+00:00",
+    "method": "POST",
+    "path": "/api/programs",
+    "request": {
+      "name": "修复后手爪采点",
+      "note": "论文补测隔离数据",
+      "points": []
+    },
+    "status": 201,
+    "response": {
+      "id": 44,
+      "name": "修复后手爪采点",
+      "note": "论文补测隔离数据",
+      "revision": 1,
+      "created_at": "2026-11-24T17:33:41.265097+00:00",
+      "updated_at": "2026-11-24T17:33:41.265097+00:00",
+      "points": []
+    },
+    "latency_ms": 19.908900023438036
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.282690+00:00",
+    "received_at": "2026-11-24T17:33:42.323480+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      "hand_action": "percent",
+      "hand_percent": 37
+    },
+    "status": 202,
+    "response": {
+      "task_id": "7441b18ec8ae4ee5bcae47379fe43a10",
+      "message": "单点运动已提交"
+    },
+    "latency_ms": 40.81069998210296
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.323610+00:00",
+    "received_at": "2026-11-24T17:33:42.329451+00:00",
+    "method": "GET",
+    "path": "/api/tasks/7441b18ec8ae4ee5bcae47379fe43a10",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "7441b18ec8ae4ee5bcae47379fe43a10",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "accepted",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:41.307386+00:00",
+      "updated_at": "2026-11-24T17:33:41.307402+00:00",
+      "progress": {
+        "state": "accepted",
+        "message": "任务已保存，等待执行"
+      },
+      "events": [
+        {
+          "id": 141,
+          "created_at": "2026-11-24T17:33:41.307742+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        }
+      ]
+    },
+    "latency_ms": 5.8595999726094306
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.379880+00:00",
+    "received_at": "2026-11-24T17:33:42.402122+00:00",
+    "method": "GET",
+    "path": "/api/tasks/7441b18ec8ae4ee5bcae47379fe43a10",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "7441b18ec8ae4ee5bcae47379fe43a10",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:41.307386+00:00",
+      "updated_at": "2026-11-24T17:33:41.363794+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 141,
+          "created_at": "2026-11-24T17:33:41.307742+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 142,
+          "created_at": "2026-11-24T17:33:41.363862+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 22.26390002761036
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.452799+00:00",
+    "received_at": "2026-11-24T17:33:42.459243+00:00",
+    "method": "GET",
+    "path": "/api/tasks/7441b18ec8ae4ee5bcae47379fe43a10",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "7441b18ec8ae4ee5bcae47379fe43a10",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:41.307386+00:00",
+      "updated_at": "2026-11-24T17:33:41.363794+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 141,
+          "created_at": "2026-11-24T17:33:41.307742+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 142,
+          "created_at": "2026-11-24T17:33:41.363862+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 6.466599996201694
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.509725+00:00",
+    "received_at": "2026-11-24T17:33:42.566291+00:00",
+    "method": "GET",
+    "path": "/api/tasks/7441b18ec8ae4ee5bcae47379fe43a10",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "7441b18ec8ae4ee5bcae47379fe43a10",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:41.307386+00:00",
+      "updated_at": "2026-11-24T17:33:41.363794+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 141,
+          "created_at": "2026-11-24T17:33:41.307742+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 142,
+          "created_at": "2026-11-24T17:33:41.363862+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 56.60460004583001
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.616856+00:00",
+    "received_at": "2026-11-24T17:33:42.652050+00:00",
+    "method": "GET",
+    "path": "/api/tasks/7441b18ec8ae4ee5bcae47379fe43a10",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "7441b18ec8ae4ee5bcae47379fe43a10",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "succeeded",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:41.307386+00:00",
+      "updated_at": "2026-11-24T17:33:41.571765+00:00",
+      "progress": {
+        "state": "succeeded",
+        "message": "程序执行完成",
+        "completed_points": 1
+      },
+      "events": [
+        {
+          "id": 141,
+          "created_at": "2026-11-24T17:33:41.307742+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 142,
+          "created_at": "2026-11-24T17:33:41.363862+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 143,
+          "created_at": "2026-11-24T17:33:41.552374+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 168,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 144,
+          "created_at": "2026-11-24T17:33:41.572024+00:00",
+          "state": "succeeded",
+          "message": "程序执行完成",
+          "completed_points": 1
+        }
+      ]
+    },
+    "latency_ms": 35.2151999832131
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.652152+00:00",
+    "received_at": "2026-11-24T17:33:42.696475+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 0,
+      "requires_review": false
+    },
+    "latency_ms": 44.34109997237101
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.897250+00:00",
+    "received_at": "2026-11-24T17:33:42.922100+00:00",
+    "method": "POST",
+    "path": "/api/teach/mode",
+    "request": {
+      "enabled": true
+    },
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": false,
+      "homed": true,
+      "teaching": true,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 1,
+      "requires_review": false
+    },
+    "latency_ms": 24.87179997842759
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.922209+00:00",
+    "received_at": "2026-11-24T17:33:42.933084+00:00",
+    "method": "POST",
+    "path": "/api/programs/44/record",
+    "request": {},
+    "status": 200,
+    "response": {
+      "id": 44,
+      "name": "修复后手爪采点",
+      "note": "论文补测隔离数据",
+      "revision": 2,
+      "created_at": "2026-11-24T17:33:41.265097+00:00",
+      "updated_at": "2026-11-24T17:33:41.919908+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "percent",
+          "hand_percent": 37.0,
+          "speed": 5.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "latency_ms": 10.888600023463368
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.934669+00:00",
+    "received_at": "2026-11-24T17:33:42.982197+00:00",
+    "method": "POST",
+    "path": "/api/teach/mode",
+    "request": {
+      "enabled": false
+    },
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 4,
+      "requires_review": false
+    },
+    "latency_ms": 47.546799993142486
+  },
+  {
+    "sent_at": "2026-11-24T17:33:42.982353+00:00",
+    "received_at": "2026-11-24T17:33:43.011671+00:00",
+    "method": "POST",
+    "path": "/api/motion",
+    "request": {
+      "joints_deg": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      "hand_action": "open",
+      "hand_percent": 37
+    },
+    "status": 202,
+    "response": {
+      "task_id": "7b0e5c38758944b08c4327e61f6d24ed",
+      "message": "单点运动已提交"
+    },
+    "latency_ms": 29.3387999990955
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.011889+00:00",
+    "received_at": "2026-11-24T17:33:43.034954+00:00",
+    "method": "GET",
+    "path": "/api/tasks/7b0e5c38758944b08c4327e61f6d24ed",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "7b0e5c38758944b08c4327e61f6d24ed",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "open",
+              "hand_percent": 37.0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:41.999001+00:00",
+      "updated_at": "2026-11-24T17:33:42.017959+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 145,
+          "created_at": "2026-11-24T17:33:41.999250+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 146,
+          "created_at": "2026-11-24T17:33:42.018059+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 23.07769999606535
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.085576+00:00",
+    "received_at": "2026-11-24T17:33:43.110861+00:00",
+    "method": "GET",
+    "path": "/api/tasks/7b0e5c38758944b08c4327e61f6d24ed",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "7b0e5c38758944b08c4327e61f6d24ed",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "open",
+              "hand_percent": 37.0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:41.999001+00:00",
+      "updated_at": "2026-11-24T17:33:42.017959+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 145,
+          "created_at": "2026-11-24T17:33:41.999250+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 146,
+          "created_at": "2026-11-24T17:33:42.018059+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 25.306899973656982
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.161357+00:00",
+    "received_at": "2026-11-24T17:33:43.188510+00:00",
+    "method": "GET",
+    "path": "/api/tasks/7b0e5c38758944b08c4327e61f6d24ed",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "7b0e5c38758944b08c4327e61f6d24ed",
+      "snapshot": {
+        "program": {
+          "name": "单点运动",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "open",
+              "hand_percent": 37.0,
+              "speed": 5,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "succeeded",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:41.999001+00:00",
+      "updated_at": "2026-11-24T17:33:42.124928+00:00",
+      "progress": {
+        "state": "succeeded",
+        "message": "程序执行完成",
+        "completed_points": 1
+      },
+      "events": [
+        {
+          "id": 145,
+          "created_at": "2026-11-24T17:33:41.999250+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 146,
+          "created_at": "2026-11-24T17:33:42.018059+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 147,
+          "created_at": "2026-11-24T17:33:42.120342+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 110,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 148,
+          "created_at": "2026-11-24T17:33:42.125109+00:00",
+          "state": "succeeded",
+          "message": "程序执行完成",
+          "completed_points": 1
+        }
+      ]
+    },
+    "latency_ms": 27.16980001423508
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.188611+00:00",
+    "received_at": "2026-11-24T17:33:43.203291+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 100.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 31,
+      "requires_review": false
+    },
+    "latency_ms": 14.693699951749295
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.403567+00:00",
+    "received_at": "2026-11-24T17:33:43.441833+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 100.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 1,
+      "requires_review": false
+    },
+    "latency_ms": 38.29050000058487
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.441909+00:00",
+    "received_at": "2026-11-24T17:33:43.466448+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 100.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 25,
+      "requires_review": false
+    },
+    "latency_ms": 24.550800037104636
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.466517+00:00",
+    "received_at": "2026-11-24T17:33:43.490518+00:00",
+    "method": "POST",
+    "path": "/api/programs/44/run",
+    "request": {
+      "loops": 1,
+      "speed_scale": 1
+    },
+    "status": 202,
+    "response": {
+      "task_id": "be5eb8ed4957450bb2a2896497a6103e",
+      "message": "任务已提交，请查询最终结果"
+    },
+    "latency_ms": 24.014399969018996
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.490607+00:00",
+    "received_at": "2026-11-24T17:33:43.513189+00:00",
+    "method": "GET",
+    "path": "/api/tasks/be5eb8ed4957450bb2a2896497a6103e",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "be5eb8ed4957450bb2a2896497a6103e",
+      "snapshot": {
+        "program": {
+          "id": 44,
+          "name": "修复后手爪采点",
+          "note": "论文补测隔离数据",
+          "revision": 2,
+          "created_at": "2026-11-24T17:33:41.265097+00:00",
+          "updated_at": "2026-11-24T17:33:41.919908+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:42.477773+00:00",
+      "updated_at": "2026-11-24T17:33:42.490783+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 149,
+          "created_at": "2026-11-24T17:33:42.478071+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 150,
+          "created_at": "2026-11-24T17:33:42.490855+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 22.595099988393486
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.563864+00:00",
+    "received_at": "2026-11-24T17:33:43.635936+00:00",
+    "method": "GET",
+    "path": "/api/tasks/be5eb8ed4957450bb2a2896497a6103e",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "be5eb8ed4957450bb2a2896497a6103e",
+      "snapshot": {
+        "program": {
+          "id": 44,
+          "name": "修复后手爪采点",
+          "note": "论文补测隔离数据",
+          "revision": 2,
+          "created_at": "2026-11-24T17:33:41.265097+00:00",
+          "updated_at": "2026-11-24T17:33:41.919908+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:42.477773+00:00",
+      "updated_at": "2026-11-24T17:33:42.490783+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 149,
+          "created_at": "2026-11-24T17:33:42.478071+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 150,
+          "created_at": "2026-11-24T17:33:42.490855+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 72.092899994459
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.686668+00:00",
+    "received_at": "2026-11-24T17:33:43.705929+00:00",
+    "method": "GET",
+    "path": "/api/tasks/be5eb8ed4957450bb2a2896497a6103e",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "be5eb8ed4957450bb2a2896497a6103e",
+      "snapshot": {
+        "program": {
+          "id": 44,
+          "name": "修复后手爪采点",
+          "note": "论文补测隔离数据",
+          "revision": 2,
+          "created_at": "2026-11-24T17:33:41.265097+00:00",
+          "updated_at": "2026-11-24T17:33:41.919908+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:42.477773+00:00",
+      "updated_at": "2026-11-24T17:33:42.490783+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 149,
+          "created_at": "2026-11-24T17:33:42.478071+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 150,
+          "created_at": "2026-11-24T17:33:42.490855+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "latency_ms": 19.286599999759346
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.756547+00:00",
+    "received_at": "2026-11-24T17:33:43.761707+00:00",
+    "method": "GET",
+    "path": "/api/tasks/be5eb8ed4957450bb2a2896497a6103e",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "be5eb8ed4957450bb2a2896497a6103e",
+      "snapshot": {
+        "program": {
+          "id": 44,
+          "name": "修复后手爪采点",
+          "note": "论文补测隔离数据",
+          "revision": 2,
+          "created_at": "2026-11-24T17:33:41.265097+00:00",
+          "updated_at": "2026-11-24T17:33:41.919908+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "succeeded",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:42.477773+00:00",
+      "updated_at": "2026-11-24T17:33:42.704030+00:00",
+      "progress": {
+        "state": "succeeded",
+        "message": "程序执行完成",
+        "completed_points": 1
+      },
+      "events": [
+        {
+          "id": 149,
+          "created_at": "2026-11-24T17:33:42.478071+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 150,
+          "created_at": "2026-11-24T17:33:42.490855+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 151,
+          "created_at": "2026-11-24T17:33:42.696253+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 111,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 152,
+          "created_at": "2026-11-24T17:33:42.704130+00:00",
+          "state": "succeeded",
+          "message": "程序执行完成",
+          "completed_points": 1
+        }
+      ]
+    },
+    "latency_ms": 5.184900015592575
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.761930+00:00",
+    "received_at": "2026-11-24T17:33:43.765598+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 44,
+      "requires_review": false
+    },
+    "latency_ms": 3.688500029966235
+  },
+  {
+    "sent_at": "2026-11-24T17:33:43.966180+00:00",
+    "received_at": "2026-11-24T17:33:43.990007+00:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 15,
+      "requires_review": false
+    },
+    "latency_ms": 23.85070000309497
+  }
+]

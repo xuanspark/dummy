@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"files\": 16,\n  \"archive_size\": 1583854,\n  \"sha256\": \"a3fe3518c255fb5804d0a16159a4aed617c23af4fa82ea9ab719529363f097d6\",\n  \"verified_files\": 16,\n  \"all_match\": true\n}"}]});

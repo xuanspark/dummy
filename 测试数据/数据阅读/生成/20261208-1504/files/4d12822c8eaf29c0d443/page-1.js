@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"显示行 1 起","summary":"","text":"<component name=\"ProjectCodeStyleConfiguration\">\n  <state>\n    <option name=\"PREFERRED_PROJECT_CODE_STYLE\" value=\"Default\" />\n  </state>\n</component>"}]});

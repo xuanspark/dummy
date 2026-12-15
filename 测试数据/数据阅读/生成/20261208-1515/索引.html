@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测试数据与信息文件索引</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="catalog-data.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">T3 · 数据阅读</p>
+    <h1>测试数据与信息文件</h1>
+    <p>展开数据，保留原件。按文件路径、类型和记录时间定位。</p>
+    <p id="summary" role="status">正在读取索引…</p>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="筛选文件">
+      <label class="grow">搜索路径、文件名或时间
+        <input id="query" type="search" placeholder="例如：最终实机验收 http.jsonl">
+      </label>
+      <label>文件类型<select id="type"><option value="">全部类型</option></select></label>
+      <label>来源<select id="scope"><option value="">全部资料</option><option value="tracked">已跟踪资料</option><option value="local">本地留存资料</option></select></label>
+      <label>状态<select id="state"><option value="">全部状态</option><option value="reader">可阅读</option><option value="error">存在格式异常</option><option value="attachment">原格式附件</option></select></label>
+    </section>
+    <div class="navigation"><span id="count" role="status"></span><button id="previous">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>文件与位置</th><th>类型 / 大小</th><th>记录 / 时间</th><th>状态</th><th>打开</th></tr></thead>
+        <tbody id="files"></tbody>
+      </table>
+    </div>
+    <p>阅读版为生成时的快照。JSONL每条记录展开，中文和数字原写法保留；格式异常会明确标记。数据库、压缩包、图片等附件保持原格式。</p>
+    <p><a href="异常清单.md">格式异常清单</a> · <a href="manifest.json">来源与哈希清单</a></p>
+  </main>
+</body>
+</html>

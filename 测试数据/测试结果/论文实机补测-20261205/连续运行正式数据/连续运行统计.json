@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-05T12:54:48.938949+08:00",
+  "export_version": "1.0.0",
+  "session": "测试结果\\论文实机补测-20261205\\连续运行-1153",
+  "started_at": "2026-12-05T11:53:47.635730+08:00",
+  "ended_at": "2026-12-05T12:53:48.980262+08:00",
+  "elapsed_s": 3601.3445286999995,
+  "completed_cycles": 568,
+  "cycle_records": 568,
+  "movement_records": 1704,
+  "transaction_count": 8529,
+  "failed_transactions": 0,
+  "recorded_aborts": 0,
+  "max_joint_readback_error_deg": 0.0,
+  "scope": "单段有人监护空载J1小幅往返；不含带物抓取或Web页面稳定性",
+  "position_scope": "控制器显示分辨率下的关节回读误差，不等同外部末端误差",
+  "query_response": {
+    "samples": 6822,
+    "mean_ms": 24.075522398123717,
+    "median_ms": 24.62025,
+    "p95_ms": 31.8948,
+    "max_ms": 54.609
+  },
+  "motion_completion": {
+    "samples": 1704,
+    "mean_ms": 1948.1867166666666,
+    "median_ms": 1492.2572,
+    "p95_ms": 2883.79526,
+    "max_ms": 2904.4283
+  },
+  "cleanup": {
+    "at": "2026-12-05T12:54:02.400622+08:00",
+    "case": "cleanup",
+    "actual": {
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": false,
+      "homed": false,
+      "active": false,
+      "queue": 0,
+      "firmware": "1.6.4",
+      "joints_deg": [
+        -0.0,
+        -75.0,
+        180.0,
+        0.0,
+        0.0,
+        -0.01
+      ],
+      "hand_raw_deg": 44.19,
+      "hand_online": true,
+      "closed_deg": 0.0,
+      "opened_deg": -194.38,
+      "hand_calibrated": true,
+      "all_online": true,
+      "status_request": 442810676,
+      "position_request": 442810677
+    },
+    "max_error_deg": 0.01,
+    "passed": true
+  },
+  "resource_observation": {
+    "samples": 181,
+    "started_at": "2026-12-05T12:23:49.3152010+08:00",
+    "ended_at": "2026-12-05T12:53:52.6232663+08:00",
+    "max_working_set_bytes": 22106112,
+    "max_private_bytes": 14839808,
+    "max_handles": 138,
+    "scope": "资源监控在试验进行中启动，只统计其实际覆盖的时间段"
+  },
+  "operator_observation": null,
+  "web_unresponsive_count": null,
+  "physical_temperature_measurement": null
+}

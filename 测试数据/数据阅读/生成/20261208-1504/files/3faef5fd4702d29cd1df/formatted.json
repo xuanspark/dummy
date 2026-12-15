@@ -1,0 +1,45 @@
+{
+  "session_id": "session_2246_grasp_teach",
+  "workpiece": {
+    "name": "晨光K35笔",
+    "specification_basis": "操作者提供的型号参考规格",
+    "reference_length_mm": 145,
+    "reference_grip_diameter_mm": [
+      10.5,
+      11.3
+    ],
+    "reference_body_diameter_mm": [
+      10,
+      12
+    ],
+    "reference_mass_g": [
+      12.5,
+      16.2
+    ],
+    "individual_dimensions_measured": false,
+    "individual_mass_measured": false,
+    "note": "试验条件表按型号参考规格填写。重量保留操作者提供的范围，不任选某个数值作为本支笔称量结果；包装尺寸不作为笔身尺寸。"
+  },
+  "operator_confirmation": {
+    "workpiece_present": true,
+    "supported_before_hand_test": true,
+    "released_before_teach_off": true
+  },
+  "hand_references": {
+    "open_captured_raw_deg": -189.35,
+    "grip_captured_raw_deg": -40.42,
+    "grip_percent_command": 21,
+    "grip_command_target_raw_deg": -40.8198,
+    "grip_after_command_raw_deg": -40.83,
+    "physical_grip_observation": "原次张开后笔掉落、未夹住；后续重新放笔实测完成夹持与带物移动，现场确认无掉落，释放后无滚落。分次记录见带物搬运实测记录.json。"
+  },
+  "current_stage": "重测完成1次带物移动及释放，现场确认无掉落、无滚落；设备仍在P04使能保持，尚未执行本轮REST失能收尾",
+  "transport_started": true,
+  "latest_measured_trial": "带物搬运实测记录.json",
+  "original_attempt_evidence_note": "下列事务编号保留原次张开及夹持尝试；重测试次使用独立事务编号，见latest_measured_trial。",
+  "evidence": "transactions.jsonl",
+  "hand_open_request": 96395624,
+  "hand_grip_request": 96395627,
+  "last_status_request": 96395630,
+  "last_position_request": 96395631
+}

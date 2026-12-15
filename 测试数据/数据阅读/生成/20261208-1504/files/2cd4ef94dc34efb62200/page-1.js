@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# FreeRTOS Web device dashboard on NUCLEO-H723ZG\n\nSee https://mongoose.ws/tutorials/stm32/all-make-freertos-builtin/"}]});

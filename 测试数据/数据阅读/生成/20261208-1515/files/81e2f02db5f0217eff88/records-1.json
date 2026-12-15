@@ -1,0 +1,59 @@
+[
+  {
+    "at": "2026-12-05T12:59:03.178561+08:00",
+    "case": "conditions",
+    "version": "1.1.0",
+    "scenario": "readonly",
+    "base": "http://192.168.2.5:8017",
+    "monitored": true,
+    "unloaded": true,
+    "ballbar_disconnected": true,
+    "source": "HTTP接口驱动真实ROS任务，不作为人工GUI录入计时"
+  },
+  {
+    "at": "2026-12-05T12:59:04.192885+08:00",
+    "case": "readonly_inventory",
+    "passed": true,
+    "status": {
+      "simulation": false,
+      "connected": true,
+      "enabled": false,
+      "homed": false,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        -0.0,
+        -75.0,
+        180.0,
+        0.0,
+        0.0,
+        -0.01
+      ],
+      "hand_percent": 0.0,
+      "hand_raw_deg": 44.18,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 0.0,
+      "hand_opened_deg": -194.38,
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/paper-20261205/evidence/serial/session_20261205_125852_850001",
+      "port_open": true,
+      "status_age_ms": 16,
+      "hand_reference": false,
+      "requires_review": false,
+      "runtime": "ros2",
+      "active_task_id": null
+    }
+  },
+  {
+    "at": "2026-12-05T12:59:04.193201+08:00",
+    "case": "scenario_completed",
+    "scenario": "readonly",
+    "passed": true
+  }
+]

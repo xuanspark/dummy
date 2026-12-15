@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测试记录展开阅读</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="reader.js" defer></script>
+  <script src="catalog-data.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="索引.html">← 返回全部文件</a>
+    <h1 id="title">正在打开文件…</h1>
+    <p id="path" class="path"></p>
+    <p id="info"></p>
+    <a id="original">打开原始文件</a> · <a id="formatted" hidden>打开格式化 JSON / XML</a>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="查找记录">
+      <label class="grow">记录内容、时间、命令或状态<input id="query" type="search" placeholder="例如：#GETJPOS 或 21:36:04"></label>
+      <button id="search">搜索整个文件</button><button id="cancel" hidden>停止搜索</button><button id="reset">恢复分页</button>
+    </section>
+    <div class="navigation">
+      <button id="previous">上一页</button>
+      <label>跳到第 <input id="jump" type="number" value="1" min="1"> 页</label><button id="go">跳转</button>
+      <span id="page"></span><button id="next">下一页</button>
+      <a id="download" hidden>本页展开 JSON</a>
+    </div>
+    <p id="status" role="status"></p>
+    <p id="error" class="warning"></p>
+    <section id="records" aria-label="展开记录"></section>
+    <button id="more" hidden>显示下一批搜索结果</button>
+  </main>
+</body>
+</html>

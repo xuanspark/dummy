@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文第 1 行","summary":"command: &50.0,98.0,80.0,29.0,30.0,20.0,5","text":"{\n  \"request\": 95625499,\n  \"command\": \"&50.0,98.0,80.0,29.0,30.0,20.0,5\",\n  \"elapsed\": 0.001,\n  \"terminal\": \"Move Error: bad_args\",\n  \"lines\": [\n    \"Move Error: bad_args\"\n  ]\n}"}]});

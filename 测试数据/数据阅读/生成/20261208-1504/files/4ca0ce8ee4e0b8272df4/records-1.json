@@ -1,0 +1,45 @@
+[
+  {
+    "event": "tool_started",
+    "timestamp": "2026-12-05T23:48:51.117750+08:00",
+    "tool_version": "1.8.1",
+    "base_tool_version": "1.6.2",
+    "status_interval_s": 0.5,
+    "motion_timeout_s": 90,
+    "history_scope": "D:\\Desktop\\t3\\测试结果\\论文实机补测-20261205\\手爪可选续采-v181-2350",
+    "planned_success_groups": {
+      "GUI": 2,
+      "TEACH": 3
+    },
+    "source_hashes": {
+      "paper_trial_v162.py": "b12c0d1e531f7d13ed5bdb30ef53c4ba71d5798d4308aeaa582fc5954d9b6cb0",
+      "paper_trial.py": "7b9a425db897727738d1788aff4914b27c6bb67261fb029a81b414eb1230061e",
+      "live_session.py": "0594912b0859c3a4fe4db45a53dfee513a055e06d2813298e739d5138d13ba77",
+      "paper_history.py": "90743d7085db4a953eb3de677d8b22eed529b453362c11d44eddfcf1242a8d3c"
+    }
+  },
+  {
+    "event": "optional_hand_policy",
+    "timestamp": "2026-12-05T23:48:51.119978+08:00",
+    "missing_target": null,
+    "gui_policy": "手爪输入留空表示未采集；0°为有效目标",
+    "teach_policy": "默认不采集手爪；勾选后只影响后续保存的点",
+    "cleanup_policy": "存在未采集点或未保存点时只回REST并保持使能；闭合失能须单独确认",
+    "source_hashes": {
+      "paper_trial_v181.py": "5bb129051f2bb8e685f37b542ab563e581df92773cd3316aeff4be8c849173e1",
+      "paper_trial_v162.py": "b12c0d1e531f7d13ed5bdb30ef53c4ba71d5798d4308aeaa582fc5954d9b6cb0",
+      "paper_trial.py": "7b9a425db897727738d1788aff4914b27c6bb67261fb029a81b414eb1230061e",
+      "paper_history.py": "90743d7085db4a953eb3de677d8b22eed529b453362c11d44eddfcf1242a8d3c"
+    },
+    "tool_version": "1.8.1",
+    "base_tool_version": "1.6.2"
+  },
+  {
+    "event": "collection_target",
+    "timestamp": "2026-12-05T23:48:51.121851+08:00",
+    "mode": "TEACH",
+    "groups": 1,
+    "tool_version": "1.8.1",
+    "base_tool_version": "1.6.2"
+  }
+]

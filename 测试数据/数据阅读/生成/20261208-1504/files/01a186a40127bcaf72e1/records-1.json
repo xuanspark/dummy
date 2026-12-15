@@ -1,0 +1,537 @@
+[
+  {
+    "request": 96398042,
+    "command": "#STATUS",
+    "elapsed": 0.04,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:EMERGENCY_STOP CAN_RX:733327 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:839567 SENT:839567 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:839567 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=15ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=10ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=5ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=0ms angle=-0.00 finished=1 stalled=0",
+      "J[5] OL age=10ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=8ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=7ms angle=-40.67 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398043,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 7.31 85.47 -0.00 18.72 -0.01 H:0",
+    "lines": [
+      "GetJPos OK -0.00 7.31 85.47 -0.00 18.72 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96398044,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:EMERGENCY_STOP CAN_RX:758238 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:889375 SENT:889375 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:889375 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=5ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=0ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=13ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=12ms angle=-0.00 finished=1 stalled=0",
+      "J[5] OL age=10ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=7ms angle=-40.67 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398045,
+    "command": "!RESUME",
+    "elapsed": 0.001,
+    "terminal": "Resume OK FROM:EMERGENCY_STOP STATE:NORMAL",
+    "lines": [
+      "Resume OK FROM:EMERGENCY_STOP STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398046,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:761821 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:896527 SENT:896527 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:896527 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=16ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=14ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=12ms angle=-0.00 finished=1 stalled=0",
+      "J[5] OL age=11ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=9ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-40.67 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398047,
+    "command": "!HD_O",
+    "elapsed": 0.624,
+    "terminal": "HD_O OK STATE:NORMAL",
+    "lines": [
+      "HD_O Accepted Q:1",
+      "Task Executing",
+      "HD_O OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398048,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:763335 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:898043 SENT:898043 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:898043 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=15ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=13ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=11ms angle=-0.00 finished=1 stalled=0",
+      "J[5] OL age=9ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=5ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=1ms angle=-194.72 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398049,
+    "command": "#STATUS",
+    "elapsed": 0.017,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:764388 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:899096 SENT:899096 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:899096 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=6ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=1ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=11ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=9ms angle=-0.00 finished=1 stalled=0",
+      "J[5] OL age=7ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=5ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=3ms angle=-194.22 finished=1 stalled=1",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398050,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:771138 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:905846 SENT:905846 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:905846 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=15ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=11ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=6ms angle=-0.00 finished=1 stalled=0",
+      "J[5] OL age=1ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=5ms angle=-194.22 finished=1 stalled=1",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398051,
+    "command": "!HD_POS 21",
+    "elapsed": 0.461,
+    "terminal": "HD_POS OK STATE:NORMAL",
+    "lines": [
+      "HD_POS Accepted Q:1",
+      "Task Executing",
+      "HD_POS OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398052,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:773752 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:908460 SENT:908460 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:908460 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=16ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=11ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=6ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=1ms angle=-0.00 finished=1 stalled=0",
+      "J[5] OL age=9ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=8ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-41.33 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398053,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:795999 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:930707 SENT:930707 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:930707 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=-0.00 finished=1 stalled=0",
+      "J[2] OL age=15ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=11ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=6ms angle=-0.00 finished=1 stalled=0",
+      "J[5] OL age=1ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398054,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 7.31 85.47 -0.00 18.72 -0.01 H:0",
+    "lines": [
+      "GetJPos OK -0.00 7.31 85.47 -0.00 18.72 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96398055,
+    "command": "&0,7.31,85.47,0,17.16,-0.01,2",
+    "elapsed": 1.181,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398056,
+    "command": "#STATUS",
+    "elapsed": 0.024,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:805981 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:940689 SENT:940689 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:940689 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=18ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=17ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=13ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=4ms angle=17.16 finished=1 stalled=0",
+      "J[6] OL age=11ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=9ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398057,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 7.31 85.47 0.00 17.16 -0.01 H:0",
+    "lines": [
+      "GetJPos OK 0.00 7.31 85.47 0.00 17.16 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96398058,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:869930 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1004638 SENT:1004638 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1004638 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=5ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=0ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=13ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=9ms angle=17.16 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398059,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 7.31 85.47 0.00 17.16 -0.01 H:0",
+    "lines": [
+      "GetJPos OK 0.00 7.31 85.47 0.00 17.16 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96398060,
+    "command": "&0,7.31,85.47,0,10.39,-0.01,2",
+    "elapsed": 4.803,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398061,
+    "command": "#STATUS",
+    "elapsed": 0.025,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:877070 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1011778 SENT:1011778 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1011778 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=19ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=14ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=9ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=5ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=0ms angle=10.39 finished=1 stalled=0",
+      "J[6] OL age=11ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=10ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398062,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 7.31 85.47 0.00 10.39 -0.01 H:0",
+    "lines": [
+      "GetJPos OK 0.00 7.31 85.47 0.00 10.39 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96398063,
+    "command": "&0,3.56,87.68,0,5.04,-0.01,2",
+    "elapsed": 3.814,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398064,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:882918 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1017626 SENT:1017626 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1017626 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=12ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=8ms angle=78.56 finished=1 stalled=0",
+      "J[3] OL age=3ms angle=-92.32 finished=1 stalled=0",
+      "J[4] OL age=13ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=11ms angle=5.04 finished=1 stalled=0",
+      "J[6] OL age=9ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398065,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 3.56 87.68 0.00 5.04 -0.01 H:0",
+    "lines": [
+      "GetJPos OK 0.00 3.56 87.68 0.00 5.04 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96398066,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:915382 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1050090 SENT:1050090 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1050090 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=16ms angle=78.56 finished=1 stalled=0",
+      "J[3] OL age=14ms angle=-92.32 finished=1 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=11ms angle=5.04 finished=1 stalled=0",
+      "J[6] OL age=9ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398067,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 3.56 87.68 0.00 5.04 -0.01 H:0",
+    "lines": [
+      "GetJPos OK 0.00 3.56 87.68 0.00 5.04 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96398068,
+    "command": "&0,7.31,85.47,0,10.39,-0.01,2",
+    "elapsed": 3.805,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398069,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:918099 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1052807 SENT:1052807 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1052807 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:5 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=16ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=14ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=5ms angle=10.39 finished=1 stalled=0",
+      "J[6] OL age=0ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398070,
+    "command": "&0,7.31,85.47,0,17.16,-0.01,2",
+    "elapsed": 4.793,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398071,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:922956 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1057664 SENT:1057664 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1057664 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=1ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=15ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=13ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=9ms angle=17.16 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398072,
+    "command": "#STATUS",
+    "elapsed": 0.016,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:933810 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1068518 SENT:1068518 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1068518 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:4 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=11ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=6ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=1ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=7ms angle=17.16 finished=1 stalled=0",
+      "J[6] OL age=5ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=3ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398073,
+    "command": "#GETJPOS",
+    "elapsed": 0.022,
+    "terminal": "GetJPos OK 0.00 7.31 85.47 0.00 17.16 -0.01 H:0",
+    "lines": [
+      "GetJPos OK 0.00 7.31 85.47 0.00 17.16 -0.01 H:0"
+    ]
+  },
+  {
+    "request": 96398074,
+    "command": "&0,7.31,85.47,0,18.72,-0.01,2",
+    "elapsed": 1.162,
+    "terminal": "Move OK STATE:NORMAL",
+    "lines": [
+      "Move Accepted Q:1",
+      "Task Executing",
+      "Move OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96398075,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:936319 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1071028 SENT:1071028 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1071027 ABORT:0 ERROR:0 LAST_ERR:75 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=12ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=7ms angle=82.31 finished=1 stalled=0",
+      "J[3] OL age=2ms angle=-94.53 finished=1 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=9ms angle=18.72 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=-0.01 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-41.30 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96398076,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 7.31 85.47 0.00 18.72 -0.01 H:0",
+    "lines": [
+      "GetJPos OK 0.00 7.31 85.47 0.00 18.72 -0.01 H:0"
+    ]
+  }
+]

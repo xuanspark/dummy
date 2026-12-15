@@ -1,0 +1,623 @@
+[
+  {
+    "request": 95421588,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:826370 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.05",
+      "CAN_TX TRY:826637 SENT:826637 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:826637 ABORT:0 ERROR:0 LAST_ERR:347 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=15ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=10ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=5ms angle=-0.00 finished=0 stalled=0",
+      "J[4] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=-0.03 finished=0 stalled=0",
+      "HD[7] OL age=5ms angle=-0.99 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95421589,
+    "command": "#ONLINE",
+    "elapsed": 0.017,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421590,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0"
+    ]
+  },
+  {
+    "request": 95421591,
+    "command": "#REBOOT 1",
+    "elapsed": 0.002,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95421592,
+    "command": "#ONLINE 1",
+    "elapsed": 0.004,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK node=1 OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421593,
+    "command": "#ONLINE",
+    "elapsed": 0.017,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421594,
+    "command": "#GETLIMIT 1",
+    "elapsed": 0.009,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95421595,
+    "command": "#GETPID 1",
+    "elapsed": 0.012,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J1  OL:",
+      "KP:1200",
+      "KI:250",
+      "KD:300",
+      "KV:105",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95421596,
+    "command": "#REBOOT 2",
+    "elapsed": 0.003,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95421597,
+    "command": "#ONLINE 2",
+    "elapsed": 0.004,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK node=2 OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421598,
+    "command": "#ONLINE",
+    "elapsed": 0.018,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421599,
+    "command": "#GETLIMIT 2",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95421600,
+    "command": "#GETPID 2",
+    "elapsed": 0.016,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J2  OL:",
+      "KP:2000",
+      "KI:50",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95421601,
+    "command": "#REBOOT 3",
+    "elapsed": 0.002,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95421602,
+    "command": "#ONLINE 3",
+    "elapsed": 0.004,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK node=3 OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421603,
+    "command": "#ONLINE",
+    "elapsed": 0.017,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421604,
+    "command": "#GETLIMIT 3",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95421605,
+    "command": "#GETPID 3",
+    "elapsed": 0.016,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J3  OL:",
+      "KP:2000",
+      "KI:200",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95421606,
+    "command": "#REBOOT 4",
+    "elapsed": 0.003,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95421607,
+    "command": "#ONLINE 4",
+    "elapsed": 0.004,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK node=4 OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421608,
+    "command": "#ONLINE",
+    "elapsed": 0.018,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421609,
+    "command": "#GETLIMIT 4",
+    "elapsed": 0.009,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95421610,
+    "command": "#GETPID 4",
+    "elapsed": 0.016,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J4  OL:",
+      "KP:2000",
+      "KI:200",
+      "KD:300",
+      "KV:120",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95421611,
+    "command": "#REBOOT 5",
+    "elapsed": 0.003,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95421612,
+    "command": "#ONLINE 5",
+    "elapsed": 0.004,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK node=5 OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421613,
+    "command": "#ONLINE",
+    "elapsed": 0.017,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421614,
+    "command": "#GETLIMIT 5",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95421615,
+    "command": "#GETPID 5",
+    "elapsed": 0.017,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J5  OL:",
+      "KP:1000",
+      "KI:300",
+      "KD:250",
+      "KV:80",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95421616,
+    "command": "#REBOOT 6",
+    "elapsed": 0.002,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95421617,
+    "command": "#ONLINE 6",
+    "elapsed": 0.005,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK node=6 OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421618,
+    "command": "#ONLINE",
+    "elapsed": 0.018,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421619,
+    "command": "#GETLIMIT 6",
+    "elapsed": 0.01,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95421620,
+    "command": "#GETPID 6",
+    "elapsed": 0.016,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J6  OL:",
+      "KP:200",
+      "KI:300",
+      "KD:250",
+      "KV:80",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95421621,
+    "command": "#REBOOT 7",
+    "elapsed": 0.001,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95421622,
+    "command": "#ONLINE 7",
+    "elapsed": 0.005,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK node=7 OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421623,
+    "command": "#ONLINE",
+    "elapsed": 0.018,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95421624,
+    "command": "#GETLIMIT 7",
+    "elapsed": 0.009,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  },
+  {
+    "request": 95421625,
+    "command": "#GETPID 7",
+    "elapsed": 0.012,
+    "terminal": "GetPid OK STATE:NORMAL",
+    "lines": [
+      "J7  OL:",
+      "KP:200",
+      "KI:3",
+      "KD:2",
+      "KV:80",
+      "GetPid OK STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 95421626,
+    "command": "#STATUS",
+    "elapsed": 0.016,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:853931 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.05",
+      "CAN_TX TRY:854205 SENT:854205 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:854205 ABORT:0 ERROR:0 LAST_ERR:347 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=15ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=13ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-0.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=0ms angle=-0.03 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.99 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95421627,
+    "command": "#REBOOT 0",
+    "elapsed": 0.003,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95422023,
+    "command": "#STATUS",
+    "elapsed": 0.023,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:15331 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.05",
+      "CAN_TX TRY:15337 SENT:15337 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:15337 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=3ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=16ms angle=-0.00 finished=0 stalled=0",
+      "J[4] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=11ms angle=-0.03 finished=0 stalled=0",
+      "HD[7] OL age=9ms angle=-0.99 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95422024,
+    "command": "#ONLINE",
+    "elapsed": 0.02,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95422025,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0"
+    ]
+  },
+  {
+    "request": 95422026,
+    "command": "#REBOOT",
+    "elapsed": 0.002,
+    "terminal": "Reboot OK",
+    "lines": [
+      "Reboot OK"
+    ]
+  },
+  {
+    "request": 95422145,
+    "command": "#STATUS",
+    "elapsed": 0.018,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:16752 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-195.05",
+      "CAN_TX TRY:16758 SENT:16758 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:16758 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.3 BUILD:Nov 23 2026 15:00:30",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=0ms angle=-0.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-0.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=-0.03 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.99 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95422146,
+    "command": "#ONLINE",
+    "elapsed": 0.016,
+    "terminal": "Online End",
+    "lines": [
+      "Online OK all_online",
+      "J[1] OL",
+      "J[2] OL",
+      "J[3] OL",
+      "J[4] OL",
+      "J[5] OL",
+      "J[6] OL",
+      "HAND[7] OL",
+      "Online End"
+    ]
+  },
+  {
+    "request": 95422147,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -75.00 180.00 0.00 0.00 -0.03 H:0"
+    ]
+  }
+]

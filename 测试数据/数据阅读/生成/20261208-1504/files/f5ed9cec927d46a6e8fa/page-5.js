@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":401,"label":"原文行 20001 起","summary":"","text":"T 44996 TICK 0x1fcb3 WD 0x10101 0x1fcb0 CTRL 0x0\nT 44999 TICK 0x1fcb6 WD 0x10101 0x1fcb5 CTRL 0x0\nshutdown command invoked"}]});

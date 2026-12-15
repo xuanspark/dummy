@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"time: 1796706742062","text":"{\n  \"version\": \"1.1.414\",\n  \"time\": \"1796706742062\",\n  \"generalDiagnostics\": [],\n  \"summary\": {\n    \"filesAnalyzed\": 305,\n    \"errorCount\": 0,\n    \"warningCount\": 0,\n    \"informationCount\": 0,\n    \"timeInSec\": 16.403\n  }\n}"}]});

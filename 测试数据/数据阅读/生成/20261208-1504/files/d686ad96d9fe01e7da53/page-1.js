@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"显示行 1 起","summary":"","text":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"SerialMonitorSettings\" PortName=\"COM7\" BaudRate=\"115200\" LineEndingsIndex=\"1\" ShowStatusWidget=\"true\" />\n</project>"}]});

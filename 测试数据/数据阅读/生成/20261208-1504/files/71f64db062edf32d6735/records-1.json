@@ -1,0 +1,156 @@
+[
+  {
+    "case": "S04-fixed",
+    "category": "采点修复复测",
+    "expected": "保存37%开度",
+    "actual": {
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_action": "percent",
+      "hand_percent": 37.0,
+      "speed": 5.0,
+      "dwell_ms": 0,
+      "time_ms": 0,
+      "kind": "manual",
+      "note": ""
+    },
+    "passed": true,
+    "timestamp": "2026-11-24T17:33:42.933229+00:00"
+  },
+  {
+    "case": "S05-fixed",
+    "category": "采点回放复测",
+    "expected": "先100%再回放恢复37%",
+    "actual": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 15,
+      "requires_review": false
+    },
+    "passed": true,
+    "timestamp": "2026-11-24T17:33:43.990189+00:00",
+    "before": {
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 100.0,
+      "runtime": "ros2",
+      "active_task_id": null,
+      "status_age_ms": 1,
+      "requires_review": false
+    },
+    "task": {
+      "id": "be5eb8ed4957450bb2a2896497a6103e",
+      "snapshot": {
+        "program": {
+          "id": 44,
+          "name": "修复后手爪采点",
+          "note": "论文补测隔离数据",
+          "revision": 2,
+          "created_at": "2026-11-24T17:33:41.265097+00:00",
+          "updated_at": "2026-11-24T17:33:41.919908+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "percent",
+              "hand_percent": 37.0,
+              "speed": 5.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "succeeded",
+      "runtime": "ros2",
+      "created_at": "2026-11-24T17:33:42.477773+00:00",
+      "updated_at": "2026-11-24T17:33:42.704030+00:00",
+      "progress": {
+        "state": "succeeded",
+        "message": "程序执行完成",
+        "completed_points": 1
+      },
+      "events": [
+        {
+          "id": 149,
+          "created_at": "2026-11-24T17:33:42.478071+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 150,
+          "created_at": "2026-11-24T17:33:42.490855+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 151,
+          "created_at": "2026-11-24T17:33:42.696253+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 111,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 152,
+          "created_at": "2026-11-24T17:33:42.704130+00:00",
+          "state": "succeeded",
+          "message": "程序执行完成",
+          "completed_points": 1
+        }
+      ]
+    }
+  }
+]

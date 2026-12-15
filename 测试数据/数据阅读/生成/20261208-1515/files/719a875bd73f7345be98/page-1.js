@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"extends\": \"./tsconfig.app.json\",\n  \"include\": [\n    \"env.d.ts\",\n    \"src/**/*\",\n    \"src/**/*.vue\",\n    \"vite.config.mts\"\n  ]\n}"}]});

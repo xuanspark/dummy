@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"经济款结构件J6减速比50  Core-STM32F4-fw-jjk-50.bin\n经济款结构件J6减速比1  Core-STM32F4-fw-jjk-1.bin\n任同学结构件J6减速比50  Core-STM32F4-fw-rtx-50.bin\n任同学结构件J6减速比1  Core-STM32F4-fw-rtx-1.bin\n\n主要修改了auk分支下四个文件或之前刷上面的无需手动改\ncan_protocol.cpp\nascii_protocol.cpp\ndummy_robot.cpp\ndummy_robot.h"}]});

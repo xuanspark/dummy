@@ -1,0 +1,1656 @@
+[
+  {
+    "event": "error",
+    "timestamp": "2026-12-05T16:52:34.459448+08:00",
+    "error": "开始前需位于HOME附近，请先使用【准备下一组：使能并回HOME】",
+    "trial": null
+  },
+  {
+    "event": "prepared",
+    "timestamp": "2026-12-05T16:52:53.596257+08:00",
+    "actual": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.88
+    ],
+    "status": [
+      "Status OK STATE:NORMAL CAN_RX:38524 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:38534 SENT:38534 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:38534 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=6ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=1ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=11ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=1 stalled=0",
+      "HD[7] OL age=3ms angle=-0.88 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "event": "start",
+    "timestamp": "2026-12-05T16:53:12.021630+08:00",
+    "trial": {
+      "id": 1796460792021606100,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 69704.8354198,
+      "started_at": "2026-12-05T16:53:12.021609+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 1,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "error",
+    "timestamp": "2026-12-05T16:53:40.309725+08:00",
+    "error": "J2超出范围：-75°～90°，当前为97°",
+    "trial": {
+      "id": 1796460792021606100,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 69704.8354198,
+      "started_at": "2026-12-05T16:53:12.021609+08:00",
+      "errors": 1,
+      "modifications": 0,
+      "button_steps": 2,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T16:53:47.553827+08:00",
+    "trial_id": 1796460792021606100,
+    "index": 0,
+    "joints_deg": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 35.532213999991654
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T16:54:02.262382+08:00",
+    "trial_id": 1796460792021606100,
+    "index": 1,
+    "joints_deg": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 50.240770799995516
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T16:54:14.571253+08:00",
+    "trial_id": 1796460792021606100,
+    "index": 2,
+    "joints_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 62.54964119999204
+  },
+  {
+    "event": "hand_reference",
+    "timestamp": "2026-12-05T16:54:22.327734+08:00",
+    "trial_id": 1796460792021606100,
+    "command": "!HD_O"
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T16:54:48.058678+08:00",
+    "trial_id": 1796460792021606100,
+    "loop": 1,
+    "index": 0,
+    "target": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0,
+      -0.74
+    ],
+    "joints_target": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0
+    ],
+    "joints_actual": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.74,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.74,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.74,
+    "elapsed_s": 25.730873799999245
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T16:55:05.310496+08:00",
+    "trial_id": 1796460792021606100,
+    "loop": 1,
+    "index": 1,
+    "target": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0,
+      -0.54
+    ],
+    "joints_target": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0
+    ],
+    "joints_actual": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.54,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.54,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.54,
+    "elapsed_s": 17.251758600003086
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T16:55:25.322169+08:00",
+    "trial_id": 1796460792021606100,
+    "loop": 1,
+    "index": 2,
+    "target": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      0.0,
+      -0.0,
+      90.0,
+      0.0,
+      -0.0,
+      0.0,
+      -0.41
+    ],
+    "joints_target": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "joints_actual": [
+      0.0,
+      -0.0,
+      90.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.41,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.41,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.41,
+    "elapsed_s": 20.011567200010177
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T16:55:50.929461+08:00",
+    "trial_id": 1796460792021606100,
+    "loop": 2,
+    "index": 0,
+    "target": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0,
+      -0.33
+    ],
+    "joints_target": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0
+    ],
+    "joints_actual": [
+      90.0,
+      88.0,
+      90.0,
+      27.0,
+      35.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.33,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.33,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.33,
+    "elapsed_s": 25.607207799999742
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T16:56:08.204959+08:00",
+    "trial_id": 1796460792021606100,
+    "loop": 2,
+    "index": 1,
+    "target": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0,
+      -0.28
+    ],
+    "joints_target": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0
+    ],
+    "joints_actual": [
+      60.0,
+      28.0,
+      60.0,
+      59.0,
+      70.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.28,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.28,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.28,
+    "elapsed_s": 17.275397099991096
+  },
+  {
+    "event": "result",
+    "timestamp": "2026-12-05T16:56:38.208787+08:00",
+    "trial": {
+      "id": 1796460792021606100,
+      "mode": "GUI",
+      "points": [
+        [
+          90.0,
+          88.0,
+          90.0,
+          27.0,
+          35.0,
+          0.0,
+          0.0
+        ],
+        [
+          60.0,
+          28.0,
+          60.0,
+          59.0,
+          70.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "failed",
+      "started_monotonic": 69704.8354198,
+      "started_at": "2026-12-05T16:53:12.021609+08:00",
+      "errors": 1,
+      "modifications": 0,
+      "button_steps": 6,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 69.59281170000031,
+      "hand_reference_state": "succeeded",
+      "total_s": 206.18716739999945,
+      "execution_s": 136.59435569999914,
+      "session_total_s": 206.18717289999768
+    }
+  },
+  {
+    "event": "error",
+    "timestamp": "2026-12-05T16:56:38.209296+08:00",
+    "error": "事务 96461229 等待超时，未自动恢复或补发",
+    "trial": {
+      "id": 1796460792021606100,
+      "mode": "GUI",
+      "points": [
+        [
+          90.0,
+          88.0,
+          90.0,
+          27.0,
+          35.0,
+          0.0,
+          0.0
+        ],
+        [
+          60.0,
+          28.0,
+          60.0,
+          59.0,
+          70.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "failed",
+      "started_monotonic": 69704.8354198,
+      "started_at": "2026-12-05T16:53:12.021609+08:00",
+      "errors": 1,
+      "modifications": 0,
+      "button_steps": 6,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 69.59281170000031,
+      "hand_reference_state": "succeeded",
+      "total_s": 206.18716739999945,
+      "execution_s": 136.59435569999914,
+      "session_total_s": 206.18717289999768
+    }
+  },
+  {
+    "event": "prepared",
+    "timestamp": "2026-12-05T17:14:40.521659+08:00",
+    "actual": [
+      0.0,
+      -0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.85
+    ],
+    "status": [
+      "Status OK STATE:NORMAL CAN_RX:96261 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:96276 SENT:96276 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:96276 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=5ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=0ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=14ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=11ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=9ms angle=0.00 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-0.85 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "event": "start",
+    "timestamp": "2026-12-05T17:14:43.978278+08:00",
+    "trial": {
+      "id": 1796462083978254700,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 70996.7920678,
+      "started_at": "2026-12-05T17:14:43.978257+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 1,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:15:01.039071+08:00",
+    "trial_id": 1796462083978254700,
+    "index": 0,
+    "joints_deg": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 17.060810499999207
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:15:25.964542+08:00",
+    "trial_id": 1796462083978254700,
+    "index": 1,
+    "joints_deg": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 41.986282500001835
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:15:31.548148+08:00",
+    "trial_id": 1796462083978254700,
+    "index": 2,
+    "joints_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 47.56988720000663
+  },
+  {
+    "event": "hand_reference",
+    "timestamp": "2026-12-05T17:15:33.674289+08:00",
+    "trial_id": 1796462083978254700,
+    "command": "!HD_O"
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T17:15:51.090731+08:00",
+    "trial_id": 1796462083978254700,
+    "loop": 1,
+    "index": 0,
+    "target": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0,
+      -0.74
+    ],
+    "joints_target": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0
+    ],
+    "joints_actual": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.74,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.74,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.74,
+    "elapsed_s": 17.41639070000383
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T17:16:02.788921+08:00",
+    "trial_id": 1796462083978254700,
+    "loop": 1,
+    "index": 1,
+    "target": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0,
+      -0.5
+    ],
+    "joints_target": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0
+    ],
+    "joints_actual": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.5,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.5,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.5,
+    "elapsed_s": 11.698129099997459
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T17:16:28.380558+08:00",
+    "trial_id": 1796462083978254700,
+    "loop": 1,
+    "index": 2,
+    "target": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      0.0,
+      -0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.39
+    ],
+    "joints_target": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "joints_actual": [
+      0.0,
+      -0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.39,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.39,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.39,
+    "elapsed_s": 25.59156339999754
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T17:16:45.631488+08:00",
+    "trial_id": 1796462083978254700,
+    "loop": 2,
+    "index": 0,
+    "target": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0,
+      -0.33
+    ],
+    "joints_target": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0
+    ],
+    "joints_actual": [
+      50.0,
+      50.0,
+      90.0,
+      60.0,
+      19.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.33,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.33,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.33,
+    "elapsed_s": 17.25085100000433
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T17:16:57.308183+08:00",
+    "trial_id": 1796462083978254700,
+    "loop": 2,
+    "index": 1,
+    "target": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0,
+      -0.29
+    ],
+    "joints_target": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0
+    ],
+    "joints_actual": [
+      90.0,
+      80.0,
+      90.0,
+      70.0,
+      19.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.29,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.29,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.29,
+    "elapsed_s": 11.676428699996904
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T17:17:22.864391+08:00",
+    "trial_id": 1796462083978254700,
+    "loop": 2,
+    "index": 2,
+    "target": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual": [
+      0.0,
+      -0.0,
+      90.0,
+      -0.01,
+      -0.0,
+      0.0,
+      -0.26
+    ],
+    "joints_target": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "joints_actual": [
+      0.0,
+      -0.0,
+      90.0,
+      -0.01,
+      -0.0,
+      0.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.26,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.26,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.01,
+    "max_error_deg": 0.26,
+    "elapsed_s": 25.556148899995605
+  },
+  {
+    "event": "result",
+    "timestamp": "2026-12-05T17:17:22.864452+08:00",
+    "trial": {
+      "id": 1796462083978254700,
+      "mode": "GUI",
+      "points": [
+        [
+          50.0,
+          50.0,
+          90.0,
+          60.0,
+          19.0,
+          0.0,
+          0.0
+        ],
+        [
+          90.0,
+          80.0,
+          90.0,
+          70.0,
+          19.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "succeeded",
+      "started_monotonic": 70996.7920678,
+      "started_at": "2026-12-05T17:14:43.978257+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 5,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 48.984032200009096,
+      "hand_reference_state": "succeeded",
+      "playback_state": "succeeded",
+      "total_s": 158.88619070001005,
+      "execution_s": 109.90215850000095,
+      "session_total_s": 158.88619440000912
+    }
+  },
+  {
+    "event": "record_rejected",
+    "timestamp": "2026-12-05T17:18:43.643591+08:00",
+    "reason": "当前未处于点位录入阶段"
+  },
+  {
+    "event": "review",
+    "timestamp": "2026-12-05T17:19:01.902682+08:00",
+    "trial_id": 1796462083978254700,
+    "review": "很简单，过程很流畅"
+  },
+  {
+    "event": "start",
+    "timestamp": "2026-12-05T17:19:08.075812+08:00",
+    "trial": {
+      "id": 1796462348075783700,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 71260.8895967,
+      "started_at": "2026-12-05T17:19:08.075786+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 1,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "error",
+    "timestamp": "2026-12-05T17:19:11.609035+08:00",
+    "error": "J2超出范围：-75°～90°，当前为110°",
+    "trial": {
+      "id": 1796462348075783700,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 71260.8895967,
+      "started_at": "2026-12-05T17:19:08.075786+08:00",
+      "errors": 1,
+      "modifications": 0,
+      "button_steps": 2,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "error",
+    "timestamp": "2026-12-05T17:19:32.988368+08:00",
+    "error": "J5超出范围：-100°～100°，当前为124°",
+    "trial": {
+      "id": 1796462348075783700,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 71260.8895967,
+      "started_at": "2026-12-05T17:19:08.075786+08:00",
+      "errors": 2,
+      "modifications": 0,
+      "button_steps": 3,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "error",
+    "timestamp": "2026-12-05T17:19:34.724397+08:00",
+    "error": "J5超出范围：-100°～100°，当前为124°",
+    "trial": {
+      "id": 1796462348075783700,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 71260.8895967,
+      "started_at": "2026-12-05T17:19:08.075786+08:00",
+      "errors": 3,
+      "modifications": 0,
+      "button_steps": 4,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:19:39.029172+08:00",
+    "trial_id": 1796462348075783700,
+    "index": 0,
+    "joints_deg": [
+      70.0,
+      90.0,
+      170.0,
+      110.0,
+      100.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      70.0,
+      90.0,
+      170.0,
+      110.0,
+      100.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 30.953384199994616
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:20:04.049758+08:00",
+    "trial_id": 1796462348075783700,
+    "index": 1,
+    "joints_deg": [
+      30.0,
+      90.0,
+      100.0,
+      80.0,
+      10.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      30.0,
+      90.0,
+      100.0,
+      80.0,
+      10.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 55.97397059999639
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:20:12.997434+08:00",
+    "trial_id": 1796462348075783700,
+    "index": 2,
+    "joints_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 64.92164600000251
+  },
+  {
+    "event": "hand_reference",
+    "timestamp": "2026-12-05T17:20:16.281610+08:00",
+    "trial_id": 1796462348075783700,
+    "command": "!HD_O"
+  },
+  {
+    "event": "result",
+    "timestamp": "2026-12-05T17:20:46.284320+08:00",
+    "trial": {
+      "id": 1796462348075783700,
+      "mode": "GUI",
+      "points": [
+        [
+          70.0,
+          90.0,
+          170.0,
+          110.0,
+          100.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          90.0,
+          100.0,
+          80.0,
+          10.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "failed",
+      "started_monotonic": 71260.8895967,
+      "started_at": "2026-12-05T17:19:08.075786+08:00",
+      "errors": 3,
+      "modifications": 0,
+      "button_steps": 8,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 67.20575199999439,
+      "hand_reference_state": "succeeded",
+      "total_s": 98.20852359999844,
+      "execution_s": 31.002771600004053,
+      "session_total_s": 98.20852870000817
+    }
+  },
+  {
+    "event": "error",
+    "timestamp": "2026-12-05T17:20:46.284686+08:00",
+    "error": "事务 96463052 等待超时，未自动恢复或补发",
+    "trial": {
+      "id": 1796462348075783700,
+      "mode": "GUI",
+      "points": [
+        [
+          70.0,
+          90.0,
+          170.0,
+          110.0,
+          100.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          90.0,
+          100.0,
+          80.0,
+          10.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "failed",
+      "started_monotonic": 71260.8895967,
+      "started_at": "2026-12-05T17:19:08.075786+08:00",
+      "errors": 3,
+      "modifications": 0,
+      "button_steps": 8,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 67.20575199999439,
+      "hand_reference_state": "succeeded",
+      "total_s": 98.20852359999844,
+      "execution_s": 31.002771600004053,
+      "session_total_s": 98.20852870000817
+    }
+  },
+  {
+    "event": "prepared",
+    "timestamp": "2026-12-05T17:23:09.995621+08:00",
+    "actual": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      -194.21
+    ],
+    "status": [
+      "Status OK STATE:NORMAL CAN_RX:223470 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:223505 SENT:223505 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:223505 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=6ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=1ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-194.21 finished=1 stalled=1",
+      "Status End"
+    ]
+  },
+  {
+    "event": "start",
+    "timestamp": "2026-12-05T17:23:13.662591+08:00",
+    "trial": {
+      "id": 1796462593662550500,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 71506.4763649,
+      "started_at": "2026-12-05T17:23:13.662555+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 1,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 2,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:23:25.027459+08:00",
+    "trial_id": 1796462593662550500,
+    "index": 0,
+    "joints_deg": [
+      5.0,
+      7.0,
+      90.0,
+      1.0,
+      6.0,
+      7.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      5.0,
+      7.0,
+      90.0,
+      1.0,
+      6.0,
+      7.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 11.364903400011826
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:23:40.292483+08:00",
+    "trial_id": 1796462593662550500,
+    "index": 1,
+    "joints_deg": [
+      10.0,
+      21.0,
+      90.0,
+      11.0,
+      13.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      10.0,
+      21.0,
+      90.0,
+      11.0,
+      13.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 26.629925700006424
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-12-05T17:23:45.337217+08:00",
+    "trial_id": 1796462593662550500,
+    "index": 2,
+    "joints_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 31.674660300006508
+  },
+  {
+    "event": "hand_reference",
+    "timestamp": "2026-12-05T17:23:47.717739+08:00",
+    "trial_id": 1796462593662550500,
+    "command": "!HD_O"
+  },
+  {
+    "event": "execute_point",
+    "timestamp": "2026-12-05T17:23:50.426768+08:00",
+    "trial_id": 1796462593662550500,
+    "loop": 1,
+    "index": 0,
+    "target": [
+      5.0,
+      7.0,
+      90.0,
+      1.0,
+      6.0,
+      7.0,
+      0.0
+    ],
+    "actual": [
+      5.0,
+      7.0,
+      90.0,
+      1.0,
+      6.0,
+      7.0,
+      -0.74
+    ],
+    "joints_target": [
+      5.0,
+      7.0,
+      90.0,
+      1.0,
+      6.0,
+      7.0
+    ],
+    "joints_actual": [
+      5.0,
+      7.0,
+      90.0,
+      1.0,
+      6.0,
+      7.0
+    ],
+    "hand_target": 0.0,
+    "hand_actual": -0.74,
+    "hand_percent_target": 0,
+    "hand_error_deg": 0.74,
+    "hand_tolerance_deg": 2.0438,
+    "joints_max_error_deg": 0.0,
+    "max_error_deg": 0.74,
+    "elapsed_s": 2.7089759999944363
+  },
+  {
+    "event": "result",
+    "timestamp": "2026-12-05T17:24:20.437172+08:00",
+    "trial": {
+      "id": 1796462593662550500,
+      "mode": "GUI",
+      "points": [
+        [
+          5.0,
+          7.0,
+          90.0,
+          1.0,
+          6.0,
+          7.0,
+          0.0
+        ],
+        [
+          10.0,
+          21.0,
+          90.0,
+          11.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "failed",
+      "started_monotonic": 71506.4763649,
+      "started_at": "2026-12-05T17:23:13.662555+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 5,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 2,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 33.4141929000034,
+      "hand_reference_state": "succeeded",
+      "total_s": 66.77461060001224,
+      "execution_s": 33.36041770000884,
+      "session_total_s": 66.77461410000979
+    }
+  },
+  {
+    "event": "error",
+    "timestamp": "2026-12-05T17:24:20.437542+08:00",
+    "error": "事务 96462855 等待超时，未自动恢复或补发",
+    "trial": {
+      "id": 1796462593662550500,
+      "mode": "GUI",
+      "points": [
+        [
+          5.0,
+          7.0,
+          90.0,
+          1.0,
+          6.0,
+          7.0,
+          0.0
+        ],
+        [
+          10.0,
+          21.0,
+          90.0,
+          11.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "failed",
+      "started_monotonic": 71506.4763649,
+      "started_at": "2026-12-05T17:23:13.662555+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 5,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.6.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 3,
+      "planned_groups": 2,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 33.4141929000034,
+      "hand_reference_state": "succeeded",
+      "total_s": 66.77461060001224,
+      "execution_s": 33.36041770000884,
+      "session_total_s": 66.77461410000979
+    }
+  }
+]

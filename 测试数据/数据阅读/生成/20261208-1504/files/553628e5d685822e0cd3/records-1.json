@@ -1,0 +1,78 @@
+[
+  {
+    "at": "2026-12-07T14:37:34.961362+08:00",
+    "event": "started",
+    "edition": "local",
+    "pid": 23256,
+    "cpu_hard_cap_percent": 2,
+    "configuration": {
+      "frontend": "http://127.0.0.1:5177",
+      "backend": null,
+      "minimized": true
+    }
+  },
+  {
+    "at": "2026-12-07T14:37:35.033442+08:00",
+    "event": "frontend_reused",
+    "url": "http://127.0.0.1:5177",
+    "metadata": {
+      "application": "t3-workbench",
+      "edition": "local",
+      "mode": "development",
+      "backend": "http://127.0.0.1:8136",
+      "hmr": true
+    }
+  },
+  {
+    "at": "2026-12-07T14:37:40.507113+08:00",
+    "event": "resources",
+    "snapshot": {
+      "monotonic": 234374.5197513,
+      "host_memory_percent": 86.5,
+      "available_mib": 2095.50390625,
+      "test_memory_percent": 1.8172308628689113,
+      "cpu_seconds": 2.171875,
+      "logical_cpus": 16,
+      "pids": [
+        19432,
+        23256,
+        35044,
+        40088,
+        40808,
+        47420,
+        49812
+      ],
+      "test_cpu_percent": 2.2454781990100354
+    },
+    "reasons": []
+  },
+  {
+    "at": "2026-12-07T14:37:44.090868+08:00",
+    "event": "page_loaded",
+    "url": "http://127.0.0.1:5177/"
+  },
+  {
+    "at": "2026-12-07T14:37:45.252815+08:00",
+    "event": "reuse_verification",
+    "result": {
+      "checks": {
+        "pageRendered": true,
+        "existingFrontendReused": true,
+        "duplicateExitsWithoutWindow": true
+      },
+      "errors": [],
+      "frontend": "http://127.0.0.1:5177",
+      "backend": "http://127.0.0.1:8136",
+      "before_close": {
+        "ok": true,
+        "version": "1.6.1",
+        "runtime": "serial"
+      }
+    }
+  },
+  {
+    "at": "2026-12-07T14:37:45.255756+08:00",
+    "event": "window_closed",
+    "backend_retained": true
+  }
+]

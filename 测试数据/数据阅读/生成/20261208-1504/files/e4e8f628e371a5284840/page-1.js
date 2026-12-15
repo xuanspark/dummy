@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"  ➜  Local:   http://127.0.0.1:5187/\n14:35:29 [vite] (client) hmr update /@fs/D:/Desktop/t3/desktop/tests/hmr-probe.css\n14:35:49 [vite] (client) hmr update /@fs/D:/Desktop/t3/desktop/tests/hmr-probe.css"}]});

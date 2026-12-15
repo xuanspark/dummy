@@ -1,0 +1,308 @@
+[
+  {
+    "event": "prepared",
+    "timestamp": "2026-11-26T00:45:51.543192+08:00",
+    "actual": [
+      0.0,
+      -0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.8
+    ],
+    "status": [
+      "Status OK STATE:NORMAL CAN_RX:388458 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:388466 SENT:388466 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:388466 ABORT:0 ERROR:0 LAST_ERR:0 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=16ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=11ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=7ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=2ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=9ms angle=0.00 finished=1 stalled=0",
+      "HD[7] OL age=7ms angle=-0.80 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "event": "record_rejected",
+    "timestamp": "2026-11-26T00:46:08.458668+08:00",
+    "reason": "当前未处于点位录入阶段"
+  },
+  {
+    "event": "start",
+    "timestamp": "2026-11-26T00:46:12.826637+08:00",
+    "trial": {
+      "id": 1795625172826609300,
+      "mode": "GUI",
+      "points": [],
+      "state": "recording",
+      "started_monotonic": 477490.3097155,
+      "started_at": "2026-11-26T00:46:12.826612+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 1,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.5.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 4,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback"
+    }
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-11-26T00:46:15.546947+08:00",
+    "trial_id": 1795625172826609300,
+    "index": 0,
+    "joints_deg": [
+      50.0,
+      98.0,
+      80.0,
+      29.0,
+      30.0,
+      20.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      50.0,
+      98.0,
+      80.0,
+      29.0,
+      30.0,
+      20.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 2.7203308999887668
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-11-26T00:46:37.557378+08:00",
+    "trial_id": 1795625172826609300,
+    "index": 1,
+    "joints_deg": [
+      0.0,
+      30.0,
+      30.0,
+      90.0,
+      0.0,
+      7.0
+    ],
+    "hand_raw_deg": 10.0,
+    "point_deg": [
+      0.0,
+      30.0,
+      30.0,
+      90.0,
+      0.0,
+      7.0,
+      10.0
+    ],
+    "samples": [],
+    "elapsed_s": 24.730763200030196
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-11-26T00:46:58.526338+08:00",
+    "trial_id": 1795625172826609300,
+    "index": 2,
+    "joints_deg": [
+      70.0,
+      98.0,
+      32.0,
+      79.0,
+      10.0,
+      60.0
+    ],
+    "hand_raw_deg": 100.0,
+    "point_deg": [
+      70.0,
+      98.0,
+      32.0,
+      79.0,
+      10.0,
+      60.0,
+      100.0
+    ],
+    "samples": [],
+    "elapsed_s": 45.69972350000171
+  },
+  {
+    "event": "point",
+    "timestamp": "2026-11-26T00:47:07.893757+08:00",
+    "trial_id": 1795625172826609300,
+    "index": 3,
+    "joints_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hand_raw_deg": 0.0,
+    "point_deg": [
+      0.0,
+      0.0,
+      90.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "samples": [],
+    "elapsed_s": 55.06714090000605
+  },
+  {
+    "event": "hand_reference",
+    "timestamp": "2026-11-26T00:47:10.556801+08:00",
+    "trial_id": 1795625172826609300,
+    "command": "!HD_O"
+  },
+  {
+    "event": "result",
+    "timestamp": "2026-11-26T00:47:10.577960+08:00",
+    "trial": {
+      "id": 1795625172826609300,
+      "mode": "GUI",
+      "points": [
+        [
+          50.0,
+          98.0,
+          80.0,
+          29.0,
+          30.0,
+          20.0,
+          0.0
+        ],
+        [
+          0.0,
+          30.0,
+          30.0,
+          90.0,
+          0.0,
+          7.0,
+          10.0
+        ],
+        [
+          70.0,
+          98.0,
+          32.0,
+          79.0,
+          10.0,
+          60.0,
+          100.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "failed",
+      "started_monotonic": 477490.3097155,
+      "started_at": "2026-11-26T00:46:12.826612+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 6,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.5.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 4,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 56.996920500008855,
+      "hand_reference_state": "succeeded",
+      "total_s": 57.751339700014796,
+      "execution_s": 0.7544192000059411,
+      "session_total_s": 57.75134389998857
+    }
+  },
+  {
+    "event": "error",
+    "timestamp": "2026-11-26T00:47:10.578663+08:00",
+    "error": "Move Error: bad_args",
+    "trial": {
+      "id": 1795625172826609300,
+      "mode": "GUI",
+      "points": [
+        [
+          50.0,
+          98.0,
+          80.0,
+          29.0,
+          30.0,
+          20.0,
+          0.0
+        ],
+        [
+          0.0,
+          30.0,
+          30.0,
+          90.0,
+          0.0,
+          7.0,
+          10.0
+        ],
+        [
+          70.0,
+          98.0,
+          32.0,
+          79.0,
+          10.0,
+          60.0,
+          100.0
+        ],
+        [
+          0.0,
+          0.0,
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state": "failed",
+      "started_monotonic": 477490.3097155,
+      "started_at": "2026-11-26T00:46:12.826612+08:00",
+      "errors": 0,
+      "modifications": 0,
+      "button_steps": 6,
+      "target_j1": null,
+      "source": "现场实验控制台",
+      "loops": 2,
+      "speed": 5,
+      "dwell_ms": 0,
+      "practice": false,
+      "tool_version": "1.5.1",
+      "task_scheme": "GUI_USER_DEFINED_POINTS_V2",
+      "point_count": 4,
+      "planned_groups": 5,
+      "point_policy": "gui_defined_feedback",
+      "entry_s": 56.996920500008855,
+      "hand_reference_state": "succeeded",
+      "total_s": 57.751339700014796,
+      "execution_s": 0.7544192000059411,
+      "session_total_s": 57.75134389998857
+    }
+  }
+]

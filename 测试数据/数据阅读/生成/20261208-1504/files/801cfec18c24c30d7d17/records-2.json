@@ -1,0 +1,2800 @@
+[
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 45,
+    "source_sequence": null,
+    "publish_ns": 1795540972794324817,
+    "receive_ns": 1795540972797681288,
+    "latency_ms": 3.356471,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540972,
+          "nanosec": 794324817
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:52.797732+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 45,
+    "source_sequence": null,
+    "publish_ns": 1795540972794324817,
+    "receive_ns": 1795540972797975648,
+    "latency_ms": 3.650831,
+    "message": {
+      "stamp": {
+        "sec": 1795540972,
+        "nanosec": 794324817
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:52.798013+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/get_limits",
+    "request": {},
+    "response": {
+      "lower_deg": [
+        -170.0,
+        -75.0,
+        35.0,
+        -180.0,
+        -100.0,
+        -180.0
+      ],
+      "upper_deg": [
+        170.0,
+        90.0,
+        180.0,
+        180.0,
+        100.0,
+        180.0
+      ],
+      "source": "software"
+    },
+    "sent_ns": 1795540972710469291,
+    "received_ns": 1795540972798726518,
+    "latency_ms": 88.25893099992754,
+    "recorded_at": "2026-11-24T17:22:52.798731+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/get_limits",
+    "request": {},
+    "response": {
+      "lower_deg": [
+        -170.0,
+        -75.0,
+        35.0,
+        -180.0,
+        -100.0,
+        -180.0
+      ],
+      "upper_deg": [
+        170.0,
+        90.0,
+        180.0,
+        180.0,
+        100.0,
+        180.0
+      ],
+      "source": "software"
+    },
+    "sent_ns": 1795540972799621466,
+    "received_ns": 1795540972802124662,
+    "latency_ms": 2.505351999843697,
+    "recorded_at": "2026-11-24T17:22:52.802130+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/set_teach_mode",
+    "request": {
+      "enabled": true
+    },
+    "response": {
+      "success": true,
+      "message": "示教模式已更新"
+    },
+    "sent_ns": 1795540972803495210,
+    "received_ns": 1795540972808389461,
+    "latency_ms": 4.896185999996305,
+    "recorded_at": "2026-11-24T17:22:52.808395+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 46,
+    "source_sequence": null,
+    "publish_ns": 1795540972844437018,
+    "receive_ns": 1795540972847457792,
+    "latency_ms": 3.020774,
+    "message": {
+      "stamp": {
+        "sec": 1795540972,
+        "nanosec": 844437018
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": false,
+      "homed": true,
+      "teaching": true,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:52.847520+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 46,
+    "source_sequence": null,
+    "publish_ns": 1795540972844437018,
+    "receive_ns": 1795540972851314662,
+    "latency_ms": 6.877644,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540972,
+          "nanosec": 844437018
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:52.851363+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 5,
+    "source_sequence": null,
+    "publish_ns": 1795540972879459205,
+    "receive_ns": 1795540972883058505,
+    "latency_ms": 3.5993,
+    "message": {
+      "stamp": {
+        "sec": 1795540972,
+        "nanosec": 879459205
+      },
+      "task_id": "d32a4c6d1eba451a8ce45483a5ff7bbd",
+      "state": "succeeded",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 1,
+      "elapsed_ms": 108,
+      "message": "程序执行完成"
+    },
+    "recorded_at": "2026-11-24T17:22:52.883104+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 47,
+    "source_sequence": null,
+    "publish_ns": 1795540972894979485,
+    "receive_ns": 1795540972896666412,
+    "latency_ms": 1.686927,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540972,
+          "nanosec": 894979485
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:52.896717+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 47,
+    "source_sequence": null,
+    "publish_ns": 1795540972894979485,
+    "receive_ns": 1795540972896922888,
+    "latency_ms": 1.943403,
+    "message": {
+      "stamp": {
+        "sec": 1795540972,
+        "nanosec": 894979485
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": false,
+      "homed": true,
+      "teaching": true,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:52.896961+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/set_teach_mode",
+    "request": {
+      "enabled": false
+    },
+    "response": {
+      "success": true,
+      "message": "示教模式已更新"
+    },
+    "sent_ns": 1795540972809484515,
+    "received_ns": 1795540972899768002,
+    "latency_ms": 90.28614400017432,
+    "recorded_at": "2026-11-24T17:22:52.899773+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/set_teach_mode",
+    "request": {
+      "enabled": true
+    },
+    "response": {
+      "success": true,
+      "message": "示教模式已更新"
+    },
+    "sent_ns": 1795540972900722077,
+    "received_ns": 1795540972906250453,
+    "latency_ms": 5.530100999976639,
+    "recorded_at": "2026-11-24T17:22:52.906256+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/set_teach_mode",
+    "request": {
+      "enabled": false
+    },
+    "response": {
+      "success": true,
+      "message": "示教模式已更新"
+    },
+    "sent_ns": 1795540972907121262,
+    "received_ns": 1795540972914305901,
+    "latency_ms": 7.186754000031215,
+    "recorded_at": "2026-11-24T17:22:52.914312+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/set_teach_mode",
+    "request": {
+      "enabled": true
+    },
+    "response": {
+      "success": true,
+      "message": "示教模式已更新"
+    },
+    "sent_ns": 1795540972915210483,
+    "received_ns": 1795540972921475803,
+    "latency_ms": 6.266712999831725,
+    "recorded_at": "2026-11-24T17:22:52.921481+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/set_teach_mode",
+    "request": {
+      "enabled": false
+    },
+    "response": {
+      "success": true,
+      "message": "示教模式已更新"
+    },
+    "sent_ns": 1795540972922244749,
+    "received_ns": 1795540972928646548,
+    "latency_ms": 6.4035929999590735,
+    "recorded_at": "2026-11-24T17:22:52.928654+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/set_parameter",
+    "request": {
+      "node": 1,
+      "name": "SPEED",
+      "value": 30.0
+    },
+    "response": {
+      "success": true,
+      "message": "节点 1参数 SPEED 已设置为 30"
+    },
+    "sent_ns": 1795540972930319274,
+    "received_ns": 1795540972933603905,
+    "latency_ms": 3.2869670001218765,
+    "recorded_at": "2026-11-24T17:22:52.933609+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/robot/set_parameter",
+    "request": {
+      "node": 8,
+      "name": "SPEED",
+      "value": 30.0
+    },
+    "response": {
+      "success": false,
+      "message": "节点必须为 0～7，0 表示全部节点"
+    },
+    "sent_ns": 1795540972934467676,
+    "received_ns": 1795540972937179659,
+    "latency_ms": 2.7140879999478784,
+    "recorded_at": "2026-11-24T17:22:52.937185+00:00"
+  },
+  {
+    "kind": "service",
+    "name": "/task/control",
+    "request": {
+      "task_id": "missing",
+      "command": "pause"
+    },
+    "response": {
+      "accepted": false,
+      "message": "任务未运行或编号不匹配"
+    },
+    "sent_ns": 1795540972938190034,
+    "received_ns": 1795540972942457020,
+    "latency_ms": 4.268581000133054,
+    "recorded_at": "2026-11-24T17:22:52.942463+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 48,
+    "source_sequence": null,
+    "publish_ns": 1795540972946012693,
+    "receive_ns": 1795540972957152597,
+    "latency_ms": 11.139904,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540972,
+          "nanosec": 946012693
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:52.957223+00:00"
+  },
+  {
+    "kind": "action_goal",
+    "task_id": "paper-action-success",
+    "goal": {
+      "task_id": "paper-action-success",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 100
+        },
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 100
+        },
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 100
+        }
+      ],
+      "loops": 1,
+      "speed_scale": 1.0,
+      "start_index": 0
+    },
+    "recorded_at": "2026-11-24T17:22:52.958521+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 48,
+    "source_sequence": null,
+    "publish_ns": 1795540972946012693,
+    "receive_ns": 1795540972965978583,
+    "latency_ms": 19.96589,
+    "message": {
+      "stamp": {
+        "sec": 1795540972,
+        "nanosec": 946012693
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:52.966076+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 6,
+    "source_sequence": null,
+    "publish_ns": 1795540972962132949,
+    "receive_ns": 1795540972966431606,
+    "latency_ms": 4.298657,
+    "message": {
+      "stamp": {
+        "sec": 1795540972,
+        "nanosec": 962132949
+      },
+      "task_id": "paper-action-success",
+      "state": "running",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 0,
+      "message": "正在执行点位"
+    },
+    "recorded_at": "2026-11-24T17:22:52.966454+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-success",
+    "feedback": {
+      "state": "running",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 0,
+      "message": "正在执行点位"
+    },
+    "recorded_at": "2026-11-24T17:22:52.967849+00:00"
+  },
+  {
+    "kind": "action_accept",
+    "task_id": "paper-action-success",
+    "accepted": true,
+    "recorded_at": "2026-11-24T17:22:52.967979+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 49,
+    "source_sequence": null,
+    "publish_ns": 1795540972994651905,
+    "receive_ns": 1795540973003936381,
+    "latency_ms": 9.284476,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540972,
+          "nanosec": 994651905
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.004119+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 49,
+    "source_sequence": null,
+    "publish_ns": 1795540972994651905,
+    "receive_ns": 1795540973004485660,
+    "latency_ms": 9.833755,
+    "message": {
+      "stamp": {
+        "sec": 1795540972,
+        "nanosec": 994651905
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.004548+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 50,
+    "source_sequence": null,
+    "publish_ns": 1795540973044792945,
+    "receive_ns": 1795540973048354896,
+    "latency_ms": 3.561951,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 44792945
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.048404+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 50,
+    "source_sequence": null,
+    "publish_ns": 1795540973044792945,
+    "receive_ns": 1795540973048610668,
+    "latency_ms": 3.817723,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 44792945
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.048669+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 7,
+    "source_sequence": null,
+    "publish_ns": 1795540973074095057,
+    "receive_ns": 1795540973094933397,
+    "latency_ms": 20.83834,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 74095057
+      },
+      "task_id": "paper-action-success",
+      "state": "dwelling",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 111,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.094975+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-success",
+    "feedback": {
+      "state": "dwelling",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 111,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.095324+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 51,
+    "source_sequence": null,
+    "publish_ns": 1795540973094180123,
+    "receive_ns": 1795540973100143455,
+    "latency_ms": 5.963332,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 94180123
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.100190+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 51,
+    "source_sequence": null,
+    "publish_ns": 1795540973094180123,
+    "receive_ns": 1795540973100393654,
+    "latency_ms": 6.213531,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 94180123
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.100432+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 52,
+    "source_sequence": null,
+    "publish_ns": 1795540973145032417,
+    "receive_ns": 1795540973148004067,
+    "latency_ms": 2.97165,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 145032417
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.148061+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 52,
+    "source_sequence": null,
+    "publish_ns": 1795540973145032417,
+    "receive_ns": 1795540973148544701,
+    "latency_ms": 3.512284,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 145032417
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.148578+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 8,
+    "source_sequence": null,
+    "publish_ns": 1795540973175085178,
+    "receive_ns": 1795540973212430663,
+    "latency_ms": 37.345485,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 175085178
+      },
+      "task_id": "paper-action-success",
+      "state": "running",
+      "point_index": 1,
+      "loop_index": 1,
+      "completed_points": 1,
+      "elapsed_ms": 212,
+      "message": "正在执行点位"
+    },
+    "recorded_at": "2026-11-24T17:22:53.212480+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-success",
+    "feedback": {
+      "state": "running",
+      "point_index": 1,
+      "loop_index": 1,
+      "completed_points": 1,
+      "elapsed_ms": 212,
+      "message": "正在执行点位"
+    },
+    "recorded_at": "2026-11-24T17:22:53.212791+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 53,
+    "source_sequence": null,
+    "publish_ns": 1795540973194233508,
+    "receive_ns": 1795540973212970589,
+    "latency_ms": 18.737081,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 194233508
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.213023+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 53,
+    "source_sequence": null,
+    "publish_ns": 1795540973194233508,
+    "receive_ns": 1795540973213225971,
+    "latency_ms": 18.992463,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 194233508
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.213267+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 54,
+    "source_sequence": null,
+    "publish_ns": 1795540973244273191,
+    "receive_ns": 1795540973256306135,
+    "latency_ms": 12.032944,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 244273191
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.256354+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 54,
+    "source_sequence": null,
+    "publish_ns": 1795540973244273191,
+    "receive_ns": 1795540973256554159,
+    "latency_ms": 12.280968,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 244273191
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.256821+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 9,
+    "source_sequence": null,
+    "publish_ns": 1795540973284793106,
+    "receive_ns": 1795540973295229925,
+    "latency_ms": 10.436819,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 284793106
+      },
+      "task_id": "paper-action-success",
+      "state": "dwelling",
+      "point_index": 1,
+      "loop_index": 1,
+      "completed_points": 1,
+      "elapsed_ms": 322,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.295298+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-success",
+    "feedback": {
+      "state": "dwelling",
+      "point_index": 1,
+      "loop_index": 1,
+      "completed_points": 1,
+      "elapsed_ms": 322,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.295784+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 55,
+    "source_sequence": null,
+    "publish_ns": 1795540973294125069,
+    "receive_ns": 1795540973296027107,
+    "latency_ms": 1.902038,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 294125069
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.296191+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 55,
+    "source_sequence": null,
+    "publish_ns": 1795540973294125069,
+    "receive_ns": 1795540973297314560,
+    "latency_ms": 3.189491,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 294125069
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.297360+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 56,
+    "source_sequence": null,
+    "publish_ns": 1795540973344919462,
+    "receive_ns": 1795540973351493914,
+    "latency_ms": 6.574452,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 344919462
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.351546+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 56,
+    "source_sequence": null,
+    "publish_ns": 1795540973344919462,
+    "receive_ns": 1795540973351758870,
+    "latency_ms": 6.839408,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 344919462
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.351795+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 10,
+    "source_sequence": null,
+    "publish_ns": 1795540973379567982,
+    "receive_ns": 1795540973393738203,
+    "latency_ms": 14.170221,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 379567982
+      },
+      "task_id": "paper-action-success",
+      "state": "dwelling",
+      "point_index": 1,
+      "loop_index": 1,
+      "completed_points": 1,
+      "elapsed_ms": 322,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.393780+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-success",
+    "feedback": {
+      "state": "running",
+      "point_index": 2,
+      "loop_index": 1,
+      "completed_points": 2,
+      "elapsed_ms": 423,
+      "message": "正在执行点位"
+    },
+    "recorded_at": "2026-11-24T17:22:53.394051+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 11,
+    "source_sequence": null,
+    "publish_ns": 1795540973385868789,
+    "receive_ns": 1795540973395061921,
+    "latency_ms": 9.193132,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 385868789
+      },
+      "task_id": "paper-action-success",
+      "state": "running",
+      "point_index": 2,
+      "loop_index": 1,
+      "completed_points": 2,
+      "elapsed_ms": 423,
+      "message": "正在执行点位"
+    },
+    "recorded_at": "2026-11-24T17:22:53.395122+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 57,
+    "source_sequence": null,
+    "publish_ns": 1795540973396024862,
+    "receive_ns": 1795540973396810657,
+    "latency_ms": 0.785795,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 396024862
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.396876+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 57,
+    "source_sequence": null,
+    "publish_ns": 1795540973396024862,
+    "receive_ns": 1795540973397129706,
+    "latency_ms": 1.104844,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 396024862
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.397193+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 58,
+    "source_sequence": null,
+    "publish_ns": 1795540973444738824,
+    "receive_ns": 1795540973450492641,
+    "latency_ms": 5.753817,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 444738824
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.450546+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 58,
+    "source_sequence": null,
+    "publish_ns": 1795540973444738824,
+    "receive_ns": 1795540973450814256,
+    "latency_ms": 6.075432,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 444738824
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.450858+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-success",
+    "feedback": {
+      "state": "dwelling",
+      "point_index": 2,
+      "loop_index": 1,
+      "completed_points": 2,
+      "elapsed_ms": 531,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.508776+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 12,
+    "source_sequence": null,
+    "publish_ns": 1795540973494131981,
+    "receive_ns": 1795540973510213923,
+    "latency_ms": 16.081942,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 494131981
+      },
+      "task_id": "paper-action-success",
+      "state": "dwelling",
+      "point_index": 2,
+      "loop_index": 1,
+      "completed_points": 2,
+      "elapsed_ms": 531,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.510261+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 59,
+    "source_sequence": null,
+    "publish_ns": 1795540973494755423,
+    "receive_ns": 1795540973510562335,
+    "latency_ms": 15.806912,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 494755423
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.510599+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 59,
+    "source_sequence": null,
+    "publish_ns": 1795540973494755423,
+    "receive_ns": 1795540973510762220,
+    "latency_ms": 16.006797,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 494755423
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.510800+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 60,
+    "source_sequence": null,
+    "publish_ns": 1795540973544815085,
+    "receive_ns": 1795540973547545807,
+    "latency_ms": 2.730722,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 544815085
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.547615+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 60,
+    "source_sequence": null,
+    "publish_ns": 1795540973544815085,
+    "receive_ns": 1795540973547884675,
+    "latency_ms": 3.06959,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 544815085
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.547923+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-success",
+    "feedback": {
+      "state": "succeeded",
+      "point_index": 2,
+      "loop_index": 1,
+      "completed_points": 3,
+      "elapsed_ms": 632,
+      "message": "程序执行完成"
+    },
+    "recorded_at": "2026-11-24T17:22:53.599692+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 61,
+    "source_sequence": null,
+    "publish_ns": 1795540973594708520,
+    "receive_ns": 1795540973600045943,
+    "latency_ms": 5.337423,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 594708520
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.600097+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 61,
+    "source_sequence": null,
+    "publish_ns": 1795540973594708520,
+    "receive_ns": 1795540973600410976,
+    "latency_ms": 5.702456,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 594708520
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.600462+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 13,
+    "source_sequence": null,
+    "publish_ns": 1795540973594689391,
+    "receive_ns": 1795540973606742924,
+    "latency_ms": 12.053533,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 594689391
+      },
+      "task_id": "paper-action-success",
+      "state": "succeeded",
+      "point_index": 2,
+      "loop_index": 1,
+      "completed_points": 3,
+      "elapsed_ms": 632,
+      "message": "程序执行完成"
+    },
+    "recorded_at": "2026-11-24T17:22:53.606787+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 14,
+    "source_sequence": null,
+    "publish_ns": 1795540973595319530,
+    "receive_ns": 1795540973608006084,
+    "latency_ms": 12.686554,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 595319530
+      },
+      "task_id": "paper-action-success",
+      "state": "succeeded",
+      "point_index": 2,
+      "loop_index": 1,
+      "completed_points": 3,
+      "elapsed_ms": 632,
+      "message": "程序执行完成"
+    },
+    "recorded_at": "2026-11-24T17:22:53.608062+00:00"
+  },
+  {
+    "kind": "action_result",
+    "task_id": "paper-action-success",
+    "elapsed_s": 0.6493971570000667,
+    "result": {
+      "status": 4,
+      "result": {
+        "state": "succeeded",
+        "completed_points": 3,
+        "message": "程序执行完成"
+      }
+    },
+    "recorded_at": "2026-11-24T17:22:53.608536+00:00"
+  },
+  {
+    "kind": "action_goal",
+    "task_id": "paper-action-cancel",
+    "goal": {
+      "task_id": "paper-action-cancel",
+      "points": [
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 1500
+        },
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 1500
+        },
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 5.0,
+          "dwell_ms": 1500
+        }
+      ],
+      "loops": 1,
+      "speed_scale": 1.0,
+      "start_index": 0
+    },
+    "recorded_at": "2026-11-24T17:22:53.612367+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-cancel",
+    "feedback": {
+      "state": "running",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 0,
+      "message": "正在执行点位"
+    },
+    "recorded_at": "2026-11-24T17:22:53.622788+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 15,
+    "source_sequence": null,
+    "publish_ns": 1795540973618086314,
+    "receive_ns": 1795540973623196421,
+    "latency_ms": 5.110107,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 618086314
+      },
+      "task_id": "paper-action-cancel",
+      "state": "running",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 0,
+      "message": "正在执行点位"
+    },
+    "recorded_at": "2026-11-24T17:22:53.623246+00:00"
+  },
+  {
+    "kind": "action_accept",
+    "task_id": "paper-action-cancel",
+    "accepted": true,
+    "recorded_at": "2026-11-24T17:22:53.624405+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 62,
+    "source_sequence": null,
+    "publish_ns": 1795540973644588889,
+    "receive_ns": 1795540973647369870,
+    "latency_ms": 2.780981,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 644588889
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.647431+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 62,
+    "source_sequence": null,
+    "publish_ns": 1795540973644588889,
+    "receive_ns": 1795540973647695455,
+    "latency_ms": 3.106566,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 644588889
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.647732+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 63,
+    "source_sequence": null,
+    "publish_ns": 1795540973694333603,
+    "receive_ns": 1795540973703786959,
+    "latency_ms": 9.453356,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 694333603
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.703855+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 63,
+    "source_sequence": null,
+    "publish_ns": 1795540973694333603,
+    "receive_ns": 1795540973704463994,
+    "latency_ms": 10.130391,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 694333603
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.704550+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-cancel",
+    "feedback": {
+      "state": "dwelling",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 108,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.728809+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 16,
+    "source_sequence": null,
+    "publish_ns": 1795540973726118746,
+    "receive_ns": 1795540973729176445,
+    "latency_ms": 3.057699,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 726118746
+      },
+      "task_id": "paper-action-cancel",
+      "state": "dwelling",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 108,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.729214+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 64,
+    "source_sequence": null,
+    "publish_ns": 1795540973744450028,
+    "receive_ns": 1795540973747368752,
+    "latency_ms": 2.918724,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 744450028
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.747424+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 64,
+    "source_sequence": null,
+    "publish_ns": 1795540973744450028,
+    "receive_ns": 1795540973747707099,
+    "latency_ms": 3.257071,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 744450028
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.747979+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 65,
+    "source_sequence": null,
+    "publish_ns": 1795540973794859195,
+    "receive_ns": 1795540973806058921,
+    "latency_ms": 11.199726,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 794859195
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.806125+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 65,
+    "source_sequence": null,
+    "publish_ns": 1795540973794859195,
+    "receive_ns": 1795540973806387965,
+    "latency_ms": 11.52877,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 794859195
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.806419+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 66,
+    "source_sequence": null,
+    "publish_ns": 1795540973844381821,
+    "receive_ns": 1795540973847626247,
+    "latency_ms": 3.244426,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 844381821
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.847680+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 66,
+    "source_sequence": null,
+    "publish_ns": 1795540973844381821,
+    "receive_ns": 1795540973847954870,
+    "latency_ms": 3.573049,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 844381821
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.848162+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 17,
+    "source_sequence": null,
+    "publish_ns": 1795540973879467002,
+    "receive_ns": 1795540973883346168,
+    "latency_ms": 3.879166,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 879467002
+      },
+      "task_id": "paper-action-cancel",
+      "state": "dwelling",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 108,
+      "message": "正在执行点位停留"
+    },
+    "recorded_at": "2026-11-24T17:22:53.883396+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 67,
+    "source_sequence": null,
+    "publish_ns": 1795540973894851840,
+    "receive_ns": 1795540973904948566,
+    "latency_ms": 10.096726,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 894851840
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.905014+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 67,
+    "source_sequence": null,
+    "publish_ns": 1795540973894851840,
+    "receive_ns": 1795540973905261049,
+    "latency_ms": 10.409209,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 894851840
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.905292+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 68,
+    "source_sequence": null,
+    "publish_ns": 1795540973944682687,
+    "receive_ns": 1795540973954770049,
+    "latency_ms": 10.087362,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 944682687
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:53.954821+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 68,
+    "source_sequence": null,
+    "publish_ns": 1795540973944682687,
+    "receive_ns": 1795540973955132596,
+    "latency_ms": 10.449909,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 944682687
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:53.955174+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 69,
+    "source_sequence": null,
+    "publish_ns": 1795540973994731678,
+    "receive_ns": 1795540974005332345,
+    "latency_ms": 10.600667,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540973,
+          "nanosec": 994731678
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:54.005386+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 69,
+    "source_sequence": null,
+    "publish_ns": 1795540973994731678,
+    "receive_ns": 1795540974005636907,
+    "latency_ms": 10.905229,
+    "message": {
+      "stamp": {
+        "sec": 1795540973,
+        "nanosec": 994731678
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:54.005685+00:00"
+  },
+  {
+    "kind": "action_cancel",
+    "task_id": "paper-action-cancel",
+    "response": {
+      "return_code": 0,
+      "goals_canceling": [
+        {
+          "goal_id": {
+            "uuid": [
+              95,
+              138,
+              55,
+              55,
+              150,
+              115,
+              75,
+              216,
+              189,
+              45,
+              219,
+              79,
+              46,
+              197,
+              108,
+              254
+            ]
+          },
+          "stamp": {
+            "sec": 1795540973,
+            "nanosec": 615489465
+          }
+        }
+      ]
+    },
+    "recorded_at": "2026-11-24T17:22:54.028514+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 18,
+    "source_sequence": null,
+    "publish_ns": 1795540974039258248,
+    "receive_ns": 1795540974049417789,
+    "latency_ms": 10.159541,
+    "message": {
+      "stamp": {
+        "sec": 1795540974,
+        "nanosec": 39258248
+      },
+      "task_id": "paper-action-cancel",
+      "state": "canceled",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 421,
+      "message": "任务已取消"
+    },
+    "recorded_at": "2026-11-24T17:22:54.049484+00:00"
+  },
+  {
+    "kind": "action_feedback",
+    "task_id": "paper-action-cancel",
+    "feedback": {
+      "state": "canceled",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 421,
+      "message": "任务已取消"
+    },
+    "recorded_at": "2026-11-24T17:22:54.056452+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 70,
+    "source_sequence": null,
+    "publish_ns": 1795540974044462647,
+    "receive_ns": 1795540974056722064,
+    "latency_ms": 12.259417,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540974,
+          "nanosec": 44462647
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:54.056764+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 70,
+    "source_sequence": null,
+    "publish_ns": 1795540974044462647,
+    "receive_ns": 1795540974056922298,
+    "latency_ms": 12.459651,
+    "message": {
+      "stamp": {
+        "sec": 1795540974,
+        "nanosec": 44462647
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:54.056959+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/task/status",
+    "receive_index": 19,
+    "source_sequence": null,
+    "publish_ns": 1795540974039661814,
+    "receive_ns": 1795540974057086303,
+    "latency_ms": 17.424489,
+    "message": {
+      "stamp": {
+        "sec": 1795540974,
+        "nanosec": 39661814
+      },
+      "task_id": "paper-action-cancel",
+      "state": "canceled",
+      "point_index": 0,
+      "loop_index": 1,
+      "completed_points": 0,
+      "elapsed_ms": 421,
+      "message": "任务已取消"
+    },
+    "recorded_at": "2026-11-24T17:22:54.057105+00:00"
+  },
+  {
+    "kind": "action_result",
+    "task_id": "paper-action-cancel",
+    "elapsed_s": 0.44619939499989414,
+    "result": {
+      "status": 5,
+      "result": {
+        "state": "canceled",
+        "completed_points": 0,
+        "message": "任务已取消"
+      }
+    },
+    "recorded_at": "2026-11-24T17:22:54.058755+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 71,
+    "source_sequence": null,
+    "publish_ns": 1795540974094855586,
+    "receive_ns": 1795540974096178278,
+    "latency_ms": 1.322692,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540974,
+          "nanosec": 94855586
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:54.096252+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 71,
+    "source_sequence": null,
+    "publish_ns": 1795540974094855586,
+    "receive_ns": 1795540974096578035,
+    "latency_ms": 1.722449,
+    "message": {
+      "stamp": {
+        "sec": 1795540974,
+        "nanosec": 94855586
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:54.096638+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 72,
+    "source_sequence": null,
+    "publish_ns": 1795540974144194672,
+    "receive_ns": 1795540974147202774,
+    "latency_ms": 3.008102,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540974,
+          "nanosec": 144194672
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:54.147257+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/robot/status",
+    "receive_index": 72,
+    "source_sequence": null,
+    "publish_ns": 1795540974144194672,
+    "receive_ns": 1795540974147487016,
+    "latency_ms": 3.292344,
+    "message": {
+      "stamp": {
+        "sec": 1795540974,
+        "nanosec": 144194672
+      },
+      "simulation": true,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 37.0
+    },
+    "recorded_at": "2026-11-24T17:22:54.147530+00:00"
+  },
+  {
+    "kind": "topic",
+    "topic": "/joint_states",
+    "receive_index": 73,
+    "source_sequence": null,
+    "publish_ns": 1795540974194725014,
+    "receive_ns": 1795540974197264209,
+    "latency_ms": 2.539195,
+    "message": {
+      "header": {
+        "stamp": {
+          "sec": 1795540974,
+          "nanosec": 194725014
+        },
+        "frame_id": ""
+      },
+      "name": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "position": [
+        0.0,
+        0.0,
+        1.5707963267948966,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [],
+      "effort": []
+    },
+    "recorded_at": "2026-11-24T17:22:54.197316+00:00"
+  }
+]

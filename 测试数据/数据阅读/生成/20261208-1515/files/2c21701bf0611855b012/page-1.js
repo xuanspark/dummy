@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"set pagination off\nset confirm off\ntarget remote :3333\nmonitor halt\ninfo registers pc sp lr xpsr primask basepri faultmask control\ninfo address dummy\np/x &dummy\nptype DummyRobot\ninfo variables dummy\nx/96wx 0x2001a2d0\ndetach\nquit"}]});

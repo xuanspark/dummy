@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"  44.184 LOG D:\\Desktop\\t3\\test\\results\\estop-20261122-230315.log\n  44.184 TX #STATUS\n  44.184 TX #GETJPOS"}]});

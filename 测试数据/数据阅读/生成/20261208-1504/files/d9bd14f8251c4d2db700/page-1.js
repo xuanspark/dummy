@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"14:36:05 [vite] (client) Re-optimizing dependencies because lockfile has changed\n  ➜  Local:   http://127.0.0.1:5186/"}]});

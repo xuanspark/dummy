@@ -1,0 +1,32 @@
+[
+  {
+    "request": 96462811,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:EMERGENCY_STOP CAN_RX:273331 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:308689 SENT:308689 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:308689 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:node_safety_latched NODE:7 AGE_MS:4 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:1 QUEUE:0",
+      "J[1] OL age=17ms angle=9.93 finished=1 stalled=0",
+      "J[2] OL age=15ms angle=95.80 finished=1 stalled=0",
+      "J[3] OL age=11ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=6ms angle=10.81 finished=1 stalled=0",
+      "J[5] OL age=1ms angle=12.84 finished=1 stalled=0",
+      "J[6] OL age=7ms angle=0.22 finished=1 stalled=0",
+      "HD[7] OL age=6ms angle=-0.78 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96462812,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 9.93 20.80 90.00 10.81 12.84 0.22 H:0",
+    "lines": [
+      "GetJPos OK 9.93 20.80 90.00 10.81 12.84 0.22 H:0"
+    ]
+  }
+]

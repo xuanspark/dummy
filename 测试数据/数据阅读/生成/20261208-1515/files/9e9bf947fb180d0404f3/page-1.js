@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"at: 2026-12-06T15:36:25.676766+08:00 · event: blocked","text":"{\n  \"at\": \"2026-12-06T15:36:25.676766+08:00\",\n  \"event\": \"blocked\",\n  \"reasons\": [\n    \"宿主机可用内存不足1536 MiB\",\n    \"宿主机内存占用超过90%\"\n  ]\n}"}]});

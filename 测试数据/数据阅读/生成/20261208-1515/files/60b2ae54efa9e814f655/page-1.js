@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# 不包含旧桌面入口的 Qt 或 pywebview 依赖。\nfastapi==0.165.0\nuvicorn==0.54.0\nhttpx==0.28.1\nwebsockets==17.4\npyserial==3.5\npsutil==7.2.2\npyinstaller==6.20.0"}]});

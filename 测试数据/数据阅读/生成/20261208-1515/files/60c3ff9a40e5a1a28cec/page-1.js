@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# choose st-link/j-link/dap-link etc.\n#adapter driver cmsis-dap\n#transport select swd\nsource [find interface/stlink.cfg]\ntransport select hla_swd\n\n# 0x10000 = 64K Flash Size\n# set FLASH_SIZE 0x100000\n\nsource [find target/stm32f4x.cfg]\n\n# download speed = 1MHz\nadapter speed 10000"}]});

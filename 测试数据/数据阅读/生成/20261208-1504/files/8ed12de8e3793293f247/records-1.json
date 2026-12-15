@@ -1,0 +1,1777 @@
+[
+  {
+    "at": "2026-12-05T13:10:35.689823+08:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 99.49066213921903,
+      "hand_raw_deg": -148.86,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 44.52,
+      "hand_opened_deg": -149.85,
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/paper-20261205/evidence/serial/session_20261205_130228_555336",
+      "port_open": true,
+      "status_age_ms": 66,
+      "hand_reference": true,
+      "requires_review": false,
+      "runtime": "ros2",
+      "active_task_id": null
+    },
+    "elapsed_ms": 76.1617
+  },
+  {
+    "at": "2026-12-05T13:10:35.766123+08:00",
+    "method": "POST",
+    "path": "/api/programs",
+    "request": {
+      "name": "论文ROS实机-stop-1796447435766028200",
+      "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+      "points": [
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed": 2.0,
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "dwell_ms": 5000
+        },
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed": 2.0,
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "dwell_ms": 0
+        }
+      ]
+    },
+    "status": 201,
+    "response": {
+      "id": 5,
+      "name": "论文ROS实机-stop-1796447435766028200",
+      "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+      "revision": 1,
+      "created_at": "2026-12-05T05:10:34.978981+00:00",
+      "updated_at": "2026-12-05T05:10:34.978981+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 2.0,
+          "dwell_ms": 5000,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        },
+        {
+          "joints_deg": [
+            0.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 2.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "elapsed_ms": 53.8113
+  },
+  {
+    "at": "2026-12-05T13:10:35.819993+08:00",
+    "method": "POST",
+    "path": "/api/programs/5/run",
+    "request": {
+      "loops": 1,
+      "speed_scale": 1.0,
+      "start_index": 0
+    },
+    "status": 202,
+    "response": {
+      "task_id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "message": "任务已提交，请查询最终结果"
+    },
+    "elapsed_ms": 33.7575
+  },
+  {
+    "at": "2026-12-05T13:10:35.854278+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "accepted",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.026681+00:00",
+      "progress": {
+        "state": "accepted",
+        "message": "任务已保存，等待执行"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        }
+      ]
+    },
+    "elapsed_ms": 22.9821
+  },
+  {
+    "at": "2026-12-05T13:10:35.977594+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 4.0574
+  },
+  {
+    "at": "2026-12-05T13:10:36.082018+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 4.4812
+  },
+  {
+    "at": "2026-12-05T13:10:36.186835+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 4.4945
+  },
+  {
+    "at": "2026-12-05T13:10:36.291666+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 31.4445
+  },
+  {
+    "at": "2026-12-05T13:10:36.423670+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 8.747
+  },
+  {
+    "at": "2026-12-05T13:10:36.532992+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 22.7634
+  },
+  {
+    "at": "2026-12-05T13:10:36.656079+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 23.5053
+  },
+  {
+    "at": "2026-12-05T13:10:36.779893+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 22.5478
+  },
+  {
+    "at": "2026-12-05T13:10:36.902840+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 45.3842
+  },
+  {
+    "at": "2026-12-05T13:10:37.048872+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 17.165
+  },
+  {
+    "at": "2026-12-05T13:10:37.166589+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 4.5586
+  },
+  {
+    "at": "2026-12-05T13:10:37.271571+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 34.6141
+  },
+  {
+    "at": "2026-12-05T13:10:37.406424+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 43.8109
+  },
+  {
+    "at": "2026-12-05T13:10:37.550743+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "running",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:35.063207+00:00",
+      "progress": {
+        "state": "running",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 0,
+        "message": "正在执行点位"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        }
+      ]
+    },
+    "elapsed_ms": 36.0898
+  },
+  {
+    "at": "2026-12-05T13:10:37.687416+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "dwelling",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:36.772114+00:00",
+      "progress": {
+        "state": "dwelling",
+        "point_index": 0,
+        "loop_index": 1,
+        "completed_points": 0,
+        "elapsed_ms": 1704,
+        "message": "正在执行点位停留"
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 32,
+          "created_at": "2026-12-05T05:10:36.773657+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 1704,
+          "message": "正在执行点位停留"
+        }
+      ]
+    },
+    "elapsed_ms": 4.376
+  },
+  {
+    "at": "2026-12-05T13:10:37.691937+08:00",
+    "method": "POST",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3/control",
+    "request": {
+      "command": "stop"
+    },
+    "status": 200,
+    "response": {
+      "accepted": true,
+      "message": "调度器与驱动已接收控制，以后续状态为准"
+    },
+    "elapsed_ms": 35.9187
+  },
+  {
+    "at": "2026-12-05T13:10:37.727882+08:00",
+    "method": "GET",
+    "path": "/api/tasks/ad0be01aecd64a8ab0931a2fb806e8e3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "ad0be01aecd64a8ab0931a2fb806e8e3",
+      "snapshot": {
+        "program": {
+          "id": 5,
+          "name": "论文ROS实机-stop-1796447435766028200",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:10:34.978981+00:00",
+          "updated_at": "2026-12-05T05:10:34.978981+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 5000,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            },
+            {
+              "joints_deg": [
+                0.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "stopped",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:10:35.026665+00:00",
+      "updated_at": "2026-12-05T05:10:36.915441+00:00",
+      "progress": {
+        "state": "stopped",
+        "message": "任务已停止",
+        "completed_points": 0
+      },
+      "events": [
+        {
+          "id": 30,
+          "created_at": "2026-12-05T05:10:35.027062+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 31,
+          "created_at": "2026-12-05T05:10:35.063283+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 32,
+          "created_at": "2026-12-05T05:10:36.773657+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 1704,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 33,
+          "created_at": "2026-12-05T05:10:36.915544+00:00",
+          "state": "stopped",
+          "message": "任务已停止",
+          "completed_points": 0
+        }
+      ]
+    },
+    "elapsed_ms": 61.9206
+  },
+  {
+    "at": "2026-12-05T13:10:37.789905+08:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        2.0,
+        0.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_percent": 99.49066213921903,
+      "hand_raw_deg": -148.86,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 44.52,
+      "hand_opened_deg": -149.85,
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/paper-20261205/evidence/serial/session_20261205_130228_555336",
+      "port_open": true,
+      "status_age_ms": 9,
+      "hand_reference": true,
+      "requires_review": false,
+      "runtime": "ros2",
+      "active_task_id": null
+    },
+    "elapsed_ms": 16.1429
+  }
+]

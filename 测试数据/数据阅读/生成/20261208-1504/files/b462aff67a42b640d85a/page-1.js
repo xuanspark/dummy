@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"Open On-Chip Debugger 0.12.0 (2026-03-02) [https://github.com/sysprogs/openocd]\nLicensed under GNU GPL v2\nlibusb1 d52e355daa09f17ce64819122cb067b8a2ee0d4b\nFor bug reports, read\n\thttp://openocd.org/doc/doxygen/bugs.html\nUnexpected command line argument: reset"}]});

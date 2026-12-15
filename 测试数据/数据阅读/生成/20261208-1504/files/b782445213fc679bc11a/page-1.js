@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# 从业务导入和归档清单重建；不代表原构建环境的精确版本锁定。\nPyQt5>=5.15,<6\npyserial>=3,<4\nWMI>=1.5,<2\npywin32; sys_platform == \"win32\""}]});

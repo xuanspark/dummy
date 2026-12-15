@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"usage_usec 19675023\nuser_usec 16749044\nsystem_usec 2925978\ncore_sched.force_idle_usec 0\nnr_periods 1449\nnr_throttled 42\nthrottled_usec 1568298\nnr_bursts 0\nburst_usec 0"}]});

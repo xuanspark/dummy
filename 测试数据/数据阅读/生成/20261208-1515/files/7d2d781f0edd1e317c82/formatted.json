@@ -1,0 +1,198 @@
+{
+  "title": "2026年11月26日论文补测正式提交索引",
+  "generated_at": "2026-11-26",
+  "submission_scope": "历史正式实验、现场功能验收、串口实机复测、软件验证、ROS模拟链路和数据库归档",
+  "formal_experiment": {
+    "scope": "三点两轮人工回放实验；历史示教录制另见正式样本清单",
+    "attempts": 13,
+    "succeeded": 11,
+    "failed": 2,
+    "gui_succeeded": 5,
+    "gui_failed": 2,
+    "teach_succeeded": 6,
+    "point_feedback_records": 66,
+    "point_feedback_channels": 6,
+    "joint_max_error_deg": 0.0,
+    "version_scope": "历史版本v1.0.2至v1.4.1为成功样本，v1.5.0和v1.6.1为失败记录"
+  },
+  "field_acceptance": {
+    "teaching": "通过",
+    "playback": "通过",
+    "gripper": "通过",
+    "evidence_type": "现场功能确认",
+    "session_id": "未记录",
+    "trial_id": "未记录",
+    "quantitative_seven_channel": false
+  },
+  "software": {
+    "unit_tests": "29/29通过",
+    "syntax_check": "通过",
+    "scope": "软件逻辑验证，不替代新版实机边界验收"
+  },
+  "ros2": {
+    "simulation_chain": "已有记录",
+    "real_robot_end_to_end": "缺少同一task_id贯通证据",
+    "packet_loss": "无法计算，缺发送端序号"
+  },
+  "database": {
+    "backup_restore": "通过",
+    "verification": "数据库归档/database_backup_verification.json"
+  },
+  "remaining_high_priority": [
+    "同任务GUI与实体示教配对计时",
+    "实体示教录入中取消的独立实机快照",
+    "ROS 2到真实机械臂端到端日志"
+  ],
+  "files": {
+    "v161_formal_trials": "测试结果/论文补测-20261126/正式提交包/v1.6.1现场正式试次.csv",
+    "v161_feedback": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/七通道逐点反馈.csv",
+    "v161_pairing_check": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/同任务配对核对.csv",
+    "report": "测试结果/论文补测-20261126/实机补测总报告.md",
+    "status_matrix": "测试结果/论文补测-20261126/正式提交包/正式数据状态矩阵.csv",
+    "trial_inventory": "正式实验证据/formal_trial_inventory.csv",
+    "point_feedback": "正式实验证据/formal_point_feedback.csv",
+    "pairing": "正式实验证据/配对可比性.csv",
+    "anomaly_mapping": "正式实验证据/异常复测对应关系.csv",
+    "database_verification": "测试结果/论文补测-20261126/数据库归档/database_backup_verification.json",
+    "merged_seven_channel_details": "测试结果/论文补测-20261126/正式提交包/七通道合并明细.csv",
+    "merged_seven_channel_notes": "测试结果/论文补测-20261126/正式提交包/七通道数据说明.md"
+  },
+  "hardware_retest": {
+    "session_id": "session_20261126_1430",
+    "evidence": "测试结果/论文补测-20261126/实机复测-20261126-1430",
+    "status": "节点恢复在线；七通道单点两轮、收尾与重新准备均通过",
+    "firmware": "1.6.4",
+    "hand_node": "OL",
+    "previous_offline_session": "session_20261126_1415",
+    "previous_offline_evidence": "测试结果/论文补测-20261126/实机复测-20261126-1415",
+    "recovery_intervention_documented": false,
+    "channel_feedback_records": 2,
+    "hand_max_error_deg": 0.71,
+    "joints_max_reported_error_deg": 0,
+    "home_verified": true,
+    "cleanup_to_rest_and_disabled_verified": true,
+    "next_group_home_verified": true,
+    "cancel_while_recording_tested": false,
+    "paired_timing_tested": false,
+    "formal_human_trials_added": 0
+  },
+  "merged_teaching_and_playback": {
+    "total_rows": 175,
+    "historical_teaching_frames": 173,
+    "serial_playback_feedback_rows": 2,
+    "historical_hand_field": "开合状态码，0为关、1为开；不含原始角度",
+    "serial_playback_hand_field": "手爪目标和实际原始角度",
+    "formal_teaching_recording_groups": 2,
+    "formal_playback_trials_added": 0,
+    "recordings": [
+      {
+        "recording_id": "TEACH-20260503-01",
+        "archive": "测试结果/论文补测-20261126/正式提交包/历史示教原始数据/teach_20260503_004542.json",
+        "original_local_path": "test/teach_20260503_004542.json",
+        "sha256": "c4f37e37921c7be9cccda97257307e13f85118f6b4c9ce50b0a4094ec0018a6c",
+        "saved_at": "2026-05-03T00:45:42.432419",
+        "duration_s": 138.05,
+        "sample_attempts": 205,
+        "saved_frames": 71,
+        "first_frame_s": 0.051,
+        "last_frame_s": 19.315,
+        "nominal_hz": 10,
+        "joint_change_threshold_deg": 0.1,
+        "effective_saved_hz": 0.5,
+        "hand_state_counts": {
+          "0": 71
+        }
+      },
+      {
+        "recording_id": "TEACH-20260503-02",
+        "archive": "测试结果/论文补测-20261126/正式提交包/历史示教原始数据/t1.json",
+        "original_local_path": "test/t1.json",
+        "sha256": "acb1034bde71d944e112d532f4996a6eaa3f72a0cd9c53440cf85eacbdd25750",
+        "saved_at": "2026-05-03T00:46:34.397745",
+        "duration_s": 34.19,
+        "sample_attempts": 339,
+        "saved_frames": 102,
+        "first_frame_s": 0.052,
+        "last_frame_s": 31.924,
+        "nominal_hz": 10,
+        "joint_change_threshold_deg": 0.5,
+        "effective_saved_hz": 3.0,
+        "hand_state_counts": {
+          "0": 89,
+          "1": 13
+        }
+      }
+    ]
+  },
+  "field_closeout_plan": "测试结果/论文补测-20261126/正式提交包/现场快速收尾方案.md",
+  "historical_formal_scope": {
+    "primary_task": {
+      "points": 3,
+      "loops": 2,
+      "attempts": 13,
+      "succeeded": 11,
+      "failed": 2
+    },
+    "separately_reported_different_configuration": {
+      "trial_id": "1795625172826609300",
+      "tool_version": "1.5.1",
+      "mode": "GUI",
+      "points": 4,
+      "loops": 2,
+      "result": "failed",
+      "terminal": "Move Error: bad_args",
+      "source": "test/teach-studio/artifacts/paper-20261125/human/resume-20261126-1/trials.jsonl",
+      "archive": "测试结果/论文补测-20261126/正式实验证据/补充异常-20261126-0046/trials.jsonl",
+      "archive_sha256": "b77c6f83a3fefdcfd9498b1b4b755fe8e5dabc7c78bac9e108b62c51d6a8e90d",
+      "serial_source": "test/teach-studio/artifacts/paper-20261125/human/resume-20261126-1/serial/transactions.jsonl",
+      "serial_source_sha256": "8444efa56019ec8f1762ed5b156ae5e653f9a9c869e387b03ca92b56df5ee1db",
+      "serial_excerpt": "测试结果/论文补测-20261126/正式实验证据/补充异常-20261126-0046/关键事务摘录.jsonl",
+      "serial_request": 95625499
+    }
+  },
+  "formal_sample_registry": {
+    "ledger": "测试结果/论文补测-20261126/正式提交包/正式样本清单.csv",
+    "main_groups": 15,
+    "three_point_playback_attempts": 13,
+    "three_point_playback_succeeded": 11,
+    "three_point_playback_failed": 2,
+    "historical_teaching_recordings": 2,
+    "historical_teaching_frames": 173,
+    "historical_recording_ids": [
+      "TEACH-20260503-01",
+      "TEACH-20260503-02"
+    ],
+    "historical_classification_basis": "据操作者确认纳入正式实机录制；两个归档编号对应两份原始录制文件",
+    "historical_playback_outcome_documented": false,
+    "other_four_point_failed_attempts_reported_separately": 1,
+    "total_including_separate_four_point_attempt": 16
+  },
+  "current_field_session": {
+    "session_id": "session_20261126_152943_formal",
+    "tool_version": "1.6.1",
+    "report": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/现场记录.md",
+    "formal_trials": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/正式试次.csv",
+    "feedback": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/七通道逐点反馈.csv",
+    "verification": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/会话核对.json",
+    "playback_successes_by_mode": {
+      "GUI": 2,
+      "TEACH": 2
+    },
+    "reviewed_successes_by_mode": {
+      "GUI": 2,
+      "TEACH": 2
+    },
+    "closed_formal_trials": 4,
+    "core_formal_experiment_complete": true,
+    "core_formal_experiment_scope": "v1.6.1 阶段性实机功能验证与描述性结果",
+    "submission_formal_trials": "测试结果/论文补测-20261126/正式提交包/v1.6.1现场正式试次.csv",
+    "cancellation_status_snapshot": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/录入中取消状态核对.json",
+    "feedback_rows": 24,
+    "operator_confirmed_functional_acceptance": true,
+    "operator_confirmed_pairing_acceptance": true,
+    "cancel_while_recording_verified": false,
+    "paired_timing_verified": false,
+    "pairing_audit": "测试结果/论文补测-20261126/双模态现场补测-20261126-1530/同任务配对核对.csv"
+  },
+  "hand_node_recovery_explanation": "测试结果/论文补测-20261126/正式提交包/节点7恢复过程说明.md"
+}

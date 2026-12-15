@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"fastapi>=0.110\nuvicorn[standard]>=0.27\npyserial>=3.5\npydantic>=2.6\npydantic-settings>=2.2\n\n[dev]\npytest>=8.0\npytest-asyncio>=0.23\nhttpx>=0.27"}]});

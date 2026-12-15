@@ -1,0 +1,43 @@
+{
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "sqlite": "3.37.2",
+  "modules": [
+    {
+      "module": "app.main",
+      "file": "/opt/t3/live-20261207-211609/teach-studio/backend/app/main.py",
+      "sha256": "400addaf0e2ed1337bad35718ff04d3568693ffec74ad2bda956cee0fa8b7f4b"
+    },
+    {
+      "module": "robot_core.models",
+      "file": "/opt/t3/live-20261207-211609/teach-studio/ros2_ws/src/robot_core/robot_core/models.py",
+      "sha256": "0082f7dcdc0134545582ee8d54337a240f9ecaf57e82cc56d225c29e3e2d0e54"
+    },
+    {
+      "module": "robot_nodes.driver",
+      "file": "/opt/t3/live-20261207-211609/teach-studio/ros2_ws/src/robot_nodes/robot_nodes/driver.py",
+      "sha256": "dba68971c69c7fe92be785ee5fd6f18d71fbaa1fb72595099fb3d82580d4fa9d"
+    },
+    {
+      "module": "robot_nodes.task_manager",
+      "file": "/opt/t3/live-20261207-211609/teach-studio/ros2_ws/src/robot_nodes/robot_nodes/task_manager.py",
+      "sha256": "8f86a7cfc513e00585566fde6563c794c199a16190cdcb38523d9510fa8f79a6"
+    },
+    {
+      "module": "robot_link.device",
+      "file": "/opt/t3/live-20261207-211609/shared/device/robot_link/device.py",
+      "sha256": "a79d869b9e56e806c851737db183da3ab99da9ec165817f9e0d6be7ce8d32f55"
+    },
+    {
+      "module": "robot_interfaces",
+      "file": "/opt/t3/live-20261206-1430/teach-studio/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dependencies": {
+    "fastapi": "0.162.5",
+    "uvicorn": "0.54.0",
+    "pyserial": "3.5",
+    "pydantic": "2.14.4"
+  }
+}

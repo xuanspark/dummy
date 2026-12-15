@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": [
+    "default_source",
+    "explicit_poll_source",
+    "transaction_return",
+    "evidence_source"
+  ],
+  "events": [
+    [
+      "serial_transaction_begin",
+      {
+        "task_id": "regression-task",
+        "transaction_id": 1,
+        "command": "#ONLINE",
+        "source": "operation"
+      }
+    ],
+    [
+      "serial_transaction_begin",
+      {
+        "task_id": "regression-task",
+        "transaction_id": 2,
+        "command": "#STATUS",
+        "source": "poll"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"cmake.sourceDirectory\": \"C:/Users/Administrator/Desktop/HEGX/1.Dummy V2任同学整理/2.Firmware/esp32-iot/firmware/examples/esp32/uart-bridge\"\n}"}]});

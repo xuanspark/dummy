@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Error: Unexpected token '...'\"\n    }\n  ],\n  \"isError\": true\n}"}]});

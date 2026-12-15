@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# Baremetal web device dashboard on NUCLEO-F429ZI, built on Keil MDK\n\nSee https://mongoose.ws/tutorials/stm32/nucleo-f746zg-keil-baremetal/"}]});

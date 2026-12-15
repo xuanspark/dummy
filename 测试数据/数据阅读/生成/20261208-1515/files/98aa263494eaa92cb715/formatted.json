@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-11-26T01:30:00+08:00",
+  "software_tests": {
+    "passed": 29,
+    "raw_output": "软件单元测试输出.txt",
+    "failed": 0,
+    "total": 29,
+    "command": "python -m unittest -v test_paper_trial test_paper_history",
+    "status": "passed"
+  },
+  "syntax_check": {
+    "raw_output": "Python语法检查输出.txt",
+    "status": "passed",
+    "command": "python -m py_compile paper_trial.py paper_history.py live_session.py test_paper_trial.py test_paper_history.py"
+  },
+  "hardware_status": {
+    "action_required": "现场确认安全后复位手爪节点并先做1点手爪验证",
+    "hand_feedback": "NL",
+    "evidence": "serial/transactions.jsonl and trials.jsonl",
+    "formal_gui_sample": "blocked_after_3_points_before_playback_completion",
+    "node": 7,
+    "last_status": "STATE:EMERGENCY_STOP",
+    "formal_teach_sample": "not_started_in_this_run",
+    "source_folder": "teach-studio/artifacts/paper-20261125/human/resume-20261126-2",
+    "fault": "node_safety_latched"
+  }
+}

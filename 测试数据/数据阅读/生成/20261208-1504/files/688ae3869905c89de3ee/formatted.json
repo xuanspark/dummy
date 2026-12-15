@@ -1,0 +1,52 @@
+{
+  "session_id": "session_20261126_1415",
+  "port": "COM3",
+  "baudrate": 115200,
+  "started_at": "2026-11-26T14:13:24+08:00",
+  "status_snapshots": [
+    {
+      "timestamp": "2026-11-26T14:14:34+08:00",
+      "command": "#STATUS",
+      "state": "NORMAL",
+      "fault": "none",
+      "enabled": false,
+      "homed": false,
+      "active": false,
+      "queue": 0,
+      "joints_deg": [
+        0.0,
+        3.0,
+        -3.59,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hand_raw_deg": null,
+      "hand_node": "NL",
+      "hand_reported_angle_deg": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T14:16:44+08:00",
+      "command": "#ONLINE",
+      "joints_online": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hand_online": false
+    }
+  ],
+  "start_result": {
+    "timestamp": "2026-11-26T14:15:05+08:00",
+    "command": "!START",
+    "result": "task_failed",
+    "reason": "not_enabled"
+  },
+  "home_executed": false,
+  "seven_channel_playback_executed": false,
+  "paired_timing_executed": false,
+  "blocker": "HAND[7] NL"
+}

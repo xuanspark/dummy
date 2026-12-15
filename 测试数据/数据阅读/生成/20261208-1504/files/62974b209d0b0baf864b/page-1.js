@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文第 1 行","summary":"at: 2026-12-06T15:36:32.187231+08:00 · event: session_error","text":"{\n  \"seq\": 1,\n  \"at\": \"2026-12-06T15:36:32.187231+08:00\",\n  \"monotonic_ns\": 61593272411,\n  \"event\": \"session_error\",\n  \"error\": \"timed out\",\n  \"exception\": \"TimeoutError\"\n}"}]});

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文第 1 行","summary":"at: 2026-12-07T14:37:44.782215+08:00 · event: already_running","text":"{\n  \"at\": \"2026-12-07T14:37:44.782215+08:00\",\n  \"event\": \"already_running\",\n  \"edition\": \"local\"\n}"}]});

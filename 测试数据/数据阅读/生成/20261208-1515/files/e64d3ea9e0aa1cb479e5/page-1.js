@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# 历史工具与源码恢复的检查依赖；与当前维护程序的依赖分开安装。\n-r recovered/requirements.txt\n-r recovered/requirements-recovery.txt\nipython==9.19.1\npyusb==1.3.1\njinja2==3.1.6\npyreadline3==3.5.6; sys_platform == \"win32\"\nrequests==2.34.2\npydantic-settings==2.16.4\nPyQtChart>=5.15,<6\npytest-asyncio>=0.23,<2"}]});

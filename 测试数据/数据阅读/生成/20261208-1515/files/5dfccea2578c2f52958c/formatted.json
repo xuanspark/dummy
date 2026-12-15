@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-07T21:11:02.052766+08:00",
+  "source_commit": "3d0ecbacd9a9d179b74bd9fb2e10d70b6636678b",
+  "observations": [
+    {
+      "at": "2026-12-07T21:10:52.013389+08:00",
+      "snapshot": {
+        "monotonic": 257966.0318421,
+        "host_memory_percent": 89.2,
+        "available_mib": 1672.9140625,
+        "test_memory_percent": 0.14405169690739564,
+        "cpu_seconds": 0.15625,
+        "logical_cpus": 16,
+        "pids": [
+          55596
+        ]
+      },
+      "reasons": []
+    },
+    {
+      "at": "2026-12-07T21:10:57.032119+08:00",
+      "snapshot": {
+        "monotonic": 257971.0505742,
+        "host_memory_percent": 88.5,
+        "available_mib": 1781.29296875,
+        "test_memory_percent": 0.14442833547347736,
+        "cpu_seconds": 0.15625,
+        "logical_cpus": 16,
+        "pids": [
+          55596
+        ],
+        "test_cpu_percent": 0.0
+      },
+      "reasons": []
+    },
+    {
+      "at": "2026-12-07T21:11:02.052720+08:00",
+      "snapshot": {
+        "monotonic": 257976.0711769,
+        "host_memory_percent": 88.3,
+        "available_mib": 1812.9609375,
+        "test_memory_percent": 0.14442833547347736,
+        "cpu_seconds": 0.171875,
+        "logical_cpus": 16,
+        "pids": [
+          55596
+        ],
+        "test_cpu_percent": 0.019451100960411718
+      },
+      "reasons": []
+    }
+  ],
+  "vmrun_list": "Total running VMs: 0",
+  "vmx_sha256": "e5b2f87e53f251a03d06b9bbb4d3dd6eec1ad1effdc6c8765fb39be249f149c7",
+  "vm_config": {
+    "vcpus": 1,
+    "memory_mib": 1024,
+    "gui": false
+  },
+  "vm_started": false,
+  "serial_connected": false,
+  "motion_commands_sent": false,
+  "site_authorization_received": true,
+  "decision": "启动前门槛通过仍需预留虚拟机启动成本；根据前次约2 GiB以上的实测下降，当前余量不足，本轮不启动虚拟机，保留实机验收待执行。"
+}

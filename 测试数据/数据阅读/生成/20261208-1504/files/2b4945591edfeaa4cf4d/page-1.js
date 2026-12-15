@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# 本机编辑器和离线检查依赖；ROS 2 仍使用实际 ROS 环境。\n-r host-pc/backend/requirements-dev.txt\n-r desktop/requirements-sidecar.txt\n-r desktop/requirements.txt\nplaywright==1.65.3\nopenpyxl==3.1.5\nmatplotlib==3.11.2"}]});

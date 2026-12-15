@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1—9","summary":"","text":"guest_pid 26158\n{\n  \"version\": \"1.0.1\",\n  \"pty\": \"/dev/pts/0\",\n  \"host\": \"192.168.2.1\",\n  \"tcp_port\": 18764,\n  \"pid\": 26158\n}\n"},{"number":2,"label":"原文第 10 行","summary":"","text":"{\n  \"ok\": true,\n  \"version\": \"0.5.1\",\n  \"runtime\": \"ros2\"\n}"}]});

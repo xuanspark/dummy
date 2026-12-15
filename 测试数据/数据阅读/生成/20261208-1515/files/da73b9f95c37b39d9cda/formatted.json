@@ -1,0 +1,29 @@
+{
+  "version": "1.1.414",
+  "time": "1796713509493",
+  "generalDiagnostics": [
+    {
+      "file": "d:\\Desktop\\t3\\devtools\\data_reader\\test_build.py",
+      "severity": "error",
+      "message": "无法将“Literal['line']”类型的参数分配给函数“__getitem__”中类型为“SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]”的参数“key”\n  类型“Literal['line']”不可分配给类型“SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]”\n    “Literal['line']”与协议“SupportsIndex”不兼容\n      “__index__”不存在\n    “Literal['line']”不可分配给“slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]”",
+      "range": {
+        "start": {
+          "line": 44,
+          "character": 11
+        },
+        "end": {
+          "line": 44,
+          "character": 35
+        }
+      },
+      "rule": "reportArgumentType"
+    }
+  ],
+  "summary": {
+    "filesAnalyzed": 307,
+    "errorCount": 1,
+    "warningCount": 0,
+    "informationCount": 0,
+    "timeInSec": 17.261
+  }
+}

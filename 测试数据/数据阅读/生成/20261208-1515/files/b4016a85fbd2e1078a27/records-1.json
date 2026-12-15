@@ -1,0 +1,379 @@
+[
+  {
+    "at": "2026-12-06T15:42:35.085229+08:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_percent": 99.8919641938471,
+      "hand_raw_deg": -194.17,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 0.0,
+      "hand_opened_deg": -194.38,
+      "nodes": [
+        {
+          "id": 1,
+          "online": true,
+          "age_ms": 14,
+          "angle_deg": -0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 2,
+          "online": true,
+          "age_ms": 10,
+          "angle_deg": 75.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 3,
+          "online": true,
+          "age_ms": 5,
+          "angle_deg": -90.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 4,
+          "online": true,
+          "age_ms": 0,
+          "angle_deg": 0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 5,
+          "online": true,
+          "age_ms": 10,
+          "angle_deg": 0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 6,
+          "online": true,
+          "age_ms": 8,
+          "angle_deg": 0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 7,
+          "online": true,
+          "age_ms": 6,
+          "angle_deg": -194.17,
+          "finished": true,
+          "stalled": true
+        }
+      ],
+      "fault_detail": {
+        "fault": "none",
+        "node": "0",
+        "age_ms": "0",
+        "error_deg": "0.00",
+        "finished": "0",
+        "stalled": "0"
+      },
+      "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_153916_616113",
+      "port_open": true,
+      "status_age_ms": 11,
+      "hand_reference": true,
+      "requires_review": false,
+      "operation": {
+        "command": "!HD_O",
+        "request_id": null,
+        "state": "succeeded",
+        "started_at": "2026-12-06T15:39:53.919204+08:00",
+        "elapsed_s": 0.81,
+        "error": null,
+        "ended_at": "2026-12-06T15:39:54.725696+08:00"
+      },
+      "runtime": "ros2_embedded",
+      "active_task_id": null
+    },
+    "elapsed_ms": 7.920011
+  },
+  {
+    "at": "2026-12-06T15:42:35.093045+08:00",
+    "method": "POST",
+    "path": "/api/device/command",
+    "request": {
+      "command": "!CLOSE",
+      "confirmed": true
+    },
+    "status": 200,
+    "response": {
+      "id": 542757487,
+      "command": "!CLOSE",
+      "lines": [
+        "Close Accepted Q:1",
+        "Task Executing",
+        "Close OK STATE:NORMAL"
+      ],
+      "elapsed_ms": 13438,
+      "message": "设备已确认指令完成"
+    },
+    "elapsed_ms": 13508.085669
+  },
+  {
+    "at": "2026-12-06T15:42:48.601165+08:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": false,
+      "teaching": false,
+      "active": true,
+      "joints_deg": [
+        0.0,
+        -75.0,
+        180.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_percent": 0.05144562197756972,
+      "hand_raw_deg": -0.1,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 0.0,
+      "hand_opened_deg": -194.38,
+      "nodes": [
+        {
+          "id": 1,
+          "online": true,
+          "age_ms": 11,
+          "angle_deg": -0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 2,
+          "online": true,
+          "age_ms": 6,
+          "angle_deg": 0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 3,
+          "online": true,
+          "age_ms": 1,
+          "angle_deg": 0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 4,
+          "online": true,
+          "age_ms": 9,
+          "angle_deg": 0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 5,
+          "online": true,
+          "age_ms": 7,
+          "angle_deg": 0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 6,
+          "online": true,
+          "age_ms": 5,
+          "angle_deg": 0.0,
+          "finished": true,
+          "stalled": false
+        },
+        {
+          "id": 7,
+          "online": true,
+          "age_ms": 3,
+          "angle_deg": -0.1,
+          "finished": true,
+          "stalled": false
+        }
+      ],
+      "fault_detail": {
+        "fault": "none",
+        "node": "0",
+        "age_ms": "0",
+        "error_deg": "0.00",
+        "finished": "0",
+        "stalled": "0"
+      },
+      "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_153916_616113",
+      "port_open": true,
+      "status_age_ms": 33,
+      "hand_reference": true,
+      "requires_review": false,
+      "operation": {
+        "command": "!CLOSE",
+        "request_id": null,
+        "state": "waiting",
+        "started_at": "2026-12-06T15:42:35.095896+08:00",
+        "elapsed_s": 13.47
+      },
+      "runtime": "ros2_embedded",
+      "active_task_id": null
+    },
+    "elapsed_ms": 1.965596
+  },
+  {
+    "at": "2026-12-06T15:42:48.704213+08:00",
+    "method": "GET",
+    "path": "/api/status",
+    "request": null,
+    "status": 200,
+    "response": {
+      "simulation": false,
+      "connected": true,
+      "enabled": false,
+      "homed": false,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        0.0,
+        -74.99,
+        180.0,
+        0.0,
+        -0.0,
+        -0.01
+      ],
+      "hand_percent": 0.8076962650478445,
+      "hand_raw_deg": -1.57,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 0.0,
+      "hand_opened_deg": -194.38,
+      "nodes": [
+        {
+          "id": 1,
+          "online": true,
+          "age_ms": 17,
+          "angle_deg": 0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 2,
+          "online": true,
+          "age_ms": 15,
+          "angle_deg": 0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 3,
+          "online": true,
+          "age_ms": 13,
+          "angle_deg": -0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 4,
+          "online": true,
+          "age_ms": 11,
+          "angle_deg": 0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 5,
+          "online": true,
+          "age_ms": 9,
+          "angle_deg": -0.0,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 6,
+          "online": true,
+          "age_ms": 5,
+          "angle_deg": -0.01,
+          "finished": false,
+          "stalled": false
+        },
+        {
+          "id": 7,
+          "online": true,
+          "age_ms": 1,
+          "angle_deg": -1.57,
+          "finished": false,
+          "stalled": false
+        }
+      ],
+      "fault_detail": {
+        "fault": "none",
+        "node": "0",
+        "age_ms": "0",
+        "error_deg": "0.00",
+        "finished": "0",
+        "stalled": "0"
+      },
+      "fault_raw": "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/live-20261206-1430/teach-studio/backend/data/serial/session_20261206_153916_616113",
+      "port_open": true,
+      "status_age_ms": 36,
+      "hand_reference": true,
+      "requires_review": false,
+      "operation": {
+        "command": "!CLOSE",
+        "request_id": null,
+        "state": "succeeded",
+        "started_at": "2026-12-06T15:42:35.095896+08:00",
+        "elapsed_s": 13.5,
+        "error": null,
+        "ended_at": "2026-12-06T15:42:48.597786+08:00"
+      },
+      "runtime": "ros2_embedded",
+      "active_task_id": null
+    },
+    "elapsed_ms": 2.540233
+  }
+]

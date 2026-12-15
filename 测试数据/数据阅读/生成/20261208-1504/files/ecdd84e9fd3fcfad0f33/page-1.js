@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"version\": \"1.0.1\",\n  \"pty\": \"/dev/pts/0\",\n  \"host\": \"192.168.2.1\",\n  \"tcp_port\": 18763,\n  \"pid\": 2410\n}"}]});

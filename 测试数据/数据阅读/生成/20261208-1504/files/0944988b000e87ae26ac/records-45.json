@@ -1,0 +1,916 @@
+[
+  {
+    "request": 95615386,
+    "command": "#STATUS",
+    "elapsed": 0.017,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:1033056 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1033195 SENT:1033195 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1033195 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=15ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=13ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=12ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=8ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=3ms angle=0.00 finished=1 stalled=0",
+      "HD[7] OL age=4ms angle=-0.81 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 95615387,
+    "command": "!TEACH_ON",
+    "elapsed": 0.038,
+    "terminal": "TeachOn OK STATE:TEACHING",
+    "lines": [
+      "TeachOn Accepted Q:1",
+      "Task Executing",
+      "TeachOn OK STATE:TEACHING"
+    ]
+  },
+  {
+    "request": 95615388,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 -0.00 90.01 -0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 -0.00 90.01 -0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615389,
+    "command": "#GETJPOS",
+    "elapsed": 0.013,
+    "terminal": "GetJPos OK -0.00 -0.00 90.01 -0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 -0.00 90.01 -0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615390,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 -0.00 90.01 -0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 -0.00 90.01 -0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615391,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 -0.00 90.01 -0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 -0.00 90.01 -0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615392,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 -0.00 90.01 -0.00 1.07 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 -0.00 90.01 -0.00 1.07 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615393,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 -0.00 90.01 -0.00 4.46 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 -0.00 90.01 -0.00 4.46 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615394,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 -0.00 90.01 -0.00 6.05 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 -0.00 90.01 -0.00 6.05 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615395,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 1.44 90.01 -0.00 7.79 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 1.44 90.01 -0.00 7.79 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615396,
+    "command": "#GETJPOS",
+    "elapsed": 0.017,
+    "terminal": "GetJPos OK -0.00 2.08 90.01 -0.00 9.73 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 2.08 90.01 -0.00 9.73 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615397,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 2.95 90.01 -0.00 12.57 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 2.95 90.01 -0.00 12.57 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615398,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 3.96 90.01 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 3.96 90.01 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615399,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 4.86 90.01 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 4.86 90.01 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615400,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 90.01 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 90.01 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615401,
+    "command": "#GETJPOS",
+    "elapsed": 0.018,
+    "terminal": "GetJPos OK -0.00 5.68 87.47 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 87.47 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615402,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 87.39 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 87.39 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615403,
+    "command": "#GETJPOS",
+    "elapsed": 0.018,
+    "terminal": "GetJPos OK -0.00 5.68 87.39 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 87.39 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615404,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 85.95 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 85.95 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615405,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 84.36 -0.00 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 84.36 -0.00 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615406,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 82.61 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 82.61 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615407,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615408,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 -0.00 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 -0.00 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615409,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 -0.00 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 -0.00 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615410,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 1.48 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 1.48 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615411,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 13.13 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 13.13 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615412,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 20.87 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 20.87 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615413,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 27.16 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 27.16 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615414,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615415,
+    "command": "#GETJPOS",
+    "elapsed": 0.013,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615416,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615417,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615418,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.77 32.85 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.77 32.85 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615419,
+    "command": "#GETJPOS",
+    "elapsed": 0.018,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615420,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615421,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615422,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615423,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615424,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615425,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615426,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615427,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615428,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615429,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615430,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615431,
+    "command": "#GETJPOS",
+    "elapsed": 0.018,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615432,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615433,
+    "command": "#GETJPOS",
+    "elapsed": 0.013,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615434,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615435,
+    "command": "#GETJPOS",
+    "elapsed": 0.016,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615436,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615437,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615438,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615439,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615440,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615441,
+    "command": "#GETJPOS",
+    "elapsed": 0.015,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 32.85 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615442,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 30.75 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 30.75 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615443,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 30.65 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 30.65 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615444,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 26.68 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 26.68 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615445,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 4.45 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 4.45 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615446,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -19.24 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -19.24 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615447,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615448,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615449,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615450,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615451,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615452,
+    "command": "#GETJPOS",
+    "elapsed": 0.013,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615453,
+    "command": "#GETJPOS",
+    "elapsed": 0.013,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615454,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615455,
+    "command": "#GETJPOS",
+    "elapsed": 0.018,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615456,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615457,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615458,
+    "command": "#GETJPOS",
+    "elapsed": 0.015,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615459,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615460,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 5.68 81.78 -24.27 12.66 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615461,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 6.50 81.78 -24.27 15.14 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 6.50 81.78 -24.27 15.14 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615462,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 6.85 81.78 -24.27 16.58 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 6.85 81.78 -24.27 16.58 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615463,
+    "command": "#GETJPOS",
+    "elapsed": 0.013,
+    "terminal": "GetJPos OK -0.00 7.27 81.78 -24.27 18.12 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 7.27 81.78 -24.27 18.12 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615464,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 7.84 81.78 -24.27 20.75 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 7.84 81.78 -24.27 20.75 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615465,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 8.76 81.78 -24.27 23.72 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 8.76 81.78 -24.27 23.72 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615466,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 9.42 81.78 -24.27 25.87 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 9.42 81.78 -24.27 25.87 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615467,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 9.58 81.78 -24.27 27.51 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 9.58 81.78 -24.27 27.51 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615468,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 81.78 -24.27 29.11 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 81.78 -24.27 29.11 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615469,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 10.29 81.78 -24.27 29.11 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 81.78 -24.27 29.11 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615470,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 81.82 -24.27 29.11 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 81.82 -24.27 29.11 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615471,
+    "command": "#GETJPOS",
+    "elapsed": 0.015,
+    "terminal": "GetJPos OK -0.00 10.29 83.28 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 83.28 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615472,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 85.57 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 85.57 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615473,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 87.28 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 87.28 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615474,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 10.29 88.25 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.25 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615475,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615476,
+    "command": "#GETJPOS",
+    "elapsed": 0.018,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615477,
+    "command": "#GETJPOS",
+    "elapsed": 0.018,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615478,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615479,
+    "command": "#GETJPOS",
+    "elapsed": 0.013,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615480,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615481,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615482,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615483,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615484,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  },
+  {
+    "request": 95615485,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0",
+    "lines": [
+      "GetJPos OK -0.00 10.29 88.47 -24.27 29.10 -0.00 H:0"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"原文行 1 起","summary":"","text":"# Baremetal web device dashboard on NUCLEO-F746ZG, built on STM32CubeIDE\n\nSee https://mongoose.ws/tutorials/stm32/all-cube-baremetal-builtin/"}]});

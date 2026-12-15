@@ -1,0 +1,902 @@
+[
+  {
+    "seq": 1,
+    "at": "2026-12-06T22:36:46.147+08:00",
+    "direction": "system",
+    "text": "已连接 COM3，波特率 115200",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "device",
+    "transaction_id": null
+  },
+  {
+    "seq": 2,
+    "at": "2026-12-06T22:36:46.147+08:00",
+    "direction": "tx",
+    "text": "T:567806112 #GETJPOS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806112
+  },
+  {
+    "seq": 3,
+    "at": "2026-12-06T22:36:46.167+08:00",
+    "direction": "rx",
+    "text": "R:567806112 GetJPos OK 0.00 -75.00 180.00 -2.41 1.04 -0.73 H:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806112
+  },
+  {
+    "seq": 4,
+    "at": "2026-12-06T22:36:46.168+08:00",
+    "direction": "tx",
+    "text": "T:567806113 #STATUS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 5,
+    "at": "2026-12-06T22:36:46.185+08:00",
+    "direction": "rx",
+    "text": "R:567806113 Status OK STATE:NORMAL CAN_RX:1040516 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 6,
+    "at": "2026-12-06T22:36:46.187+08:00",
+    "direction": "rx",
+    "text": "R:567806113 CAN_TX TRY:1040544 SENT:1040544 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1040544 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 7,
+    "at": "2026-12-06T22:36:46.188+08:00",
+    "direction": "rx",
+    "text": "R:567806113 FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 8,
+    "at": "2026-12-06T22:36:46.189+08:00",
+    "direction": "rx",
+    "text": "R:567806113 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 9,
+    "at": "2026-12-06T22:36:46.190+08:00",
+    "direction": "rx",
+    "text": "R:567806113 ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 10,
+    "at": "2026-12-06T22:36:46.191+08:00",
+    "direction": "rx",
+    "text": "R:567806113 J[1] OL age=11ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 11,
+    "at": "2026-12-06T22:36:46.192+08:00",
+    "direction": "rx",
+    "text": "R:567806113 J[2] OL age=6ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 12,
+    "at": "2026-12-06T22:36:46.193+08:00",
+    "direction": "rx",
+    "text": "R:567806113 J[3] OL age=1ms angle=-0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 13,
+    "at": "2026-12-06T22:36:46.193+08:00",
+    "direction": "rx",
+    "text": "R:567806113 J[4] OL age=11ms angle=-2.41 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 14,
+    "at": "2026-12-06T22:36:46.194+08:00",
+    "direction": "rx",
+    "text": "R:567806113 J[5] OL age=9ms angle=1.04 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 15,
+    "at": "2026-12-06T22:36:46.195+08:00",
+    "direction": "rx",
+    "text": "R:567806113 J[6] OL age=7ms angle=-0.73 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 16,
+    "at": "2026-12-06T22:36:46.196+08:00",
+    "direction": "rx",
+    "text": "R:567806113 HD[7] OL age=6ms angle=19.74 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 17,
+    "at": "2026-12-06T22:36:46.196+08:00",
+    "direction": "rx",
+    "text": "R:567806113 Status End",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806113
+  },
+  {
+    "seq": 18,
+    "at": "2026-12-06T22:36:46.544+08:00",
+    "direction": "tx",
+    "text": "T:567806114 #GETJPOS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806114
+  },
+  {
+    "seq": 19,
+    "at": "2026-12-06T22:36:46.563+08:00",
+    "direction": "rx",
+    "text": "R:567806114 GetJPos OK 0.00 -75.00 180.00 -2.41 1.04 -0.73 H:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806114
+  },
+  {
+    "seq": 20,
+    "at": "2026-12-06T22:36:46.563+08:00",
+    "direction": "tx",
+    "text": "T:567806115 #STATUS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 21,
+    "at": "2026-12-06T22:36:46.581+08:00",
+    "direction": "rx",
+    "text": "R:567806115 Status OK STATE:NORMAL CAN_RX:1040609 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 22,
+    "at": "2026-12-06T22:36:46.584+08:00",
+    "direction": "rx",
+    "text": "R:567806115 CAN_TX TRY:1040638 SENT:1040638 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1040637 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:5 LAST_CMD:35",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 23,
+    "at": "2026-12-06T22:36:46.585+08:00",
+    "direction": "rx",
+    "text": "R:567806115 FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 24,
+    "at": "2026-12-06T22:36:46.586+08:00",
+    "direction": "rx",
+    "text": "R:567806115 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 25,
+    "at": "2026-12-06T22:36:46.586+08:00",
+    "direction": "rx",
+    "text": "R:567806115 ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 26,
+    "at": "2026-12-06T22:36:46.587+08:00",
+    "direction": "rx",
+    "text": "R:567806115 J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 27,
+    "at": "2026-12-06T22:36:46.588+08:00",
+    "direction": "rx",
+    "text": "R:567806115 J[2] OL age=15ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 28,
+    "at": "2026-12-06T22:36:46.589+08:00",
+    "direction": "rx",
+    "text": "R:567806115 J[3] OL age=12ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 29,
+    "at": "2026-12-06T22:36:46.590+08:00",
+    "direction": "rx",
+    "text": "R:567806115 J[4] OL age=7ms angle=-2.41 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 30,
+    "at": "2026-12-06T22:36:46.591+08:00",
+    "direction": "rx",
+    "text": "R:567806115 J[5] OL age=2ms angle=1.04 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 31,
+    "at": "2026-12-06T22:36:46.592+08:00",
+    "direction": "rx",
+    "text": "R:567806115 J[6] OL age=7ms angle=-0.73 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 32,
+    "at": "2026-12-06T22:36:46.593+08:00",
+    "direction": "rx",
+    "text": "R:567806115 HD[7] OL age=6ms angle=19.74 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 33,
+    "at": "2026-12-06T22:36:46.593+08:00",
+    "direction": "rx",
+    "text": "R:567806115 Status End",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806115
+  },
+  {
+    "seq": 34,
+    "at": "2026-12-06T22:36:47.003+08:00",
+    "direction": "tx",
+    "text": "T:567806116 #GETJPOS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806116
+  },
+  {
+    "seq": 35,
+    "at": "2026-12-06T22:36:47.024+08:00",
+    "direction": "rx",
+    "text": "R:567806116 GetJPos OK 0.00 -75.00 180.00 -2.41 1.04 -0.73 H:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806116
+  },
+  {
+    "seq": 36,
+    "at": "2026-12-06T22:36:47.024+08:00",
+    "direction": "tx",
+    "text": "T:567806117 #STATUS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 37,
+    "at": "2026-12-06T22:36:47.041+08:00",
+    "direction": "rx",
+    "text": "R:567806117 Status OK STATE:NORMAL CAN_RX:1040715 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 38,
+    "at": "2026-12-06T22:36:47.043+08:00",
+    "direction": "rx",
+    "text": "R:567806117 CAN_TX TRY:1040744 SENT:1040744 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1040743 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 39,
+    "at": "2026-12-06T22:36:47.044+08:00",
+    "direction": "rx",
+    "text": "R:567806117 FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 40,
+    "at": "2026-12-06T22:36:47.045+08:00",
+    "direction": "rx",
+    "text": "R:567806117 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 41,
+    "at": "2026-12-06T22:36:47.045+08:00",
+    "direction": "rx",
+    "text": "R:567806117 ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 42,
+    "at": "2026-12-06T22:36:47.046+08:00",
+    "direction": "rx",
+    "text": "R:567806117 J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 43,
+    "at": "2026-12-06T22:36:47.047+08:00",
+    "direction": "rx",
+    "text": "R:567806117 J[2] OL age=15ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 44,
+    "at": "2026-12-06T22:36:47.048+08:00",
+    "direction": "rx",
+    "text": "R:567806117 J[3] OL age=13ms angle=-0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 45,
+    "at": "2026-12-06T22:36:47.049+08:00",
+    "direction": "rx",
+    "text": "R:567806117 J[4] OL age=11ms angle=-2.41 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 46,
+    "at": "2026-12-06T22:36:47.050+08:00",
+    "direction": "rx",
+    "text": "R:567806117 J[5] OL age=7ms angle=1.04 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 47,
+    "at": "2026-12-06T22:36:47.051+08:00",
+    "direction": "rx",
+    "text": "R:567806117 J[6] OL age=2ms angle=-0.73 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 48,
+    "at": "2026-12-06T22:36:47.051+08:00",
+    "direction": "rx",
+    "text": "R:567806117 HD[7] OL age=6ms angle=19.74 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 49,
+    "at": "2026-12-06T22:36:47.052+08:00",
+    "direction": "rx",
+    "text": "R:567806117 Status End",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806117
+  },
+  {
+    "seq": 50,
+    "at": "2026-12-06T22:36:47.459+08:00",
+    "direction": "tx",
+    "text": "T:567806118 #GETJPOS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806118
+  },
+  {
+    "seq": 51,
+    "at": "2026-12-06T22:36:47.479+08:00",
+    "direction": "rx",
+    "text": "R:567806118 GetJPos OK 0.00 -75.00 180.00 -2.41 1.04 -0.73 H:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806118
+  },
+  {
+    "seq": 52,
+    "at": "2026-12-06T22:36:47.480+08:00",
+    "direction": "tx",
+    "text": "T:567806119 #STATUS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 53,
+    "at": "2026-12-06T22:36:47.496+08:00",
+    "direction": "rx",
+    "text": "R:567806119 Status OK STATE:NORMAL CAN_RX:1040820 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 54,
+    "at": "2026-12-06T22:36:47.497+08:00",
+    "direction": "rx",
+    "text": "R:567806119 CAN_TX TRY:1040849 SENT:1040849 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1040848 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 55,
+    "at": "2026-12-06T22:36:47.498+08:00",
+    "direction": "rx",
+    "text": "R:567806119 FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 56,
+    "at": "2026-12-06T22:36:47.499+08:00",
+    "direction": "rx",
+    "text": "R:567806119 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 57,
+    "at": "2026-12-06T22:36:47.499+08:00",
+    "direction": "rx",
+    "text": "R:567806119 ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 58,
+    "at": "2026-12-06T22:36:47.500+08:00",
+    "direction": "rx",
+    "text": "R:567806119 J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 59,
+    "at": "2026-12-06T22:36:47.501+08:00",
+    "direction": "rx",
+    "text": "R:567806119 J[2] OL age=15ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 60,
+    "at": "2026-12-06T22:36:47.501+08:00",
+    "direction": "rx",
+    "text": "R:567806119 J[3] OL age=13ms angle=-0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 61,
+    "at": "2026-12-06T22:36:47.502+08:00",
+    "direction": "rx",
+    "text": "R:567806119 J[4] OL age=11ms angle=-2.41 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 62,
+    "at": "2026-12-06T22:36:47.503+08:00",
+    "direction": "rx",
+    "text": "R:567806119 J[5] OL age=7ms angle=1.04 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 63,
+    "at": "2026-12-06T22:36:47.504+08:00",
+    "direction": "rx",
+    "text": "R:567806119 J[6] OL age=2ms angle=-0.73 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 64,
+    "at": "2026-12-06T22:36:47.505+08:00",
+    "direction": "rx",
+    "text": "R:567806119 HD[7] OL age=6ms angle=19.74 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 65,
+    "at": "2026-12-06T22:36:47.505+08:00",
+    "direction": "rx",
+    "text": "R:567806119 Status End",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806119
+  },
+  {
+    "seq": 66,
+    "at": "2026-12-06T22:36:47.909+08:00",
+    "direction": "tx",
+    "text": "T:567806120 #GETJPOS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806120
+  },
+  {
+    "seq": 67,
+    "at": "2026-12-06T22:36:47.927+08:00",
+    "direction": "rx",
+    "text": "R:567806120 GetJPos OK 0.00 -75.00 180.00 -2.41 1.04 -0.73 H:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806120
+  },
+  {
+    "seq": 68,
+    "at": "2026-12-06T22:36:47.927+08:00",
+    "direction": "tx",
+    "text": "T:567806121 #STATUS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 69,
+    "at": "2026-12-06T22:36:47.945+08:00",
+    "direction": "rx",
+    "text": "R:567806121 Status OK STATE:NORMAL CAN_RX:1040924 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 70,
+    "at": "2026-12-06T22:36:47.947+08:00",
+    "direction": "rx",
+    "text": "R:567806121 CAN_TX TRY:1040952 SENT:1040952 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1040952 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 71,
+    "at": "2026-12-06T22:36:47.947+08:00",
+    "direction": "rx",
+    "text": "R:567806121 FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 72,
+    "at": "2026-12-06T22:36:47.948+08:00",
+    "direction": "rx",
+    "text": "R:567806121 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 73,
+    "at": "2026-12-06T22:36:47.949+08:00",
+    "direction": "rx",
+    "text": "R:567806121 ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 74,
+    "at": "2026-12-06T22:36:47.950+08:00",
+    "direction": "rx",
+    "text": "R:567806121 J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 75,
+    "at": "2026-12-06T22:36:47.951+08:00",
+    "direction": "rx",
+    "text": "R:567806121 J[2] OL age=15ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 76,
+    "at": "2026-12-06T22:36:47.952+08:00",
+    "direction": "rx",
+    "text": "R:567806121 J[3] OL age=11ms angle=-0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 77,
+    "at": "2026-12-06T22:36:47.953+08:00",
+    "direction": "rx",
+    "text": "R:567806121 J[4] OL age=6ms angle=-2.41 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 78,
+    "at": "2026-12-06T22:36:47.954+08:00",
+    "direction": "rx",
+    "text": "R:567806121 J[5] OL age=1ms angle=1.04 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 79,
+    "at": "2026-12-06T22:36:47.955+08:00",
+    "direction": "rx",
+    "text": "R:567806121 J[6] OL age=7ms angle=-0.73 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 80,
+    "at": "2026-12-06T22:36:47.956+08:00",
+    "direction": "rx",
+    "text": "R:567806121 HD[7] OL age=6ms angle=19.74 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 81,
+    "at": "2026-12-06T22:36:47.956+08:00",
+    "direction": "rx",
+    "text": "R:567806121 Status End",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806121
+  },
+  {
+    "seq": 82,
+    "at": "2026-12-06T22:36:48.367+08:00",
+    "direction": "tx",
+    "text": "T:567806122 #GETJPOS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806122
+  },
+  {
+    "seq": 83,
+    "at": "2026-12-06T22:36:48.386+08:00",
+    "direction": "rx",
+    "text": "R:567806122 GetJPos OK 0.00 -75.00 180.00 -2.41 1.04 -0.73 H:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806122
+  },
+  {
+    "seq": 84,
+    "at": "2026-12-06T22:36:48.386+08:00",
+    "direction": "tx",
+    "text": "T:567806123 #STATUS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 85,
+    "at": "2026-12-06T22:36:48.402+08:00",
+    "direction": "rx",
+    "text": "R:567806123 Status OK STATE:NORMAL CAN_RX:1041030 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 86,
+    "at": "2026-12-06T22:36:48.404+08:00",
+    "direction": "rx",
+    "text": "R:567806123 CAN_TX TRY:1041058 SENT:1041058 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1041058 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:5 LAST_CMD:35",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 87,
+    "at": "2026-12-06T22:36:48.405+08:00",
+    "direction": "rx",
+    "text": "R:567806123 FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 88,
+    "at": "2026-12-06T22:36:48.406+08:00",
+    "direction": "rx",
+    "text": "R:567806123 FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 89,
+    "at": "2026-12-06T22:36:48.406+08:00",
+    "direction": "rx",
+    "text": "R:567806123 ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 90,
+    "at": "2026-12-06T22:36:48.407+08:00",
+    "direction": "rx",
+    "text": "R:567806123 J[1] OL age=14ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 91,
+    "at": "2026-12-06T22:36:48.408+08:00",
+    "direction": "rx",
+    "text": "R:567806123 J[2] OL age=13ms angle=0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 92,
+    "at": "2026-12-06T22:36:48.409+08:00",
+    "direction": "rx",
+    "text": "R:567806123 J[3] OL age=11ms angle=-0.00 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 93,
+    "at": "2026-12-06T22:36:48.410+08:00",
+    "direction": "rx",
+    "text": "R:567806123 J[4] OL age=6ms angle=-2.41 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 94,
+    "at": "2026-12-06T22:36:48.410+08:00",
+    "direction": "rx",
+    "text": "R:567806123 J[5] OL age=1ms angle=1.04 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 95,
+    "at": "2026-12-06T22:36:48.413+08:00",
+    "direction": "rx",
+    "text": "R:567806123 J[6] OL age=5ms angle=-0.73 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 96,
+    "at": "2026-12-06T22:36:48.414+08:00",
+    "direction": "rx",
+    "text": "R:567806123 HD[7] OL age=3ms angle=19.74 finished=0 stalled=0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 97,
+    "at": "2026-12-06T22:36:48.415+08:00",
+    "direction": "rx",
+    "text": "R:567806123 Status End",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806123
+  },
+  {
+    "seq": 98,
+    "at": "2026-12-06T22:36:48.818+08:00",
+    "direction": "tx",
+    "text": "T:567806124 #GETJPOS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806124
+  },
+  {
+    "seq": 99,
+    "at": "2026-12-06T22:36:48.832+08:00",
+    "direction": "rx",
+    "text": "R:567806124 GetJPos OK 0.00 -75.00 180.00 -2.41 1.04 -0.73 H:0",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806124
+  },
+  {
+    "seq": 100,
+    "at": "2026-12-06T22:36:48.832+08:00",
+    "direction": "tx",
+    "text": "T:567806125 #STATUS",
+    "session_id": "d3d140fdcc36459f8cb9fb9dc3649602",
+    "source": "poll",
+    "transaction_id": 567806125
+  }
+]

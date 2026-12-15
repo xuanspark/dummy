@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"at: 2026-12-05T04:37:39.050234+00:00","text":"{\n  \"at\": \"2026-12-05T04:37:39.050234+00:00\",\n  \"case\": \"vmnet8_tcp_echo\",\n  \"peer\": \"192.168.2.5\",\n  \"bytes\": 18,\n  \"passed\": true,\n  \"hardware_connected\": false\n}"}]});

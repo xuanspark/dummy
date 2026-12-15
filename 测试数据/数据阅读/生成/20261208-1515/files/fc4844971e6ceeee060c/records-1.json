@@ -1,0 +1,177 @@
+[
+  {
+    "at": "2026-12-05T13:09:30.597501+08:00",
+    "case": "conditions",
+    "version": "1.1.0",
+    "scenario": "single",
+    "base": "http://192.168.2.5:8017",
+    "monitored": true,
+    "unloaded": true,
+    "ballbar_disconnected": true,
+    "source": "HTTP接口驱动真实ROS任务，不作为人工GUI录入计时"
+  },
+  {
+    "at": "2026-12-05T13:09:30.708580+08:00",
+    "case": "task_submitted",
+    "scenario": "single",
+    "task_id": "1412c9df5df148cbbe0f28e91e75ad70",
+    "program": {
+      "id": 2,
+      "name": "论文ROS实机-single-1796447370655789300",
+      "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+      "revision": 1,
+      "created_at": "2026-12-05T05:09:29.805554+00:00",
+      "updated_at": "2026-12-05T05:09:29.805554+00:00",
+      "points": [
+        {
+          "joints_deg": [
+            2.0,
+            0.0,
+            90.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_action": "none",
+          "hand_percent": 0.0,
+          "speed": 2.0,
+          "dwell_ms": 0,
+          "time_ms": 0,
+          "kind": "manual",
+          "note": ""
+        }
+      ]
+    },
+    "loops": 1
+  },
+  {
+    "at": "2026-12-05T13:09:32.530171+08:00",
+    "case": "task_result",
+    "scenario": "single",
+    "task_id": "1412c9df5df148cbbe0f28e91e75ad70",
+    "passed": true,
+    "expected": "succeeded",
+    "result": {
+      "id": "1412c9df5df148cbbe0f28e91e75ad70",
+      "snapshot": {
+        "program": {
+          "id": 2,
+          "name": "论文ROS实机-single-1796447370655789300",
+          "note": "低速空载实机链路验证；不计入GUI与实体示教人工效率对比。",
+          "revision": 1,
+          "created_at": "2026-12-05T05:09:29.805554+00:00",
+          "updated_at": "2026-12-05T05:09:29.805554+00:00",
+          "points": [
+            {
+              "joints_deg": [
+                2.0,
+                0.0,
+                90.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hand_action": "none",
+              "hand_percent": 0.0,
+              "speed": 2.0,
+              "dwell_ms": 0,
+              "time_ms": 0,
+              "kind": "manual",
+              "note": ""
+            }
+          ]
+        },
+        "options": {
+          "loops": 1,
+          "speed_scale": 1.0,
+          "start_index": 0
+        }
+      },
+      "state": "succeeded",
+      "runtime": "ros2",
+      "created_at": "2026-12-05T05:09:29.838990+00:00",
+      "updated_at": "2026-12-05T05:09:31.542824+00:00",
+      "progress": {
+        "state": "succeeded",
+        "message": "程序执行完成",
+        "completed_points": 1
+      },
+      "events": [
+        {
+          "id": 4,
+          "created_at": "2026-12-05T05:09:29.839749+00:00",
+          "state": "accepted",
+          "message": "任务已保存，等待执行"
+        },
+        {
+          "id": 5,
+          "created_at": "2026-12-05T05:09:29.876719+00:00",
+          "state": "running",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 0,
+          "message": "正在执行点位"
+        },
+        {
+          "id": 6,
+          "created_at": "2026-12-05T05:09:31.536736+00:00",
+          "state": "dwelling",
+          "point_index": 0,
+          "loop_index": 1,
+          "completed_points": 0,
+          "elapsed_ms": 1686,
+          "message": "正在执行点位停留"
+        },
+        {
+          "id": 7,
+          "created_at": "2026-12-05T05:09:31.542886+00:00",
+          "state": "succeeded",
+          "message": "程序执行完成",
+          "completed_points": 1
+        }
+      ]
+    },
+    "status": {
+      "simulation": false,
+      "connected": true,
+      "enabled": true,
+      "homed": true,
+      "teaching": false,
+      "active": false,
+      "joints_deg": [
+        2.0,
+        -0.0,
+        90.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "hand_percent": 99.67587590677573,
+      "hand_raw_deg": -149.22,
+      "fault": "none",
+      "queue": 0,
+      "state": "NORMAL",
+      "firmware": "1.6.4",
+      "hand_online": true,
+      "hand_calibrated": true,
+      "hand_closed_deg": 44.52,
+      "hand_opened_deg": -149.85,
+      "port": "/dev/pts/0",
+      "baudrate": 115200,
+      "log_directory": "/opt/t3/paper-20261205/evidence/serial/session_20261205_130228_555336",
+      "port_open": true,
+      "status_age_ms": 35,
+      "hand_reference": true,
+      "requires_review": false,
+      "runtime": "ros2",
+      "active_task_id": null
+    }
+  },
+  {
+    "at": "2026-12-05T13:09:32.530326+08:00",
+    "case": "scenario_completed",
+    "scenario": "single",
+    "passed": true
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "request": 96393589,
+    "command": "#STATUS",
+    "elapsed": 0.024,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:91471 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:91623 SENT:91623 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:91622 ABORT:0 ERROR:0 LAST_ERR:64 LAST_NODE:1 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=4ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=17ms angle=-1.97 finished=0 stalled=0",
+      "J[3] OL age=16ms angle=-3.59 finished=0 stalled=0",
+      "J[4] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=12ms angle=-3.17 finished=0 stalled=0",
+      "J[6] OL age=11ms angle=-0.02 finished=0 stalled=0",
+      "HD[7] OL age=9ms angle=-22.30 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96393590,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -76.97 176.41 0.00 -3.17 -0.02 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -76.97 176.41 0.00 -3.17 -0.02 H:0"
+    ]
+  },
+  {
+    "request": 96393591,
+    "command": "#GETSPEED",
+    "elapsed": 0.003,
+    "terminal": "GetSpeed OK SPEED:45.00",
+    "lines": [
+      "GetSpeed OK SPEED:45.00"
+    ]
+  },
+  {
+    "request": 96393592,
+    "command": "#GETCMDMODE",
+    "elapsed": 0.003,
+    "terminal": "GetCmdMode OK MODE:2 NAME:可中断点位 RATIO:1.00 STATE:NORMAL",
+    "lines": [
+      "GetCmdMode OK MODE:2 NAME:可中断点位 RATIO:1.00 STATE:NORMAL"
+    ]
+  },
+  {
+    "request": 96393593,
+    "command": "#GETLIMIT",
+    "elapsed": 0.034,
+    "terminal": "GetLimit End",
+    "lines": [
+      "GetLimit Begin STATE:NORMAL",
+      "LIMIT NODE:1 ACC:10.000000 APPLIED:10.000000",
+      "LIMIT NODE:1 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:1 CURRENT:2.000000 APPLIED:2.000000",
+      "LIMIT NODE:2 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:2 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:2 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:3 ACC:9.999981 APPLIED:9.999981",
+      "LIMIT NODE:3 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:3 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:4 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:4 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:4 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:5 ACC:19.999981 APPLIED:19.999981",
+      "LIMIT NODE:5 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:5 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:6 ACC:10.000000 APPLIED:9.999981",
+      "LIMIT NODE:6 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:6 CURRENT:1.000000 APPLIED:1.000000",
+      "LIMIT NODE:7 ACC:100.000000 APPLIED:100.000000",
+      "LIMIT NODE:7 SPEED:30.000000 APPLIED:30.000000",
+      "LIMIT NODE:7 CURRENT:1.000000 APPLIED:1.000000",
+      "GetLimit End"
+    ]
+  }
+]

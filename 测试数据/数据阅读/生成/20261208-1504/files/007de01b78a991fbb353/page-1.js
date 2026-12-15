@@ -1,0 +1,1 @@
+window.receivePage({"records":[{"number":1,"label":"完整 JSON","summary":"","text":"{\n  \"passed\": true,\n  \"display_count\": 5,\n  \"display_directions\": [\n    \"tx\",\n    \"rx\",\n    \"tx\",\n    \"rx\"\n  ],\n  \"clear_no_replay\": true\n}"}]});

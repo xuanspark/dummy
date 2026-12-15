@@ -1,0 +1,1504 @@
+[
+  {
+    "request": 96494794,
+    "command": "#STATUS",
+    "elapsed": 0.008,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:NORMAL CAN_RX:1375605 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1375813 SENT:1375814 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1375814 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:1 HOMED:1 ACTIVE:1 QUEUE:0",
+      "J[1] OL age=5ms angle=0.00 finished=1 stalled=0",
+      "J[2] OL age=0ms angle=75.00 finished=1 stalled=0",
+      "J[3] OL age=4ms angle=-90.00 finished=1 stalled=0",
+      "J[4] OL age=3ms angle=0.00 finished=1 stalled=0",
+      "J[5] OL age=3ms angle=0.00 finished=1 stalled=0",
+      "J[6] OL age=2ms angle=0.00 finished=1 stalled=0",
+      "HD[7] OL age=2ms angle=-0.60 finished=1 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494795,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494793,
+    "command": "!TEACH_ON",
+    "elapsed": 0.034,
+    "terminal": "TeachOn OK STATE:TEACHING",
+    "lines": [
+      "TeachOn Accepted Q:1",
+      "Task Executing",
+      "TeachOn OK STATE:TEACHING"
+    ]
+  },
+  {
+    "request": 96494796,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494797,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1375660 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1375869 SENT:1375870 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1375870 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494798,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494799,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1375775 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1375984 SENT:1375985 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1375985 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=9ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=4ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=7ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494800,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494801,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1375890 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1376100 SENT:1376101 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1376100 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494802,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494803,
+    "command": "#STATUS",
+    "elapsed": 0.018,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376004 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1376213 SENT:1376214 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1376214 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=0ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494804,
+    "command": "#GETJPOS",
+    "elapsed": 0.015,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494805,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376119 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1376328 SENT:1376329 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1376329 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=10ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494806,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494807,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376234 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1376443 SENT:1376444 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1376444 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=1ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494808,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494809,
+    "command": "#STATUS",
+    "elapsed": 0.016,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376350 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1376559 SENT:1376560 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1376560 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=13ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=8ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=3ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494810,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494811,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376467 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1376676 SENT:1376677 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1376677 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=4ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=7ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494812,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494813,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376583 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1376792 SENT:1376793 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1376793 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=0ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494814,
+    "command": "#GETJPOS",
+    "elapsed": 0.015,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494815,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376699 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1376908 SENT:1376909 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1376909 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=10ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=5ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494816,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494817,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376816 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377025 SENT:1377026 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377026 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:1 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=4ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494818,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494819,
+    "command": "#STATUS",
+    "elapsed": 0.017,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1376932 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377141 SENT:1377142 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377142 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=15ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=13ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=3ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494820,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494821,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377048 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377257 SENT:1377258 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377258 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=4ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=7ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494822,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494823,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377162 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377371 SENT:1377372 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377372 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=10ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494824,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494825,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377278 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377488 SENT:1377489 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377488 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=2ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=5ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494826,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494827,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377394 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377604 SENT:1377605 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377604 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=2ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494828,
+    "command": "#GETJPOS",
+    "elapsed": 0.017,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494829,
+    "command": "#STATUS",
+    "elapsed": 0.017,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377510 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377719 SENT:1377720 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377720 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=3ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494830,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494831,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377626 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377836 SENT:1377837 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377836 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494832,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494833,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377743 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1377952 SENT:1377953 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1377953 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:4 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=10ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494834,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 0.00 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494835,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377858 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378068 SENT:1378069 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378068 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:1 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=2ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494836,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494837,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1377974 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378183 SENT:1378184 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378184 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:4 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=10ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=0ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494838,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494839,
+    "command": "#STATUS",
+    "elapsed": 0.017,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1378090 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378299 SENT:1378300 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378300 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:1 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=1ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=13ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494840,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.00 90.00 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.00 90.00 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494841,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1378206 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378415 SENT:1378416 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378416 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=75.00 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=5ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494842,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.12 90.00 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.12 90.00 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494843,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1378322 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378531 SENT:1378532 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378532 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=5ms angle=74.80 finished=0 stalled=0",
+      "J[3] OL age=0ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494844,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.84 90.00 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 90.00 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494845,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1378438 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378648 SENT:1378649 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378648 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494846,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 90.00 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 90.00 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494847,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1378554 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378763 SENT:1378764 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378764 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=9ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=4ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=7ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494848,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 90.00 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 90.00 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494849,
+    "command": "#STATUS",
+    "elapsed": 0.017,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1378669 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378878 SENT:1378879 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378879 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=13ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-90.00 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=4ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494850,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494851,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1378785 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1378994 SENT:1378995 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1378995 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=14ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=10ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=5ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494852,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494853,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1378901 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379110 SENT:1379111 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379111 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=18ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=5ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494854,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494855,
+    "command": "#STATUS",
+    "elapsed": 0.019,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379016 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379225 SENT:1379226 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379226 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=15ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=10ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=5ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494856,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494857,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379131 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379340 SENT:1379341 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379341 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=1ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494858,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494859,
+    "command": "#STATUS",
+    "elapsed": 0.018,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379246 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379455 SENT:1379456 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379456 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:2 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=6ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=1ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494860,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494861,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379300 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379509 SENT:1379510 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379510 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=5ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494862,
+    "command": "#GETJPOS",
+    "elapsed": 0.013,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494863,
+    "command": "#STATUS",
+    "elapsed": 0.019,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379326 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379535 SENT:1379536 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379536 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=5ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494864,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494865,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379348 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379558 SENT:1379559 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379558 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494866,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494867,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379371 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379580 SENT:1379581 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379581 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:1 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=4ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494868,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494869,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379393 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379602 SENT:1379603 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379603 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=7ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=2ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=8ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494870,
+    "command": "#STATUS",
+    "elapsed": 0.018,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379408 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379618 SENT:1379619 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379618 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:4 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=15ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=10ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=5ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=8ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=6ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=4ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494871,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494872,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379438 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379647 SENT:1379648 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379648 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=5ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494873,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494874,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379552 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379761 SENT:1379762 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379762 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=9ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494875,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494876,
+    "command": "#STATUS",
+    "elapsed": 0.016,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379667 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379876 SENT:1379877 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379877 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:3 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=7ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=2ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=3ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494877,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494878,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379784 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1379993 SENT:1379994 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1379994 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:1 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=4ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=8ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494879,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494880,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1379900 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1380109 SENT:1380110 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1380110 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=5ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494881,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494882,
+    "command": "#STATUS",
+    "elapsed": 0.019,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1380015 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1380224 SENT:1380225 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1380225 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=6ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=1ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=11ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=8ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494883,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494884,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1380131 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1380340 SENT:1380341 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1380341 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=15ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=13ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=10ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=5ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=0ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494885,
+    "command": "#GETJPOS",
+    "elapsed": 0.02,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494886,
+    "command": "#STATUS",
+    "elapsed": 0.019,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1380246 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1380455 SENT:1380456 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1380456 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=0ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=11ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=9ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=7ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=5ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=2ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494887,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494888,
+    "command": "#STATUS",
+    "elapsed": 0.022,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1380363 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1380572 SENT:1380573 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1380573 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:6 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=17ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=11ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=6ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=1ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494889,
+    "command": "#GETJPOS",
+    "elapsed": 0.019,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494890,
+    "command": "#STATUS",
+    "elapsed": 0.021,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1380479 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1380688 SENT:1380689 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1380689 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=16ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=11ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=6ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=1ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=8ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  },
+  {
+    "request": 96494891,
+    "command": "#GETJPOS",
+    "elapsed": 0.014,
+    "terminal": "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0",
+    "lines": [
+      "GetJPos OK 0.00 -0.84 89.15 0.00 1.61 0.00 H:0"
+    ]
+  },
+  {
+    "request": 96494892,
+    "command": "#STATUS",
+    "elapsed": 0.02,
+    "terminal": "Status End",
+    "lines": [
+      "Status OK STATE:TEACHING CAN_RX:1380595 CAN_DROP:0 HAND_CAL:1 CLOSED:0.00 OPENED:-194.38",
+      "CAN_TX TRY:1380804 SENT:1380805 TIMEOUT:0 ADD_FAIL:0 POLICY:0 COMPLETE:1380805 ABORT:0 ERROR:0 LAST_ERR:67 LAST_NODE:7 LAST_CMD:35",
+      "FW:1.6.4 BUILD:Nov 23 2026 21:45:15",
+      "FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 STALLED:0",
+      "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0",
+      "J[1] OL age=1ms angle=0.00 finished=0 stalled=0",
+      "J[2] OL age=16ms angle=74.16 finished=0 stalled=0",
+      "J[3] OL age=14ms angle=-90.85 finished=0 stalled=0",
+      "J[4] OL age=12ms angle=0.00 finished=0 stalled=0",
+      "J[5] OL age=10ms angle=1.61 finished=0 stalled=0",
+      "J[6] OL age=7ms angle=0.00 finished=0 stalled=0",
+      "HD[7] OL age=6ms angle=-0.82 finished=0 stalled=0",
+      "Status End"
+    ]
+  }
+]
