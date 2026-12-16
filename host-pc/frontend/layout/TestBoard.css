@@ -210,8 +210,6 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
   --control-height: clamp(36px, calc(20cqh - 74px), 44px);
   --control-gap: 3px;
   --section-gap: 3px;
-  --basic-row-height: 24px;
-  --maintenance-row-height: 20px;
   position: relative;
   display: grid;
   grid-template-rows: calc(5 * var(--control-height) + 30px) minmax(0, 1fr);
@@ -241,14 +239,44 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 }
 
 .test-board-control-stack .basic-layout {
-  gap: var(--section-gap);
+  position: relative;
+  display: block;
   padding: var(--panel-padding);
-  grid-template-rows: 26px 42px 26px 26px 26px;
+  overflow: hidden;
+}
+
+.test-board-control-stack .basic-layout > .query-line,
+.test-board-control-stack .basic-layout > .maintenance-line,
+.test-board-control-stack .basic-layout > .parameter-write-line,
+.test-board-control-stack .basic-layout > .lighting-line {
+  position: absolute;
+  left: var(--panel-padding);
+  width: calc(100% - 2 * var(--panel-padding));
+}
+
+.test-board-control-stack .basic-layout > .query-line {
+  top: var(--panel-padding);
+  width: calc(5 * var(--button-width) + 4 * var(--control-gap));
+}
+
+.test-board-control-stack .basic-layout > .maintenance-line {
+  top: 35px;
+  height: 42px;
+}
+
+.test-board-control-stack .basic-layout > .parameter-write-line {
+  top: 80px;
+  height: 26px;
+}
+
+.test-board-control-stack .basic-layout > .lighting-line {
+  top: 160px;
+  height: 30px;
 }
 
 .test-board-control-stack .basic-layout :is(.segment-label, .quick, .button, select, input) {
   min-height: 0;
-  height: var(--basic-row-height);
+  height: 26px;
   font-size: 10px;
 }
 
@@ -326,7 +354,7 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 
 .test-board-control-stack .maintenance-line {
   grid-template-columns: var(--button-width) 1fr var(--button-width) 1fr 1fr;
-  grid-template-rows: repeat(2, var(--maintenance-row-height));
+  grid-template-rows: repeat(2, 20px);
   gap: var(--control-gap);
   padding-top: var(--control-gap);
 }
@@ -350,10 +378,14 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
   --inset: var(--panel-padding);
   --pitch: calc((100% - 2 * var(--inset) + var(--control-gap)) / 3);
   position: absolute;
-  top: calc(var(--inset) + 26px + var(--section-gap) + var(--maintenance-row-height) + var(--section-gap));
+  top: 97px;
   left: calc(var(--inset) + var(--column, 0) * var(--pitch));
   width: calc(var(--pitch) - var(--control-gap));
-  height: var(--maintenance-row-height);
+  height: 20px;
+}
+
+.test-board-control-stack .lighting-line .online-field {
+  top: -30px;
 }
 
 .test-board-control-stack .parameter-query {
@@ -372,7 +404,6 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 .test-board-control-stack .lighting-line {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  grid-row: 5;
 }
 
 .test-board-control-stack .motion-command-line,
