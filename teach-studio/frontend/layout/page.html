@@ -35,10 +35,6 @@
     <DeviceDiagnostics :bench="bench" />
 
     <main class="test-board-content" aria-label="ROS 版分栏控制台">
-      <section class="test-board-pane test-board-preview-pane" aria-label="三维预览">
-        <RobotPreview :status="state.status" />
-      </section>
-
       <div v-show="!teachingPage" class="test-board-control-stack">
         <section class="test-board-pane" aria-label="基础控制"><BasicSettings :bench="bench" /></section>
         <section class="test-board-pane" aria-label="运动控制"><MotionControl :bench="bench" /></section>

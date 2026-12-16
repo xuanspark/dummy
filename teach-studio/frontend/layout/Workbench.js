@@ -7,11 +7,10 @@ import MotionControl from '../../../shared/workbench/Integrated/MotionControl/Mo
 import DeviceDiagnostics from '../../../shared/workbench/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue'
 import BaudRate from '../../../shared/workbench/Integrated/BaudRate/BaudRate.vue'
 import Teach from '../../../shared/workbench/views/Teach/Teach.vue'
-import RobotPreview from '../RobotPreview/RobotPreview.vue'
 
 export default defineComponent({
   name: 'RosSplitWorkbench',
-  components: { Icon, BasicSettings, MotionControl, DeviceDiagnostics, BaudRate, Teach, RobotPreview },
+  components: { Icon, BasicSettings, MotionControl, DeviceDiagnostics, BaudRate, Teach },
   props: { edition: { type: String, default: 'ros2' }, version: { type: String, required: true } },
   setup(props) {
     const bench = useWorkbench(props.edition)
