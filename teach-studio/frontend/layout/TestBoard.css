@@ -30,7 +30,7 @@ body:not(.board-two) .test-board-preview {
   --panel-gap: 6px;
   --bottom-space: 7px;
   --control-width: 786px;
-  width: calc(999.296px + var(--panel-gap) + var(--control-width));
+  width: calc(899.296px + var(--panel-gap) + var(--control-width));
   grid-template-rows: minmax(0, 1fr);
 }
 
@@ -59,7 +59,7 @@ body:not(.board-two) .test-board-preview .integrated-shell {
 body:not(.board-two) .test-board-content {
   grid-template-columns: minmax(0, 1fr);
   max-height: calc(var(--preview-height) + var(--bottom-space));
-  grid-template-rows: minmax(0, 1fr) clamp(132px, calc(100% - 626px), 234px);
+  grid-template-rows: minmax(0, 1fr) clamp(182px, calc(100% - 576px), 284px);
   padding-bottom: var(--bottom-space);
   gap: var(--panel-gap);
 }
@@ -157,7 +157,7 @@ body:not(.board-two) .test-board-preview .terminal-heading {
   display: grid;
   container-type: size;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) clamp(148px, min(31%, 100% - 596px), 34%);
+  grid-template-rows: minmax(0, 1fr) clamp(198px, min(31%, 100% - 546px), 284px);
   gap: 6px;
   min-width: 0;
   min-height: 0;
