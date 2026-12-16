@@ -390,6 +390,9 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 .test-board-content .motion-layout > .joints-panel {
   grid-row: 3;
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
 }
 
 .test-board-content .joint-column-heading,
@@ -407,6 +410,7 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 }
 
 .test-board-content .joint-rows {
+  min-height: 0;
   grid-template-rows: repeat(6, minmax(20px, 1fr));
 }
 
