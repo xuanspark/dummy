@@ -5062,6 +5062,30 @@ THE SOFTWARE.
 			matches
 		};
 	}
+	function createCommandHistory(limit = 100) {
+		const entries = [];
+		let index = 0;
+		let draft = "";
+		function push(value) {
+			const command = value.trim();
+			if (!command) return;
+			if (entries.at(-1) !== command) entries.push(command);
+			if (entries.length > limit) entries.shift();
+			index = entries.length;
+			draft = "";
+		}
+		function recall(step, currentValue = "") {
+			if (!entries.length) return currentValue;
+			if (index === entries.length && step < 0) draft = currentValue;
+			index = Math.max(0, Math.min(entries.length, index + step));
+			return index === entries.length ? draft : entries[index];
+		}
+		return {
+			push,
+			recall,
+			size: () => entries.length
+		};
+	}
 	function terminalDisplay(row) {
 		const markers = {
 			tx: ">>>",
@@ -10061,6 +10085,25 @@ THE SOFTWARE.
 				if (dirty.value && !await props.bench.confirm("切换程序", "当前修改尚未保存，确认切换？")) return;
 				return props.bench.perform(async () => apply(await request(`/programs/${item.id}`)), "程序已载入");
 			}
+			async function removeProgram(item) {
+				if (!item?.id || props.bench.state.busy) return;
+				if (!await props.bench.confirm("删除示教程序", `将删除“${item.name}”及其中的 ${item.point_count ?? "所有"} 个点位，是否继续？`)) return;
+				await props.bench.perform(async () => {
+					await request(`/programs/${item.id}`, "DELETE");
+					await reload();
+					if (program.id === item.id) {
+						const next = programs.value[0];
+						if (next) apply(await request(`/programs/${next.id}`));
+						else apply({
+							id: null,
+							name: "示教程序 01",
+							note: "",
+							points: [],
+							revision: null
+						});
+					}
+				}, "示教程序已删除");
+			}
 			async function saveData() {
 				const body = {
 					name: program.name,
@@ -10080,6 +10123,22 @@ THE SOFTWARE.
 				if (program.points.length >= 1e3) return;
 				program.points.push(newPoint());
 				selected.value = program.points.length - 1;
+				dirty.value = true;
+			}
+			async function removePoint(index) {
+				if (mode.value !== "edit" || props.bench.state.busy) return;
+				if (!await props.bench.confirm("删除示教点位", `确定删除第 ${index + 1} 个点位吗？`)) return;
+				program.points.splice(index, 1);
+				selected.value = Math.min(selected.value, Math.max(0, program.points.length - 1));
+				dirty.value = true;
+			}
+			function movePoint(index, offset) {
+				if (mode.value !== "edit" || props.bench.state.busy) return;
+				const target = index + offset;
+				if (target < 0 || target >= program.points.length) return;
+				const [point] = program.points.splice(index, 1);
+				program.points.splice(target, 0, point);
+				selected.value = target;
 				dirty.value = true;
 			}
 			function changeHand(point, value) {
@@ -10190,8 +10249,11 @@ THE SOFTWARE.
 				jointLimits,
 				create,
 				select,
+				removeProgram,
 				save,
 				add,
+				removePoint,
+				movePoint,
 				changeHand,
 				handValue,
 				record,
@@ -10881,8 +10943,7 @@ THE SOFTWARE.
 			const filter = /* @__PURE__ */ ref("all");
 			const followOutput = /* @__PURE__ */ ref(true);
 			const suggestions = /* @__PURE__ */ ref([]);
-			const history = [];
-			let historyIndex = 0;
+			const commandHistory = createCommandHistory();
 			const lines = computed(() => bench.state.logs.map(terminalDisplay).filter((item) => filter.value === "all" || (filter.value === "error" ? item.error : item.direction === filter.value)));
 			watch(() => bench.state.logs.at(-1)?.id, async () => {
 				await nextTick();
@@ -10892,15 +10953,13 @@ THE SOFTWARE.
 				const value = input.value.trim();
 				if (!value) return;
 				suggestions.value = [];
-				history.push(value);
-				historyIndex = history.length;
+				commandHistory.push(value);
 				input.value = "";
 				bench.command(value);
 			}
 			function recall(step) {
 				suggestions.value = [];
-				historyIndex = Math.max(0, Math.min(history.length, historyIndex + step));
-				input.value = history[historyIndex] || "";
+				input.value = commandHistory.recall(step, input.value);
 			}
 			function complete() {
 				const result = completeCommand(input.value, bench.state.commands);
