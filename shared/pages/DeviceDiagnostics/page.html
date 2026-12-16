@@ -3,9 +3,15 @@
     <div v-if="bench.state.error || bench.state.notice" class="feedback-modal">
       <div class="feedback-backdrop" aria-hidden="true"></div>
       <div
+        ref="feedbackDialog"
         class="feedback-toast"
-        :class="{ error: bench.state.error }"
+        :class="{ error: bench.state.error, dragging: dragState.active }"
+        :style="{ '--feedback-x': `${feedbackOffset.x}px`, '--feedback-y': `${feedbackOffset.y}px` }"
         :role="bench.state.error ? 'alert' : 'status'"
+        @pointerdown="startFeedbackDrag"
+        @pointermove="moveFeedbackDrag"
+        @pointerup="stopFeedbackDrag"
+        @pointercancel="stopFeedbackDrag"
       >
         <Icon :name="bench.state.error ? 'close' : 'info'" />
         <span tabindex="0" aria-label="提示详情">{{ bench.state.error || bench.state.notice }}</span>

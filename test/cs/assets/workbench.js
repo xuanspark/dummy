@@ -7277,11 +7277,57 @@
 		} },
 		setup(props) {
 			const status = computed(() => props.bench.state.status);
+			const fault = computed(() => activeFault(status.value));
+			const nodes = computed(() => nodeStates(status.value));
+			const operation = computed(() => status.value.operation);
+			const feedbackDialog = /* @__PURE__ */ ref(null);
+			const feedbackOffset = /* @__PURE__ */ reactive({
+				x: 0,
+				y: 0
+			});
+			const dragState = {
+				active: false,
+				pointerId: null,
+				startX: 0,
+				startY: 0,
+				originX: 0,
+				originY: 0
+			};
+			watch(computed(() => props.bench.state.error || props.bench.state.notice), (message) => {
+				if (!message) {
+					feedbackOffset.x = 0;
+					feedbackOffset.y = 0;
+				}
+			});
+			function startFeedbackDrag(event) {
+				if (event.target.closest("button")) return;
+				dragState.active = true;
+				dragState.pointerId = event.pointerId;
+				dragState.startX = event.clientX;
+				dragState.startY = event.clientY;
+				dragState.originX = feedbackOffset.x;
+				dragState.originY = feedbackOffset.y;
+				feedbackDialog.value?.setPointerCapture(event.pointerId);
+			}
+			function moveFeedbackDrag(event) {
+				if (!dragState.active || event.pointerId !== dragState.pointerId) return;
+				feedbackOffset.x = dragState.originX + event.clientX - dragState.startX;
+				feedbackOffset.y = dragState.originY + event.clientY - dragState.startY;
+			}
+			function stopFeedbackDrag(event) {
+				if (event.pointerId === dragState.pointerId) dragState.active = false;
+			}
 			return {
 				status,
-				fault: computed(() => activeFault(status.value)),
-				nodes: computed(() => nodeStates(status.value)),
-				operation: computed(() => status.value.operation)
+				fault,
+				nodes,
+				operation,
+				feedbackDialog,
+				feedbackOffset,
+				dragState,
+				startFeedbackDrag,
+				moveFeedbackDrag,
+				stopFeedbackDrag
 			};
 		}
 	});
@@ -7325,12 +7371,24 @@
 	function render$2(_ctx, _cache, $props, $setup, $data, $options) {
 		const _component_Icon = resolveComponent("Icon");
 		return openBlock(), createElementBlock("section", _hoisted_1$2, [
-			_ctx.bench.state.error || _ctx.bench.state.notice ? (openBlock(), createElementBlock("div", _hoisted_2$2, [_cache[1] || (_cache[1] = createBaseVNode("div", {
+			_ctx.bench.state.error || _ctx.bench.state.notice ? (openBlock(), createElementBlock("div", _hoisted_2$2, [_cache[5] || (_cache[5] = createBaseVNode("div", {
 				class: "feedback-backdrop",
 				"aria-hidden": "true"
 			}, null, -1)), createBaseVNode("div", {
-				class: normalizeClass(["feedback-toast", { error: _ctx.bench.state.error }]),
-				role: _ctx.bench.state.error ? "alert" : "status"
+				ref: "feedbackDialog",
+				class: normalizeClass(["feedback-toast", {
+					error: _ctx.bench.state.error,
+					dragging: _ctx.dragState.active
+				}]),
+				style: normalizeStyle({
+					"--feedback-x": `${_ctx.feedbackOffset.x}px`,
+					"--feedback-y": `${_ctx.feedbackOffset.y}px`
+				}),
+				role: _ctx.bench.state.error ? "alert" : "status",
+				onPointerdown: _cache[1] || (_cache[1] = (...args) => _ctx.startFeedbackDrag && _ctx.startFeedbackDrag(...args)),
+				onPointermove: _cache[2] || (_cache[2] = (...args) => _ctx.moveFeedbackDrag && _ctx.moveFeedbackDrag(...args)),
+				onPointerup: _cache[3] || (_cache[3] = (...args) => _ctx.stopFeedbackDrag && _ctx.stopFeedbackDrag(...args)),
+				onPointercancel: _cache[4] || (_cache[4] = (...args) => _ctx.stopFeedbackDrag && _ctx.stopFeedbackDrag(...args))
 			}, [
 				createVNode(_component_Icon, { name: _ctx.bench.state.error ? "close" : "info" }, null, 8, ["name"]),
 				createBaseVNode("span", _hoisted_4$2, toDisplayString(_ctx.bench.state.error || _ctx.bench.state.notice), 1),
@@ -7342,14 +7400,14 @@
 						_ctx.bench.state.notice = "";
 					})
 				}, "×")
-			], 10, _hoisted_3$2)])) : createCommentVNode("v-if", true),
-			createBaseVNode("div", _hoisted_5$1, [createBaseVNode("span", _hoisted_6$1, [createVNode(_component_Icon, { name: "point" }), _cache[2] || (_cache[2] = createTextVNode("七节点状态", -1))]), createBaseVNode("div", _hoisted_7$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.nodes, (node) => {
+			], 46, _hoisted_3$2)])) : createCommentVNode("v-if", true),
+			createBaseVNode("div", _hoisted_5$1, [createBaseVNode("span", _hoisted_6$1, [createVNode(_component_Icon, { name: "point" }), _cache[6] || (_cache[6] = createTextVNode("七节点状态", -1))]), createBaseVNode("div", _hoisted_7$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.nodes, (node) => {
 				return openBlock(), createElementBlock("span", {
 					key: node.id,
 					class: normalizeClass(["node-indicator", node.state]),
 					title: node.title
 				}, [
-					_cache[3] || (_cache[3] = createBaseVNode("i", null, null, -1)),
+					_cache[7] || (_cache[7] = createBaseVNode("i", null, null, -1)),
 					createTextVNode("J" + toDisplayString(node.id), 1),
 					createBaseVNode("small", null, toDisplayString(node.label), 1)
 				], 10, _hoisted_8$1);
@@ -7361,9 +7419,9 @@
 			])) : createCommentVNode("v-if", true),
 			_ctx.operation?.state === "waiting" ? (openBlock(), createElementBlock("div", _hoisted_11$1, [
 				createVNode(_component_Icon, { name: "clock" }),
-				createBaseVNode("span", null, [_cache[4] || (_cache[4] = createTextVNode("等待设备终态 ", -1)), createBaseVNode("code", null, toDisplayString(_ctx.operation.command), 1)]),
+				createBaseVNode("span", null, [_cache[8] || (_cache[8] = createTextVNode("等待设备终态 ", -1)), createBaseVNode("code", null, toDisplayString(_ctx.operation.command), 1)]),
 				createBaseVNode("b", null, toDisplayString(Number(_ctx.operation.elapsed_s || 0).toFixed(1)) + " 秒", 1),
-				_cache[5] || (_cache[5] = createBaseVNode("small", null, "以设备反馈为准", -1))
+				_cache[9] || (_cache[9] = createBaseVNode("small", null, "以设备反馈为准", -1))
 			])) : createCommentVNode("v-if", true),
 			_ctx.bench.controls.value.pending || _ctx.bench.controls.value.paused ? (openBlock(), createElementBlock("div", _hoisted_12$1, [
 				createVNode(_component_Icon, { name: "clock" }),

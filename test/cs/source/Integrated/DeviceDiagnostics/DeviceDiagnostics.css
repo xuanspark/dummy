@@ -12,7 +12,7 @@
   top: 50%;
   left: 50%;
   width: min(520px, calc(100vw - 32px));
-  transform: translate(-50%, -50%);
+  transform: translate(calc(-50% + var(--feedback-x, 0px)), calc(-50% + var(--feedback-y, 0px)));
   display: flex;
   align-items: center;
   gap: 8px;
@@ -25,6 +25,13 @@
   font-size: 11px;
   line-height: 1.5;
   box-shadow: 0 18px 60px #17304d38;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.feedback-toast.dragging {
+  cursor: grabbing;
 }
 
 .feedback-backdrop {
