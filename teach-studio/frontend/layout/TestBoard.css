@@ -210,6 +210,8 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
   --control-height: clamp(36px, calc(20cqh - 74px), 44px);
   --control-gap: 3px;
   --section-gap: 3px;
+  --basic-row-height: 24px;
+  --maintenance-row-height: 20px;
   position: relative;
   display: grid;
   grid-template-rows: calc(5 * var(--control-height) + 30px) minmax(0, 1fr);
@@ -241,13 +243,19 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 .test-board-control-stack .basic-layout {
   gap: var(--section-gap);
   padding: var(--panel-padding);
-  grid-template-rows: 28px 46px 28px 28px;
+  grid-template-rows: 26px 42px 26px 26px 26px;
 }
 
 .test-board-control-stack .basic-layout :is(.segment-label, .quick, .button, select, input) {
   min-height: 0;
-  height: 26px;
+  height: var(--basic-row-height);
   font-size: 10px;
+}
+
+.test-board-control-stack .basic-layout :is(.segment-label, .quick) b,
+.test-board-control-stack .basic-layout :is(.segment-label, .quick) span {
+  font-size: 9px !important;
+  line-height: 10px !important;
 }
 
 
@@ -261,17 +269,11 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
   top: var(--panel-padding);
   right: var(--panel-padding);
   width: calc(3 * var(--button-width) + 2 * var(--control-gap));
+  min-width: 0;
 }
 
 .test-board-control-stack .mode-field select {
   flex: 1;
-}
-
-.test-board-control-stack .quick,
-.test-board-control-stack .button,
-.test-board-control-stack .command-field,
-.test-board-control-stack .mode-field {
-  min-width: 0;
 }
 
 .test-board-control-stack .quick,
@@ -324,7 +326,7 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 
 .test-board-control-stack .maintenance-line {
   grid-template-columns: var(--button-width) 1fr var(--button-width) 1fr 1fr;
-  grid-template-rows: repeat(2, var(--control-height));
+  grid-template-rows: repeat(2, var(--maintenance-row-height));
   gap: var(--control-gap);
   padding-top: var(--control-gap);
 }
@@ -348,10 +350,10 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
   --inset: var(--panel-padding);
   --pitch: calc((100% - 2 * var(--inset) + var(--control-gap)) / 3);
   position: absolute;
-  top: calc(var(--inset) + var(--query-height) + var(--section-gap)
-    + 1px + 2 * var(--control-gap) + var(--control-height));
+  top: calc(var(--inset) + 26px + var(--section-gap) + var(--maintenance-row-height) + var(--section-gap));
   left: calc(var(--inset) + var(--column, 0) * var(--pitch));
   width: calc(var(--pitch) - var(--control-gap));
+  height: var(--maintenance-row-height);
 }
 
 .test-board-control-stack .parameter-query {
@@ -370,6 +372,7 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 .test-board-control-stack .lighting-line {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-row: 5;
 }
 
 .test-board-control-stack .motion-command-line,
@@ -419,8 +422,22 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 }
 
 .test-board-content .joint-row > * {
-  min-height: 24px;
+  min-height: 0;
+  height: 20px;
   padding: 2px 4px;
+}
+
+.test-board-content .joint-row > .unit-input,
+.test-board-content .joint-row > .button {
+  min-height: 12px;
+  height: 12px;
+  padding: 0 2px;
+  font-size: 9px;
+}
+
+.test-board-content .joint-row > .button svg {
+  width: 8px;
+  height: 8px;
 }
 
 .test-board-content .joint-rows {
@@ -440,7 +457,7 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 }
 
 .test-board-content .joint-footer {
-  min-height: 28px;
+  min-height: 24px;
   padding-top: 2px;
 }
 
@@ -534,11 +551,14 @@ body:not(.board-two) .test-board-content .joint-name small {
 
 body:not(.board-two) .test-board-content .joint-row .unit-input {
   min-width: 0;
+  min-height: 12px;
+  height: 12px;
 }
 
 body:not(.board-two) .test-board-content .joint-row .button {
   width: 100%;
-  height: 28px;
+  height: 12px;
+  min-height: 12px;
   min-width: 0;
   padding-inline: 2px;
 }
