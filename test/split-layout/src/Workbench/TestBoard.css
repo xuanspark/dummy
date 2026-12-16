@@ -451,6 +451,25 @@ body:has(.test-board-preview) {
   overflow: hidden;
 }
 
+/* 与 ROS 版使用同一套固定设计画布，保证三套页面在同一视口下从左上角对齐。 */
+body:not(.board-two) .test-board-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  max-width: none;
+  height: 970px;
+  overflow: hidden;
+  margin: 0;
+  transform: scale(0.72);
+  transform-origin: top left;
+}
+
+body:not(.board-two) .test-board-preview .integrated-shell {
+  height: 100%;
+  max-height: none;
+}
+
 @media (max-width: 980px) {
   #app,
   .test-board-preview {
