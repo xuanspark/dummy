@@ -31,8 +31,8 @@ body:not(.board-two) .test-board-preview {
   --preview-height: 860px;
   --panel-gap: 6px;
   --bottom-space: 7px;
-  --control-width: 786px;
-  width: calc(1049.296px + var(--panel-gap) + var(--control-width));
+  --control-width: 836px;
+  width: calc(1099.296px + var(--panel-gap) + var(--control-width));
   grid-template-rows: minmax(0, 1fr);
 }
 
@@ -158,7 +158,7 @@ body:not(.board-two) .test-board-preview .terminal-heading {
 .test-board-content {
   display: grid;
   container-type: size;
-  grid-template-columns: max(28%, calc(100% - 772px)) minmax(0, 1fr);
+  grid-template-columns: max(28%, calc(100% - 872px)) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) clamp(148px, min(31%, 100% - 596px), 34%);
   gap: 6px;
   min-width: 0;
