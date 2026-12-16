@@ -457,7 +457,7 @@ body:not(.board-two) .test-board-preview {
   position: relative;
   left: auto;
   top: auto;
-  width: 1440px;
+  width: 1340px;
   max-width: none;
   height: 970px;
   overflow: hidden;
@@ -465,6 +465,10 @@ body:not(.board-two) .test-board-preview {
   transform: scale(0.72);
   transform-origin: center;
   --preview-height: 860px;
+}
+
+body:not(.board-two) .test-board-content {
+  grid-template-rows: minmax(0, 1fr) clamp(198px, calc(31% + 50px), 334px);
 }
 
 body:not(.board-two) .test-board-preview .integrated-shell {
