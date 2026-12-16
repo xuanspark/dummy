@@ -241,13 +241,13 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 .test-board-control-stack .basic-layout {
   gap: var(--section-gap);
   padding: var(--panel-padding);
-  grid-template-rows: 32px 52px 32px 32px;
+  grid-template-rows: 28px 46px 28px 28px;
 }
 
 .test-board-control-stack .basic-layout :is(.segment-label, .quick, .button, select, input) {
   min-height: 0;
-  height: 30px;
-  font-size: 11px;
+  height: 26px;
+  font-size: 10px;
 }
 
 
