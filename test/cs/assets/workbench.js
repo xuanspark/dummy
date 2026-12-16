@@ -5798,25 +5798,22 @@
 			exportFault
 		};
 	}
-	// ../../test/cs/source/components/Icon.vue
-	var _hoisted_1$6 = {
-		viewBox: "0 0 24 24",
-		fill: "none",
-		stroke: "currentColor",
-		"stroke-width": "1.65",
-		"stroke-linecap": "round",
-		"stroke-linejoin": "round",
-		"aria-hidden": "true"
+	// \0plugin-vue:export-helper
+	var _plugin_vue_export_helper_default = (sfc, props) => {
+		const target = sfc.__vccOpts || sfc;
+		for (const [key, val] of props) target[key] = val;
+		return target;
 	};
-	var _hoisted_2$6 = ["d"];
+	// ../../test/cs/source/components/Icon.vue
 	var _sfc_main = {
 		__name: "Icon",
 		props: { name: {
 			type: String,
 			default: "grid"
 		} },
-		setup(__props) {
-			const paths = {
+		setup(__props, { expose: __expose }) {
+			__expose();
+			const __returned__ = { paths: {
 				grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
 				sliders: "M4 4v16 M12 4v16 M20 4v16 M1 8h6 M9 16h6 M17 8h6",
 				motion: "M4 18h16 M6 18v-5l6-4 4 3 M12 9l-2-5 4-2 3 5-5 2 M16 12l4-2 2 3-3 2",
@@ -5836,15 +5833,31 @@
 				close: "m6 6 12 12 M18 6 6 18",
 				chevron: "m9 5 7 7-7 7",
 				clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2"
-			};
-			return (_ctx, _cache) => {
-				return openBlock(), createElementBlock("svg", _hoisted_1$6, [createBaseVNode("path", { d: paths[__props.name] || paths.grid }, null, 8, _hoisted_2$6)]);
-			};
+			} };
+			Object.defineProperty(__returned__, "__isScriptSetup", {
+				enumerable: false,
+				value: true
+			});
+			return __returned__;
 		}
 	};
+	var _hoisted_1$6 = {
+		viewBox: "0 0 24 24",
+		fill: "none",
+		stroke: "currentColor",
+		"stroke-width": "1.65",
+		"stroke-linecap": "round",
+		"stroke-linejoin": "round",
+		"aria-hidden": "true"
+	};
+	var _hoisted_2$6 = ["d"];
+	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+		return openBlock(), createElementBlock("svg", _hoisted_1$6, [createBaseVNode("path", { d: $setup.paths[$props.name] || $setup.paths.grid }, null, 8, _hoisted_2$6)]);
+	}
+	var Icon_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render], ["__file", "D:/Desktop/t3/test/cs/source/components/Icon.vue"]]);
 	// ../../test/cs/source/Integrated/BasicSettings/BasicSettings.js?vue&type=script&src=true&lang.js
 	var BasicSettings_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
-		components: { Icon: _sfc_main },
+		components: { Icon: Icon_default },
 		props: { bench: {
 			type: Object,
 			required: true
@@ -5974,7 +5987,7 @@
 			};
 		}
 	});
-	// ../../test/cs/pages/BasicSettings/page.html?vue&type=template&src=1b81224c&scoped=1b81224c&lang.js
+	// ../../test/cs/pages/BasicSettings/page.html?vue&type=template&src=62500926&scoped=62500926&lang.js
 	var _hoisted_1$5 = { class: "basic-layout" };
 	var _hoisted_2$5 = {
 		class: "query-line",
@@ -6334,17 +6347,15 @@
 			])
 		]);
 	}
-	// \0plugin-vue:export-helper
-	var _plugin_vue_export_helper_default = (sfc, props) => {
-		const target = sfc.__vccOpts || sfc;
-		for (const [key, val] of props) target[key] = val;
-		return target;
-	};
 	// ../../test/cs/source/Integrated/BasicSettings/BasicSettings.vue
-	var BasicSettings_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BasicSettings_js_vue_type_script_src_true_lang_default, [["render", render$5], ["__scopeId", "data-v-1b81224c"]]);
+	var BasicSettings_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BasicSettings_js_vue_type_script_src_true_lang_default, [
+		["render", render$5],
+		["__scopeId", "data-v-62500926"],
+		["__file", "D:/Desktop/t3/test/cs/source/Integrated/BasicSettings/BasicSettings.vue"]
+	]);
 	// ../../test/cs/source/views/MotionControl/MotionControl.js
 	var MotionControl_default$1 = /* @__PURE__ */ defineComponent({
-		components: { Icon: _sfc_main },
+		components: { Icon: Icon_default },
 		props: { bench: {
 			type: Object,
 			required: true
@@ -6437,7 +6448,7 @@
 			};
 		}
 	};
-	// ../../test/cs/pages/MotionControl/page.html?vue&type=template&src=2196a0b7&scoped=2196a0b7&lang.js
+	// ../../test/cs/pages/MotionControl/page.html?vue&type=template&src=c5ed5779&scoped=c5ed5779&lang.js
 	var _hoisted_1$4 = { class: "motion-layout" };
 	var _hoisted_2$4 = {
 		class: "motion-command-line",
@@ -6640,10 +6651,14 @@
 		]);
 	}
 	// ../../test/cs/source/Integrated/MotionControl/MotionControl.vue
-	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", render$4], ["__scopeId", "data-v-2196a0b7"]]);
+	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [
+		["render", render$4],
+		["__scopeId", "data-v-c5ed5779"],
+		["__file", "D:/Desktop/t3/test/cs/source/Integrated/MotionControl/MotionControl.vue"]
+	]);
 	// ../../test/cs/source/views/Teach/Teach.js
 	var Teach_default$1 = /* @__PURE__ */ defineComponent({
-		components: { Icon: _sfc_main },
+		components: { Icon: Icon_default },
 		props: { bench: {
 			type: Object,
 			required: true
@@ -6902,7 +6917,7 @@
 			};
 		}
 	};
-	// ../../test/cs/pages/Teach/page.html?vue&type=template&src=2faeb285&scoped=2faeb285&lang.js
+	// ../../test/cs/pages/Teach/page.html?vue&type=template&src=86d8890a&scoped=86d8890a&lang.js
 	var _hoisted_1$3 = { class: "teach-layout" };
 	var _hoisted_2$3 = {
 		class: "teach-toolbar",
@@ -7248,10 +7263,14 @@
 		]);
 	}
 	// ../../test/cs/source/Integrated/Teach/Teach.vue
-	var Teach_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teach_js_vue_type_script_src_true_lang_default, [["render", render$3], ["__scopeId", "data-v-2faeb285"]]);
+	var Teach_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teach_js_vue_type_script_src_true_lang_default, [
+		["render", render$3],
+		["__scopeId", "data-v-86d8890a"],
+		["__file", "D:/Desktop/t3/test/cs/source/Integrated/Teach/Teach.vue"]
+	]);
 	// ../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js?vue&type=script&src=true&lang.js
 	var DeviceDiagnostics_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
-		components: { Icon: _sfc_main },
+		components: { Icon: Icon_default },
 		props: { bench: {
 			type: Object,
 			required: true
@@ -7266,7 +7285,7 @@
 			};
 		}
 	});
-	// ../../test/cs/pages/DeviceDiagnostics/page.html?vue&type=template&src=8c66791c&scoped=8c66791c&lang.js
+	// ../../test/cs/pages/DeviceDiagnostics/page.html?vue&type=template&src=e8624fe2&scoped=e8624fe2&lang.js
 	var _hoisted_1$2 = {
 		class: "device-diagnostics",
 		"aria-label": "设备诊断"
@@ -7348,7 +7367,11 @@
 		]);
 	}
 	// ../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue
-	var DeviceDiagnostics_default = /*#__PURE__*/ _plugin_vue_export_helper_default(DeviceDiagnostics_js_vue_type_script_src_true_lang_default, [["render", render$2], ["__scopeId", "data-v-8c66791c"]]);
+	var DeviceDiagnostics_default = /*#__PURE__*/ _plugin_vue_export_helper_default(DeviceDiagnostics_js_vue_type_script_src_true_lang_default, [
+		["render", render$2],
+		["__scopeId", "data-v-e8624fe2"],
+		["__file", "D:/Desktop/t3/test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue"]
+	]);
 	// ../../test/cs/source/Integrated/BaudRate/BaudRate.js?vue&type=script&src=true&lang.js
 	var BaudRate_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		props: {
@@ -7516,7 +7539,7 @@
 		], 544);
 	}
 	// ../../test/cs/source/Integrated/BaudRate/BaudRate.vue
-	var BaudRate_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BaudRate_js_vue_type_script_src_true_lang_default, [["render", render$1]]);
+	var BaudRate_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BaudRate_js_vue_type_script_src_true_lang_default, [["render", render$1], ["__file", "D:/Desktop/t3/test/cs/source/Integrated/BaudRate/BaudRate.vue"]]);
 	// ../../test/cs/source/terminalCommands.mjs
 	function completeCommand(value, commands) {
 		const prefix = value.trimStart().toUpperCase();
@@ -7583,7 +7606,7 @@
 	// ../../test/cs/source/Integrated/Integrated.js?vue&type=script&src=true&lang.js
 	var Integrated_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		components: {
-			Icon: _sfc_main,
+			Icon: Icon_default,
 			BasicSettings: BasicSettings_default,
 			MotionControl: MotionControl_default,
 			Teach: Teach_default,
@@ -7955,7 +7978,7 @@
 		])], 32)) : createCommentVNode("v-if", true)]);
 	}
 	// ../../test/cs/source/Integrated/Integrated.vue
-	var Integrated_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Integrated_js_vue_type_script_src_true_lang_default, [["render", render]]);
+	var Integrated_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Integrated_js_vue_type_script_src_true_lang_default, [["render", render], ["__file", "D:/Desktop/t3/test/cs/source/Integrated/Integrated.vue"]]);
 	// ../../test/cs/runtime/main.js
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Integrated_default, {

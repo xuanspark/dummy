@@ -1,6 +1,8 @@
 #app {
+  position: relative;
   display: block;
   min-width: 720px;
+  width: 100%;
   height: 100dvh;
   overflow: hidden;
 }
@@ -451,18 +453,18 @@ body:has(.test-board-preview) {
   overflow: hidden;
 }
 
-/* 与 ROS 版使用同一套固定设计画布，保证三套页面在同一视口下从左上角对齐。 */
+/* 使用固定设计画布，并在当前视口中居中显示。 */
 body:not(.board-two) .test-board-preview {
-  position: fixed;
-  left: 0;
-  top: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 1440px;
   max-width: none;
   height: 970px;
   overflow: hidden;
   margin: 0;
-  transform: scale(0.72);
-  transform-origin: top left;
+  transform: translate(-50%, -50%) scale(0.72);
+  transform-origin: center;
 }
 
 body:not(.board-two) .test-board-preview .integrated-shell {
