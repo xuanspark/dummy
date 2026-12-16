@@ -260,17 +260,17 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 }
 
 .test-board-control-stack .basic-layout > .maintenance-line {
-  top: 35px;
+  top: 41px;
   height: 42px;
 }
 
 .test-board-control-stack .basic-layout > .parameter-write-line {
-  top: 80px;
+  top: 86px;
   height: 26px;
 }
 
 .test-board-control-stack .basic-layout > .lighting-line {
-  top: 160px;
+  top: 168px;
   height: 30px;
 }
 
@@ -313,6 +313,12 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 .test-board-control-stack .command-field,
 .test-board-control-stack .button {
   height: var(--control-height);
+}
+
+.test-board-control-stack .mode-field,
+.test-board-control-stack .mode-field > :is(.segment-label, select) {
+  height: 26px;
+  min-height: 0;
 }
 
 /* 各行使用同一按钮宽度，输入框和下拉框占用剩余空间。 */
