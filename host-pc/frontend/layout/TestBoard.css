@@ -457,7 +457,7 @@ body:not(.board-two) .test-board-preview {
   position: relative;
   left: auto;
   top: auto;
-  width: 1340px;
+  width: 1190px;
   max-width: none;
   height: 970px;
   overflow: hidden;
@@ -468,7 +468,31 @@ body:not(.board-two) .test-board-preview {
 }
 
 body:not(.board-two) .test-board-content {
-  grid-template-rows: minmax(0, 1fr) clamp(198px, calc(31% + 50px), 334px);
+  grid-template-rows: minmax(0, 1fr) clamp(248px, calc(31% + 100px), 384px);
+}
+
+.test-board-preview :is(.quick, .button, .segment-label, .connection-refresh) {
+  border-radius: 7px;
+  font-weight: 600;
+  letter-spacing: .15px;
+  background-image: linear-gradient(180deg, #ffffff24, #0000000d);
+  box-shadow: inset 0 1px #ffffff36, 0 2px 4px #183b5c24;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+
+.test-board-preview :is(.quick, .button, .segment-label, .connection-refresh):hover:not(:disabled) {
+  filter: brightness(1.08) saturate(1.05);
+  box-shadow: inset 0 1px #ffffff48, 0 4px 9px #183b5c30;
+  transform: translateY(-1px);
+}
+
+.test-board-preview :is(.quick, .button, .segment-label, .connection-refresh):active:not(:disabled) {
+  box-shadow: inset 0 2px 4px #183b5c28;
+  transform: translateY(0);
+}
+
+.test-board-preview :is(.quick, .button, .segment-label, .connection-refresh):disabled {
+  filter: grayscale(.2);
 }
 
 body:not(.board-two) .test-board-preview .integrated-shell {
