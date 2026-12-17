@@ -66,7 +66,7 @@
       <template v-if="activePage === 'motion'">
         <section
           class="test-block test-block-three"
-          aria-label="第三块，750像素宽，210像素高，运动控制位置预览"
+          aria-label="第三块，750像素宽，180像素高，运动控制位置预览"
         >
           <MotionCommandLayout
             :connected="isConnected"
@@ -81,7 +81,7 @@
         </section>
       </template>
       <Teaching v-else />
-      <section class="test-block test-block-five" aria-label="第五块本地终端，750像素宽，200像素高">
+      <section class="test-block test-block-five" aria-label="第五块本地终端，750像素宽，230像素高">
         <TerminalPanel
           :logs="feedbackLogs"
           @clear="clearFeedback"
