@@ -207,7 +207,7 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
   --panel-padding: 6px;
   --button-width: calc((100cqw - 2 * var(--panel-padding) - 8 * var(--control-gap)) / 8);
   --query-height: var(--control-height);
-  --control-height: clamp(36px, calc(20cqh - 74px), 44px);
+  --control-height: 36px;
   --control-gap: 3px;
   --section-gap: 3px;
   position: relative;
@@ -260,32 +260,25 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 }
 
 .test-board-control-stack .basic-layout > .maintenance-line {
-  top: 41px;
-  height: 42px;
+  top: 46px;
+  height: var(--control-height);
 }
 
 .test-board-control-stack .basic-layout > .parameter-write-line {
   top: 86px;
-  height: 26px;
+  height: var(--control-height);
 }
 
 .test-board-control-stack .basic-layout > .lighting-line {
-  top: 168px;
-  height: 30px;
+  top: 162px;
+  height: var(--control-height);
 }
 
 .test-board-control-stack .basic-layout :is(.segment-label, .quick, .button, select, input) {
   min-height: 0;
-  height: 26px;
+  height: var(--control-height);
   font-size: 10px;
 }
-
-.test-board-control-stack .basic-layout :is(.segment-label, .quick) b,
-.test-board-control-stack .basic-layout :is(.segment-label, .quick) span {
-  font-size: 9px !important;
-  line-height: 10px !important;
-}
-
 
 .test-board-control-stack .query-line {
   grid-template-columns: repeat(5, var(--button-width));
@@ -317,7 +310,7 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 
 .test-board-control-stack .mode-field,
 .test-board-control-stack .mode-field > :is(.segment-label, select) {
-  height: 26px;
+  height: var(--control-height);
   min-height: 0;
 }
 
@@ -360,9 +353,9 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 
 .test-board-control-stack .maintenance-line {
   grid-template-columns: var(--button-width) 1fr var(--button-width) 1fr 1fr;
-  grid-template-rows: repeat(2, 20px);
+  grid-template-rows: var(--control-height);
   gap: var(--control-gap);
-  padding-top: var(--control-gap);
+  padding-top: 0;
 }
 
 .test-board-control-stack .maintenance-line .command-field:not(.parameter-query) > select {
@@ -384,14 +377,14 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
   --inset: var(--panel-padding);
   --pitch: calc((100% - 2 * var(--inset) + var(--control-gap)) / 3);
   position: absolute;
-  top: 97px;
+  top: 82px;
   left: calc(var(--inset) + var(--column, 0) * var(--pitch));
   width: calc(var(--pitch) - var(--control-gap));
-  height: 20px;
+  height: var(--control-height);
 }
 
 .test-board-control-stack .lighting-line .online-field {
-  top: -30px;
+  top: -34px;
 }
 
 .test-board-control-stack .parameter-query {
@@ -464,6 +457,7 @@ body:not(.board-two) .test-board-preview-pane .robot-preview-readout {
 .test-board-content .joint-row {
   min-height: 0;
   padding: 1px 0;
+  box-shadow: inset 0 -1px #e5edf4;
 }
 
 .test-board-content .joint-row > * {
