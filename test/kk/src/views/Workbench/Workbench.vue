@@ -32,10 +32,10 @@
           </ul>
         </div>
       </section>
-      <section class="test-block test-block-two">第二块 · 1000px × 50px</section>
-      <section class="test-block test-block-three">第三块 · 1000px × 260px</section>
-      <section class="test-block test-block-four">第四块 · 1000px × 260px</section>
-      <section class="test-block test-block-five">第五块 · 1000px × 200px</section>
+      <section class="test-block test-block-two">第二块 · 800px × 50px</section>
+      <section class="test-block test-block-three">第三块 · 800px × 260px</section>
+      <section class="test-block test-block-four">第四块 · 800px × 260px</section>
+      <section class="test-block test-block-five">第五块 · 800px × 200px</section>
     </main>
   </div>
 </template>
