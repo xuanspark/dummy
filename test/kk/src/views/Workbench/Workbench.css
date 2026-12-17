@@ -705,3 +705,50 @@ h3 {
     padding: 12px;
   }
 }
+
+.workbench-shell {
+  display: flex;
+  width: 1000px;
+  height: 800px;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #111827;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.test-block {
+  display: flex;
+  width: 950px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.test-block-one {
+  height: 50px;
+  background: #244c77;
+}
+
+.test-block-two {
+  height: 250px;
+  background: #286b79;
+}
+
+.test-block-three {
+  height: 300px;
+  background: #765b9b;
+}
+
+.test-block-four {
+  height: 200px;
+  border-bottom: 0;
+  background: #9b6848;
+}
