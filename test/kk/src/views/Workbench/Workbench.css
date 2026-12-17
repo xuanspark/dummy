@@ -733,8 +733,124 @@ h3 {
 }
 
 .test-block-one {
+  justify-content: space-between;
   height: 30px;
+  padding: 0 12px;
   background: #244c77;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.test-brand,
+.test-navigation,
+.test-node-status,
+.test-node-list,
+.test-node-item {
+  display: flex;
+  align-items: center;
+}
+
+.test-brand {
+  flex: none;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.test-brand-mark {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgba(217, 237, 255, 0.42);
+  border-radius: 5px;
+  color: #f3f8ff;
+  background: linear-gradient(145deg, #5b9bd4, #1d4d82);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+}
+
+.test-brand-wordmark {
+  color: #f5f8fc;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+}
+
+.test-brand-divider {
+  width: 1px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.test-project-name {
+  color: #e2edf8;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.test-navigation {
+  gap: 4px;
+  margin: 0 auto;
+}
+
+.test-navigation-item {
+  display: flex;
+  height: 22px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 5px;
+  color: #d4e2f1;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.test-navigation-item.is-active {
+  color: #ffffff;
+  background: rgba(12, 33, 57, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(195, 220, 247, 0.18);
+}
+
+.test-node-status {
+  flex: none;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.test-node-label {
+  color: #e1ebf6;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.test-node-collection {
+  color: #a9bdd2;
+  font-size: 8px;
+}
+
+.test-node-list {
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.test-node-item {
+  gap: 3px;
+  color: #e6edf6;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.test-node-indicator {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border: 1px solid rgba(234, 241, 250, 0.58);
+  border-radius: 50%;
+  background: #95a5b8;
 }
 
 .test-block-two {
