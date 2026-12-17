@@ -148,16 +148,20 @@
 
 .motion-command-group--query > .motion-command-button { flex: 1 1 0; }
 .motion-command-group--query > .motion-command-field--mode { flex: 1.6 1 0; }
-.motion-command-group--maintenance > .motion-command-button { flex: 0.72 1 0; }
-.motion-command-group--maintenance > .motion-command-field { flex: 1.15 1 0; }
-.motion-command-group--maintenance > .motion-command-field--parameter-query { flex: 1.45 1 0; }
+.motion-command-group--maintenance { display: grid; grid-template-columns: 47px 94px 54px 103px 85px minmax(0, 1fr) minmax(0, 1fr); }
+.motion-command-group--maintenance > .motion-command-button { min-width: 0; }
+.motion-command-group--maintenance > .motion-command-field { min-width: 0; }
 .motion-command-group--parameter-write { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.motion-command-group--parameter-query { display: flex; }
+.motion-command-group--parameter-query > .motion-command-field { flex: 1 1 0; }
 .motion-command-group--lighting { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.25fr) minmax(86px, 0.85fr); }
 .motion-command-group--arm > .motion-command-button { flex: 1 1 0; }
 
 .motion-command-field {
   display: flex;
   align-items: stretch;
+  flex-direction: row;
+  justify-content: initial;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -234,7 +238,7 @@
 }
 
 .motion-command-field--mode .motion-command-select { flex-basis: 88px; }
-.motion-command-field--parameter-query { display: grid; grid-template-columns: minmax(0, 1fr) 31px 38px; }
+.motion-command-field--parameter-query { display: grid; grid-template-columns: minmax(0, 1fr) 38px 52px; }
 .motion-command-field--parameter-query .motion-command-select { width: 100%; flex: none; border: 0; border-left: 1px solid #cdd8e6; border-radius: 0; }
 .motion-command-field--parameter-set { display: flex; }
 .motion-command-field--parameter-set > .motion-command-button { flex: 0 0 72px; }
