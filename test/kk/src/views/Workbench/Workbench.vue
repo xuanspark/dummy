@@ -53,20 +53,36 @@
         </div>
       </section>
       <section class="test-block test-block-two" aria-label="第二块，800像素宽，50像素高">
-        <ConnectionToolbar />
+        <ConnectionToolbar
+          @connection-change="isConnected = $event"
+          @feedback="handleFeedback"
+        />
       </section>
       <template v-if="activePage === 'motion'">
         <section
           class="test-block test-block-three"
           aria-label="第三块，800像素宽，210像素高，运动控制位置预览"
         >
-          <MotionCommandLayout />
+          <MotionCommandLayout
+            :connected="isConnected"
+            @feedback="handleFeedback"
+          />
         </section>
         <section class="test-block test-block-four">第四块 · 800px × 210px</section>
       </template>
       <Teaching v-else />
-      <section class="test-block test-block-five" aria-label="第五块，800像素宽，200像素高">
-        第五块 · 800px × 200px
+      <section class="test-block test-block-five" aria-label="第五块终端与操作反馈，800像素宽，200像素高">
+        <div class="test-terminal">
+          <div class="test-terminal-heading">
+            <span>本地终端</span>
+            <span class="test-terminal-caption">操作反馈在此显示</span>
+          </div>
+          <PreviewFeedback
+            :feedback="feedback"
+            :logs="feedbackLogs"
+            @clear="clearFeedback"
+          />
+        </div>
       </section>
     </main>
   </div>

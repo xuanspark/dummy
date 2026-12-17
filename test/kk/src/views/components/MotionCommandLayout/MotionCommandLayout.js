@@ -1,101 +1,89 @@
-const action = (name, value) => ({ name, value, type: 'action' })
-const selector = (name, value = '') => ({ name, value, type: 'selector' })
-const field = (name, value) => ({ name, value, type: 'field' })
+const nodes = [1, 2, 3, 4, 5, 6, 7]
 
 export default {
   name: 'MotionCommandLayout',
+  props: {
+    connected: { type: Boolean, default: false },
+  },
+  emits: ['feedback'],
   data() {
     return {
-      rows: [
-        {
-          name: 'status',
-          label: '系统状态、姿态、速度与命令模式',
-          columns: 'repeat(5, minmax(0, 1fr)) minmax(0, 3fr)',
-          cells: [
-            action('STATUS', '系统状态'),
-            action('GETJPOS', '关节位置'),
-            action('GETIPOS', '笛卡尔位姿'),
-            action('GETSPEED', '当前速度'),
-            action('GETCMDMODE', '命令模式'),
-            selector('CMDMODE', '1 · 顺序点位'),
-          ],
-        },
-        {
-          name: 'calibration',
-          label: '标定、偏移、手爪与重启',
-          columns: 'repeat(8, minmax(0, 1fr))',
-          cells: [
-            action('CALIB', '零点标定'),
-            action('OFFSET', '设置零点偏移'),
-            selector('ALL'),
-            action('HD ZERO', '手爪标定'),
-            action('HD_I', '设置手爪电流'),
-            field('0.5', 'A'),
-            action('REBOOT', '重启设备'),
-            selector('ALL'),
-          ],
-        },
-        {
-          name: 'limits',
-          label: '运动限制和 PID 控制参数',
-          columns: '1.7fr 0.55fr 0.9fr 0.9fr 0.9fr 1.7fr 0.55fr 0.85fr 0.85fr 0.85fr 0.85fr',
-          cells: [
-            action('SETLIMIT', '设置运动限制'),
-            selector('ALL'),
-            field('ACC', '10'),
-            field('SPEED', '5'),
-            field('CURRENT', '0.5'),
-            action('SETPID', '设置控制参数'),
-            selector('ALL'),
-            field('KP', '30'),
-            field('KI', '0'),
-            field('KD', '20'),
-            field('KV', '0'),
-          ],
-        },
-        {
-          name: 'queries',
-          label: '节点状态、运动限制与 PID 查询',
-          columns: '1fr 1.6fr 1fr 1.6fr 1fr 1.6fr',
-          cells: [
-            action('ONLINE', '查询节点状态'),
-            selector('ALL'),
-            action('GETLIMIT', '查询运动限制'),
-            selector('ALL'),
-            action('GETPID', '查询控制参数'),
-            selector('ALL'),
-          ],
-        },
-        {
-          name: 'lighting',
-          label: '灯光、灯效模式和 RGB 颜色',
-          columns: '1fr 1fr 1fr 2fr 1.2fr 0.7fr 0.7fr 0.7fr 0.25fr',
-          cells: [
-            action('RGB ON', '打开灯光'),
-            action('RGB OFF', '关闭灯光'),
-            action('MODE', '设置灯效模式'),
-            selector('模式', '11 · 自动模式'),
-            action('RGB', '自定义颜色'),
-            field('R', '100'),
-            field('G', '130'),
-            field('B', '255'),
-            field('●', ''),
-          ],
-        },
-        {
-          name: 'arm',
-          label: '机械臂和手爪启停姿态',
-          columns: 'repeat(6, minmax(0, 1fr))',
-          cells: [
-            action('START', '启动机械臂'),
-            action('CLOSE', '休息并失能'),
-            action('HOME', '工作姿态'),
-            action('RESET', '休息姿态'),
-            action('HD EN', '使能手爪'),
-            action('HD DIS', '失能手爪'),
-          ],
-        },
+      nodes,
+      commandMode: 1,
+      commandModes: [
+        { value: 1, label: '顺序点位' },
+        { value: 2, label: '可中断点位' },
+        { value: 3, label: '连续轨迹' },
+        { value: 4, label: '电机调参' },
       ],
+      statusCommands: [
+        { label: '系统状态', command: '#STATUS' },
+        { label: '关节位置', command: '#GETJPOS' },
+        { label: '笛卡尔位姿', command: '#GETLPOS' },
+        { label: '当前速度', command: '#GETSPEED' },
+        { label: '命令模式', command: '#GETCMDMODE' },
+      ],
+      offsetNode: 'all',
+      rebootNode: 0,
+      handCurrent: 0.5,
+      limitNode: 1,
+      limitValues: { acc: 10, speed: 5, current: 0.5 },
+      pidValues: { kp: 30, ki: 0, kd: 20, kv: 0 },
+      queryNode: '',
+      rgbMode: 11,
+      rgb: { r: 80, g: 200, b: 120 },
     }
+  },
+  methods: {
+    sendFeedback(command, message, tone = 'success') {
+      this.$emit('feedback', {
+        command,
+        message: message + '；当前为本地预览，未发送真实设备指令。',
+        tone,
+      })
+    },
+    reject(command, message) {
+      this.sendFeedback(command, message, 'error')
+    },
+    run(command, label) {
+      this.sendFeedback(command, label + '已执行')
+    },
+    setCommandMode() {
+      this.run('#CMDMODE ' + this.commandMode, '命令模式设置')
+    },
+    setHandCurrent() {
+      if (!Number.isFinite(this.handCurrent) || this.handCurrent <= 0 || this.handCurrent > 2) {
+        this.reject('!HD_I', '手爪电流必须大于 0 且不超过 2 A')
+        return
+      }
+      this.run('!HD_I ' + this.handCurrent, '手爪电流设置')
+    },
+    setLimits() {
+      const values = [this.limitValues.acc, this.limitValues.speed, this.limitValues.current]
+      const valid = Number.isFinite(values[0]) && values[0] >= 1 / 51200 && values[0] <= 1000
+        && Number.isFinite(values[1]) && values[1] >= 0 && values[1] <= 30
+        && Number.isFinite(values[2]) && values[2] >= 0.001 && values[2] <= 3.3
+      if (!valid) {
+        this.reject('#SETLIMIT', '运动限制范围为 ACC 0.001～1000、SPEED 0～30、CURRENT 0.001～3.3')
+        return
+      }
+      this.run('#SETLIMIT ' + this.limitNode + ' ' + values.join(' '), '运动限制写入')
+    },
+    setPid() {
+      const values = [this.pidValues.kp, this.pidValues.ki, this.pidValues.kd, this.pidValues.kv]
+      if (!values.every((value) => Number.isFinite(value) && value >= 0 && value <= 2147483647)) {
+        this.reject('#SETPID', 'PID 参数必须为 0～2147483647 的数值')
+        return
+      }
+      this.run('#SETPID ' + this.limitNode + ' ' + values.join(' '), 'PID 参数写入')
+    },
+    setRgb() {
+      const values = [this.rgb.r, this.rgb.g, this.rgb.b]
+      if (!values.every((value) => Number.isInteger(value) && value >= 0 && value <= 255)) {
+        this.reject('!RGB_CUSTOM', 'RGB 数值必须是 0～255 的整数')
+        return
+      }
+      this.run('!RGB_CUSTOM ' + values.join(' '), '自定义灯光设置')
+    },
   },
 }

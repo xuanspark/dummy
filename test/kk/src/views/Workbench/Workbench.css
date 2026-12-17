@@ -885,3 +885,36 @@ h3 {
   border-bottom: 0;
   background: #9b6848;
 }
+
+.test-terminal {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 8px;
+  background: #1c2735;
+}
+
+.test-terminal-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  color: #f7fbff;
+  font-size: 10px;
+}
+
+.test-terminal-caption {
+  color: #a7b6c7;
+  font-size: 8px;
+  font-weight: 400;
+}
+
+.test-terminal .preview-feedback {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
