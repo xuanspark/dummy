@@ -24,12 +24,15 @@ export default {
         { label: '命令模式', command: '#GETCMDMODE' },
       ],
       offsetNode: 'all',
-      rebootNode: 0,
+      rebootNode: 'all',
       handCurrent: 0.5,
-      limitNode: 1,
+      limitNode: 'all',
+      pidNode: 'all',
       limitValues: { acc: 10, speed: 5, current: 0.5 },
       pidValues: { kp: 30, ki: 0, kd: 20, kv: 0 },
-      queryNode: '',
+      limitQuery: { node: 'all', parameter: '' },
+      pidQuery: { node: 'all', parameter: '' },
+      onlineNode: 'all',
       rgbMode: 11,
       rgb: { r: 80, g: 200, b: 120 },
     }
@@ -48,12 +51,20 @@ export default {
     run(command, label) {
       this.sendFeedback(command, label + '已执行')
     },
+    runSequence(commands, label) {
+      commands.forEach((command, index) => {
+        this.sendFeedback(command, label + ' ' + (index + 1) + '/' + commands.length + ' 已预览')
+      })
+    },
+    selectedNodes(value) {
+      return value === 'all' ? nodes : [Number(value)]
+    },
     setCommandMode() {
       this.run('#CMDMODE ' + this.commandMode, '命令模式设置')
     },
     setHandCurrent() {
-      if (!Number.isFinite(this.handCurrent) || this.handCurrent <= 0 || this.handCurrent > 2) {
-        this.reject('!HD_I', '手爪电流必须大于 0 且不超过 2 A')
+      if (!Number.isFinite(this.handCurrent) || this.handCurrent < 0.01 || this.handCurrent > 2) {
+        this.reject('!HD_I', '手爪电流必须为 0.01～2 A')
         return
       }
       this.run('!HD_I ' + this.handCurrent, '手爪电流设置')
@@ -64,18 +75,29 @@ export default {
         && Number.isFinite(values[1]) && values[1] >= 0 && values[1] <= 30
         && Number.isFinite(values[2]) && values[2] >= 0.001 && values[2] <= 3.3
       if (!valid) {
-        this.reject('#SETLIMIT', '运动限制范围为 ACC 0.001～1000、SPEED 0～30、CURRENT 0.001～3.3')
+        this.reject('#SETLIMIT', '运动限制范围为 ACC 0.00001953125～1000、SPEED 0～30、CURRENT 0.001～3.3')
         return
       }
-      this.run('#SETLIMIT ' + this.limitNode + ' ' + values.join(' '), '运动限制写入')
+      const commands = this.selectedNodes(this.limitNode).map((node) => '#SETLIMIT ' + node + ' ' + values.join(' '))
+      this.runSequence(commands, '运动限制写入')
     },
     setPid() {
       const values = [this.pidValues.kp, this.pidValues.ki, this.pidValues.kd, this.pidValues.kv]
-      if (!values.every((value) => Number.isFinite(value) && value >= 0 && value <= 2147483647)) {
-        this.reject('#SETPID', 'PID 参数必须为 0～2147483647 的数值')
+      if (!values.every((value) => Number.isInteger(value) && value >= 0 && value <= 2147483647)) {
+        this.reject('#SETPID', 'PID 参数必须为 0～2147483647 的整数')
         return
       }
-      this.run('#SETPID ' + this.limitNode + ' ' + values.join(' '), 'PID 参数写入')
+      const commands = this.selectedNodes(this.pidNode).map((node) => '#SETPID ' + node + ' ' + values.join(' '))
+      this.runSequence(commands, 'PID 参数写入')
+    },
+    queryParameter(command, values) {
+      const label = command === '#GETLIMIT' ? '查询运动限制' : '查询 PID'
+      if (!values.parameter) {
+        this.run(command + ' ' + values.node, label)
+        return
+      }
+      const commands = this.selectedNodes(values.node).map((node) => command + ' ' + node + ' ' + values.parameter)
+      this.runSequence(commands, label)
     },
     setRgb() {
       const values = [this.rgb.r, this.rgb.g, this.rgb.b]

@@ -131,3 +131,127 @@
 
 .motion-command-hint { color: #d6c9ee; text-align: left; }
 .motion-command-input--rgb { text-align: center; }
+
+.motion-command-layout {
+  grid-template-rows: 29px 40px 40px 40px 32px;
+  text-align: center;
+}
+
+.motion-command-group {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.motion-command-group--query > .motion-command-button { flex: 1 1 0; }
+.motion-command-group--query > .motion-command-field--mode { flex: 1.6 1 0; }
+.motion-command-group--maintenance > .motion-command-button { flex: 0.72 1 0; }
+.motion-command-group--maintenance > .motion-command-field { flex: 1.15 1 0; }
+.motion-command-group--maintenance > .motion-command-field--parameter-query { flex: 1.45 1 0; }
+.motion-command-group--parameter-write { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.motion-command-group--lighting { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.25fr) minmax(86px, 0.85fr); }
+.motion-command-group--arm > .motion-command-button { flex: 1 1 0; }
+
+.motion-command-field {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(245, 239, 255, 0.28);
+  border-radius: 4px;
+  background: rgba(247, 249, 252, 0.1);
+}
+
+.motion-command-button,
+.motion-command-select,
+.motion-command-input {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid rgba(245, 239, 255, 0.28);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.motion-command-field > .motion-command-button {
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.motion-command-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  padding: 0 4px;
+  color: #f9fbff;
+  background: rgba(24, 32, 51, 0.76);
+  cursor: pointer;
+  text-align: center;
+}
+
+.motion-command-code,
+.motion-command-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.motion-command-code {
+  color: #cce6fb;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.motion-command-label { color: inherit; font-size: 8px; line-height: 1; }
+.motion-command-button:hover { background: rgba(53, 74, 110, 0.94); }
+.motion-command-button--accent { color: #e5f5ff; background: #356f98; }
+.motion-command-button--success { color: #e7fff4; background: #287f69; }
+.motion-command-button--danger { color: #ffe9e6; background: #9c4d4a; }
+
+.motion-command-select,
+.motion-command-input {
+  flex: 0 1 34px;
+  padding: 0 2px;
+  color: #24364e;
+  background: rgba(247, 249, 252, 0.94);
+  outline: none;
+  text-align: center;
+}
+
+.motion-command-field--mode .motion-command-select { flex-basis: 88px; }
+.motion-command-field--parameter-query { display: grid; grid-template-columns: minmax(0, 1fr) 31px 38px; }
+.motion-command-field--parameter-query .motion-command-select { width: 100%; flex: none; border: 0; border-left: 1px solid #cdd8e6; border-radius: 0; }
+.motion-command-field--parameter-set { display: flex; }
+.motion-command-field--parameter-set > .motion-command-button { flex: 0 0 72px; }
+.motion-command-field--parameter-set > .motion-command-select { flex: 0 0 34px; border: 0; border-left: 1px solid #cdd8e6; border-radius: 0; }
+.motion-command-parameter { display: flex; align-items: center; min-width: 0; flex: 1 1 0; border-left: 1px solid #cdd8e6; }
+.motion-command-parameter > span { display: grid; place-items: center; align-self: stretch; min-width: 28px; padding: 0 2px; color: #6f8497; background: #e8eff5; font: 8px Consolas, monospace; }
+.motion-command-parameter > input { width: 100%; flex: 1 1 auto; border: 0; border-radius: 0; }
+.motion-command-field--light-mode .motion-command-button { flex: 1 1 0; border: 0; border-radius: 0; }
+.motion-command-field--light-mode .motion-command-select { flex: 0 0 61px; border: 0; border-left: 1px solid #cdd8e6; border-radius: 0; }
+.motion-command-field--custom-light .motion-command-button { flex: 0 0 72px; border: 0; border-radius: 0; }
+.motion-command-field--custom-light .motion-command-parameter > span { min-width: 16px; color: #fff; }
+.motion-command-field--custom-light .motion-command-parameter > input { min-width: 25px; }
+.motion-command-field--online .motion-command-button { flex: 1 1 auto; border: 0; border-radius: 0; }
+.motion-command-field--online .motion-command-select { flex: 0 0 34px; border: 0; border-left: 1px solid #cdd8e6; border-radius: 0; }
+.motion-command-unit { display: flex; align-items: center; padding: 0 3px; color: #d6e2f0; font-size: 8px; }
+
+.motion-command-select:focus,
+.motion-command-input:focus,
+.motion-command-button:focus-visible { outline: 2px solid #bce4ff; outline-offset: -1px; }
+.motion-command-input::-webkit-inner-spin-button { appearance: none; }
