@@ -172,6 +172,37 @@
   border-color: #c1e4ff;
 }
 
+.motion-command-group--query > .motion-command-button:nth-child(1) {
+  background: #2f8f9d;
+  border-color: #83d4ec;
+}
+
+.motion-command-group--query > .motion-command-button:nth-child(2) {
+  background: #3f79ad;
+  border-color: #9bcfff;
+}
+
+.motion-command-group--query > .motion-command-button:nth-child(3) {
+  background: #5967b5;
+  border-color: #c0c8ff;
+}
+
+.motion-command-group--query > .motion-command-button:nth-child(4) {
+  color: #fff5e2;
+  background: #a16b36;
+  border-color: #f4c783;
+}
+
+.motion-command-group--query > .motion-command-button:nth-child(5) {
+  color: #f9f0ff;
+  background: #7b5ca8;
+  border-color: #d5c2ff;
+}
+
+.motion-command-group--query > .motion-command-button:nth-child(-n + 5):hover {
+  filter: brightness(1.12);
+}
+
 .motion-command-group--query > .motion-command-field--mode > .motion-command-button {
   color: #f4f2ff;
   background: #5666c3;
