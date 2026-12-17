@@ -1,5 +1,6 @@
 import Teaching from '../Teaching/Teaching.vue'
 import ConnectionToolbar from '../components/ConnectionToolbar/ConnectionToolbar.vue'
+import JointSliderPanel from '../components/JointSliderPanel/JointSliderPanel.vue'
 import MotionCommandLayout from '../components/MotionCommandLayout/MotionCommandLayout.vue'
 import PreviewFeedback from '../components/PreviewFeedback/PreviewFeedback.vue'
 
@@ -8,6 +9,7 @@ export default {
   components: {
     Teaching,
     ConnectionToolbar,
+    JointSliderPanel,
     MotionCommandLayout,
     PreviewFeedback,
   },

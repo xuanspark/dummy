@@ -68,7 +68,12 @@
             @feedback="handleFeedback"
           />
         </section>
-        <section class="test-block test-block-four">第四块 · 750px × 210px</section>
+        <section
+          class="test-block test-block-four"
+          aria-label="第四块，750像素宽，210像素高，关节滑动控制"
+        >
+          <JointSliderPanel @feedback="handleFeedback" />
+        </section>
       </template>
       <Teaching v-else />
       <section class="test-block test-block-five" aria-label="第五块终端与操作反馈，750像素宽，200像素高">

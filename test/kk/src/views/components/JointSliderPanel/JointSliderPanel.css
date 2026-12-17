@@ -1,0 +1,113 @@
+.joint-slider-panel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  color: #f3f8fd;
+  background: rgba(25, 50, 72, 0.24);
+}
+
+.joint-slider-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 18px;
+  color: #f7fbff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.joint-slider-caption {
+  color: #c3d8e8;
+  font-size: 8px;
+  font-weight: 400;
+}
+
+.joint-slider-list {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.joint-slider-row {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: 36px minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 7px;
+  border: 1px solid rgba(224, 241, 253, 0.24);
+  border-radius: 4px;
+  background: rgba(17, 36, 54, 0.54);
+  font-size: 9px;
+}
+
+.joint-slider-row:focus-within {
+  border-color: #b4e2f7;
+  background: rgba(34, 69, 96, 0.76);
+}
+
+.joint-slider-name {
+  color: #e4f1fb;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.joint-slider-range {
+  width: 100%;
+  height: 5px;
+  min-width: 0;
+  accent-color: #8dd1e8;
+  cursor: pointer;
+}
+
+.joint-slider-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #3c7692, #8dd1e8);
+}
+
+.joint-slider-range::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -4px;
+  appearance: none;
+  border: 2px solid #e3f7ff;
+  border-radius: 50%;
+  background: #3f91b3;
+}
+
+.joint-slider-range::-moz-range-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #3c7692, #8dd1e8);
+}
+
+.joint-slider-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #e3f7ff;
+  border-radius: 50%;
+  background: #3f91b3;
+}
+
+.joint-slider-value {
+  overflow: hidden;
+  color: #e8f5fc;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
