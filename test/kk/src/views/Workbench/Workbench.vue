@@ -56,7 +56,12 @@
         <ConnectionToolbar />
       </section>
       <template v-if="activePage === 'motion'">
-        <section class="test-block test-block-three">第三块 · 800px × 210px</section>
+        <section
+          class="test-block test-block-three"
+          aria-label="第三块，800像素宽，210像素高，运动控制位置预览"
+        >
+          <MotionCommandLayout />
+        </section>
         <section class="test-block test-block-four">第四块 · 800px × 210px</section>
       </template>
       <Teaching v-else />

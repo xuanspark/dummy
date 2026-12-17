@@ -1,0 +1,75 @@
+.motion-command-layout {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  color: #f7f4fb;
+  text-align: center;
+}
+
+.motion-command-row {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  gap: 3px;
+}
+
+.motion-command-cell {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1px 3px;
+  border: 1px solid rgba(245, 239, 255, 0.34);
+  border-radius: 4px;
+  background: rgba(27, 23, 42, 0.28);
+}
+
+.motion-command-name,
+.motion-command-value {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.motion-command-name {
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.motion-command-value {
+  color: #eee8fa;
+  font-size: 7px;
+  line-height: 1.1;
+}
+
+.motion-command-cell--selector {
+  background: rgba(246, 243, 251, 0.9);
+  color: #30415b;
+}
+
+.motion-command-cell--selector .motion-command-name,
+.motion-command-cell--selector .motion-command-value,
+.motion-command-cell--field .motion-command-name,
+.motion-command-cell--field .motion-command-value {
+  color: #30415b;
+}
+
+.motion-command-cell--field {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.motion-command-row--arm .motion-command-cell {
+  border-radius: 5px;
+  background: rgba(26, 32, 47, 0.48);
+}
