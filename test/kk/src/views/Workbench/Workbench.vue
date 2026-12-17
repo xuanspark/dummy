@@ -52,13 +52,17 @@
           </ul>
         </div>
       </section>
+      <section class="test-block test-block-two" aria-label="第二块，800像素宽，50像素高">
+        第二块 · 800px × 50px
+      </section>
       <template v-if="activePage === 'motion'">
-        <section class="test-block test-block-two">第二块 · 800px × 50px</section>
         <section class="test-block test-block-three">第三块 · 800px × 210px</section>
         <section class="test-block test-block-four">第四块 · 800px × 210px</section>
-        <section class="test-block test-block-five">第五块 · 800px × 200px</section>
       </template>
       <Teaching v-else />
+      <section class="test-block test-block-five" aria-label="第五块，800像素宽，200像素高">
+        第五块 · 800px × 200px
+      </section>
     </main>
   </div>
 </template>
