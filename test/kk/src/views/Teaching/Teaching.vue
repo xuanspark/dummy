@@ -1,25 +1,43 @@
 <script src="./Teaching.js"></script>
 
 <template>
-  <section class="teaching-page" aria-label="示教控制页面">
-    <section
-      class="test-block test-block-three teaching-block-three"
-      aria-label="第三块，示教控制专属区域，800像素宽，210像素高"
-    >
-      <header class="teaching-page-heading">
-        <div>
-          <p class="teaching-page-kicker">T3 STUDIO</p>
-          <h1>示教控制</h1>
-        </div>
-        <span class="teaching-page-size">800 × 700px</span>
-      </header>
-    </section>
+  <section class="teaching-page" aria-label="示教控制布局区域">
+    <div class="teaching-layout">
+      <aside class="teaching-panel teaching-sidebar" aria-label="左侧区域，150乘420像素">
+        <span>150 × 420</span>
+      </aside>
 
-    <section
-      class="test-block test-block-four teaching-block-four"
-      aria-label="第四块，示教控制专属区域，800像素宽，210像素高"
-    >
-      <span class="teaching-page-placeholder">示教控制页面布局待定</span>
-    </section>
+      <div class="teaching-column" aria-label="右侧示教区域">
+        <section class="teaching-panel teaching-panel-short" aria-label="右上区域，380乘40像素">
+          <span>380*40</span>
+        </section>
+
+        <section class="teaching-panel teaching-panel-short" aria-label="右侧第二区域，380乘40像素">
+          <span>380*40</span>
+        </section>
+
+        <section class="teaching-panel teaching-panel-main" aria-label="右侧主区域，380乘310像素">
+          <span>380 × 310</span>
+          <div class="teaching-panel-actions" aria-label="布局图标">
+            <span class="teaching-panel-icon" role="img" aria-label="编辑图标">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+              </svg>
+            </span>
+            <span class="teaching-panel-icon" role="img" aria-label="关闭图标">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m18 6-12 12"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </span>
+          </div>
+        </section>
+
+        <section class="teaching-panel teaching-panel-footer" aria-label="右下区域，380乘30像素">
+          <span>380*30</span>
+        </section>
+      </div>
+    </div>
   </section>
 </template>

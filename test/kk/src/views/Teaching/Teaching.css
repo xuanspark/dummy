@@ -1,51 +1,83 @@
 .teaching-page {
-  display: flex;
+  display: grid;
   width: 800px;
   height: 420px;
   flex: none;
-  flex-direction: column;
+  place-items: center;
+  background-color: #eaf0f5;
+  background-image:
+    linear-gradient(rgba(116, 139, 157, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 139, 157, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-.teaching-page-heading {
+.teaching-layout {
+  display: grid;
+  width: 535px;
+  height: 420px;
+  grid-template-columns: 150px 380px;
+  column-gap: 5px;
+}
+
+.teaching-sidebar {
+  display: grid;
+  height: 420px;
+  place-items: center;
+}
+
+.teaching-column {
+  display: grid;
+  height: 420px;
+  grid-template-rows: 40px 40px 310px 30px;
+}
+
+.teaching-panel {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(235, 244, 247, 0.82);
+  border-radius: 7px;
+  color: #ffffff;
+  background: linear-gradient(145deg, #45bb86 0%, #388a78 52%, #344e63 100%);
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(10, 35, 48, 0.4);
+}
+
+.teaching-panel-short,
+.teaching-panel-footer {
+  color: #ff1010;
+  font-size: 16px;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+.teaching-panel-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
   display: flex;
-  width: 100%;
-  min-height: 46px;
-  align-items: center;
-  justify-content: space-between;
+  gap: 8px;
 }
 
-.teaching-block-three {
-  justify-content: space-between;
-  padding: 0 24px;
+.teaching-panel-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(13, 65, 55, 0.92);
 }
 
-.teaching-block-four {
-  border-bottom: 0;
-}
-
-.teaching-page-kicker {
-  margin: 0 0 3px;
-  color: #8193aa;
-  font-size: 9px;
-  letter-spacing: 1.2px;
-}
-
-.teaching-page-heading h1 {
-  margin: 0;
-  color: #f4f8ff;
-  font-size: 18px;
-  font-weight: 650;
-}
-
-.teaching-page-size {
-  padding: 5px 9px;
-  border: 1px solid #34465d;
-  border-radius: 6px;
-  color: #a9bfd8;
-  font-size: 10px;
-}
-
-.teaching-page-placeholder {
-  color: #8193aa;
-  font-size: 13px;
+.teaching-panel-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
 }
