@@ -15,5 +15,3 @@
     </div>
   </section>
 </template>
-
-<style src="./Teaching.css"></style>
