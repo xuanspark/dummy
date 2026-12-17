@@ -99,7 +99,7 @@
 
     <section class="motion-command-group motion-command-group--parameter-write" role="group" aria-label="节点参数写入">
       <form class="motion-command-field motion-command-field--parameter-set" @submit.prevent="setLimits">
-        <button class="motion-command-button motion-command-button--accent" type="submit">
+        <button class="motion-command-button motion-command-button--limit" type="submit">
           <span class="motion-command-code">#SETLIMIT</span>
           <span class="motion-command-label">设置限制</span>
         </button>
@@ -112,7 +112,7 @@
         <label class="motion-command-parameter"><span>CUR</span><input v-model.number="limitValues.current" type="number" min="0.001" max="3.3" step="0.001" aria-label="电流限制"></label>
       </form>
       <form class="motion-command-field motion-command-field--parameter-set" @submit.prevent="setPid">
-        <button class="motion-command-button motion-command-button--accent" type="submit">
+        <button class="motion-command-button motion-command-button--pid" type="submit">
           <span class="motion-command-code">#SETPID</span>
           <span class="motion-command-label">设置 PID</span>
         </button>

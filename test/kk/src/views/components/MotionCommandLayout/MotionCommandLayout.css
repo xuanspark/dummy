@@ -102,6 +102,41 @@
   background: #a94f52;
 }
 
+.motion-command-button--limit,
+.motion-command-button--pid {
+  position: relative;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.28);
+}
+
+.motion-command-button--limit {
+  color: #ecfbff;
+  background: #087f9e;
+}
+
+.motion-command-button--limit:hover {
+  background: #0b9ab9;
+  box-shadow: inset 3px 0 0 #8be8f7;
+}
+
+.motion-command-button--pid {
+  color: #f8f1ff;
+  background: #704db1;
+}
+
+.motion-command-button--pid:hover {
+  background: #8866c9;
+  box-shadow: inset 3px 0 0 #d9c7ff;
+}
+
+.motion-command-button--limit .motion-command-code {
+  color: #d8f7ff;
+}
+
+.motion-command-button--pid .motion-command-code {
+  color: #eee5ff;
+}
+
 .motion-command-code,
 .motion-command-label {
   display: block;
