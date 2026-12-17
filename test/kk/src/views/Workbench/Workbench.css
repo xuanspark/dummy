@@ -751,7 +751,8 @@ h3 {
 .test-navigation,
 .test-node-status,
 .test-node-list,
-.test-node-item {
+.test-node-item,
+.test-window-actions {
   display: flex;
   align-items: center;
 }
@@ -825,7 +826,7 @@ h3 {
 
 .test-node-status {
   flex: none;
-  gap: 7px;
+  gap: 5px;
   white-space: nowrap;
 }
 
@@ -841,7 +842,7 @@ h3 {
 }
 
 .test-node-list {
-  gap: 6px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -852,6 +853,37 @@ h3 {
   color: #e6edf6;
   font-size: 9px;
   line-height: 1;
+}
+
+.test-window-actions {
+  flex: none;
+  gap: 2px;
+  margin-left: 5px;
+}
+
+.test-window-action {
+  display: grid;
+  width: 18px;
+  height: 20px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  color: #dbe8f5;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.test-window-action:hover {
+  background: rgba(217, 237, 255, 0.16);
+}
+
+.test-window-action:last-child:hover {
+  color: #ffd8d5;
+  background: rgba(160, 73, 73, 0.7);
 }
 
 .test-node-indicator {

@@ -18,9 +18,29 @@
           <span>Clear</span>
           <span>清空终端</span>
         </button>
-        <span class="terminal-panel-close-slot" aria-hidden="true">×</span>
       </div>
     </header>
+
+    <form class="terminal-panel-input" @submit.prevent="submitCommand">
+      <span class="terminal-panel-prompt" aria-hidden="true">&gt;&gt;&gt;</span>
+      <input
+        ref="commandInput"
+        v-model="command"
+        type="text"
+        id="terminal-command"
+        name="terminal-command"
+        autocomplete="off"
+        placeholder="输入本地预览命令"
+        aria-label="输入本地预览命令"
+        @keydown.up.prevent="moveHistory(-1)"
+        @keydown.down.prevent="moveHistory(1)"
+        @keydown.tab.prevent="completeCommand"
+      />
+      <button type="submit" :disabled="!command.trim()">
+        <span>Send</span>
+        <span>发送</span>
+      </button>
+    </form>
 
     <div ref="output" class="terminal-panel-output" role="log" aria-live="polite">
       <p v-if="logs.length === 0" class="terminal-panel-empty">
@@ -44,27 +64,6 @@
         </div>
       </template>
     </div>
-
-    <form class="terminal-panel-input" @submit.prevent="submitCommand">
-      <span class="terminal-panel-prompt" aria-hidden="true">&gt;&gt;&gt;</span>
-      <input
-        ref="commandInput"
-        v-model="command"
-        type="text"
-        id="terminal-command"
-        name="terminal-command"
-        autocomplete="off"
-        placeholder="输入本地预览命令"
-        aria-label="输入本地预览命令"
-        @keydown.up.prevent="moveHistory(-1)"
-        @keydown.down.prevent="moveHistory(1)"
-        @keydown.tab.prevent="completeCommand"
-      />
-      <button type="submit" :disabled="!command.trim()">
-        <span>Send</span>
-        <span>发送</span>
-      </button>
-    </form>
   </section>
 </template>
 

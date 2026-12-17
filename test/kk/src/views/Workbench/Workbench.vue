@@ -51,6 +51,11 @@
             </li>
           </ul>
         </div>
+
+        <div class="test-window-actions" aria-label="窗口操作">
+          <button type="button" class="test-window-action" aria-label="最小化">−</button>
+          <button type="button" class="test-window-action" aria-label="关闭">×</button>
+        </div>
       </section>
       <section class="test-block test-block-two" aria-label="第二块，750像素宽，50像素高">
         <ConnectionToolbar
