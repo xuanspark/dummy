@@ -8,10 +8,10 @@
   flex-direction: column;
   gap: 5px;
   padding: 6px 8px 7px;
-  color: #e0e0e0;
-  background: #1a1a2e;
+  color: #eef6ff;
+  background: #111d2e;
   font-family: 'Segoe UI', sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
 }
 
@@ -32,7 +32,7 @@
 .terminal-panel-title {
   gap: 6px;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -50,9 +50,9 @@
 }
 
 .terminal-panel-status {
-  color: #6d8ba9;
+  color: #8fb4d4;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.4px;
 }
 
@@ -62,10 +62,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid #3b465d;
+  border: 1px solid #4b6884;
   border-radius: 4px;
   color: #e0e0e0;
-  background: #2a2a3e;
+  background: #1d344d;
   cursor: pointer;
   font: inherit;
 }
@@ -79,19 +79,19 @@
 .terminal-panel-clear span:first-child,
 .terminal-panel-input button span:first-child {
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.2px;
 }
 
 .terminal-panel-clear span:last-child,
 .terminal-panel-input button span:last-child {
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .terminal-panel-clear:hover:not(:disabled),
 .terminal-panel-input button:hover:not(:disabled) {
-  border-color: #5af;
-  background: #33405b;
+  border-color: #8fd7ff;
+  background: #2c5274;
 }
 
 .terminal-panel-clear:disabled,
@@ -110,9 +110,9 @@
   overflow-x: hidden;
   overflow-y: auto;
   padding: 6px 8px;
-  border: 1px solid #333;
+  border: 1px solid #3f5c78;
   border-radius: 4px;
-  background: #0d0d1a;
+  background: #0b1422;
   font-family: Consolas, 'Courier New', monospace;
   scrollbar-color: #4f617b #151526;
   scrollbar-width: thin;
@@ -121,7 +121,7 @@
 .terminal-panel-empty {
   margin: auto 0;
   color: #68748c;
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -141,12 +141,12 @@
 
 .terminal-entry-time {
   color: #66758b;
-  font-size: 9px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
 
 .terminal-entry-prefix {
-  color: #4a4;
+  color: #8be0a8;
   font-weight: 700;
 }
 
@@ -156,15 +156,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .terminal-entry-command {
-  color: #71c878;
+  color: #9ae6b4;
 }
 
 .terminal-entry-message {
-  color: #5af;
+  color: #83cfff;
 }
 
 .terminal-entry--success .terminal-entry-message {
@@ -199,31 +199,31 @@
   box-sizing: border-box;
   height: 28px;
   padding: 4px 8px;
-  border: 1px solid #333;
+  border: 1px solid #4b6884;
   border-radius: 4px;
   outline: none;
   color: #e0e0e0;
-  background: #2a2a3e;
+  background: #1d344d;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .terminal-panel-input input:focus {
-  border-color: #5af;
-  box-shadow: 0 0 0 1px rgba(85, 170, 255, 0.24);
+  border-color: #8fd7ff;
+  box-shadow: 0 0 0 1px rgba(143, 215, 255, 0.32);
 }
 
 .terminal-panel-input input::placeholder {
-  color: #778197;
+  color: #91a9bd;
 }
 
 .terminal-panel-input button {
   height: 28px;
   min-width: 52px;
   padding: 2px 8px;
-  border-color: #2e9f60;
+  border-color: #4db58a;
   color: #ffffff;
-  background: #237c4b;
+  background: #287b61;
   font-weight: 700;
   line-height: 1.05;
 }

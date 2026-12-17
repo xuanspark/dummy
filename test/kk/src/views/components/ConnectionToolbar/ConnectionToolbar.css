@@ -6,8 +6,8 @@
   align-items: center;
   gap: 8px;
   padding: 0 10px;
-  color: #edf7fa;
-  font-size: 11px;
+  color: #f4fbff;
+  font-size: 12px;
   letter-spacing: 0;
   text-align: left;
 }
@@ -26,7 +26,7 @@
   height: 38px;
   gap: 7px;
   padding: 0 8px;
-  border: 1px solid rgba(183, 220, 235, 0.2);
+  border: 1px solid rgba(202, 232, 247, 0.42);
   border-radius: 6px;
   background: rgba(18, 47, 65, 0.72);
   white-space: nowrap;
@@ -34,15 +34,15 @@
 
 .toolbar-field-label {
   flex: none;
-  color: #b6d1d6;
-  font-size: 10px;
+  color: #d2e8f2;
+  font-size: 11px;
   font-weight: 600;
 }
 
 .toolbar-port-status {
   overflow: hidden;
-  color: #f5d79b;
-  font-size: 10px;
+  color: #ffe0a6;
+  font-size: 11px;
   text-overflow: ellipsis;
 }
 
@@ -58,9 +58,9 @@
   padding: 0 7px;
   border: 1px solid transparent;
   border-radius: 5px;
-  color: #f3f8fc;
+  color: #f8fcff;
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 650;
   line-height: 1;
   white-space: nowrap;
@@ -71,18 +71,18 @@
 .toolbar-refresh-button {
   margin-left: auto;
   color: #d5edf1;
-  background: rgba(79, 133, 157, 0.34);
+  background: #2e6682;
 }
 
 .toolbar-button-code {
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .toolbar-refresh-button:hover,
 .toolbar-refresh-button.is-refreshing {
-  background: rgba(79, 133, 157, 0.52);
+  background: #3c84a5;
 }
 
 .toolbar-baud-group select {
@@ -90,12 +90,12 @@
   height: 30px;
   margin-left: auto;
   padding: 0 18px 0 4px;
-  border: 1px solid rgba(198, 226, 232, 0.2);
+  border: 1px solid rgba(215, 239, 250, 0.52);
   border-radius: 4px;
   outline: none;
-  color: #edf7fa;
-  background: #2b556b;
-  font-size: 10px;
+  color: #f5fbff;
+  background: #2d5c78;
+  font-size: 11px;
   appearance: none;
   text-align: center;
   text-align-last: center;
@@ -134,43 +134,43 @@
 .toolbar-button--connect {
   min-width: 70px;
   color: #d6f6eb;
-  background: #2f6f73;
+  background: #2f7d73;
 }
 
 .toolbar-button--connect:hover,
 .toolbar-button--connect.is-connected {
-  background: #3b8589;
+  background: #40998d;
 }
 
 .toolbar-button--stop {
   min-width: 60px;
   border-color: rgba(255, 186, 177, 0.16);
   color: #ffe2df;
-  background: #9a4b4b;
+  background: #a94f52;
 }
 
 .toolbar-button--stop:hover {
-  background: #b65c5c;
+  background: #c36668;
 }
 
 .toolbar-button--pause {
   min-width: 48px;
   color: #fff0ce;
-  background: #80632f;
+  background: #8a6a2f;
 }
 
 .toolbar-button--pause:hover {
-  background: #96783a;
+  background: #a7803b;
 }
 
 .toolbar-button--resume {
   min-width: 64px;
   color: #e0f1ff;
-  background: #315e87;
+  background: #3b78ad;
 }
 
 .toolbar-button--resume:hover {
-  background: #3e719f;
+  background: #4b8ec7;
 }
 
 .toolbar-status-group {
@@ -185,15 +185,15 @@
 }
 
 .toolbar-status-label {
-  color: #b6d1d6;
-  font-size: 9px;
+  color: #d2e8f2;
+  font-size: 10px;
   white-space: nowrap;
 }
 
 .toolbar-status-value {
   overflow: hidden;
-  color: #f4dcaa;
-  font-size: 10px;
+  color: #ffe0a6;
+  font-size: 11px;
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;

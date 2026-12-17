@@ -4,8 +4,9 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  grid-template-rows: repeat(5, minmax(0, 1fr));
-  gap: 3px;
+  grid-template-rows: repeat(5, 31px);
+  align-content: start;
+  gap: 2px;
   color: #f7f4fb;
   text-align: center;
 }
@@ -53,11 +54,11 @@
 .motion-command-select,
 .motion-command-input,
 .motion-command-field {
-  border: 1px solid rgba(245, 239, 255, 0.28);
+  border: 1px solid rgba(219, 237, 255, 0.46);
   border-radius: 4px;
   font-family: inherit;
-  font-size: 9px;
-  line-height: 1.1;
+  font-size: 10px;
+  line-height: 1.15;
 }
 
 .motion-command-button {
@@ -65,32 +66,32 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   overflow: hidden;
-  padding: 0 4px;
+  padding: 0 5px;
   color: #f9fbff;
-  background: rgba(26, 46, 72, 0.9);
+  background: #29496b;
   cursor: pointer;
   text-align: center;
 }
 
 .motion-command-button:hover {
-  background: #35506e;
+  background: #3b6490;
 }
 
 .motion-command-button--accent {
   color: #e5f5ff;
-  background: #315e87;
+  background: #3b78ad;
 }
 
 .motion-command-button--success {
   color: #e7fff4;
-  background: #2f6f73;
+  background: #2f7d73;
 }
 
 .motion-command-button--danger {
   color: #ffe9e6;
-  background: #9a4b4b;
+  background: #a94f52;
 }
 
 .motion-command-code,
@@ -105,15 +106,15 @@
 .motion-command-code {
   color: #cce6fb;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.1;
 }
 
 .motion-command-label {
   color: inherit;
-  font-size: 9px;
-  line-height: 1.1;
+  font-size: 10px;
+  line-height: 1.15;
 }
 
 .motion-command-field {
@@ -133,12 +134,12 @@
 .motion-command-select,
 .motion-command-input {
   flex: 0 0 38px;
-  padding: 0 14px 0 3px;
+  padding: 0 15px 0 4px;
   border: 0;
   border-left: 1px solid #cdd8e6;
   border-radius: 0;
-  color: #edf5fb;
-  background: #213b55;
+  color: #f4f8ff;
+  background: #294f70;
   outline: none;
   text-align: center;
 }
@@ -147,8 +148,8 @@
   appearance: none;
   text-align-last: center;
   background-image:
-    linear-gradient(45deg, transparent 50%, #526579 50%),
-    linear-gradient(135deg, #526579 50%, transparent 50%);
+    linear-gradient(45deg, transparent 50%, #dcefff 50%),
+    linear-gradient(135deg, #dcefff 50%, transparent 50%);
   background-position:
     calc(100% - 8px) 50%,
     calc(100% - 4px) 50%;
@@ -209,9 +210,9 @@
   min-width: 0;
   place-items: center;
   padding: 0 2px;
-  color: #c7d9e8;
-  background: #294964;
-  font: 10px Consolas, monospace;
+  color: #f0f7ff;
+  background: #37627f;
+  font: 11px Consolas, monospace;
 }
 
 .motion-command-parameter > input {
@@ -221,8 +222,8 @@
   padding: 0 2px;
   border: 0;
   border-radius: 0;
-  color: #edf5fb;
-  background: #203a54;
+  color: #f4f8ff;
+  background: #203f5d;
   outline: none;
   text-align: center;
 }
