@@ -78,28 +78,53 @@
   overflow: hidden;
   padding: 0 5px;
   color: #f9fbff;
-  background: #29496b;
+  background: #365f86;
+  border-color: #8fb5d6;
+  box-shadow: inset 0 -2px 0 rgba(7, 27, 47, 0.38);
   cursor: pointer;
   text-align: center;
 }
 
 .motion-command-button:hover {
-  background: #3b6490;
+  background: #4a789f;
+  border-color: #c1e4ff;
+  box-shadow: inset 0 -2px 0 rgba(7, 27, 47, 0.5);
 }
 
 .motion-command-button--accent {
   color: #e5f5ff;
-  background: #3b78ad;
+  background: #2b83c6;
+  border-color: #91d2ff;
+  box-shadow: inset 0 -2px 0 rgba(8, 46, 83, 0.42);
+}
+
+.motion-command-button--accent:hover {
+  background: #4599d8;
+  border-color: #c2e6ff;
 }
 
 .motion-command-button--success {
   color: #e7fff4;
-  background: #2f7d73;
+  background: #178f7c;
+  border-color: #72e1ca;
+  box-shadow: inset 0 -2px 0 rgba(0, 57, 47, 0.42);
+}
+
+.motion-command-button--success:hover {
+  background: #25ad96;
+  border-color: #a2f5e4;
 }
 
 .motion-command-button--danger {
   color: #ffe9e6;
-  background: #a94f52;
+  background: #c64f5a;
+  border-color: #ff9b9f;
+  box-shadow: inset 0 -2px 0 rgba(92, 16, 25, 0.42);
+}
+
+.motion-command-button--danger:hover {
+  background: #df6971;
+  border-color: #ffc0c3;
 }
 
 .motion-command-button--limit,
@@ -135,6 +160,147 @@
 
 .motion-command-button--pid .motion-command-code {
   color: #eee5ff;
+}
+
+.motion-command-group--query > .motion-command-button {
+  background: #365f86;
+  border-color: #8fb5d6;
+}
+
+.motion-command-group--query > .motion-command-button:hover {
+  background: #4a789f;
+  border-color: #c1e4ff;
+}
+
+.motion-command-group--query > .motion-command-field--mode > .motion-command-button {
+  color: #f4f2ff;
+  background: #5666c3;
+  border-color: #b8c1ff;
+  box-shadow: inset 0 -2px 0 rgba(35, 34, 92, 0.46);
+}
+
+.motion-command-group--query > .motion-command-field--mode > .motion-command-button:hover {
+  background: #707fda;
+  border-color: #e0e4ff;
+}
+
+.motion-command-group--maintenance > .motion-command-button,
+.motion-command-group--maintenance > .motion-command-field > .motion-command-button {
+  border-color: rgba(225, 242, 255, 0.78);
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(2) > .motion-command-button {
+  color: #f2f2ff;
+  background: #4d64b7;
+  border-color: #abbcff;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(2) > .motion-command-button:hover {
+  background: #667bd0;
+}
+
+.motion-command-group--maintenance > .motion-command-button:nth-child(3) {
+  color: #e9ffff;
+  background: #218b96;
+  border-color: #78dbe2;
+}
+
+.motion-command-group--maintenance > .motion-command-button:nth-child(3):hover {
+  background: #2baab5;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(4) > .motion-command-button {
+  color: #f9f0ff;
+  background: #7352ae;
+  border-color: #cfb9ff;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(4) > .motion-command-button:hover {
+  background: #8969c5;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(6) > .motion-command-button {
+  color: #e8fbff;
+  background: #157f9d;
+  border-color: #6ed6e8;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(6) > .motion-command-button:hover {
+  background: #1d9dbd;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(7) > .motion-command-button {
+  color: #f7efff;
+  background: #7552b7;
+  border-color: #d2bdff;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(7) > .motion-command-button:hover {
+  background: #8a6ed0;
+}
+
+.motion-command-group--parameter-write > .motion-command-field > .motion-command-button,
+.motion-command-group--lighting .motion-command-field > .motion-command-button {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 3px;
+}
+
+.motion-command-field--light-mode > .motion-command-button:nth-child(1) {
+  background: #178f7c;
+  border-color: #72e1ca;
+}
+
+.motion-command-field--light-mode > .motion-command-button:nth-child(2) {
+  background: #405d79;
+  border-color: #9bb7ce;
+}
+
+.motion-command-field--light-mode > .motion-command-button:nth-child(3) {
+  background: #2b83c6;
+  border-color: #91d2ff;
+}
+
+.motion-command-field--custom-light > .motion-command-button {
+  color: #f7f0ff;
+  background: #7352ae;
+  border-color: #cfb9ff;
+}
+
+.motion-command-field--online > .motion-command-button {
+  color: #e9ffff;
+  background: #218b96;
+  border-color: #78dbe2;
+}
+
+.motion-command-group--arm > .motion-command-button:nth-child(3) {
+  background: #2f78ad;
+  border-color: #91d2ff;
+}
+
+.motion-command-group--arm > .motion-command-button:nth-child(4) {
+  color: #fff4df;
+  background: #a66f2c;
+  border-color: #f0c26c;
+}
+
+.motion-command-group--arm > .motion-command-button:nth-child(5) {
+  color: #f8f0ff;
+  background: #7352ae;
+  border-color: #cfb9ff;
+}
+
+.motion-command-group--arm > .motion-command-button:nth-child(6) {
+  color: #f4e9ed;
+  background: #6d5666;
+  border-color: #c7a5b5;
+}
+
+.motion-command-group--arm > .motion-command-button:nth-child(3):hover,
+.motion-command-group--arm > .motion-command-button:nth-child(4):hover,
+.motion-command-group--arm > .motion-command-button:nth-child(5):hover,
+.motion-command-group--arm > .motion-command-button:nth-child(6):hover {
+  filter: brightness(1.12);
 }
 
 .motion-command-code,
