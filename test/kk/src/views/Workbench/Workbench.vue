@@ -53,7 +53,7 @@
         </div>
       </section>
       <section class="test-block test-block-two" aria-label="第二块，800像素宽，50像素高">
-        第二块 · 800px × 50px
+        <ConnectionToolbar />
       </section>
       <template v-if="activePage === 'motion'">
         <section class="test-block test-block-three">第三块 · 800px × 210px</section>
