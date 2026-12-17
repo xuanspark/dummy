@@ -8,20 +8,20 @@
       </aside>
 
       <div class="teaching-column" aria-label="右侧示教区域">
-        <section class="teaching-panel teaching-panel-short teaching-panel-first" aria-label="右上区域，650乘40像素">
-          <span>650*40</span>
+        <section class="teaching-panel teaching-panel-short teaching-panel-first" aria-label="右上区域，600乘40像素">
+          <span>600*40</span>
         </section>
 
-        <section class="teaching-panel teaching-panel-short teaching-panel-second" aria-label="右侧第二区域，650乘40像素">
-          <span>650*40</span>
+        <section class="teaching-panel teaching-panel-short teaching-panel-second" aria-label="右侧第二区域，600乘40像素">
+          <span>600*40</span>
         </section>
 
-        <section class="teaching-panel teaching-panel-main" aria-label="右侧主区域，650乘310像素">
-          <span>650 × 310</span>
+        <section class="teaching-panel teaching-panel-main" aria-label="右侧主区域，600乘310像素">
+          <span>600 × 310</span>
         </section>
 
-        <section class="teaching-panel teaching-panel-footer" aria-label="右下区域，650乘30像素">
-          <span>650*30</span>
+        <section class="teaching-panel teaching-panel-footer" aria-label="右下区域，600乘30像素">
+          <span>600*30</span>
         </section>
       </div>
     </div>

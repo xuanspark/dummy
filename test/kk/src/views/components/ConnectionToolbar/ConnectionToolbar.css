@@ -51,6 +51,7 @@
   display: inline-flex;
   height: 25px;
   flex: none;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
@@ -73,17 +74,15 @@
   background: rgba(105, 165, 177, 0.18);
 }
 
-.toolbar-refresh-button span:first-child {
-  font-size: 13px;
+.toolbar-button-code {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 7px;
+  font-weight: 700;
 }
 
 .toolbar-refresh-button:hover,
 .toolbar-refresh-button.is-refreshing {
   background: rgba(105, 165, 177, 0.34);
-}
-
-.toolbar-refresh-button.is-refreshing span:first-child {
-  animation: toolbar-spin 650ms linear infinite;
 }
 
 .toolbar-baud-group select {

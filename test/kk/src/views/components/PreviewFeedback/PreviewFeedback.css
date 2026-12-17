@@ -46,6 +46,7 @@
 }
 
 .preview-feedback-clear {
+  display: flex;
   min-height: 22px;
   margin-left: auto;
   padding: 0 8px;
@@ -55,7 +56,16 @@
   background: rgba(14, 27, 39, 0.48);
   font: inherit;
   font-size: 9px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
   cursor: pointer;
+}
+
+.preview-feedback-clear-code {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 7px;
 }
 
 .preview-feedback-clear:hover:not(:disabled) {

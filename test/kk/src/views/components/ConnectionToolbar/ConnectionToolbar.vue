@@ -13,7 +13,7 @@
         title="刷新端口"
         @click="refreshPorts"
       >
-        <span aria-hidden="true">↻</span>
+        <span class="toolbar-button-code">REFRESH</span>
         <span>刷新</span>
       </button>
     </div>
@@ -37,32 +37,36 @@
         :aria-pressed="isConnected"
         @click="toggleConnection"
       >
-        {{ isConnected ? '断开连接' : '连接设备' }}
+        <span class="toolbar-button-code">{{ isConnected ? 'DISCONNECT' : 'CONNECT' }}</span>
+        <span>{{ isConnected ? '断开连接' : '连接设备' }}</span>
       </button>
       <button
         type="button"
         class="toolbar-button toolbar-button--stop"
         @click="setArmStatus('急停预览')"
       >
-        软件急停
+        <span class="toolbar-button-code">!STOP</span>
+        <span>软件急停</span>
       </button>
       <button
         type="button"
         class="toolbar-button toolbar-button--pause"
         @click="setArmStatus('已暂停')"
       >
-        暂停
+        <span class="toolbar-button-code">!PAUSE</span>
+        <span>暂停</span>
       </button>
       <button
         type="button"
         class="toolbar-button toolbar-button--resume"
         @click="setArmStatus('运行预览')"
       >
-        继续运行
+        <span class="toolbar-button-code">!RESUME</span>
+        <span>继续运行</span>
       </button>
     </div>
 
-      <div class="toolbar-status-group" role="group" aria-label="连接状态与机械臂状态">
+    <div class="toolbar-status-group" role="group" aria-label="连接状态与机械臂状态">
       <div class="toolbar-status-card">
         <span class="toolbar-status-label">连接状态</span>
         <span class="toolbar-status-value" :class="{ 'is-connected': isConnected }">

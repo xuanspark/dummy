@@ -11,7 +11,8 @@
         :disabled="logs.length === 0"
         @click="$emit('clear')"
       >
-        清空显示
+        <span class="preview-feedback-clear-code">CLEAR</span>
+        <span>清空显示</span>
       </button>
     </header>
 
@@ -21,10 +22,10 @@
       :role="feedback?.tone === 'error' ? 'alert' : 'status'"
     >
       <span class="preview-feedback-current-label">当前状态</span>
-      <span class="preview-feedback-current-message">
+      <span class="preview-feedback-current-message" :title="feedback?.message || ''">
         {{ feedback?.message || '等待操作；当前仅显示本地预览反馈。' }}
       </span>
-      <code v-if="feedback?.command" class="preview-feedback-current-command">
+      <code v-if="feedback?.command" class="preview-feedback-current-command" :title="feedback.command">
         {{ feedback.command }}
       </code>
     </div>
