@@ -2,7 +2,11 @@
 
 <template>
   <div class="prototype-stage">
-    <main class="workbench-shell" aria-label="上位机测试页面">
+    <main
+      class="workbench-shell"
+      :class="{ 'workbench-shell--teaching': activePage === 'teaching' }"
+      aria-label="上位机测试页面"
+    >
       <section class="test-block test-block-one" aria-label="品牌、导航与节点状态">
         <div class="test-brand">
           <span class="test-brand-mark" aria-hidden="true">T3</span>
@@ -12,8 +16,24 @@
         </div>
 
         <nav class="test-navigation" aria-label="工作模块">
-          <span class="test-navigation-item is-active">运动控制</span>
-          <span class="test-navigation-item">示教控制</span>
+          <button
+            type="button"
+            class="test-navigation-item"
+            :class="{ 'is-active': activePage === 'motion' }"
+            :aria-current="activePage === 'motion' ? 'page' : null"
+            @click="setActivePage('motion')"
+          >
+            运动控制
+          </button>
+          <button
+            type="button"
+            class="test-navigation-item"
+            :class="{ 'is-active': activePage === 'teaching' }"
+            :aria-current="activePage === 'teaching' ? 'page' : null"
+            @click="setActivePage('teaching')"
+          >
+            示教控制
+          </button>
         </nav>
 
         <div class="test-node-status" role="group" aria-label="节点状态，J1 至 J7 未采集">
@@ -32,10 +52,13 @@
           </ul>
         </div>
       </section>
-      <section class="test-block test-block-two">第二块 · 800px × 50px</section>
-      <section class="test-block test-block-three">第三块 · 800px × 210px</section>
-      <section class="test-block test-block-four">第四块 · 800px × 210px</section>
-      <section class="test-block test-block-five">第五块 · 800px × 200px</section>
+      <template v-if="activePage === 'motion'">
+        <section class="test-block test-block-two">第二块 · 800px × 50px</section>
+        <section class="test-block test-block-three">第三块 · 800px × 210px</section>
+        <section class="test-block test-block-four">第四块 · 800px × 210px</section>
+        <section class="test-block test-block-five">第五块 · 800px × 200px</section>
+      </template>
+      <Teaching v-else />
     </main>
   </div>
 </template>

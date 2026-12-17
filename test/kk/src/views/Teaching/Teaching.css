@@ -1,0 +1,51 @@
+.teaching-page {
+  display: flex;
+  width: 800px;
+  height: 670px;
+  flex: none;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #111827;
+}
+
+.teaching-page-heading {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teaching-page-kicker {
+  margin: 0 0 3px;
+  color: #8193aa;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.teaching-page-heading h1 {
+  margin: 0;
+  color: #f4f8ff;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.teaching-page-size {
+  padding: 5px 9px;
+  border: 1px solid #34465d;
+  border-radius: 6px;
+  color: #a9bfd8;
+  font-size: 10px;
+}
+
+.teaching-page-canvas {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  border: 1px solid #2b3d53;
+  border-radius: 10px;
+  color: #8193aa;
+  background: #151f2d;
+  font-size: 13px;
+}

@@ -719,6 +719,10 @@ h3 {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 
+.workbench-shell--teaching {
+  height: 700px;
+}
+
 .test-block {
   display: flex;
   width: 800px;
@@ -800,10 +804,14 @@ h3 {
   height: 22px;
   align-items: center;
   padding: 0 10px;
+  border: 0;
   border-radius: 5px;
   color: #d4e2f1;
+  background: transparent;
+  font-family: inherit;
   font-size: 10px;
   font-weight: 600;
+  cursor: pointer;
   white-space: nowrap;
 }
 
