@@ -2,7 +2,7 @@ import Teaching from '../Teaching/Teaching.vue'
 import ConnectionToolbar from '../components/ConnectionToolbar/ConnectionToolbar.vue'
 import JointSliderPanel from '../components/JointSliderPanel/JointSliderPanel.vue'
 import MotionCommandLayout from '../components/MotionCommandLayout/MotionCommandLayout.vue'
-import PreviewFeedback from '../components/PreviewFeedback/PreviewFeedback.vue'
+import TerminalPanel from '../components/TerminalPanel/TerminalPanel.vue'
 
 export default {
   name: 'Workbench',
@@ -11,7 +11,7 @@ export default {
     ConnectionToolbar,
     JointSliderPanel,
     MotionCommandLayout,
-    PreviewFeedback,
+    TerminalPanel,
   },
   data() {
     return {
@@ -19,7 +19,7 @@ export default {
       isConnected: false,
       feedback: {
         command: '',
-        message: '等待操作；当前仅显示本地预览反馈。',
+        message: '等待本地预览命令。',
         tone: 'info',
       },
       feedbackLogs: [],
@@ -45,9 +45,16 @@ export default {
       this.feedbackLogs = []
       this.feedback = {
         command: '',
-        message: '操作记录已清空，等待下一次本地预览操作。',
+        message: '终端已清空，等待本地预览命令。',
         tone: 'info',
       }
+    },
+    handleTerminalCommand(command) {
+      this.handleFeedback({
+        command,
+        message: `本地预览已记录命令：${command}`,
+        tone: 'info',
+      })
     },
   },
 }

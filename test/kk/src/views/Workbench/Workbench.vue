@@ -76,18 +76,12 @@
         </section>
       </template>
       <Teaching v-else />
-      <section class="test-block test-block-five" aria-label="第五块终端与操作反馈，750像素宽，200像素高">
-        <div class="test-terminal">
-          <div class="test-terminal-heading">
-            <span>本地终端</span>
-            <span class="test-terminal-caption">操作反馈在此显示</span>
-          </div>
-          <PreviewFeedback
-            :feedback="feedback"
-            :logs="feedbackLogs"
-            @clear="clearFeedback"
-          />
-        </div>
+      <section class="test-block test-block-five" aria-label="第五块本地终端，750像素宽，200像素高">
+        <TerminalPanel
+          :logs="feedbackLogs"
+          @clear="clearFeedback"
+          @command="handleTerminalCommand"
+        />
       </section>
     </main>
   </div>
