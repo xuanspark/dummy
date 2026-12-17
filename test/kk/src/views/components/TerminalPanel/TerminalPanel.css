@@ -45,7 +45,8 @@
 }
 
 .terminal-panel-actions {
-  gap: 7px;
+  min-width: 0;
+  gap: 5px;
 }
 
 .terminal-panel-status {
@@ -70,8 +71,8 @@
 }
 
 .terminal-panel-clear {
-  min-width: 56px;
-  padding: 3px 6px;
+  min-width: 48px;
+  padding: 2px 4px;
   line-height: 1.08;
 }
 
@@ -84,7 +85,19 @@
 
 .terminal-panel-clear span:last-child,
 .terminal-panel-input button span:last-child {
-  font-size: 10px;
+  font-size: 9px;
+}
+
+.terminal-panel-close-slot {
+  display: inline-flex;
+  width: 16px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #77869a;
+  font-size: 16px;
+  line-height: 1;
 }
 
 .terminal-panel-clear:hover:not(:disabled),

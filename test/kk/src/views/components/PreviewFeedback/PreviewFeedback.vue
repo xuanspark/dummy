@@ -37,7 +37,7 @@
 
     <ol v-if="logs.length" class="preview-feedback-log-list" aria-label="操作日志">
       <li
-        v-for="entry in logs"
+        v-for="entry in displayLogs"
         :key="entry.id"
         class="preview-feedback-log-entry"
         :class="`preview-feedback-log-entry--${toneClass(entry.tone)}`"

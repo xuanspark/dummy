@@ -18,6 +18,7 @@
           <span>Clear</span>
           <span>清空终端</span>
         </button>
+        <span class="terminal-panel-close-slot" aria-hidden="true">×</span>
       </div>
     </header>
 
@@ -27,7 +28,7 @@
         等待本地预览命令...
       </p>
 
-      <template v-for="entry in logs" :key="entry.id">
+      <template v-for="entry in displayLogs" :key="entry.id">
         <div v-if="entry.command" class="terminal-entry terminal-entry--sent">
           <time class="terminal-entry-time">[{{ entry.time }}]</time>
           <span class="terminal-entry-prefix">&gt;&gt;&gt;</span>

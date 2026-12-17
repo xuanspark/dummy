@@ -24,26 +24,31 @@ export default {
       historyIndex: -1,
     }
   },
+  computed: {
+    displayLogs() {
+      return [...this.logs].reverse()
+    },
+  },
   watch: {
     logs: {
       deep: true,
       handler() {
-        this.scrollToEnd()
+        this.scrollToTop()
       },
     },
   },
   mounted() {
-    this.scrollToEnd()
+    this.scrollToTop()
   },
   methods: {
     toneClass(tone) {
       return allowedTones.includes(tone) ? tone : 'info'
     },
-    scrollToEnd() {
+    scrollToTop() {
       this.$nextTick(() => {
         const output = this.$refs.output
         if (output) {
-          output.scrollTop = output.scrollHeight
+          output.scrollTop = 0
         }
       })
     },

@@ -12,6 +12,11 @@ export default {
       required: true,
     },
   },
+  computed: {
+    displayLogs() {
+      return [...this.logs].reverse()
+    },
+  },
   emits: ['clear'],
   methods: {
     toneClass(tone) {
