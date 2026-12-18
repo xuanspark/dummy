@@ -187,13 +187,13 @@
   display: grid;
   height: 390px;
   min-width: 0;
-  grid-template-rows: 42px 30px minmax(0, 1fr) 42px;
+  grid-template-rows: 42px minmax(0, 1fr) 36px;
 }
 
 .teaching-panel-first {
   justify-content: flex-start;
-  gap: 5px;
-  padding: 0 9px;
+  gap: 4px;
+  padding: 0 7px;
   border-bottom: 1px solid #a7bbc9;
   background: #d4e2ec;
 }
@@ -300,6 +300,16 @@
   min-width: 0;
   flex: 1 1 auto;
   justify-content: center;
+}
+
+.teaching-panel-first .teaching-save-group {
+  flex: none;
+  gap: 3px;
+}
+
+.teaching-panel-first .teaching-playback-button {
+  width: 64px;
+  flex: none;
 }
 
 .teaching-action {

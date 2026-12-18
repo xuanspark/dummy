@@ -69,9 +69,17 @@
               <b>DRAG</b><span>拖动示教</span>
             </button>
           </div>
-        </section>
-
-        <section class="teaching-panel teaching-panel-second" aria-label="程序保存操作">
+          <div class="teaching-save-group" aria-label="程序保存操作">
+            <button type="button" class="teaching-action" @click="saveProgram">
+              <b>SAVE</b><span>保存程序</span>
+            </button>
+            <button type="button" class="teaching-action teaching-action--danger" @click="finishTeaching">
+              <b>FINISH</b><span>结束并休息</span>
+            </button>
+          </div>
+          <button type="button" class="teaching-playback-button" @click="runProgram">
+            <b>PLAY</b><span>回放程序</span>
+          </button>
         </section>
 
         <section class="teaching-panel teaching-panel-main" aria-label="示教点位编辑表">
@@ -119,15 +127,6 @@
           <label>倍率<input v-model.number="playback.speed" name="playback-speed" type="number" min="0.1" max="3" step="0.1"></label>
           <label>起点<select v-model.number="playback.start" name="playback-start"><option v-for="(_, index) in points" :key="index" :value="index">{{ String(index + 1).padStart(2, '0') }}</option></select></label>
           <span class="teaching-playback-state">{{ playbackMessage }}</span>
-          <div class="teaching-save-group">
-            <button type="button" class="teaching-action" @click="saveProgram">
-              <b>SAVE</b><span>保存程序</span>
-            </button>
-            <button type="button" class="teaching-action teaching-action--danger" @click="finishTeaching">
-              <b>FINISH</b><span>结束并休息</span>
-            </button>
-          </div>
-          <button type="button" class="teaching-playback-button" @click="runProgram"><b>PLAY</b><span>回放程序</span></button>
         </section>
       </div>
     </div>
