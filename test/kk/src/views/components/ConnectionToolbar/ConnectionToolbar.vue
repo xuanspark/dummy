@@ -13,7 +13,6 @@
         title="刷新端口"
         @click="refreshPorts"
       >
-        <span class="toolbar-button-code">REFRESH</span>
         <span>刷新</span>
       </button>
     </div>
