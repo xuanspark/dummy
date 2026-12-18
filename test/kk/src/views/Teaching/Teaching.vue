@@ -118,15 +118,13 @@
             <span>当前点位 {{ String(selectedPoint + 1).padStart(2, '0') }}</span>
             <label>速度<input v-model.number="currentPoint.speed" name="point-speed" type="number" min="0.1" max="100" step="0.1" @input="dirty = true"></label>
             <label>备注<input v-model="note" name="program-note" type="text" placeholder="程序备注" @input="dirty = true"></label>
-            <span class="teaching-point-total">{{ points.length }} 个点位 · 六轴 + 手爪</span>
+            <div class="teaching-playback-inline" aria-label="程序回放设置">
+              <label>循环<input v-model.number="playback.loops" name="playback-loops" type="number" min="1" max="999"></label>
+              <label>倍率<input v-model.number="playback.speed" name="playback-speed" type="number" min="0.1" max="3" step="0.1"></label>
+              <label>起点<select v-model.number="playback.start" name="playback-start"><option v-for="(_, index) in points" :key="index" :value="index">{{ String(index + 1).padStart(2, '0') }}</option></select></label>
+              <span class="teaching-playback-state">{{ playbackMessage }}</span>
+            </div>
           </div>
-        </section>
-
-        <section class="teaching-panel teaching-panel-footer" aria-label="程序回放设置">
-          <label>循环<input v-model.number="playback.loops" name="playback-loops" type="number" min="1" max="999"></label>
-          <label>倍率<input v-model.number="playback.speed" name="playback-speed" type="number" min="0.1" max="3" step="0.1"></label>
-          <label>起点<select v-model.number="playback.start" name="playback-start"><option v-for="(_, index) in points" :key="index" :value="index">{{ String(index + 1).padStart(2, '0') }}</option></select></label>
-          <span class="teaching-playback-state">{{ playbackMessage }}</span>
         </section>
       </div>
     </div>

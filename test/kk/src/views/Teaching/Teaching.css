@@ -34,8 +34,8 @@
 .teaching-program-item,
 .teaching-panel-first,
 .teaching-panel-second,
-.teaching-panel-footer,
-.teaching-point-properties {
+.teaching-point-properties,
+.teaching-playback-inline {
   display: flex;
   align-items: center;
 }
@@ -187,7 +187,7 @@
   display: grid;
   height: 390px;
   min-width: 0;
-  grid-template-rows: 42px minmax(0, 1fr) 36px;
+  grid-template-rows: 42px minmax(0, 1fr);
 }
 
 .teaching-panel-first {
@@ -341,14 +341,6 @@
   opacity: .4;
 }
 
-.teaching-point-total {
-  min-width: 0;
-  margin-left: auto;
-  color: #607b90;
-  font-size: 9px;
-  white-space: nowrap;
-}
-
 .teaching-panel-main {
   display: flex;
   flex-direction: column;
@@ -415,8 +407,8 @@
 
 .teaching-point-table input,
 .teaching-point-properties input,
-.teaching-panel-footer input,
-.teaching-panel-footer select {
+.teaching-playback-inline input,
+.teaching-playback-inline select {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -435,15 +427,15 @@
 
 .teaching-point-table input:focus,
 .teaching-point-properties input:focus,
-.teaching-panel-footer input:focus,
-.teaching-panel-footer select:focus {
+.teaching-playback-inline input:focus,
+.teaching-playback-inline select:focus {
   border-color: #4c9bc0;
   outline: 0;
 }
 
 .teaching-point-table input::-webkit-inner-spin-button,
 .teaching-point-properties input::-webkit-inner-spin-button,
-.teaching-panel-footer input::-webkit-inner-spin-button {
+.teaching-playback-inline input::-webkit-inner-spin-button {
   appearance: none;
 }
 
@@ -540,13 +532,14 @@
   text-align: left;
 }
 
-.teaching-panel-footer {
-  gap: 7px;
-  padding: 4px 8px;
-  background: #d5e3eb;
+.teaching-playback-inline {
+  min-width: 0;
+  flex: none;
+  gap: 5px;
+  margin-left: auto;
 }
 
-.teaching-panel-footer label {
+.teaching-playback-inline label {
   display: flex;
   align-items: center;
   gap: 3px;
@@ -555,20 +548,20 @@
   white-space: nowrap;
 }
 
-.teaching-panel-footer input,
-.teaching-panel-footer select {
-  width: 42px;
+.teaching-playback-inline input,
+.teaching-playback-inline select {
+  width: 35px;
   height: 27px;
   padding: 0 3px;
 }
 
-.teaching-panel-footer select {
-  width: 45px;
+.teaching-playback-inline select {
+  width: 40px;
 }
 
 .teaching-playback-state {
   min-width: 0;
-  margin-left: auto;
+  max-width: 48px;
   overflow: hidden;
   color: #607c91;
   font-size: 9px;
