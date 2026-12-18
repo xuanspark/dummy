@@ -41,6 +41,7 @@
 
 .motion-command-group--lighting {
   grid-template-columns: 2.1fr 1.7fr 1fr;
+  column-gap: 1px;
 }
 
 .motion-command-group--arm {
@@ -894,4 +895,10 @@
 .motion-command-field--mode .motion-command-select {
   padding: 0 12px 0 3px;
   font-size: 9px;
+}
+
+.motion-command-group--lighting > .motion-command-field--custom-light,
+.motion-command-group--lighting > .motion-command-field--online {
+  width: calc(100% - 2px);
+  margin-inline: 1px;
 }
