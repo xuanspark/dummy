@@ -46,7 +46,7 @@
       <form class="motion-command-field" @submit.prevent="setHandCurrent">
         <button class="motion-command-button motion-command-button--accent" type="submit">
           <span class="motion-command-code">!HD_I</span>
-          <span class="motion-command-label">设置电流</span>
+          <span class="motion-command-label">电流</span>
         </button>
         <input v-model.number="handCurrent" class="motion-command-input" aria-label="手爪电流" type="number" min="0.01" max="2" step="0.01">
         <span class="motion-command-unit">A</span>
@@ -65,7 +65,7 @@
       <div class="motion-command-field motion-command-field--parameter-query">
         <button class="motion-command-button motion-command-button--accent" type="button" @click="queryParameter('#GETLIMIT', limitQuery)">
           <span class="motion-command-code">#GETLIMIT</span>
-          <span class="motion-command-label">查询运动限制</span>
+          <span class="motion-command-label">查运动限制</span>
         </button>
         <select v-model="limitQuery.node" class="motion-command-select" aria-label="运动限制查询节点">
           <option value="all">ALL</option>
