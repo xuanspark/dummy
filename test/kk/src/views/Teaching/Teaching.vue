@@ -102,7 +102,7 @@
                   <td><input v-model.number="point.dwell" :name="`point-${index + 1}-dwell`" type="number" min="0" step="1" aria-label="停留时间" @input="dirty = true"></td>
                   <td class="teaching-point-actions">
                     <button type="button" title="执行点位" @click.stop="runPoint(point)">▶</button>
-                    <button type="button" title="复制点位" @click.stop="copyPoint(index)">＋</button>
+                    <button type="button" class="teaching-copy-point" title="复制点位" aria-label="复制点位" @click.stop="copyPoint(index)">⧉</button>
                     <button type="button" title="删除点位" :disabled="points.length <= 1" @click.stop="removePoint(index)">×</button>
                   </td>
                 </tr>
