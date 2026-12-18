@@ -10,8 +10,13 @@
       :disabled="!policy.canEdit"
     >
       <option value="" disabled>未识别</option>
-      <option v-for="item in bench.connection.ports" :key="item.device" :value="item.device">
-        {{ item.device }}<template v-if="item.description"> · {{ item.description }}</template>
+      <option
+        v-for="item in bench.connection.ports"
+        :key="item.device"
+        :value="item.device"
+        :title="item.description ? item.device + ' · ' + item.description : item.device"
+      >
+        {{ item.device }}
       </option>
     </select>
     <button

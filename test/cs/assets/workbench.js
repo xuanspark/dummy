@@ -6102,7 +6102,7 @@
 	};
 	var _hoisted_2$6 = { class: "toolbar-port-group" };
 	var _hoisted_3$5 = ["disabled"];
-	var _hoisted_4$5 = ["value"];
+	var _hoisted_4$5 = ["value", "title"];
 	var _hoisted_5$5 = ["disabled"];
 	var _hoisted_6$5 = { class: "toolbar-baud-group" };
 	var _hoisted_7$5 = ["disabled"];
@@ -6148,8 +6148,9 @@
 				}, "未识别", -1)), (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.bench.connection.ports, (item) => {
 					return openBlock(), createElementBlock("option", {
 						key: item.device,
-						value: item.device
-					}, [createTextVNode(toDisplayString(item.device), 1), item.description ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createTextVNode(" · " + toDisplayString(item.description), 1)], 64)) : createCommentVNode("v-if", true)], 8, _hoisted_4$5);
+						value: item.device,
+						title: item.description ? item.device + " · " + item.description : item.device
+					}, toDisplayString(item.device), 9, _hoisted_4$5);
 				}), 128))], 8, _hoisted_3$5), [[vModelSelect, _ctx.bench.connection.port]]),
 				createBaseVNode("button", {
 					type: "button",
