@@ -1053,52 +1053,87 @@ h3 {
 
 .test-node-status {
   height: 22px;
-  gap: 4px;
-  padding: 2px 5px;
-  border: 1px solid #9bb8c7;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #f5fafc, #e4f0f4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 1px 2px rgba(70, 107, 126, 0.08);
+  gap: 6px;
+  padding: 0 6px;
+  border: 0;
+  border-left: 1px solid #9bb8c7;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .test-node-label {
   display: inline-flex;
-  height: 16px;
+  height: 18px;
   align-items: center;
-  padding: 0 4px;
-  border-radius: 4px;
+  padding: 0;
+  border-radius: 0;
   color: #2c5368;
-  background: #d6eaf0;
-  font-size: 9px;
+  background: transparent;
+  font-size: 10px;
   font-weight: 800;
+}
+
+.test-node-label::before {
+  width: 4px;
+  height: 4px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #4c9bb6;
+  box-shadow: 0 0 0 2px rgba(76, 155, 182, 0.14);
+  content: '';
 }
 
 .test-node-collection {
   display: inline-flex;
-  height: 16px;
+  height: 18px;
   align-items: center;
-  padding: 0 3px;
-  border-radius: 4px;
-  color: #93651d;
-  background: #fff0cf;
-  font-size: 9px;
+  padding: 0;
+  border-radius: 0;
+  color: #8b641e;
+  background: transparent;
+  font-size: 10px;
   font-weight: 700;
 }
 
+.test-node-collection::before {
+  width: 5px;
+  height: 5px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #d2a03a;
+  box-shadow: 0 0 0 2px rgba(210, 160, 58, 0.14);
+  content: '';
+}
+
 .test-node-list {
-  gap: 2px;
+  gap: 0;
+  margin-left: 1px;
+  padding: 2px 3px;
+  border: 1px solid #a9c0cc;
+  border-radius: 6px;
+  background: rgba(241, 248, 251, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .test-node-item {
   height: 16px;
-  gap: 2px;
-  padding: 0 2px;
-  border: 1px solid #b0c7d1;
-  border-radius: 4px;
+  gap: 3px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
   color: #2e586d;
-  background: #f7fbfd;
+  background: transparent;
   font-size: 9px;
   font-weight: 700;
+}
+
+.test-node-item + .test-node-item {
+  border-left: 1px solid #c4d5dd;
+}
+
+.test-node-item:hover {
+  background: rgba(212, 231, 239, 0.76);
 }
 
 .test-node-indicator {
@@ -1106,5 +1141,5 @@ h3 {
   height: 4px;
   border: 0;
   background: #8ca7b5;
-  box-shadow: 0 0 0 2px rgba(140, 167, 181, 0.16);
+  box-shadow: none;
 }
