@@ -34,7 +34,7 @@ export function robotStateName(status = {}, task = null) {
   const control = controlState(status, task)
   if (control.pending) return '暂停请求处理中'
   if (control.paused) return '已暂停'
-  if (status.teaching) return '拖动示教'
+  if (status.teaching) return status.teach_mode === 'EDIT' ? '编辑示教' : '拖动示教'
   if (status.active_task_id || status.active) return task?.state === 'dwelling' ? '点位停留' : '运行中'
   return status.enabled ? '已使能 · 就绪' : '已失能 · 待机'
 }

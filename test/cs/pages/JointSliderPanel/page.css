@@ -1,0 +1,118 @@
+.joint-slider-panel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  color: #203b50;
+  background: rgba(237, 245, 249, 0.72);
+}
+
+.joint-slider-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 18px;
+  color: #1f3a50;
+  font-weight: 700;
+}
+
+.joint-slider-caption {
+  color: #577286;
+  font-weight: 400;
+}
+
+.joint-slider-list {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.joint-slider-row {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: 36px minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 7px;
+  border: 1px solid #aec4d1;
+  border-radius: 4px;
+  background: #edf4f8;
+  color: #27465b;
+}
+
+.joint-slider-row:focus-within {
+  border-color: #6aa7bf;
+  background: #e0eff5;
+}
+
+.joint-slider-name,
+.joint-slider-value {
+  color: #24445a;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.joint-slider-name {
+  font-weight: 700;
+}
+
+.joint-slider-range {
+  width: 100%;
+  height: 14px;
+  min-width: 0;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.joint-slider-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+/* 分开声明各浏览器的滑轨和滑块，避免不兼容的伪元素使整组规则失效。 */
+.joint-slider-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #3c7692, #8dd1e8);
+}
+
+.joint-slider-range::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -4px;
+  appearance: none;
+  border: 2px solid #e3f7ff;
+  border-radius: 50%;
+  background: #3f91b3;
+}
+
+.joint-slider-range::-moz-range-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #6b9fb3, #3e7e9c);
+}
+
+.joint-slider-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #f8fcfe;
+  border-radius: 50%;
+  background: #3b829e;
+}
+
+.joint-slider-value {
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -219,5 +219,5 @@
   </div>
 </template>
 
-<style scoped src="../../../../test/cs/source/Integrated/Teach/Teach.css"></style>
-<style scoped src="../../../../test/cs/pages/Teach/page.css"></style>
+<style scoped src="../../legacy/source/Integrated/Teach/Teach.css"></style>
+<style scoped src="../../legacy/pages/Teach/page.css"></style>

@@ -1,5 +1,5 @@
 <script setup>
-import Workbench from './layout/Workbench.vue'
+import Workbench from '../../shared/workbench/Workbench.vue'
 import metadata from './package.json'
 </script>
 

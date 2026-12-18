@@ -1,5 +1,5 @@
 import { computed, shallowRef, ref, onScopeDispose } from 'vue'
-import { createTerminalLog } from '../../../../test/cs/source/terminalLog.mjs'
+import { createTerminalLog } from '../../legacy/source/terminalLog.mjs'
 import { receivePose } from '../TeachPanel/TeachPreview.js'
 
 export function useFeedback() {

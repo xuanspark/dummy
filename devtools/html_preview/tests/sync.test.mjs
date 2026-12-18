@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdtemp, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { syncCopies } from '../sync.mjs'
@@ -52,4 +52,49 @@ test('缺失文件不传播删除；离线新增脚本能同步回前端', async
   await put(stateFile, JSON.stringify(state))
   await assert.rejects(syncCopies(root), /missing/)
   assert.equal(await get('shared/workbench/new.js'), 'export const value = 2\n')
+})
+
+test('显式退役只更新双边缺失的基线，检查模式和默认同步都不修改文件', async () => {
+  const { root, get, put } = await fixture()
+  const frontend = 'shared/pages/Example/page.html'
+  const html = 'test/cs/pages/Example/page.html'
+  const stateFile = 'test/cs/sync-state.json'
+  const baseline = await get(stateFile)
+  await rename(join(root, frontend), join(root, 'original.html'))
+  await rename(join(root, html), join(root, 'offline.html'))
+  await put('shared/workbench/new.js', 'export const value = 1\n')
+  await assert.rejects(syncCopies(root), /missing/)
+  await assert.rejects(syncCopies(root, { check: true, retire: [frontend] }), /retired/)
+  await assert.rejects(syncCopies(root, { retire: [frontend, 'shared/pages/unknown.html'] }), /退役已停止/)
+  assert.equal(await get(stateFile), baseline)
+  await assert.rejects(get('test/cs/source/new.js'), { code: 'ENOENT' })
+  await syncCopies(root, { retire: [frontend] })
+  const state = JSON.parse(await get(stateFile))
+  assert.equal(Object.hasOwn(state.files, frontend), false)
+  assert.ok(state.lastChanges.some(change => change.frontend === frontend && change.direction === 'retired'))
+  assert.equal(await get('test/cs/source/new.js'), 'export const value = 1\n')
+  for (const path of [frontend, html]) await assert.rejects(get(path), { code: 'ENOENT' })
+  await syncCopies(root, { check: true })
+})
+
+test('退役拒绝单边缺失、仍然存在、离线别名和未登记路径，未列入的缺失项仍阻止写入', async () => {
+  const { root, get, put } = await fixture()
+  const frontend = 'shared/pages/Example/page.html'
+  const html = 'test/cs/pages/Example/page.html'
+  const other = 'shared/workbench/other.js'
+  await put(other, 'export const value = 2\n')
+  await syncCopies(root)
+  const baseline = await get('test/cs/sync-state.json')
+  await assert.rejects(syncCopies(root, { retire: [frontend] }), /退役已停止/)
+  await rename(join(root, frontend), join(root, 'original.html'))
+  await assert.rejects(syncCopies(root, { retire: [frontend] }), /退役已停止/)
+  assert.equal(await get(html), '<p>同步示例</p>\r\n')
+  await rename(join(root, html), join(root, 'offline.html'))
+  await assert.rejects(syncCopies(root, { retire: [html] }), /退役已停止/)
+  await assert.rejects(syncCopies(root, { retire: ['shared/pages/*'] }), /退役已停止/)
+  await rename(join(root, 'test/cs/source/other.js'), join(root, 'offline.js'))
+  await assert.rejects(syncCopies(root, { retire: [frontend] }), /missing/)
+  await assert.rejects(syncCopies(root, { retire: [frontend, other] }), /退役已停止/)
+  assert.equal(await get(other), 'export const value = 2\n')
+  assert.equal(await get('test/cs/sync-state.json'), baseline)
 })

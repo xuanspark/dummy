@@ -1,5 +1,5 @@
 import { computed, watch } from 'vue'
-import MotionControl from '../../../../test/cs/source/Integrated/MotionControl/MotionControl.js'
+import MotionControl from '../../legacy/source/Integrated/MotionControl/MotionControl.js'
 import { handLimits, slideHand as setOpening, slideJoint, setPointSpeed } from '../../runtime/api.js'
 
 export default {

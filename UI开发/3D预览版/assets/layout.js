@@ -4998,7 +4998,7 @@ THE SOFTWARE.
 		if (isString(container)) return document.querySelector(container);
 		return container;
 	}
-	// ../../test/cs/source/controls.mjs
+	// legacy/source/controls.mjs
 	var terminalStates = /* @__PURE__ */ new Set([
 		"succeeded",
 		"failed",
@@ -5039,7 +5039,7 @@ THE SOFTWARE.
 		if (status.active_task_id || status.active) return task?.state === "dwelling" ? "点位停留" : "运行中";
 		return status.enabled ? "已使能 · 就绪" : "已失能 · 待机";
 	}
-	// ../../test/cs/source/terminalCommands.mjs
+	// legacy/source/terminalCommands.mjs
 	function completeCommand(value, commands) {
 		const prefix = value.trimStart().toUpperCase();
 		if (!prefix || /\s/.test(prefix)) return {
@@ -5124,7 +5124,7 @@ THE SOFTWARE.
 			};
 		}
 	}, [["__scopeId", "data-v-bf396b25"]]);
-	// ../../test/cs/source/terminalLog.mjs
+	// legacy/source/terminalLog.mjs
 	function createTerminalLog({ getRows, setRows, now = Date.now, limit = 600 }) {
 		let sequence = 0;
 		const positions = /* @__PURE__ */ new Map();
@@ -5267,7 +5267,7 @@ THE SOFTWARE.
 			log
 		};
 	}
-	// ../../test/cs/source/api.js
+	// legacy/source/api.js
 	var jointLimits = [
 		[-170, 170],
 		[-75, 90],
@@ -5307,7 +5307,7 @@ THE SOFTWARE.
 			note: ""
 		};
 	}
-	// ../../test/cs/source/diagnostics.mjs
+	// legacy/source/diagnostics.mjs
 	var faultNames = {
 		node_safety_latched: "CAN通信安全锁存",
 		hand_feedback_timeout: "手爪反馈超时",
@@ -8801,7 +8801,7 @@ THE SOFTWARE.
 		}
 		throw new Error(`离线预览尚未实现此接口：${path}`);
 	}
-	// ../../test/cs/source/statusChannel.mjs
+	// legacy/source/statusChannel.mjs
 	var channelNames = {
 		connecting: "WebSocket连接中",
 		live: "WebSocket已连接",
@@ -8809,7 +8809,7 @@ THE SOFTWARE.
 		polling: "HTTP轮询",
 		stopped: "状态订阅已停止"
 	};
-	// ../../test/cs/runtime/statusUpdates.js
+	// legacy/runtime/statusUpdates.js
 	function createStatusUpdates(options) {
 		let timer;
 		let cursor = 0;
@@ -8848,7 +8848,7 @@ THE SOFTWARE.
 			}
 		};
 	}
-	// ../../test/cs/source/deviceConnection.mjs
+	// legacy/source/deviceConnection.mjs
 	function syncConnectionStatus(connection, status) {
 		if (status.simulation || !(status.connected || status.port_open)) return;
 		if ((!connection.scanned || connection.ports.length) && typeof status.port === "string" && status.port.trim()) connection.port = status.port;
@@ -8936,7 +8936,7 @@ THE SOFTWARE.
 			toggle
 		};
 	}
-	// ../../test/cs/source/useWorkbench.js
+	// legacy/source/useWorkbench.js
 	function useWorkbench(edition) {
 		const state = /* @__PURE__ */ reactive({
 			status: {},
@@ -9183,7 +9183,7 @@ THE SOFTWARE.
 			exportFault
 		};
 	}
-	// ../../test/cs/source/components/Icon.vue
+	// legacy/source/components/Icon.vue
 	var _hoisted_1$12 = {
 		viewBox: "0 0 24 24",
 		fill: "none",
@@ -9227,7 +9227,7 @@ THE SOFTWARE.
 			};
 		}
 	};
-	// ../../test/cs/source/Integrated/BasicSettings/BasicSettings.js?vue&type=script&src=true&lang.js
+	// legacy/source/Integrated/BasicSettings/BasicSettings.js?vue&type=script&src=true&lang.js
 	var BasicSettings_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		components: { Icon: _sfc_main$1 },
 		props: { bench: {
@@ -9359,7 +9359,7 @@ THE SOFTWARE.
 			};
 		}
 	});
-	// ../../test/cs/pages/BasicSettings/page.html?vue&type=template&src=1b81224c&scoped=1b81224c&lang.js
+	// legacy/pages/BasicSettings/page.html?vue&type=template&src=6f48f800&scoped=6f48f800&lang.js
 	var _hoisted_1$11 = { class: "basic-layout" };
 	var _hoisted_2$10 = {
 		class: "query-line",
@@ -9719,9 +9719,9 @@ THE SOFTWARE.
 			])
 		]);
 	}
-	// ../../test/cs/source/Integrated/BasicSettings/BasicSettings.vue
-	var BasicSettings_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BasicSettings_js_vue_type_script_src_true_lang_default, [["render", render$5], ["__scopeId", "data-v-1b81224c"]]);
-	// ../../test/cs/source/views/MotionControl/MotionControl.js
+	// legacy/source/Integrated/BasicSettings/BasicSettings.vue
+	var BasicSettings_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BasicSettings_js_vue_type_script_src_true_lang_default, [["render", render$5], ["__scopeId", "data-v-6f48f800"]]);
+	// legacy/source/views/MotionControl/MotionControl.js
 	var MotionControl_default$3 = /* @__PURE__ */ defineComponent({
 		components: { Icon: _sfc_main$1 },
 		props: { bench: {
@@ -9768,7 +9768,7 @@ THE SOFTWARE.
 			};
 		}
 	});
-	// ../../test/cs/source/Integrated/MotionControl/MotionControl.js?vue&type=script&src=true&lang.js
+	// legacy/source/Integrated/MotionControl/MotionControl.js?vue&type=script&src=true&lang.js
 	var MotionControl_js_vue_type_script_src_true_lang_default$1 = {
 		...MotionControl_default$3,
 		setup(props) {
@@ -9816,7 +9816,7 @@ THE SOFTWARE.
 			};
 		}
 	};
-	// ../../test/cs/pages/MotionControl/page.html?vue&type=template&src=2196a0b7&scoped=2196a0b7&lang.js
+	// legacy/pages/MotionControl/page.html?vue&type=template&src=e51f4716&scoped=e51f4716&lang.js
 	var _hoisted_1$10 = { class: "motion-layout" };
 	var _hoisted_2$9 = {
 		class: "motion-command-line",
@@ -9949,9 +9949,9 @@ THE SOFTWARE.
 			])
 		])]);
 	}
-	// ../../test/cs/source/Integrated/MotionControl/MotionControl.vue
-	var MotionControl_default$2 = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default$1, [["render", render$4], ["__scopeId", "data-v-2196a0b7"]]);
-	// ../../test/cs/source/views/Teach/Teach.js
+	// legacy/source/Integrated/MotionControl/MotionControl.vue
+	var MotionControl_default$2 = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default$1, [["render", render$4], ["__scopeId", "data-v-e51f4716"]]);
+	// legacy/source/views/Teach/Teach.js
 	var Teach_default$2 = /* @__PURE__ */ defineComponent({
 		components: { Icon: _sfc_main$1 },
 		props: { bench: {
@@ -10196,7 +10196,7 @@ THE SOFTWARE.
 			};
 		}
 	});
-	// ../../test/cs/source/Integrated/Teach/Teach.js?vue&type=script&src=true&lang.js
+	// legacy/source/Integrated/Teach/Teach.js?vue&type=script&src=true&lang.js
 	var Teach_js_vue_type_script_src_true_lang_default = {
 		...Teach_default$2,
 		setup(props) {
@@ -10212,7 +10212,7 @@ THE SOFTWARE.
 			};
 		}
 	};
-	// ../../test/cs/pages/Teach/page.html?vue&type=template&src=2faeb285&scoped=2faeb285&lang.js
+	// legacy/pages/Teach/page.html?vue&type=template&src=bbe729e0&scoped=bbe729e0&lang.js
 	var _hoisted_1$9 = { class: "teach-layout" };
 	var _hoisted_2$8 = {
 		class: "teach-toolbar",
@@ -10557,9 +10557,9 @@ THE SOFTWARE.
 			])])
 		]);
 	}
-	// ../../test/cs/source/Integrated/Teach/Teach.vue
-	var Teach_default$1 = /*#__PURE__*/ _plugin_vue_export_helper_default(Teach_js_vue_type_script_src_true_lang_default, [["render", render$3], ["__scopeId", "data-v-2faeb285"]]);
-	// ../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js?vue&type=script&src=true&lang.js
+	// legacy/source/Integrated/Teach/Teach.vue
+	var Teach_default$1 = /*#__PURE__*/ _plugin_vue_export_helper_default(Teach_js_vue_type_script_src_true_lang_default, [["render", render$3], ["__scopeId", "data-v-bbe729e0"]]);
+	// legacy/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js?vue&type=script&src=true&lang.js
 	var DeviceDiagnostics_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		components: { Icon: _sfc_main$1 },
 		props: { bench: {
@@ -10576,7 +10576,7 @@ THE SOFTWARE.
 			};
 		}
 	});
-	// ../../test/cs/pages/DeviceDiagnostics/page.html?vue&type=template&src=8c66791c&scoped=8c66791c&lang.js
+	// legacy/pages/DeviceDiagnostics/page.html?vue&type=template&src=e32a28f3&scoped=e32a28f3&lang.js
 	var _hoisted_1$8 = {
 		class: "device-diagnostics",
 		"aria-label": "设备诊断"
@@ -10657,9 +10657,9 @@ THE SOFTWARE.
 			])) : createCommentVNode("v-if", true)
 		]);
 	}
-	// ../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue
-	var DeviceDiagnostics_default$1 = /*#__PURE__*/ _plugin_vue_export_helper_default(DeviceDiagnostics_js_vue_type_script_src_true_lang_default, [["render", render$2], ["__scopeId", "data-v-8c66791c"]]);
-	// ../../test/cs/source/Integrated/BaudRate/BaudRate.js?vue&type=script&src=true&lang.js
+	// legacy/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.vue
+	var DeviceDiagnostics_default$1 = /*#__PURE__*/ _plugin_vue_export_helper_default(DeviceDiagnostics_js_vue_type_script_src_true_lang_default, [["render", render$2], ["__scopeId", "data-v-e32a28f3"]]);
+	// legacy/source/Integrated/BaudRate/BaudRate.js?vue&type=script&src=true&lang.js
 	var BaudRate_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		props: {
 			modelValue: {
@@ -10746,7 +10746,7 @@ THE SOFTWARE.
 			};
 		}
 	});
-	// ../../test/cs/pages/BaudRate/page.html?vue&type=template&src=true&lang.js
+	// legacy/pages/BaudRate/page.html?vue&type=template&src=true&lang.js
 	var _hoisted_1$7 = [
 		"value",
 		"disabled",
@@ -10825,7 +10825,7 @@ THE SOFTWARE.
 			}), 128))])) : createCommentVNode("v-if", true)
 		], 544);
 	}
-	// ../../test/cs/source/Integrated/Integrated.js
+	// legacy/source/Integrated/Integrated.js
 	var Integrated_default = /* @__PURE__ */ defineComponent({
 		components: {
 			Icon: _sfc_main$1,
@@ -11514,7 +11514,7 @@ THE SOFTWARE.
 		}), 128))])])]);
 	}
 	var RobotPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(RobotPreview_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$5], ["__scopeId", "data-v-c085c88a"]]);
-	// ../../test/cs/source/Integrated/MotionControl/MotionControl.js
+	// legacy/source/Integrated/MotionControl/MotionControl.js
 	var MotionControl_default$1 = {
 		...MotionControl_default$3,
 		setup(props) {
@@ -11749,8 +11749,8 @@ THE SOFTWARE.
 			])
 		]);
 	}
-	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$4], ["__scopeId", "data-v-36ce7967"]]);
-	// ../../test/cs/source/Integrated/Teach/Teach.js
+	var MotionControl_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionControl_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$4], ["__scopeId", "data-v-0682c471"]]);
+	// legacy/source/Integrated/Teach/Teach.js
 	var Teach_default = {
 		...Teach_default$2,
 		setup(props) {
@@ -12906,7 +12906,7 @@ THE SOFTWARE.
 			])])
 		]);
 	}
-	var TeachEditor_default = /*#__PURE__*/ _plugin_vue_export_helper_default(teachingEditor, [["render", _sfc_render$2], ["__scopeId", "data-v-f9b0293a"]]);
+	var TeachEditor_default = /*#__PURE__*/ _plugin_vue_export_helper_default(teachingEditor, [["render", _sfc_render$2], ["__scopeId", "data-v-4cf53b8c"]]);
 	// src/TeachPanel/Panel.js?vue&type=script&src=true&lang.js
 	var Panel_js_vue_type_script_src_true_lang_default = {
 		...teachingPanel,
@@ -12977,7 +12977,7 @@ THE SOFTWARE.
 		]);
 	}
 	var TeachPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Panel_js_vue_type_script_src_true_lang_default, [["render", _sfc_render$1]]);
-	// ../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js
+	// legacy/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js
 	var DeviceDiagnostics_default = /* @__PURE__ */ defineComponent({
 		components: { Icon: _sfc_main$1 },
 		props: { bench: {
@@ -13101,7 +13101,7 @@ THE SOFTWARE.
 			], 10, _hoisted_7$1)), [[vShow, !_ctx.hidden.includes(item.key)]]);
 		}), 128))])]);
 	}
-	var BoardDiagnostics_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BoardDiagnostics_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-e0eefa7a"]]);
+	var BoardDiagnostics_default = /*#__PURE__*/ _plugin_vue_export_helper_default(BoardDiagnostics_js_vue_type_script_src_true_lang_default, [["render", _sfc_render], ["__scopeId", "data-v-0851df17"]]);
 	// src/Workbench/Workbench.js?vue&type=script&src=true&lang.js
 	var Workbench_js_vue_type_script_src_true_lang_default = {
 		...Integrated_default,

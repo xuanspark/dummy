@@ -1,0 +1,253 @@
+.connection-toolbar {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: 166px 124px minmax(0, 1fr) 145px;
+  grid-template-rows: 36px;
+  align-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  background: #fff;
+  color: #162235;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.toolbar-port-group,
+.toolbar-baud-group,
+.toolbar-actions,
+.toolbar-status-group {
+  min-width: 0;
+}
+
+.toolbar-port-group,
+.toolbar-baud-group {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #a5b5c1;
+  border-radius: 6px;
+}
+
+.toolbar-port-group {
+  grid-template-columns: 35px minmax(0, 1fr) 35px;
+}
+
+.toolbar-baud-group {
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+
+.toolbar-field-label {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #162235;
+}
+
+.toolbar-port-input,
+.toolbar-baud-group select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  color: inherit;
+  background: #fff;
+  text-align: center;
+}
+
+.toolbar-port-input {
+  padding: 0 2px;
+}
+
+.toolbar-port-input::placeholder {
+  color: #a36508;
+}
+
+.toolbar-port-input:not(:focus)::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.toolbar-baud-group select {
+  height: 100%;
+  padding: 0 17px 0 5px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 10px) 50%,
+    calc(100% - 5px) 50%;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  text-align-last: center;
+}
+
+.toolbar-baud-group option {
+  color: #1d3b51;
+  background: #eef5f8;
+}
+
+.toolbar-actions,
+.toolbar-status-group {
+  display: grid;
+  gap: 4px;
+}
+
+.toolbar-actions {
+  grid-template-columns: 80px repeat(3, minmax(0, 1fr));
+}
+
+.toolbar-refresh-button,
+.toolbar-button,
+.toolbar-status-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+.toolbar-refresh-button,
+.toolbar-button {
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.toolbar-button-code {
+  font-family: Consolas, 'Courier New', monospace;
+}
+
+.toolbar-refresh-button {
+  border: 0;
+  border-left: 1px solid #a5b5c1;
+  color: inherit;
+  background: #fff;
+}
+
+.toolbar-refresh-button:disabled,
+.toolbar-button:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+
+.toolbar-refresh-button:hover:not(:disabled),
+.toolbar-refresh-button.is-refreshing {
+  color: #0f4d70;
+  background: #edf5fa;
+}
+
+.toolbar-baud-group select:focus-visible,
+.toolbar-port-input:focus-visible,
+.toolbar-refresh-button:focus-visible,
+.toolbar-button:focus-visible {
+  outline: 2px solid #28789e;
+  outline-offset: -2px;
+}
+
+.toolbar-button {
+  border: 1px solid;
+  border-radius: 6px;
+  box-shadow: inset 0 -2px 0 rgba(51, 78, 99, 0.12);
+}
+
+.toolbar-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.toolbar-button--connect {
+  border-color: #70b49b;
+  color: #175b45;
+  background: #c6e8da;
+}
+
+.toolbar-button--connect:hover:not(:disabled),
+.toolbar-button--connect.is-connected {
+  border-color: #4f9c80;
+  background: #d6f0e5;
+}
+
+.toolbar-button--stop {
+  border-color: #d18d96;
+  color: #71313b;
+  background: #f0ccd1;
+}
+
+.toolbar-button--pause {
+  border-color: #d1aa66;
+  color: #6a4c18;
+  background: #f1dfb7;
+}
+
+.toolbar-button--resume {
+  border-color: #83afd1;
+  color: #24567c;
+  background: #c9e0f2;
+}
+
+.toolbar-status-group {
+  grid-template-columns: 65px 1fr;
+}
+
+.toolbar-status-card {
+  position: relative;
+  padding-left: 6px;
+  border: 1px solid #b7c5cf;
+  border-radius: 6px;
+  color: #506777;
+  background: #f8fbfc;
+}
+
+.toolbar-status-value {
+  --indicator-color: #e4a21a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #a36508;
+}
+
+:where(.toolbar-status-card:nth-child(2)) .toolbar-status-value {
+  --indicator-color: #6c9eb7;
+  color: #4c7086;
+}
+
+.toolbar-status-value::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--indicator-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--indicator-color) 16%, transparent);
+  content: '';
+}
+
+.toolbar-status-value::after {
+  position: absolute;
+  inset: 7px auto 7px 3px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--indicator-color);
+  content: '';
+}
+
+.toolbar-status-value.is-connected,
+.toolbar-status-value.is-arm-enabled {
+  --indicator-color: #3d9b72;
+  color: #237354;
+}
+
+.toolbar-status-value.is-arm-disabled {
+  --indicator-color: #91a0ad;
+  color: #627386;
+}
+
+.toolbar-status-value.is-arm-paused {
+  --indicator-color: #d39a2b;
+  color: #9a6a16;
+}
+
+.toolbar-status-value.is-arm-stopped {
+  --indicator-color: #c65a65;
+  color: #a4424d;
+}

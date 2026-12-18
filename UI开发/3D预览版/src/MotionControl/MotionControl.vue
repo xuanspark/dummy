@@ -63,5 +63,5 @@
   </div>
 </template>
 
-<style scoped src="../../../../test/cs/source/Integrated/MotionControl/MotionControl.css"></style>
-<style scoped src="../../../../test/cs/pages/MotionControl/page.css"></style>
+<style scoped src="../../legacy/source/Integrated/MotionControl/MotionControl.css"></style>
+<style scoped src="../../legacy/pages/MotionControl/page.css"></style>

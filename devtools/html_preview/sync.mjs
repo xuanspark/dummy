@@ -59,8 +59,20 @@ export async function inspectSync(root) {
   return { stateFile, previous, entries }
 }
 
-export async function syncCopies(root, { check = false } = {}) {
+export async function syncCopies(root, { check = false, retire = [] } = {}) {
+  if (!Array.isArray(retire) || retire.some(path => typeof path !== 'string')) {
+    throw new TypeError('退役清单必须是前端文件路径数组')
+  }
   const { stateFile, previous, entries } = await inspectSync(root)
+  // 只退役逐项核对过的双边缺失记录，不自动删除任何文件。
+  const byFrontend = new Map(entries.map(entry => [entry.frontend, entry]))
+  for (const path of new Set(retire)) {
+    const entry = byFrontend.get(path)
+    if (entry?.status !== 'missing' || entry.a !== null || entry.b !== null) {
+      throw new Error(`退役已停止，仅允许已建立基线且两侧均不存在的前端文件：${path}`)
+    }
+    entry.status = 'retired'
+  }
   const blocked = entries.filter(entry => ['conflict', 'missing'].includes(entry.status))
   if (blocked.length) {
     throw new Error(`同步已停止，文件冲突或缺失，请人工核对，两边均未覆盖：\n${blocked.map(entry => `${entry.frontend} ↔ ${entry.html} (${entry.status})`).join('\n')}`)
@@ -72,12 +84,15 @@ export async function syncCopies(root, { check = false } = {}) {
   }
   // 完成全部冲突检查后才复制；按原始字节同步，不转换中文或换行。
   for (const entry of changes) {
+    if (entry.status === 'retired') continue
     const forward = entry.status === 'frontend-to-html'
     const destination = join(root, forward ? entry.html : entry.frontend)
     await mkdir(dirname(destination), { recursive: true })
     await writeFile(destination, forward ? entry.a : entry.b)
   }
-  const files = Object.fromEntries(entries.map(entry => [entry.frontend, entry.status === 'html-to-frontend' ? entry.bh : entry.ah]))
+  const files = Object.fromEntries(entries
+    .filter(entry => entry.status !== 'retired')
+    .map(entry => [entry.frontend, entry.status === 'html-to-frontend' ? entry.bh : entry.ah]))
   if (changes.length || JSON.stringify(previous.files) !== JSON.stringify(files)) {
     await mkdir(dirname(stateFile), { recursive: true })
     await writeFile(stateFile, JSON.stringify({

@@ -1,0 +1,88 @@
+import { home, jointLimits, newPoint, request } from '../api.js'
+import { movementAllowed } from '../diagnostics.mjs'
+
+const ranges = [...jointLimits, [0, 100]]
+
+function validPose(status) {
+  return status.joints_deg?.length === 6 && status.joints_deg.every(Number.isFinite)
+}
+
+function validHand(status) {
+  return status.hand_reference !== false && status.hand_online !== false &&
+    status.hand_calibrated !== false && Number.isFinite(status.hand_percent)
+}
+
+export default {
+  name: 'JointSliderPanel',
+  props: { bench: { type: Object, required: true } },
+  data() {
+    return { draft: null }
+  },
+  computed: {
+    canMove() {
+      return this.bench.canMove.value && !this.bench.controlBusy.value
+    },
+    caption() {
+      const { status } = this.bench.state
+      if (!status.connected) return 'J1-J7 · 未连接'
+      if (this.draft) return 'J' + this.draft.index + ' · 目标值，松开后确认'
+      if (status.hand_reference === false) return 'J7 · 请先在终端执行 !HD_O 建立开度参考'
+      return 'J1-J7 · 设备回读'
+    },
+    joints() {
+      const { status } = this.bench.state
+      return ranges.map(([min, max], axis) => {
+        const index = axis + 1
+        const known = status.connected && (index === 7 ? validHand(status) : validPose(status))
+        const actual = index === 7 ? status.hand_percent : status.joints_deg?.[axis]
+        const value = this.draft?.index === index ? this.draft.value : known ? actual : null
+        return { index, min, max, value, initial: home[axis] ?? 0, available: this.canMove && known }
+      })
+    },
+  },
+  watch: {
+    canMove(allowed) {
+      if (!allowed) this.draft = null
+    },
+  },
+  methods: {
+    formatValue({ index, value }) {
+      if (!Number.isFinite(value)) return '—'
+      return index === 7 ? value.toFixed(0) + '%' : value.toFixed(1) + '°'
+    },
+    async move(joint, value) {
+      const { bench } = this
+      const { index, min, max } = joint
+      const session = bench.state.status.log_session_id
+      const hand = index === 7
+      try {
+        if (!joint.available || !Number.isFinite(value) || value < min || value > max) return
+        const target = this.formatValue({ index, value })
+        const detail = hand ? '仅调节手爪开度' : '其余五轴保持最新回读位置，速度为 5'
+        if (!await bench.confirm('确认关节运动',
+          `将 J${index} 调至 ${target}，${detail}。请确认路径与运动区域安全。`)) return
+
+        // 拖动时只显示目标；确认后再次查询，避免沿用拖动前的其它轴角度。
+        await bench.perform(async () => {
+          const status = await request('/status')
+          const current = bench.state.status
+          if (!movementAllowed(status) || !movementAllowed(current) || bench.controlBusy.value ||
+            status.log_session_id !== session || current.log_session_id !== session) {
+            throw new Error('设备状态已变化，本次运动已取消')
+          }
+          if (hand) {
+            if (!validHand(status) || !Number.isInteger(value)) throw new Error('请核对手爪开度与开度参考')
+            return request('/device/command', 'POST', { command: '!HD_POS ' + value, confirmed: true })
+          }
+          if (!validPose(status)) throw new Error('关节位置回读不完整，本次运动已取消')
+          const point = newPoint()
+          point.joints_deg = [...status.joints_deg]
+          point.joints_deg[index - 1] = value
+          return request('/motion', 'POST', point)
+        })
+      } finally {
+        this.draft = null
+      }
+    },
+  },
+}

@@ -1,111 +1,105 @@
-
-  <div class="integrated-host">
-    <div class="integrated-shell" :data-page="page" :data-status-channel="state.statusChannel">
-      <div class="system-strip">
-        <span><Icon name="grid" />{{ current.name }}</span>
-        <span>{{ edition === 'ros2' ? 'ROS 2 版' : '普通版' }} · v{{ version }}</span>
-      </div>
-      <header class="app-header">
-        <a class="brand" href="#settings" @click.prevent="page = 'settings'"><span class="brand-mark"><Icon name="motion" /></span><b>T3</b><span>机械臂控制台</span></a>
-        <nav aria-label="工作台页面"><button v-for="item in pages" :key="item.key" :class="{ active: page === item.key }" :aria-current="page === item.key ? 'page' : undefined" @click="page = item.key"><Icon :name="item.icon" />{{ item.name }}</button></nav>
-      </header>
-
-      <section class="connection-bar" aria-label="连接与快捷控制">
-        <div class="command-field port-field">
-          <label class="segment-label" for="integrated-port"><b>PORT</b><span>端口</span></label>
-          <input
-            id="integrated-port"
-            v-model="connection.port"
-            list="integrated-ports"
-            aria-label="设备端口"
-            :title="connection.port || (connection.scanned ? '未识别串口，可刷新或手动输入端口' : '选择或输入设备端口')"
-            :placeholder="connection.scanned && !connection.ports.length ? '未识别' : edition === 'ros2' ? '/dev/ttyUSB0' : '选择串口'"
-            :disabled="!bench.connectionControls.value.canEdit"
-          />
-          <datalist id="integrated-ports">
-            <option v-for="item in connection.ports" :key="item.device" :value="item.device">{{ item.description }}</option>
-          </datalist>
-          <button
-            class="connection-refresh"
-            type="button"
-            title="重新扫描可用串口"
-            aria-label="刷新串口"
-            :aria-busy="connection.scanning"
-            :disabled="!bench.connectionControls.value.canScan"
-            @click="bench.scan"
+  <div class="prototype-stage" :data-edition="edition">
+    <main class="workbench-shell" aria-label="机械臂工作台" :inert="Boolean(bench.dialog.value)">
+      <section class="test-block test-block-one" aria-label="品牌、导航与节点状态">
+        <div class="test-brand">
+          <svg
+            class="test-brand-mark"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            <Icon name="refresh" />
-            <span>{{ connection.scanning ? '刷新中' : '刷新' }}</span>
+            <path d="M4 20h10M6 20v-2a3 3 0 0 1 6 0v2M9 15 6 9M8 6l7 2" />
+            <circle cx="6" cy="6.5" r="2.5" />
+            <circle cx="17" cy="8.5" r="2" />
+            <path d="M17 10.5V13m-2 4-1-2 3-2 3 2-1 2" />
+          </svg>
+          <span class="test-project-name" :title="'v' + version">机械臂工作台 · {{ edition === 'ros2' ? 'ROS 2' : '普通版' }}</span>
+        </div>
+
+        <nav class="test-navigation" aria-label="工作模块">
+          <button
+            v-for="(label, page) in pages"
+            :key="page"
+            type="button"
+            class="test-navigation-item"
+            :aria-current="activePage === page ? 'page' : null"
+            @click="activePage = page"
+          >
+            {{ label }}
+          </button>
+        </nav>
+
+        <div class="test-node-status" role="group" aria-label="节点状态" :title="bench.statusChannelLabel.value">
+          <span class="test-node-label">节点状态</span>
+          <span class="test-node-collection" :class="{ alert: fault || state.serviceOffline }">{{ nodeLabel }}</span>
+          <ul class="test-node-list">
+            <li
+              v-for="node in nodes"
+              :key="node.id"
+              class="test-node-item"
+              :title="node.title"
+              :data-status="node.state"
+              :aria-label="node.title"
+            >
+              <span class="test-node-indicator" aria-hidden="true"></span>
+              <span>J{{ node.id }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="test-window-actions" role="group" aria-label="窗口操作">
+          <button type="button" class="test-window-action" aria-label="最小化" disabled title="请使用窗口的最小化按钮">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M1 6h10" />
+            </svg>
+          </button>
+          <button type="button" class="test-window-action" aria-label="关闭" disabled title="请使用窗口的关闭按钮">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="m2 2 8 8m0-8-8 8" />
+            </svg>
           </button>
         </div>
-        <div class="command-field baud-field">
-          <label class="segment-label" for="integrated-baud"><b>BAUD</b><span>波特率</span></label>
-          <BaudRate v-model="connection.baudrate" :disabled="!bench.connectionControls.value.canEdit" />
-        </div>
-        <button
-          class="button connect-button"
-          :class="{ 'is-connected': bench.connectionControls.value.attached }"
-          :aria-busy="Boolean(connection.phase)"
-          :disabled="!bench.connectionControls.value.canToggle"
-          @click="bench.connect"
-        >
-          <Icon name="plug" />
-          {{ bench.connectionControls.value.label }}
-        </button>
-        <button class="quick tone-red" :disabled="!bench.controls.value.canStop" @click="bench.control('stop')">
-          <b>E-STOP</b><span>{{ state.status.simulation ? '停止模拟' : '软件急停' }}</span>
-        </button>
-        <button class="quick tone-orange" :disabled="!bench.controls.value.canPause || bench.controlBusy.value" @click="bench.control('pause')">
-          <b>PAUSE</b><span>暂停</span>
-        </button>
-        <button class="quick tone-teal" :disabled="!bench.controls.value.canResume || bench.controlBusy.value" :title="bench.controls.value.resumeTitle" @click="bench.control('resume')">
-          <b>RESUME</b><span>{{ bench.controls.value.resumeLabel }}</span>
-        </button>
-        <div class="connection-status"><span>连接状态</span><b><i :class="{ online: state.status.connected }"></i>{{ state.status.connected ? '已连接' : '未连接' }}</b></div>
-        <div class="robot-status"><span>机械臂状态</span><b :title="bench.robotName.value"><i :class="{ online: state.status.enabled }"></i>{{ bench.robotName.value }}</b></div>
       </section>
-
-      <DeviceDiagnostics :bench="bench" />
-
-      <div class="workspace-body">
-        <main class="page-content"><KeepAlive><component :is="current.component" :bench="bench" /></KeepAlive></main>
-        <section class="terminal-panel" aria-label="设备终端">
-          <div class="terminal-heading">
-            <span><Icon name="terminal" />设备命令行<small>操作收发 · 自动轮询隐藏</small></span>
-            <div class="terminal-tools">
-              <button v-for="item in [{ key: 'all', name: '全部' }, { key: 'tx', name: '发送' }, { key: 'rx', name: '接收' }, { key: 'error', name: '异常' }]" :key="item.key" :class="{ active: filter === item.key }" @click="filter = item.key">{{ item.name }}</button>
-              <button :aria-pressed="followOutput" @click="toggleFollow">{{ followOutput ? '跟随回显' : '暂停滚动' }}</button>
-              <button @click="bench.exportLogs">导出</button>
-              <button @click="bench.clearLogs">清空</button>
-            </div>
-          </div>
-          <div ref="terminal" class="terminal-output" role="log" aria-live="off" @scroll="trackScroll">
-            <div v-for="row in lines" :key="row.id" class="log-line" :class="[row.direction, { 'device-error': row.error }]" :title="row.text" :data-transaction="row.transactionId">
-              <time>{{ row.at }}</time><b :aria-label="({ tx: '发送', rx: '接收', error: '异常', system: '系统' })[row.direction]">{{ row.marker }}</b><span>{{ row.displayText }}</span>
-            </div>
-            <div v-if="!lines.length" class="log-empty">暂无匹配信息</div>
-          </div>
-          <div v-if="suggestions.length" class="terminal-suggestions" aria-label="命令补全候选">
-            <button v-for="item in suggestions" :key="item.name" type="button" :title="item.description" @click="choose(item)">{{ item.name }}</button>
-          </div>
-          <form class="terminal-form" @submit.prevent="submit">
-            <span>›</span>
-            <input v-model="input" aria-label="终端命令" placeholder="输入命令，例如 #STATUS；↑ ↓ 历史，Tab 补全" spellcheck="false" @input="suggestions = []" @keydown.tab.prevent="complete" @keydown.esc="suggestions = []" @keydown.up.prevent="recall(-1)" @keydown.down.prevent="recall(1)" />
-            <button class="button" :disabled="state.busy || !input.trim() || !state.status.connected">发送<Icon name="arrow" /></button>
-          </form>
+      <section class="test-block test-block-two" aria-label="第二块，750像素宽，50像素高">
+        <ConnectionToolbar :bench="bench" />
+      </section>
+      <template v-if="activePage === 'motion'">
+        <section
+          class="test-block test-block-three"
+          aria-label="运动控制"
+        >
+          <MotionCommandLayout :bench="bench" />
         </section>
-      </div>
-    </div>
+        <section
+          class="test-block test-block-four"
+          aria-label="第四块，750像素宽，190像素高，关节滑动控制"
+        >
+          <JointSliderPanel :bench="bench" />
+        </section>
+      </template>
+      <KeepAlive>
+        <Teaching v-if="activePage === 'teaching'" :bench="bench" />
+      </KeepAlive>
+      <section class="test-block test-block-five" aria-label="设备终端">
+        <TerminalPanel :bench="bench" />
+      </section>
+    </main>
     <div v-if="bench.dialog.value" class="dialog-backdrop" @keydown.esc="bench.finishConfirm(false)">
       <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmation-title">
         <h2 id="confirmation-title">{{ bench.dialog.value.title }}</h2>
         <p>{{ bench.dialog.value.message }}</p>
-        <label class="confirmation-check">
-          <input v-model="bench.confirmed.value" type="checkbox" />我已核对现场条件，可以执行
+        <label>
+          <input v-model="bench.confirmed.value" type="checkbox" />
+          我已核对现场条件，可以执行
         </label>
         <div class="dialog-actions">
-          <button class="button" :ref="el => el && !bench.confirmed.value && el.focus()" @click="bench.finishConfirm(false)">取消</button>
-          <button class="button primary" :disabled="!bench.confirmed.value" @click="bench.finishConfirm(true)">
+          <button v-if="bench.controls.value.canStop" class="stop" @click="stop">急停</button>
+          <button :ref="el => el && !bench.confirmed.value && el.focus()" @click="bench.finishConfirm(false)">取消</button>
+          <button class="accept" :disabled="!bench.confirmed.value" @click="bench.finishConfirm(true)">
             {{ bench.dialog.value.action }}
           </button>
         </div>

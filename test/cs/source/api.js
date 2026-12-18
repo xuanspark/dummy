@@ -5,6 +5,9 @@ export async function request(path, method = 'GET', body) {
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(path.includes('/device/') ? 105000 : 15000),
   })
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('后端服务不可用，请检查服务是否已启动')
+  }
   const result = await response.json()
   if (!response.ok) {
     throw new Error(typeof result.detail === 'string' ? result.detail : '输入不符合要求，请检查数值及范围')

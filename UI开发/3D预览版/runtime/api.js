@@ -1,9 +1,9 @@
 // 本文件只参与离线HTML构建，所有请求均在内存与浏览器本地存储中处理。
-import { home, jointLimits, newPoint } from '../../../test/cs/source/api.js'
-import { movementAllowed } from '../../../test/cs/source/diagnostics.mjs'
+import { home, jointLimits, newPoint } from '../legacy/source/api.js'
+import { movementAllowed } from '../legacy/source/diagnostics.mjs'
 import { createPlayback } from './Playback.js'
 import { solvePose } from './Cartesian.js'
-export { home, jointLimits, newPoint, taskNames } from '../../../test/cs/source/api.js'
+export { home, jointLimits, newPoint, taskNames } from '../legacy/source/api.js'
 
 const clone = value => JSON.parse(JSON.stringify(value))
 const storageKey = 't3-split-layout-programs-v1'

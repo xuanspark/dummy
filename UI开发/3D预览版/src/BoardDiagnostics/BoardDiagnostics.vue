@@ -26,5 +26,5 @@
   </section>
 </template>
 
-<style scoped src="../../../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.css"></style>
+<style scoped src="../../legacy/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.css"></style>
 <style scoped src="./BoardDiagnostics.css"></style>

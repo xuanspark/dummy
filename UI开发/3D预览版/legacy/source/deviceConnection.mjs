@@ -1,0 +1,91 @@
+// 连接参数与设备状态分开保存，空扫描结果不被旧状态覆盖。
+export function syncConnectionStatus(connection, status) {
+  if (status.simulation || !(status.connected || status.port_open)) return
+  if ((!connection.scanned || connection.ports.length) && typeof status.port === 'string' && status.port.trim()) {
+    connection.port = status.port
+  }
+  if (Number.isSafeInteger(status.baudrate) && status.baudrate > 0) connection.baudrate = status.baudrate
+}
+
+export function connectionPolicy(status, connection, busy = false) {
+  const attached = !status.simulation && Boolean(status.connected || status.port_open)
+  const pending = Boolean(connection.phase)
+  return {
+    attached,
+    canEdit: !busy && !pending && !attached,
+    canScan: !busy && !pending && !status.simulation,
+    canToggle: !busy && !pending && !status.simulation && (attached || Boolean(connection.port.trim())),
+    label: connection.phase === 'connecting' ? '连接中…'
+      : connection.phase === 'disconnecting' ? '断开中…'
+        : attached ? '断开连接' : '连接设备',
+  }
+}
+
+export function createDeviceConnection({ connection, getStatus, isBusy, request, perform, applyStatus, refreshStatus, confirm, resetLogs }) {
+  async function scan() {
+    if (isBusy() || connection.phase || connection.scanning) return
+    return perform(async () => {
+      connection.scanning = true
+      try {
+        const result = await request('/device/ports')
+        connection.ports = result.ports
+        connection.scanned = true
+        if (!result.ports.length) {
+          connection.port = ''
+        } else if (!connection.port.trim()) {
+          const current = getStatus().port
+          connection.port = result.ports.find(item => item.device === current)?.device || result.ports[0]?.device || ''
+        }
+        return { message: result.ports.length ? `发现 ${result.ports.length} 个串口` : '未发现串口，可重新刷新或手动输入端口' }
+      } finally {
+        connection.scanning = false
+      }
+    })
+  }
+
+  async function toggle() {
+    if (isBusy() || connection.phase) return
+    let status = getStatus()
+    let disconnecting = connectionPolicy(status, connection).attached
+    if (disconnecting && !status.connected) {
+      if (!await confirm('断开异常连接', '当前设备状态已过期。断开串口不会证明机械臂已经停止，请先在现场核对状态，再重新连接。')) return
+      // 确认窗口打开期间设备状态可能变化，重新判断当前操作。
+      if (isBusy() || connection.phase) return
+      status = getStatus()
+      disconnecting = connectionPolicy(status, connection).attached
+      if (!disconnecting) return
+    }
+    return perform(async () => {
+      const port = connection.port.trim()
+      if (!disconnecting && !port) throw new Error('请选择或输入设备端口，也可以点击刷新串口')
+      const baudrate = Number(connection.baudrate)
+      if (!disconnecting && (!Number.isSafeInteger(baudrate) || baudrate <= 0)) {
+        throw new Error('波特率请输入大于0的整数')
+      }
+      connection.phase = disconnecting ? 'disconnecting' : 'connecting'
+      try {
+        const result = await request(`/device/${disconnecting ? 'disconnect' : 'connect'}`, 'POST', disconnecting ? undefined : {
+          port, baudrate,
+        })
+        // 操作应答立即更新按钮；不能等待下一条WebSocket推送才允许重连。
+        if (disconnecting) {
+          applyStatus({ ...getStatus(), connected: false, port_open: false, hand_reference: false, status_age_ms: null })
+        } else if (result.status) {
+          applyStatus({ ...getStatus(), ...result.status })
+        }
+        resetLogs()
+        // 连接变更后主动回读一次，推送正常也不能省略此步骤。
+        await refreshStatus()
+        return result
+      } catch (error) {
+        // 请求可能已被设备执行，查询实际连接状态后再允许用户重试，不自动重发。
+        try { await refreshStatus() } catch { /* 保留原始操作错误。 */ }
+        throw error
+      } finally {
+        connection.phase = ''
+      }
+    })
+  }
+
+  return { scan, toggle }
+}

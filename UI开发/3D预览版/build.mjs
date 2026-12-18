@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const folder = dirname(fileURLToPath(import.meta.url))
 const root = resolve(folder, '../..')
-const offline = join(root, 'test/cs')
+const offline = join(folder, 'legacy')
 const dependencies = join(root, 'host-pc/frontend/node_modules')
 const normalize = path => path.replaceAll('\\', '/')
 // 统一换行后校验文本，避免Git跨平台检出换行导致误报。
@@ -47,10 +47,11 @@ if (process.argv.includes('--check')) {
           if (chunk.type !== 'chunk') continue
           for (const id of Object.keys(chunk.modules)) {
             const file = normalize(id.split('?')[0])
-            if (file.startsWith(normalize(join(root, 'shared')) + '/')) {
-              throw new Error(`测试版不能引用正式版业务源码：${file}`)
+            if (file.startsWith(normalize(join(root, 'shared')) + '/') ||
+                file.startsWith(normalize(join(root, 'test/cs')) + '/')) {
+              throw new Error(`3D 预览不能引用正式版或 HTML 版的业务源码：${file}`)
             }
-            if (file.startsWith(normalize(folder) + '/') || file.startsWith(normalize(offline) + '/')) {
+            if (file.startsWith(normalize(folder) + '/')) {
               sources.set(file, hash(await readFile(file)))
             }
           }

@@ -1,174 +1,59 @@
 async () => {
-  // 刷新热更新页面后执行；全部接口隔离，不连接设备或真实WebSocket。
-  const nativeFetch = window.fetch.bind(window)
-  const NativeWebSocket = window.WebSocket
-  const qa = { calls: [], portMode: 'empty', delay: 0, errors: [] }
-  const captureError = event => qa.errors.push(event.message || String(event.reason))
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
-  const target = document.querySelector('#app')
-  if (!target) throw new Error('请先打开当前项目热更新页面')
-  target.__vue_app__?.unmount()
-
-  window.addEventListener('error', captureError)
-  window.addEventListener('unhandledrejection', captureError)
-  window.fetch = async (input, options) => {
-    const url = String(input?.url || input)
-    if (!url.includes('/api/')) return nativeFetch(input, options)
-    const method = options?.method || input?.method || 'GET'
-    qa.calls.push({ url, method })
-    if (method !== 'GET') throw new Error('隔离验收禁止写入或发送设备指令')
-    let data = {}
-    let status = 200
-    if (url.includes('/device/ports')) {
-      if (qa.delay) await sleep(qa.delay)
-      if (qa.portMode === 'fail') {
-        status = 503
-        data = { detail: '串口扫描失败，请重试' }
-      } else {
-        data = {
-          ports: qa.portMode === 'found'
-            ? [{ device: 'COM_TEST', description: '隔离测试端口' }] : [],
-        }
-      }
-    } else if (url.includes('/status')) {
-      data = {
-        connected: false, port_open: false, state: 'DISCONNECTED',
-        fault: 'none', nodes: [], enabled: false,
-      }
-    } else if (url.includes('/logs')) {
-      data = { entries: [], cursor: 0 }
-    } else if (url.includes('/health')) {
-      data = { version: 'isolated', simulation: false }
-    } else if (url.includes('/tasks')) {
-      data = { tasks: [] }
-    } else {
-      throw new Error(`隔离接口未定义：${url}`)
+  // 由 verify_connection.py 在独立页面中运行；夹具只接受读取请求。
+  const fixture = window.setNoticeFixture
+  if (location.hostname !== '127.0.0.1' || !fixture) throw new Error('请使用本机连接验收夹具')
+  const query = selector => document.querySelector(selector)
+  const waitFor = async (predicate, message) => {
+    for (let i = 0; i < 100; i++) {
+      if (predicate()) return
+      await new Promise(resolve => setTimeout(resolve, 50))
     }
-    return new Response(JSON.stringify(data), {
-      status, headers: { 'Content-Type': 'application/json' },
-    })
+    throw new Error(message)
   }
-  window.WebSocket = class {
-    static OPEN = 1
-    static CLOSED = 3
-    readyState = 3
-    addEventListener() {}
-    removeEventListener() {}
-    close() {}
-    send() {}
+  const terminal = () => query('[role="log"]')
+  const nodes = () => query('.test-node-collection')?.textContent
+  const refresh = () => query('[aria-label="刷新端口"]:enabled')
+  await waitFor(() => refresh() && terminal()?.textContent.includes('发现 1 个串口'), '未收到扫描反馈')
+  const initialScans = await fixture('long')
+  const button = refresh()
+  button.click()
+  button.click()
+  button.click()
+  await waitFor(() => refresh() && terminal().querySelector('[data-tone="error"]'), '扫描失败未写入终端')
+  const detail = terminal().querySelector('[data-tone="error"]')
+  if (detail.textContent.trim() !== '异常详情'.repeat(1000)) throw new Error('长异常详情被截断')
+  if (await fixture('normal') !== initialScans + 1) throw new Error('重复点击导致并发扫描')
+  if (terminal().scrollHeight <= terminal().clientHeight || query('.workbench-shell').offsetHeight !== 700) {
+    throw new Error('长异常信息未限制在终端内')
+  }
+  terminal().scrollTop = terminal().scrollHeight
+  const headerButton = text => [...document.querySelectorAll('.terminal-panel-header button')]
+    .find(item => item.textContent.includes(text))
+  await waitFor(() => headerButton('回到最新'), '缺少回到最新按钮')
+  headerButton('回到最新').click()
+  await waitFor(() => terminal().scrollTop === 0, '没有滚动到最新记录')
+
+  refresh().click()
+  await waitFor(() => refresh() && terminal().querySelector('.terminal-entry-message')?.textContent.includes('发现 1 个串口'),
+    '重试成功后终端未显示最新消息')
+  for (const title of ['示教控制', '运动控制']) {
+    const tab = [...document.querySelectorAll('.test-navigation-item')].find(item => item.textContent.includes(title))
+    tab.click()
+    await waitFor(() => tab.getAttribute('aria-current') === 'page', '页面切换失败：' + title)
+    if (!terminal().contains(detail)) throw new Error('切页后终端记录丢失：' + title)
   }
 
-  let app
-  const results = []
-  try {
-    const vueUrl = performance.getEntriesByType('resource')
-      .map(entry => entry.name).find(url => url.includes('/vue.js?v='))
-    if (!vueUrl) throw new Error('未发现当前Vite页面使用的Vue模块')
-    const { createApp, nextTick } = await import(vueUrl)
-    const integratedUrl = performance.getEntriesByType('resource')
-      .map(entry => entry.name).find(url => url.includes('/shared/workbench/Integrated/Integrated.vue'))
-    if (!integratedUrl) throw new Error('未发现当前工作台模块')
-    const { default: Integrated } = await import(integratedUrl)
-    for (const edition of ['local', 'ros2']) {
-      qa.portMode = 'empty'
-      qa.delay = 0
-      app = createApp(Integrated, { edition, version: 'isolated' })
-      app.mount(target)
-      const setup = document.querySelector('.integrated-host').__vueParentComponent.setupState
-      const bench = setup.bench
-      const deadline = performance.now() + 2000
-      while (bench.state.busy && performance.now() < deadline) await sleep(10)
-      if (bench.state.busy) throw new Error('初始化扫描未结束')
-      await nextTick()
-      const checks = {}
-      const toast = () => document.querySelector('.feedback-toast')
-      const check = (name, value) => { checks[name] = Boolean(value) }
-      check('emptyScan', toast()?.textContent.includes('未发现串口'))
-      check('aboveNodes', toast().getBoundingClientRect().bottom <=
-        document.querySelector('.diagnostic-overview').getBoundingClientRect().top + 0.5)
-      check('warningColor', getComputedStyle(toast()).backgroundColor === 'rgb(255, 242, 216)')
-
-      const before = qa.calls.filter(call => call.url.includes('/device/ports')).length
-      qa.delay = 80
-      await Promise.all([bench.scan(), bench.scan(), bench.scan()])
-      check('singleScanWhileBusy', qa.calls.filter(call => call.url.includes('/device/ports')).length === before + 1)
-      check('singleBanner', document.querySelectorAll('.feedback-toast').length === 1)
-      toast().querySelector('button').click()
-      await nextTick()
-      check('dismiss', !toast())
-      qa.delay = 0
-      await bench.scan()
-      check('rescanAfterDismiss', toast())
-
-      qa.portMode = 'fail'
-      await bench.scan()
-      check('failureRedAlert', toast()?.classList.contains('error') && toast().getAttribute('role') === 'alert')
-      check('failureText', toast()?.textContent.includes('串口扫描失败'))
-      qa.portMode = 'found'
-      await bench.scan()
-      check('recoveryNotice', toast()?.textContent.includes('发现 1 个串口') && !toast().classList.contains('error'))
-      check('portRecovered', bench.connection.port === 'COM_TEST')
-
-      // 第二条提示出现后，第一条提示的旧计时器不得提前清除新内容。
-      await sleep(2500)
-      qa.portMode = 'empty'
-      await bench.scan()
-      await sleep(2200)
-      check('oldTimerCannotClearNewNotice', toast()?.textContent.includes('未发现串口'))
-      await sleep(2500)
-      check('autoDismiss', !toast())
-
-      bench.state.notice = '测试提示'
-      await nextTick()
-      for (const page of ['motion', 'teach', 'settings']) {
-        setup.page = page
-        await nextTick()
-        check(`bannerOn_${page}`, toast()?.getBoundingClientRect().bottom <=
-          document.querySelector('.diagnostic-overview').getBoundingClientRect().top + 0.5)
-      }
-      bench.state.status = {
-        connected: true, enabled: false, state: 'EMERGENCY_STOP', fault: 'none', nodes: [],
-      }
-      await nextTick()
-      toast().querySelector('button').click()
-      await nextTick()
-      check('dismissDoesNotClearEmergency', document.querySelector('.diagnostic-alarm')?.textContent.includes('设备处于急停状态'))
-      check('emergencyNotPause', !document.querySelector('.diagnostic-operation')?.textContent.includes('已暂停'))
-
-      bench.state.status = {
-        connected: false, port_open: false, state: 'DISCONNECTED', fault: 'none', nodes: [],
-      }
-      const longText = '异常详情'.repeat(1000)
-      bench.state.error = longText
-      await nextTick()
-      const detail = toast().querySelector('span')
-      check('longNoticeKeepsWorkspaceVisible', document.querySelector('.workspace-body').getBoundingClientRect().height >= 100)
-      check('longTextPreserved', detail.textContent === longText)
-      check('detailScrollable', detail.scrollHeight > detail.clientHeight && getComputedStyle(detail).overflowY === 'auto')
-      detail.scrollTop = detail.scrollHeight
-      check('detailCanScroll', detail.scrollTop > 0)
-      check('detailKeyboardFocusable', detail.tabIndex === 0)
-      check('closeRemainsVisible', toast().querySelector('button').getBoundingClientRect().bottom <= toast().getBoundingClientRect().bottom + 0.5)
-
-      bench.state.error = ''
-      bench.state.notice = '未发现串口，可重新刷新或手动输入端口'
-      const shell = document.querySelector('.integrated-shell')
-      shell.style.width = '720px'
-      await nextTick()
-      check('compactNoOverflow', shell.scrollWidth <= shell.clientWidth)
-      app.unmount()
-      app = null
-      results.push({ edition, checks, failed: Object.keys(checks).filter(name => !checks[name]) })
-    }
-    return {
-      results, errors: qa.errors,
-      onlyReads: qa.calls.every(call => call.method === 'GET'),
-    }
-  } finally {
-    app?.unmount()
-    window.fetch = nativeFetch
-    window.WebSocket = NativeWebSocket
-    window.removeEventListener('error', captureError)
-    window.removeEventListener('unhandledrejection', captureError)
-  }
+  await fixture('offline')
+  await waitFor(() => nodes() === '服务离线' && terminal().textContent.includes('模拟服务中断'), '服务中断未提示')
+  await fixture('emergency')
+  await waitFor(() => nodes() === '异常' && terminal().textContent.includes('后端服务连接已恢复'), '服务恢复未提示')
+  const emergencyVisible = () => query('.toolbar-status-card:last-child .toolbar-status-value').textContent.trim() === '急停'
+  if (!emergencyVisible() || !terminal().textContent.includes('设备处于急停状态')) throw new Error('急停反馈显示错误')
+  if (document.querySelectorAll('.test-node-item[data-status="online"]').length !== 7) throw new Error('节点反馈错误')
+  const clear = [...document.querySelectorAll('.terminal-panel-input button')].find(item => item.textContent.includes('清空终端'))
+  clear.click()
+  await waitFor(() => !terminal().querySelector('.terminal-entry'), '终端日志未清空')
+  if (!emergencyVisible() || !headerButton('导出故障')) throw new Error('清空终端不应清除急停状态或故障快照')
+  return { single_scan: true, scrollable_notice: true, shared_terminal: true, service_recovered: true,
+    emergency_and_snapshot_preserved: true }
 }

@@ -1,5 +1,5 @@
 import { computed, ref, watch } from 'vue'
-import TeachView from '../../../../test/cs/source/Integrated/Teach/Teach.js'
+import TeachView from '../../legacy/source/Integrated/Teach/Teach.js'
 import { usePointTools } from './PointTools.js'
 import { useRecorder } from './Recorder.js'
 import DeleteButton from './DeleteButton.vue'

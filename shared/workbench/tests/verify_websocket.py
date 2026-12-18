@@ -7,15 +7,52 @@ import os
 from pathlib import Path
 import socket
 import subprocess
+import sys
 import time
 import urllib.request
 
-import psutil
-from playwright.sync_api import sync_playwright
-
 
 ROOT = Path(__file__).resolve().parents[3]
-SERVER_PYTHON = ROOT / "teach-studio" / ".venv" / "Scripts" / "python.exe"
+
+
+def create_simulation():
+    """只为本轮创建模拟数据库，避免写入正式版数据目录。"""
+    from app.config import Settings
+    from app.main import create_app
+
+    database = Path(os.environ["T3_UI_SIMULATION_DATABASE"])
+    if database.exists():
+        raise RuntimeError("拒绝复用已有的模拟数据库")
+    options = {"allow_test_runtime": True} if "allow_test_runtime" in Settings.__dataclass_fields__ else {}
+    return create_app(Settings(database, "local_simulation", **options))
+
+
+def simulation_environment(backend, database):
+    environment = os.environ.copy()
+    paths = [backend, ROOT / "shared/device", Path(__file__).resolve().parent]
+    if backend.parent.name == "teach-studio":
+        paths.append(ROOT / "teach-studio/ros2_ws/src/robot_core")
+    environment.update(
+        PYTHONPATH=os.pathsep.join(map(str, paths)),
+        PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1",
+        T3_UI_SIMULATION_DATABASE=str(database.resolve()),
+    )
+    candidates = (backend.parent / ".venv/Scripts/python.exe", Path(sys.executable),
+                  ROOT / "teach-studio/.venv/Scripts/python.exe")
+    for candidate in dict.fromkeys(candidates):
+        if not candidate.is_file():
+            continue
+        try:
+            probe = subprocess.run(
+                [str(candidate), "-c", "import uvicorn, websockets, app.main"],
+                cwd=backend, env=environment, capture_output=True, timeout=20,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if probe.returncode == 0:
+            return str(candidate), environment
+    raise RuntimeError("未找到可加载当前版后端及 WebSocket 依赖的 Python")
 
 # 保留真实WebSocket连接，用开关验证断流、重连以及既有页面脚本的注入状态。
 OBSERVER = """
@@ -61,17 +98,19 @@ def wait_server(process, url):
     raise RuntimeError("模拟夹具启动超时")
 
 
-def verify_edition(browser, edition, port, folder):
+def verify_edition(browser, edition, folder):
+    import psutil
+
     backend = ROOT / ("host-pc" if edition == "local" else "teach-studio") / "backend"
-    url = f"http://127.0.0.1:{port}"
-    # 端口已被历史服务占用时拒绝混用，避免修改其他测试会话的数据库。
+    python, environment = simulation_environment(backend, folder / f"{edition}-simulation.db")
+    # 由系统选择本机空闲端口，验收脚本不复用开发服务。
     with socket.socket() as probe:
-        probe.bind(("127.0.0.1", port))
-    environment = os.environ.copy()
-    environment["PYTHONIOENCODING"] = "utf-8"
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    url = f"http://127.0.0.1:{port}"
     with (folder / f"{edition}-server.log").open("xb") as server_log:
         process = subprocess.Popen(
-            [str(SERVER_PYTHON), "-m", "uvicorn", "tests.preview_app:create_preview_app", "--factory",
+            [python, "-m", "uvicorn", "verify_websocket:create_simulation", "--factory",
              "--host", "127.0.0.1", "--port", str(port), "--workers", "1"],
             cwd=backend, env=environment, stdin=subprocess.DEVNULL,
             stdout=server_log, stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW,
@@ -91,8 +130,9 @@ def verify_edition(browser, edition, port, folder):
             # 新上下文和禁用缓存只作用于本次无头浏览器。
             context.new_cdp_session(page).send("Network.setCacheDisabled", {"cacheDisabled": True})
             page.goto(url, wait_until="networkidle")
-            page.wait_for_selector('[data-status-channel="live"]')
-            if "WebSocket已连接" in page.locator('.system-strip').inner_text():
+            live = '.test-node-status[title="WebSocket已连接"]'
+            page.wait_for_selector(live)
+            if "WebSocket已连接" in page.locator('.test-node-status').inner_text():
                 raise AssertionError("页面仍显示已移除的WebSocket通道文字")
             before = requests.count(url + "/api/status")
             page.wait_for_timeout(2200)
@@ -104,13 +144,13 @@ def verify_edition(browser, edition, port, folder):
 
             # 模拟消息静默：TCP连接仍存在，页面应检测失活并转HTTP。
             page.evaluate("window.socketQa.silent = true; window.socketQa.blocked = true")
-            page.wait_for_selector('[data-status-channel="reconnecting"]')
+            page.wait_for_selector('.test-node-status[title*="WebSocket重连中"]')
             fallback_before = requests.count(url + "/api/status")
             page.wait_for_timeout(2200)
             if requests.count(url + "/api/status") <= fallback_before:
                 raise AssertionError("断流后未启用HTTP兜底")
             page.evaluate("window.socketQa.silent = false; window.socketQa.blocked = false")
-            page.wait_for_selector('[data-status-channel="live"]')
+            page.wait_for_selector(live)
             reconnected_sockets = page.evaluate("window.socketQa.sockets.length")
             if reconnected_sockets < 2:
                 raise AssertionError("未创建新的WebSocket连接")
@@ -123,6 +163,7 @@ def verify_edition(browser, edition, port, folder):
                 raise AssertionError(f"页面错误：{unexpected}")
             return {
                 "edition": edition, "version": health["version"], "runtime": health["runtime"],
+                "port": port, "server_python": python,
                 "websocket_live": True, "continuous_packets": packet_count,
                 "no_periodic_status_http_when_live": True, "silent_stream_http_fallback": True,
                 "reconnected_sockets": reconnected_sockets, "capture": capture, "controls": controls,
@@ -154,16 +195,22 @@ def verify_edition(browser, edition, port, folder):
 
 
 def main():
+    from playwright.sync_api import sync_playwright
+    from verify_connection import check_resource_hold, launch_browser
+
     parser = argparse.ArgumentParser(description="双版WebSocket无头页面验收")
     parser.add_argument("--folder", type=Path, required=True)
+    parser.add_argument("--edition", choices=("local", "ros2"), default=None)
     args = parser.parse_args()
     args.folder.mkdir(parents=True, exist_ok=False)
     results = []
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, args=["--disable-gpu", "--no-first-run"])
+        browser = launch_browser(playwright)
         try:
-            for edition, port in (("local", 8137), ("ros2", 8136)):
-                result = verify_edition(browser, edition, port, args.folder)
+            editions = (args.edition,) if args.edition else ("local", "ros2")
+            for edition in editions:
+                check_resource_hold(args.folder)
+                result = verify_edition(browser, edition, args.folder)
                 results.append(result)
                 output = {"at": datetime.now().astimezone().isoformat(), "results": results}
                 (args.folder / "页面验收结果.json").write_text(

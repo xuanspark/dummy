@@ -10,7 +10,7 @@ import sys
 from threading import Thread
 from urllib.parse import urlsplit
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import Error as PlaywrightError, expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -21,6 +21,23 @@ from robot_link.catalog import command_catalog
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
+
+
+def launch_browser(playwright):
+    # 优先使用当前 Playwright 的无头浏览器，缺失时复用已安装的系统浏览器。
+    for channel in (None, "msedge", "chrome"):
+        try:
+            return playwright.chromium.launch(
+                channel=channel, headless=True, args=["--disable-gpu", "--no-first-run"],
+            )
+        except PlaywrightError as error:
+            if channel == "chrome" or not any(text in str(error) for text in ("doesn't exist", "is not found")):
+                raise
+
+
+def check_resource_hold(folder):
+    if (folder.parent / "resource-hold.json").exists():
+        raise RuntimeError("资源监护已要求暂停后续用例")
 
 
 def verify(browser, edition, folder):
@@ -41,6 +58,14 @@ def verify(browser, edition, folder):
     failures = {"connect": False, "scan": False}
     available_ports = []
     errors = []
+    notices = {"mode": None, "scans": 0}
+
+    def change_notice(mode):
+        notices["mode"] = mode
+        emergency = mode == "emergency"
+        status.update(connected=emergency, port_open=emergency,
+                      state="EMERGENCY_STOP" if emergency else "DISCONNECTED")
+        return notices["scans"]
 
     def push():
         for socket in sockets:
@@ -52,13 +77,20 @@ def verify(browser, edition, folder):
 
     def respond(route):
         path = urlsplit(route.request.url).path
+        if notices["mode"] and route.request.method != "GET":
+            raise AssertionError("通知验收禁止写入或发送设备指令")
         code = 200
-        if path == "/api/status":
+        if path == "/api/status" and notices["mode"] == "offline":
+            code, body = 503, {"detail": "模拟服务中断"}
+        elif path == "/api/status":
             body = dict(status)
         elif path == "/api/health":
             body = {"ok": True, "runtime": "serial", "version": "页面隔离夹具"}
         elif path == "/api/device/ports":
-            if failures["scan"]:
+            notices["scans"] += 1
+            if notices["mode"] == "long":
+                code, body = 503, {"detail": "异常详情" * 1000}
+            elif failures["scan"]:
                 failures["scan"] = False
                 code, body = 503, {"detail": "扫描暂时失败"}
             else:
@@ -67,6 +99,8 @@ def verify(browser, edition, folder):
             body = {"cursor": 0, "entries": []}
         elif path == "/api/device/commands":
             body = command_catalog()
+        elif path == "/api/programs":
+            body = []
         elif path in ("/api/device/connect", "/api/device/disconnect"):
             calls.append({"path": path, "body": route.request.post_data_json})
             if path.endswith("/connect") and failures["connect"]:
@@ -90,40 +124,44 @@ def verify(browser, edition, folder):
         page.on("pageerror", lambda error: errors.append(str(error)))
         context.new_cdp_session(page).send("Network.setCacheDisabled", {"cacheDisabled": True})
         page.goto(f"http://127.0.0.1:{server.server_port}")
-        port = page.locator("#integrated-port")
+        port = page.get_by_label("设备端口", exact=True)
         baud = page.get_by_role("combobox", name="波特率", exact=True)
-        refresh = page.get_by_role("button", name="刷新串口", exact=True)
-        toggle = page.locator(".connect-button")
+        refresh = page.get_by_role("button", name="刷新端口", exact=True)
+        toggle = page.locator(".toolbar-button--connect")
+        terminal = page.get_by_role("log")
+        expect(terminal).to_contain_text("未发现串口")
         expect(port).to_have_value("")
         expect(port).to_have_attribute("placeholder", "未识别")
         expect(baud).to_have_value("57600")
-        expect(toggle).to_have_text("断开连接")
+        expect(toggle).to_contain_text("断开连接")
+        expect(page.locator(".toolbar-status-value")).to_have_text(["已连接", "失能"])
         expect(refresh).to_be_enabled()
 
         toggle.click()
-        expect(toggle).to_have_text("连接设备")
+        expect(toggle).to_contain_text("连接设备")
+        expect(page.locator(".toolbar-status-value")).to_have_text(["未连接", "待机"])
         expect(toggle).to_be_disabled()
         expect(port).to_have_value("")
         port.fill(device_port)
         expect(toggle).to_be_enabled()
         toggle.click()
-        expect(toggle).to_have_text("断开连接")
+        expect(toggle).to_contain_text("断开连接")
         toggle.click()
         expect(port).to_be_enabled()
 
         failures["connect"] = True
         toggle.click()
-        expect(page.get_by_role("alert")).to_contain_text("串口暂时被占用")
+        expect(terminal).to_contain_text("串口暂时被占用")
         expect(toggle).to_be_enabled()
         toggle.click()
-        expect(toggle).to_have_text("断开连接")
+        expect(toggle).to_contain_text("断开连接")
         toggle.click()
-        expect(toggle).to_have_text("连接设备")
+        expect(toggle).to_contain_text("连接设备")
         port.fill("COM9" if edition == "host-pc" else "/dev/pts/8")
-        baud.fill("38400")
+        baud.select_option("38400")
         failures["scan"] = True
         refresh.click()
-        expect(page.get_by_role("alert")).to_contain_text("扫描暂时失败")
+        expect(terminal).to_contain_text("扫描暂时失败")
         expect(refresh).to_be_enabled()
         expect(port).to_have_value("COM9" if edition == "host-pc" else "/dev/pts/8")
         refresh.click()
@@ -138,9 +176,9 @@ def verify(browser, edition, folder):
         expect(toggle).to_be_enabled()
 
         layouts = []
-        for width in (1036, 780, 720):
+        for width in (1036, 780, 750):
             page.set_viewport_size({"width": width, "height": 850})
-            layout = page.locator(".connection-bar").evaluate("""bar => {
+            layout = page.locator(".connection-toolbar").evaluate("""bar => {
                 const rect = bar.getBoundingClientRect();
                 return { width: innerWidth, client: bar.clientWidth, scroll: bar.scrollWidth,
                     childrenInside: [...bar.children].every(item => {
@@ -153,12 +191,19 @@ def verify(browser, edition, folder):
                 raise AssertionError(f"连接栏溢出：{layout}")
         page.set_viewport_size({"width": 1036, "height": 850})
         page.screenshot(path=str(folder / f"{edition}-connection.png"))
+        # 独立的只读通知检查只使用本地 HTTP 夹具，以便模拟服务完全离线。
+        change_notice("normal")
+        notices["scans"] = 0
+        page.expose_function("setNoticeFixture", change_notice)
+        page.add_init_script("window.WebSocket = undefined")
+        page.reload()
+        notice_checks = page.evaluate(Path(__file__).with_name("browser-notices.js").read_text(encoding="utf-8"))
         if errors:
             raise AssertionError(f"页面脚本错误：{errors}")
         return {"edition": edition, "passed": True, "initial_port": device_port,
                 "disconnect_reconnect": True, "retry": True, "empty_scan_unrecognized": True,
                 "failed_scan_preserves_input": True, "rediscovery": True,
-                "calls": calls, "layouts": layouts, "page_errors": errors}
+                "calls": calls, "layouts": layouts, "notices": notice_checks, "page_errors": errors}
     finally:
         context.close()
         server.shutdown()
@@ -173,9 +218,10 @@ def main():
     args.folder.mkdir(parents=True, exist_ok=False)
     results = []
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, args=["--disable-gpu", "--no-first-run"])
+        browser = launch_browser(playwright)
         try:
             for edition in ("host-pc", "teach-studio"):
+                check_resource_hold(args.folder)
                 results.append(verify(browser, edition, args.folder))
                 (args.folder / "连接页面验收.json").write_text(json.dumps({
                     "at": datetime.now().astimezone().isoformat(), "results": results,

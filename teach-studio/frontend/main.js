@@ -1,5 +1,4 @@
 import { createApp } from 'vue'
-import App from './layout/Workbench.vue'
-import metadata from './package.json'
+import App from './LiveApp.vue'
 
-createApp(App, { edition: 'ros2', version: metadata.version }).mount('#app')
+createApp(App).mount('#app')

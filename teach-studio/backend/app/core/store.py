@@ -143,7 +143,19 @@ class Store:
 
     def list_programs(self):
         with self.connection() as db:
-            return [dict(row) for row in db.execute("SELECT * FROM programs ORDER BY id")]
+            return [dict(row) for row in db.execute(
+                "SELECT programs.*, COUNT(points.seq) AS point_count "
+                "FROM programs LEFT JOIN points ON points.program_id=programs.id "
+                "GROUP BY programs.id ORDER BY programs.id"
+            )]
+
+    def delete_program(self, program_id):
+        with self.connection() as db:
+            db.execute("DELETE FROM points WHERE program_id=?", (program_id,))
+            cursor = db.execute("DELETE FROM programs WHERE id=?", (program_id,))
+            if not cursor.rowcount:
+                raise KeyError("程序不存在")
+        return {"id": program_id, "deleted": True}
 
     def get_settings(self):
         with self.connection() as db:

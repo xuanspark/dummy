@@ -1,5 +1,5 @@
 import { computed, ref, watch } from 'vue'
-import Diagnostics from '../../../../test/cs/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js'
+import Diagnostics from '../../legacy/source/Integrated/DeviceDiagnostics/DeviceDiagnostics.js'
 
 export default {
   ...Diagnostics,

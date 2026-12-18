@@ -1,0 +1,177 @@
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
+import { request } from './api.js'
+import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
+import { controlState, robotStateName } from './controls.mjs'
+import { channelNames } from './statusChannel.mjs'
+import { createStatusUpdates } from './statusUpdates.mjs'
+import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
+import { createTerminalLog } from './terminalLog.mjs'
+
+export function useWorkbench(edition) {
+  const state = reactive({ status: {}, health: {}, task: null, busy: false, error: '', notice: '', logs: [], faultSnapshot: null, statusChannel: 'connecting', commands: [] })
+  const connection = reactive({ port: '', baudrate: 115200, ports: [], phase: '', scanning: false, scanned: false })
+  const connectionControls = computed(() => connectionPolicy(state.status, connection, state.busy))
+  const dialog = ref(null)
+  const confirmed = ref(false)
+  const controlBusy = ref(false)
+  let confirmResolve
+  let noticeTimer
+  let lastFaultKey = ''
+  const ready = computed(() => state.status.connected && !state.busy && !state.status.active_task_id)
+  const canMove = computed(() => movementAllowed(state.status, state.busy))
+  const controls = computed(() => controlState(state.status, state.task))
+  const robotName = computed(() => robotStateName(state.status, state.task))
+  const statusChannelLabel = computed(() => channelNames[state.statusChannel])
+  const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
+  const log = terminalLog.log
+  const clearLogs = terminalLog.clear
+  function updateStatus(status) {
+    state.status = status
+    syncConnectionStatus(connection, status)
+    const fault = activeFault(status)
+    if (fault && fault.key !== lastFaultKey) {
+      log(fault.title, 'error')
+      state.faultSnapshot = makeFaultSnapshot(edition, status, state.task, state.logs)
+    }
+    lastFaultKey = fault?.key || ''
+  }
+  const updates = createStatusUpdates({
+    request,
+    onStatus: updateStatus,
+    onTask: (task) => { state.task = task },
+    onHealth: (health) => { state.health = health },
+    onLogs: terminalLog.receive,
+    onError: (message) => { state.error = message },
+    onRecovered: () => { if (state.error.startsWith('服务连接失败')) state.error = '' },
+    onChannel: (value) => { state.statusChannel = value },
+    getTask: () => state.task,
+  })
+  const refresh = updates.refresh
+  async function perform(action, message) {
+    if (state.busy) return
+    state.busy = true
+    state.error = ''
+    state.notice = ''
+    try {
+      const result = await action()
+      if (result?.task_id) state.task = await request(`/tasks/${result.task_id}`)
+      state.notice = message || result?.message || '操作完成'
+      clearTimeout(noticeTimer)
+      noticeTimer = setTimeout(() => { state.notice = '' }, 4500)
+      await refresh()
+      return result
+    } catch (error) {
+      state.error = error.message
+      log(error.message, 'error')
+      return null
+    } finally {
+      state.busy = false
+    }
+  }
+  function confirm(title, message, action = '确认执行') {
+    if (dialog.value) return Promise.resolve(false)
+    confirmed.value = false
+    dialog.value = { title, message, action }
+    return new Promise((resolve) => { confirmResolve = resolve })
+  }
+  function finishConfirm(accepted) {
+    dialog.value = null
+    confirmResolve?.(accepted)
+    confirmResolve = null
+  }
+  const deviceConnection = createDeviceConnection({
+    connection,
+    getStatus: () => state.status,
+    isBusy: () => state.busy,
+    request,
+    perform,
+    applyStatus: updates.applyDeviceStatus,
+    refreshStatus: updates.refreshDeviceStatus,
+    confirm,
+    resetLogs: updates.resetLogs,
+  })
+  const scan = deviceConnection.scan
+  const connect = deviceConnection.toggle
+  async function command(value, ask = true) {
+    const query = /^#(?:GET|STATUS|ONLINE|TEACH_POINT)/.test(value)
+    const urgent = value === '!STOP'
+    if (!query && !urgent && ask && !await confirm('确认设备操作', `即将执行 ${value}。请确认机械臂与手爪运动区域已清空；进入示教前请扶稳机械臂。`)) return
+    const action = () => request('/device/command', 'POST', { command: value, confirmed: !query })
+    if (urgent) {
+      try {
+        await action()
+        await refresh()
+      } catch (error) { state.error = error.message; log(error.message, 'error') }
+      return
+    }
+    return perform(action)
+  }
+  async function control(value) {
+    if (value === 'stop') {
+      // 模拟任务只走调度接口，真实设备仍独立发送急停，不受其他请求阻塞。
+      if (!state.status.simulation) return command('!STOP', false)
+      if (!state.status.active_task_id) return
+      try {
+        const result = await request(`/tasks/${state.status.active_task_id}/control`, 'POST', { command: 'stop' })
+        if (state.status.simulation) log(result.message)
+        await refresh()
+      } catch (error) { state.error = error.message; log(error.message, 'error') }
+      return
+    }
+    if (controlBusy.value) return
+    const policy = controls.value
+    if ((value === 'pause' && !policy.canPause) || (value === 'resume' && !policy.canResume)) {
+      state.error = value === 'pause' ? '当前状态不能暂停，请核对设备反馈' : '当前状态不能恢复，请核对设备及残留任务'
+      return
+    }
+    controlBusy.value = true
+    try {
+      const identifier = state.status.active_task_id || null
+      if (value === 'resume') {
+        const emergency = controls.value.emergency
+        if (!await confirm(emergency ? '解除急停' : '继续已暂停动作', emergency
+          ? '请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。'
+          : '将继续当前暂停的动作或任务，请确认已松手且运动区域安全。')) return
+        if (!controls.value.canResume || controls.value.emergency !== emergency ||
+          (state.status.active_task_id || null) !== identifier) {
+          throw new Error('设备状态已变化，本次未发送恢复指令，请重新核对')
+        }
+      }
+      // HOME 等长请求占用普通操作入口时，暂停与恢复仍须独立提交。
+      const deviceCommand = value === 'pause' ? '!PAUSE' : '!RESUME'
+      const result = identifier
+        ? await request(`/tasks/${identifier}/control`, 'POST', { command: value })
+        : await request('/device/command', 'POST', { command: deviceCommand, confirmed: true })
+      if (state.status.simulation) log(result.message)
+      await refresh()
+    } catch (error) { state.error = error.message; log(error.message, 'error') }
+    finally { controlBusy.value = false }
+  }
+  function exportLogs() {
+    const blob = new Blob([state.logs.map(row => `${new Date(row.timestamp).toISOString()}\t${row.direction}\t${row.text}`).join('\n')], { type: 'text/plain;charset=utf-8' })
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = `机械臂终端日志-${new Date().toISOString().slice(0, 10)}.txt`
+    link.click()
+    URL.revokeObjectURL(link.href)
+  }
+  function exportFault() {
+    if (!state.faultSnapshot) return
+    const blob = new Blob([JSON.stringify(state.faultSnapshot, null, 2)], { type: 'application/json;charset=utf-8' })
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(blob)
+    link.href = url
+    link.download = `机械臂故障快照-${edition === 'ros2' ? 'ROS2版' : '普通版'}-${Date.now()}.json`
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  onMounted(() => {
+    log(`${edition === 'ros2' ? 'ROS 2 版' : '普通版'}工作台已就绪，请连接设备`)
+    updates.start()
+    scan()
+    request('/device/commands').then(result => { state.commands = result.commands || [] })
+      .catch(error => { log(`命令补全暂不可用：${error.message}`, 'system') })
+  })
+  onUnmounted(() => { updates.stop(); clearTimeout(noticeTimer); finishConfirm(false) })
+  return { state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, clearLogs, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
+}

@@ -1,13 +1,13 @@
 # ROS 2 机械臂示教工作台
 
-版本：0.7.1。论文范围：ROS 2 通信与调度。
+前端版本：1.0.0。论文范围：ROS 2 通信与调度。
 
-本目录为 ROS 2 版；`../host-pc/` 为普通版。当前离线HTML入口为 `../test/cs/index.html`。正式前端使用 `../shared/pages/` 与 `../shared/workbench/`，HTML版使用独立的 `../test/cs/pages/` 与 `../test/cs/source/`。开发服务和构建会双向同步，手动同步使用 `npm.cmd run html:sync`，查看进度使用 `npm.cmd run html:status`；同一文件两边都有不同改动时停止同步，人工核对。
+本目录为 ROS 2 版；`../host-pc/` 为普通版，普通版前端版本为 2.0.0。两版各自的 `frontend/LiveApp.vue` 加载 [共享工作台](../shared/workbench/Workbench.vue)，使用 `../shared/pages/` 的模板和页面样式、`../shared/workbench/` 的逻辑和基础样式。ROS 2 版传入 `ros2` 标识，使用本版后端。
 
 ## 当前实现与边界
 
-- Vue + JavaScript 三页面：基础设置、运动控制、示教。页面文件按 `.vue`、`.js`、`.css` 拆分。
-- 共用页面通过 `/ws/status` 订阅设备状态与活动任务，状态通道显示在顶部；断线或3秒无有效推送时HTTP兜底并退避重连，不重发动作。控制操作仍走HTTP，详见 `docs/API.md`。
+- Vue 工作台使用 750×700 像素的五块布局。运动控制页依次显示导航和节点状态、连接和设备控制、运动命令、关节滑条、终端。示教控制页将中间两块替换为程序列表和点位编辑区，其余三块位置不变。
+- 共用页面通过 `/ws/status` 订阅设备状态与活动任务，悬停顶栏节点状态区可查看状态通道；断线或3秒无有效推送时HTTP兜底并退避重连，不重发动作。控制操作仍走HTTP，详见 `docs/API.md`。
 - SQLite 保存程序、点位、设置、任务快照与执行事件，使用事务保存程序，使用版本号防止覆盖其他修改。
 - ROS 2 三节点：`web_gateway`、`task_manager`、`robot_driver`。
 - Topic 发布状态；Service 查询限位、切换示教和控制任务；Action 执行单点和整个程序。
@@ -16,7 +16,7 @@
 - 拖动示教默认采集手爪，每点完整保存开度。回放按整数百分比比较最新反馈，开度未变不重复动作；取消采集的点不发手爪指令，0为有效目标。
 - 暂停处理中、已暂停与急停分别显示，恢复前区分继续动作与解除急停。HOME等待不阻塞独立控制请求，详见 [双版上位机控制与手爪回放开发验收](../开发清单/双版上位机控制与手爪回放开发验收.md)。本轮仅软件和模拟页面验收。
 - 设备驱动支持 `serial` 串口适配器与显式 `simulation` 模拟器。正式启动脚本默认使用串口模式，连接和运动需要界面显式提交；模拟运动不用于评价真实速度、误差或通信时延。
-- 共用界面显示七节点在线状态、故障节点、反馈年龄和等待命令，支持故障快照导出；本轮验收使用独立模拟服务，详见 [双版上位机故障诊断开发验收](../开发清单/双版上位机故障诊断开发验收.md)。
+- 顶栏显示七节点状态，悬停节点可查看有效反馈的年龄。终端在有故障快照时提供导出功能。旧版独立模拟服务的验收记录见 [双版上位机故障诊断开发验收](../开发清单/双版上位机故障诊断开发验收.md)。
 - **Ubuntu 22.04 / ROS 2 Humble 虚拟机已完成工作区构建、实际节点通信和 HTTP 桥接测试。** 设备仍是软件模拟器，不能将这些结果写成机械臂实机测试结果。
 
 ## 虚拟机运行入口
@@ -38,7 +38,7 @@ TEACH_HOST=0.0.0.0 bash scripts/run.sh
 
 ```text
 teach-studio/
-├── frontend/                      # 三大页面，JavaScript
+├── frontend/                      # ROS 2 版工作台入口和 Vite 配置
 ├── backend/
 │   ├── app/api/                    # HTTP 接口
 │   ├── app/core/store.py           # SQLite
@@ -109,7 +109,7 @@ ros2 launch robot_nodes fastapi_bridge.launch.py base_url:=http://127.0.0.1:8016
 
 ## 前端开发与热更新
 
-后端运行在 8016，Vite 运行在 5176，并将 `/api` 和 `/ws` 转发给后端。
+ROS 2 版 Vite 使用 `5176` 端口，默认将 `/api` 和 `/ws` 转发至 `127.0.0.1:8016`。普通版使用 `5177 → 8136`。若后端位于虚拟机，请在启动 Vite 前将 `T3_BACKEND_URL` 设为可访问的后端地址。
 
 ```bash
 cd frontend
@@ -117,6 +117,12 @@ npm run dev
 ```
 
 Windows PowerShell 使用 `npm.cmd run dev`。浏览器访问 `http://127.0.0.1:5176/`，保存页面文件后热更新。
+
+[独立五块布局原型](../UI开发/五块布局/) 在 `5178` 提供本地交互预览，不连接正式后端。启动 ROS 2 版不需要停止原型，原型源码不参与 HTML 同步。
+
+离线入口为 `../test/cs/index.html` 和 `../test/cs/ROS版.html`。HTML 版使用独立的 `../test/cs/pages/` 和 `../test/cs/source/`，分别与正式模板和组件按原始字节双向同步。演示接口 `../test/cs/runtime/` 不参与同步，不接入真实设备或业务数据库。
+
+开发服务监听两侧变更，构建前也会同步。在 `frontend/` 使用 `npm.cmd run html:status` 查看差异，未启动开发服务时用 `npm.cmd run html:sync` 手动同步。两侧改动冲突或已跟踪文件缺失时停止同步并人工核对。改动后按[根目录说明](../README.md#html-离线预览)构建两版并执行 `npm.cmd run html:check`。
 
 ## 测试
 
@@ -146,10 +152,10 @@ python -m pytest backend/tests/test_ros_gateway.py -q
 ..\.venv\Scripts\python.exe -m uvicorn tests.preview_app:create_preview_app --factory --host 127.0.0.1 --port 8016
 ```
 
-页面会显示“本会话未启动 ROS 2 节点”；每次启动生成新的测试数据库，保存到 `artifacts/`。这不是非 ROS 2 正式上位机，也不是 ROS 2 通信测试。
+该夹具使用 `local_simulation`，不启动 ROS 2 节点；每次启动生成新的测试数据库，保存到 `artifacts/`。这不是非 ROS 2 正式上位机，也不是 ROS 2 通信测试。
 
 ## 实机适配与验证边界
 
 已有共用串口驱动、事务编号应答匹配、设备接入与启停、参数回读写入和七通道状态透传。模拟取消会终止任务，真实固件的 `!STOP` 保留急停队列，必须保留结果待核对状态。真实串口断开后不能宣称机械臂已经停止。本轮未连接机械臂，也未重新验证真实ROS 2节点与设备联调。
 
-`#SETPID`、`#SETLIMIT` 当前固件的节点号为 1～7；若界面以后增加“0（全部）”，必须明确采用逐节点发送或另外修改固件，不得直接把 0 发给现有固件。
+`#SETPID`、`#SETLIMIT` 当前固件的节点号为 1～7；在运动命令区选择“全部”时，前端按节点逐个发送，遇到失败停止后续写入，不将 0 作为节点号发给固件。

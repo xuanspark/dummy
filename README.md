@@ -2,11 +2,11 @@
 
 本项目包含机械臂控制固件、Windows 上位机、ROS 2 示教工作台、设备通信库、离线 HTML 预览工具和测试资料。
 
-项目当前分为两套上位机界面。
+项目提供两套上位机，共用 750×700 像素的五块布局。
 
-- 普通版位于 `host-pc/`，使用本地 Python 后端，不依赖 ROS 2。
-- ROS 2 版位于 `teach-studio/`，包含 FastAPI 后端、ROS 2 工作空间和示教流程。
-- 两套正式前端共用 `shared/pages/` 与 `shared/workbench/`。
+- 普通版位于 `host-pc/`，前端版本为 2.0.0，使用本地 Python 后端，不依赖 ROS 2。
+- ROS 2 版位于 `teach-studio/`，前端版本为 1.0.0，包含 FastAPI 后端、ROS 2 工作空间和示教流程。
+- 两套正式前端由各自的 `LiveApp.vue` 加载 [共享工作台](shared/workbench/Workbench.vue)。模板和页面样式在 `shared/pages/`，组件逻辑和基础样式在 `shared/workbench/`。
 - 离线 HTML 预览位于 `test/cs/`，使用独立的 HTML 模板和演示接口。
 
 ## 项目目录
@@ -42,6 +42,14 @@ t3/
 
 ## 上位机开发
 
+运动控制页从上到下依次是导航与 J1～J7 节点状态、连接与设备控制、运动命令、关节滑条、终端，高度分别为 30、50、180、190、250 像素。切到示教控制时，中间两块合为程序列表和点位编辑区，顶栏、连接栏与终端保持原位。
+
+| 开发入口 | 本机地址 | 默认接口代理 |
+| --- | --- | --- |
+| [普通版前端](host-pc/frontend/README.md) | <http://127.0.0.1:5177/> | `/api` 和 `/ws` → `127.0.0.1:8136` |
+| [ROS 2 版前端](teach-studio/README.md) | <http://127.0.0.1:5176/> | `/api` 和 `/ws` → `127.0.0.1:8016` |
+| [五块布局原型](UI开发/五块布局/) | <http://127.0.0.1:5178/> | 独立本地交互，无后端代理 |
+
 ### 独立测试版
 
 测试页面按界面特征放在 [UI开发](UI开发/) 中。以下命令都从项目根目录执行。
@@ -55,7 +63,7 @@ t3/
 | [四块布局](UI开发/四块布局/index.html) | 历史静态稿 `a3515628`，高度 50、250、300、200 像素，可直接打开。 |
 | [五块布局](UI开发/五块布局/) | 当前 750 × 700 的运动控制和示教控制原型。`npm.cmd --prefix UI开发/五块布局 run dev` 启动热更新，地址为 <http://127.0.0.1:5178/>。 |
 
-首次使用五块布局时先运行 `npm.cmd --prefix UI开发/五块布局 ci`。普通版和 ROS 版的 HTML 同步目录仍为 `test/cs/`。
+首次使用五块布局时先运行 `npm.cmd --prefix UI开发/五块布局 ci`。原型使用独立源码和热更新服务，不参与正式版与 `test/cs/` 的同步，启动两套正式前端时可保持原型预览运行。
 
 ### 普通版后端
 
@@ -65,10 +73,10 @@ t3/
 Set-Location host-pc/backend
 python -m pip install -r requirements-dev.txt
 $env:PYTHONPATH = "../../shared/device"
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8017
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8136
 ```
 
-普通版后端默认地址为 `http://127.0.0.1:8017/`。
+以上命令将普通版后端启动在 `http://127.0.0.1:8136/`，与前端默认代理一致。
 
 ### 普通版前端
 
@@ -78,7 +86,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-普通版 Vite 开发服务默认使用 `5173` 端口。前端会把 `/api` 和 `/ws` 请求转发到后端。
+普通版 Vite 开发服务使用 `5177` 端口。若后端另选端口，在启动 Vite 前将 `T3_BACKEND_URL` 设为对应的后端地址。
 
 ### ROS 2 后端
 
@@ -117,20 +125,20 @@ ROS 2 前端默认使用 `5176` 端口。前端开发服务会把 `/api` 和 `/w
 
 | 内容 | 正式前端 | HTML 预览 |
 | --- | --- | --- |
-| 页面模板 | `shared/pages/` | `test/cs/pages/` |
-| 组件和逻辑 | `shared/workbench/` | `test/cs/source/` |
+| 页面模板和页面样式 | `shared/pages/` | `test/cs/pages/` |
+| 组件、逻辑和基础样式 | `shared/workbench/` | `test/cs/source/` |
 | 演示接口 | 不使用 | `test/cs/runtime/` |
 
-修改页面后，在任一前端目录执行以下命令检查同步状态。
+两份源码不跨目录引用。`devtools/html_preview/sync.mjs` 按原始字节双向同步以上两组源码，演示接口不参与同步。任一正式前端启动开发服务后会监听两侧变更，生产构建前也会同步。同一文件两侧改动不同，或已跟踪的文件缺失时，先停止同步并人工核对，不覆盖或自动删除文件。
+
+在任一正式前端目录使用以下命令。修改后先检查差异，没有开发服务时手动同步，再复核另一侧内容。按下文流程构建两版后检查离线资源。
 
 ```powershell
 npm.cmd run html:status
 npm.cmd run html:sync
-npm.cmd run build
-npm.cmd run html:check
 ```
 
-不要直接修改 `test/cs/assets/workbench.js` 和 `test/cs/assets/workbench.css`，它们由构建工具生成。
+仅构建 HTML 版时，先停止两套正式前端的开发服务，再运行 `npm.cmd run html:build`。不要直接修改 `test/cs/assets/workbench.js`、`workbench.css`、同步基线 `sync-state.json` 和构建记录 `同步记录.json`。
 
 ## 设备通信
 
@@ -178,13 +186,14 @@ colcon test --packages-select robot_tests --event-handlers console_direct+
 colcon test-result --verbose
 ```
 
-前端生产构建。
+前端生产构建与离线校验。在项目根目录执行：
 
 ```powershell
 Set-Location host-pc/frontend
 npm.cmd run build
 Set-Location ../../teach-studio/frontend
 npm.cmd run build
+npm.cmd run html:check
 ```
 
 实机测试需要保留串口原始日志、事务记录、设备状态和故障注入信息。软件接口返回成功不能单独作为机械臂动作和视觉结果的验收依据。

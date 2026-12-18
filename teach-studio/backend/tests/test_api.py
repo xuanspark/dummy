@@ -51,6 +51,34 @@ def test_limit_validation_and_missing_records(client, point_data):
     assert client.get('/api/programs').json() == []
 
 
+def test_program_counts_and_deleting_last_program(client, point_data):
+    empty = client.post("/api/programs", json={"name": "空程序", "points": []}).json()
+    program = client.post("/api/programs", json={"name": "点位程序", "points": [point_data, point_data]}).json()
+    assert [item["point_count"] for item in client.get("/api/programs").json()] == [0, 2]
+    assert client.delete(f"/api/programs/{empty['id']}").status_code == 200
+    path = f"/api/programs/{program['id']}"
+    result = client.delete(path)
+    assert result.status_code == 200
+    assert result.json() == {"id": program["id"], "deleted": True}
+    assert client.get("/api/programs").json() == []
+    assert client.get(path).status_code == 404
+    assert client.delete(path).status_code == 404
+
+
+def test_delete_blocked_during_teaching_and_running(client, point_data):
+    point = {**point_data, "dwell_ms": 2000}
+    program = client.post("/api/programs", json={"name": "保护程序", "points": [point]}).json()
+    path = f"/api/programs/{program['id']}"
+    assert client.post("/api/teach/mode", json={"enabled": True}).status_code == 200
+    assert client.delete(path).status_code == 422
+    assert client.post("/api/teach/mode", json={"enabled": False}).status_code == 200
+    task_id = client.post(f"{path}/run", json={}).json()["task_id"]
+    assert client.delete(path).status_code == 422
+    assert client.get(path).json() == program
+    assert client.post(f"/api/tasks/{task_id}/control", json={"command": "cancel"}).status_code == 200
+    wait_task(client, task_id, {"canceled"})
+
+
 def test_recorded_hand_position_is_restored_on_replay(client, point_data):
     """采点后改变手爪，再回放必须恢复采集时的开度。"""
     move = client.post('/api/motion', json={
