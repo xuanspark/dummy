@@ -445,6 +445,75 @@
   box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.11);
 }
 
+.toolbar-status-card {
+  position: relative;
+  gap: 1px;
+  padding: 4px 6px 4px 11px;
+  border-color: #9bb8c6;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f8fcfd, #e8f3f7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 1px 2px rgba(70, 107, 126, 0.08);
+}
+
+.toolbar-status-card::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  width: 3px;
+  border-radius: 999px;
+  background: #d2a03a;
+  content: '';
+}
+
+.toolbar-status-card:nth-child(2)::before {
+  background: #6c9eb7;
+}
+
+.toolbar-status-label {
+  color: #557285;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+}
+
+.toolbar-status-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #99671a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.toolbar-status-value::before {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: #d2a03a;
+  box-shadow: 0 0 0 2px rgba(210, 160, 58, 0.14);
+  content: '';
+}
+
+.toolbar-status-card:nth-child(2) .toolbar-status-value {
+  color: #4d7085;
+}
+
+.toolbar-status-card:nth-child(2) .toolbar-status-value::before {
+  background: #6c9eb7;
+  box-shadow: 0 0 0 2px rgba(108, 158, 183, 0.14);
+}
+
+.toolbar-status-value.is-connected {
+  color: #26785d;
+}
+
+.toolbar-status-value.is-connected::before {
+  background: #4aa97e;
+  box-shadow: 0 0 0 2px rgba(74, 169, 126, 0.14);
+}
+
 /* 进一步降低按钮明度差，保留不同操作的语义色。 */
 .toolbar-refresh-button {
   color: #24465a;
