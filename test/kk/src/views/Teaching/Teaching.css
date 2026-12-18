@@ -3,7 +3,7 @@
   width: 750px;
   height: 390px;
   flex: none;
-  background: #111a26;
+  background: #e7eef4;
 }
 
 .teaching-layout {
@@ -18,15 +18,15 @@
   min-height: 0;
   box-sizing: border-box;
   overflow: hidden;
-  color: #eef6ff;
+  color: #20384d;
 }
 
 .teaching-sidebar {
   display: flex;
   height: 390px;
   flex-direction: column;
-  border-right: 1px solid #35485e;
-  background: #172536;
+  border-right: 1px solid #a7bbc9;
+  background: #d7e3eb;
 }
 
 .teaching-sidebar-header,
@@ -44,8 +44,8 @@
   height: 39px;
   justify-content: space-between;
   padding: 0 9px;
-  border-bottom: 1px solid #35485e;
-  color: #f4f8ff;
+  border-bottom: 1px solid #a7bbc9;
+  color: #1e3548;
   font-size: 13px;
 }
 
@@ -56,10 +56,10 @@
 .teaching-point-actions button,
 .teaching-add-row button,
 .teaching-playback-button {
-  border: 1px solid #4d6680;
+  border: 1px solid #8ea7b9;
   border-radius: 4px;
-  color: #eef6ff;
-  background: #223b55;
+  color: #20384d;
+  background: #eaf2f7;
   cursor: pointer;
   font-family: inherit;
 }
@@ -67,7 +67,7 @@
 .teaching-icon-button {
   width: 22px;
   height: 22px;
-  color: #b9e6ff;
+  color: #28708c;
   font-size: 17px;
   line-height: 18px;
 }
@@ -86,7 +86,7 @@
   padding: 5px 6px;
   border: 1px solid transparent;
   border-radius: 4px;
-  color: #aabdd1;
+  color: #48657b;
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -97,13 +97,13 @@
 }
 
 .teaching-program-item.is-active {
-  border-color: #4f86ae;
-  background: #21425c;
-  color: #f1f8ff;
+  border-color: #6c9fbb;
+  background: #bcd9e8;
+  color: #17384f;
 }
 
 .teaching-program-number {
-  color: #70b9e2;
+  color: #28789e;
   font: 11px "Consolas", monospace;
 }
 
@@ -128,7 +128,7 @@
 .teaching-program-copy small,
 .teaching-program-state {
   margin-top: 3px;
-  color: #7891a9;
+  color: #668197;
   font-size: 9px;
 }
 
@@ -140,7 +140,7 @@
 .teaching-sidebar-footer {
   gap: 5px;
   padding: 7px;
-  border-top: 1px solid #35485e;
+  border-top: 1px solid #a7bbc9;
 }
 
 .teaching-mini-button {
@@ -160,8 +160,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 0 9px;
-  border-bottom: 1px solid #35485e;
-  background: #172b3d;
+  border-bottom: 1px solid #a7bbc9;
+  background: #d4e2ec;
 }
 
 .teaching-title-group,
@@ -178,7 +178,7 @@
 }
 
 .teaching-title-icon {
-  color: #72c5e8;
+  color: #2b7f9f;
   font-size: 12px;
 }
 
@@ -186,7 +186,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #9fb5ca;
+  color: #58738a;
   font-size: 10px;
   white-space: nowrap;
 }
@@ -196,28 +196,28 @@
   height: 24px;
   box-sizing: border-box;
   padding: 0 5px;
-  border: 1px solid #48627b;
+  border: 1px solid #9ab2c2;
   border-radius: 3px;
-  color: #f2f8ff;
-  background: #0f1d2b;
+  color: #20384d;
+  background: #f7fafc;
   font-size: 11px;
 }
 
 .teaching-save-state {
-  color: #73c5a3;
+  color: #32866d;
   font-size: 9px;
 }
 
 .teaching-save-state.is-dirty {
-  color: #e4b462;
+  color: #a56f1f;
 }
 
 .teaching-mode-group {
   gap: 3px;
   padding: 2px;
-  border: 1px solid #3f566f;
+  border: 1px solid #9bb3c2;
   border-radius: 4px;
-  background: #102031;
+  background: #e4edf3;
 }
 
 .teaching-mode-group button {
@@ -230,7 +230,7 @@
   gap: 1px;
   border-color: transparent;
   background: transparent;
-  color: #8ba2b8;
+  color: #557087;
   font-size: 9px;
 }
 
@@ -242,16 +242,16 @@
 }
 
 .teaching-mode-group button.is-active {
-  border-color: #5c99c0;
-  background: #245170;
-  color: #eff9ff;
+  border-color: #4f91b4;
+  background: #b8d7e6;
+  color: #17394f;
 }
 
 .teaching-panel-second {
   gap: 7px;
   padding: 4px 8px;
-  border-bottom: 1px solid #35485e;
-  background: #142637;
+  border-bottom: 1px solid #a7bbc9;
+  background: #dce8ef;
 }
 
 .teaching-action-group,
@@ -268,19 +268,19 @@
   justify-content: center;
   gap: 1px;
   padding: 0 5px;
-  border-color: #4f6c88;
-  background: #24435d;
+  border-color: #82a5b9;
+  background: #c5dce8;
   font-size: 9px;
 }
 
 .teaching-action--warning {
-  border-color: #b88a3f;
-  background: #6c5126;
+  border-color: #c49a52;
+  background: #f3dfb8;
 }
 
 .teaching-action--danger {
-  border-color: #ab5964;
-  background: #67313d;
+  border-color: #c47982;
+  background: #f1c6cb;
 }
 
 .teaching-action:disabled {
@@ -291,7 +291,7 @@
 .teaching-point-total {
   min-width: 0;
   margin-left: auto;
-  color: #8fa7bd;
+  color: #607b90;
   font-size: 9px;
   white-space: nowrap;
 }
@@ -299,7 +299,7 @@
 .teaching-panel-main {
   display: flex;
   flex-direction: column;
-  background: #101d2a;
+  background: #edf3f7;
 }
 
 .teaching-table-wrap {
@@ -312,7 +312,7 @@
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  color: #dceafa;
+  color: #29465b;
   font-size: 9px;
 }
 
@@ -321,8 +321,8 @@
   height: 31px;
   box-sizing: border-box;
   padding: 3px 2px;
-  border-right: 1px solid #3a526a;
-  border-bottom: 1px solid #2f465d;
+  border-right: 1px solid #b3c5d0;
+  border-bottom: 1px solid #c1d0da;
   text-align: center;
 }
 
@@ -333,15 +333,15 @@
 
 .teaching-point-table th {
   height: 34px;
-  color: #b9cee1;
-  background: #1d3449;
+  color: #315269;
+  background: #c9dce8;
   font-size: 9px;
   font-weight: 600;
 }
 
 .teaching-point-table th small {
   display: block;
-  color: #7794ac;
+  color: #6b879b;
   font-size: 8px;
   font-weight: 400;
 }
@@ -357,7 +357,7 @@
 }
 
 .teaching-point-table tr.is-selected td {
-  background: #1c354b;
+  background: #d8eaf3;
 }
 
 .teaching-point-table input,
@@ -369,8 +369,8 @@
   box-sizing: border-box;
   border: 1px solid transparent;
   border-radius: 3px;
-  color: #eaf5ff;
-  background: #162d42;
+  color: #20384d;
+  background: #f8fbfd;
   font: 10px "Consolas", monospace;
   text-align: center;
 }
@@ -384,7 +384,7 @@
 .teaching-point-properties input:focus,
 .teaching-panel-footer input:focus,
 .teaching-panel-footer select:focus {
-  border-color: #68b6df;
+  border-color: #4c9bc0;
   outline: 0;
 }
 
@@ -396,7 +396,7 @@
 
 .teaching-point-index {
   border: 0;
-  color: #80c9eb;
+  color: #2d7fa3;
   background: transparent;
   font: 10px "Consolas", monospace;
   cursor: pointer;
@@ -413,9 +413,9 @@
   width: 19px;
   height: 20px;
   padding: 0;
-  border-color: #49657f;
-  color: #a9d6ed;
-  background: #1d3a54;
+  border-color: #8faabd;
+  color: #286681;
+  background: #dbeaf2;
   font-size: 11px;
 }
 
@@ -427,7 +427,7 @@
 .teaching-add-row td {
   height: 26px;
   padding: 0;
-  background: #132537;
+  background: #dbe8ef;
 }
 
 .teaching-add-row button {
@@ -435,7 +435,7 @@
   height: 25px;
   border: 0;
   border-radius: 0;
-  color: #86c8e7;
+  color: #2c7b9d;
   background: transparent;
   font-size: 9px;
 }
@@ -445,8 +445,8 @@
   height: 35px;
   flex: none;
   padding: 0 8px;
-  border-top: 1px solid #35485e;
-  color: #90a9bf;
+  border-top: 1px solid #a7bbc9;
+  color: #5d778c;
   font-size: 9px;
 }
 
@@ -476,14 +476,14 @@
 .teaching-panel-footer {
   gap: 7px;
   padding: 4px 8px;
-  background: #14283a;
+  background: #d5e3eb;
 }
 
 .teaching-panel-footer label {
   display: flex;
   align-items: center;
   gap: 3px;
-  color: #9eb5c9;
+  color: #567187;
   font-size: 9px;
   white-space: nowrap;
 }
@@ -503,7 +503,7 @@
   min-width: 0;
   margin-left: auto;
   overflow: hidden;
-  color: #82a2bd;
+  color: #607c91;
   font-size: 9px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -517,7 +517,7 @@
   align-items: center;
   justify-content: center;
   gap: 1px;
-  border-color: #64b8db;
-  background: #1e6382;
+  border-color: #4e9ab8;
+  background: #a8d4e2;
   font-size: 9px;
 }

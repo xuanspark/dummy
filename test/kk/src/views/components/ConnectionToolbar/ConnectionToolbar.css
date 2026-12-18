@@ -259,3 +259,101 @@
     transition: none;
   }
 }
+
+/* 浅色连接栏：保留连接、急停、暂停和恢复按钮的状态色。 */
+.connection-toolbar {
+  color: #203b50;
+}
+
+.toolbar-port-group,
+.toolbar-baud-group {
+  border-color: #9fb8c7;
+  background: #e5eff4;
+}
+
+.toolbar-field-label,
+.toolbar-status-label {
+  color: #3e5d72;
+}
+
+.toolbar-baud-group select {
+  border-color: #9bb6c5;
+  color: #1d3b51;
+  background-color: #d4e4ec;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #486a7d 50%),
+    linear-gradient(135deg, #486a7d 50%, transparent 50%);
+}
+
+.toolbar-baud-group option {
+  color: #1d3b51;
+  background: #eef5f8;
+}
+
+.toolbar-status-value {
+  color: #956a24;
+}
+
+.toolbar-status-value.is-connected {
+  color: #26785d;
+}
+
+/* 进一步降低按钮明度差，保留不同操作的语义色。 */
+.toolbar-refresh-button {
+  color: #24465a;
+  background: #c4dce7;
+}
+
+.toolbar-refresh-button:hover,
+.toolbar-refresh-button.is-refreshing {
+  background: #d4e8f0;
+}
+
+.toolbar-button--connect {
+  border-color: #4d9b80;
+  color: #174c3a;
+  background: #b5dfcf;
+  box-shadow: inset 0 -2px 0 rgba(44, 112, 86, 0.18);
+}
+
+.toolbar-button--connect:hover,
+.toolbar-button--connect.is-connected {
+  border-color: #69b99a;
+  background: #c8ebdc;
+}
+
+.toolbar-button--stop {
+  border-color: #c47b85;
+  color: #6c2b35;
+  background: #f0c5ca;
+  box-shadow: inset 0 -2px 0 rgba(145, 53, 64, 0.14);
+}
+
+.toolbar-button--stop:hover {
+  border-color: #d99aa1;
+  background: #f7d6da;
+}
+
+.toolbar-button--pause {
+  border-color: #c39a53;
+  color: #664713;
+  background: #f0d9a9;
+  box-shadow: inset 0 -2px 0 rgba(145, 100, 27, 0.14);
+}
+
+.toolbar-button--pause:hover {
+  border-color: #d4b271;
+  background: #f6e5c2;
+}
+
+.toolbar-button--resume {
+  border-color: #6b9ec5;
+  color: #1e4e73;
+  background: #bfdcf1;
+  box-shadow: inset 0 -2px 0 rgba(36, 89, 131, 0.14);
+}
+
+.toolbar-button--resume:hover {
+  border-color: #8ab7d8;
+  background: #d4e8f7;
+}

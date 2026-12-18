@@ -227,3 +227,98 @@
   font-weight: 700;
   line-height: 1.05;
 }
+
+/* 浅色终端：保留日志状态色，提升输入区和输出区的可读性。 */
+.terminal-panel {
+  color: #203b50;
+  background: #d2e1ea;
+}
+
+.terminal-panel-title {
+  color: #1d384d;
+}
+
+.terminal-panel-status {
+  color: #557185;
+}
+
+.terminal-panel-clear,
+.terminal-panel-input button {
+  border-color: #8eaabd;
+  color: #24445a;
+  background: #e5eff4;
+}
+
+.terminal-panel-clear:hover:not(:disabled),
+.terminal-panel-input button:hover:not(:disabled) {
+  border-color: #5f9bb5;
+  background: #d5e9f1;
+}
+
+.terminal-panel-output {
+  border-color: #9cb6c5;
+  background: #f0f6f9;
+  scrollbar-color: #8caabd #dce8ee;
+}
+
+.terminal-panel-empty {
+  color: #668092;
+}
+
+.terminal-entry-time {
+  color: #6a8191;
+}
+
+.terminal-entry-prefix {
+  color: #2b7b5e;
+}
+
+.terminal-entry-command {
+  color: #2b7b5e;
+}
+
+.terminal-entry-message {
+  color: #2b6e98;
+}
+
+.terminal-entry--success .terminal-entry-message {
+  color: #2c7b5d;
+}
+
+.terminal-entry--error .terminal-entry-message {
+  color: #b4473f;
+}
+
+.terminal-entry--warn .terminal-entry-message {
+  color: #a96322;
+}
+
+.terminal-panel-prompt {
+  color: #287da2;
+}
+
+.terminal-panel-input input {
+  border-color: #8eaabd;
+  color: #203b50;
+  background: #f8fbfd;
+}
+
+.terminal-panel-input input:focus {
+  border-color: #5f9bb5;
+  box-shadow: 0 0 0 1px rgba(95, 155, 181, 0.28);
+}
+
+.terminal-panel-input input::placeholder {
+  color: #7890a0;
+}
+
+.terminal-panel-input button {
+  border-color: #4b9b7a;
+  color: #f7fffb;
+  background: #2f8568;
+}
+
+.terminal-panel-input button:hover:not(:disabled) {
+  border-color: #75c9a2;
+  background: #3a9b7a;
+}

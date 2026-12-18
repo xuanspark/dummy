@@ -927,3 +927,88 @@ h3 {
   min-height: 0;
   box-sizing: border-box;
 }
+
+/* 浅色工作台主题：保留原有布局与按钮语义，仅提升页面明度和层次。 */
+.prototype-stage {
+  background: #d7e2ea;
+}
+
+.workbench-shell {
+  border: 1px solid #aabfcd;
+  background: #eef3f7;
+  box-shadow: 0 20px 46px rgba(57, 83, 102, 0.2);
+}
+
+.test-block {
+  border-bottom-color: #aec2cf;
+  color: #1f3a50;
+}
+
+.test-block-one {
+  background: #c8d9e4;
+}
+
+.test-brand-mark {
+  border-color: #7d9daf;
+  color: #17384d;
+  background: linear-gradient(145deg, #8fc2d7, #5b91ad);
+}
+
+.test-brand-wordmark,
+.test-project-name,
+.test-node-label,
+.test-node-item {
+  color: #1f3a50;
+}
+
+.test-brand-divider {
+  background: #8ca6b6;
+}
+
+.test-navigation-item {
+  color: #38566c;
+}
+
+.test-navigation-item.is-active {
+  color: #173c55;
+  background: rgba(239, 247, 251, 0.74);
+  box-shadow: inset 0 0 0 1px #9bb8c8;
+}
+
+.test-node-collection {
+  color: #527086;
+}
+
+.test-node-indicator {
+  border-color: #6e8da1;
+  background: #a4b8c4;
+}
+
+.test-window-action {
+  color: #36566c;
+}
+
+.test-window-action:hover {
+  background: rgba(241, 248, 252, 0.7);
+}
+
+.test-window-action:last-child:hover {
+  color: #9b3d46;
+  background: #f1c9cb;
+}
+
+.test-block-two {
+  background: #d5e4ed;
+}
+
+.test-block-three {
+  background: #e3edf3;
+}
+
+.test-block-four {
+  background: #d8e6ee;
+}
+
+.test-block-five {
+  background: #c7d8e3;
+}

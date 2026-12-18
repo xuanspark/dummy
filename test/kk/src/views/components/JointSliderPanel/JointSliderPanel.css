@@ -111,3 +111,44 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* 浅色滑动区：让每一行拥有清晰的边界和足够的对比度。 */
+.joint-slider-panel {
+  color: #203b50;
+  background: rgba(237, 245, 249, 0.72);
+}
+
+.joint-slider-heading {
+  color: #1f3a50;
+}
+
+.joint-slider-caption {
+  color: #577286;
+}
+
+.joint-slider-row {
+  border-color: #aec4d1;
+  background: #edf4f8;
+  color: #27465b;
+}
+
+.joint-slider-row:focus-within {
+  border-color: #6aa7bf;
+  background: #e0eff5;
+}
+
+.joint-slider-name,
+.joint-slider-value {
+  color: #24445a;
+}
+
+.joint-slider-range::-webkit-slider-runnable-track,
+.joint-slider-range::-moz-range-track {
+  background: linear-gradient(90deg, #6b9fb3, #3e7e9c);
+}
+
+.joint-slider-range::-webkit-slider-thumb,
+.joint-slider-range::-moz-range-thumb {
+  border-color: #f8fcfe;
+  background: #3b829e;
+}
