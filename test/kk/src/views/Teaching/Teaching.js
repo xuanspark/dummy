@@ -58,10 +58,6 @@ export default {
       this.teaching = !this.teaching
       this.playbackMessage = this.teaching ? '拖动示教中' : '已退出示教'
     },
-    recordPoint() {
-      this.addPoint()
-      this.playbackMessage = '已记录当前位置'
-    },
     addPoint() {
       this.points.push(createPoint(this.nextPointId))
       this.nextPointId += 1

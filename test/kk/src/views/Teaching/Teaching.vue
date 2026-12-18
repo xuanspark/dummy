@@ -46,12 +46,6 @@
               <b>{{ teaching ? 'TEACH OFF' : 'TEACH ON' }}</b>
               <span>{{ teaching ? '退出示教' : '进入示教' }}</span>
             </button>
-            <button type="button" class="teaching-action" :disabled="!teaching" @click="recordPoint">
-              <b>RECORD</b><span>记录当前位置</span>
-            </button>
-            <button type="button" class="teaching-action" @click="addPoint">
-              <b>ADD POINT</b><span>新增点位</span>
-            </button>
           </div>
           <div class="teaching-mode-group" aria-label="示教模式">
             <button type="button" :class="{ 'is-active': mode === 'edit' }" @click="mode = 'edit'">
