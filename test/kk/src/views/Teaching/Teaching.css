@@ -11,7 +11,17 @@
 .teaching-page {
   --teaching-header-height: 42px;
   --teaching-footer-height: 38px;
+  --teaching-footer-border: 1px solid #829fb2;
+  position: relative;
   background: #e7eef4;
+}
+
+.teaching-page::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: var(--teaching-footer-border);
+  pointer-events: none;
 }
 
 .teaching-page :is(small, button, input, select) {
@@ -180,7 +190,7 @@
 .teaching-sidebar-footer {
   gap: 5px;
   padding: 0 6px;
-  border-top: 1px solid #a7bbc9;
+  border-top: var(--teaching-footer-border);
 }
 
 .teaching-mini-button {
@@ -515,7 +525,7 @@
   align-items: center;
   gap: 6px;
   padding: 0 6px;
-  border-top: 1px solid #a7bbc9;
+  border-top: var(--teaching-footer-border);
   color: #38566d;
   background: #e1ebf2;
 }
