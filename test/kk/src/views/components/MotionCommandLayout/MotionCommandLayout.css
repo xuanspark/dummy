@@ -828,3 +828,48 @@
     calc(100% - 7px) 50%,
     calc(100% - 3px) 50%;
 }
+
+/* RGB_ON、RGB_OFF、RGB_MODE 是三个独立按钮，保持各自的边界和间距。 */
+.motion-command-field--light-mode {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  gap: 3px;
+  background: transparent;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.8fr);
+}
+
+.motion-command-field--light-mode > .motion-command-button {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 4px;
+}
+
+.motion-command-field--rgb-mode {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 58px;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #70a2c5;
+  border-radius: 4px;
+  background: #bddcf0;
+}
+
+.motion-command-field--rgb-mode > .motion-command-button {
+  width: auto;
+  border: 0;
+  border-radius: 0;
+  color: #1d4e70;
+  background: #bddcf0;
+}
+
+.motion-command-field--rgb-mode > .motion-command-button:hover {
+  background: #d4e9f7;
+}
+
+.motion-command-field--rgb-mode > .motion-command-select {
+  width: auto;
+  flex-basis: auto;
+}

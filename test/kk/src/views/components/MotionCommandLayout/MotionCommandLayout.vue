@@ -137,13 +137,15 @@
           <span class="motion-command-code">!RGB_OFF</span>
           <span class="motion-command-label">关闭灯光</span>
         </button>
-        <button class="motion-command-button motion-command-button--accent" type="button" @click="run('!RGB_MODE ' + rgbMode, '设置灯效模式')">
-          <span class="motion-command-code">!RGB_MODE</span>
-          <span class="motion-command-label">设置模式</span>
-        </button>
-        <select v-model.number="rgbMode" class="motion-command-select" aria-label="灯效模式">
-          <option v-for="mode in 12" :key="mode - 1" :value="mode - 1">模式 {{ mode - 1 }}</option>
-        </select>
+        <div class="motion-command-field motion-command-field--rgb-mode">
+          <button class="motion-command-button motion-command-button--accent" type="button" @click="run('!RGB_MODE ' + rgbMode, '设置灯效模式')">
+            <span class="motion-command-code">!RGB_MODE</span>
+            <span class="motion-command-label">设置模式</span>
+          </button>
+          <select v-model.number="rgbMode" class="motion-command-select" aria-label="灯效模式">
+            <option v-for="mode in 12" :key="mode - 1" :value="mode - 1">模式 {{ mode - 1 }}</option>
+          </select>
+        </div>
       </div>
       <form class="motion-command-field motion-command-field--custom-light" @submit.prevent="setRgb">
         <button class="motion-command-button motion-command-button--accent" type="submit">
