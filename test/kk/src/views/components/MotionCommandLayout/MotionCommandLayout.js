@@ -21,7 +21,7 @@ export default {
         { label: '关节位置', command: '#GETJPOS' },
         { label: '笛卡尔位姿', command: '#GETLPOS' },
         { label: '当前速度', command: '#GETSPEED' },
-        { label: '命令模式', command: '#GETCMDMODE' },
+        { label: '查询命令模式', command: '#GETCMDMODE' },
       ],
       offsetNode: 'all',
       rebootNode: 'all',
