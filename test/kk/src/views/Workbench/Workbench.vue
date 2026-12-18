@@ -20,8 +20,6 @@
             <circle cx="17" cy="8.5" r="2" />
             <path d="M17 10.5V13m-2 4-1-2 3-2 3 2-1 2" />
           </svg>
-          <span class="test-brand-wordmark">T3 STUDIO</span>
-          <span class="test-brand-divider" aria-hidden="true"></span>
           <span class="test-project-name">机械臂工作台</span>
         </div>
 
