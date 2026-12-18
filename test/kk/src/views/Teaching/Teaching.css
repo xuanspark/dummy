@@ -182,9 +182,14 @@
   white-space: nowrap;
 }
 
-.teaching-program-item[aria-current] .teaching-program-state {
+.teaching-program-item[aria-current] .teaching-program-state:not(.is-dirty) {
   color: #24647f;
   background: #b9dbe9;
+}
+
+.teaching-program-state.is-dirty {
+  color: #795212;
+  background: #f8e7bd;
 }
 
 .teaching-sidebar-footer {
@@ -571,7 +576,7 @@
 }
 
 .teaching-playback-state {
-  min-width: 7em;
+  min-width: 8em;
   text-align: right;
   color: #38566d;
   white-space: nowrap;

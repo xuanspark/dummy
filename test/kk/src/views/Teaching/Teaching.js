@@ -27,7 +27,7 @@ export default {
       activeProgram: 0,
       nextProgramId: 4,
       selectedPoint: 0,
-      playbackMessage: '等待操作',
+      playbackMessage: '',
       programs: [makeProgram(1), makeProgram(2, 4), makeProgram(3, 8)],
     }
   },
@@ -44,16 +44,23 @@ export default {
     currentPoint() {
       return this.points[this.selectedPoint] || this.points[0]
     },
+    statusMessage() {
+      if (this.playbackMessage) return this.playbackMessage
+      if (!this.currentProgram) return ''
+      const status = this.currentProgram.dirty ? '未保存' : '已保存'
+      return `${status} ${this.points.length} 个点位`
+    },
   },
   methods: {
     createProgram() {
       this.programs.push(makeProgram(this.nextProgramId++))
       this.selectProgram(this.programs.length - 1)
+      this.markEdited()
     },
     selectProgram(index) {
       this.activeProgram = index
       this.selectedPoint = 0
-      this.playbackMessage = '等待操作'
+      this.playbackMessage = ''
       if (!this.currentProgram) {
         this.teaching = false
         this.mode = 'edit'
@@ -79,26 +86,30 @@ export default {
       this.teaching = !this.teaching
       this.playbackMessage = this.teaching ? '拖动示教中' : '已退出示教'
     },
+    markEdited() {
+      this.currentProgram.dirty = true
+      this.playbackMessage = ''
+    },
     addPoint() {
       this.points.push(createPoint(this.currentProgram.nextPointId++))
       this.selectedPoint = this.points.length - 1
-      this.currentProgram.dirty = true
+      this.markEdited()
     },
     copyPoint(index) {
       const source = this.points[index]
       this.points.splice(index + 1, 0, { ...source, id: this.currentProgram.nextPointId++, joints: [...source.joints] })
       this.selectedPoint = index + 1
-      this.currentProgram.dirty = true
+      this.markEdited()
     },
     removePoint(index) {
       if (this.points.length <= 1) return
       this.points.splice(index, 1)
       this.selectedPoint = Math.min(index, this.points.length - 1)
-      this.currentProgram.dirty = true
+      this.markEdited()
     },
     saveProgram() {
       this.currentProgram.dirty = false
-      this.playbackMessage = '程序已保存'
+      this.playbackMessage = ''
     },
     finishTeaching() {
       this.teaching = false

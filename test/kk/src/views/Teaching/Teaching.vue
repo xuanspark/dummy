@@ -35,8 +35,8 @@
               <b>{{ program.name }}</b>
               <small>{{ program.points.length }} 个点位</small>
             </span>
-            <span class="teaching-program-state">
-              {{ index === activeProgram ? '当前' : program.dirty ? '未保存' : '已保存' }}
+            <span class="teaching-program-state" :class="{ 'is-dirty': program.dirty }">
+              {{ program.dirty ? '未保存' : '已保存' }}
             </span>
           </button>
         </div>
@@ -46,7 +46,7 @@
         </footer>
       </aside>
 
-      <div v-if="currentProgram" class="teaching-column" aria-label="示教编辑区域" @input="currentProgram.dirty = true">
+      <div v-if="currentProgram" class="teaching-column" aria-label="示教编辑区域" @input="markEdited">
         <section class="teaching-panel teaching-panel-first" aria-label="程序标题、示教操作与示教模式">
           <div class="teaching-title-group">
             <span class="teaching-title-icon" aria-hidden="true">◆</span>
@@ -131,7 +131,7 @@
               <label>循环<input v-model.number="playback.loops" name="playback-loops" type="number" min="1" max="999"></label>
               <label>倍率<input v-model.number="playback.speed" name="playback-speed" type="number" min="0.1" max="3" step="0.1"></label>
               <label>起点<select v-model.number="playback.start" name="playback-start"><option v-for="(_, index) in points" :key="index" :value="index">{{ String(index + 1).padStart(2, '0') }}</option></select></label>
-              <span class="teaching-playback-state">{{ playbackMessage }}</span>
+              <span class="teaching-playback-state" role="status">{{ statusMessage }}</span>
             </div>
           </div>
         </section>
