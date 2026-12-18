@@ -55,6 +55,73 @@ function harness(port = 'COM3', options = {}) {
   return { connection, result, calls, applyStatus, ...actions }
 }
 
+test('旧版 ROS 返回多个设备时仅显示 REF 端口，连接提交完整路径', async () => {
+  const target = { device: '/dev/ttyACM0', description: 'REF 1.1 CDC Interface' }
+  const ports = [
+    { device: '/dev/ttyS0', description: 'n/a' },
+    { device: '/dev/ttyUSB0', description: 'USB Serial' },
+    target,
+  ]
+  const h = harness('/dev/ttyUSB0', {
+    request: path => path === '/device/ports' ? { ports, hidden_count: 32 } : undefined,
+  })
+  h.applyStatus({ ...h.result.status, connected: false, port_open: false })
+  const result = await h.scan()
+  assert.equal(result.message, '识别到 1 个端口')
+  assert.deepEqual(h.connection.ports, [target])
+  await h.toggle()
+  assert.equal(h.calls.find(row => row.path === '/device/connect').body.port, target.device)
+})
+
+test('普通版优先在场的配置端口，拔除后只保留 USB 设备，空扫描禁用连接', async () => {
+  const configured = { device: 'COM9', configured: true, available: true }
+  const usb = { device: 'COM3', vid: 0x1209 }
+  const ports = [{ device: 'COM1', description: 'Communications Port' }, usb, configured]
+  const h = harness('COM1', {
+    request: path => path === '/device/ports' ? { ports } : undefined,
+  })
+  h.applyStatus({ ...h.result.status, connected: false, port_open: false })
+  await h.scan()
+  assert.deepEqual(h.connection.ports, [configured])
+  configured.available = false
+  await h.scan()
+  assert.deepEqual(h.connection.ports, [usb])
+  ports.splice(0, 2)
+  const result = await h.scan()
+  assert.equal(result.message, '未识别到端口')
+  assert.deepEqual(h.connection.ports, [])
+  assert.equal(h.connection.port, '')
+  assert.equal(connectionPolicy(h.result.status, h.connection).canToggle, false)
+})
+
+test('刷新保留实际连接的端口，不切换到其他配置设备', async () => {
+  const active = { device: 'COM7', description: 'USB Serial' }
+  const ports = [{ device: 'COM3', configured: true }, active]
+  const h = harness('COM7', {
+    request: path => path === '/device/ports' ? { ports } : undefined,
+  })
+  await h.scan()
+  assert.deepEqual(h.connection.ports, [active])
+  assert.equal(h.connection.port, active.device)
+})
+
+test('已连接状态晚于扫描到达时，只展示扫描中存在的实际端口', async () => {
+  const active = { device: 'COM7', description: 'USB Serial' }
+  const ports = [{ device: 'COM3', configured: true }, active]
+  const h = harness('COM7', {
+    request: path => path === '/device/ports' ? { ports } : undefined,
+  })
+  h.applyStatus({ connected: false, port_open: false })
+  await h.scan()
+  assert.equal(h.connection.port, 'COM3')
+  h.applyStatus({ connected: true, port: 'COM7' })
+  assert.deepEqual(h.connection.ports, [active])
+  assert.equal(h.connection.port, 'COM7')
+  h.applyStatus({ connected: true, port: 'COM8' })
+  assert.deepEqual(h.connection.ports, [])
+  assert.equal(h.connection.port, '')
+})
+
 test('空扫描清除旧端口，普通版和ROS版均需重新选择已识别端口后重连', async () => {
   for (const port of ['COM3', '/dev/pts/7']) {
     const h = harness(port)

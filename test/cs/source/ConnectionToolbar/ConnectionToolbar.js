@@ -13,6 +13,16 @@ export default defineComponent({
       1200, 2400, 4800, 9600, 19200, 38400,
       57600, 115200, 230400, 460800, 921600,
     ]
+    const port = computed(() => bench.connection.ports[0])
+    const portLabel = computed(() => port.value?.device
+      .replace(/^\/dev\/tty(?=(?:ACM|USB)\d+$)/i, '')
+      .replace(/^\/dev\//, ''))
+    const portTitle = computed(() => {
+      const item = port.value
+      if (!item) return '未识别'
+      return item.description && item.description !== 'n/a'
+        ? item.device + ' · ' + item.description : item.device
+    })
     const connected = computed(() => bench.state.status.connected === true)
     // 连接成功不等于已使能。只按设备回传状态显示，按钮点击不预设结果。
     const robotState = computed(() => {
@@ -27,6 +37,6 @@ export default defineComponent({
       if (status.enabled === true) return '使能'
       return status.enabled === false ? '失能' : '待机'
     })
-    return { baudRates, policy: bench.connectionControls, connected, robotState }
+    return { baudRates, port, portLabel, portTitle, policy: bench.connectionControls, connected, robotState }
   },
 })

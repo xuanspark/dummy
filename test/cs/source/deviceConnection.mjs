@@ -1,8 +1,17 @@
-// 连接参数与设备状态分开保存，空扫描结果不被旧状态覆盖。
+function setTarget(connection, target) {
+  connection.ports = target ? [target] : []
+  connection.port = target?.device ?? ''
+}
+
+// 状态可能晚于扫描返回，只允许切换到本次实际识别到的设备。
 export function syncConnectionStatus(connection, status) {
   if (status.simulation || !(status.connected || status.port_open)) return
-  if ((!connection.scanned || connection.ports.length) && typeof status.port === 'string' && status.port.trim()) {
-    connection.port = status.port
+  if (typeof status.port === 'string' && status.port.trim() && status.port !== connection.port) {
+    if (!connection.scanned) connection.port = status.port
+    else {
+      const active = connection.detectedPorts.find(item => item.device === status.port)
+      if (active || connection.port) setTarget(connection, active)
+    }
   }
   if (Number.isSafeInteger(status.baudrate) && status.baudrate > 0) connection.baudrate = status.baudrate
 }
@@ -23,8 +32,8 @@ export function connectionPolicy(status, connection, busy = false) {
 }
 
 function isIdentifiedPort(item) {
-  if (item?.configured || item?.available === false || item?.identified) return true
-  const device = typeof item?.device === 'string' ? item.device : ''
+  if (typeof item?.device !== 'string' || !item.device.trim() || item.available === false) return false
+  if (item.configured || item.identified) return true
   const description = typeof item?.description === 'string' ? item.description.trim().toLowerCase() : ''
   const hasDescription = Boolean(description && description !== 'n/a')
   const hasIdentity = ['vid', 'pid', 'serial_number', 'manufacturer', 'product', 'location', 'hwid']
@@ -33,7 +42,27 @@ function isIdentifiedPort(item) {
       const normalized = value === null || value === undefined ? '' : String(value).trim().toLowerCase()
       return Boolean(normalized && normalized !== 'n/a')
     })
-  return hasDescription || hasIdentity || /\/dev\/tty(?:USB|ACM)\d+$/i.test(device)
+  return hasDescription || hasIdentity || /\/dev\/tty(?:USB|ACM)\d+$/i.test(item.device)
+}
+
+function portPriority(item) {
+  if (item.configured) return 0
+  if (/\bREF\b/i.test([item.product, item.description].join(' '))) return 1
+  if (item.vid != null || /\/dev\/tty(?:USB|ACM)\d+$/i.test(item.device) ||
+      /\bUSB\b/i.test([item.description, item.hwid].join(' '))) return 2
+  return 3
+}
+
+function selectPort(candidates, status, previous) {
+  if (!status.simulation && (status.connected || status.port_open) && status.port) {
+    return candidates.find(item => item.device === status.port)
+  }
+  // 同类设备优先保留上次选择，避免枚举顺序变化时跳到另一台设备。
+  return candidates.sort((a, b) =>
+    portPriority(a) - portPriority(b) ||
+    Number(b.device === previous) - Number(a.device === previous) ||
+    a.device.localeCompare(b.device, 'en', { numeric: true })
+  )[0]
 }
 
 export function createDeviceConnection({ connection, getStatus, isBusy, request, perform, applyStatus, refreshStatus, confirm, resetLogs }) {
@@ -43,32 +72,12 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
       connection.scanning = true
       try {
         const result = await request('/device/ports')
-        const discoveredPorts = Array.isArray(result.ports) ? result.ports : []
-        const ports = discoveredPorts.filter(isIdentifiedPort)
-        connection.ports = ports
+        const candidates = Array.isArray(result.ports) ? result.ports.filter(isIdentifiedPort) : []
+        const target = selectPort(candidates, getStatus(), connection.port)
+        connection.detectedPorts = candidates
+        setTarget(connection, target)
         connection.scanned = true
-        const current = getStatus().port
-        const currentPort = ports.find(item => item.device === current && item.available !== false)
-        const selectedPort = ports.find(item => item.device === connection.port && item.available !== false)
-        if (currentPort) {
-          connection.port = currentPort.device
-        } else if (selectedPort) {
-          connection.port = selectedPort.device
-        } else if (ports.filter(item => item.available !== false).length === 1) {
-          connection.port = ports.find(item => item.available !== false).device
-        } else {
-          connection.port = ''
-        }
-        const hidden = Math.max(Number(result.hidden_count) || 0, discoveredPorts.length - ports.length)
-        if (!ports.length && hidden > 0) {
-          return { message: `未发现可识别目标设备，已隐藏 ${hidden} 个系统串口` }
-        }
-        if (!ports.length) return { message: '未发现可识别目标设备，请检查 USB 接入或刷新串口' }
-        return {
-          message: hidden
-            ? `发现 ${ports.length} 个可识别串口，已隐藏 ${hidden} 个系统串口`
-            : `发现 ${ports.length} 个可识别串口`,
-        }
+        return { message: target ? '识别到 1 个端口' : '未识别到端口' }
       } finally {
         connection.scanning = false
       }

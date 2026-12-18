@@ -5,20 +5,12 @@
       id="formal-device-port"
       v-model="bench.connection.port"
       class="toolbar-port-select"
-      title="请选择已识别的设备端口"
+      :title="portTitle"
       aria-label="设备端口"
       :disabled="!policy.canEdit"
     >
-      <option value="" disabled>未识别</option>
-      <option
-        v-for="item in bench.connection.ports"
-        :key="item.device"
-        :value="item.device"
-        :disabled="item.available === false"
-        :title="item.description ? item.device + ' · ' + item.description : item.device"
-      >
-        {{ item.device }}{{ item.configured ? '（目标）' : '' }}{{ item.available === false ? '（未出现）' : '' }}
-      </option>
+      <option v-if="port" :value="port.device">{{ portLabel }}</option>
+      <option v-else value="" disabled>未识别</option>
     </select>
     <button
       type="button"

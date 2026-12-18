@@ -5669,9 +5669,19 @@
 		};
 	}
 	// ../../test/cs/source/deviceConnection.mjs
+	function setTarget(connection, target) {
+		connection.ports = target ? [target] : [];
+		connection.port = target?.device ?? "";
+	}
 	function syncConnectionStatus(connection, status) {
 		if (status.simulation || !(status.connected || status.port_open)) return;
-		if ((!connection.scanned || connection.ports.length) && typeof status.port === "string" && status.port.trim()) connection.port = status.port;
+		if (typeof status.port === "string" && status.port.trim() && status.port !== connection.port) {
+			if (!connection.scanned) connection.port = status.port;
+			else {
+				const active = connection.detectedPorts.find((item) => item.device === status.port);
+				if (active || connection.port) setTarget(connection, active);
+			}
+		}
 		if (Number.isSafeInteger(status.baudrate) && status.baudrate > 0) connection.baudrate = status.baudrate;
 	}
 	function connectionPolicy(status, connection, busy = false) {
@@ -5687,8 +5697,8 @@
 		};
 	}
 	function isIdentifiedPort(item) {
-		if (item?.configured || item?.available === false || item?.identified) return true;
-		const device = typeof item?.device === "string" ? item.device : "";
+		if (typeof item?.device !== "string" || !item.device.trim() || item.available === false) return false;
+		if (item.configured || item.identified) return true;
 		const description = typeof item?.description === "string" ? item.description.trim().toLowerCase() : "";
 		const hasDescription = Boolean(description && description !== "n/a");
 		const hasIdentity = [
@@ -5704,7 +5714,17 @@
 			const normalized = value === null || value === void 0 ? "" : String(value).trim().toLowerCase();
 			return Boolean(normalized && normalized !== "n/a");
 		});
-		return hasDescription || hasIdentity || /\/dev\/tty(?:USB|ACM)\d+$/i.test(device);
+		return hasDescription || hasIdentity || /\/dev\/tty(?:USB|ACM)\d+$/i.test(item.device);
+	}
+	function portPriority(item) {
+		if (item.configured) return 0;
+		if (/\bREF\b/i.test([item.product, item.description].join(" "))) return 1;
+		if (item.vid != null || /\/dev\/tty(?:USB|ACM)\d+$/i.test(item.device) || /\bUSB\b/i.test([item.description, item.hwid].join(" "))) return 2;
+		return 3;
+	}
+	function selectPort(candidates, status, previous) {
+		if (!status.simulation && (status.connected || status.port_open) && status.port) return candidates.find((item) => item.device === status.port);
+		return candidates.sort((a, b) => portPriority(a) - portPriority(b) || Number(b.device === previous) - Number(a.device === previous) || a.device.localeCompare(b.device, "en", { numeric: true }))[0];
 	}
 	function createDeviceConnection({ connection, getStatus, isBusy, request, perform, applyStatus, refreshStatus, confirm, resetLogs }) {
 		async function scan() {
@@ -5713,21 +5733,12 @@
 				connection.scanning = true;
 				try {
 					const result = await request("/device/ports");
-					const discoveredPorts = Array.isArray(result.ports) ? result.ports : [];
-					const ports = discoveredPorts.filter(isIdentifiedPort);
-					connection.ports = ports;
+					const candidates = Array.isArray(result.ports) ? result.ports.filter(isIdentifiedPort) : [];
+					const target = selectPort(candidates, getStatus(), connection.port);
+					connection.detectedPorts = candidates;
+					setTarget(connection, target);
 					connection.scanned = true;
-					const current = getStatus().port;
-					const currentPort = ports.find((item) => item.device === current && item.available !== false);
-					const selectedPort = ports.find((item) => item.device === connection.port && item.available !== false);
-					if (currentPort) connection.port = currentPort.device;
-					else if (selectedPort) connection.port = selectedPort.device;
-					else if (ports.filter((item) => item.available !== false).length === 1) connection.port = ports.find((item) => item.available !== false).device;
-					else connection.port = "";
-					const hidden = Math.max(Number(result.hidden_count) || 0, discoveredPorts.length - ports.length);
-					if (!ports.length && hidden > 0) return { message: `未发现可识别目标设备，已隐藏 ${hidden} 个系统串口` };
-					if (!ports.length) return { message: "未发现可识别目标设备，请检查 USB 接入或刷新串口" };
-					return { message: hidden ? `发现 ${ports.length} 个可识别串口，已隐藏 ${hidden} 个系统串口` : `发现 ${ports.length} 个可识别串口` };
+					return { message: target ? "识别到 1 个端口" : "未识别到端口" };
 				} finally {
 					connection.scanning = false;
 				}
@@ -6101,6 +6112,13 @@
 				460800,
 				921600
 			];
+			const port = computed(() => bench.connection.ports[0]);
+			const portLabel = computed(() => port.value?.device.replace(/^\/dev\/tty(?=(?:ACM|USB)\d+$)/i, "").replace(/^\/dev\//, ""));
+			const portTitle = computed(() => {
+				const item = port.value;
+				if (!item) return "未识别";
+				return item.description && item.description !== "n/a" ? item.device + " · " + item.description : item.device;
+			});
 			const connected = computed(() => bench.state.status.connected === true);
 			const robotState = computed(() => {
 				const status = bench.state.status;
@@ -6116,6 +6134,9 @@
 			});
 			return {
 				baudRates,
+				port,
+				portLabel,
+				portTitle,
 				policy: bench.connectionControls,
 				connected,
 				robotState
@@ -6129,41 +6150,42 @@
 		"aria-label": "设备连接与控制"
 	};
 	var _hoisted_2$6 = { class: "toolbar-port-group" };
-	var _hoisted_3$5 = ["disabled"];
-	var _hoisted_4$5 = [
-		"value",
-		"disabled",
-		"title"
-	];
-	var _hoisted_5$5 = ["disabled"];
-	var _hoisted_6$5 = { class: "toolbar-baud-group" };
-	var _hoisted_7$5 = ["disabled"];
-	var _hoisted_8$4 = ["value"];
-	var _hoisted_9$4 = {
+	var _hoisted_3$5 = ["title", "disabled"];
+	var _hoisted_4$5 = ["value"];
+	var _hoisted_5$5 = {
+		key: 1,
+		value: "",
+		disabled: ""
+	};
+	var _hoisted_6$5 = ["disabled"];
+	var _hoisted_7$5 = { class: "toolbar-baud-group" };
+	var _hoisted_8$4 = ["disabled"];
+	var _hoisted_9$4 = ["value"];
+	var _hoisted_10$4 = {
 		class: "toolbar-actions",
 		"aria-label": "设备操作"
 	};
-	var _hoisted_10$4 = [
+	var _hoisted_11$4 = [
 		"aria-busy",
 		"aria-pressed",
 		"disabled"
 	];
-	var _hoisted_11$4 = { class: "toolbar-button-code" };
-	var _hoisted_12$4 = ["disabled"];
+	var _hoisted_12$4 = { class: "toolbar-button-code" };
 	var _hoisted_13$4 = ["disabled"];
-	var _hoisted_14$3 = ["disabled", "title"];
-	var _hoisted_15$3 = {
+	var _hoisted_14$3 = ["disabled"];
+	var _hoisted_15$3 = ["disabled", "title"];
+	var _hoisted_16$3 = {
 		class: "toolbar-status-group",
 		role: "group",
 		"aria-label": "连接状态与机械臂状态"
 	};
-	var _hoisted_16$3 = { class: "toolbar-status-card" };
 	var _hoisted_17$3 = { class: "toolbar-status-card" };
-	var _hoisted_18$3 = ["title"];
+	var _hoisted_18$3 = { class: "toolbar-status-card" };
+	var _hoisted_19$2 = ["title"];
 	function render$5(_ctx, _cache, $props, $setup, $data, $options) {
 		return openBlock(), createElementBlock("div", _hoisted_1$6, [
 			createBaseVNode("div", _hoisted_2$6, [
-				_cache[8] || (_cache[8] = createBaseVNode("label", {
+				_cache[7] || (_cache[7] = createBaseVNode("label", {
 					class: "toolbar-field-label",
 					for: "formal-device-port"
 				}, "端口", -1)),
@@ -6171,29 +6193,22 @@
 					id: "formal-device-port",
 					"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.bench.connection.port = $event),
 					class: "toolbar-port-select",
-					title: "请选择已识别的设备端口",
+					title: _ctx.portTitle,
 					"aria-label": "设备端口",
 					disabled: !_ctx.policy.canEdit
-				}, [_cache[7] || (_cache[7] = createBaseVNode("option", {
-					value: "",
-					disabled: ""
-				}, "未识别", -1)), (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.bench.connection.ports, (item) => {
-					return openBlock(), createElementBlock("option", {
-						key: item.device,
-						value: item.device,
-						disabled: item.available === false,
-						title: item.description ? item.device + " · " + item.description : item.device
-					}, toDisplayString(item.device) + toDisplayString(item.configured ? "（目标）" : "") + toDisplayString(item.available === false ? "（未出现）" : ""), 9, _hoisted_4$5);
-				}), 128))], 8, _hoisted_3$5), [[vModelSelect, _ctx.bench.connection.port]]),
+				}, [_ctx.port ? (openBlock(), createElementBlock("option", {
+					key: 0,
+					value: _ctx.port.device
+				}, toDisplayString(_ctx.portLabel), 9, _hoisted_4$5)) : (openBlock(), createElementBlock("option", _hoisted_5$5, "未识别"))], 8, _hoisted_3$5), [[vModelSelect, _ctx.bench.connection.port]]),
 				createBaseVNode("button", {
 					type: "button",
 					class: normalizeClass(["toolbar-refresh-button", { "is-refreshing": _ctx.bench.connection.scanning }]),
 					disabled: !_ctx.policy.canScan,
 					"aria-label": "刷新端口",
 					onClick: _cache[1] || (_cache[1] = (...args) => _ctx.bench.scan && _ctx.bench.scan(...args))
-				}, toDisplayString(_ctx.bench.connection.scanning ? "扫描" : "刷新"), 11, _hoisted_5$5)
+				}, toDisplayString(_ctx.bench.connection.scanning ? "扫描" : "刷新"), 11, _hoisted_6$5)
 			]),
-			createBaseVNode("label", _hoisted_6$5, [_cache[9] || (_cache[9] = createBaseVNode("span", { class: "toolbar-field-label" }, "波特率", -1)), withDirectives(createBaseVNode("select", {
+			createBaseVNode("label", _hoisted_7$5, [_cache[8] || (_cache[8] = createBaseVNode("span", { class: "toolbar-field-label" }, "波特率", -1)), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.bench.connection.baudrate = $event),
 				"aria-label": "波特率",
 				disabled: !_ctx.policy.canEdit
@@ -6201,14 +6216,14 @@
 				return openBlock(), createElementBlock("option", {
 					key: rate,
 					value: rate
-				}, toDisplayString(rate), 9, _hoisted_8$4);
-			}), 128))], 8, _hoisted_7$5), [[
+				}, toDisplayString(rate), 9, _hoisted_9$4);
+			}), 128))], 8, _hoisted_8$4), [[
 				vModelSelect,
 				_ctx.bench.connection.baudrate,
 				void 0,
 				{ number: true }
 			]])]),
-			createBaseVNode("div", _hoisted_9$4, [
+			createBaseVNode("div", _hoisted_10$4, [
 				createBaseVNode("button", {
 					type: "button",
 					class: normalizeClass(["toolbar-button toolbar-button--connect", { "is-connected": _ctx.policy.attached }]),
@@ -6216,28 +6231,28 @@
 					"aria-pressed": _ctx.policy.attached,
 					disabled: !_ctx.policy.canToggle,
 					onClick: _cache[3] || (_cache[3] = (...args) => _ctx.bench.connect && _ctx.bench.connect(...args))
-				}, [createBaseVNode("span", _hoisted_11$4, toDisplayString(_ctx.policy.attached ? "DISCONNECT" : "CONNECT"), 1), createBaseVNode("span", null, toDisplayString(_ctx.policy.label), 1)], 10, _hoisted_10$4),
+				}, [createBaseVNode("span", _hoisted_12$4, toDisplayString(_ctx.policy.attached ? "DISCONNECT" : "CONNECT"), 1), createBaseVNode("span", null, toDisplayString(_ctx.policy.label), 1)], 10, _hoisted_11$4),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--stop",
 					disabled: !_ctx.bench.controls.value.canStop,
 					onClick: _cache[4] || (_cache[4] = ($event) => _ctx.bench.control("stop"))
-				}, [_cache[10] || (_cache[10] = createBaseVNode("span", { class: "toolbar-button-code" }, "!STOP", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.state.status.simulation ? "停止模拟" : "软件急停"), 1)], 8, _hoisted_12$4),
+				}, [_cache[9] || (_cache[9] = createBaseVNode("span", { class: "toolbar-button-code" }, "!STOP", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.state.status.simulation ? "停止模拟" : "软件急停"), 1)], 8, _hoisted_13$4),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--pause",
 					disabled: !_ctx.bench.controls.value.canPause || _ctx.bench.controlBusy.value,
 					onClick: _cache[5] || (_cache[5] = ($event) => _ctx.bench.control("pause"))
-				}, [..._cache[11] || (_cache[11] = [createBaseVNode("span", { class: "toolbar-button-code" }, "!PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_13$4),
+				}, [..._cache[10] || (_cache[10] = [createBaseVNode("span", { class: "toolbar-button-code" }, "!PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_14$3),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--resume",
 					disabled: !_ctx.bench.controls.value.canResume || _ctx.bench.controlBusy.value,
 					title: _ctx.bench.controls.value.resumeTitle,
 					onClick: _cache[6] || (_cache[6] = ($event) => _ctx.bench.control("resume"))
-				}, [_cache[12] || (_cache[12] = createBaseVNode("span", { class: "toolbar-button-code" }, "!RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel || "继续运行"), 1)], 8, _hoisted_14$3)
+				}, [_cache[11] || (_cache[11] = createBaseVNode("span", { class: "toolbar-button-code" }, "!RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel || "继续运行"), 1)], 8, _hoisted_15$3)
 			]),
-			createBaseVNode("div", _hoisted_15$3, [createBaseVNode("div", _hoisted_16$3, [_cache[13] || (_cache[13] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("span", { class: normalizeClass(["toolbar-status-value", { "is-connected": _ctx.connected }]) }, toDisplayString(_ctx.connected ? "已连接" : "未连接"), 3)]), createBaseVNode("div", _hoisted_17$3, [_cache[14] || (_cache[14] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("span", {
+			createBaseVNode("div", _hoisted_16$3, [createBaseVNode("div", _hoisted_17$3, [_cache[12] || (_cache[12] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("span", { class: normalizeClass(["toolbar-status-value", { "is-connected": _ctx.connected }]) }, toDisplayString(_ctx.connected ? "已连接" : "未连接"), 3)]), createBaseVNode("div", _hoisted_18$3, [_cache[13] || (_cache[13] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("span", {
 				class: normalizeClass(["toolbar-status-value", {
 					"is-arm-stopped": [
 						"急停",
@@ -6249,7 +6264,7 @@
 					"is-arm-disabled": _ctx.robotState === "失能"
 				}]),
 				title: _ctx.bench.robotName.value
-			}, toDisplayString(_ctx.robotState), 11, _hoisted_18$3)])])
+			}, toDisplayString(_ctx.robotState), 11, _hoisted_19$2)])])
 		]);
 	}
 	// \0plugin-vue:export-helper
@@ -8460,6 +8475,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.0.0" : "2.0.0"
+		version: edition === "ros2" ? "1.0.1" : "2.0.1"
 	}).mount("#app");
 })();
