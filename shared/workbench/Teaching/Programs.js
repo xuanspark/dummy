@@ -89,7 +89,7 @@ export function usePrograms(bench, teaching) {
   async function removeProgram() {
     const row = currentProgram.value
     if (!canDelete.value) return
-    if (!await bench.confirm('删除示教程序', `确认删除“${row.name}”及其 ${row.points.length} 个点位？`, '删除')) return
+    if (!await bench.confirm('删除示教程序', `确认删除“${row.name}”及其 ${row.points.length} 个点位？`, '删除', '我确认删除该示教程序')) return
     if (!canDelete.value || row !== currentProgram.value) return
     await bench.perform(async () => {
       if (row.id != null) await request(`/programs/${row.id}`, 'DELETE')

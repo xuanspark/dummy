@@ -1,5 +1,5 @@
 (function() {
-	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5898,13 +5898,14 @@
 				state.busy = false;
 			}
 		}
-		function confirm(title, message, action = "确认执行") {
+		function confirm(title, message, action = "确认执行", checkLabel = "我已核对现场条件，可以执行") {
 			if (dialog.value) return Promise.resolve(false);
 			confirmed.value = false;
 			dialog.value = {
 				title,
 				message,
-				action
+				action,
+				checkLabel
 			};
 			return new Promise((resolve) => {
 				confirmResolve = resolve;
@@ -7205,7 +7206,7 @@
 		async function removeProgram() {
 			const row = currentProgram.value;
 			if (!canDelete.value) return;
-			if (!await bench.confirm("删除示教程序", `确认删除“${row.name}”及其 ${row.points.length} 个点位？`, "删除")) return;
+			if (!await bench.confirm("删除示教程序", `确认删除“${row.name}”及其 ${row.points.length} 个点位？`, "删除", "我确认删除该示教程序")) return;
 			if (!canDelete.value || row !== currentProgram.value) return;
 			await bench.perform(async () => {
 				if (row.id != null) await request(`/programs/${row.id}`, "DELETE");
@@ -7462,7 +7463,7 @@
 			async function removePoint(index) {
 				if (!canEdit.value || points.value.length <= 1) return;
 				const program = currentProgram.value;
-				if (!await bench.confirm("删除示教点位", `确认删除第 ${index + 1} 个点位？`, "删除")) return;
+				if (!await bench.confirm("删除示教点位", `确认删除第 ${index + 1} 个点位？`, "删除", "我确认删除该示教点位")) return;
 				if (!visible.value || !canEdit.value || currentProgram.value !== program) return;
 				points.value.splice(index, 1);
 				selectedPoint.value = Math.min(index, points.value.length - 1);
@@ -8400,7 +8401,7 @@
 			createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
 				"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.bench.confirmed.value = $event),
 				type: "checkbox"
-			}, null, 512), [[vModelCheckbox, _ctx.bench.confirmed.value]]), _cache[9] || (_cache[9] = createTextVNode(" 我已核对现场条件，可以执行 ", -1))]),
+			}, null, 512), [[vModelCheckbox, _ctx.bench.confirmed.value]]), createTextVNode(" " + toDisplayString(_ctx.bench.dialog.value.checkLabel), 1)]),
 			createBaseVNode("div", _hoisted_17, [
 				_ctx.bench.controls.value.canStop ? (openBlock(), createElementBlock("button", {
 					key: 0,

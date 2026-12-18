@@ -126,7 +126,7 @@ export default {
     async function removePoint(index) {
       if (!canEdit.value || points.value.length <= 1) return
       const program = currentProgram.value
-      if (!await bench.confirm('删除示教点位', `确认删除第 ${index + 1} 个点位？`, '删除')) return
+      if (!await bench.confirm('删除示教点位', `确认删除第 ${index + 1} 个点位？`, '删除', '我确认删除该示教点位')) return
       if (!visible.value || !canEdit.value || currentProgram.value !== program) return
       points.value.splice(index, 1)
       selectedPoint.value = Math.min(index, points.value.length - 1)

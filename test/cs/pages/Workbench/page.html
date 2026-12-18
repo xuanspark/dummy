@@ -94,7 +94,7 @@
         <p>{{ bench.dialog.value.message }}</p>
         <label>
           <input v-model="bench.confirmed.value" type="checkbox" />
-          我已核对现场条件，可以执行
+          {{ bench.dialog.value.checkLabel }}
         </label>
         <div class="dialog-actions">
           <button v-if="bench.controls.value.canStop" class="stop" @click="stop">急停</button>
