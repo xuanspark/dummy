@@ -65,9 +65,42 @@ export function terminalDisplay(row) {
   const envelope = row.direction === 'tx' ? /^T:(\d+) / : row.direction === 'rx' ? /^R:(\d+) / : null
   const match = envelope?.exec(row.text)
   // 仅剥离与事件事务号一致的协议封套；原始text与导出内容保持不变。
-  const text = match && String(row.transactionId) === match[1] ? row.text.slice(match[0].length) : row.text
+  const matches = !match || String(row.transactionId) === match[1]
+  const text = match && matches ? row.text.slice(match[0].length) : row.text
+  const replyKey = row.direction === 'rx' && row.sessionId && matches && /^\d+$/.test(row.transactionId)
+    ? `rx:${row.sessionId}:${row.transactionId}` : null
   const level = terminalLevel(row.direction, text)
   const marker = row.direction === 'tx' ? '>>>' : row.direction === 'rx' ? '<<<'
     : level === 'error' ? '!!!' : level === 'warning' ? '!' : '·'
-  return { ...row, marker, displayText: text, level, error: level === 'error' }
+  return { ...row, marker, displayText: text, level, error: level === 'error', replyKey }
+}
+
+const replyPriority = ['rx', 'success', 'warning', 'error']
+
+export function terminalEntries(rows) {
+  const entries = new Map()
+  // 从最新事件开始，整条回复按最后一次接收的时间定位，发送和无事务号事件各自独立。
+  for (let index = rows.length - 1; index >= 0; index--) {
+    const line = terminalDisplay(rows[index])
+    const id = line.replyKey ?? line.id
+    const entry = entries.get(id)
+    if (!entry) {
+      entries.set(id, {
+        id, at: line.at, direction: line.direction, marker: line.marker,
+        transactionId: line.transactionId, level: line.level, text: line.text, lines: [line],
+      })
+      continue
+    }
+    entry.lines.push(line)
+    if (replyPriority.indexOf(line.level) > replyPriority.indexOf(entry.level)) {
+      entry.level = line.level
+    }
+  }
+  // 即使多批回执交错到达，也只在各自的事务内恢复串口接收顺序。
+  for (const entry of entries.values()) {
+    if (entry.lines.length === 1) continue
+    entry.lines.sort((a, b) => a.seq - b.seq)
+    entry.text = entry.lines.map(line => line.text).join('\n')
+  }
+  return [...entries.values()]
 }

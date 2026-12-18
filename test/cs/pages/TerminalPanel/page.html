@@ -76,9 +76,15 @@
     >
       <time class="terminal-entry-time">[{{ row.at }}]</time>
       <span class="terminal-entry-prefix">{{ row.marker }}</span>
-      <span class="terminal-entry-message" :data-tone="row.error ? 'error' : row.direction">
-        {{ row.displayText }}
-      </span>
+      <div class="terminal-entry-lines">
+        <div
+          v-for="line in row.lines"
+          :key="line.id"
+          class="terminal-entry-message"
+          :data-level="line.level"
+          :data-tone="line.error ? 'error' : line.direction"
+        >{{ line.displayText }}</div>
+      </div>
     </div>
   </div>
 </section>

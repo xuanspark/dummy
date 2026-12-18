@@ -119,6 +119,7 @@
 
 .terminal-entry {
   display: grid;
+  flex-shrink: 0;
   min-width: 0;
   grid-template-columns: 88px 29px minmax(0, 1fr);
   align-items: baseline;
@@ -137,8 +138,11 @@
   font-weight: 700;
 }
 
-.terminal-entry-message {
+.terminal-entry-lines {
   min-width: 0;
+}
+
+.terminal-entry-message {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
   font-size: 12px;
@@ -149,19 +153,23 @@
   color: var(--terminal-send);
 }
 
-.terminal-entry[data-level="rx"] {
+.terminal-entry[data-level="rx"],
+.terminal-entry-message[data-level="rx"] {
   color: #634596;
 }
 
-.terminal-entry[data-level="success"] {
+.terminal-entry[data-level="success"],
+.terminal-entry-message[data-level="success"] {
   color: #08703e;
 }
 
-.terminal-entry[data-level="warning"] {
+.terminal-entry[data-level="warning"],
+.terminal-entry-message[data-level="warning"] {
   color: #a04b00;
 }
 
-.terminal-entry[data-level="error"] {
+.terminal-entry[data-level="error"],
+.terminal-entry-message[data-level="error"] {
   color: #bc2134;
 }
 

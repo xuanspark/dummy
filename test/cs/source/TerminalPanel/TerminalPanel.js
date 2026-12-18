@@ -1,5 +1,5 @@
 import { computed, defineComponent, ref, watch } from 'vue'
-import { completeCommand, createCommandHistory, terminalDisplay } from '../terminalCommands.mjs'
+import { completeCommand, createCommandHistory, terminalEntries } from '../terminalCommands.mjs'
 
 export default defineComponent({
   name: 'TerminalPanel',
@@ -17,10 +17,9 @@ export default defineComponent({
     const state = bench.state
     const canSend = computed(() => state.status.connected && Boolean(command.value.trim())
       && (!state.busy || command.value.trim() === '!STOP'))
-    const displayLogs = computed(() => state.logs
-      .map(terminalDisplay)
-      .filter(row => filter.value === 'all' || (filter.value === 'error' ? row.error : row.direction === filter.value))
-      .reverse())
+    const entries = computed(() => terminalEntries(state.logs))
+    const displayLogs = computed(() => entries.value.filter(row =>
+      filter.value === 'all' || (filter.value === 'error' ? row.level === 'error' : row.direction === filter.value)))
 
     function submitCommand() {
       if (!canSend.value) return

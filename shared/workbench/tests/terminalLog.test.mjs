@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { terminalEntries } from '../terminalCommands.mjs'
 import { createTerminalLog } from '../terminalLog.mjs'
 
 const start = Date.parse('2026-12-06T12:00:00.000Z')
@@ -26,6 +27,52 @@ test('重叠批次及旧记录重取只接受一次，相同文本的新事务�
   h.receive([entry(1, 'tx', '#GETSPEED'), entry(2, 'rx', 'Speed OK')], { sessionId: 'a' })
   h.receive([entry(2, 'rx', 'Speed OK'), entry(3, 'tx', '#GETSPEED'), entry(4, 'rx', 'Speed OK'), entry(4, 'rx', 'Speed OK')], { sessionId: 'a' })
   assert.deepEqual(h.rows().map(row => row.seq), [1, 2, 3, 4])
+})
+
+test('交错的同名命令按各自最后一次回执倒序，组内按序号展开且不改写原始日志', () => {
+  const h = harness()
+  const event = (seq, direction, text, transaction, offset) => ({
+    ...entry(seq, direction, text, offset), transaction_id: transaction,
+  })
+  const first = event(2, 'rx', 'R:7 Online OK all_online', 7)
+  h.receive([event(1, 'tx', 'T:7 #ONLINE', 7), first])
+  const initial = terminalEntries(h.rows())[0]
+  h.receive([
+    first, event(3, 'tx', 'T:8 #ONLINE', 8),
+    event(4, 'rx', 'R:8 Online OK all_online', 8),
+    event(5, 'rx', 'R:7 J[1] NL', 7, 1),
+    event(6, 'rx', 'R:8 Online End', 8),
+    event(7, 'rx', 'R:7 Online End', 7),
+  ])
+  const raw = structuredClone(h.rows())
+  const groups = terminalEntries(h.rows())
+  assert.deepEqual(groups.map(group => group.lines.map(line => line.displayText)), [
+    ['Online OK all_online', 'J[1] NL', 'Online End'],
+    ['Online OK all_online', 'Online End'],
+    ['#ONLINE'], ['#ONLINE'],
+  ])
+  assert.deepEqual(groups.map(group => group.level), ['warning', 'success', 'tx', 'tx'])
+  assert.equal(groups[0].id, initial.id)
+  assert.equal(groups[0].at, raw.at(-1).at)
+  assert.equal(groups[0].text, 'R:7 Online OK all_online\nR:7 J[1] NL\nR:7 Online End')
+  assert.deepEqual(h.rows(), raw)
+})
+
+test('跨会话、无有效事务号或封套不一致的接收消息各自独立，清空后不拼接旧行', () => {
+  const h = harness()
+  const reply = (seq, text, transaction_id) => ({ ...entry(seq, 'rx', text), transaction_id })
+  h.receive([reply(1, 'R:0 Status OK', 0), reply(2, 'R:0 Status End', 0)], { sessionId: 'a' })
+  h.receive([
+    reply(1, 'R:0 Status OK', 0), reply(2, 'R:1 Status End', 0),
+    reply(3, '消息', null), reply(4, '消息', null),
+    reply(5, '消息', ''), reply(6, '消息', ''),
+  ], { sessionId: 'b' })
+  const groups = terminalEntries(h.rows())
+  assert.equal(groups.length, 7)
+  assert.equal(groups.find(group => group.text === 'R:1 Status End').lines[0].displayText, 'R:1 Status End')
+  h.clear()
+  h.receive([reply(7, 'R:0 Status End', 0)], { sessionId: 'b' })
+  assert.deepEqual(terminalEntries(h.rows()).map(group => group.text), ['R:0 Status End'])
 })
 
 test('后台轮询隐藏，手动查询同名命令和轮询异常仍显示', () => {

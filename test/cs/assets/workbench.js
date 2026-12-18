@@ -5864,7 +5864,9 @@
 	}
 	function terminalDisplay(row) {
 		const match = (row.direction === "tx" ? /^T:(\d+) / : row.direction === "rx" ? /^R:(\d+) / : null)?.exec(row.text);
-		const text = match && String(row.transactionId) === match[1] ? row.text.slice(match[0].length) : row.text;
+		const matches = !match || String(row.transactionId) === match[1];
+		const text = match && matches ? row.text.slice(match[0].length) : row.text;
+		const replyKey = row.direction === "rx" && row.sessionId && matches && /^\d+$/.test(row.transactionId) ? `rx:${row.sessionId}:${row.transactionId}` : null;
 		const level = terminalLevel(row.direction, text);
 		const marker = row.direction === "tx" ? ">>>" : row.direction === "rx" ? "<<<" : level === "error" ? "!!!" : level === "warning" ? "!" : "·";
 		return {
@@ -5872,8 +5874,44 @@
 			marker,
 			displayText: text,
 			level,
-			error: level === "error"
+			error: level === "error",
+			replyKey
 		};
+	}
+	var replyPriority = [
+		"rx",
+		"success",
+		"warning",
+		"error"
+	];
+	function terminalEntries(rows) {
+		const entries = /* @__PURE__ */ new Map();
+		for (let index = rows.length - 1; index >= 0; index--) {
+			const line = terminalDisplay(rows[index]);
+			const id = line.replyKey ?? line.id;
+			const entry = entries.get(id);
+			if (!entry) {
+				entries.set(id, {
+					id,
+					at: line.at,
+					direction: line.direction,
+					marker: line.marker,
+					transactionId: line.transactionId,
+					level: line.level,
+					text: line.text,
+					lines: [line]
+				});
+				continue;
+			}
+			entry.lines.push(line);
+			if (replyPriority.indexOf(line.level) > replyPriority.indexOf(entry.level)) entry.level = line.level;
+		}
+		for (const entry of entries.values()) {
+			if (entry.lines.length === 1) continue;
+			entry.lines.sort((a, b) => a.seq - b.seq);
+			entry.text = entry.lines.map((line) => line.text).join("\n");
+		}
+		return [...entries.values()];
 	}
 	// ../../test/cs/source/terminalLog.mjs
 	function createTerminalLog({ getRows, setRows, now = Date.now, limit = 600 }) {
@@ -6252,7 +6290,7 @@
 	];
 	var _hoisted_12$4 = { class: "toolbar-button-code" };
 	var _hoisted_13$4 = ["disabled"];
-	var _hoisted_14$3 = ["disabled"];
+	var _hoisted_14$4 = ["disabled"];
 	var _hoisted_15$3 = ["disabled", "title"];
 	var _hoisted_16$3 = {
 		class: "toolbar-status-group",
@@ -6323,7 +6361,7 @@
 					class: "toolbar-button toolbar-button--pause",
 					disabled: !_ctx.bench.controls.value.canPause || _ctx.bench.controlBusy.value,
 					onClick: _cache[5] || (_cache[5] = ($event) => _ctx.bench.control("pause"))
-				}, [..._cache[10] || (_cache[10] = [createBaseVNode("span", { class: "toolbar-button-code" }, "!PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_14$3),
+				}, [..._cache[10] || (_cache[10] = [createBaseVNode("span", { class: "toolbar-button-code" }, "!PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_14$4),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--resume",
@@ -6714,7 +6752,7 @@
 	var _hoisted_11$3 = { class: "motion-command-field" };
 	var _hoisted_12$3 = ["disabled"];
 	var _hoisted_13$3 = ["disabled"];
-	var _hoisted_14$2 = ["disabled"];
+	var _hoisted_14$3 = ["disabled"];
 	var _hoisted_15$2 = { class: "motion-command-field" };
 	var _hoisted_16$2 = ["disabled"];
 	var _hoisted_17$2 = { class: "motion-command-field motion-command-field--parameter-query" };
@@ -6827,7 +6865,7 @@
 						class: "motion-command-button motion-command-button--accent",
 						type: "submit",
 						disabled: !_ctx.canWrite
-					}, [..._cache[34] || (_cache[34] = [createBaseVNode("span", { class: "motion-command-code" }, "!HD_I", -1), createBaseVNode("span", { class: "motion-command-label" }, "电流", -1)])], 8, _hoisted_14$2),
+					}, [..._cache[34] || (_cache[34] = [createBaseVNode("span", { class: "motion-command-code" }, "!HD_I", -1), createBaseVNode("span", { class: "motion-command-label" }, "电流", -1)])], 8, _hoisted_14$3),
 					withDirectives(createBaseVNode("input", {
 						"onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => _ctx.handCurrent = $event),
 						class: "motion-command-input",
@@ -7690,7 +7728,7 @@
 	var _hoisted_11$2 = { class: "teaching-program-copy" };
 	var _hoisted_12$2 = { class: "teaching-sidebar-footer" };
 	var _hoisted_13$2 = ["disabled"];
-	var _hoisted_14$1 = ["disabled"];
+	var _hoisted_14$2 = ["disabled"];
 	var _hoisted_15$1 = ["disabled"];
 	var _hoisted_16$1 = {
 		class: "teaching-column",
@@ -7846,7 +7884,7 @@
 					class: "teaching-mini-button",
 					disabled: !_ctx.canOperate,
 					onClick: _cache[3] || (_cache[3] = ($event) => _ctx.$refs.fileInput.click())
-				}, "导入", 8, _hoisted_14$1),
+				}, "导入", 8, _hoisted_14$2),
 				createBaseVNode("button", {
 					type: "button",
 					class: "teaching-mini-button",
@@ -8104,7 +8142,8 @@
 			const following = /* @__PURE__ */ ref(true);
 			const state = bench.state;
 			const canSend = computed(() => state.status.connected && Boolean(command.value.trim()) && (!state.busy || command.value.trim() === "!STOP"));
-			const displayLogs = computed(() => state.logs.map(terminalDisplay).filter((row) => filter.value === "all" || (filter.value === "error" ? row.error : row.direction === filter.value)).reverse());
+			const entries = computed(() => terminalEntries(state.logs));
+			const displayLogs = computed(() => entries.value.filter((row) => filter.value === "all" || (filter.value === "error" ? row.level === "error" : row.direction === filter.value)));
 			function submitCommand() {
 				if (!canSend.value) return;
 				const value = command.value.trim();
@@ -8183,7 +8222,8 @@
 	];
 	var _hoisted_11$1 = { class: "terminal-entry-time" };
 	var _hoisted_12$1 = { class: "terminal-entry-prefix" };
-	var _hoisted_13$1 = ["data-tone"];
+	var _hoisted_13$1 = { class: "terminal-entry-lines" };
+	var _hoisted_14$1 = ["data-level", "data-tone"];
 	function render$1(_ctx, _cache, $props, $setup, $data, $options) {
 		return openBlock(), createElementBlock("section", _hoisted_1$1, [
 			createBaseVNode("header", _hoisted_2$1, [
@@ -8276,10 +8316,14 @@
 				}, [
 					createBaseVNode("time", _hoisted_11$1, "[" + toDisplayString(row.at) + "]", 1),
 					createBaseVNode("span", _hoisted_12$1, toDisplayString(row.marker), 1),
-					createBaseVNode("span", {
-						class: "terminal-entry-message",
-						"data-tone": row.error ? "error" : row.direction
-					}, toDisplayString(row.displayText), 9, _hoisted_13$1)
+					createBaseVNode("div", _hoisted_13$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(row.lines, (line) => {
+						return openBlock(), createElementBlock("div", {
+							key: line.id,
+							class: "terminal-entry-message",
+							"data-level": line.level,
+							"data-tone": line.error ? "error" : line.direction
+						}, toDisplayString(line.displayText), 9, _hoisted_14$1);
+					}), 128))])
 				], 8, _hoisted_10$1);
 			}), 128))], 544)
 		]);
@@ -8497,6 +8541,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.0.3" : "2.0.3"
+		version: edition === "ros2" ? "1.0.4" : "2.0.4"
 	}).mount("#app");
 })();
