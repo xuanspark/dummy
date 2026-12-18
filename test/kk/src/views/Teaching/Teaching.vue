@@ -32,7 +32,7 @@
       </aside>
 
       <div class="teaching-column" aria-label="示教编辑区域">
-        <section class="teaching-panel teaching-panel-first" aria-label="程序标题与示教模式">
+        <section class="teaching-panel teaching-panel-first" aria-label="程序标题、示教操作与示教模式">
           <div class="teaching-title-group">
             <span class="teaching-title-icon" aria-hidden="true">◆</span>
             <label class="teaching-program-name">
@@ -41,18 +41,7 @@
             </label>
             <span class="teaching-save-state" :class="{ 'is-dirty': dirty }">{{ dirty ? '未保存' : '已保存' }}</span>
           </div>
-          <div class="teaching-mode-group" aria-label="示教模式">
-            <button type="button" :class="{ 'is-active': mode === 'edit' }" @click="mode = 'edit'">
-              <b>EDIT</b><span>编辑示教</span>
-            </button>
-            <button type="button" :class="{ 'is-active': mode === 'drag' }" @click="mode = 'drag'">
-              <b>DRAG</b><span>拖动示教</span>
-            </button>
-          </div>
-        </section>
-
-        <section class="teaching-panel teaching-panel-second" aria-label="示教操作工具栏">
-          <div class="teaching-action-group">
+          <div class="teaching-action-group" aria-label="示教操作">
             <button type="button" class="teaching-action teaching-action--warning" @click="toggleTeaching">
               <b>{{ teaching ? 'TEACH OFF' : 'TEACH ON' }}</b>
               <span>{{ teaching ? '退出示教' : '进入示教' }}</span>
@@ -64,6 +53,17 @@
               <b>ADD POINT</b><span>新增点位</span>
             </button>
           </div>
+          <div class="teaching-mode-group" aria-label="示教模式">
+            <button type="button" :class="{ 'is-active': mode === 'edit' }" @click="mode = 'edit'">
+              <b>EDIT</b><span>编辑示教</span>
+            </button>
+            <button type="button" :class="{ 'is-active': mode === 'drag' }" @click="mode = 'drag'">
+              <b>DRAG</b><span>拖动示教</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="teaching-panel teaching-panel-second" aria-label="程序保存操作">
           <span class="teaching-point-total">{{ points.length }} 个点位 · 六轴 + 手爪</span>
           <div class="teaching-save-group">
             <button type="button" class="teaching-action" @click="saveProgram">
