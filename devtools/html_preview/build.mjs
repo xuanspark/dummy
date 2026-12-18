@@ -44,6 +44,37 @@ async function isCurrent(sources) {
   } catch { return false }
 }
 
+// 测试开发服务和离线 HTML 使用同一套演示接口，开发时也不向设备发起请求。
+export function offlineRuntime() {
+  const api = normalize(join(output, 'source/api.js'))
+  const updates = normalize(join(output, 'source/statusUpdates.mjs'))
+  const offlineApi = normalize(join(output, 'runtime/api.js'))
+  const offlineUpdates = normalize(join(output, 'runtime/statusUpdates.js'))
+  const shared = normalize(join(root, 'shared')) + '/'
+  return {
+    name: 'offline-runtime-only',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (!importer || !source.startsWith('.')) return
+      const from = normalize(importer.split('?')[0])
+      const target = normalize(resolve(dirname(from), source))
+      // 演示接口自身只从原模块读取常量和点位构造函数。
+      if (target === api && from !== offlineApi) return offlineApi
+      if (target === updates) return offlineUpdates
+    },
+    generateBundle(_options, chunks) {
+      for (const chunk of Object.values(chunks)) {
+        if (chunk.type !== 'chunk') continue
+        for (const id of Object.keys(chunk.modules)) {
+          if (normalize(id).startsWith(shared)) {
+            throw new Error(`离线版不能引用正式前端源码：${id}`)
+          }
+        }
+      }
+    },
+  }
+}
+
 export async function syncHtml({ check = false, offlineOnly = false } = {}) {
   if (check) {
     await syncCopies(root, { check: true })
@@ -65,33 +96,9 @@ export async function syncHtml({ check = false, offlineOnly = false } = {}) {
     const { default: vue } = await import(pathToFileURL(join(frontend, 'node_modules/@vitejs/plugin-vue/dist/index.mjs')))
     const local = JSON.parse(await readFile(join(frontend, 'package.json'), 'utf8'))
     const ros = JSON.parse(await readFile(join(root, 'teach-studio/frontend/package.json'), 'utf8'))
-    const api = normalize(join(output, 'source/api.js'))
-    const updates = normalize(join(output, 'source/statusUpdates.mjs'))
-    const offlineApi = normalize(join(output, 'runtime/api.js'))
     const bundle = await build({
       configFile: false, root: frontend, publicDir: false, logLevel: 'warn',
-      plugins: [
-        {
-          name: 'offline-runtime-only', enforce: 'pre',
-          resolveId(source, importer) {
-            if (!importer || !source.startsWith('.')) return
-            const target = normalize(resolve(dirname(importer.split('?')[0]), source))
-            if (target === api && normalize(importer) !== offlineApi) return offlineApi
-            if (target === updates) return join(output, 'runtime/statusUpdates.js')
-          },
-          generateBundle(_options, chunks) {
-            for (const chunk of Object.values(chunks)) {
-              if (chunk.type !== 'chunk') continue
-              for (const id of Object.keys(chunk.modules)) {
-                if (normalize(id).startsWith(`${normalize(join(root, 'shared'))}/`)) {
-                  throw new Error(`离线版不能引用正式前端源码：${id}`)
-                }
-              }
-            }
-          },
-        },
-        vue(),
-      ],
+      plugins: [offlineRuntime(), vue()],
       resolve: { alias: { vue: join(frontend, 'node_modules/vue/dist/vue.runtime.esm-bundler.js') } },
       define: { __LOCAL_VERSION__: JSON.stringify(local.version), __ROS_VERSION__: JSON.stringify(ros.version), 'process.env.NODE_ENV': '"production"' },
       build: {
