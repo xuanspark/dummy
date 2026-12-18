@@ -6,56 +6,57 @@
       <aside class="teaching-panel teaching-sidebar" aria-label="示教程序列表">
         <header class="teaching-sidebar-header">
           <strong>示教程序</strong>
-          <button type="button" class="teaching-icon-button" aria-label="新建程序" @click="createProgram">+</button>
-        </header>
-        <div class="teaching-program-list">
-          <div
-            v-for="(program, index) in programs"
-            :key="program.id"
-            class="teaching-program-row"
-          >
-            <button
-              type="button"
-              class="teaching-program-item"
-              :class="{ 'is-active': activeProgram === index }"
-              @click="selectProgram(index)"
-            >
-              <span class="teaching-program-number">{{ String(index + 1).padStart(2, '0') }}</span>
-              <span class="teaching-program-copy">
-                <b>{{ program.name }}</b>
-                <span class="teaching-program-meta">
-                  <small>{{ program.points }} 个点位</small>
-                  <span class="teaching-program-state">{{ index === activeProgram ? '当前' : '已保存' }}</span>
-                </span>
-              </span>
+          <div class="teaching-program-actions">
+            <button type="button" class="teaching-program-create" @click="createProgram">
+              新建
             </button>
             <button
               type="button"
               class="teaching-program-delete"
-              :disabled="programs.length <= 1"
-              :aria-label="`删除${program.name}`"
-              :title="`删除${program.name}`"
-              @click="removeProgram(index)"
+              :disabled="!currentProgram"
+              :title="currentProgram ? `删除当前程序：${currentProgram.name}` : '暂无可删除的程序'"
+              @click="removeProgram"
             >
-              ×
+              删除
             </button>
           </div>
+        </header>
+        <div ref="programList" class="teaching-program-list">
+          <button
+            v-for="(program, index) in programs"
+            :key="program.id"
+            type="button"
+            class="teaching-program-item"
+            :aria-current="index === activeProgram ? 'true' : undefined"
+            @click="selectProgram(index)"
+          >
+            <span class="teaching-program-number">{{ String(index + 1).padStart(2, '0') }}</span>
+            <span class="teaching-program-copy">
+              <b>{{ program.name }}</b>
+              <small>{{ program.points.length }} 个点位</small>
+            </span>
+            <span class="teaching-program-state">
+              {{ index === activeProgram ? '当前' : program.dirty ? '未保存' : '已保存' }}
+            </span>
+          </button>
         </div>
         <footer class="teaching-sidebar-footer">
           <button type="button" class="teaching-mini-button" @click="importProgram">导入</button>
-          <button type="button" class="teaching-mini-button" @click="exportProgram">导出</button>
+          <button type="button" class="teaching-mini-button" :disabled="!currentProgram" @click="exportProgram">导出</button>
         </footer>
       </aside>
 
-      <div class="teaching-column" aria-label="示教编辑区域">
+      <div v-if="currentProgram" class="teaching-column" aria-label="示教编辑区域" @input="currentProgram.dirty = true">
         <section class="teaching-panel teaching-panel-first" aria-label="程序标题、示教操作与示教模式">
           <div class="teaching-title-group">
             <span class="teaching-title-icon" aria-hidden="true">◆</span>
             <label class="teaching-program-name">
               <span>程序</span>
-              <input v-model="programName" name="program-name" type="text" aria-label="程序名称" @input="dirty = true">
+              <input v-model="currentProgram.name" name="program-name" type="text" aria-label="程序名称">
             </label>
-            <span class="teaching-save-state" :class="{ 'is-dirty': dirty }">{{ dirty ? '未保存' : '已保存' }}</span>
+            <span class="teaching-save-state" :class="{ 'is-dirty': currentProgram.dirty }">
+              {{ currentProgram.dirty ? '未保存' : '已保存' }}
+            </span>
           </div>
           <div class="teaching-action-group" aria-label="示教操作">
             <button type="button" class="teaching-action teaching-action--warning" @click="toggleTeaching">
@@ -99,9 +100,15 @@
               <tbody>
                 <tr v-for="(point, index) in points" :key="point.id" :class="{ 'is-selected': selectedPoint === index }" @click="selectedPoint = index">
                   <td><button type="button" class="teaching-point-index" @click.stop="selectedPoint = index">{{ String(index + 1).padStart(2, '0') }}</button></td>
-                  <td v-for="axis in 6" :key="axis"><input v-model.number="point.joints[axis - 1]" :name="`point-${index + 1}-j${axis}`" type="number" step="0.1" :aria-label="`第${index + 1}点 J${axis}`" @input="dirty = true"></td>
-                  <td><input v-model.number="point.hand" :name="`point-${index + 1}-hand`" type="number" min="0" max="100" step="1" aria-label="手爪开度" @input="dirty = true"></td>
-                  <td><input v-model.number="point.dwell" :name="`point-${index + 1}-dwell`" type="number" min="0" step="1" aria-label="停留时间" @input="dirty = true"></td>
+                  <td v-for="axis in 6" :key="axis">
+                    <input v-model.number="point.joints[axis - 1]" :name="`point-${index + 1}-j${axis}`" type="number" step="0.1" :aria-label="`第${index + 1}点 J${axis}`">
+                  </td>
+                  <td>
+                    <input v-model.number="point.hand" :name="`point-${index + 1}-hand`" type="number" min="0" max="100" step="1" aria-label="手爪开度">
+                  </td>
+                  <td>
+                    <input v-model.number="point.dwell" :name="`point-${index + 1}-dwell`" type="number" min="0" step="1" aria-label="停留时间">
+                  </td>
                   <td class="teaching-point-actions">
                     <button type="button" title="执行点位" @click.stop="runPoint(point)">▶</button>
                     <button type="button" class="teaching-copy-point" title="复制点位" aria-label="复制点位" @click.stop="copyPoint(index)">⧉</button>
@@ -118,8 +125,8 @@
           </div>
           <div class="teaching-point-properties">
             <span>当前点位 {{ String(selectedPoint + 1).padStart(2, '0') }}</span>
-            <label>速度<input v-model.number="currentPoint.speed" name="point-speed" type="number" min="0.1" max="100" step="0.1" @input="dirty = true"></label>
-            <label>备注<input v-model="note" name="program-note" type="text" placeholder="程序备注" @input="dirty = true"></label>
+            <label>速度<input v-model.number="currentPoint.speed" name="point-speed" type="number" min="0.1" max="100" step="0.1"></label>
+            <label>备注<input v-model="currentProgram.note" name="program-note" type="text" placeholder="程序备注"></label>
             <div class="teaching-playback-inline" aria-label="程序回放设置">
               <label>循环<input v-model.number="playback.loops" name="playback-loops" type="number" min="1" max="999"></label>
               <label>倍率<input v-model.number="playback.speed" name="playback-speed" type="number" min="0.1" max="3" step="0.1"></label>
@@ -128,6 +135,10 @@
             </div>
           </div>
         </section>
+      </div>
+      <div v-else class="teaching-empty" role="status">
+        <strong>暂无示教程序</strong>
+        <span>点击左侧「新建」开始编辑</span>
       </div>
     </div>
   </section>

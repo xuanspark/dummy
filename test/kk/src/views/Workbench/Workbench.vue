@@ -80,7 +80,9 @@
           <JointSliderPanel @feedback="handleFeedback" />
         </section>
       </template>
-      <Teaching v-else />
+      <KeepAlive>
+        <Teaching v-if="activePage === 'teaching'" />
+      </KeepAlive>
       <section class="test-block test-block-five" aria-label="第五块本地终端，750像素宽，250像素高">
         <TerminalPanel
           :logs="feedbackLogs"

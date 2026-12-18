@@ -8,64 +8,65 @@ const createPoint = (id) => ({
   speed: 5,
 })
 
+const makeProgram = (id, count = 1) => ({
+  id,
+  name: `示教${id}`,
+  note: '',
+  points: Array.from({ length: count }, (_, index) => createPoint(index + 1)),
+  nextPointId: count + 1,
+  playback: { loops: 1, speed: 1, start: 0 },
+  dirty: false,
+})
+
 export default {
   name: 'Teaching',
   data() {
     return {
       mode: 'edit',
       teaching: false,
-      dirty: false,
       activeProgram: 0,
+      nextProgramId: 4,
       selectedPoint: 0,
-      programName: '示教1',
-      note: '',
-      nextPointId: 2,
-      playback: { loops: 1, speed: 1, start: 0 },
       playbackMessage: '等待操作',
-      programs: [
-        { id: 1, name: '示教1', points: 1 },
-        { id: 2, name: '示教2', points: 4 },
-        { id: 3, name: '示教3', points: 8 },
-      ],
-      points: [createPoint(1)],
+      programs: [makeProgram(1), makeProgram(2, 4), makeProgram(3, 8)],
     }
   },
   computed: {
+    currentProgram() {
+      return this.programs[this.activeProgram]
+    },
+    points() {
+      return this.currentProgram?.points ?? []
+    },
+    playback() {
+      return this.currentProgram?.playback
+    },
     currentPoint() {
       return this.points[this.selectedPoint] || this.points[0]
     },
   },
   methods: {
     createProgram() {
-      const next = this.programs.length + 1
-      this.programs.push({ id: Date.now(), name: `示教${next}`, points: 1 })
+      this.programs.push(makeProgram(this.nextProgramId++))
       this.selectProgram(this.programs.length - 1)
     },
     selectProgram(index) {
       this.activeProgram = index
-      this.programName = this.programs[index].name
-      this.points = [createPoint(1)]
       this.selectedPoint = 0
-      this.dirty = false
-    },
-    removeProgram(index) {
-      if (this.programs.length <= 1) {
-        this.playbackMessage = '至少保留一个示教程序'
+      this.playbackMessage = '等待操作'
+      if (!this.currentProgram) {
+        this.teaching = false
+        this.mode = 'edit'
         return
       }
-
-      const wasActive = index === this.activeProgram
-      this.programs.splice(index, 1)
-
-      if (index < this.activeProgram) {
-        this.activeProgram -= 1
-      }
-
-      if (wasActive) {
-        this.activeProgram = Math.min(index, this.programs.length - 1)
-        this.selectProgram(this.activeProgram)
-      }
-
+      this.$nextTick(() => {
+        this.$refs.programList?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' })
+      })
+    },
+    removeProgram() {
+      if (!this.currentProgram) return
+      this.programs.splice(this.activeProgram, 1)
+      this.selectProgram(Math.min(this.activeProgram, this.programs.length - 1))
       this.playbackMessage = '已删除示教程序'
     },
     importProgram() {
@@ -79,26 +80,24 @@ export default {
       this.playbackMessage = this.teaching ? '拖动示教中' : '已退出示教'
     },
     addPoint() {
-      this.points.push(createPoint(this.nextPointId))
-      this.nextPointId += 1
+      this.points.push(createPoint(this.currentProgram.nextPointId++))
       this.selectedPoint = this.points.length - 1
-      this.dirty = true
+      this.currentProgram.dirty = true
     },
     copyPoint(index) {
       const source = this.points[index]
-      this.points.splice(index + 1, 0, { ...source, id: this.nextPointId, joints: [...source.joints] })
-      this.nextPointId += 1
+      this.points.splice(index + 1, 0, { ...source, id: this.currentProgram.nextPointId++, joints: [...source.joints] })
       this.selectedPoint = index + 1
-      this.dirty = true
+      this.currentProgram.dirty = true
     },
     removePoint(index) {
       if (this.points.length <= 1) return
       this.points.splice(index, 1)
       this.selectedPoint = Math.min(index, this.points.length - 1)
-      this.dirty = true
+      this.currentProgram.dirty = true
     },
     saveProgram() {
-      this.dirty = false
+      this.currentProgram.dirty = false
       this.playbackMessage = '程序已保存'
     },
     finishTeaching() {
