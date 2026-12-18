@@ -547,12 +547,9 @@
   appearance: none;
 }
 
-.motion-command-layout .motion-command-button {
+.motion-command-group > .motion-command-button,
+.motion-command-group > .motion-command-field {
   width: calc(100% - 5px);
   height: calc(100% - 5px);
   margin: 2.5px;
-}
-
-.motion-command-field > .motion-command-button {
-  width: auto;
 }
