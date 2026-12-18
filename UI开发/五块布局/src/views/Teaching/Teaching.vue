@@ -46,16 +46,17 @@
         </footer>
       </aside>
 
-      <div v-if="currentProgram" class="teaching-column" aria-label="示教编辑区域" @input="markEdited">
+      <div class="teaching-column" aria-label="示教编辑区域" @input="markEdited">
         <section class="teaching-panel teaching-panel-first" aria-label="程序标题、示教操作与示教模式">
           <div class="teaching-title-group">
             <span class="teaching-title-icon" aria-hidden="true">◆</span>
             <label class="teaching-program-name">
               <span>程序</span>
-              <input v-model="currentProgram.name" name="program-name" type="text" aria-label="程序名称">
+              <input v-if="currentProgram" v-model="currentProgram.name" name="program-name" type="text" aria-label="程序名称">
+              <input v-else name="program-name" type="text" value="" aria-label="程序名称" disabled>
             </label>
           </div>
-          <button type="button" class="teaching-action teaching-action--warning" @click="toggleTeaching">
+          <button type="button" class="teaching-action teaching-action--warning" :disabled="!currentProgram && !teaching" @click="toggleTeaching">
             <b>{{ teaching ? 'TEACH OFF' : 'TEACH ON' }}</b>
             <span>{{ teaching ? '退出示教' : '进入示教' }}</span>
           </button>
@@ -95,7 +96,7 @@
           </button>
         </section>
 
-        <section class="teaching-panel teaching-panel-main" aria-label="示教点位编辑表">
+        <section v-if="currentProgram" class="teaching-panel teaching-panel-main" aria-label="示教点位编辑表">
           <div class="teaching-table-wrap">
             <table class="teaching-point-table">
               <thead>
@@ -149,10 +150,10 @@
             </div>
           </div>
         </section>
-      </div>
-      <div v-else class="teaching-empty" role="status">
-        <strong>暂无示教程序</strong>
-        <span>点击左侧「新建」开始编辑</span>
+        <div v-else class="teaching-empty" role="status">
+          <strong>暂无示教程序</strong>
+          <span>点击左侧「新建」开始编辑</span>
+        </div>
       </div>
     </div>
   </section>

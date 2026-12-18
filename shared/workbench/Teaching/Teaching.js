@@ -44,6 +44,7 @@ export default {
       !bench.controls.value.paused && !bench.controls.value.pending &&
       (teaching.value || state.status.enabled))
     const canToggle = computed(() => deviceIdle.value && !busy.value && !bench.controlBusy.value)
+    const canToggleTeaching = computed(() => canToggle.value && (teaching.value || Boolean(currentProgram.value)))
     const canOperate = computed(() => Boolean(teaching.value && canToggle.value && currentProgram.value))
     const canEdit = computed(() => canOperate.value && mode.value === 'EDIT')
     const canAdd = computed(() => canEdit.value && points.value.length < 1000)
@@ -181,7 +182,7 @@ export default {
       if (visible.value && taskNames[value]) bench.log(`任务状态：${taskNames[value]}`)
     })
     return {
-      ...library, sheet, teaching, mode, canToggle, canOperate, canEdit, canAdd, toggleHint,
+      ...library, sheet, teaching, mode, canToggle, canToggleTeaching, canOperate, canEdit, canAdd, toggleHint,
       statusMessage, captureHint, jointLimits, handValue, changeHand,
       formatIndex: index => String(index + 1).padStart(2, '0'),
       toggleTeaching, setMode, addPoint, copyPoint, removePoint, finishTeaching, runProgram,

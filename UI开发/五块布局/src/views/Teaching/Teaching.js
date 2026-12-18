@@ -95,6 +95,7 @@ export default {
       this.playbackMessage = mode === 'drag' ? '拖动示教中' : '编辑示教中'
     },
     markEdited() {
+      if (!this.currentProgram) return
       this.currentProgram.dirty = true
       this.playbackMessage = ''
     },
