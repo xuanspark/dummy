@@ -43,7 +43,7 @@
         <span class="motion-command-code">!HD_ZERO</span>
         <span class="motion-command-label">手爪标定</span>
       </button>
-      <form class="motion-command-field" @submit.prevent="setHandCurrent">
+      <form class="motion-command-field motion-command-field--current" @submit.prevent="setHandCurrent">
         <button class="motion-command-button motion-command-button--accent" type="submit">
           <span class="motion-command-code">!HD_I</span>
           <span class="motion-command-label">电流</span>
@@ -62,7 +62,7 @@
           <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
         </select>
       </div>
-      <div class="motion-command-field motion-command-field--parameter-query">
+      <div class="motion-command-field motion-command-field--parameter-query motion-command-field--limit-query">
         <button class="motion-command-button motion-command-button--accent" type="button" @click="queryParameter('#GETLIMIT', limitQuery)">
           <span class="motion-command-code">#GETLIMIT</span>
           <span class="motion-command-label">查运动限制</span>

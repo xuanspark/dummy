@@ -75,13 +75,13 @@
         </section>
         <section
           class="test-block test-block-four"
-          aria-label="第四块，750像素宽，210像素高，关节滑动控制"
+          aria-label="第四块，750像素宽，190像素高，关节滑动控制"
         >
           <JointSliderPanel @feedback="handleFeedback" />
         </section>
       </template>
       <Teaching v-else />
-      <section class="test-block test-block-five" aria-label="第五块本地终端，750像素宽，230像素高">
+      <section class="test-block test-block-five" aria-label="第五块本地终端，750像素宽，250像素高">
         <TerminalPanel
           :logs="feedbackLogs"
           @clear="clearFeedback"

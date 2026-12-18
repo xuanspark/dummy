@@ -4,27 +4,27 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  grid-template-rows: repeat(5, 31px);
-  align-content: start;
-  gap: 2px;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  row-gap: 2px;
+  --node-width: 38px;
   color: #f7f4fb;
   text-align: center;
 }
 
 .motion-command-group {
   display: grid;
-  gap: 3px;
+  column-gap: 3px;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .motion-command-group--query {
-  grid-template-columns: repeat(5, minmax(0, 1fr)) 1.55fr;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 182px;
 }
 
 .motion-command-group--maintenance {
-  grid-template-columns: 0.85fr 1.2fr 0.85fr 1.2fr 1.2fr 1.7fr 1.7fr;
+  grid-template-columns: 56px 96px 62px 90px 96px minmax(0, 1fr) 134px;
 }
 
 .motion-command-group--parameter-write {
@@ -40,8 +40,7 @@
 }
 
 .motion-command-group--lighting {
-  grid-template-columns: 2.1fr 1.7fr 1fr;
-  column-gap: 1px;
+  grid-template-columns: 1fr 260px 134px;
 }
 
 .motion-command-group--arm {
@@ -66,8 +65,7 @@
   border: 1px solid rgba(219, 237, 255, 0.46);
   border-radius: 4px;
   font-family: inherit;
-  font-size: 10px;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 
 .motion-command-button {
@@ -77,7 +75,7 @@
   justify-content: center;
   gap: 1px;
   overflow: hidden;
-  padding: 0 5px;
+  padding: 0 2px;
   color: #f9fbff;
   background: #365f86;
   border-color: #8fb5d6;
@@ -352,26 +350,23 @@
 .motion-command-code {
   color: #cce6fb;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 10px;
   font-weight: 700;
-  line-height: 1.1;
 }
 
 .motion-command-label {
   color: inherit;
-  font-size: 10px;
-  line-height: 1.15;
 }
 
 .motion-command-field {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--node-width);
+  grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
   overflow: hidden;
   background: rgba(247, 249, 252, 0.1);
 }
 
 .motion-command-field > .motion-command-button {
-  flex: 1 1 auto;
   width: auto;
   border: 0;
   border-radius: 0;
@@ -379,8 +374,8 @@
 
 .motion-command-select,
 .motion-command-input {
-  flex: 0 0 38px;
-  padding: 0 15px 0 4px;
+  padding: 0 1px;
+  font-family: Consolas, "Courier New", monospace;
   border: 0;
   border-left: 1px solid #cdd8e6;
   border-radius: 0;
@@ -391,6 +386,7 @@
 }
 
 .motion-command-select {
+  padding: 0 12px 0 2px;
   appearance: none;
   text-align-last: center;
   background-image:
@@ -404,18 +400,20 @@
 }
 
 .motion-command-field--mode {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 62px;
+  grid-template-columns: minmax(0, 1fr) 112px;
 }
 
-.motion-command-field--mode .motion-command-select {
-  width: auto;
-  flex-basis: auto;
+.motion-command-field--mode .motion-command-select,
+.motion-command-field--rgb-mode .motion-command-select {
+  font-family: inherit;
 }
 
 .motion-command-field--parameter-query {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 36px 44px;
+  grid-template-columns: minmax(0, 1fr) repeat(2, var(--node-width));
+}
+
+.motion-command-field--limit-query {
+  grid-template-columns: minmax(0, 1fr) var(--node-width) 70px;
 }
 
 .motion-command-field--parameter-query .motion-command-select {
@@ -424,12 +422,11 @@
 }
 
 .motion-command-field--parameter-set {
-  display: grid;
-  grid-template-columns: 82px 38px repeat(3, minmax(0, 1fr));
+  grid-template-columns: 78px var(--node-width) repeat(3, minmax(0, 1fr));
 }
 
 .motion-command-field--parameter-set:nth-child(2) {
-  grid-template-columns: 82px 38px repeat(4, minmax(0, 1fr));
+  grid-template-columns: 78px var(--node-width) repeat(4, minmax(0, 1fr));
 }
 
 .motion-command-field--parameter-set > .motion-command-button {
@@ -446,7 +443,7 @@
 .motion-command-parameter {
   display: grid;
   min-width: 0;
-  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: stretch;
   border-left: 1px solid #cdd8e6;
 }
@@ -455,13 +452,15 @@
   display: grid;
   min-width: 0;
   place-items: center;
-  padding: 0 2px;
+  padding: 0 4px;
   color: #f0f7ff;
   background: #37627f;
-  font: 11px Consolas, monospace;
+  font-family: Consolas, monospace;
+  font-weight: 500;
 }
 
 .motion-command-parameter > input {
+  font-family: Consolas, monospace;
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -478,14 +477,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 18px;
   color: #d6e2f0;
-  font-size: 10px;
-}
-
-.motion-command-field--light-mode {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) 1.2fr 58px;
 }
 
 .motion-command-field--light-mode .motion-command-button,
@@ -502,8 +494,7 @@
 }
 
 .motion-command-field--custom-light {
-  display: grid;
-  grid-template-columns: 82px repeat(3, minmax(0, 1fr));
+  grid-template-columns: 88px repeat(3, minmax(0, 1fr));
 }
 
 .motion-command-field--custom-light .motion-command-parameter > span {
@@ -546,13 +537,6 @@
 .motion-command-layout input[type='number']::-webkit-outer-spin-button {
   margin: 0;
   appearance: none;
-}
-
-.motion-command-group > .motion-command-button,
-.motion-command-group > .motion-command-field {
-  width: calc(100% - 5px);
-  height: calc(100% - 5px);
-  margin: 2.5px;
 }
 
 /* 浅色命令区：按钮继续使用原有语义色，参数区域改为高对比浅色。 */
@@ -804,30 +788,8 @@
 }
 
 /* 为第三块中较窄的按钮组保留完整命令名和参数名称。 */
-.motion-command-group--maintenance > .motion-command-field:nth-child(4) {
+.motion-command-field--current {
   grid-template-columns: minmax(0, 1fr) 34px 16px;
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(4) .motion-command-code,
-.motion-command-group--maintenance > .motion-command-field:nth-child(4) .motion-command-label {
-  font-size: 9px;
-}
-
-.motion-command-field--parameter-query {
-  grid-template-columns: minmax(0, 1fr) 32px 40px;
-}
-
-.motion-command-field--parameter-query .motion-command-code,
-.motion-command-field--parameter-query .motion-command-label {
-  font-size: 9px;
-}
-
-.motion-command-field--parameter-query .motion-command-select {
-  padding: 0 10px 0 2px;
-  font-size: 9px;
-  background-position:
-    calc(100% - 7px) 50%,
-    calc(100% - 3px) 50%;
 }
 
 /* RGB_ON、RGB_OFF、RGB_MODE 是三个独立按钮，保持各自的边界和间距。 */
@@ -850,7 +812,7 @@
   display: grid;
   min-width: 0;
   min-height: 0;
-  grid-template-columns: minmax(0, 1fr) 58px;
+  grid-template-columns: minmax(0, 1fr) 68px;
   gap: 0;
   overflow: hidden;
   border: 1px solid #70a2c5;
@@ -886,76 +848,4 @@
 
 .motion-command-button--pid .motion-command-code {
   color: #5a467d;
-}
-
-.motion-command-field--mode {
-  grid-template-columns: minmax(0, 1fr) 82px;
-}
-
-.motion-command-field--mode .motion-command-select {
-  padding: 0 12px 0 3px;
-  font-size: 9px;
-}
-
-.motion-command-group--lighting > .motion-command-field--custom-light,
-.motion-command-group--lighting > .motion-command-field--online {
-  width: calc(100% - 2px);
-  margin-inline: 1px;
-}
-
-/* 统一第三块按钮的行列间距和字号，保证按钮组边界清晰且尺寸一致。 */
-.motion-command-layout {
-  grid-template-rows: repeat(5, minmax(0, 1fr));
-  row-gap: 2px;
-  column-gap: 0;
-}
-
-.motion-command-group {
-  row-gap: 2px;
-  column-gap: 3px;
-}
-
-.motion-command-group > .motion-command-button,
-.motion-command-group > .motion-command-field {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-}
-
-.motion-command-group--lighting {
-  column-gap: 3px;
-}
-
-.motion-command-group--lighting > .motion-command-field--custom-light,
-.motion-command-group--lighting > .motion-command-field--online {
-  width: 100%;
-  margin-inline: 0;
-}
-
-.motion-command-layout .motion-command-button,
-.motion-command-layout .motion-command-select,
-.motion-command-layout .motion-command-input,
-.motion-command-layout .motion-command-parameter > span,
-.motion-command-layout .motion-command-parameter > input,
-.motion-command-layout .motion-command-unit {
-  font-size: 12px !important;
-}
-
-.motion-command-layout .motion-command-code,
-.motion-command-layout .motion-command-label {
-  font-size: 12px !important;
-}
-
-.motion-command-layout .motion-command-button {
-  padding-right: 1px;
-  padding-left: 1px;
-}
-
-.motion-command-group--parameter-write .motion-command-parameter {
-  grid-template-columns: 38px minmax(0, 1fr);
-}
-
-.motion-command-group--parameter-write .motion-command-parameter > span {
-  padding-right: 1px;
-  padding-left: 1px;
 }

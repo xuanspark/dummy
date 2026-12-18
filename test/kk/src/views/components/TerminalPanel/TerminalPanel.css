@@ -1,38 +1,36 @@
 .terminal-panel {
-  display: flex;
+  display: grid;
   width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
   box-sizing: border-box;
-  flex-direction: column;
-  gap: 3px;
-  padding: 4px 6px;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 34px minmax(0, 1fr);
+  gap: 5px 10px;
+  padding: 5px 8px 7px;
   color: #eef6ff;
   background: #111d2e;
   font-family: 'Segoe UI', sans-serif;
-  font-size: 12px;
   text-align: left;
+  font-weight: 600;
 }
 
 .terminal-panel-header,
 .terminal-panel-title,
-.terminal-panel-actions,
 .terminal-panel-input {
   display: flex;
   align-items: center;
 }
 
 .terminal-panel-header {
-  min-height: 18px;
-  flex: none;
-  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 .terminal-panel-title {
   gap: 6px;
   color: #ffffff;
-  font-size: 13px;
   font-weight: 700;
 }
 
@@ -44,21 +42,15 @@
   box-shadow: 0 0 7px rgba(85, 170, 255, 0.8);
 }
 
-.terminal-panel-actions {
-  min-width: 0;
-  gap: 5px;
-}
-
 .terminal-panel-status {
   color: #8fb4d4;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 11px;
-  letter-spacing: 0.4px;
 }
 
-.terminal-panel-clear,
 .terminal-panel-input button {
   display: flex;
+  flex: 0 0 64px;
+  height: 100%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -68,44 +60,27 @@
   background: #1d344d;
   cursor: pointer;
   font: inherit;
+  gap: 1px;
+  padding: 0 4px;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
-.terminal-panel-clear {
-  min-width: 48px;
-  height: 24px;
-  padding: 1px 3px;
-  line-height: 1;
-}
-
-.terminal-panel-clear span:first-child,
 .terminal-panel-input button span:first-child {
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 10px;
-  letter-spacing: 0.2px;
+  font-weight: 700;
 }
 
-.terminal-panel-clear span:last-child,
-.terminal-panel-input button span:last-child {
-  font-size: 10px;
-}
-
-.terminal-panel-clear:hover:not(:disabled),
-.terminal-panel-input button:hover:not(:disabled) {
-  border-color: #8fd7ff;
-  background: #2c5274;
-}
-
-.terminal-panel-clear:disabled,
 .terminal-panel-input button:disabled {
   cursor: default;
-  opacity: 0.45;
+  opacity: 0.68;
 }
 
 .terminal-panel-output {
+  grid-column: 1 / -1;
   display: flex;
   min-width: 0;
   min-height: 0;
-  flex: 1;
   flex-direction: column;
   gap: 2px;
   overflow-x: hidden;
@@ -181,16 +156,14 @@
 }
 
 .terminal-panel-input {
-  min-height: 24px;
-  flex: none;
-  gap: 5px;
+  min-width: 0;
+  gap: 4px;
 }
 
 .terminal-panel-prompt {
   flex: none;
   color: #5af;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 12px;
   font-weight: 700;
 }
 
@@ -198,15 +171,14 @@
   min-width: 0;
   flex: 1;
   box-sizing: border-box;
-  height: 24px;
+  height: 100%;
   padding: 2px 8px;
   border: 1px solid #4b6884;
   border-radius: 4px;
   outline: none;
   color: #e0e0e0;
   background: #1d344d;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 12px;
+  font-family: Consolas, "Microsoft YaHei", monospace;
 }
 
 .terminal-panel-input input:focus {
@@ -216,17 +188,6 @@
 
 .terminal-panel-input input::placeholder {
   color: #91a9bd;
-}
-
-.terminal-panel-input button {
-  height: 24px;
-  min-width: 52px;
-  padding: 2px 8px;
-  border-color: #4db58a;
-  color: #ffffff;
-  background: #287b61;
-  font-weight: 700;
-  line-height: 1.05;
 }
 
 /* 浅色终端：保留日志状态色，提升输入区和输出区的可读性。 */
@@ -243,14 +204,12 @@
   color: #557185;
 }
 
-.terminal-panel-clear,
 .terminal-panel-input button {
   border-color: #8eaabd;
   color: #24445a;
   background: #e5eff4;
 }
 
-.terminal-panel-clear:hover:not(:disabled),
 .terminal-panel-input button:hover:not(:disabled) {
   border-color: #5f9bb5;
   background: #d5e9f1;
@@ -313,13 +272,13 @@
   color: #7890a0;
 }
 
-.terminal-panel-input button {
+.terminal-panel-input button[type='submit'] {
   border-color: #4b9b7a;
   color: #f7fffb;
   background: #2f8568;
 }
 
-.terminal-panel-input button:hover:not(:disabled) {
+.terminal-panel-input button[type='submit']:hover:not(:disabled) {
   border-color: #75c9a2;
   background: #3a9b7a;
 }

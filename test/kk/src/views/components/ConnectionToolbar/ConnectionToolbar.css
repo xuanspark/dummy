@@ -1,293 +1,70 @@
+/* 连接栏采用白色外卡片和深色字段标题，保持单行紧凑布局。 */
 .connection-toolbar {
   display: grid;
   width: 100%;
   height: 100%;
-  grid-template-columns: 132px 132px minmax(0, 1fr) 158px;
-  align-items: center;
-  gap: 6px;
-  padding: 0 8px;
-  color: #f4fbff;
-  font-size: 12px;
+  grid-template-columns: 166px 124px minmax(0, 1fr) 145px;
+  grid-template-rows: 36px;
+  align-content: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: 1px solid #d7e0e8;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(55, 79, 98, 0.14);
+  color: #162235;
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: 0;
-  text-align: left;
+  text-align: center;
+  white-space: nowrap;
 }
 
-.toolbar-port-group,
-.toolbar-baud-group,
-.toolbar-actions,
-.toolbar-status-group {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-}
-
+/* 端口与波特率采用统一的分段卡片布局，减少重复边框和视觉噪声。 */
 .toolbar-port-group,
 .toolbar-baud-group {
-  height: 38px;
-  gap: 7px;
-  padding: 0 8px;
-  border: 1px solid rgba(202, 232, 247, 0.42);
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #a5b5c1;
   border-radius: 6px;
-  background: rgba(18, 47, 65, 0.72);
-  white-space: nowrap;
 }
 
 .toolbar-port-group {
-  gap: 4px;
-  padding: 0 4px;
+  grid-template-columns: 42px minmax(0, 1fr) 62px;
+}
+
+.toolbar-baud-group {
+  grid-template-columns: 48px minmax(0, 1fr);
 }
 
 .toolbar-field-label {
-  flex: none;
-  color: #d2e8f2;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.toolbar-port-status {
-  flex: 0 0 auto;
-  overflow: visible;
-  color: #ffe0a6;
-  font-size: 11px;
-  text-overflow: clip;
-  white-space: nowrap;
-}
-
-.toolbar-refresh-button,
-.toolbar-button {
-  display: inline-flex;
-  height: 34px;
-  flex: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 0 7px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  color: #f8fcff;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 650;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
-}
-
-.toolbar-refresh-button {
-  margin-left: auto;
-  color: #d5edf1;
-  background: #2e6682;
-}
-
-.toolbar-port-group .toolbar-refresh-button {
-  padding: 0 4px;
-  font-size: 10px;
-}
-
-.toolbar-port-group .toolbar-button-code {
-  font-size: 10px;
-}
-
-.toolbar-button-code {
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.toolbar-refresh-button:hover,
-.toolbar-refresh-button.is-refreshing {
-  background: #3c84a5;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #162235;
 }
 
 .toolbar-baud-group select {
-  width: 82px;
-  height: 30px;
-  margin-left: auto;
-  padding: 0 18px 0 4px;
-  border: 1px solid rgba(215, 239, 250, 0.52);
-  border-radius: 4px;
-  outline: none;
-  color: #f5fbff;
-  background: #2d5c78;
-  font-size: 11px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 17px 0 5px;
+  border: 0;
+  border-radius: 0;
   appearance: none;
-  text-align: center;
-  text-align-last: center;
+  color: inherit;
+  background-color: #fff;
   background-image:
-    linear-gradient(45deg, transparent 50%, #d7edf0 50%),
-    linear-gradient(135deg, #d7edf0 50%, transparent 50%);
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position:
-    calc(100% - 9px) 50%,
+    calc(100% - 10px) 50%,
     calc(100% - 5px) 50%;
   background-repeat: no-repeat;
-  background-size: 4px 4px, 4px 4px;
+  background-size: 5px 5px;
+  text-align: center;
+  text-align-last: center;
   cursor: pointer;
-}
-
-.toolbar-baud-group select:focus-visible,
-.toolbar-refresh-button:focus-visible,
-.toolbar-button:focus-visible {
-  outline: 2px solid #b8e6ff;
-  outline-offset: 1px;
-}
-
-.toolbar-baud-group option {
-  color: #edf7fa;
-  background: #18333d;
-}
-
-.toolbar-actions {
-  justify-content: flex-start;
-  gap: 6px;
-}
-
-.toolbar-button:hover {
-  transform: translateY(-1px);
-}
-
-.toolbar-button--connect {
-  min-width: 76px;
-  flex: 1 1 0;
-  border-color: #5de0c1;
-  color: #d6f6eb;
-  background: #159a82;
-  box-shadow: inset 0 -2px 0 rgba(0, 57, 47, 0.4);
-}
-
-.toolbar-button--connect:hover,
-.toolbar-button--connect.is-connected {
-  background: #1fb395;
-  border-color: #8bf4d8;
-}
-
-.toolbar-button--stop {
-  min-width: 68px;
-  flex: 1 1 0;
-  border-color: #ff9b9f;
-  color: #ffe2df;
-  background: #d24f5a;
-  box-shadow: inset 0 -2px 0 rgba(92, 16, 25, 0.4);
-}
-
-.toolbar-button--stop:hover {
-  background: #e06b72;
-  border-color: #ffc0c3;
-}
-
-.toolbar-button--pause {
-  min-width: 58px;
-  flex: 1 1 0;
-  border-color: #ffd37b;
-  color: #fff0ce;
-  background: #bb812d;
-  box-shadow: inset 0 -2px 0 rgba(91, 54, 9, 0.42);
-}
-
-.toolbar-button--pause:hover {
-  background: #d39a3a;
-  border-color: #ffe5ad;
-}
-
-.toolbar-button--resume {
-  min-width: 74px;
-  flex: 1 1 0;
-  border-color: #9bd4ff;
-  color: #e0f1ff;
-  background: #2d82c5;
-  box-shadow: inset 0 -2px 0 rgba(10, 49, 91, 0.4);
-}
-
-.toolbar-button--resume:hover {
-  background: #4599d8;
-  border-color: #c2e6ff;
-}
-
-.toolbar-status-group {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.toolbar-status-card {
-  display: grid;
-  min-width: 0;
-  gap: 2px;
-  padding: 4px 6px;
-  border: 1px solid rgba(202, 232, 247, 0.42);
-  border-radius: 5px;
-  background: rgba(18, 47, 65, 0.34);
-}
-
-.toolbar-status-label {
-  color: #d2e8f2;
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-.toolbar-status-value {
-  overflow: hidden;
-  color: #ffe0a6;
-  font-size: 11px;
-  font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.toolbar-status-value.is-connected {
-  color: #a8f0cf;
-}
-
-.toolbar-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
-@keyframes toolbar-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toolbar-refresh-button.is-refreshing span:first-child {
-    animation-duration: 1200ms;
-  }
-
-  .toolbar-button {
-    transition: none;
-  }
-}
-
-/* 浅色连接栏：保留连接、急停、暂停和恢复按钮的状态色。 */
-.connection-toolbar {
-  color: #203b50;
-}
-
-.toolbar-port-group,
-.toolbar-baud-group {
-  border-color: #9fb8c7;
-  background: #e5eff4;
-}
-
-.toolbar-field-label,
-.toolbar-status-label {
-  color: #3e5d72;
-}
-
-.toolbar-baud-group select {
-  border-color: #9bb6c5;
-  color: #1d3b51;
-  background-color: #d4e4ec;
-  background-image:
-    linear-gradient(45deg, transparent 50%, #486a7d 50%),
-    linear-gradient(135deg, #486a7d 50%, transparent 50%);
 }
 
 .toolbar-baud-group option {
@@ -295,741 +72,190 @@
   background: #eef5f8;
 }
 
-.toolbar-status-value {
-  color: #956a24;
-}
-
-.toolbar-status-value.is-connected {
-  color: #26785d;
-}
-
-.toolbar-status-card {
-  border-color: #9fb8c7;
-  background: #e5eff4;
-}
-
-.toolbar-port-group,
-.toolbar-baud-group {
-  border-color: #91afbf;
-  border-radius: 8px;
-  background: #edf5f8;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(70, 107, 126, 0.08);
-}
-
-.toolbar-port-group {
+/* 统一连接栏字号与颜色，所有可见文字以波特率显示为基准。 */
+.toolbar-actions,
+.toolbar-status-group {
+  display: grid;
   gap: 4px;
-  padding: 0 4px;
 }
 
-.toolbar-field-label {
-  color: #294e65;
-  font-weight: 700;
+.toolbar-actions {
+  grid-template-columns: 80px repeat(3, minmax(0, 1fr));
 }
 
-.toolbar-port-status {
-  padding: 2px 3px;
-  border: 1px solid #ddc27f;
-  border-radius: 4px;
-  color: #825f1d;
-  background: #fff0c9;
-  line-height: 1;
-}
-
-.toolbar-refresh-button {
-  min-width: 48px;
-  border-color: #91afbf;
-  color: #244d65;
-  background: #c7e0ea;
-  box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.16);
-}
-
-.toolbar-refresh-button:hover,
-.toolbar-refresh-button.is-refreshing {
-  border-color: #6f9cb2;
-  background: #d8ebf2;
-}
-
-.toolbar-baud-group {
-  gap: 7px;
-  padding: 0 7px;
-}
-
-.toolbar-baud-group select {
-  width: auto;
-  min-width: 0;
-  flex: 1 1 auto;
-  border-color: #8faebe;
-  border-radius: 5px;
-  background-color: #d8e8f0;
-  box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.12);
-}
-
-/* 端口与波特率采用统一的分段卡片布局，减少重复边框和视觉噪声。 */
-.toolbar-port-group,
-.toolbar-baud-group {
-  display: grid;
-  height: 38px;
-  gap: 0;
-  padding: 0;
-  border-color: #8eafbf;
-  border-radius: 10px;
-  background: #f5fafc;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 1px 2px rgba(70, 107, 126, 0.1);
-  overflow: hidden;
-}
-
-.toolbar-field-label {
-  display: inline-flex;
-  height: 26px;
-  align-items: center;
-  justify-content: center;
-  padding: 0 1px;
-  border-radius: 5px;
-  color: #2a5268;
-  background: #dcecf2;
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.toolbar-port-group {
-  grid-template-columns: 32px minmax(0, 1fr) 48px;
-}
-
-.toolbar-port-status {
-  display: inline-flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  color: #99671a;
-  background: transparent;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.toolbar-port-status::before {
-  width: 5px;
-  height: 5px;
-  margin-right: 2px;
-  border-radius: 50%;
-  background: #d2a03a;
-  box-shadow: 0 0 0 2px rgba(210, 160, 58, 0.16);
-  content: '';
-}
-
-.toolbar-refresh-button {
-  width: 48px;
-  min-width: 0;
-  height: 30px;
-  margin: 0;
-  padding: 0 2px;
-  border-width: 0 0 0 1px;
-  border-color: #8eafbf;
-  border-radius: 0;
-  color: #24506a;
-  background: #d7eaf1;
-  box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.13);
-}
-
-.toolbar-refresh-button:hover,
-.toolbar-refresh-button.is-refreshing {
-  border-color: #6f9db2;
-  background: #e1f1f5;
-}
-
-.toolbar-baud-group {
-  grid-template-columns: 42px minmax(0, 1fr);
-}
-
-.toolbar-baud-group select {
-  width: 100%;
-  height: 30px;
-  min-width: 0;
-  margin: 0;
-  padding: 0 17px 0 4px;
-  border-color: #8eafbf;
-  border-width: 0 0 0 1px;
-  border-radius: 7px;
-  color: #1f465e;
-  background-color: #e2f0f5;
-  box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.11);
-}
-
+.toolbar-refresh-button,
+.toolbar-button,
 .toolbar-status-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  height: 36px;
-  gap: 0;
-  align-items: center;
-  padding: 0 4px 0 9px;
-  border-color: #9bb8c6;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #f8fcfd, #e8f3f7);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 1px 2px rgba(70, 107, 126, 0.08);
-  overflow: hidden;
-}
-
-.toolbar-status-card::before {
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 5px;
-  width: 3px;
-  border-radius: 999px;
-  background: #d2a03a;
-  content: '';
-}
-
-.toolbar-status-card:nth-child(2)::before {
-  background: #6c9eb7;
-}
-
-.toolbar-status-label {
-  min-width: 0;
-  overflow: hidden;
-  color: #557285;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.15px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.toolbar-status-value {
   display: flex;
-  min-width: 0;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  overflow: hidden;
-  color: #99671a;
-  font-size: 11px;
-  font-weight: 800;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  gap: 2px;
+  padding: 0 2px;
 }
 
-.toolbar-status-value::before {
-  width: 5px;
-  height: 5px;
-  flex: none;
-  border-radius: 50%;
-  background: #d2a03a;
-  box-shadow: 0 0 0 2px rgba(210, 160, 58, 0.14);
-  content: '';
+.toolbar-refresh-button,
+.toolbar-button {
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
 
-.toolbar-status-card:nth-child(2) .toolbar-status-value {
-  color: #4d7085;
+.toolbar-button-code {
+  font-family: Consolas, 'Courier New', monospace;
 }
 
-.toolbar-status-card:nth-child(2) .toolbar-status-value::before {
-  background: #6c9eb7;
-  box-shadow: 0 0 0 2px rgba(108, 158, 183, 0.14);
+.toolbar-refresh-button {
+  border: 0;
+  border-left: 1px solid #a5b5c1;
+  color: inherit;
+  background: #fff;
 }
 
-.toolbar-status-value.is-connected {
-  color: #26785d;
+.toolbar-refresh-button:hover,
+.toolbar-refresh-button.is-refreshing {
+  color: #0f4d70;
+  background: #edf5fa;
 }
 
-.toolbar-status-value.is-connected::before {
-  background: #4aa97e;
-  box-shadow: 0 0 0 2px rgba(74, 169, 126, 0.14);
+.toolbar-baud-group select:focus-visible,
+.toolbar-refresh-button:focus-visible,
+.toolbar-button:focus-visible {
+  outline: 2px solid #28789e;
+  outline-offset: -2px;
 }
 
 /* 进一步降低按钮明度差，保留不同操作的语义色。 */
-.toolbar-refresh-button {
-  color: #24465a;
-  background: #c4dce7;
+.toolbar-button {
+  border: 1px solid;
+  border-radius: 6px;
+  box-shadow: inset 0 -2px 0 rgba(51, 78, 99, 0.12);
 }
 
-.toolbar-refresh-button:hover,
-.toolbar-refresh-button.is-refreshing {
-  background: #d4e8f0;
+@media (prefers-reduced-motion: no-preference) {
+  .toolbar-button:hover {
+    transform: translateY(-1px);
+  }
 }
 
+/* 浅色连接栏：保留连接、急停、暂停和恢复按钮的状态色。 */
 .toolbar-button--connect {
-  border-color: #4d9b80;
-  color: #174c3a;
-  background: #b5dfcf;
-  box-shadow: inset 0 -2px 0 rgba(44, 112, 86, 0.18);
-}
-
-.toolbar-button--connect:hover,
-.toolbar-button--connect.is-connected {
-  border-color: #69b99a;
-  background: #c8ebdc;
-}
-
-.toolbar-button--stop {
-  border-color: #c47b85;
-  color: #6c2b35;
-  background: #f0c5ca;
-  box-shadow: inset 0 -2px 0 rgba(145, 53, 64, 0.14);
-}
-
-.toolbar-button--stop:hover {
-  border-color: #d99aa1;
-  background: #f7d6da;
-}
-
-.toolbar-button--pause {
-  border-color: #c39a53;
-  color: #664713;
-  background: #f0d9a9;
-  box-shadow: inset 0 -2px 0 rgba(145, 100, 27, 0.14);
-}
-
-.toolbar-button--pause:hover {
-  border-color: #d4b271;
-  background: #f6e5c2;
-}
-
-.toolbar-button--resume {
-  border-color: #6b9ec5;
-  color: #1e4e73;
-  background: #bfdcf1;
-  box-shadow: inset 0 -2px 0 rgba(36, 89, 131, 0.14);
-}
-
-.toolbar-button--resume:hover {
-  border-color: #8ab7d8;
-  background: #d4e8f7;
-}
-
-/* 状态卡片改为上下两行，避免标题和状态值被左右分栏压缩。 */
-.toolbar-status-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  padding: 2px 4px 2px 9px;
-}
-
-.toolbar-status-label,
-.toolbar-status-value {
-  width: 100%;
-  overflow: visible;
-  text-overflow: clip;
-  white-space: nowrap;
-}
-
-.toolbar-status-label {
-  text-align: center;
-}
-
-.toolbar-status-value {
-  justify-content: center;
-}
-
-/* 连接栏采用白色外卡片和深色字段标题，保持单行紧凑布局。 */
-.connection-toolbar {
-  display: flex;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
-  color: #162235;
-  background: #ffffff;
-  border: 1px solid #d7e0e8;
-  border-radius: 12px;
-  box-shadow: 0 3px 8px rgba(55, 79, 98, 0.14);
-}
-
-.connection-toolbar .toolbar-port-group,
-.connection-toolbar .toolbar-baud-group {
-  display: grid;
-  flex: 0 0 auto;
-  height: 36px;
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 2px solid #111827;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: none;
-}
-
-.connection-toolbar .toolbar-port-group {
-  width: 204px;
-  grid-template-columns: 55px minmax(0, 1fr) 68px;
-}
-
-.connection-toolbar .toolbar-baud-group {
-  width: 165px;
-  grid-template-columns: 63px minmax(0, 1fr);
-}
-
-.connection-toolbar .toolbar-field-label {
-  display: flex;
-  width: auto;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  padding: 0 5px;
-  border: 0;
-  border-radius: 0;
-  color: #ffffff;
-  background: #111827;
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.connection-toolbar .toolbar-port-status {
-  display: flex;
-  min-width: 0;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  padding: 0 4px;
-  border: 0;
-  border-radius: 0;
-  color: #b36b00;
-  background: #ffffff;
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.connection-toolbar .toolbar-port-status::before {
-  width: 6px;
-  height: 6px;
-  margin-right: 3px;
-  border-radius: 50%;
-  background: #f0a51b;
-  box-shadow: 0 0 0 2px rgba(240, 165, 27, 0.18);
-}
-
-.connection-toolbar .toolbar-port-group .toolbar-refresh-button {
-  display: flex;
-  width: auto;
-  min-width: 0;
-  height: 100%;
-  margin: 0;
-  padding: 0 2px;
-  border-width: 0 0 0 1px;
-  border-color: #111827;
-  border-radius: 0;
-  color: #142239;
-  background: #ffffff;
-  box-shadow: none;
-  font-size: 9px;
-}
-
-.connection-toolbar .toolbar-port-group .toolbar-refresh-button:hover,
-.connection-toolbar .toolbar-port-group .toolbar-refresh-button.is-refreshing {
-  color: #0f4d70;
-  background: #edf5fa;
-}
-
-.connection-toolbar .toolbar-port-group .toolbar-refresh-button {
-  font-size: 12px;
-  line-height: 1;
-}
-
-.connection-toolbar .toolbar-port-group .toolbar-button-code {
-  font-size: 9px;
-}
-
-.connection-toolbar .toolbar-baud-group select {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0 22px 0 10px;
-  border: 0;
-  border-left: 1px solid #111827;
-  border-radius: 0;
-  color: #172238;
-  background-color: #ffffff;
-  background-image:
-    linear-gradient(45deg, transparent 50%, #111827 50%),
-    linear-gradient(135deg, #111827 50%, transparent 50%);
-  background-position:
-    calc(100% - 11px) 50%,
-    calc(100% - 6px) 50%;
-  background-repeat: no-repeat;
-  background-size: 5px 5px, 5px 5px;
-  font-size: 12px;
-  font-weight: 700;
-  text-align: left;
-  text-align-last: left;
-}
-
-.connection-toolbar .toolbar-actions {
-  display: flex;
-  min-width: 0;
-  flex: 1 1 auto;
-  gap: 3px;
-}
-
-.connection-toolbar .toolbar-button {
-  min-width: 0;
-  height: 34px;
-  flex: 1 1 0;
-  gap: 2px;
-  padding: 0 2px;
-  border-radius: 6px;
-  font-size: 8px;
-}
-
-.connection-toolbar .toolbar-button-code {
-  font-size: 9px;
-}
-
-.connection-toolbar .toolbar-status-group {
-  display: grid;
-  width: 124px;
-  min-width: 124px;
-  height: 34px;
-  flex: 0 0 124px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3px;
-}
-
-.connection-toolbar .toolbar-status-card {
-  display: flex;
-  min-width: 0;
-  height: 34px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  padding: 1px 2px 1px 6px;
-  border: 1px solid #c8d5de;
-  border-radius: 6px;
-  background: #f7fafc;
-  box-shadow: none;
-}
-
-.connection-toolbar .toolbar-status-label,
-.connection-toolbar .toolbar-status-value {
-  width: 100%;
-  overflow: hidden;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.connection-toolbar .toolbar-status-label {
-  color: #52687b;
-  font-size: 8px;
-}
-
-.connection-toolbar .toolbar-status-value {
-  justify-content: center;
-  color: #9b690f;
-  font-size: 9px;
-}
-
-.connection-toolbar .toolbar-status-card::before {
-  top: 7px;
-  bottom: 7px;
-  left: 3px;
-  width: 2px;
-}
-
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-enabled {
-  color: #237354;
-}
-
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-enabled::before {
-  background: #3d9b72;
-  box-shadow: 0 0 0 2px rgba(61, 155, 114, 0.14);
-}
-
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-disabled {
-  color: #627386;
-}
-
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-disabled::before {
-  background: #91a0ad;
-  box-shadow: 0 0 0 2px rgba(145, 160, 173, 0.14);
-}
-
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-paused {
-  color: #9a6a16;
-}
-
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-paused::before {
-  background: #d39a2b;
-  box-shadow: 0 0 0 2px rgba(211, 154, 43, 0.14);
-}
-
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-stopped {
-  color: #a4424d;
-}
-
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-stopped::before {
-  background: #c65a65;
-  box-shadow: 0 0 0 2px rgba(198, 90, 101, 0.14);
-}
-
-/* 统一连接栏字号与颜色，所有可见文字以波特率显示为基准。 */
-.connection-toolbar {
-  color: #162235;
-  background: #ffffff;
-}
-
-.connection-toolbar .toolbar-port-group,
-.connection-toolbar .toolbar-baud-group {
-  border-color: #a5b5c1;
-  background: #ffffff;
-}
-
-.connection-toolbar .toolbar-port-group {
-  width: 190px;
-  grid-template-columns: 54px minmax(0, 1fr) 64px;
-}
-
-.connection-toolbar .toolbar-baud-group {
-  width: 145px;
-  grid-template-columns: 58px minmax(0, 1fr);
-}
-
-.connection-toolbar .toolbar-field-label,
-.connection-toolbar .toolbar-port-status,
-.connection-toolbar .toolbar-refresh-button,
-.connection-toolbar .toolbar-refresh-button .toolbar-button-code,
-.connection-toolbar .toolbar-baud-group select,
-.connection-toolbar .toolbar-button,
-.connection-toolbar .toolbar-button .toolbar-button-code,
-.connection-toolbar .toolbar-status-label,
-.connection-toolbar .toolbar-status-value {
-  font-size: 12px;
-}
-
-.connection-toolbar .toolbar-field-label {
-  color: #ffffff;
-  background: #162235;
-  font-weight: 700;
-}
-
-.connection-toolbar .toolbar-port-status {
-  color: #a36508;
-  font-weight: 700;
-}
-
-.connection-toolbar .toolbar-port-status::before {
-  background: #e4a21a;
-  box-shadow: 0 0 0 2px rgba(228, 162, 26, 0.16);
-}
-
-.connection-toolbar .toolbar-port-group .toolbar-refresh-button {
-  border-color: #162235;
-  color: #162235;
-  background: #ffffff;
-  font-weight: 700;
-}
-
-.connection-toolbar .toolbar-port-group .toolbar-refresh-button:hover,
-.connection-toolbar .toolbar-port-group .toolbar-refresh-button.is-refreshing {
-  color: #0f4d70;
-  background: #edf5fa;
-}
-
-.connection-toolbar .toolbar-baud-group select {
-  border-left-color: #162235;
-  color: #162235;
-  background-color: #ffffff;
-  font-weight: 700;
-}
-
-.connection-toolbar .toolbar-actions {
-  gap: 4px;
-}
-
-.connection-toolbar .toolbar-button {
-  height: 34px;
-  padding: 0 2px;
-  border-color: #9eafbb;
-  color: #203447;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.connection-toolbar .toolbar-button--connect {
   border-color: #70b49b;
   color: #175b45;
   background: #c6e8da;
 }
 
-.connection-toolbar .toolbar-button--connect:hover,
-.connection-toolbar .toolbar-button--connect.is-connected {
+.toolbar-button--connect:hover,
+.toolbar-button--connect.is-connected {
   border-color: #4f9c80;
   background: #d6f0e5;
 }
 
-.connection-toolbar .toolbar-button--stop {
+.toolbar-button--stop {
   border-color: #d18d96;
   color: #71313b;
   background: #f0ccd1;
 }
 
-.connection-toolbar .toolbar-button--stop:hover {
+.toolbar-button--stop:hover {
   border-color: #bd6873;
   background: #f7dce0;
 }
 
-.connection-toolbar .toolbar-button--pause {
+.toolbar-button--pause {
   border-color: #d1aa66;
   color: #6a4c18;
   background: #f1dfb7;
 }
 
-.connection-toolbar .toolbar-button--pause:hover {
+.toolbar-button--pause:hover {
   border-color: #bd9143;
   background: #f7e9ca;
 }
 
-.connection-toolbar .toolbar-button--resume {
+.toolbar-button--resume {
   border-color: #83afd1;
   color: #24567c;
   background: #c9e0f2;
 }
 
-.connection-toolbar .toolbar-button--resume:hover {
+.toolbar-button--resume:hover {
   border-color: #5f92b7;
   background: #dcecf8;
 }
 
-.connection-toolbar .toolbar-status-group {
-  width: 142px;
-  min-width: 142px;
-  flex-basis: 142px;
-  gap: 4px;
+/* 状态卡片改为上下两行，避免标题和状态值被左右分栏压缩。 */
+.toolbar-status-group {
+  grid-template-columns: 65px 1fr;
 }
 
-.connection-toolbar .toolbar-status-card {
-  border-color: #b7c5cf;
+.toolbar-status-card {
+  position: relative;
+  padding-left: 6px;
+  border: 1px solid #b7c5cf;
+  border-radius: 6px;
+  color: #506777;
   background: #f8fbfc;
 }
 
-.connection-toolbar .toolbar-status-label,
-.connection-toolbar .toolbar-status-value {
-  overflow: visible;
-  text-overflow: clip;
-  white-space: nowrap;
-}
-
-.connection-toolbar .toolbar-status-label {
-  color: #506777;
-  font-weight: 700;
-}
-
-.connection-toolbar .toolbar-status-value {
+.toolbar-port-status,
+.toolbar-status-value {
+  --indicator-color: #e4a21a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   color: #a36508;
-  font-weight: 700;
 }
 
-.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value {
+.toolbar-port-status::before,
+.toolbar-status-value::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--indicator-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--indicator-color) 16%, transparent);
+  content: '';
+}
+
+.toolbar-status-value::after {
+  position: absolute;
+  inset: 7px auto 7px 3px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--indicator-color);
+  content: '';
+}
+
+:where(.toolbar-status-card:nth-child(2)) .toolbar-status-value {
+  --indicator-color: #6c9eb7;
   color: #4c7086;
 }
 
-.connection-toolbar .toolbar-status-value.is-connected {
-  color: #287b5f;
+.toolbar-status-value.is-connected,
+.toolbar-status-value.is-arm-enabled {
+  --indicator-color: #3d9b72;
+  color: #237354;
+}
+
+.toolbar-status-value.is-arm-disabled {
+  --indicator-color: #91a0ad;
+  color: #627386;
+}
+
+.toolbar-status-value.is-arm-paused {
+  --indicator-color: #d39a2b;
+  color: #9a6a16;
+}
+
+.toolbar-status-value.is-arm-stopped {
+  --indicator-color: #c65a65;
+  color: #a4424d;
+}
+
+.toolbar-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

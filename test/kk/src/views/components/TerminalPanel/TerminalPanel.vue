@@ -7,18 +7,7 @@
         <span class="terminal-panel-dot" aria-hidden="true"></span>
         <span>本地终端</span>
       </div>
-      <div class="terminal-panel-actions">
-        <span class="terminal-panel-status">LOCAL PREVIEW</span>
-        <button
-          type="button"
-          class="terminal-panel-clear"
-          :disabled="logs.length === 0"
-          @click="$emit('clear')"
-        >
-          <span>Clear</span>
-          <span>清空终端</span>
-        </button>
-      </div>
+      <span class="terminal-panel-status">LOCAL PREVIEW</span>
     </header>
 
     <form class="terminal-panel-input" @submit.prevent="submitCommand">
@@ -39,6 +28,15 @@
       <button type="submit" :disabled="!command.trim()">
         <span>Send</span>
         <span>发送</span>
+      </button>
+      <button
+        type="button"
+        class="terminal-panel-clear"
+        :disabled="logs.length === 0"
+        @click="$emit('clear')"
+      >
+        <span>Clear</span>
+        <span>清空终端</span>
       </button>
     </form>
 
