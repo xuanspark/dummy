@@ -6,6 +6,7 @@ import threading
 from robot_core.engine import RunControl, run_program
 from robot_core.models import Point, validate_program
 from robot_core.simulator import SimulatedRobot
+from robot_link.readiness import require_task_ready
 
 
 class LocalRuntime:
@@ -46,8 +47,7 @@ class LocalRuntime:
         with self.lock:
             if self.active_id:
                 raise ValueError("已有任务正在执行，基础版不接受多程序排队")
-            if self.device.snapshot()["teaching"]:
-                raise ValueError("请先退出示教模式再运行程序")
+            require_task_ready(self.device.snapshot())
             task_id = self.store.create_task(snapshot, self.mode)
             self.active_id = task_id
             self.control_state = RunControl()

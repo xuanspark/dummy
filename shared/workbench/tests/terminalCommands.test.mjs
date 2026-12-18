@@ -48,7 +48,8 @@ test('终端区分接收明细、完成回执和异常，方向与等级互不�
     rx: ['Status OK STATE:NORMAL', 'Online OK all_online', 'GetLimit Begin STATE:NORMAL',
       'CAN_TX ERROR:0 LAST_ERR:0', 'CAN_BUS WARN:0 PASSIVE:0 OFFLINE:0', 'FAULT:none FINISHED:0'],
     success: ['GetSpeed OK SPEED:5', 'Move OK STATE:NORMAL', 'Status End', 'Online End', 'GetLimit End'],
-    warning: ['Online OK has_offline', 'J[2] NL', 'CAN_BUS WARN:1', 'Warning: high load'],
+    warning: ['Online OK has_offline', 'J[2] NL', 'CAN_BUS WARN:1', 'Warning: high load',
+      'Reboot OK', 'OffsetJ OK all rebooting'],
     error: ['Move Error: busy', 'Move Replaced MODE:2', 'FAULT:arm_feedback_timeout', 'NOT OK'],
   }
   for (const [level, samples] of Object.entries(replies)) {

@@ -1,6 +1,7 @@
 """核验设备快照与ROS消息分别计龄，防止断流期间持续发布的旧值被认为是新数据。"""
 
 import threading
+from unittest.mock import Mock
 
 import pytest
 
@@ -56,3 +57,26 @@ def test_status_before_first_ros_message_is_unknown(monkeypatch):
     assert result["status_age_ms"] is None
     assert result["ros_status_age_ms"] is None
     assert result["connected"] is False
+
+
+@pytest.mark.parametrize("change", [
+    {"enabled": False}, {"requires_review": True}, {"state": "EMERGENCY_STOP"},
+    {"queue": 1}, {"status_age_ms": 3100},
+])
+def test_rejected_submission_creates_no_task_or_action_goal(point_data, change):
+    status = {
+        "connected": True, "enabled": True, "simulation": False, "status_age_ms": 10,
+        "state": "NORMAL", "fault": "none", "requires_review": False,
+        "active": False, "queue": 0, "teaching": False,
+        "nodes": [{"id": n, "online": True, "age_ms": 10} for n in range(1, 8)],
+        **change,
+    }
+    runtime = isolated_runtime(status, ros_gateway.time.monotonic())
+    runtime.client = Mock()
+    runtime.client.wait_for_server.return_value = True
+    runtime.store = Mock()
+    with pytest.raises(ValueError):
+        runtime.submit({"program": {"points": [point_data]}, "options": {}})
+    runtime.store.create_task.assert_not_called()
+    runtime.client.send_goal_async.assert_not_called()
+    assert runtime.active_id is None

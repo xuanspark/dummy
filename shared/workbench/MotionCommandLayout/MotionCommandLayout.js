@@ -1,16 +1,8 @@
 import NodeSelect from './NodeSelect.vue'
 import { request } from '../api.js'
-import { activeFault } from '../diagnostics.mjs'
+import { commandIssue, isQuery, sameDevice } from '../commandPolicy.mjs'
 
 const nodes = [1, 2, 3, 4, 5, 6, 7]
-const isQuery = command => /^#(?:GET|STATUS|ONLINE)/.test(command)
-
-function idle(bench) {
-  const { status } = bench.state
-  const { pending, paused } = bench.controls.value
-  return status.connected && !status.active_task_id && !status.active && !status.queue &&
-    !status.teaching && !pending && !paused && !activeFault(status)
-}
 
 export default {
   name: 'MotionCommandLayout',
@@ -18,10 +10,36 @@ export default {
   props: { bench: { type: Object, required: true } },
   computed: {
     canQuery() {
-      return this.bench.ready.value && !this.bench.controlBusy.value
+      return this.bench.ready.value
     },
     canWrite() {
-      return this.canQuery && idle(this.bench)
+      return this.canRun('#SETLIMIT')
+    },
+    maintenanceHint() {
+      return commandIssue(this.bench.state.status, '#SETLIMIT')
+    },
+    rgbEnabled() {
+      const { connected, rgb_enabled } = this.bench.state.status
+      return connected && typeof rgb_enabled === 'boolean' ? rgb_enabled : null
+    },
+    reportedMode() {
+      const { connected, rgb_mode } = this.bench.state.status
+      return connected && Number.isInteger(rgb_mode) && this.rgbModes[rgb_mode] ? rgb_mode : null
+    },
+    rgbHint() {
+      const enabled = this.rgbEnabled === null ? '开关未知' : this.rgbEnabled ? '开启' : '关闭'
+      const mode = this.reportedMode === null ? '模式未知' : this.rgbModes[this.reportedMode].label
+      return ['设备回读：' + enabled + '，' + mode, this.maintenanceHint].filter(Boolean).join('；')
+    },
+  },
+  watch: {
+    // 仅在设备实际切换灯效或更换串口时同步，普通轮询不能覆盖待提交的选择。
+    reportedMode: {
+      immediate: true,
+      handler(value) { if (value !== null) this.rgbMode = value },
+    },
+    'bench.state.status.log_session_id'() {
+      this.rgbMode = this.reportedMode ?? 11
     },
   },
   data() {
@@ -82,30 +100,17 @@ export default {
       this.bench.log(command + '：' + message, 'error')
     },
     canRun(command) {
-      if (isQuery(command)) return this.canQuery
-      if (command === '!HOME' || command === '!RESET') return this.canWrite && this.bench.canMove.value
-      return this.canWrite
+      return this.canQuery && !commandIssue(this.bench.state.status, command)
     },
-    async run(command, label) {
-      if (!this.canRun(command)) return
-      const { bench } = this
-      if (isQuery(command)) return bench.command(command)
-      const session = bench.state.status.log_session_id
-      const message = command === '!START'
-        ? '启动时若缺少 J7 开度参考，手爪将自动张开再闭合。请确认手爪空载、运动区域已清空。'
-        : `即将执行 ${command}。请核对设备和参数，确认运动区域已清空。`
-      if (!await bench.confirm('确认' + label, message)) return
-      if (bench.state.status.log_session_id !== session || !this.canRun(command)) {
-        return this.reject(command, '设备状态已变化，已取消本次操作')
-      }
-      return bench.command(command, false)
+    run(command, label) {
+      return this.bench.command(command, label)
     },
     async runForNodes(command, selection, parameters, label) {
       if (!this.canRun(command)) return
       const { bench } = this
       const targets = selection === 'all' ? nodes : [Number(selection)]
       const query = isQuery(command)
-      const session = bench.state.status.log_session_id
+      const before = bench.state.status
       if (!query && !await bench.confirm('确认' + label,
         `节点：J${targets.join('、J')}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return
 
@@ -113,13 +118,15 @@ export default {
       return bench.perform(async () => {
         let result
         for (const node of targets) {
-          const { status } = bench.state
-          if (!status.connected || status.log_session_id !== session || (!query && !idle(bench))) {
+          const status = query ? bench.state.status : await request('/status')
+          if (!sameDevice(before, status) || !sameDevice(before, bench.state.status) ||
+            commandIssue(status, command) || bench.controlBusy.value) {
             throw new Error(`设备状态已变化，已停止从 J${node} 开始的后续操作`)
           }
           result = await request('/device/command', 'POST', {
             command: `${command} ${node} ${parameters}`, confirmed: !query,
           })
+          if (result.verified === false) throw new Error('J' + node + ' 写入结果未核实，已停止后续操作')
         }
         return result
       })

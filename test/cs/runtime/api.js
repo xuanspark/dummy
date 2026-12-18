@@ -1,5 +1,6 @@
 // 本文件只参与离线HTML构建，所有请求均在内存与浏览器本地存储中处理。
 import { home, jointLimits, newPoint } from '../source/api.js'
+import { commandIssue, controlAction } from '../source/commandPolicy.mjs'
 export { home, jointLimits, newPoint, taskNames } from '../source/api.js'
 
 const clone = value => JSON.parse(JSON.stringify(value))
@@ -11,6 +12,7 @@ const status = {
   state: 'NORMAL', fault: 'none', requires_review: false,
   joints_deg: [...home], hand_percent: 0, hand_reference: true,
   hand_online: true, hand_enabled: true, hand_calibrated: true, status_age_ms: 0,
+  rgb_enabled: true, rgb_mode: 11,
   port: '离线演示', port_open: false, baudrate: 115200,
   nodes: Array.from({ length: 7 }, (_, index) => ({ id: index + 1, online: true, age_ms: 0 })),
 }
@@ -159,27 +161,37 @@ export async function request(path, method = 'GET', body) {
     log(command, 'tx')
     const [name, ...args] = command.split(/\s+/)
     const query = commands.find(item => item.name === name)?.readonly
-    const control = ['!STOP', '!PAUSE', '!RESUME'].includes(command)
-    if (!query && !control && (status.state === 'EMERGENCY_STOP' || status.active_task_id)) {
-      throw new Error('请先解除急停或结束离线任务')
-    }
-    if (!query && !control && status.teaching && command !== '!TEACH_OFF' && command !== '!TEACH_EDIT') {
-      throw new Error('请先退出示教')
-    }
-    if (['!TEACH_DRAG', '!TEACH_ON'].includes(command)) throw new Error('请从示教页面确认进入拖动示教')
+    const issue = !controlAction(command) && commandIssue(status, command)
+    if (issue) throw new Error(issue)
     if (query === undefined) throw new Error('离线演示暂不支持该命令')
     let detail = command + ' 已处理'
     if (['#ONLINE', '#GETLIMIT', '#SETLIMIT', '#GETPID', '#SETPID'].includes(name)) {
       detail = nodeParameters(name, ...args)
     } else if (name === '#CMDMODE') {
       const mode = Number(args[0])
-      if (!Number.isInteger(mode) || mode < 1 || mode > 4) throw new Error('命令模式应为 1～4')
+      if (args.length !== 1 || !Number.isInteger(mode) || mode < 1 || mode > 4) throw new Error('命令模式应为 1～4')
       commandMode = mode
+    } else if (name === '!RGB_ON' || name === '!RGB_OFF') {
+      if (args.length) throw new Error('灯光开关不接受参数')
+      status.rgb_enabled = name === '!RGB_ON'
+      detail = status.rgb_enabled ? '灯光已开启' : '灯光已关闭'
+    } else if (name === '!RGB_MODE') {
+      if (args.length !== 1 || !/^\d+$/.test(args[0]) || Number(args[0]) > 11) throw new Error('灯效模式应为 0～11 的整数')
+      status.rgb_mode = Number(args[0])
+      detail = '灯效模式：' + status.rgb_mode
+    } else if (name === '!RGB_CUSTOM') {
+      if (args.length !== 3 || args.some(value => !/^\d+$/.test(value) || Number(value) > 255)) {
+        throw new Error('RGB 需要三个 0～255 的整数')
+      }
+      status.rgb_mode = 8
+      detail = '自定义颜色：' + args.join('，')
+    } else if (['#REBOOT', '#OFFSET_J', '!CALIBRATION', '!HD_ZERO'].includes(name)) {
+      throw new Error('离线演示不执行重启、零偏或标定')
     } else if (command === '#GETCMDMODE') detail = '命令模式：' + commandMode
     else if (command === '#GETJPOS') detail = '关节位置：' + status.joints_deg.join(' ')
     else if (command === '#GETLPOS') detail = '未计算笛卡尔位姿'
     else if (command === '#GETSPEED') detail = '当前速度：' + (status.active ? '未采集' : '0')
-    else if (command === '#STATUS') detail = `状态：${status.state}，${status.enabled ? '已使能' : '已失能'}`
+    else if (command === '#STATUS') detail = `状态：${status.state}，${status.enabled ? '已使能' : '已失能'}，灯光：${status.rgb_enabled ? '开启' : '关闭'}，模式：${status.rgb_mode}`
     else if (command === '#TEACH_POINT') {
       const sample = await request('/teach/point')
       detail = `示教点：${sample.joints_deg.join(' ')}，手爪 ${sample.hand_percent}%`

@@ -202,7 +202,11 @@ class DriverNode(Node):
                         if not isinstance(self.robot, SerialRobot):
                             raise ValueError("当前驱动不支持串口参数设置")
                         prefix = "#SETLIMIT" if name in {"ACC", "SPEED", "CURRENT"} else "#SETPID"
-                        self.robot.command(f"{prefix} {target} {name} {value:g}")
+                        # PID 只能使用十进制整数；限制值保留浮点精度，避免六位有效数舍入。
+                        if prefix == "#SETPID" and not float(value).is_integer():
+                            raise ValueError("PID 参数必须为整数")
+                        argument = str(int(value)) if prefix == "#SETPID" else repr(float(value))
+                        self.robot.command(f"{prefix} {target} {name} {argument}")
                     else:
                         self.parameters[target][name] = value
             scope = "全部节点" if node == 0 else f"节点 {node}"

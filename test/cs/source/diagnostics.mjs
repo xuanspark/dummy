@@ -7,6 +7,9 @@ const faultNames = {
 }
 
 export function activeFault(status = {}) {
+  if (status.requires_reconnect) {
+    return { key: 'reconnect', title: '重启待核验，请断开并重新连接', detail: '已收到重启应答，需重新读取主控和各节点状态。' }
+  }
   if (status.fault && !['none', 'unknown'].includes(status.fault)) {
     const node = Number(status.fault_detail?.node)
     return {

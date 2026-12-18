@@ -2,6 +2,7 @@ import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { request } from './api.js'
 import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
 import { controlState, robotStateName } from './controls.mjs'
+import { commandIssue, commandPrompt, controlAction, isQuery, sameDevice } from './commandPolicy.mjs'
 import { channelNames } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
@@ -19,7 +20,7 @@ export function useWorkbench(edition) {
   const controlBusy = ref(false)
   let confirmResolve
   let lastFaultKey = ''
-  const ready = computed(() => state.status.connected && !state.busy && !state.status.active_task_id)
+  const ready = computed(() => state.status.connected && !state.busy && !controlBusy.value)
   const canMove = computed(() => movementAllowed(state.status, state.busy))
   const controls = computed(() => controlState(state.status, state.task))
   const robotName = computed(() => robotStateName(state.status, state.task))
@@ -28,12 +29,34 @@ export function useWorkbench(edition) {
   const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
   const log = terminalLog.log
   const clearLogs = terminalLog.clear
+  let loadingCommands = false
+  let commandError = false
+  async function loadCommands() {
+    if (loadingCommands || state.commands.length) return
+    loadingCommands = true
+    try {
+      const result = await request('/device/commands')
+      if (!Array.isArray(result.commands) || !result.commands.length) throw new Error('命令目录为空')
+      state.commands = result.commands.filter(item => !['!TEACH_ON', '!TEACH_DRAG'].includes(item.name))
+      if (commandError) log('命令补全已恢复')
+      commandError = false
+    } catch (error) {
+      if (!commandError) log('命令补全暂不可用：' + error.message, 'warning')
+      commandError = true
+    } finally {
+      loadingCommands = false
+    }
+  }
   function updateStatus(status) {
+    if (dialog.value && !sameDevice(state.status, status)) {
+      finishConfirm(false)
+      log('设备连接已变化，已取消本次确认', 'warning')
+    }
     state.status = status
     syncConnectionStatus(connection, status)
     const fault = activeFault(status)
     if (fault && fault.key !== lastFaultKey) {
-      log(fault.title, 'error')
+      log(fault.title, status.requires_reconnect ? 'warning' : 'error')
       state.faultSnapshot = makeFaultSnapshot(edition, status, state.task, state.logs)
     }
     lastFaultKey = fault?.key || ''
@@ -42,7 +65,11 @@ export function useWorkbench(edition) {
     request,
     onStatus: updateStatus,
     onTask: (task) => { state.task = task },
-    onHealth: (health) => { state.health = health },
+    onHealth: (health) => {
+      state.health = health
+      // 首次打开页面时服务可能还在启动，随健康检查重试只读目录。
+      if (commandError) void loadCommands()
+    },
     onLogs: terminalLog.receive,
     onError: (message) => {
       if (!state.serviceOffline) log(message, 'error')
@@ -63,7 +90,7 @@ export function useWorkbench(edition) {
       const result = await action()
       if (result?.task_id) state.task = await request(`/tasks/${result.task_id}`)
       const notice = message || result?.message
-      if (notice) log(notice)
+      if (notice) log(notice, result?.verified === false ? 'warning' : 'system')
       await refresh()
       return result
     } catch (error) {
@@ -97,35 +124,33 @@ export function useWorkbench(edition) {
   })
   const scan = deviceConnection.scan
   const connect = deviceConnection.toggle
-  async function command(value, ask = true) {
-    const query = /^#(?:GET|STATUS|ONLINE|TEACH_POINT)/.test(value)
-    const urgent = value === '!STOP'
-    if (!query && !urgent && ask) {
-      const session = state.status.log_session_id
-      if (!await confirm('确认设备操作', `即将执行 ${value}。请确认机械臂与手爪运动区域已清空；进入示教前请扶稳机械臂。`)) return
-      if (!state.status.connected || state.status.log_session_id !== session) {
-        log('设备连接已变化，已取消本次命令', 'error')
-        return
+  async function command(value, label = '设备操作') {
+    const action = controlAction(value)
+    if (action) return control(action)
+    const before = state.status
+    const issue = commandIssue(before, value)
+    if (issue) return log(value + '：' + issue, 'warning')
+    if (!ready.value) return
+    const query = isQuery(value)
+    if (!query) {
+      if (!await confirm('确认' + label, commandPrompt(value))) return
+      if (!ready.value || !sameDevice(before, state.status) || commandIssue(state.status, value)) {
+        return log('设备状态已变化，已取消本次命令', 'warning')
       }
     }
-    const action = () => request('/device/command', 'POST', { command: value, confirmed: !query })
-    if (urgent) {
-      try {
-        await action()
-        await refresh()
-      } catch (error) { log(error.message, 'error') }
-      return
-    }
-    return perform(action)
+    return perform(() => request('/device/command', 'POST', { command: value, confirmed: !query }))
   }
   async function control(value) {
     if (value === 'stop') {
       // 模拟任务只走调度接口，真实设备仍独立发送急停，不受其他请求阻塞。
-      if (!state.status.simulation || state.health.runtime === 'offline_preview') return command('!STOP', false)
-      if (!state.status.active_task_id) return
+      if (!controls.value.canStop) return
       try {
-        const result = await request(`/tasks/${state.status.active_task_id}/control`, 'POST', { command: 'stop' })
-        if (state.status.simulation) log(result.message)
+        if (!state.status.simulation || state.health.runtime === 'offline_preview') {
+          await request('/device/command', 'POST', { command: '!STOP', confirmed: true })
+        } else if (state.status.active_task_id) {
+          const result = await request(`/tasks/${state.status.active_task_id}/control`, 'POST', { command: 'stop' })
+          log(result.message)
+        }
         await refresh()
       } catch (error) { log(error.message, 'error') }
       return
@@ -140,11 +165,12 @@ export function useWorkbench(edition) {
     try {
       const identifier = state.status.active_task_id || null
       if (value === 'resume') {
+        const before = state.status
         const emergency = controls.value.emergency
         if (!await confirm(emergency ? '解除急停' : '继续已暂停动作', emergency
           ? '请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。'
           : '将继续当前暂停的动作或任务，请确认已松手且运动区域安全。')) return
-        if (!controls.value.canResume || controls.value.emergency !== emergency ||
+        if (!sameDevice(before, state.status) || !controls.value.canResume || controls.value.emergency !== emergency ||
           (state.status.active_task_id || null) !== identifier) {
           throw new Error('设备状态已变化，本次未发送恢复指令，请重新核对')
         }
@@ -182,8 +208,7 @@ export function useWorkbench(edition) {
     log(state.health.runtime === 'offline_preview' ? '模拟工作台已就绪，仅使用本地演示数据'
       : `${edition === 'ros2' ? 'ROS 2 版' : '普通版'}工作台已就绪，请连接设备`)
     scan()
-    request('/device/commands').then(result => { state.commands = result.commands || [] })
-      .catch(error => { log(`命令补全暂不可用：${error.message}`, 'system') })
+    void loadCommands()
   })
   onUnmounted(() => { updates.stop(); finishConfirm(false) })
   return { state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, clearLogs, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }

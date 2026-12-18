@@ -21,7 +21,9 @@ def wait_task(client, task_id, states, timeout=4):
 
 
 def test_program_run_history_and_settings(client, point_data):
-    assert client.get('/api/health').json()["runtime"] == "local_simulation"
+    health = client.get("/api/health").json()
+    assert health["runtime"] == "local_simulation"
+    assert health["version"] == client.get("/openapi.json").json()["info"]["version"]
     response = client.post('/api/programs', json={"name": "接口流程", "points": [point_data]})
     assert response.status_code == 201
     program_id = response.json()["id"]
@@ -32,6 +34,17 @@ def test_program_run_history_and_settings(client, point_data):
     assert task["runtime"] == "local_simulation"
     assert client.get('/api/tasks').json()[0]["id"] == task["id"]
     assert len(client.get('/api/settings/limits').json()["joints"]) == 6
+
+
+def test_disabled_device_cannot_create_a_task(client, point_data):
+    device = client.app.state.runtime.device
+    device.enabled = False
+    program = client.post("/api/programs", json={"name": "失能保护", "points": [point_data]}).json()
+    assert client.post("/api/motion", json=point_data).status_code == 422
+    assert client.post(f"/api/programs/{program['id']}/run", json={}).status_code == 422
+    assert client.get("/api/tasks").json() == []
+    assert client.get("/api/status").json()["active_task_id"] is None
+    assert device.commands == []
 
 
 def test_teach_record_and_motion_exclusion(client):

@@ -15,6 +15,10 @@ from .transport import SerialLink
 from .teaching import check_start, parse_point, require_home, target_mode
 from .interfaces import DeviceTransport
 from .groups import JOINT_LIMITS, check_group_ready, group_command, group_result, hand_feedback
+from .maintenance import (
+    LIMIT_BOUNDS, MAINTENANCE, PID_FIELDS, RGB_COMMANDS,
+    check_maintenance_ready, check_parameter_reply, check_rgb_reply,
+)
 
 
 LONG_COMMANDS = {"!START", "!HOME", "!RESET", "!CLOSE", "!HD_O", "!HD_C", "!HD_POS", "!TEACH_OFF", "!CALIBRATION"}
@@ -56,10 +60,18 @@ def finite(value, minimum, maximum):
     return number
 
 
+def unsigned(token, minimum, maximum):
+    # 主控整数字段只解析 ASCII 十进制数字，1.0、+1、1e0 不能按整数下发。
+    if not re.fullmatch(r"[0-9]+", token) or not minimum <= int(token) <= maximum:
+        raise ValueError(f"此参数必须是 {minimum}～{maximum} 之间的十进制非负整数")
+
+
 def validate_command(command):
     if not isinstance(command, str) or not command.strip() or any(c in command for c in "\r\n\x00"):
         raise ValueError("每次只能发送一条非空命令")
     command = command.strip()
+    if len(command) > 127 or any(ord(c) < 32 or ord(c) > 126 for c in command):
+        raise ValueError("命令必须是单行 ASCII 字符，长度不超过 127")
     if command.startswith("&"):
         return group_command(command)
     tokens = command.split()
@@ -69,9 +81,11 @@ def validate_command(command):
             raise ValueError("此命令不接受参数")
     elif name in QUERIES:
         if name in {"#ONLINE", "#GETLIMIT", "#GETPID"}:
-            if arguments and arguments[0] != "all" and not finite(arguments[0], 1, 7).is_integer():
-                raise ValueError("节点编号必须为整数")
-            parameters = {"ACC", "SPEED", "CURRENT"} if name == "#GETLIMIT" else {"KP", "KI", "KD", "KV"} if name == "#GETPID" else set()
+            if name == "#ONLINE" and arguments in (["all"], ["ALL"]):
+                return "#ONLINE"
+            if arguments and arguments[0] != "all":
+                unsigned(arguments[0], 1, 7)
+            parameters = LIMIT_BOUNDS if name == "#GETLIMIT" else PID_FIELDS if name == "#GETPID" else ()
             if len(arguments) > 2 or (len(arguments) == 2 and (arguments[0] == "all" or arguments[1] not in parameters)):
                 raise ValueError("查询参数无效")
         elif arguments:
@@ -80,33 +94,39 @@ def validate_command(command):
         if len(arguments) != 1:
             raise ValueError("此命令需要一个参数")
         low, high = {"!HD_POS": (0, 100), "!HD_I": (0.01, 2), "!RGB_MODE": (0, 11), "#CMDMODE": (1, 4)}[name]
-        value = finite(arguments[0], low, high)
-        if name != "!HD_I" and not value.is_integer():
-            raise ValueError("此参数必须为整数")
+        if name == "!HD_I":
+            finite(arguments[0], low, high)
+        else:
+            unsigned(arguments[0], low, high)
     elif name == "!RGB_CUSTOM":
-        if len(arguments) != 3 or any(not finite(v, 0, 255).is_integer() for v in arguments):
+        if len(arguments) != 3:
             raise ValueError("RGB 需要三个 0～255 的整数")
+        for value in arguments:
+            unsigned(value, 0, 255)
     elif name in {"#SETLIMIT", "#SETPID"}:
-        if len(arguments) < 3 or not finite(arguments[0], 1, 7).is_integer():
+        if len(arguments) < 3:
             raise ValueError("请指定节点 1～7 及参数")
-        definitions = {"ACC": (1 / 51200, 1000), "SPEED": (0, 30), "CURRENT": (0.001, 3.3)} if name == "#SETLIMIT" else {key: (0, 2147483647) for key in ("KP", "KI", "KD", "KV")}
-        if arguments[1] in definitions:
+        unsigned(arguments[0], 1, 7)
+        fields = LIMIT_BOUNDS if name == "#SETLIMIT" else PID_FIELDS
+        if arguments[1] in fields:
             if len(arguments) != 3:
                 raise ValueError("单参数写入需要一个值")
-            value = finite(arguments[2], *definitions[arguments[1]])
-            if name == "#SETPID" and not value.is_integer():
-                raise ValueError("PID 参数必须为非负整数")
+            values = [(arguments[1], arguments[2])]
         else:
-            if len(arguments) != len(definitions) + 1:
+            if len(arguments) != len(fields) + 1:
                 raise ValueError("整组参数数量不正确")
-            for value, bounds in zip(arguments[1:], definitions.values()):
-                number = finite(value, *bounds)
-                if name == "#SETPID" and not number.is_integer():
-                    raise ValueError("PID 参数必须为非负整数")
+            values = zip(fields, arguments[1:])
+        for field, value in values:
+            if name == "#SETPID":
+                unsigned(value, 0, 2147483647)
+            else:
+                finite(value, *LIMIT_BOUNDS[field])
     elif name in {"#OFFSET_J", "#REBOOT"}:
         valid_all = (name == "#REBOOT" and not arguments) or (name == "#OFFSET_J" and arguments == ["all"])
-        if not valid_all and (len(arguments) != 1 or not finite(arguments[0], 0 if name == "#REBOOT" else 1, 7).is_integer()):
-            raise ValueError("节点编号不正确")
+        if not valid_all:
+            if len(arguments) != 1:
+                raise ValueError("节点编号不正确")
+            unsigned(arguments[0], 0 if name == "#REBOOT" else 1, 7)
     else:
         raise ValueError("此命令尚未开放，请使用界面提供的指令")
     return command
@@ -123,6 +143,7 @@ class SerialRobot:
         self.stop_event = threading.Event()
         self.reference = False
         self.review_required = False
+        self.reconnect_required = False
         self.current = {"simulation": False, "connected": False, "enabled": False, "homed": False, "teaching": False, "active": False, "joints_deg": [0, 0, 90, 0, 0, 0], "hand_percent": None, "hand_raw_deg": None, "fault": "unknown", "queue": None}
         self.last_update = 0
         self.pending_operations = {}
@@ -140,7 +161,13 @@ class SerialRobot:
                 if operation["state"] == "waiting":
                     operation["elapsed_s"] = round(time.monotonic() - operation["started_monotonic"], 2)
                 operation.pop("started_monotonic", None)
-            return {**self.current, "connected": bool(self.link and not self.link.error and age is not None and age < 3), "port_open": bool(self.link), "status_age_ms": int(age * 1000) if age is not None else None, "hand_reference": self.reference, "requires_review": self.review_required, "operation": operation, "log_session_id": getattr(self.link, "session_id", None)}
+            connected = bool(self.link and not self.link.error and not self.reconnect_required
+                             and age is not None and age < 3)
+            return {**self.current, "connected": connected, "port_open": bool(self.link),
+                    "status_age_ms": int(age * 1000) if age is not None else None,
+                    "hand_reference": self.reference, "requires_review": self.review_required,
+                    "requires_reconnect": self.reconnect_required, "operation": operation,
+                    "log_session_id": getattr(self.link, "session_id", None)}
 
     def _begin_operation(self, command, request_id=None):
         with self.lock:
@@ -153,10 +180,11 @@ class SerialRobot:
             }
         return identifier
 
-    def _finish_operation(self, identifier, succeeded, error=None):
+    def _finish_operation(self, identifier, succeeded, error=None, *, verified=True):
         with self.lock:
             operation = self.pending_operations.pop(identifier)
-            operation.update(state="succeeded" if succeeded else "failed", error=error,
+            state = "succeeded" if succeeded else "failed"
+            operation.update(state=state if verified else "unverified", error=error,
                              elapsed_s=round(time.monotonic() - operation["started_monotonic"], 2),
                              ended_at=datetime.now().astimezone().isoformat())
             self.last_operation = operation
@@ -244,7 +272,7 @@ class SerialRobot:
             folder = self.folder / datetime.now().strftime("session_%Y%m%d_%H%M%S_%f")
             self.link = self.link_factory(port.strip(), baudrate, folder)
             self.reference = False
-            self.review_required = False
+            self.reconnect_required = False
             try:
                 self.refresh()
             except Exception:
@@ -252,6 +280,8 @@ class SerialRobot:
                 self.link = None
                 raise
             with self.lock:
+                self.review_required = False
+                self.last_operation = None
                 self.current.update(port=port, baudrate=baudrate, log_directory=str(folder.resolve()))
             return {"message": "串口连接成功，已回读设备状态", "status": self.snapshot()}
 
@@ -276,6 +306,8 @@ class SerialRobot:
         link = self.link
         if not link:
             raise ConnectionError("请先连接机械臂串口")
+        if self.reconnect_required:
+            raise ConnectionError("主控重启已应答，请断开并重新连接后核验")
         position = link.request("#GETJPOS", timeout=2, source="poll")
         status = link.request("#STATUS", timeout=2, source="poll")
         line = next((s for s in position["lines"] if s.startswith("GetJPos OK ")), "")
@@ -288,7 +320,7 @@ class SerialRobot:
         def tag(name, default=""):
             match = re.search(rf"\b{name}:([^\s]+)", text)
             return match[1] if match else default
-        flags = re.search(r"ENABLED:(\d) HOMED:(\d) ACTIVE:(\d) QUEUE:(\d+)", text)
+        flags = re.search(r"\bENABLED:([01]) HOMED:([01]) ACTIVE:([01]) QUEUE:(\d+)\b", text)
         if not flags or not tag("STATE"):
             raise ValueError("设备状态字段不完整")
         hand = re.search(r"HD\[7\] (\w+).*?angle=([\-\d.]+)", text)
@@ -316,6 +348,7 @@ class SerialRobot:
             if hand_online and calibration:
                 percent = measured
         reference = tag("HAND_REF")
+        rgb_enabled, rgb_mode = tag("RGB_ENABLED"), tag("RGB_MODE")
         if reference == "0" or reason != "none" or "GRIP HAND_VALID:0" in text:
             percent = None
         with self.lock:
@@ -327,6 +360,8 @@ class SerialRobot:
             self.current["teach_mode"] = tag("TEACH_MODE", "DRAG" if self.current["teaching"] else "OFF")
             self.current["teach_point_supported"] = bool(tag("TEACH_MODE"))
             self.current["group8"] = tag("GROUP8") == "1"
+            self.current["rgb_enabled"] = {"0": False, "1": True}.get(rgb_enabled)
+            self.current["rgb_mode"] = int(rgb_mode) if re.fullmatch(r"[0-9]|1[01]", rgb_mode) else None
             self.current.pop("last_error", None)
             self.last_update = time.monotonic()
             # 与完整快照原子发布；同一系统时钟刻度内的独立回读也有不同序号。
@@ -354,8 +389,8 @@ class SerialRobot:
         if exclusive and not self.operation_lock.acquire(blocking=False):
             raise ValueError("已有设备操作正在执行，请等待完成")
         try:
-            if name == "!RESUME":
-                # 恢复等待当前状态查询结束，避免固件把恢复应答插入状态行。
+            if name in {"!RESUME", "#REBOOT", "#OFFSET_J"}:
+                # 恢复应答不能插入状态行，重启确认后也不能再向旧会话发起轮询。
                 # 暂停和急停仍可立即下发，不等待轮询锁。
                 with self.refresh_lock:
                     return self._command(command)
@@ -367,7 +402,9 @@ class SerialRobot:
     def _command(self, command):
         if not self.link:
             raise ConnectionError("请先连接机械臂")
-        name = command.split()[0]
+        name, *args = command.split()
+        if self.reconnect_required and name != "!STOP":
+            raise ConnectionError("主控重启已应答，请断开并重新连接后核验")
         if name == "#TEACH_POINT":
             result = self.link.request(command, timeout=2)
             return {**result, "point": parse_point(result["lines"])}
@@ -398,18 +435,38 @@ class SerialRobot:
         group = command.startswith("&")
         if group:
             check_group_ready(self.refresh())
+        if name in MAINTENANCE:
+            check_maintenance_ready(self.refresh())
         operation = self._begin_operation(command) if name not in QUERIES else None
         succeeded = False
+        verified = True
         failure = None
         try:
             result = self.link.request(command, timeout=90 if group or name in LONG_COMMANDS else 8)
+            if name in {"#GETPID", "#GETLIMIT"}:
+                check_parameter_reply(command, result["lines"])
             if name == "!HD_O":
                 self.reference = True
             if name in {"!HD_ZERO", "#REBOOT", "#OFFSET_J", "!CALIBRATION"}:
                 self.reference = False
+            if name == "#REBOOT" or (name == "#OFFSET_J" and args == ["all"]):
+                # 固件先确认请求，再延时重启。此时的在线快照仍可能来自重启前。
+                if name == "#REBOOT" and result["lines"] != ["Reboot OK"]:
+                    raise ValueError("重启应答不符合预期，请核对设备状态")
+                reconnect = name == "#OFFSET_J" or not args or int(args[0]) == 0
+                if reconnect:
+                    with self.lock:
+                        self.reconnect_required = self.review_required = True
+                        self.last_update = 0
+                verified = False
+                message = ("主控重启请求已应答，请断开并重新连接后核验状态" if reconnect
+                           else f"节点 J{int(args[0])} 重启请求已应答，请等待并查询节点状态")
+                return {**result, "message": message, "requires_reconnect": reconnect, "verified": False}
             if name == "!STOP":
                 self.review_required = True
             state = self.refresh()
+            if name in RGB_COMMANDS:
+                result = {**result, **check_rgb_reply(command, state)}
             if group:
                 check_group_ready(state)
                 result = {**result, **group_result(command, result["lines"], state)}
@@ -419,7 +476,7 @@ class SerialRobot:
                 self.review_required = True
                 raise ValueError("休息指令已应答，但 REST、失能或故障状态未通过回读核验")
             succeeded = True
-            return {**result, "message": "设备已确认指令完成"}
+            return {"message": "设备已确认指令完成", **result}
         except (TimeoutError, ConnectionError, ValueError) as error:
             failure = str(error)
             if operation is not None:
@@ -427,7 +484,7 @@ class SerialRobot:
             raise
         finally:
             if operation is not None:
-                self._finish_operation(operation, succeeded, failure)
+                self._finish_operation(operation, succeeded, failure, verified=verified)
 
     def set_teach(self, enabled, mode=None):
         target = target_mode(enabled, mode)

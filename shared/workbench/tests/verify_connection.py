@@ -46,7 +46,7 @@ def verify(browser, edition, folder):
     worker = Thread(target=server.serve_forever, daemon=True)
     worker.start()
     context = browser.new_context(viewport={"width": 1036, "height": 850}, service_workers="block")
-    device_port = "COM3" if edition == "host-pc" else "/dev/pts/7"
+    device_port = "COM3" if edition == "host-pc" else "/dev/ttyACM0"
     status = {
         "connected": True, "port_open": True, "simulation": False,
         "port": device_port, "baudrate": 57600, "state": "NORMAL",
@@ -129,9 +129,9 @@ def verify(browser, edition, folder):
         refresh = page.get_by_role("button", name="刷新端口", exact=True)
         toggle = page.locator(".toolbar-button--connect")
         terminal = page.get_by_role("log")
-        expect(terminal).to_contain_text("未发现串口")
+        expect(terminal).to_contain_text("未识别到端口")
         expect(port).to_have_value("")
-        expect(port).to_have_attribute("placeholder", "未识别")
+        expect(port.locator("option")).to_have_text(["未识别"])
         expect(baud).to_have_value("57600")
         expect(toggle).to_contain_text("断开连接")
         expect(page.locator(".toolbar-status-value")).to_have_text(["已连接", "失能"])
@@ -142,7 +142,13 @@ def verify(browser, edition, folder):
         expect(page.locator(".toolbar-status-value")).to_have_text(["未连接", "待机"])
         expect(toggle).to_be_disabled()
         expect(port).to_have_value("")
-        port.fill(device_port)
+        available_ports.extend([
+            {"device": "COM9" if edition == "host-pc" else "/dev/ttyUSB0", "description": "USB Serial"},
+            {"device": device_port, "description": "REF 1.1 CDC Interface"},
+        ])
+        refresh.click()
+        expect(port).to_have_value(device_port)
+        expect(port.locator("option")).to_have_text(["COM3" if edition == "host-pc" else "ACM0"])
         expect(toggle).to_be_enabled()
         toggle.click()
         expect(toggle).to_contain_text("断开连接")
@@ -157,16 +163,16 @@ def verify(browser, edition, folder):
         expect(toggle).to_contain_text("断开连接")
         toggle.click()
         expect(toggle).to_contain_text("连接设备")
-        port.fill("COM9" if edition == "host-pc" else "/dev/pts/8")
+        available_ports.clear()
         baud.select_option("38400")
         failures["scan"] = True
         refresh.click()
         expect(terminal).to_contain_text("扫描暂时失败")
         expect(refresh).to_be_enabled()
-        expect(port).to_have_value("COM9" if edition == "host-pc" else "/dev/pts/8")
+        expect(port).to_have_value(device_port)
         refresh.click()
         expect(port).to_have_value("")
-        expect(port).to_have_attribute("placeholder", "未识别")
+        expect(port.locator("option")).to_have_text(["未识别"])
         expect(baud).to_have_value("38400")
         expect(toggle).to_be_disabled()
         page.screenshot(path=str(folder / f"{edition}-unrecognized.png"))
@@ -202,7 +208,7 @@ def verify(browser, edition, folder):
             raise AssertionError(f"页面脚本错误：{errors}")
         return {"edition": edition, "passed": True, "initial_port": device_port,
                 "disconnect_reconnect": True, "retry": True, "empty_scan_unrecognized": True,
-                "failed_scan_preserves_input": True, "rediscovery": True,
+                "failed_scan_preserves_selection": True, "rediscovery": True,
                 "calls": calls, "layouts": layouts, "notices": notice_checks, "page_errors": errors}
     finally:
         context.close()

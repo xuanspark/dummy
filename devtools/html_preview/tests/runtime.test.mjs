@@ -2,6 +2,28 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { request, newPoint, readStatus, readLogs } from '../../../test/cs/runtime/api.js'
 
+test('灯效仅失能后可写，开关、模式和自定义模式独立回读', async () => {
+  const send = command => request('/device/command', 'POST', { command })
+  await assert.rejects(send('!RGB_MODE 2'), /失能/)
+  await send('!CLOSE')
+  await send('!RGB_OFF')
+  for (let mode = 0; mode <= 11; mode++) {
+    await send('!RGB_MODE ' + mode)
+    assert.equal(readStatus().rgb_mode, mode)
+    assert.equal(readStatus().rgb_enabled, false)
+  }
+  await assert.rejects(send('!RGB_MODE 12'))
+  await assert.rejects(send('!RGB_CUSTOM 0 127 256'))
+  assert.equal(readStatus().rgb_mode, 11)
+  await send('!RGB_CUSTOM 0 127 255')
+  await send('!RGB_ON')
+  assert.equal(readStatus().rgb_enabled, true)
+  assert.equal(readStatus().rgb_mode, 8)
+  await send('!RGB_MODE 11')
+  await send('!START')
+  await send('!HOME')
+})
+
 test('急停恢复后启动自动建立 J7 参考，重复启动不覆盖已有开度', async () => {
   const send = command => request('/device/command', 'POST', { command })
   await send('!STOP')

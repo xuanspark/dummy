@@ -5035,6 +5035,207 @@
 			note: ""
 		};
 	}
+	// ../../test/cs/source/controls.mjs
+	var terminalStates = /* @__PURE__ */ new Set([
+		"succeeded",
+		"failed",
+		"stopped",
+		"canceled",
+		"interrupted"
+	]);
+	function controlState(status = {}, task = null) {
+		const taskActive = Boolean(status.active_task_id);
+		const taskState = task?.id === status.active_task_id ? task?.state : null;
+		const emergency = status.state === "EMERGENCY_STOP";
+		const pending = status.state === "PAUSE_PENDING";
+		const paused = !emergency && !pending && (status.state === "PAUSED" || taskActive && taskState === "paused");
+		const fault = status.fault && !["none", "unknown"].includes(status.fault);
+		const offline = (status.nodes || []).some((node) => !node.online);
+		const blocked = !status.connected || fault || offline || status.teaching;
+		const moving = Boolean(status.active || status.queue || taskActive && !terminalStates.has(taskState));
+		return {
+			emergency,
+			pending,
+			paused,
+			canStop: Boolean(status.connected),
+			canPause: Boolean(!blocked && !status.requires_review && !emergency && !pending && !paused && moving),
+			canResume: Boolean(!blocked && (emergency ? !taskActive && !status.active && !status.queue : paused && !status.requires_review)),
+			resumeLabel: emergency ? "解除急停" : "继续运行",
+			resumeTitle: emergency ? "核对现场及残留任务后解除急停，不自动重放程序" : pending ? "等待设备确认已暂停" : "继续已暂停的动作或任务"
+		};
+	}
+	function robotStateName(status = {}, task = null) {
+		if (!status.connected) return "设备离线";
+		if (status.state === "EMERGENCY_STOP") return "急停锁定";
+		if (status.fault && !["none", "unknown"].includes(status.fault)) return "设备故障";
+		if (status.requires_review) return "结果待核对";
+		const control = controlState(status, task);
+		if (control.pending) return "暂停请求处理中";
+		if (control.paused) return "已暂停";
+		if (status.teaching) return status.teach_mode === "EDIT" ? "编辑示教" : "拖动示教";
+		if (status.active_task_id || status.active) return task?.state === "dwelling" ? "点位停留" : "运行中";
+		return status.enabled ? "已使能 · 就绪" : "已失能 · 待机";
+	}
+	// ../../test/cs/source/diagnostics.mjs
+	var faultNames = {
+		node_safety_latched: "CAN通信安全锁存",
+		hand_feedback_timeout: "手爪反馈超时",
+		arm_feedback_timeout: "关节反馈超时"
+	};
+	function activeFault(status = {}) {
+		if (status.requires_reconnect) return {
+			key: "reconnect",
+			title: "重启待核验，请断开并重新连接",
+			detail: "已收到重启应答，需重新读取主控和各节点状态。"
+		};
+		if (status.fault && !["none", "unknown"].includes(status.fault)) {
+			const node = Number(status.fault_detail?.node);
+			return {
+				key: `${status.fault}:${node || ""}`,
+				title: `${node ? `节点${node}：` : ""}${faultNames[status.fault] || status.fault}`,
+				detail: "设备已报告故障，请核对现场后处理；不会自动恢复或重发。"
+			};
+		}
+		if (status.state === "EMERGENCY_STOP") return {
+			key: "emergency_stop",
+			title: "设备处于急停状态",
+			detail: "先核对设备与任务状态，再由现场决定恢复。"
+		};
+		const offline = (status.nodes || []).filter((node) => !node.online);
+		if (status.connected && offline.length) return {
+			key: `offline:${offline.map((node) => node.id).join(",")}`,
+			title: `节点${offline.map((node) => node.id).join("、")}离线`,
+			detail: status.active ? "动作尚在等待，节点已离线；请核对现场，不要继续提交回放。" : "节点反馈异常，点位回放已禁用。"
+		};
+		if (status.requires_review) return {
+			key: "review",
+			title: "上次执行结果待核对",
+			detail: "请保留日志并检查实际姿态，不要把超时当作未执行。"
+		};
+		if (status.port_open && !status.connected) return {
+			key: "stale",
+			title: "设备反馈已过期",
+			detail: "串口仍被持有，当前位置与使能信息可能不是最新状态。"
+		};
+		return null;
+	}
+	function movementAllowed(status = {}, busy = false) {
+		const control = controlState(status);
+		return Boolean(status.connected && status.enabled && !busy && !status.teaching && !status.active && !status.active_task_id && !status.queue && !control.pending && !control.paused && !activeFault(status));
+	}
+	function nodeStates(status = {}) {
+		return Array.from({ length: 7 }, (_, index) => {
+			const id = index + 1;
+			const actual = status.nodes?.find((node) => node.id === id);
+			const stale = !status.connected;
+			const state = status.simulation ? "simulation" : stale || !actual ? "unknown" : actual.online ? "online" : "offline";
+			const label = {
+				simulation: "模拟",
+				unknown: "未采集",
+				online: "在线",
+				offline: "离线"
+			}[state];
+			return {
+				id,
+				state,
+				label,
+				title: actual && !stale ? `节点${id} ${label}；反馈年龄 ${actual.age_ms ?? "未知"} ms` : `节点${id} ${label}`
+			};
+		});
+	}
+	function makeFaultSnapshot(edition, status, task, logs) {
+		return {
+			captured_at: (/* @__PURE__ */ new Date()).toISOString(),
+			edition,
+			fault: activeFault(status),
+			status: JSON.parse(JSON.stringify(status)),
+			task: task ? JSON.parse(JSON.stringify(task)) : null,
+			logs: JSON.parse(JSON.stringify(logs.slice(-120)))
+		};
+	}
+	// ../../test/cs/source/commandPolicy.mjs
+	var queries = /* @__PURE__ */ new Set([
+		"#STATUS",
+		"#GETJPOS",
+		"#GETLPOS",
+		"#GETSPEED",
+		"#GETCMDMODE",
+		"#GETLIMIT",
+		"#GETPID",
+		"#ONLINE",
+		"#TEACH_POINT"
+	]);
+	var maintenance = /* @__PURE__ */ new Set([
+		"#CMDMODE",
+		"#SETLIMIT",
+		"#SETPID",
+		"#OFFSET_J",
+		"#REBOOT",
+		"!HD_I",
+		"!RGB_ON",
+		"!RGB_OFF",
+		"!RGB_MODE",
+		"!RGB_CUSTOM"
+	]);
+	var controls = /* @__PURE__ */ new Map([
+		["!STOP", "stop"],
+		["!PAUSE", "pause"],
+		["!RESUME", "resume"]
+	]);
+	function isQuery(command) {
+		return queries.has(command.split(/\s+/, 1)[0]);
+	}
+	function controlAction(command) {
+		return controls.get(command);
+	}
+	function sameDevice(before, after) {
+		return before.log_session_id === after.log_session_id && before.port === after.port && before.simulation === after.simulation && before.connected === after.connected;
+	}
+	function freshNodes(nodes) {
+		return nodes?.length === 7 && nodes.every((node, index) => node.id === index + 1 && node.online === true && Number.isFinite(node.age_ms) && node.age_ms >= 0 && node.age_ms <= 250);
+	}
+	function commandIssue(status, command) {
+		if (!command.trim() || /[\r\n\0]/.test(command)) return "每次只能发送一条非空命令";
+		if (!status.connected) return "请先连接设备";
+		if (isQuery(command)) return "";
+		const name = command.split(/\s+/, 1)[0];
+		if (name === "!TEACH_DRAG" || name === "!TEACH_ON") return "请在示教控制页核验 HOME 并确认扶稳，再进入拖动示教";
+		if (name === "!TEACH_OFF" && !status.teaching) return "当前未处于示教状态";
+		const fault = activeFault(status);
+		if (fault) return fault.title;
+		if (status.active_task_id || status.active || status.queue || status.operation?.state === "waiting") return "请等待当前任务和设备操作完成";
+		if (status.teaching) {
+			if (name === "!TEACH_OFF" || name === "!TEACH_EDIT") return "";
+			if (!(name.startsWith("&") && status.teach_mode === "EDIT")) return "请先退出示教";
+		} else if (status.state !== "NORMAL" || status.fault !== "none") return "请先核对设备状态和故障";
+		if (maintenance.has(name) || name === "!HD_ZERO") {
+			if (status.teach_mode !== "OFF") return "请核对示教模式";
+			if (status.enabled !== false || status.hand_enabled === true) return "请先确认机械臂和手爪均已失能";
+			if (!freshNodes(status.nodes)) return "请核对七个节点的在线状态和反馈时间";
+		} else if (name !== "!START" && status.enabled !== true) return "请先启动机械臂，等待使能反馈";
+		if (name === "!HD_POS" && (!status.hand_reference || !Number.isFinite(status.hand_percent))) return "J7 开度参考未就绪，启动时会自动建立，请核对设备反馈";
+		if ([
+			"!HD_O",
+			"!HD_C",
+			"!HD_POS"
+		].includes(name) && status.hand_enabled === false) return "请先使能手爪";
+		return "";
+	}
+	function commandPrompt(command) {
+		const [name, node] = command.split(/\s+/);
+		const target = Number(node) === 0 ? "REF 主控" : node ? "J" + node : "REF 主控和全部节点";
+		const prefix = "即将执行 " + command + "。";
+		switch (name) {
+			case "!START": return "启动将回到 REST。若缺少 J7 开度参考，手爪将自动张开再闭合。请确认手爪空载、运动区域已清空。";
+			case "!CALIBRATION": return "将按当前位置重写六轴零偏并运动至 REST。请确认已人工对齐 HOME，运动区域已清空。";
+			case "!HD_ZERO": return "手爪将自动开合并改写原标定。请确认机械臂失能，手爪空载且没有遮挡。";
+			case "#OFFSET_J": return prefix + "将把当前位置写为永久零偏。" + (node === "all" || Number(node) === 7 ? "原手爪标定会失效。" : "") + (node === "all" ? "全部节点和主控将重启，需重新连接。" : "") + "请确认已对齐零点。";
+			case "#REBOOT": return prefix + target + "将重启，请核对失能和上电状态。" + (node && Number(node) !== 0 ? "收到应答后仍需查询节点状态。" : "重启后请重新连接并核对设备和标定。");
+			case "!TEACH_EDIT":
+			case "!TEACH_OFF": return prefix + "请先扶稳机械臂，切换后将按当前位置重新使能。";
+			default: return prefix + (maintenance.has(name) ? "请核对失能状态、节点和参数。" : "请核对设备和参数，确认运动区域已清空。");
+		}
+	}
 	// ../../test/cs/runtime/api.js
 	var clone = (value) => JSON.parse(JSON.stringify(value));
 	var storageKey = "t3-offline-programs-v1";
@@ -5059,6 +5260,8 @@
 		hand_enabled: true,
 		hand_calibrated: true,
 		status_age_ms: 0,
+		rgb_enabled: true,
+		rgb_mode: 11,
 		port: "离线演示",
 		port_open: false,
 		baudrate: 115200,
@@ -5284,14 +5487,8 @@
 			log(command, "tx");
 			const [name, ...args] = command.split(/\s+/);
 			const query = commands.find((item) => item.name === name)?.readonly;
-			const control = [
-				"!STOP",
-				"!PAUSE",
-				"!RESUME"
-			].includes(command);
-			if (!query && !control && (status.state === "EMERGENCY_STOP" || status.active_task_id)) throw new Error("请先解除急停或结束离线任务");
-			if (!query && !control && status.teaching && command !== "!TEACH_OFF" && command !== "!TEACH_EDIT") throw new Error("请先退出示教");
-			if (["!TEACH_DRAG", "!TEACH_ON"].includes(command)) throw new Error("请从示教页面确认进入拖动示教");
+			const issue = !controlAction(command) && commandIssue(status, command);
+			if (issue) throw new Error(issue);
 			if (query === void 0) throw new Error("离线演示暂不支持该命令");
 			let detail = command + " 已处理";
 			if ([
@@ -5303,13 +5500,31 @@
 			].includes(name)) detail = nodeParameters(name, ...args);
 			else if (name === "#CMDMODE") {
 				const mode = Number(args[0]);
-				if (!Number.isInteger(mode) || mode < 1 || mode > 4) throw new Error("命令模式应为 1～4");
+				if (args.length !== 1 || !Number.isInteger(mode) || mode < 1 || mode > 4) throw new Error("命令模式应为 1～4");
 				commandMode = mode;
-			} else if (command === "#GETCMDMODE") detail = "命令模式：" + commandMode;
+			} else if (name === "!RGB_ON" || name === "!RGB_OFF") {
+				if (args.length) throw new Error("灯光开关不接受参数");
+				status.rgb_enabled = name === "!RGB_ON";
+				detail = status.rgb_enabled ? "灯光已开启" : "灯光已关闭";
+			} else if (name === "!RGB_MODE") {
+				if (args.length !== 1 || !/^\d+$/.test(args[0]) || Number(args[0]) > 11) throw new Error("灯效模式应为 0～11 的整数");
+				status.rgb_mode = Number(args[0]);
+				detail = "灯效模式：" + status.rgb_mode;
+			} else if (name === "!RGB_CUSTOM") {
+				if (args.length !== 3 || args.some((value) => !/^\d+$/.test(value) || Number(value) > 255)) throw new Error("RGB 需要三个 0～255 的整数");
+				status.rgb_mode = 8;
+				detail = "自定义颜色：" + args.join("，");
+			} else if ([
+				"#REBOOT",
+				"#OFFSET_J",
+				"!CALIBRATION",
+				"!HD_ZERO"
+			].includes(name)) throw new Error("离线演示不执行重启、零偏或标定");
+			else if (command === "#GETCMDMODE") detail = "命令模式：" + commandMode;
 			else if (command === "#GETJPOS") detail = "关节位置：" + status.joints_deg.join(" ");
 			else if (command === "#GETLPOS") detail = "未计算笛卡尔位姿";
 			else if (command === "#GETSPEED") detail = "当前速度：" + (status.active ? "未采集" : "0");
-			else if (command === "#STATUS") detail = `状态：${status.state}，${status.enabled ? "已使能" : "已失能"}`;
+			else if (command === "#STATUS") detail = `状态：${status.state}，${status.enabled ? "已使能" : "已失能"}，灯光：${status.rgb_enabled ? "开启" : "关闭"}，模式：${status.rgb_mode}`;
 			else if (command === "#TEACH_POINT") {
 				const sample = await request("/teach/point");
 				detail = `示教点：${sample.joints_deg.join(" ")}，手爪 ${sample.hand_percent}%`;
@@ -5515,119 +5730,6 @@
 		}
 		throw new Error(`离线预览尚未实现此接口：${path}`);
 	}
-	// ../../test/cs/source/controls.mjs
-	var terminalStates = /* @__PURE__ */ new Set([
-		"succeeded",
-		"failed",
-		"stopped",
-		"canceled",
-		"interrupted"
-	]);
-	function controlState(status = {}, task = null) {
-		const taskActive = Boolean(status.active_task_id);
-		const taskState = task?.id === status.active_task_id ? task?.state : null;
-		const emergency = status.state === "EMERGENCY_STOP";
-		const pending = status.state === "PAUSE_PENDING";
-		const paused = !emergency && !pending && (status.state === "PAUSED" || taskActive && taskState === "paused");
-		const fault = status.fault && !["none", "unknown"].includes(status.fault);
-		const offline = (status.nodes || []).some((node) => !node.online);
-		const blocked = !status.connected || fault || offline || status.teaching;
-		const moving = Boolean(status.active || status.queue || taskActive && !terminalStates.has(taskState));
-		return {
-			emergency,
-			pending,
-			paused,
-			canStop: Boolean(status.connected),
-			canPause: Boolean(!blocked && !status.requires_review && !emergency && !pending && !paused && moving),
-			canResume: Boolean(!blocked && (emergency ? !taskActive && !status.active && !status.queue : paused && !status.requires_review)),
-			resumeLabel: emergency ? "解除急停" : "继续运行",
-			resumeTitle: emergency ? "核对现场及残留任务后解除急停，不自动重放程序" : pending ? "等待设备确认已暂停" : "继续已暂停的动作或任务"
-		};
-	}
-	function robotStateName(status = {}, task = null) {
-		if (!status.connected) return "设备离线";
-		if (status.state === "EMERGENCY_STOP") return "急停锁定";
-		if (status.fault && !["none", "unknown"].includes(status.fault)) return "设备故障";
-		if (status.requires_review) return "结果待核对";
-		const control = controlState(status, task);
-		if (control.pending) return "暂停请求处理中";
-		if (control.paused) return "已暂停";
-		if (status.teaching) return status.teach_mode === "EDIT" ? "编辑示教" : "拖动示教";
-		if (status.active_task_id || status.active) return task?.state === "dwelling" ? "点位停留" : "运行中";
-		return status.enabled ? "已使能 · 就绪" : "已失能 · 待机";
-	}
-	// ../../test/cs/source/diagnostics.mjs
-	var faultNames = {
-		node_safety_latched: "CAN通信安全锁存",
-		hand_feedback_timeout: "手爪反馈超时",
-		arm_feedback_timeout: "关节反馈超时"
-	};
-	function activeFault(status = {}) {
-		if (status.fault && !["none", "unknown"].includes(status.fault)) {
-			const node = Number(status.fault_detail?.node);
-			return {
-				key: `${status.fault}:${node || ""}`,
-				title: `${node ? `节点${node}：` : ""}${faultNames[status.fault] || status.fault}`,
-				detail: "设备已报告故障，请核对现场后处理；不会自动恢复或重发。"
-			};
-		}
-		if (status.state === "EMERGENCY_STOP") return {
-			key: "emergency_stop",
-			title: "设备处于急停状态",
-			detail: "先核对设备与任务状态，再由现场决定恢复。"
-		};
-		const offline = (status.nodes || []).filter((node) => !node.online);
-		if (status.connected && offline.length) return {
-			key: `offline:${offline.map((node) => node.id).join(",")}`,
-			title: `节点${offline.map((node) => node.id).join("、")}离线`,
-			detail: status.active ? "动作尚在等待，节点已离线；请核对现场，不要继续提交回放。" : "节点反馈异常，点位回放已禁用。"
-		};
-		if (status.requires_review) return {
-			key: "review",
-			title: "上次执行结果待核对",
-			detail: "请保留日志并检查实际姿态，不要把超时当作未执行。"
-		};
-		if (status.port_open && !status.connected) return {
-			key: "stale",
-			title: "设备反馈已过期",
-			detail: "串口仍被持有，当前位置与使能信息可能不是最新状态。"
-		};
-		return null;
-	}
-	function movementAllowed(status = {}, busy = false) {
-		const control = controlState(status);
-		return Boolean(status.connected && status.enabled && !busy && !status.teaching && !status.active && !status.active_task_id && !status.queue && !control.pending && !control.paused && !activeFault(status));
-	}
-	function nodeStates(status = {}) {
-		return Array.from({ length: 7 }, (_, index) => {
-			const id = index + 1;
-			const actual = status.nodes?.find((node) => node.id === id);
-			const stale = !status.connected;
-			const state = status.simulation ? "simulation" : stale || !actual ? "unknown" : actual.online ? "online" : "offline";
-			const label = {
-				simulation: "模拟",
-				unknown: "未采集",
-				online: "在线",
-				offline: "离线"
-			}[state];
-			return {
-				id,
-				state,
-				label,
-				title: actual && !stale ? `节点${id} ${label}；反馈年龄 ${actual.age_ms ?? "未知"} ms` : `节点${id} ${label}`
-			};
-		});
-	}
-	function makeFaultSnapshot(edition, status, task, logs) {
-		return {
-			captured_at: (/* @__PURE__ */ new Date()).toISOString(),
-			edition,
-			fault: activeFault(status),
-			status: JSON.parse(JSON.stringify(status)),
-			task: task ? JSON.parse(JSON.stringify(task)) : null,
-			logs: JSON.parse(JSON.stringify(logs.slice(-120)))
-		};
-	}
 	// ../../test/cs/source/statusChannel.mjs
 	var channelNames = {
 		connecting: "WebSocket连接中",
@@ -5756,7 +5858,7 @@
 			let status = getStatus();
 			let disconnecting = connectionPolicy(status, connection).attached;
 			if (disconnecting && !status.connected) {
-				if (!await confirm("断开异常连接", "当前设备状态已过期。断开串口不会证明机械臂已经停止，请先在现场核对状态，再重新连接。")) return;
+				if (!(status.requires_reconnect ? await confirm("断开重启前的连接", "断开后请刷新端口，重新连接并核验主控、节点和标定状态。") : await confirm("断开异常连接", "当前设备状态已过期。断开串口不会证明机械臂已经停止，请先在现场核对状态，再重新连接。"))) return;
 				if (isBusy() || connection.phase) return;
 				status = getStatus();
 				disconnecting = connectionPolicy(status, connection).attached;
@@ -5859,6 +5961,7 @@
 		const alert = terminalAlert(direction, text);
 		if (alert) return alert;
 		if (direction === "rx") {
+			if (/^(?:Reboot OK|OffsetJ OK all rebooting)\b/i.test(text)) return "warning";
 			if (/^FAULT:(?!(?:none|unknown|0)\b)\S+|\bOFFLINE:1\b/i.test(text)) return "error";
 			if (/\b(?:has_offline|NL|WARN:1|PASSIVE:1|stalled=1)\b/i.test(text)) return "warning";
 			if (/^(?:Status|Online|GetLimit)\s+End\b/i.test(text)) return "success";
@@ -5866,7 +5969,7 @@
 			if (/^(?:[\w!#-]+\s+)?(?:OK|Done|Completed)\b/i.test(text)) return "success";
 		}
 		if (/未识别到端口|暂不可用|待核对|已取消|请重新核对/.test(text)) return "warning";
-		if (direction === "success" || /^(?:设备已确认指令完成|串口连接成功|离线交互完成|离线任务：完成)/.test(text) || /^(?:任务状态：)?(?:执行|指令|操作|任务)?已?完成$/.test(text)) return "success";
+		if (direction === "success" || /^(?:设备已确认指令完成|灯光设置已通过主控回读核验|串口连接成功|离线交互完成|离线任务：完成)/.test(text) || /^(?:任务状态：)?(?:执行|指令|操作|任务)?已?完成$/.test(text)) return "success";
 		return direction === "rx" ? "rx" : "system";
 	}
 	function terminalDisplay(row) {
@@ -5998,7 +6101,7 @@
 		const controlBusy = /* @__PURE__ */ ref(false);
 		let confirmResolve;
 		let lastFaultKey = "";
-		const ready = computed(() => state.status.connected && !state.busy && !state.status.active_task_id);
+		const ready = computed(() => state.status.connected && !state.busy && !controlBusy.value);
 		const canMove = computed(() => movementAllowed(state.status, state.busy));
 		const controls = computed(() => controlState(state.status, state.task));
 		const robotName = computed(() => robotStateName(state.status, state.task));
@@ -6011,12 +6114,34 @@
 		});
 		const log = terminalLog.log;
 		const clearLogs = terminalLog.clear;
+		let loadingCommands = false;
+		let commandError = false;
+		async function loadCommands() {
+			if (loadingCommands || state.commands.length) return;
+			loadingCommands = true;
+			try {
+				const result = await request("/device/commands");
+				if (!Array.isArray(result.commands) || !result.commands.length) throw new Error("命令目录为空");
+				state.commands = result.commands.filter((item) => !["!TEACH_ON", "!TEACH_DRAG"].includes(item.name));
+				if (commandError) log("命令补全已恢复");
+				commandError = false;
+			} catch (error) {
+				if (!commandError) log("命令补全暂不可用：" + error.message, "warning");
+				commandError = true;
+			} finally {
+				loadingCommands = false;
+			}
+		}
 		function updateStatus(status) {
+			if (dialog.value && !sameDevice(state.status, status)) {
+				finishConfirm(false);
+				log("设备连接已变化，已取消本次确认", "warning");
+			}
 			state.status = status;
 			syncConnectionStatus(connection, status);
 			const fault = activeFault(status);
 			if (fault && fault.key !== lastFaultKey) {
-				log(fault.title, "error");
+				log(fault.title, status.requires_reconnect ? "warning" : "error");
 				state.faultSnapshot = makeFaultSnapshot(edition, status, state.task, state.logs);
 			}
 			lastFaultKey = fault?.key || "";
@@ -6029,6 +6154,7 @@
 			},
 			onHealth: (health) => {
 				state.health = health;
+				if (commandError) loadCommands();
 			},
 			onLogs: terminalLog.receive,
 			onError: (message) => {
@@ -6052,7 +6178,7 @@
 				const result = await action();
 				if (result?.task_id) state.task = await request(`/tasks/${result.task_id}`);
 				const notice = message || result?.message;
-				if (notice) log(notice);
+				if (notice) log(notice, result?.verified === false ? "warning" : "system");
 				await refresh();
 				return result;
 			} catch (error) {
@@ -6093,39 +6219,35 @@
 		});
 		const scan = deviceConnection.scan;
 		const connect = deviceConnection.toggle;
-		async function command(value, ask = true) {
-			const query = /^#(?:GET|STATUS|ONLINE|TEACH_POINT)/.test(value);
-			const urgent = value === "!STOP";
-			if (!query && !urgent && ask) {
-				const session = state.status.log_session_id;
-				if (!await confirm("确认设备操作", `即将执行 ${value}。请确认机械臂与手爪运动区域已清空；进入示教前请扶稳机械臂。`)) return;
-				if (!state.status.connected || state.status.log_session_id !== session) {
-					log("设备连接已变化，已取消本次命令", "error");
-					return;
-				}
+		async function command(value, label = "设备操作") {
+			const action = controlAction(value);
+			if (action) return control(action);
+			const before = state.status;
+			const issue = commandIssue(before, value);
+			if (issue) return log(value + "：" + issue, "warning");
+			if (!ready.value) return;
+			const query = isQuery(value);
+			if (!query) {
+				if (!await confirm("确认" + label, commandPrompt(value))) return;
+				if (!ready.value || !sameDevice(before, state.status) || commandIssue(state.status, value)) return log("设备状态已变化，已取消本次命令", "warning");
 			}
-			const action = () => request("/device/command", "POST", {
+			return perform(() => request("/device/command", "POST", {
 				command: value,
 				confirmed: !query
-			});
-			if (urgent) {
-				try {
-					await action();
-					await refresh();
-				} catch (error) {
-					log(error.message, "error");
-				}
-				return;
-			}
-			return perform(action);
+			}));
 		}
 		async function control(value) {
 			if (value === "stop") {
-				if (!state.status.simulation || state.health.runtime === "offline_preview") return command("!STOP", false);
-				if (!state.status.active_task_id) return;
+				if (!controls.value.canStop) return;
 				try {
-					const result = await request(`/tasks/${state.status.active_task_id}/control`, "POST", { command: "stop" });
-					if (state.status.simulation) log(result.message);
+					if (!state.status.simulation || state.health.runtime === "offline_preview") await request("/device/command", "POST", {
+						command: "!STOP",
+						confirmed: true
+					});
+					else if (state.status.active_task_id) {
+						const result = await request(`/tasks/${state.status.active_task_id}/control`, "POST", { command: "stop" });
+						log(result.message);
+					}
 					await refresh();
 				} catch (error) {
 					log(error.message, "error");
@@ -6142,9 +6264,10 @@
 			try {
 				const identifier = state.status.active_task_id || null;
 				if (value === "resume") {
+					const before = state.status;
 					const emergency = controls.value.emergency;
 					if (!await confirm(emergency ? "解除急停" : "继续已暂停动作", emergency ? "请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。" : "将继续当前暂停的动作或任务，请确认已松手且运动区域安全。")) return;
-					if (!controls.value.canResume || controls.value.emergency !== emergency || (state.status.active_task_id || null) !== identifier) throw new Error("设备状态已变化，本次未发送恢复指令，请重新核对");
+					if (!sameDevice(before, state.status) || !controls.value.canResume || controls.value.emergency !== emergency || (state.status.active_task_id || null) !== identifier) throw new Error("设备状态已变化，本次未发送恢复指令，请重新核对");
 				}
 				const result = identifier ? await request(`/tasks/${identifier}/control`, "POST", { command: value }) : await request("/device/command", "POST", {
 					command: value === "pause" ? "!PAUSE" : "!RESUME",
@@ -6180,11 +6303,7 @@
 			updates.start();
 			log(state.health.runtime === "offline_preview" ? "模拟工作台已就绪，仅使用本地演示数据" : `${edition === "ros2" ? "ROS 2 版" : "普通版"}工作台已就绪，请连接设备`);
 			scan();
-			request("/device/commands").then((result) => {
-				state.commands = result.commands || [];
-			}).catch((error) => {
-				log(`命令补全暂不可用：${error.message}`, "system");
-			});
+			loadCommands();
 		});
 		onUnmounted(() => {
 			updates.stop();
@@ -6458,12 +6577,6 @@
 		6,
 		7
 	];
-	var isQuery = (command) => /^#(?:GET|STATUS|ONLINE)/.test(command);
-	function idle(bench) {
-		const { status } = bench.state;
-		const { pending, paused } = bench.controls.value;
-		return status.connected && !status.active_task_id && !status.active && !status.queue && !status.teaching && !pending && !paused && !activeFault(status);
-	}
 	var MotionCommandLayout_js_vue_type_script_src_true_lang_default = {
 		name: "MotionCommandLayout",
 		components: { NodeSelect: NodeSelect_default },
@@ -6473,10 +6586,37 @@
 		} },
 		computed: {
 			canQuery() {
-				return this.bench.ready.value && !this.bench.controlBusy.value;
+				return this.bench.ready.value;
 			},
 			canWrite() {
-				return this.canQuery && idle(this.bench);
+				return this.canRun("#SETLIMIT");
+			},
+			maintenanceHint() {
+				return commandIssue(this.bench.state.status, "#SETLIMIT");
+			},
+			rgbEnabled() {
+				const { connected, rgb_enabled } = this.bench.state.status;
+				return connected && typeof rgb_enabled === "boolean" ? rgb_enabled : null;
+			},
+			reportedMode() {
+				const { connected, rgb_mode } = this.bench.state.status;
+				return connected && Number.isInteger(rgb_mode) && this.rgbModes[rgb_mode] ? rgb_mode : null;
+			},
+			rgbHint() {
+				const enabled = this.rgbEnabled === null ? "开关未知" : this.rgbEnabled ? "开启" : "关闭";
+				const mode = this.reportedMode === null ? "模式未知" : this.rgbModes[this.reportedMode].label;
+				return ["设备回读：" + enabled + "，" + mode, this.maintenanceHint].filter(Boolean).join("；");
+			}
+		},
+		watch: {
+			reportedMode: {
+				immediate: true,
+				handler(value) {
+					if (value !== null) this.rgbMode = value;
+				}
+			},
+			"bench.state.status.log_session_id"() {
+				this.rgbMode = this.reportedMode ?? 11;
 			}
 		},
 		data() {
@@ -6643,36 +6783,28 @@
 				this.bench.log(command + "：" + message, "error");
 			},
 			canRun(command) {
-				if (isQuery(command)) return this.canQuery;
-				if (command === "!HOME" || command === "!RESET") return this.canWrite && this.bench.canMove.value;
-				return this.canWrite;
+				return this.canQuery && !commandIssue(this.bench.state.status, command);
 			},
-			async run(command, label) {
-				if (!this.canRun(command)) return;
-				const { bench } = this;
-				if (isQuery(command)) return bench.command(command);
-				const session = bench.state.status.log_session_id;
-				const message = command === "!START" ? "启动时若缺少 J7 开度参考，手爪将自动张开再闭合。请确认手爪空载、运动区域已清空。" : `即将执行 ${command}。请核对设备和参数，确认运动区域已清空。`;
-				if (!await bench.confirm("确认" + label, message)) return;
-				if (bench.state.status.log_session_id !== session || !this.canRun(command)) return this.reject(command, "设备状态已变化，已取消本次操作");
-				return bench.command(command, false);
+			run(command, label) {
+				return this.bench.command(command, label);
 			},
 			async runForNodes(command, selection, parameters, label) {
 				if (!this.canRun(command)) return;
 				const { bench } = this;
 				const targets = selection === "all" ? nodes : [Number(selection)];
 				const query = isQuery(command);
-				const session = bench.state.status.log_session_id;
+				const before = bench.state.status;
 				if (!query && !await bench.confirm("确认" + label, `节点：J${targets.join("、J")}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return;
 				return bench.perform(async () => {
 					let result;
 					for (const node of targets) {
-						const { status } = bench.state;
-						if (!status.connected || status.log_session_id !== session || !query && !idle(bench)) throw new Error(`设备状态已变化，已停止从 J${node} 开始的后续操作`);
+						const status = query ? bench.state.status : await request("/status");
+						if (!sameDevice(before, status) || !sameDevice(before, bench.state.status) || commandIssue(status, command) || bench.controlBusy.value) throw new Error(`设备状态已变化，已停止从 J${node} 开始的后续操作`);
 						result = await request("/device/command", "POST", {
 							command: `${command} ${node} ${parameters}`,
 							confirmed: !query
 						});
+						if (result.verified === false) throw new Error("J" + node + " 写入结果未核实，已停止后续操作");
 					}
 					return result;
 				});
@@ -6749,7 +6881,7 @@
 	var _hoisted_4$4 = { class: "motion-command-code" };
 	var _hoisted_5$4 = { class: "motion-command-label" };
 	var _hoisted_6$4 = { class: "motion-command-field motion-command-field--mode" };
-	var _hoisted_7$4 = ["disabled"];
+	var _hoisted_7$4 = ["disabled", "title"];
 	var _hoisted_8$3 = ["value"];
 	var _hoisted_9$3 = {
 		class: "motion-command-group motion-command-group--maintenance",
@@ -6758,11 +6890,11 @@
 	};
 	var _hoisted_10$3 = ["disabled"];
 	var _hoisted_11$3 = { class: "motion-command-field" };
-	var _hoisted_12$3 = ["disabled"];
-	var _hoisted_13$3 = ["disabled"];
-	var _hoisted_14$3 = ["disabled"];
+	var _hoisted_12$3 = ["disabled", "title"];
+	var _hoisted_13$3 = ["disabled", "title"];
+	var _hoisted_14$3 = ["disabled", "title"];
 	var _hoisted_15$2 = { class: "motion-command-field" };
-	var _hoisted_16$2 = ["disabled"];
+	var _hoisted_16$2 = ["disabled", "title"];
 	var _hoisted_17$2 = { class: "motion-command-field motion-command-field--parameter-query" };
 	var _hoisted_18$2 = ["disabled"];
 	var _hoisted_19$1 = { class: "motion-command-field motion-command-field--parameter-query" };
@@ -6772,7 +6904,7 @@
 		role: "group",
 		"aria-label": "节点参数写入"
 	};
-	var _hoisted_22$1 = ["disabled"];
+	var _hoisted_22$1 = ["disabled", "title"];
 	var _hoisted_23$1 = {
 		class: "motion-command-parameter",
 		title: "加速度"
@@ -6785,20 +6917,20 @@
 		class: "motion-command-parameter",
 		title: "电流"
 	};
-	var _hoisted_26$1 = ["disabled"];
+	var _hoisted_26$1 = ["disabled", "title"];
 	var _hoisted_27$1 = ["onUpdate:modelValue", "aria-label"];
 	var _hoisted_28$1 = {
 		class: "motion-command-group motion-command-group--lighting",
 		role: "group",
 		"aria-label": "灯光和节点状态"
 	};
-	var _hoisted_29$1 = { class: "motion-command-field motion-command-field--light-mode" };
-	var _hoisted_30$1 = ["disabled"];
-	var _hoisted_31$1 = ["disabled"];
+	var _hoisted_29$1 = ["title"];
+	var _hoisted_30$1 = ["disabled", "aria-pressed"];
+	var _hoisted_31$1 = ["disabled", "aria-pressed"];
 	var _hoisted_32$1 = { class: "motion-command-field motion-command-field--rgb-mode" };
 	var _hoisted_33$1 = ["disabled"];
 	var _hoisted_34$1 = ["value"];
-	var _hoisted_35$1 = ["disabled"];
+	var _hoisted_35$1 = ["disabled", "title"];
 	var _hoisted_36$1 = ["onUpdate:modelValue", "aria-label"];
 	var _hoisted_37$1 = { class: "motion-command-field motion-command-field--online" };
 	var _hoisted_38$1 = ["disabled"];
@@ -6825,6 +6957,7 @@
 				class: "motion-command-button motion-command-button--accent",
 				type: "button",
 				disabled: !_ctx.canWrite,
+				title: _ctx.maintenanceHint,
 				onClick: _cache[0] || (_cache[0] = (...args) => _ctx.setCommandMode && _ctx.setCommandMode(...args))
 			}, [..._cache[30] || (_cache[30] = [createBaseVNode("span", { class: "motion-command-code" }, "#CMDMODE", -1), createBaseVNode("span", { class: "motion-command-label" }, "命令模式", -1)])], 8, _hoisted_7$4), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.commandMode = $event),
@@ -6845,13 +6978,15 @@
 				createBaseVNode("button", {
 					class: "motion-command-button motion-command-button--success",
 					type: "button",
-					disabled: !_ctx.canWrite,
+					disabled: !_ctx.canRun("!CALIBRATION"),
+					title: "使能后人工对齐 HOME，标定会重写零偏并运动",
 					onClick: _cache[2] || (_cache[2] = ($event) => _ctx.run("!CALIBRATION", "零点标定"))
 				}, [..._cache[31] || (_cache[31] = [createBaseVNode("span", { class: "motion-command-code" }, "!CALIB", -1), createBaseVNode("span", { class: "motion-command-label" }, "零点标定", -1)])], 8, _hoisted_10$3),
 				createBaseVNode("div", _hoisted_11$3, [createBaseVNode("button", {
 					class: "motion-command-button motion-command-button--accent",
 					type: "button",
 					disabled: !_ctx.canWrite,
+					title: _ctx.maintenanceHint || "写入当前位置为零偏，J7 或全部节点会使手爪标定失效",
 					onClick: _cache[3] || (_cache[3] = ($event) => _ctx.run("#OFFSET_J " + _ctx.offsetNode, "设置零点偏移"))
 				}, [..._cache[32] || (_cache[32] = [createBaseVNode("span", { class: "motion-command-code" }, "#OFFSET", -1), createBaseVNode("span", { class: "motion-command-label" }, "设置偏移", -1)])], 8, _hoisted_12$3), createVNode(_component_NodeSelect, {
 					modelValue: _ctx.offsetNode,
@@ -6862,7 +6997,8 @@
 				createBaseVNode("button", {
 					class: "motion-command-button",
 					type: "button",
-					disabled: !_ctx.canWrite,
+					disabled: !_ctx.canRun("!HD_ZERO"),
+					title: _ctx.maintenanceHint || "手爪将自动开合并改写标定",
 					onClick: _cache[5] || (_cache[5] = ($event) => _ctx.run("!HD_ZERO", "手爪标定"))
 				}, [..._cache[33] || (_cache[33] = [createBaseVNode("span", { class: "motion-command-code" }, "!HD_ZERO", -1), createBaseVNode("span", { class: "motion-command-label" }, "手爪标定", -1)])], 8, _hoisted_13$3),
 				createBaseVNode("form", {
@@ -6872,7 +7008,8 @@
 					createBaseVNode("button", {
 						class: "motion-command-button motion-command-button--accent",
 						type: "submit",
-						disabled: !_ctx.canWrite
+						disabled: !_ctx.canWrite,
+						title: _ctx.maintenanceHint
 					}, [..._cache[34] || (_cache[34] = [createBaseVNode("span", { class: "motion-command-code" }, "!HD_I", -1), createBaseVNode("span", { class: "motion-command-label" }, "电流", -1)])], 8, _hoisted_14$3),
 					withDirectives(createBaseVNode("input", {
 						"onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => _ctx.handCurrent = $event),
@@ -6894,6 +7031,7 @@
 					class: "motion-command-button motion-command-button--danger",
 					type: "button",
 					disabled: !_ctx.canWrite,
+					title: _ctx.maintenanceHint || "重启后需重新核对设备状态",
 					onClick: _cache[8] || (_cache[8] = ($event) => _ctx.run(_ctx.rebootNode === "all" ? "#REBOOT" : "#REBOOT " + _ctx.rebootNode, "重启设备"))
 				}, [..._cache[36] || (_cache[36] = [createBaseVNode("span", { class: "motion-command-code" }, "#REBOOT", -1), createBaseVNode("span", { class: "motion-command-label" }, "重启设备", -1)])], 8, _hoisted_16$2), createVNode(_component_NodeSelect, {
 					modelValue: _ctx.rebootNode,
@@ -6971,7 +7109,8 @@
 				createBaseVNode("button", {
 					class: "motion-command-button motion-command-button--limit",
 					type: "submit",
-					disabled: !_ctx.canWrite
+					disabled: !_ctx.canWrite,
+					title: _ctx.maintenanceHint
 				}, [..._cache[41] || (_cache[41] = [createBaseVNode("span", { class: "motion-command-code" }, "#SETLIMIT", -1), createBaseVNode("span", { class: "motion-command-label" }, "设置限制", -1)])], 8, _hoisted_22$1),
 				createVNode(_component_NodeSelect, {
 					modelValue: _ctx.limitNode,
@@ -7025,7 +7164,8 @@
 				createBaseVNode("button", {
 					class: "motion-command-button motion-command-button--pid",
 					type: "submit",
-					disabled: !_ctx.canWrite
+					disabled: !_ctx.canWrite,
+					title: _ctx.maintenanceHint
 				}, [..._cache[45] || (_cache[45] = [createBaseVNode("span", { class: "motion-command-code" }, "#SETPID", -1), createBaseVNode("span", { class: "motion-command-label" }, "设置 PID", -1)])], 8, _hoisted_26$1),
 				createVNode(_component_NodeSelect, {
 					modelValue: _ctx.pidNode,
@@ -7058,17 +7198,22 @@
 				}), 64))
 			], 32)]),
 			createBaseVNode("section", _hoisted_28$1, [
-				createBaseVNode("div", _hoisted_29$1, [
+				createBaseVNode("div", {
+					class: "motion-command-field motion-command-field--light-mode",
+					title: _ctx.rgbHint
+				}, [
 					createBaseVNode("button", {
 						class: "motion-command-button motion-command-button--success",
 						type: "button",
 						disabled: !_ctx.canWrite,
+						"aria-pressed": _ctx.rgbEnabled,
 						onClick: _cache[23] || (_cache[23] = ($event) => _ctx.run("!RGB_ON", "打开灯光"))
 					}, [..._cache[46] || (_cache[46] = [createBaseVNode("span", { class: "motion-command-code" }, "!RGB_ON", -1), createBaseVNode("span", { class: "motion-command-label" }, "打开灯光", -1)])], 8, _hoisted_30$1),
 					createBaseVNode("button", {
 						class: "motion-command-button",
 						type: "button",
 						disabled: !_ctx.canWrite,
+						"aria-pressed": _ctx.rgbEnabled === null ? null : !_ctx.rgbEnabled,
 						onClick: _cache[24] || (_cache[24] = ($event) => _ctx.run("!RGB_OFF", "关闭灯光"))
 					}, [..._cache[47] || (_cache[47] = [createBaseVNode("span", { class: "motion-command-code" }, "!RGB_OFF", -1), createBaseVNode("span", { class: "motion-command-label" }, "关闭灯光", -1)])], 8, _hoisted_31$1),
 					createBaseVNode("div", _hoisted_32$1, [createBaseVNode("button", {
@@ -7091,14 +7236,15 @@
 						void 0,
 						{ number: true }
 					]])])
-				]),
+				], 8, _hoisted_29$1),
 				createBaseVNode("form", {
 					class: "motion-command-field motion-command-field--custom-light",
 					onSubmit: _cache[27] || (_cache[27] = withModifiers((...args) => _ctx.setRgb && _ctx.setRgb(...args), ["prevent"]))
 				}, [createBaseVNode("button", {
 					class: "motion-command-button motion-command-button--accent",
 					type: "submit",
-					disabled: !_ctx.canWrite
+					disabled: !_ctx.canWrite,
+					title: _ctx.rgbHint
 				}, [..._cache[49] || (_cache[49] = [createBaseVNode("span", { class: "motion-command-code" }, "!RGB_CUSTOM", -1), createBaseVNode("span", { class: "motion-command-label" }, "自定义颜色", -1)])], 8, _hoisted_35$1), (openBlock(), createElementBlock(Fragment, null, renderList([
 					"r",
 					"g",
@@ -8154,7 +8300,13 @@
 			const output = /* @__PURE__ */ ref(null);
 			const following = /* @__PURE__ */ ref(true);
 			const state = bench.state;
-			const canSend = computed(() => state.status.connected && Boolean(command.value.trim()) && (!state.busy || command.value.trim() === "!STOP"));
+			const canSend = computed(() => {
+				const value = command.value.trim();
+				if (!state.status.connected || !value) return false;
+				const action = controlAction(value);
+				if (action === "stop") return true;
+				return !bench.controlBusy.value && (Boolean(action) || !state.busy);
+			});
 			const entries = computed(() => terminalEntries(state.logs));
 			const displayLogs = computed(() => entries.value.filter((row) => filter.value === "all" || (filter.value === "error" ? row.level === "error" : row.direction === filter.value)));
 			function submitCommand() {
@@ -8554,6 +8706,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.0.6" : "2.0.6"
+		version: edition === "ros2" ? "1.1.0" : "2.1.0"
 	}).mount("#app");
 })();

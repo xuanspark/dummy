@@ -89,7 +89,10 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
     let status = getStatus()
     let disconnecting = connectionPolicy(status, connection).attached
     if (disconnecting && !status.connected) {
-      if (!await confirm('断开异常连接', '当前设备状态已过期。断开串口不会证明机械臂已经停止，请先在现场核对状态，再重新连接。')) return
+      const accepted = status.requires_reconnect
+        ? await confirm('断开重启前的连接', '断开后请刷新端口，重新连接并核验主控、节点和标定状态。')
+        : await confirm('断开异常连接', '当前设备状态已过期。断开串口不会证明机械臂已经停止，请先在现场核对状态，再重新连接。')
+      if (!accepted) return
       // 确认窗口打开期间设备状态可能变化，重新判断当前操作。
       if (isBusy() || connection.phase) return
       status = getStatus()

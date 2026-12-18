@@ -1,5 +1,6 @@
 import { computed, defineComponent, ref, watch } from 'vue'
 import { completeCommand, createCommandHistory, terminalEntries } from '../terminalCommands.mjs'
+import { controlAction } from '../commandPolicy.mjs'
 
 export default defineComponent({
   name: 'TerminalPanel',
@@ -15,8 +16,13 @@ export default defineComponent({
     const output = ref(null)
     const following = ref(true)
     const state = bench.state
-    const canSend = computed(() => state.status.connected && Boolean(command.value.trim())
-      && (!state.busy || command.value.trim() === '!STOP'))
+    const canSend = computed(() => {
+      const value = command.value.trim()
+      if (!state.status.connected || !value) return false
+      const action = controlAction(value)
+      if (action === 'stop') return true
+      return !bench.controlBusy.value && (Boolean(action) || !state.busy)
+    })
     const entries = computed(() => terminalEntries(state.logs))
     const displayLogs = computed(() => entries.value.filter(row =>
       filter.value === 'all' || (filter.value === 'error' ? row.level === 'error' : row.direction === filter.value)))

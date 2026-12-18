@@ -13,7 +13,7 @@ async () => {
   const terminal = () => query('[role="log"]')
   const nodes = () => query('.test-node-collection')?.textContent
   const refresh = () => query('[aria-label="刷新端口"]:enabled')
-  await waitFor(() => refresh() && terminal()?.textContent.includes('发现 1 个串口'), '未收到扫描反馈')
+  await waitFor(() => refresh() && terminal()?.textContent.includes('识别到 1 个端口'), '未收到扫描反馈')
   const initialScans = await fixture('long')
   const button = refresh()
   button.click()
@@ -34,7 +34,7 @@ async () => {
   await waitFor(() => terminal().scrollTop === 0, '没有滚动到最新记录')
 
   refresh().click()
-  await waitFor(() => refresh() && terminal().querySelector('.terminal-entry-message')?.textContent.includes('发现 1 个串口'),
+  await waitFor(() => refresh() && terminal().querySelector('.terminal-entry-message')?.textContent.includes('识别到 1 个端口'),
     '重试成功后终端未显示最新消息')
   for (const title of ['示教控制', '运动控制']) {
     const tab = [...document.querySelectorAll('.test-navigation-item')].find(item => item.textContent.includes(title))

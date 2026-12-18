@@ -17,6 +17,7 @@ from robot_interfaces.action import ExecuteProgram
 from robot_interfaces.msg import RobotStatus, TaskStatus
 from robot_interfaces.srv import ControlTask, SetTeachMode, DeviceCommand
 from robot_nodes.common import await_future, point_to_message
+from robot_link.readiness import require_task_ready
 
 from app.core.store import TERMINAL_STATES
 
@@ -154,8 +155,7 @@ class RosRuntime(Node):
             state = self.status()
             if self.active_id or self.faulted:
                 raise ValueError("已有任务执行或结果未核对，不能提交新任务")
-            if not state["connected"] or state.get("teaching"):
-                raise ValueError("设备状态过期或尚未退出示教模式")
+            require_task_ready(state)
             task_id = self.store.create_task(snapshot, self.mode)
             self.active_id = task_id
             self.sent_at = time.monotonic()

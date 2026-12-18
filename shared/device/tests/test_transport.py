@@ -5,10 +5,12 @@ import json
 from pathlib import Path
 import threading
 import time
+from types import SimpleNamespace
 
 import pytest
 
 from robot_link.transport import SerialLink
+from robot_link import transport
 
 
 class MemorySerial:
@@ -76,6 +78,50 @@ def test_disconnect_wakes_pending_and_rejects_new_write(link):
         link.finish(item, 1)
     with pytest.raises(ConnectionError):
         link.begin("!HOME")
+
+
+def test_requested_close_interrupts_read_without_false_hardware_alarm(tmp_path):
+    waiting = threading.Event()
+
+    class BlockingSerial(MemorySerial):
+        def read(self, size):
+            waiting.set()
+            raise self.incoming.get(timeout=2)
+
+        def close(self):
+            self.incoming.put(OSError("read interrupted by close"))
+
+    link = SerialLink("memory", 115200, tmp_path, serial_factory=BlockingSerial)
+    require_reply = link.begin("#STATUS")
+    assert waiting.wait(1)
+    link.close()
+    with pytest.raises(ConnectionError, match="串口已关闭"):
+        link.finish(require_reply, 0)
+    assert not link.error
+    assert not any(row["direction"] == "error" for row in link.logs()["entries"])
+
+
+def test_reboot_ack_survives_an_immediate_disconnect(link):
+    item = link.begin("#REBOOT 0")
+    link.connection.feed(f"R:{item['id']} Reboot OK\n")
+    link.connection.incoming.put(OSError("unplugged"))
+    link.reader.join(1)
+    assert link.error
+    assert link.finish(item, 0)["lines"] == ["Reboot OK"]
+
+
+def test_posix_exclusive_open_failure_does_not_fall_back(tmp_path, monkeypatch):
+    calls = []
+
+    def occupied(*args, **options):
+        calls.append(options)
+        raise transport.serial.SerialException("already locked")
+
+    monkeypatch.setattr(transport, "os", SimpleNamespace(name="posix"))
+    monkeypatch.setattr(transport.serial, "Serial", occupied)
+    with pytest.raises(ConnectionError, match="占用"):
+        SerialLink("memory", 115200, tmp_path)
+    assert len(calls) == 1 and calls[0]["exclusive"] is True
 
 
 def test_replaced_or_error_is_not_success(link):

@@ -3,6 +3,7 @@
 from collections import OrderedDict, deque
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import re
 import threading
@@ -16,7 +17,7 @@ from .interfaces import SerialConnection
 
 
 class SerialLink:
-    def __init__(self, port, baudrate, folder, serial_factory: Callable[..., SerialConnection] = serial.Serial):
+    def __init__(self, port, baudrate, folder, serial_factory: Callable[..., SerialConnection] | None = None):
         self.lock = threading.RLock()
         self.write_lock = threading.Lock()
         self.pending = {}
@@ -31,7 +32,15 @@ class SerialLink:
         Path(folder).mkdir(parents=True, exist_ok=True)
         self.output = (Path(folder) / "serial.jsonl").open("a", encoding="utf-8", buffering=1)
         try:
-            self.connection = serial_factory(port, baudrate, timeout=0.1, write_timeout=1)
+            # Linux 上两版须协同使用独占锁；Windows 串口默认独占。测试替身无需支持串口锁。
+            if serial_factory is None:
+                self.connection = serial.Serial(port, baudrate, timeout=0.1, write_timeout=1,
+                                                exclusive=True if os.name == "posix" else None)
+            else:
+                self.connection = serial_factory(port, baudrate, timeout=0.1, write_timeout=1)
+        except serial.SerialException as exc:
+            self.output.close()
+            raise ConnectionError(f"无法打开串口 {port}，请检查设备、占用和权限：{exc}") from exc
         except Exception:
             self.output.close()
             raise
@@ -130,11 +139,16 @@ class SerialLink:
                             if self.terminal(item["command"], match[2]):
                                 item["done"].set()
         except Exception as exc:
-            self.error = f"串口连接中断：{exc}"
-            self.record("error", self.error)
+            # 主动关闭会唤醒正在阻塞的 read；此时仍需结束未决事务，但不是拔线故障。
+            if self.running:
+                self.error = f"串口连接中断：{exc}"
+                self.record("error", self.error)
         finally:
             with self.lock:
                 for item in self.pending.values():
+                    # 主控重启可能紧接在应答之后断线，已收到完整回执的事务不能被覆盖。
+                    if item["done"].is_set():
+                        continue
                     item["error"] = self.error or "串口已关闭，运动结果待核对"
                     item["done"].set()
 

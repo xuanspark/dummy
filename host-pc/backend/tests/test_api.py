@@ -16,7 +16,9 @@ def wait_task(client, task_id, states, timeout=4):
 
 
 def test_program_run_history_and_settings(client, point_data):
-    assert client.get("/api/health").json()["runtime"] == "local_simulation"
+    health = client.get("/api/health").json()
+    assert health["runtime"] == "local_simulation"
+    assert health["version"] == client.get("/openapi.json").json()["info"]["version"]
     response = client.post("/api/programs", json={"name": "接口流程", "points": [point_data]})
     assert response.status_code == 201
     program_id = response.json()["id"]
@@ -27,6 +29,23 @@ def test_program_run_history_and_settings(client, point_data):
     assert task["runtime"] == "local_simulation"
     assert client.get("/api/tasks").json()[0]["id"] == task["id"]
     assert len(client.get("/api/settings/limits").json()["joints"]) == 6
+
+
+def test_stale_feedback_blocks_both_task_entries_without_creating_history(client, point_data, monkeypatch):
+    program = client.post("/api/programs", json={"name": "反馈中断", "points": [point_data]}).json()
+    device = client.app.state.runtime.device
+    status = {
+        **device.snapshot(), "simulation": False, "state": "NORMAL", "fault": "none",
+        "queue": 0, "requires_review": False,
+        "nodes": [{"id": n, "online": True, "age_ms": 10} for n in range(1, 8)],
+    }
+    status["nodes"][-1]["age_ms"] = 251
+    monkeypatch.setattr(device, "snapshot", lambda: status)
+    assert client.post("/api/motion", json=point_data).status_code == 422
+    assert client.post(f"/api/programs/{program['id']}/run", json={}).status_code == 422
+    assert client.get("/api/tasks").json() == []
+    assert client.get("/api/status").json()["active_task_id"] is None
+    assert device.commands == []
 
 
 def test_teach_record_and_motion_exclusion(client):
