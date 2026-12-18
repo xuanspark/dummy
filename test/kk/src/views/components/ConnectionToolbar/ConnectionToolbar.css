@@ -205,14 +205,19 @@
 }
 
 .toolbar-status-group {
-  justify-content: space-between;
-  gap: 7px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .toolbar-status-card {
   display: grid;
   min-width: 0;
   gap: 2px;
+  padding: 4px 6px;
+  border: 1px solid rgba(202, 232, 247, 0.42);
+  border-radius: 5px;
+  background: rgba(18, 47, 65, 0.34);
 }
 
 .toolbar-status-label {
@@ -296,6 +301,11 @@
 
 .toolbar-status-value.is-connected {
   color: #26785d;
+}
+
+.toolbar-status-card {
+  border-color: #9fb8c7;
+  background: #e5eff4;
 }
 
 /* 进一步降低按钮明度差，保留不同操作的语义色。 */
