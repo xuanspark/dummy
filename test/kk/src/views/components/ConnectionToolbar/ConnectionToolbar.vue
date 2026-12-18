@@ -43,7 +43,7 @@
       <button
         type="button"
         class="toolbar-button toolbar-button--stop"
-        @click="setArmStatus('急停预览')"
+        @click="setArmStatus('急停')"
       >
         <span class="toolbar-button-code">!STOP</span>
         <span>软件急停</span>
@@ -51,7 +51,7 @@
       <button
         type="button"
         class="toolbar-button toolbar-button--pause"
-        @click="setArmStatus('已暂停')"
+        @click="setArmStatus('暂停')"
       >
         <span class="toolbar-button-code">!PAUSE</span>
         <span>暂停</span>
@@ -59,7 +59,7 @@
       <button
         type="button"
         class="toolbar-button toolbar-button--resume"
-        @click="setArmStatus('运行预览')"
+        @click="setArmStatus('工作')"
       >
         <span class="toolbar-button-code">!RESUME</span>
         <span>继续运行</span>
@@ -75,7 +75,17 @@
       </div>
       <div class="toolbar-status-card">
         <span class="toolbar-status-label">机械臂状态</span>
-        <span class="toolbar-status-value">{{ armStatus }}</span>
+        <span
+          class="toolbar-status-value"
+          :class="{
+            'is-arm-enabled': armStatus === '使能' || armStatus === '工作',
+            'is-arm-disabled': armStatus === '失能',
+            'is-arm-paused': armStatus === '暂停',
+            'is-arm-stopped': armStatus === '急停',
+          }"
+        >
+          {{ armStatus }}
+        </span>
       </div>
     </div>
 

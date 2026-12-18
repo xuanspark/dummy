@@ -827,3 +827,39 @@
   left: 3px;
   width: 2px;
 }
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-enabled {
+  color: #237354;
+}
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-enabled::before {
+  background: #3d9b72;
+  box-shadow: 0 0 0 2px rgba(61, 155, 114, 0.14);
+}
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-disabled {
+  color: #627386;
+}
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-disabled::before {
+  background: #91a0ad;
+  box-shadow: 0 0 0 2px rgba(145, 160, 173, 0.14);
+}
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-paused {
+  color: #9a6a16;
+}
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-paused::before {
+  background: #d39a2b;
+  box-shadow: 0 0 0 2px rgba(211, 154, 43, 0.14);
+}
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-stopped {
+  color: #a4424d;
+}
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-stopped::before {
+  background: #c65a65;
+  box-shadow: 0 0 0 2px rgba(198, 90, 101, 0.14);
+}

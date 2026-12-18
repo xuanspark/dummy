@@ -6,7 +6,7 @@ export default {
       baudRate: 115200,
       isConnected: false,
       isRefreshing: false,
-      armStatus: '待机预览',
+      armStatus: '待机',
       refreshAnnouncement: '',
       refreshTimer: null,
     }
@@ -30,6 +30,7 @@ export default {
     },
     toggleConnection() {
       this.isConnected = !this.isConnected
+      this.armStatus = this.isConnected ? '使能' : '失能'
       this.refreshAnnouncement = this.isConnected
         ? '已切换到本地连接预览，未连接真实设备。'
         : '已断开本地连接预览。'
@@ -42,11 +43,16 @@ export default {
     },
     setArmStatus(status) {
       this.armStatus = status
-      this.refreshAnnouncement = `机械臂状态预览：${status}。未发送设备指令。`
+      this.refreshAnnouncement = `机械臂状态：${status}。未发送设备指令。`
+      const commandByStatus = {
+        急停: '!STOP',
+        暂停: '!PAUSE',
+        工作: '!RESUME',
+      }
       this.$emit('feedback', {
-        command: status === '急停预览' ? '!STOP' : status === '已暂停' ? '!PAUSE' : '!RESUME',
+        command: commandByStatus[status] || status,
         message: this.refreshAnnouncement,
-        tone: status === '急停预览' ? 'error' : 'info',
+        tone: status === '急停' ? 'error' : 'info',
       })
     },
   },
