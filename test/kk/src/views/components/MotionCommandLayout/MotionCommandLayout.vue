@@ -143,7 +143,9 @@
             <span class="motion-command-label">设置模式</span>
           </button>
           <select v-model.number="rgbMode" class="motion-command-select" aria-label="灯效模式">
-            <option v-for="mode in 12" :key="mode - 1" :value="mode - 1">模式 {{ mode - 1 }}</option>
+            <option v-for="mode in rgbModes" :key="mode.value" :value="mode.value">
+              {{ mode.value }}. {{ mode.label }}
+            </option>
           </select>
         </div>
       </div>
