@@ -364,6 +364,87 @@
   box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.12);
 }
 
+/* 端口与波特率采用统一的分段卡片布局，减少重复边框和视觉噪声。 */
+.toolbar-port-group,
+.toolbar-baud-group {
+  height: 38px;
+  gap: 5px;
+  padding: 4px 5px;
+  border-color: #8eafbf;
+  border-radius: 10px;
+  background: #f5fafc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 1px 2px rgba(70, 107, 126, 0.1);
+}
+
+.toolbar-field-label {
+  display: inline-flex;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1px;
+  border-radius: 5px;
+  color: #2a5268;
+  background: #dcecf2;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.toolbar-port-group {
+  gap: 4px;
+}
+
+.toolbar-port-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  color: #99671a;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.toolbar-port-status::before {
+  width: 5px;
+  height: 5px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: #d2a03a;
+  box-shadow: 0 0 0 2px rgba(210, 160, 58, 0.16);
+  content: '';
+}
+
+.toolbar-refresh-button {
+  min-width: 46px;
+  height: 30px;
+  padding: 0 3px;
+  border-color: #8eafbf;
+  border-radius: 7px;
+  color: #24506a;
+  background: #d7eaf1;
+  box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.13);
+}
+
+.toolbar-refresh-button:hover,
+.toolbar-refresh-button.is-refreshing {
+  border-color: #6f9db2;
+  background: #e1f1f5;
+}
+
+.toolbar-baud-group {
+  gap: 5px;
+}
+
+.toolbar-baud-group select {
+  height: 30px;
+  padding: 0 17px 0 4px;
+  border-color: #8eafbf;
+  border-radius: 7px;
+  color: #1f465e;
+  background-color: #e2f0f5;
+  box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.11);
+}
+
 /* 进一步降低按钮明度差，保留不同操作的语义色。 */
 .toolbar-refresh-button {
   color: #24465a;
