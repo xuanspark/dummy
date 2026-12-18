@@ -873,3 +873,20 @@
   width: auto;
   flex-basis: auto;
 }
+
+.motion-command-button--limit .motion-command-code {
+  color: #1f6170;
+}
+
+.motion-command-button--pid .motion-command-code {
+  color: #5a467d;
+}
+
+.motion-command-field--mode {
+  grid-template-columns: minmax(0, 1fr) 82px;
+}
+
+.motion-command-field--mode .motion-command-select {
+  padding: 0 12px 0 3px;
+  font-size: 9px;
+}
