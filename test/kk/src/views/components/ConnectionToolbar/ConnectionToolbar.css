@@ -458,12 +458,17 @@
 
 .toolbar-status-card {
   position: relative;
-  gap: 1px;
-  padding: 4px 6px 4px 11px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  height: 36px;
+  gap: 0;
+  align-items: center;
+  padding: 0 4px 0 9px;
   border-color: #9bb8c6;
   border-radius: 8px;
   background: linear-gradient(135deg, #f8fcfd, #e8f3f7);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 1px 2px rgba(70, 107, 126, 0.08);
+  overflow: hidden;
 }
 
 .toolbar-status-card::before {
@@ -482,19 +487,28 @@
 }
 
 .toolbar-status-label {
+  min-width: 0;
+  overflow: hidden;
   color: #557285;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .toolbar-status-value {
   display: flex;
+  min-width: 0;
   align-items: center;
+  justify-content: center;
   gap: 4px;
+  overflow: hidden;
   color: #99671a;
   font-size: 11px;
   font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .toolbar-status-value::before {
