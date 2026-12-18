@@ -902,3 +902,60 @@
   width: calc(100% - 2px);
   margin-inline: 1px;
 }
+
+/* 统一第三块按钮的行列间距和字号，保证按钮组边界清晰且尺寸一致。 */
+.motion-command-layout {
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  row-gap: 2px;
+  column-gap: 0;
+}
+
+.motion-command-group {
+  row-gap: 2px;
+  column-gap: 3px;
+}
+
+.motion-command-group > .motion-command-button,
+.motion-command-group > .motion-command-field {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.motion-command-group--lighting {
+  column-gap: 3px;
+}
+
+.motion-command-group--lighting > .motion-command-field--custom-light,
+.motion-command-group--lighting > .motion-command-field--online {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.motion-command-layout .motion-command-button,
+.motion-command-layout .motion-command-select,
+.motion-command-layout .motion-command-input,
+.motion-command-layout .motion-command-parameter > span,
+.motion-command-layout .motion-command-parameter > input,
+.motion-command-layout .motion-command-unit {
+  font-size: 12px !important;
+}
+
+.motion-command-layout .motion-command-code,
+.motion-command-layout .motion-command-label {
+  font-size: 12px !important;
+}
+
+.motion-command-layout .motion-command-button {
+  padding-right: 1px;
+  padding-left: 1px;
+}
+
+.motion-command-group--parameter-write .motion-command-parameter {
+  grid-template-columns: 38px minmax(0, 1fr);
+}
+
+.motion-command-group--parameter-write .motion-command-parameter > span {
+  padding-right: 1px;
+  padding-left: 1px;
+}
