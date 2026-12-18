@@ -65,17 +65,17 @@
       <div class="motion-command-field motion-command-field--parameter-query motion-command-field--limit-query">
         <button class="motion-command-button motion-command-button--accent" type="button" @click="queryParameter('#GETLIMIT', limitQuery)">
           <span class="motion-command-code">#GETLIMIT</span>
-          <span class="motion-command-label">查运动限制</span>
+          <span class="motion-command-label">查询运动限制</span>
         </button>
         <select v-model="limitQuery.node" class="motion-command-select" aria-label="运动限制查询节点">
           <option value="all">ALL</option>
           <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
         </select>
         <select v-model="limitQuery.parameter" class="motion-command-select" aria-label="运动限制查询参数">
-          <option value="">ALL</option>
-          <option>ACC</option>
-          <option>SPEED</option>
-          <option>CURRENT</option>
+          <option value="" title="全部参数">ALL</option>
+          <option value="ACC" title="加速度">ACC</option>
+          <option value="SPEED" title="速度">SPD</option>
+          <option value="CURRENT" title="电流">CUR</option>
         </select>
       </div>
       <div class="motion-command-field motion-command-field--parameter-query">
@@ -107,9 +107,18 @@
           <option value="all">ALL</option>
           <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
         </select>
-        <label class="motion-command-parameter"><span>ACC</span><input v-model.number="limitValues.acc" type="number" :min="1 / 51200" max="1000" step="any" aria-label="加速度限制"></label>
-        <label class="motion-command-parameter"><span>SPEED</span><input v-model.number="limitValues.speed" type="number" min="0" max="30" step="0.1" aria-label="速度限制"></label>
-        <label class="motion-command-parameter"><span>CUR</span><input v-model.number="limitValues.current" type="number" min="0.001" max="3.3" step="0.001" aria-label="电流限制"></label>
+        <label class="motion-command-parameter" title="加速度">
+          <span>ACC</span>
+          <input v-model.number="limitValues.acc" type="number" :min="1 / 51200" max="1000" step="any" aria-label="加速度限制">
+        </label>
+        <label class="motion-command-parameter" title="速度">
+          <span>SPD</span>
+          <input v-model.number="limitValues.speed" type="number" min="0" max="30" step="0.1" aria-label="速度限制">
+        </label>
+        <label class="motion-command-parameter" title="电流">
+          <span>CUR</span>
+          <input v-model.number="limitValues.current" type="number" min="0.001" max="3.3" step="0.001" aria-label="电流限制">
+        </label>
       </form>
       <form class="motion-command-field motion-command-field--parameter-set" @submit.prevent="setPid">
         <button class="motion-command-button motion-command-button--pid" type="submit">

@@ -89,7 +89,7 @@ export default {
         && Number.isFinite(values[1]) && values[1] >= 0 && values[1] <= 30
         && Number.isFinite(values[2]) && values[2] >= 0.001 && values[2] <= 3.3
       if (!valid) {
-        this.reject('#SETLIMIT', '运动限制范围为 ACC 0.00001953125～1000、SPEED 0～30、CURRENT 0.001～3.3')
+        this.reject('#SETLIMIT', '运动限制范围为 ACC 0.00001953125～1000、SPD 0～30、CUR 0.001～3.3')
         return
       }
       const commands = this.selectedNodes(this.limitNode).map((node) => '#SETLIMIT ' + node + ' ' + values.join(' '))
