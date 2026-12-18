@@ -308,7 +308,7 @@
   border-left: 1px solid #9bb3c2;
 }
 
-.teaching-mode-group button.is-active {
+.teaching-mode-group button[aria-pressed="true"] {
   color: #17394f;
   background: #b8d7e6;
   box-shadow: inset 0 -2px #4f91b4;
@@ -324,7 +324,14 @@
   background: #a8d4e2;
 }
 
-.teaching-panel-first button:hover,
+.teaching-panel-first button:disabled {
+  color: #596f80;
+  background: #e7edf2;
+  border-color: #a7bbc9;
+  cursor: not-allowed;
+}
+
+.teaching-panel-first button:enabled:hover,
 .teaching-mini-button:enabled:hover,
 .teaching-program-actions button:enabled:hover {
   filter: brightness(1.04);

@@ -60,22 +60,37 @@
             <span>{{ teaching ? '退出示教' : '进入示教' }}</span>
           </button>
           <div class="teaching-mode-group" aria-label="示教模式">
-            <button type="button" :class="{ 'is-active': mode === 'edit' }" @click="mode = 'edit'">
+            <button
+              type="button"
+              :disabled="!teaching"
+              :aria-pressed="teaching && mode === 'edit'"
+              @click="setMode('edit')"
+            >
               <b>EDIT</b><span>编辑示教</span>
             </button>
-            <button type="button" :class="{ 'is-active': mode === 'drag' }" @click="mode = 'drag'">
+            <button
+              type="button"
+              :disabled="!teaching"
+              :aria-pressed="teaching && mode === 'drag'"
+              @click="setMode('drag')"
+            >
               <b>DRAG</b><span>拖动示教</span>
             </button>
           </div>
           <div class="teaching-save-group" aria-label="程序保存操作">
-            <button type="button" class="teaching-action" @click="saveProgram">
+            <button type="button" class="teaching-action" :disabled="!teaching" @click="saveProgram">
               <b>SAVE</b><span>保存程序</span>
             </button>
-            <button type="button" class="teaching-action teaching-action--danger" @click="finishTeaching">
+            <button
+              type="button"
+              class="teaching-action teaching-action--danger"
+              :disabled="!teaching"
+              @click="finishTeaching"
+            >
               <b>FINISH</b><span>结束并休息</span>
             </button>
           </div>
-          <button type="button" class="teaching-playback-button" @click="runProgram">
+          <button type="button" class="teaching-playback-button" :disabled="!teaching" @click="runProgram">
             <b>PLAY</b><span>回放程序</span>
           </button>
         </section>

@@ -87,7 +87,12 @@ export default {
     },
     toggleTeaching() {
       this.teaching = !this.teaching
-      this.playbackMessage = this.teaching ? '拖动示教中' : '已退出示教'
+      this.playbackMessage = this.teaching ? '已进入示教' : '已退出示教'
+    },
+    setMode(mode) {
+      if (!this.teaching) return
+      this.mode = mode
+      this.playbackMessage = mode === 'drag' ? '拖动示教中' : '编辑示教中'
     },
     markEdited() {
       this.currentProgram.dirty = true
@@ -111,10 +116,12 @@ export default {
       this.markEdited()
     },
     saveProgram() {
+      if (!this.teaching) return
       this.currentProgram.dirty = false
       this.playbackMessage = ''
     },
     finishTeaching() {
+      if (!this.teaching) return
       this.teaching = false
       this.playbackMessage = '已结束并休息'
     },
@@ -122,6 +129,7 @@ export default {
       this.playbackMessage = '正在执行点位'
     },
     runProgram() {
+      if (!this.teaching) return
       this.playbackMessage = `回放 ${this.playback.loops} 次`
     },
   },
