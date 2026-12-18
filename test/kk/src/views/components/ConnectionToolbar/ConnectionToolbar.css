@@ -624,3 +624,206 @@
 .toolbar-status-value {
   justify-content: center;
 }
+
+/* 连接栏采用白色外卡片和深色字段标题，保持单行紧凑布局。 */
+.connection-toolbar {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  color: #162235;
+  background: #ffffff;
+  border: 1px solid #d7e0e8;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(55, 79, 98, 0.14);
+}
+
+.connection-toolbar .toolbar-port-group,
+.connection-toolbar .toolbar-baud-group {
+  display: grid;
+  flex: 0 0 auto;
+  height: 36px;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #111827;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.connection-toolbar .toolbar-port-group {
+  width: 204px;
+  grid-template-columns: 55px minmax(0, 1fr) 68px;
+}
+
+.connection-toolbar .toolbar-baud-group {
+  width: 165px;
+  grid-template-columns: 63px minmax(0, 1fr);
+}
+
+.connection-toolbar .toolbar-field-label {
+  display: flex;
+  width: auto;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 0;
+  color: #ffffff;
+  background: #111827;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.connection-toolbar .toolbar-port-status {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  color: #b36b00;
+  background: #ffffff;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.connection-toolbar .toolbar-port-status::before {
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: #f0a51b;
+  box-shadow: 0 0 0 2px rgba(240, 165, 27, 0.18);
+}
+
+.connection-toolbar .toolbar-port-group .toolbar-refresh-button {
+  display: flex;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 2px;
+  border-width: 0 0 0 1px;
+  border-color: #111827;
+  border-radius: 0;
+  color: #142239;
+  background: #ffffff;
+  box-shadow: none;
+  font-size: 9px;
+}
+
+.connection-toolbar .toolbar-port-group .toolbar-refresh-button:hover,
+.connection-toolbar .toolbar-port-group .toolbar-refresh-button.is-refreshing {
+  color: #0f4d70;
+  background: #edf5fa;
+}
+
+.connection-toolbar .toolbar-port-group .toolbar-button-code {
+  font-size: 9px;
+}
+
+.connection-toolbar .toolbar-baud-group select {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 22px 0 10px;
+  border: 0;
+  border-left: 1px solid #111827;
+  border-radius: 0;
+  color: #172238;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #111827 50%),
+    linear-gradient(135deg, #111827 50%, transparent 50%);
+  background-position:
+    calc(100% - 11px) 50%,
+    calc(100% - 6px) 50%;
+  background-repeat: no-repeat;
+  background-size: 5px 5px, 5px 5px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  text-align-last: left;
+}
+
+.connection-toolbar .toolbar-actions {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 3px;
+}
+
+.connection-toolbar .toolbar-button {
+  min-width: 0;
+  height: 34px;
+  flex: 1 1 0;
+  gap: 2px;
+  padding: 0 2px;
+  border-radius: 6px;
+  font-size: 8px;
+}
+
+.connection-toolbar .toolbar-button-code {
+  font-size: 9px;
+}
+
+.connection-toolbar .toolbar-status-group {
+  display: grid;
+  width: 124px;
+  min-width: 124px;
+  height: 34px;
+  flex: 0 0 124px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.connection-toolbar .toolbar-status-card {
+  display: flex;
+  min-width: 0;
+  height: 34px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 1px 2px 1px 6px;
+  border: 1px solid #c8d5de;
+  border-radius: 6px;
+  background: #f7fafc;
+  box-shadow: none;
+}
+
+.connection-toolbar .toolbar-status-label,
+.connection-toolbar .toolbar-status-value {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.connection-toolbar .toolbar-status-label {
+  color: #52687b;
+  font-size: 8px;
+}
+
+.connection-toolbar .toolbar-status-value {
+  justify-content: center;
+  color: #9b690f;
+  font-size: 9px;
+}
+
+.connection-toolbar .toolbar-status-card::before {
+  top: 7px;
+  bottom: 7px;
+  left: 3px;
+  width: 2px;
+}
