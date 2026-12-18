@@ -20,7 +20,7 @@
     <label class="toolbar-baud-group">
       <span class="toolbar-field-label">波特率</span>
       <select id="toolbar-baud-rate" name="baudRate" v-model.number="baudRate" aria-label="波特率">
-        <option v-for="rate in [9600, 19200, 38400, 57600, 115200]" :key="rate" :value="rate">
+        <option v-for="rate in baudRates" :key="rate" :value="rate">
           {{ rate }}
         </option>
       </select>
