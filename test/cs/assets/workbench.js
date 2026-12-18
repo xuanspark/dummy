@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5795,6 +5795,86 @@
 			toggle
 		};
 	}
+	// ../../test/cs/source/terminalCommands.mjs
+	function completeCommand(value, commands) {
+		const prefix = value.trimStart().toUpperCase();
+		if (!prefix || /\s/.test(prefix)) return {
+			value,
+			matches: []
+		};
+		const matches = commands.filter((item) => item.name.startsWith(prefix));
+		if (matches.length === 1) return {
+			value: matches[0].name,
+			matches
+		};
+		if (!matches.length) return {
+			value,
+			matches
+		};
+		let common = matches[0].name;
+		while (!matches.every((item) => item.name.startsWith(common))) common = common.slice(0, -1);
+		return {
+			value: common,
+			matches
+		};
+	}
+	function createCommandHistory(limit = 100) {
+		const entries = [];
+		let index = 0;
+		let draft = "";
+		function push(value) {
+			const command = value.trim();
+			if (!command) return;
+			if (entries.at(-1) !== command) entries.push(command);
+			if (entries.length > limit) entries.shift();
+			index = entries.length;
+			draft = "";
+		}
+		function recall(step, currentValue = "") {
+			if (!entries.length) return currentValue;
+			if (index === entries.length && step < 0) draft = currentValue;
+			index = Math.max(0, Math.min(entries.length, index + step));
+			return index === entries.length ? draft : entries[index];
+		}
+		return {
+			push,
+			recall,
+			size: () => entries.length
+		};
+	}
+	function terminalAlert(direction, text) {
+		if (direction === "tx") return;
+		if (direction === "error" || /\b(?:Error|ERR|Failed|Replaced|NOT OK)\b(?![:=]\d)/i.test(text) || /^(?:错误|故障|异常)[:：]|执行失败/.test(text)) return "error";
+		if (direction === "warning" || direction === "warn" || /\bWarn(?:ing)?\b(?![:=]\d)/i.test(text) || /^(?:警告|告警|注意)[:：]/.test(text)) return "warning";
+	}
+	function terminalLevel(direction, text) {
+		if (direction === "tx") return "tx";
+		const alert = terminalAlert(direction, text);
+		if (alert) return alert;
+		if (direction === "rx") {
+			if (/^FAULT:(?!(?:none|unknown|0)\b)\S+|\bOFFLINE:1\b/i.test(text)) return "error";
+			if (/\b(?:has_offline|NL|WARN:1|PASSIVE:1|stalled=1)\b/i.test(text)) return "warning";
+			if (/^(?:Status|Online|GetLimit)\s+End\b/i.test(text)) return "success";
+			if (/^(?:Status|Online|GetLimit)\s+/i.test(text)) return "rx";
+			if (/^(?:[\w!#-]+\s+)?(?:OK|Done|Completed)\b/i.test(text)) return "success";
+		}
+		if (/未识别到端口|暂不可用|待核对|已取消|请重新核对/.test(text)) return "warning";
+		if (direction === "success" || /^(?:设备已确认指令完成|串口连接成功|离线交互完成|离线任务：完成)/.test(text) || /^(?:任务状态：)?(?:执行|指令|操作|任务)?已?完成$/.test(text)) return "success";
+		return direction === "rx" ? "rx" : "system";
+	}
+	function terminalDisplay(row) {
+		const match = (row.direction === "tx" ? /^T:(\d+) / : row.direction === "rx" ? /^R:(\d+) / : null)?.exec(row.text);
+		const text = match && String(row.transactionId) === match[1] ? row.text.slice(match[0].length) : row.text;
+		const level = terminalLevel(row.direction, text);
+		const marker = row.direction === "tx" ? ">>>" : row.direction === "rx" ? "<<<" : level === "error" ? "!!!" : level === "warning" ? "!" : "·";
+		return {
+			...row,
+			marker,
+			displayText: text,
+			level,
+			error: level === "error"
+		};
+	}
 	// ../../test/cs/source/terminalLog.mjs
 	function createTerminalLog({ getRows, setRows, now = Date.now, limit = 600 }) {
 		let sequence = 0;
@@ -5827,7 +5907,7 @@
 			for (const entry of [...entries].sort((left, right) => left.seq - right.seq)) {
 				if (!Number.isSafeInteger(entry.seq) || entry.seq <= position) continue;
 				position = entry.seq;
-				if (entry.source === "poll" && entry.direction !== "error" && !/\bError:/.test(entry.text)) continue;
+				if (entry.source === "poll" && !terminalAlert(entry.direction, entry.text)) continue;
 				accepted.push(row(entry.text, entry.direction, entry.at, {
 					id: `${sessionId}:${entry.seq}`,
 					sessionId,
@@ -8007,69 +8087,6 @@
 	}
 	// ../../test/cs/source/Teaching/Teaching.vue
 	var Teaching_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teaching_js_vue_type_script_src_true_lang_default, [["render", render$2], ["__file", "D:/Desktop/t3/test/cs/source/Teaching/Teaching.vue"]]);
-	// ../../test/cs/source/terminalCommands.mjs
-	function completeCommand(value, commands) {
-		const prefix = value.trimStart().toUpperCase();
-		if (!prefix || /\s/.test(prefix)) return {
-			value,
-			matches: []
-		};
-		const matches = commands.filter((item) => item.name.startsWith(prefix));
-		if (matches.length === 1) return {
-			value: matches[0].name,
-			matches
-		};
-		if (!matches.length) return {
-			value,
-			matches
-		};
-		let common = matches[0].name;
-		while (!matches.every((item) => item.name.startsWith(common))) common = common.slice(0, -1);
-		return {
-			value: common,
-			matches
-		};
-	}
-	function createCommandHistory(limit = 100) {
-		const entries = [];
-		let index = 0;
-		let draft = "";
-		function push(value) {
-			const command = value.trim();
-			if (!command) return;
-			if (entries.at(-1) !== command) entries.push(command);
-			if (entries.length > limit) entries.shift();
-			index = entries.length;
-			draft = "";
-		}
-		function recall(step, currentValue = "") {
-			if (!entries.length) return currentValue;
-			if (index === entries.length && step < 0) draft = currentValue;
-			index = Math.max(0, Math.min(entries.length, index + step));
-			return index === entries.length ? draft : entries[index];
-		}
-		return {
-			push,
-			recall,
-			size: () => entries.length
-		};
-	}
-	function terminalDisplay(row) {
-		const markers = {
-			tx: ">>>",
-			rx: "<<<",
-			error: "!!!",
-			system: "·"
-		};
-		const match = (row.direction === "tx" ? /^T:(\d+) / : row.direction === "rx" ? /^R:(\d+) / : null)?.exec(row.text);
-		const text = match && String(row.transactionId) === match[1] ? row.text.slice(match[0].length) : row.text;
-		return {
-			...row,
-			marker: markers[row.direction] || "·",
-			displayText: text,
-			error: row.direction === "error" || row.direction === "rx" && /\bError:/.test(text)
-		};
-	}
 	// ../../test/cs/source/TerminalPanel/TerminalPanel.js?vue&type=script&src=true&lang.js
 	var TerminalPanel_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "TerminalPanel",
@@ -8159,7 +8176,11 @@
 		key: 0,
 		class: "terminal-panel-empty"
 	};
-	var _hoisted_10$1 = ["title", "data-transaction"];
+	var _hoisted_10$1 = [
+		"data-level",
+		"title",
+		"data-transaction"
+	];
 	var _hoisted_11$1 = { class: "terminal-entry-time" };
 	var _hoisted_12$1 = { class: "terminal-entry-prefix" };
 	var _hoisted_13$1 = ["data-tone"];
@@ -8249,6 +8270,7 @@
 				return openBlock(), createElementBlock("div", {
 					key: row.id,
 					class: "terminal-entry",
+					"data-level": row.level,
 					title: row.text,
 					"data-transaction": row.transactionId
 				}, [
@@ -8475,6 +8497,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.0.1" : "2.0.1"
+		version: edition === "ros2" ? "1.0.2" : "2.0.2"
 	}).mount("#app");
 })();

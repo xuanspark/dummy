@@ -42,3 +42,27 @@ test('只剥离匹配事务号的封套，原始文本和字段保持完整', ()
   assert.equal(terminalDisplay({ direction: 'rx', text: 'Error: node offline' }).error, true)
   assert.equal(terminalDisplay({ direction: 'rx', text: 'Status OK' }).error, false)
 })
+
+test('终端区分接收明细、完成回执和异常，方向与等级互不覆盖', () => {
+  const replies = {
+    rx: ['Status OK STATE:NORMAL', 'Online OK all_online', 'GetLimit Begin STATE:NORMAL',
+      'CAN_TX ERROR:0 LAST_ERR:0', 'CAN_BUS WARN:0 PASSIVE:0 OFFLINE:0', 'FAULT:none FINISHED:0'],
+    success: ['GetSpeed OK SPEED:5', 'Move OK STATE:NORMAL', 'Status End', 'Online End', 'GetLimit End'],
+    warning: ['Online OK has_offline', 'J[2] NL', 'CAN_BUS WARN:1', 'Warning: high load'],
+    error: ['Move Error: busy', 'Move Replaced MODE:2', 'FAULT:arm_feedback_timeout', 'NOT OK'],
+  }
+  for (const [level, samples] of Object.entries(replies)) {
+    for (const sample of samples) {
+      const row = terminalDisplay({ direction: 'rx', text: 'R:37 ' + sample, transactionId: 37 })
+      assert.equal(row.level, level, sample)
+      assert.equal(row.direction, 'rx')
+      assert.equal(row.error, level === 'error')
+    }
+  }
+  assert.equal(terminalDisplay({ direction: 'tx', text: '#STATUS' }).level, 'tx')
+  const system = text => terminalDisplay({ direction: 'system', text }).level
+  assert.equal(system('识别到 1 个端口'), 'system')
+  assert.equal(system('未识别到端口'), 'warning')
+  assert.equal(system('设备已确认指令完成'), 'success')
+  assert.equal(system('任务状态：执行失败'), 'error')
+})

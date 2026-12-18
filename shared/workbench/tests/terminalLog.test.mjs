@@ -34,8 +34,10 @@ test('后台轮询隐藏，手动查询同名命令和轮询异常仍显示', ()
     entry(1, 'tx', '#STATUS', 1, 'poll'), entry(2, 'rx', 'Status OK', 2, 'poll'),
     entry(3, 'tx', '#STATUS'), entry(4, 'rx', 'Status OK'),
     entry(5, 'error', '事务超时', 5, 'poll'), entry(6, 'rx', 'Status Error: offline', 6, 'poll'),
+    entry(7, 'rx', 'CAN_BUS WARN:0 PASSIVE:0 OFFLINE:0', 7, 'poll'),
+    entry(8, 'rx', 'R:8 Warning: busy', 8, 'poll'),
   ])
-  assert.deepEqual(h.rows().map(row => row.seq), [3, 4, 5, 6])
+  assert.deepEqual(h.rows().map(row => row.seq), [3, 4, 5, 6, 8])
 })
 
 test('清空显示后不重现旧记录，新会话从序号1重新显示', () => {

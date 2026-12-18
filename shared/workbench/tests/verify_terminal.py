@@ -138,7 +138,25 @@ def verify(browser, edition, folder):
         expect(tx).to_have_count(2)
         expect(rx).to_have_count(2)
         expect(tx.first).to_have_attribute("title", "T:102 #GETSPEED")
+        # 同一接收方向可以承载明细、警告和错误，筛选仍按原始方向工作。
+        add("rx", "R:102 J[1] OL angle=0.00", "operation")
+        add("rx", "R:102 Online OK has_offline", "operation")
+        add("rx", "R:102 Move Error: busy", "operation")
+        expect(terminal.get_by_text("Move Error: busy", exact=True)).to_be_visible()
+        colors = terminal.locator(".terminal-entry").evaluate_all("""rows => rows.map(row => [
+          row.dataset.level,
+          getComputedStyle(row.querySelector('.terminal-entry-prefix')).color,
+          getComputedStyle(row.querySelector('.terminal-entry-message')).color
+        ])""")
+        palette = {level: message for level, prefix, message in colors}
+        assert all(prefix == message for level, prefix, message in colors)
+        assert set(palette) == {"tx", "rx", "success", "warning", "error", "system"}
+        assert len(set(palette.values())) == len(palette)
         page.screenshot(path=str(folder / f"{edition}-terminal.png"))
+        filters.select_option("error")
+        expect(terminal.locator(".terminal-entry")).to_have_count(1)
+        expect(terminal).to_contain_text("Move Error: busy")
+        filters.select_option("all")
         page.get_by_role("button", name="清空终端").click()
         page.wait_for_timeout(1200)
         expect(terminal.locator(".terminal-entry")).to_have_count(0)
@@ -152,7 +170,7 @@ def verify(browser, edition, folder):
         return {"edition": edition, "passed": True, "poll_hidden": True,
                 "ordered_once": True, "clear_keeps_cursor": True, "same_command_retained": True,
                 "success_notice_once": True, "history_draft_restored": True, "log_fetches": log_fetches,
-                "displayed_before_clear": displayed, "page_errors": errors}
+                "displayed_before_clear": displayed, "palette": palette, "page_errors": errors}
     except Exception:
         (folder / f"{edition}-failure.json").write_text(json.dumps({
             "calls": calls, "log_fetches": log_fetches, "errors": errors,

@@ -1,3 +1,5 @@
+import { terminalAlert } from './terminalCommands.mjs'
+
 // 串口会话与序号识别事件；相同文本的不同事务仍是不同的真实记录。
 export function createTerminalLog({ getRows, setRows, now = Date.now, limit = 600 }) {
   let sequence = 0
@@ -32,8 +34,7 @@ export function createTerminalLog({ getRows, setRows, now = Date.now, limit = 60
     for (const entry of [...entries].sort((left, right) => left.seq - right.seq)) {
       if (!Number.isSafeInteger(entry.seq) || entry.seq <= position) continue
       position = entry.seq
-      // 正常轮询只更新状态；错误继续显示，原始串口文件不做过滤。
-      if (entry.source === 'poll' && entry.direction !== 'error' && !/\bError:/.test(entry.text)) continue
+      if (entry.source === 'poll' && !terminalAlert(entry.direction, entry.text)) continue
       accepted.push(row(entry.text, entry.direction, entry.at, {
         id: `${sessionId}:${entry.seq}`, sessionId, seq: entry.seq,
         source: entry.source, transactionId: entry.transaction_id,

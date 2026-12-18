@@ -70,6 +70,7 @@
       v-for="row in displayLogs"
       :key="row.id"
       class="terminal-entry"
+      :data-level="row.level"
       :title="row.text"
       :data-transaction="row.transactionId"
     >
