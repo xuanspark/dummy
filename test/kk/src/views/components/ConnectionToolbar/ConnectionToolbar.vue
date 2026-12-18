@@ -70,7 +70,7 @@
       <div class="toolbar-status-card">
         <span class="toolbar-status-label">连接状态</span>
         <span class="toolbar-status-value" :class="{ 'is-connected': isConnected }">
-          {{ isConnected ? '预览已连接' : '未连接' }}
+          {{ isConnected ? '已连接' : '未连接' }}
         </span>
       </div>
       <div class="toolbar-status-card">
