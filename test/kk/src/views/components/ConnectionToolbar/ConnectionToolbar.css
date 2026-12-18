@@ -726,6 +726,11 @@
   background: #edf5fa;
 }
 
+.connection-toolbar .toolbar-port-group .toolbar-refresh-button {
+  font-size: 12px;
+  line-height: 1;
+}
+
 .connection-toolbar .toolbar-port-group .toolbar-button-code {
   font-size: 9px;
 }
@@ -862,4 +867,169 @@
 .connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value.is-arm-stopped::before {
   background: #c65a65;
   box-shadow: 0 0 0 2px rgba(198, 90, 101, 0.14);
+}
+
+/* 统一连接栏字号与颜色，所有可见文字以波特率显示为基准。 */
+.connection-toolbar {
+  color: #162235;
+  background: #ffffff;
+}
+
+.connection-toolbar .toolbar-port-group,
+.connection-toolbar .toolbar-baud-group {
+  border-color: #a5b5c1;
+  background: #ffffff;
+}
+
+.connection-toolbar .toolbar-port-group {
+  width: 190px;
+  grid-template-columns: 54px minmax(0, 1fr) 64px;
+}
+
+.connection-toolbar .toolbar-baud-group {
+  width: 145px;
+  grid-template-columns: 58px minmax(0, 1fr);
+}
+
+.connection-toolbar .toolbar-field-label,
+.connection-toolbar .toolbar-port-status,
+.connection-toolbar .toolbar-refresh-button,
+.connection-toolbar .toolbar-refresh-button .toolbar-button-code,
+.connection-toolbar .toolbar-baud-group select,
+.connection-toolbar .toolbar-button,
+.connection-toolbar .toolbar-button .toolbar-button-code,
+.connection-toolbar .toolbar-status-label,
+.connection-toolbar .toolbar-status-value {
+  font-size: 12px;
+}
+
+.connection-toolbar .toolbar-field-label {
+  color: #ffffff;
+  background: #162235;
+  font-weight: 700;
+}
+
+.connection-toolbar .toolbar-port-status {
+  color: #a36508;
+  font-weight: 700;
+}
+
+.connection-toolbar .toolbar-port-status::before {
+  background: #e4a21a;
+  box-shadow: 0 0 0 2px rgba(228, 162, 26, 0.16);
+}
+
+.connection-toolbar .toolbar-port-group .toolbar-refresh-button {
+  border-color: #162235;
+  color: #162235;
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.connection-toolbar .toolbar-port-group .toolbar-refresh-button:hover,
+.connection-toolbar .toolbar-port-group .toolbar-refresh-button.is-refreshing {
+  color: #0f4d70;
+  background: #edf5fa;
+}
+
+.connection-toolbar .toolbar-baud-group select {
+  border-left-color: #162235;
+  color: #162235;
+  background-color: #ffffff;
+  font-weight: 700;
+}
+
+.connection-toolbar .toolbar-actions {
+  gap: 4px;
+}
+
+.connection-toolbar .toolbar-button {
+  height: 34px;
+  padding: 0 2px;
+  border-color: #9eafbb;
+  color: #203447;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.connection-toolbar .toolbar-button--connect {
+  border-color: #70b49b;
+  color: #175b45;
+  background: #c6e8da;
+}
+
+.connection-toolbar .toolbar-button--connect:hover,
+.connection-toolbar .toolbar-button--connect.is-connected {
+  border-color: #4f9c80;
+  background: #d6f0e5;
+}
+
+.connection-toolbar .toolbar-button--stop {
+  border-color: #d18d96;
+  color: #71313b;
+  background: #f0ccd1;
+}
+
+.connection-toolbar .toolbar-button--stop:hover {
+  border-color: #bd6873;
+  background: #f7dce0;
+}
+
+.connection-toolbar .toolbar-button--pause {
+  border-color: #d1aa66;
+  color: #6a4c18;
+  background: #f1dfb7;
+}
+
+.connection-toolbar .toolbar-button--pause:hover {
+  border-color: #bd9143;
+  background: #f7e9ca;
+}
+
+.connection-toolbar .toolbar-button--resume {
+  border-color: #83afd1;
+  color: #24567c;
+  background: #c9e0f2;
+}
+
+.connection-toolbar .toolbar-button--resume:hover {
+  border-color: #5f92b7;
+  background: #dcecf8;
+}
+
+.connection-toolbar .toolbar-status-group {
+  width: 142px;
+  min-width: 142px;
+  flex-basis: 142px;
+  gap: 4px;
+}
+
+.connection-toolbar .toolbar-status-card {
+  border-color: #b7c5cf;
+  background: #f8fbfc;
+}
+
+.connection-toolbar .toolbar-status-label,
+.connection-toolbar .toolbar-status-value {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.connection-toolbar .toolbar-status-label {
+  color: #506777;
+  font-weight: 700;
+}
+
+.connection-toolbar .toolbar-status-value {
+  color: #a36508;
+  font-weight: 700;
+}
+
+.connection-toolbar .toolbar-status-card:nth-child(2) .toolbar-status-value {
+  color: #4c7086;
+}
+
+.connection-toolbar .toolbar-status-value.is-connected {
+  color: #287b5f;
 }
