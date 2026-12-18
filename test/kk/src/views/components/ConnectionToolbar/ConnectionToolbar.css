@@ -598,3 +598,29 @@
   border-color: #8ab7d8;
   background: #d4e8f7;
 }
+
+/* 状态卡片改为上下两行，避免标题和状态值被左右分栏压缩。 */
+.toolbar-status-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px 4px 2px 9px;
+}
+
+.toolbar-status-label,
+.toolbar-status-value {
+  width: 100%;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.toolbar-status-label {
+  text-align: center;
+}
+
+.toolbar-status-value {
+  justify-content: center;
+}
