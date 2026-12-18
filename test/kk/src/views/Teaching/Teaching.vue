@@ -23,9 +23,11 @@
               <span class="teaching-program-number">{{ String(index + 1).padStart(2, '0') }}</span>
               <span class="teaching-program-copy">
                 <b>{{ program.name }}</b>
-                <small>{{ program.points }} 个点位</small>
+                <span class="teaching-program-meta">
+                  <small>{{ program.points }} 个点位</small>
+                  <span class="teaching-program-state">{{ index === activeProgram ? '当前' : '已保存' }}</span>
+                </span>
               </span>
-              <span class="teaching-program-state">{{ index === activeProgram ? '当前' : '已保存' }}</span>
             </button>
             <button
               type="button"
