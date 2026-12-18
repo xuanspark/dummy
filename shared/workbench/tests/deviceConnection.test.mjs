@@ -55,7 +55,7 @@ function harness(port = 'COM3', options = {}) {
   return { connection, result, calls, applyStatus, ...actions }
 }
 
-test('空扫描清除旧端口，普通版和ROS版均可断开后手动输入并重连', async () => {
+test('空扫描清除旧端口，普通版和ROS版均需重新选择已识别端口后重连', async () => {
   for (const port of ['COM3', '/dev/pts/7']) {
     const h = harness(port)
     h.applyStatus(h.result.status)
@@ -67,6 +67,7 @@ test('空扫描清除旧端口，普通版和ROS版均可断开后手动输入�
     assert.equal(h.connection.port, '')
     assert.equal(connectionPolicy(h.result.status, h.connection).label, '连接设备')
     assert.equal(connectionPolicy(h.result.status, h.connection).canToggle, false)
+    h.connection.ports = [{ device: port, description: '设备串口', identified: true, available: true }]
     h.connection.port = port
     await h.toggle()
     assert.equal(h.result.status.connected, true)
@@ -91,6 +92,8 @@ test('连接失败后解除忙状态，保留参数，下一次点击可成功�
   assert.deepEqual(h.result.errors, ['串口暂时被占用'])
   assert.equal(h.connection.phase, '')
   assert.equal(h.result.busy, false)
+  h.connection.ports = [{ device: 'COM3', description: '设备串口', identified: true, available: true }]
+  h.connection.port = 'COM3'
   assert.equal(connectionPolicy(h.result.status, h.connection).canToggle, true)
   await h.toggle()
   assert.equal(h.result.status.connected, true)
@@ -169,9 +172,10 @@ test('断开状态的新反馈不覆盖用户刚选择的另一个端口', () =>
   assert.equal(connectionPolicy(h.result.status, h.connection).canEdit, true)
 })
 
-test('手动输入非预设波特率按整数原样提交，并接受设备回读', async () => {
+test('已识别端口使用非预设波特率按整数原样提交，并接受设备回读', async () => {
   const h = harness('COM3')
   h.applyStatus({ ...h.result.status, connected: false, port_open: false })
+  h.connection.ports = [{ device: 'COM3', description: '设备串口', identified: true, available: true }]
   h.connection.port = 'COM3'
   h.connection.baudrate = '250000'
   await h.toggle()

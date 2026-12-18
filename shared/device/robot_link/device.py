@@ -3,6 +3,7 @@
 from datetime import datetime
 from collections.abc import Callable
 import math
+import os
 from pathlib import Path
 import re
 import threading
@@ -162,7 +163,71 @@ class SerialRobot:
 
     @staticmethod
     def ports():
-        return {"ports": [{"device": p.device, "description": p.description} for p in list_ports.comports()]}
+        configured = {
+            value.strip()
+            for value in os.environ.get("TEACH_SERIAL_PORT", "").split(",")
+            if value.strip()
+        }
+        ports = []
+        hidden_count = 0
+        discovered = set()
+        identity_fields = ("vid", "pid", "serial_number", "manufacturer", "product", "location", "hwid")
+
+        for info in list_ports.comports():
+            device = str(getattr(info, "device", "") or "").strip()
+            if not device:
+                continue
+            discovered.add(device)
+            description = str(getattr(info, "description", "") or "").strip()
+            if description.lower() == "n/a":
+                description = ""
+            values = {
+                field: getattr(info, field, None)
+                for field in identity_fields
+            }
+            has_identity = bool(description or any(value not in (None, "", "n/a") for value in values.values()))
+            usb_path = bool(re.search(r"(?:^COM\d+$|/dev/tty(?:USB|ACM)\d+$)", device, re.IGNORECASE))
+            target = device in configured
+            if not (target or has_identity or usb_path):
+                hidden_count += 1
+                continue
+            ports.append({
+                "device": device,
+                "description": description,
+                "vid": values["vid"],
+                "pid": values["pid"],
+                "serial_number": values["serial_number"],
+                "manufacturer": values["manufacturer"],
+                "product": values["product"],
+                "location": values["location"],
+                "hwid": values["hwid"],
+                "configured": target,
+                "identified": has_identity or usb_path,
+                "available": True,
+            })
+
+        for device in sorted(configured - discovered):
+            ports.append({
+                "device": device,
+                "description": "已配置目标端口，等待设备出现",
+                "vid": None,
+                "pid": None,
+                "serial_number": None,
+                "manufacturer": None,
+                "product": None,
+                "location": None,
+                "hwid": None,
+                "configured": True,
+                "identified": True,
+                "available": False,
+            })
+
+        ports.sort(key=lambda item: (not item["configured"], not item["available"], item["device"]))
+        return {
+            "ports": ports,
+            "hidden_count": hidden_count,
+            "configured_ports": sorted(configured),
+        }
 
     def connect(self, port, baudrate=115200):
         if not isinstance(port, str) or not port.strip() or len(port) > 160:

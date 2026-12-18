@@ -14,9 +14,10 @@
         v-for="item in bench.connection.ports"
         :key="item.device"
         :value="item.device"
+        :disabled="item.available === false"
         :title="item.description ? item.device + ' · ' + item.description : item.device"
       >
-        {{ item.device }}
+        {{ item.device }}{{ item.configured ? '（目标）' : '' }}{{ item.available === false ? '（未出现）' : '' }}
       </option>
     </select>
     <button

@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5677,13 +5677,30 @@
 	function connectionPolicy(status, connection, busy = false) {
 		const attached = !status.simulation && Boolean(status.connected || status.port_open);
 		const pending = Boolean(connection.phase);
+		const selectedPort = connection.ports.some((item) => item.device === connection.port && item.available !== false);
 		return {
 			attached,
 			canEdit: !busy && !pending && !attached,
 			canScan: !busy && !pending && !status.simulation,
-			canToggle: !busy && !pending && !status.simulation && (attached || Boolean(connection.port.trim())),
+			canToggle: !busy && !pending && !status.simulation && (attached || selectedPort),
 			label: connection.phase === "connecting" ? "连接中…" : connection.phase === "disconnecting" ? "断开中…" : attached ? "断开连接" : "连接设备"
 		};
+	}
+	function isIdentifiedPort(item) {
+		if (item?.configured || item?.available === false || item?.identified) return true;
+		const device = typeof item?.device === "string" ? item.device : "";
+		const description = typeof item?.description === "string" ? item.description.trim().toLowerCase() : "";
+		const hasDescription = Boolean(description && description !== "n/a");
+		const hasIdentity = [
+			"vid",
+			"pid",
+			"serial_number",
+			"manufacturer",
+			"product",
+			"location",
+			"hwid"
+		].some((key) => item?.[key] !== null && item?.[key] !== void 0 && String(item[key]).trim() !== "");
+		return hasDescription || hasIdentity || /\/dev\/tty(?:USB|ACM)\d+$/i.test(device);
 	}
 	function createDeviceConnection({ connection, getStatus, isBusy, request, perform, applyStatus, refreshStatus, confirm, resetLogs }) {
 		async function scan() {
@@ -5692,14 +5709,21 @@
 				connection.scanning = true;
 				try {
 					const result = await request("/device/ports");
-					connection.ports = result.ports;
+					const discoveredPorts = Array.isArray(result.ports) ? result.ports : [];
+					const ports = discoveredPorts.filter(isIdentifiedPort);
+					connection.ports = ports;
 					connection.scanned = true;
-					if (!result.ports.length) connection.port = "";
-					else if (!connection.port.trim()) {
-						const current = getStatus().port;
-						connection.port = result.ports.find((item) => item.device === current)?.device || result.ports[0]?.device || "";
-					}
-					return { message: result.ports.length ? `发现 ${result.ports.length} 个串口` : "未发现串口，请重新刷新串口" };
+					const current = getStatus().port;
+					const currentPort = ports.find((item) => item.device === current && item.available !== false);
+					const selectedPort = ports.find((item) => item.device === connection.port && item.available !== false);
+					if (currentPort) connection.port = currentPort.device;
+					else if (selectedPort) connection.port = selectedPort.device;
+					else if (ports.filter((item) => item.available !== false).length === 1) connection.port = ports.find((item) => item.available !== false).device;
+					else connection.port = "";
+					const hidden = Math.max(Number(result.hidden_count) || 0, discoveredPorts.length - ports.length);
+					if (!ports.length && hidden > 0) return { message: `未发现可识别目标设备，已隐藏 ${hidden} 个系统串口` };
+					if (!ports.length) return { message: "未发现可识别目标设备，请检查 USB 接入或刷新串口" };
+					return { message: hidden ? `发现 ${ports.length} 个可识别串口，已隐藏 ${hidden} 个系统串口` : `发现 ${ports.length} 个可识别串口` };
 				} finally {
 					connection.scanning = false;
 				}
@@ -6102,7 +6126,11 @@
 	};
 	var _hoisted_2$6 = { class: "toolbar-port-group" };
 	var _hoisted_3$5 = ["disabled"];
-	var _hoisted_4$5 = ["value", "title"];
+	var _hoisted_4$5 = [
+		"value",
+		"disabled",
+		"title"
+	];
 	var _hoisted_5$5 = ["disabled"];
 	var _hoisted_6$5 = { class: "toolbar-baud-group" };
 	var _hoisted_7$5 = ["disabled"];
@@ -6149,8 +6177,9 @@
 					return openBlock(), createElementBlock("option", {
 						key: item.device,
 						value: item.device,
+						disabled: item.available === false,
 						title: item.description ? item.device + " · " + item.description : item.device
-					}, toDisplayString(item.device), 9, _hoisted_4$5);
+					}, toDisplayString(item.device) + toDisplayString(item.configured ? "（目标）" : "") + toDisplayString(item.available === false ? "（未出现）" : ""), 9, _hoisted_4$5);
 				}), 128))], 8, _hoisted_3$5), [[vModelSelect, _ctx.bench.connection.port]]),
 				createBaseVNode("button", {
 					type: "button",
