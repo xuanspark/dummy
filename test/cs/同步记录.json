@@ -1,14 +1,14 @@
 {
   "versions": {
-    "local": "2.0.4",
-    "ros2": "1.0.4"
+    "local": "2.0.5",
+    "ros2": "1.0.5"
   },
   "sources": {
     "devtools/html_preview/build.mjs": "2b9bf0e3dfaeb7129567fd95cb83c087ef6ddf5503282bd301bfc310a48aa5bc",
     "devtools/html_preview/plugin.mjs": "2f7dae10a92c3c5558d376ec1b446c22869e17ee6b75a15b219747a1970c4fc3",
     "devtools/html_preview/sync.mjs": "62a37efaf6e2bc3261cd649a389c517338590e54dc3e574493d05b708034f91f",
     "host-pc/frontend/LiveApp.vue": "14ef96afc41169614dd2a42e082b2f80023aec9d0b587a8f443af393d9ab177f",
-    "host-pc/frontend/package.json": "eead5f6c2288682de4847c014e6c972bac4cac6e7ecd8a017301a08bedde07eb",
+    "host-pc/frontend/package.json": "76853e617c8d96107a7a44c07f652e332b83fe22c695300a08b0b7fd52991562",
     "shared/pages/ConnectionToolbar/page.css": "272396a57efefd26c84490d27513d9c050994cb4d78ca2e2491966cf2aee4c45",
     "shared/pages/ConnectionToolbar/page.html": "7aca2a41cde290c64220851162bab9b9fa6454308d734a18525d6d697c07059c",
     "shared/pages/JointSliderPanel/page.css": "97a004b4d494bf79083bc4cf98106b92a45709f01c2e1d5005408c6049db48ff",
@@ -19,7 +19,7 @@
     "shared/pages/Teaching/page.html": "4956bb5fdd056bba0b35d96ef2cec2625cc7b489b00e93e67717a207d95e44e5",
     "shared/pages/TerminalPanel/page.css": "73bbd21eabec78d9e3fef159c3c76d28c84a84a63b8654ecc11d18c58011da1d",
     "shared/pages/TerminalPanel/page.html": "3f4011e4f7bb200eca6f0337b8219fdbb6767d19d0a1574b13690705eeb03eb2",
-    "shared/pages/Workbench/page.css": "f0759d9760b11d3fcab896159e3d39d16a0cdea97f03b46d974f6ae50758d556",
+    "shared/pages/Workbench/page.css": "086da20d5a3ad0822675e4138c1b30e68ddfe7d47b4f251c7073a8975b6b69fe",
     "shared/pages/Workbench/page.html": "ee6118c83d171ff413dd4bd7ad5955811560a71a2a9d86473dad76395bc71a4a",
     "shared/workbench/ConnectionToolbar/ConnectionToolbar.js": "0aec93aed29dc53dd0b08e21f632e78a4110797f65f8f02a50eef755b2cf434f",
     "shared/workbench/ConnectionToolbar/ConnectionToolbar.vue": "cdd7a64ab1f77c42453515278b52ffe0206978d96cefed999bd30e390247c1d5",
@@ -47,7 +47,7 @@
     "shared/workbench/terminalLog.mjs": "26e2d2ba43b3d04ab14ba6bd308539ffb11fa2ffba18488341e29619addeb33c",
     "shared/workbench/useWorkbench.js": "fb9a0c896834f6f2bb7796fbb764221c37eb3f5731c84401ff597b525bdf46dc",
     "teach-studio/frontend/LiveApp.vue": "39ae56cb5706fe24c1f2f9a3cf39d95c7c4515170154c8556dcc5d55e42833ac",
-    "teach-studio/frontend/package.json": "dbc7c2a20aa89c82c9d18e9e969844ba7e94da109755155b87a2409381e1b87e",
+    "teach-studio/frontend/package.json": "e95249b3c2583dc45727e8831726e7b1391bd5889fc5b78a7bc1bf76726107fd",
     "test/cs/pages/ConnectionToolbar/page.css": "272396a57efefd26c84490d27513d9c050994cb4d78ca2e2491966cf2aee4c45",
     "test/cs/pages/ConnectionToolbar/page.html": "7aca2a41cde290c64220851162bab9b9fa6454308d734a18525d6d697c07059c",
     "test/cs/pages/JointSliderPanel/page.css": "97a004b4d494bf79083bc4cf98106b92a45709f01c2e1d5005408c6049db48ff",
@@ -58,7 +58,7 @@
     "test/cs/pages/Teaching/page.html": "4956bb5fdd056bba0b35d96ef2cec2625cc7b489b00e93e67717a207d95e44e5",
     "test/cs/pages/TerminalPanel/page.css": "73bbd21eabec78d9e3fef159c3c76d28c84a84a63b8654ecc11d18c58011da1d",
     "test/cs/pages/TerminalPanel/page.html": "3f4011e4f7bb200eca6f0337b8219fdbb6767d19d0a1574b13690705eeb03eb2",
-    "test/cs/pages/Workbench/page.css": "f0759d9760b11d3fcab896159e3d39d16a0cdea97f03b46d974f6ae50758d556",
+    "test/cs/pages/Workbench/page.css": "086da20d5a3ad0822675e4138c1b30e68ddfe7d47b4f251c7073a8975b6b69fe",
     "test/cs/pages/Workbench/page.html": "ee6118c83d171ff413dd4bd7ad5955811560a71a2a9d86473dad76395bc71a4a",
     "test/cs/runtime/api.js": "87d8a143668ea500030c000389674907ceddf22bbacef714e12d4410e217780e",
     "test/cs/runtime/main.js": "b31b3bf68b98b452a77c50ee6615363b4dddbc5ff8d03e04b34815f778916baf",
@@ -90,7 +90,7 @@
     "test/cs/source/useWorkbench.js": "fb9a0c896834f6f2bb7796fbb764221c37eb3f5731c84401ff597b525bdf46dc"
   },
   "outputs": {
-    "assets/workbench.js": "79a6b324bd8720f35ea5e52fa28655bddb68cff9b32e68d9f6f63a8a05445521",
-    "assets/workbench.css": "09dac101d6722bb74311fdb0eab27c1ad8eddf0de07b802fa428f6f806052324"
+    "assets/workbench.js": "01f2c942107921978319f559807c04ab5be60ad8665dccbf1f601575cbfe9a04",
+    "assets/workbench.css": "ebeb8645a4c7c99cb17e3a16771e56e7f4c113fc3cc841cc44af888d9b811087"
   }
 }

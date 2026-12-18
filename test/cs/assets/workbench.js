@@ -8541,6 +8541,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.0.4" : "2.0.4"
+		version: edition === "ros2" ? "1.0.5" : "2.0.5"
 	}).mount("#app");
 })();
