@@ -1,0 +1,85 @@
+/* 提取自提交 a3515628 的 styles.css 和 Workbench.css。 */
+:root {
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: #1f2937;
+  background: #eef0f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow: auto;
+}
+
+.prototype-stage {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px;
+}
+
+@media (max-width: 1060px) {
+  .prototype-stage {
+    place-items: start center;
+    padding: 12px;
+  }
+}
+
+.workbench-shell {
+  display: flex;
+  width: 1000px;
+  height: 800px;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #111827;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.test-block {
+  display: flex;
+  width: 1000px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.test-block-one {
+  height: 50px;
+  background: #244c77;
+}
+
+.test-block-two {
+  height: 250px;
+  background: #286b79;
+}
+
+.test-block-three {
+  height: 300px;
+  background: #765b9b;
+}
+
+.test-block-four {
+  height: 200px;
+  border-bottom: 0;
+  background: #9b6848;
+}

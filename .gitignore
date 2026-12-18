@@ -142,8 +142,10 @@ host-pc/data/ui-*.db
 !/test/
 /test/*
 !/test/cs/
-!/test/split-layout/
-/test/split-layout/models/
+
+# 独立 UI 原型仅提交页面、源码和预览资源，原始模型及开发日志保留在本机。
+/UI开发/3D预览版/models/
+/UI开发/**/dev-server.*.log
 
 # 恢复资料移至 recovered 根目录后，继续保留原始字节码与反汇编为本地资料。
 /recovered/bytecode/
