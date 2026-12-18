@@ -269,16 +269,10 @@
   background: #8a6ed0;
 }
 
-.motion-command-group--parameter-write > .motion-command-field > .motion-command-button,
 .motion-command-group--lighting .motion-command-field > .motion-command-button {
   border-width: 1px;
   border-style: solid;
   border-radius: 3px;
-}
-
-.motion-command-group--parameter-write .motion-command-button {
-  outline: 2px solid #0c121b;
-  outline-offset: -2px;
 }
 
 .motion-command-field--light-mode > .motion-command-button:nth-child(1) {
@@ -430,9 +424,7 @@
 }
 
 .motion-command-field--parameter-set > .motion-command-button {
-  width: auto;
-  border: 0;
-  border-radius: 0;
+  box-shadow: none;
 }
 
 .motion-command-field--parameter-set > .motion-command-select {
@@ -588,10 +580,6 @@
 
 .motion-command-code {
   color: #dceff8;
-}
-
-.motion-command-group--parameter-write .motion-command-button {
-  outline-color: #d3e1e9;
 }
 
 /* 统一为浅色按钮语义色，减少整页的暗黑感并保留操作区分。 */
@@ -751,14 +739,6 @@
 
 .motion-command-code {
   color: #315970;
-}
-
-.motion-command-field--parameter-set > .motion-command-button.motion-command-button--limit {
-  border-color: #6ba8b6;
-}
-
-.motion-command-field--parameter-set > .motion-command-button.motion-command-button--pid {
-  border-color: #9a82bf;
 }
 
 .motion-command-group--maintenance > .motion-command-button.motion-command-button--success {
