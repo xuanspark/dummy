@@ -23,7 +23,8 @@ export function useWorkbench(edition) {
   const canMove = computed(() => movementAllowed(state.status, state.busy))
   const controls = computed(() => controlState(state.status, state.task))
   const robotName = computed(() => robotStateName(state.status, state.task))
-  const statusChannelLabel = computed(() => channelNames[state.statusChannel])
+  const statusChannelLabel = computed(() => state.health.runtime === 'offline_preview'
+    ? '本地模拟' : channelNames[state.statusChannel])
   const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
   const log = terminalLog.log
   const clearLogs = terminalLog.clear
@@ -177,8 +178,9 @@ export function useWorkbench(edition) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   onMounted(() => {
-    log(`${edition === 'ros2' ? 'ROS 2 版' : '普通版'}工作台已就绪，请连接设备`)
     updates.start()
+    log(state.health.runtime === 'offline_preview' ? '模拟工作台已就绪，仅使用本地演示数据'
+      : `${edition === 'ros2' ? 'ROS 2 版' : '普通版'}工作台已就绪，请连接设备`)
     scan()
     request('/device/commands').then(result => { state.commands = result.commands || [] })
       .catch(error => { log(`命令补全暂不可用：${error.message}`, 'system') })

@@ -170,7 +170,7 @@ export default {
         return
       }
       if (!await confirm(point ? '单点回放' : '程序回放',
-        '将退出示教并使能后回放。请确认已松手、运动区域已清空；含手爪开度的点位需要先建立手爪参考。', '退出并回放')) return
+        '将退出示教并使能后回放。请确认已松手，机械臂和手爪运动区域已清空。', '退出并回放')) return
       await bench.perform(async () => {
         const saved = await leaveForMotion(!point)
         return point ? request('/motion', 'POST', point)

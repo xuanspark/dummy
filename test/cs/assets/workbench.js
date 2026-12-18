@@ -5234,6 +5234,7 @@
 		}));
 		if (!Number.isInteger(loops) || loops < 1 || loops > 999) throw new Error("循环次数应为 1～999 的整数");
 		if (!Number.isInteger(start_index) || start_index < 0 || start_index >= points.length) throw new Error("起始点无效");
+		if (!status.hand_reference && points.slice(start_index).some((point) => point.hand_action === "percent")) throw new Error("J7 开度参考未就绪，启动时会自动建立");
 		if (!Number.isFinite(speed_scale) || speed_scale < .1 || speed_scale > 3) throw new Error("倍率应为 0.1～3");
 		const count = (points.length - start_index) * loops;
 		const id = `offline-${Date.now()}-${sequence++}`;
@@ -5317,6 +5318,11 @@
 				mode: command.slice(7)
 			});
 			else if (command === "!START") {
+				if (!status.hand_reference) {
+					if (!status.hand_online || !status.hand_calibrated) throw new Error("J7 离线或未标定，无法建立开度参考");
+					status.hand_percent = 0;
+					status.hand_reference = true;
+				}
 				status.enabled = true;
 				status.hand_enabled = true;
 			} else if (command === "!CLOSE") {
@@ -5347,7 +5353,8 @@
 			} else if (command === "!HD_C") status.hand_percent = 0;
 			else if (command.startsWith("!HD_POS ")) {
 				const value = Number(command.split(" ")[1]);
-				if (!status.hand_enabled || !status.hand_reference) throw new Error("请先使能手爪并建立开度参考");
+				if (!status.hand_reference) throw new Error("J7 开度参考未就绪，启动时会自动建立");
+				if (!status.hand_enabled) throw new Error("手爪未使能");
 				if (!Number.isInteger(value) || value < 0 || value > 100) throw new Error("手爪开度范围为0～100");
 				status.hand_percent = value;
 			} else if (command === "!STOP") {
@@ -5389,7 +5396,7 @@
 				if (!status.teaching) throw new Error("请先进入示教");
 				return {
 					...readStatus(),
-					hand_valid: status.hand_calibrated && Number.isFinite(status.hand_percent),
+					hand_valid: status.hand_reference && status.hand_calibrated && Number.isFinite(status.hand_percent),
 					sample_seq: ++sampleSeq,
 					sample_ms: Date.now()
 				};
@@ -5995,7 +6002,7 @@
 		const canMove = computed(() => movementAllowed(state.status, state.busy));
 		const controls = computed(() => controlState(state.status, state.task));
 		const robotName = computed(() => robotStateName(state.status, state.task));
-		const statusChannelLabel = computed(() => channelNames[state.statusChannel]);
+		const statusChannelLabel = computed(() => state.health.runtime === "offline_preview" ? "本地模拟" : channelNames[state.statusChannel]);
 		const terminalLog = createTerminalLog({
 			getRows: () => state.logs,
 			setRows: (rows) => {
@@ -6170,8 +6177,8 @@
 			setTimeout(() => URL.revokeObjectURL(url), 1e3);
 		}
 		onMounted(() => {
-			log(`${edition === "ros2" ? "ROS 2 版" : "普通版"}工作台已就绪，请连接设备`);
 			updates.start();
+			log(state.health.runtime === "offline_preview" ? "模拟工作台已就绪，仅使用本地演示数据" : `${edition === "ros2" ? "ROS 2 版" : "普通版"}工作台已就绪，请连接设备`);
 			scan();
 			request("/device/commands").then((result) => {
 				state.commands = result.commands || [];
@@ -6645,7 +6652,8 @@
 				const { bench } = this;
 				if (isQuery(command)) return bench.command(command);
 				const session = bench.state.status.log_session_id;
-				if (!await bench.confirm("确认" + label, `即将执行 ${command}。请核对设备和参数，确认运动区域已清空。`)) return;
+				const message = command === "!START" ? "启动时若缺少 J7 开度参考，手爪将自动张开再闭合。请确认手爪空载、运动区域已清空。" : `即将执行 ${command}。请核对设备和参数，确认运动区域已清空。`;
+				if (!await bench.confirm("确认" + label, message)) return;
 				if (bench.state.status.log_session_id !== session || !this.canRun(command)) return this.reject(command, "设备状态已变化，已取消本次操作");
 				return bench.command(command, false);
 			},
@@ -7167,7 +7175,12 @@
 				const { status } = this.bench.state;
 				if (!status.connected) return "J1-J7 · 未连接";
 				if (this.draft) return "J" + this.draft.index + " · 目标值，松开后确认";
-				if (status.hand_reference === false) return "J7 · 请先在终端执行 !HD_O 建立开度参考";
+				if (status.hand_feedback_reason === "timeout") return "J7 · 开度反馈超时";
+				if (status.hand_reference === false) {
+					if (status.hand_online === false) return "J7 · 手爪离线";
+					if (status.hand_calibrated === false) return "J7 · 手爪未标定";
+					return "J7 · 启动时自动建立开度参考";
+				}
 				return "J1-J7 · 设备回读";
 			},
 			joints() {
@@ -7213,7 +7226,7 @@
 						const current = bench.state.status;
 						if (!movementAllowed(status) || !movementAllowed(current) || bench.controlBusy.value || status.log_session_id !== session || current.log_session_id !== session) throw new Error("设备状态已变化，本次运动已取消");
 						if (hand) {
-							if (!validHand(status) || !Number.isInteger(value)) throw new Error("请核对手爪开度与开度参考");
+							if (!validHand(status) || !Number.isInteger(value)) throw new Error("J7 开度或反馈无效，本次调节已取消");
 							return request("/device/command", "POST", {
 								command: "!HD_POS " + value,
 								confirmed: true
@@ -7665,7 +7678,7 @@
 					bench.log("循环次数请输入 1～999 的整数，倍率请输入 0.1～3", "error");
 					return;
 				}
-				if (!await confirm(point ? "单点回放" : "程序回放", "将退出示教并使能后回放。请确认已松手、运动区域已清空；含手爪开度的点位需要先建立手爪参考。", "退出并回放")) return;
+				if (!await confirm(point ? "单点回放" : "程序回放", "将退出示教并使能后回放。请确认已松手，机械臂和手爪运动区域已清空。", "退出并回放")) return;
 				await bench.perform(async () => {
 					const saved = await leaveForMotion(!point);
 					return point ? request("/motion", "POST", point) : request(`/programs/${saved.id}/run`, "POST", options);
@@ -8541,6 +8554,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.0.5" : "2.0.5"
+		version: edition === "ros2" ? "1.0.6" : "2.0.6"
 	}).mount("#app");
 })();

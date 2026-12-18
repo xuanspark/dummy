@@ -91,7 +91,10 @@ export default {
       const { bench } = this
       if (isQuery(command)) return bench.command(command)
       const session = bench.state.status.log_session_id
-      if (!await bench.confirm('确认' + label, `即将执行 ${command}。请核对设备和参数，确认运动区域已清空。`)) return
+      const message = command === '!START'
+        ? '启动时若缺少 J7 开度参考，手爪将自动张开再闭合。请确认手爪空载、运动区域已清空。'
+        : `即将执行 ${command}。请核对设备和参数，确认运动区域已清空。`
+      if (!await bench.confirm('确认' + label, message)) return
       if (bench.state.status.log_session_id !== session || !this.canRun(command)) {
         return this.reject(command, '设备状态已变化，已取消本次操作')
       }

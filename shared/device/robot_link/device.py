@@ -384,16 +384,17 @@ class SerialRobot:
             if state["active"] or state["queue"] or state["teaching"]:
                 raise ValueError("急停保留了动作或示教状态，不能自动恢复；请在现场处理残留任务后重新连接")
             result = self.link.request(command, timeout=8)
+            # 先清除急停前的缓存，再以本次设备回读为准。
+            self.reference = False
             state = self.refresh()
             if state["state"] != "NORMAL" or state["fault"] != "none" or state["active"] or state["queue"]:
                 raise ValueError("恢复指令已返回，但设备状态尚未通过核验")
             self.review_required = False
-            self.reference = False
-            return {**result, "message": "设备已恢复正常；请重新核对姿态并建立手爪参考"}
+            return {**result, "message": "设备已恢复正常，请重新核对姿态"}
         if self.review_required and name not in QUERIES | {"!STOP", "!CLOSE"}:
             raise ValueError("上次运动结果待核对，请先核对设备状态并重新连接")
         if name == "!HD_POS" and not self.reference:
-            raise ValueError("请先执行手爪张开，建立本次连接的开度参考")
+            raise ValueError("J7 开度参考未就绪，启动时会自动建立，请核对设备反馈")
         group = command.startswith("&")
         if group:
             check_group_ready(self.refresh())
@@ -444,7 +445,7 @@ class SerialRobot:
             if self.review_required or state["teaching"] or not state["enabled"] or state["fault"] != "none" or state["state"] != "NORMAL" or state["active"] or state["queue"] or any(not node["online"] for node in state.get("nodes", [])):
                 raise ValueError("设备未就绪，请检查使能、示教、队列和故障状态")
             if point.hand_action == "percent" and not self.reference:
-                raise ValueError("手爪尚未建立开度参考，请先张开手爪")
+                raise ValueError("J7 开度参考未就绪，启动时会自动建立，请核对设备反馈")
             speed = finite(point.speed * speed_scale, 0.01, 100)
             joints = [finite(v, *bounds) for v, bounds in zip(point.joints_deg, JOINT_LIMITS)]
             if len(joints) != 6:

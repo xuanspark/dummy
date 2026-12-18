@@ -118,7 +118,7 @@ npm run dev
 
 Windows PowerShell 使用 `npm.cmd run dev`。浏览器访问 `http://127.0.0.1:5176/`，保存页面文件后热更新。
 
-[独立五块布局原型](../UI开发/五块布局/) 在 `5178` 提供本地交互预览，不连接正式后端。启动 ROS 2 版不需要停止原型，原型源码不参与 HTML 同步。
+[五块布局测试版](../UI开发/五块布局/) 在 `5178` 使用 `test/cs` 的独立界面副本，和两版正式页面同步热更新。演示接口不连接正式后端或 ROS 节点。
 
 离线入口为 `../test/cs/index.html` 和 `../test/cs/ROS版.html`。HTML 版使用独立的 `../test/cs/pages/` 和 `../test/cs/source/`，分别与正式模板和组件按原始字节双向同步。演示接口 `../test/cs/runtime/` 不参与同步，不接入真实设备或业务数据库。
 

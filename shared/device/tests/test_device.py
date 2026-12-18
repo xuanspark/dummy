@@ -114,6 +114,42 @@ def test_live_hand_reference_and_timeout(robot, monkeypatch):
     assert set(robot.link.commands) == {"#GETJPOS", "#STATUS"}
 
 
+@pytest.mark.parametrize("command, feedback, allowed", [
+    ("!START", "HAND_REF:1 HAND_REASON:none", True),
+    ("!START", "HAND_REF:0 HAND_REASON:reference_required", False),
+    ("!START", "HAND_REF:1 HAND_REASON:timeout", False),
+    ("!RESUME", "HAND_REF:1 HAND_REASON:none", True),
+])
+def test_hand_reference_after_start_or_resume(robot, monkeypatch, command, feedback, allowed):
+    original = robot.link.request
+
+    def request(value, **options):
+        result = original(value, **options)
+        if value == "!START":
+            result["lines"] = ["Started OK STATE:NORMAL"]
+        elif value == "#STATUS":
+            # 即使开度回读为闭合端，也必须以主控同批返回的参考和有效性为准。
+            result["lines"].insert(-1, feedback if command in robot.link.commands else "HAND_REF:0")
+        return result
+
+    monkeypatch.setattr(robot.link, "request", request)
+    robot.link.hand_raw = 0
+    assert not robot.refresh()["hand_reference"]
+    if command == "!RESUME":
+        robot.command("!STOP")
+    robot.command(command)
+    assert robot.snapshot()["hand_reference"] is allowed
+    if allowed:
+        robot.command("!HD_POS 50")
+    else:
+        with pytest.raises(ValueError):
+            robot.command("!HD_POS 50")
+    expected = ["!STOP", "!RESUME"] if command == "!RESUME" else ["!START"]
+    if allowed:
+        expected.append("!HD_POS 50")
+    assert [value for value in robot.link.commands if value.startswith("!")] == expected
+
+
 def test_ambiguous_old_feedback_rejected(robot):
     robot.link.pair = "1"
     robot.link.hand_field = "H:0:30.00"

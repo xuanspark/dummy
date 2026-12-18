@@ -2,6 +2,23 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { request, newPoint, readStatus, readLogs } from '../../../test/cs/runtime/api.js'
 
+test('急停恢复后启动自动建立 J7 参考，重复启动不覆盖已有开度', async () => {
+  const send = command => request('/device/command', 'POST', { command })
+  await send('!STOP')
+  await send('!RESUME')
+  assert.equal(readStatus().hand_reference, false)
+  await assert.rejects(send('!HD_POS 45'), /启动时会自动建立/)
+  const cursor = readLogs().at(-1).seq
+  await send('!START')
+  assert.equal(readStatus().hand_reference, true)
+  assert.equal(readStatus().hand_percent, 0)
+  await send('!HD_POS 45')
+  await send('!START')
+  assert.equal(readStatus().hand_percent, 45)
+  assert.deepEqual(readLogs(cursor).filter(row => row.direction === 'tx').map(row => row.text),
+    ['!START', '!HD_POS 45', '!START'])
+})
+
 test('离线程序编辑与任务控制完全通过本地数据完成', async () => {
   const previousFetch = globalThis.fetch
   globalThis.fetch = () => { throw new Error('离线接口不应访问网络') }

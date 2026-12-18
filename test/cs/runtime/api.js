@@ -128,6 +128,9 @@ function startTask(points, { loops = 1, speed_scale = 1, start_index = 0 } = {})
   points.forEach(point => validatePoint({ ...newPoint(), ...point }))
   if (!Number.isInteger(loops) || loops < 1 || loops > 999) throw new Error('循环次数应为 1～999 的整数')
   if (!Number.isInteger(start_index) || start_index < 0 || start_index >= points.length) throw new Error('起始点无效')
+  if (!status.hand_reference && points.slice(start_index).some(point => point.hand_action === 'percent')) {
+    throw new Error('J7 开度参考未就绪，启动时会自动建立')
+  }
   if (!Number.isFinite(speed_scale) || speed_scale < 0.1 || speed_scale > 3) throw new Error('倍率应为 0.1～3')
   const count = (points.length - start_index) * loops
   const id = `offline-${Date.now()}-${sequence++}`
@@ -183,6 +186,12 @@ export async function request(path, method = 'GET', body) {
     } else if (command === '!TEACH_OFF' || command === '!TEACH_EDIT') {
       await request('/teach/mode', 'POST', { enabled: command === '!TEACH_EDIT', mode: command.slice(7) })
     } else if (command === '!START') {
+      if (!status.hand_reference) {
+        if (!status.hand_online || !status.hand_calibrated) throw new Error('J7 离线或未标定，无法建立开度参考')
+        // 模拟固件首次启动建参后闭合，已有参考时不重复开合。
+        status.hand_percent = 0
+        status.hand_reference = true
+      }
       status.enabled = true
       status.hand_enabled = true
     } else if (command === '!CLOSE') {
@@ -197,7 +206,8 @@ export async function request(path, method = 'GET', body) {
     else if (command === '!HD_C') status.hand_percent = 0
     else if (command.startsWith('!HD_POS ')) {
       const value = Number(command.split(' ')[1])
-      if (!status.hand_enabled || !status.hand_reference) throw new Error('请先使能手爪并建立开度参考')
+      if (!status.hand_reference) throw new Error('J7 开度参考未就绪，启动时会自动建立')
+      if (!status.hand_enabled) throw new Error('手爪未使能')
       if (!Number.isInteger(value) || value < 0 || value > 100) throw new Error('手爪开度范围为0～100')
       status.hand_percent = value
     } else if (command === '!STOP') {
@@ -231,7 +241,7 @@ export async function request(path, method = 'GET', body) {
     }
     if (path === '/teach/point') {
       if (!status.teaching) throw new Error('请先进入示教')
-      return { ...readStatus(), hand_valid: status.hand_calibrated && Number.isFinite(status.hand_percent),
+      return { ...readStatus(), hand_valid: status.hand_reference && status.hand_calibrated && Number.isFinite(status.hand_percent),
         sample_seq: ++sampleSeq, sample_ms: Date.now() }
     }
     const prepare = path === '/teach/prepare'

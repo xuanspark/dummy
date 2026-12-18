@@ -26,7 +26,12 @@ export default {
       const { status } = this.bench.state
       if (!status.connected) return 'J1-J7 · 未连接'
       if (this.draft) return 'J' + this.draft.index + ' · 目标值，松开后确认'
-      if (status.hand_reference === false) return 'J7 · 请先在终端执行 !HD_O 建立开度参考'
+      if (status.hand_feedback_reason === 'timeout') return 'J7 · 开度反馈超时'
+      if (status.hand_reference === false) {
+        if (status.hand_online === false) return 'J7 · 手爪离线'
+        if (status.hand_calibrated === false) return 'J7 · 手爪未标定'
+        return 'J7 · 启动时自动建立开度参考'
+      }
       return 'J1-J7 · 设备回读'
     },
     joints() {
@@ -71,7 +76,7 @@ export default {
             throw new Error('设备状态已变化，本次运动已取消')
           }
           if (hand) {
-            if (!validHand(status) || !Number.isInteger(value)) throw new Error('请核对手爪开度与开度参考')
+            if (!validHand(status) || !Number.isInteger(value)) throw new Error('J7 开度或反馈无效，本次调节已取消')
             return request('/device/command', 'POST', { command: '!HD_POS ' + value, confirmed: true })
           }
           if (!validPose(status)) throw new Error('关节位置回读不完整，本次运动已取消')
