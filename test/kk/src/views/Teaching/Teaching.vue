@@ -54,9 +54,6 @@
               <span>程序</span>
               <input v-model="currentProgram.name" name="program-name" type="text" aria-label="程序名称">
             </label>
-            <span class="teaching-save-state" :class="{ 'is-dirty': currentProgram.dirty }">
-              {{ currentProgram.dirty ? '未保存' : '已保存' }}
-            </span>
           </div>
           <div class="teaching-action-group" aria-label="示教操作">
             <button type="button" class="teaching-action teaching-action--warning" @click="toggleTeaching">

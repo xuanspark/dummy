@@ -236,6 +236,7 @@
 .teaching-title-group,
 .teaching-program-name {
   display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   min-width: 0;
   align-items: center;
   gap: 4px;
@@ -243,7 +244,6 @@
 }
 
 .teaching-title-group {
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
   padding-right: 3px;
 }
 
@@ -252,7 +252,6 @@
 }
 
 .teaching-program-name {
-  grid-template-columns: max-content minmax(0, 1fr);
   color: #38566d;
 }
 
@@ -265,14 +264,6 @@
   border-radius: 3px;
   color: #20384d;
   background: #f7fafc;
-}
-
-.teaching-save-state {
-  color: #24644f;
-}
-
-.teaching-save-state.is-dirty {
-  color: #815613;
 }
 
 .teaching-mode-group {
