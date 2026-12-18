@@ -1,5 +1,5 @@
 (function() {
-	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5699,7 +5699,11 @@
 			"product",
 			"location",
 			"hwid"
-		].some((key) => item?.[key] !== null && item?.[key] !== void 0 && String(item[key]).trim() !== "");
+		].some((key) => {
+			const value = item?.[key];
+			const normalized = value === null || value === void 0 ? "" : String(value).trim().toLowerCase();
+			return Boolean(normalized && normalized !== "n/a");
+		});
 		return hasDescription || hasIdentity || /\/dev\/tty(?:USB|ACM)\d+$/i.test(device);
 	}
 	function createDeviceConnection({ connection, getStatus, isBusy, request, perform, applyStatus, refreshStatus, confirm, resetLogs }) {

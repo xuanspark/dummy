@@ -185,6 +185,10 @@ class SerialRobot:
                 field: getattr(info, field, None)
                 for field in identity_fields
             }
+            values = {
+                field: None if str(value).strip().lower() == "n/a" else value
+                for field, value in values.items()
+            }
             has_identity = bool(description or any(value not in (None, "", "n/a") for value in values.values()))
             usb_path = bool(re.search(r"(?:^COM\d+$|/dev/tty(?:USB|ACM)\d+$)", device, re.IGNORECASE))
             target = device in configured

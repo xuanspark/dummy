@@ -28,7 +28,11 @@ function isIdentifiedPort(item) {
   const description = typeof item?.description === 'string' ? item.description.trim().toLowerCase() : ''
   const hasDescription = Boolean(description && description !== 'n/a')
   const hasIdentity = ['vid', 'pid', 'serial_number', 'manufacturer', 'product', 'location', 'hwid']
-    .some(key => item?.[key] !== null && item?.[key] !== undefined && String(item[key]).trim() !== '')
+    .some(key => {
+      const value = item?.[key]
+      const normalized = value === null || value === undefined ? '' : String(value).trim().toLowerCase()
+      return Boolean(normalized && normalized !== 'n/a')
+    })
   return hasDescription || hasIdentity || /\/dev\/tty(?:USB|ACM)\d+$/i.test(device)
 }
 
