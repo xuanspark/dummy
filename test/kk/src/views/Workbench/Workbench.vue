@@ -9,7 +9,21 @@
     >
       <section class="test-block test-block-one" aria-label="品牌、导航与节点状态">
         <div class="test-brand">
-          <span class="test-brand-mark" aria-hidden="true">T3</span>
+          <svg
+            class="test-brand-mark"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 20h10M6 20v-2a3 3 0 0 1 6 0v2M9 15 6 9M8 6l7 2" />
+            <circle cx="6" cy="6.5" r="2.5" />
+            <circle cx="17" cy="8.5" r="2" />
+            <path d="M17 10.5V13m-2 4-1-2 3-2 3 2-1 2" />
+          </svg>
           <span class="test-brand-wordmark">T3 STUDIO</span>
           <span class="test-brand-divider" aria-hidden="true"></span>
           <span class="test-project-name">机械臂工作台</span>
@@ -52,9 +66,17 @@
           </ul>
         </div>
 
-        <div class="test-window-actions" aria-label="窗口操作">
-          <button type="button" class="test-window-action" aria-label="最小化">−</button>
-          <button type="button" class="test-window-action" aria-label="关闭">×</button>
+        <div class="test-window-actions" role="group" aria-label="窗口操作">
+          <button type="button" class="test-window-action" aria-label="最小化" title="最小化">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M1 6h10" />
+            </svg>
+          </button>
+          <button type="button" class="test-window-action" aria-label="关闭" title="关闭">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="m2 2 8 8m0-8-8 8" />
+            </svg>
+          </button>
         </div>
       </section>
       <section class="test-block test-block-two" aria-label="第二块，750像素宽，50像素高">
