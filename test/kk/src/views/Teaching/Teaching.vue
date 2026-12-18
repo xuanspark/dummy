@@ -58,7 +58,6 @@
         </section>
 
         <section class="teaching-panel teaching-panel-second" aria-label="程序保存操作">
-          <span class="teaching-point-total">{{ points.length }} 个点位 · 六轴 + 手爪</span>
         </section>
 
         <section class="teaching-panel teaching-panel-main" aria-label="示教点位编辑表">
@@ -97,6 +96,7 @@
             <span>当前点位 {{ String(selectedPoint + 1).padStart(2, '0') }}</span>
             <label>速度<input v-model.number="currentPoint.speed" name="point-speed" type="number" min="0.1" max="100" step="0.1" @input="dirty = true"></label>
             <label>备注<input v-model="note" name="program-note" type="text" placeholder="程序备注" @input="dirty = true"></label>
+            <span class="teaching-point-total">{{ points.length }} 个点位 · 六轴 + 手爪</span>
           </div>
         </section>
 
