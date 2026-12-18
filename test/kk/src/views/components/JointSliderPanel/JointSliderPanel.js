@@ -16,12 +16,13 @@ export default {
   },
   methods: {
     formatValue(joint) {
-      return Number(joint.value).toFixed(joint.index === 7 ? 0 : 1)
+      return Number(joint.value).toFixed(joint.index === 7 ? 0 : 1) + joint.unit
     },
     preview(joint) {
+      const value = this.formatValue(joint)
       this.$emit('feedback', {
-        command: 'J' + joint.index + ' ' + this.formatValue(joint) + joint.unit,
-        message: 'J' + joint.index + ' 已调整至 ' + this.formatValue(joint) + joint.unit + '；当前为本地预览，未发送真实设备指令。',
+        command: 'J' + joint.index + ' ' + value,
+        message: 'J' + joint.index + ' 已调整至 ' + value + '；当前为本地预览，未发送真实设备指令。',
         tone: 'info',
       })
     },

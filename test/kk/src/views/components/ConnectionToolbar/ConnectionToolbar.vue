@@ -13,18 +13,16 @@
         title="刷新端口"
         @click="refreshPorts"
       >
-        <span>刷新</span>
+        刷新
       </button>
     </div>
 
     <label class="toolbar-baud-group">
       <span class="toolbar-field-label">波特率</span>
       <select id="toolbar-baud-rate" name="baudRate" v-model.number="baudRate" aria-label="波特率">
-        <option :value="9600">9600</option>
-        <option :value="19200">19200</option>
-        <option :value="38400">38400</option>
-        <option :value="57600">57600</option>
-        <option :value="115200">115200</option>
+        <option v-for="rate in [9600, 19200, 38400, 57600, 115200]" :key="rate" :value="rate">
+          {{ rate }}
+        </option>
       </select>
     </label>
 
@@ -42,7 +40,7 @@
       <button
         type="button"
         class="toolbar-button toolbar-button--stop"
-        @click="setArmStatus('急停')"
+        @click="setArmStatus('!STOP')"
       >
         <span class="toolbar-button-code">!STOP</span>
         <span>软件急停</span>
@@ -50,7 +48,7 @@
       <button
         type="button"
         class="toolbar-button toolbar-button--pause"
-        @click="setArmStatus('暂停')"
+        @click="setArmStatus('!PAUSE')"
       >
         <span class="toolbar-button-code">!PAUSE</span>
         <span>暂停</span>
@@ -58,7 +56,7 @@
       <button
         type="button"
         class="toolbar-button toolbar-button--resume"
-        @click="setArmStatus('工作')"
+        @click="setArmStatus('!RESUME')"
       >
         <span class="toolbar-button-code">!RESUME</span>
         <span>继续运行</span>
@@ -67,13 +65,13 @@
 
     <div class="toolbar-status-group" role="group" aria-label="连接状态与机械臂状态">
       <div class="toolbar-status-card">
-        <span class="toolbar-status-label">连接状态</span>
+        <span>连接状态</span>
         <span class="toolbar-status-value" :class="{ 'is-connected': isConnected }">
           {{ isConnected ? '已连接' : '未连接' }}
         </span>
       </div>
       <div class="toolbar-status-card">
-        <span class="toolbar-status-label">机械臂状态</span>
+        <span>机械臂状态</span>
         <span
           class="toolbar-status-value"
           :class="{

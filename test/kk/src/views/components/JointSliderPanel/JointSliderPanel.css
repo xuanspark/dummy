@@ -4,12 +4,11 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  box-sizing: border-box;
   flex-direction: column;
   gap: 5px;
   padding: 8px 10px;
-  color: #f3f8fd;
-  background: rgba(25, 50, 72, 0.24);
+  color: #203b50;
+  background: rgba(237, 245, 249, 0.72);
 }
 
 .joint-slider-heading {
@@ -18,12 +17,12 @@
   align-items: center;
   justify-content: space-between;
   min-height: 18px;
-  color: #f7fbff;
+  color: #1f3a50;
   font-weight: 700;
 }
 
 .joint-slider-caption {
-  color: #c3d8e8;
+  color: #577286;
   font-weight: 400;
 }
 
@@ -44,19 +43,24 @@
   align-items: center;
   gap: 8px;
   padding: 0 7px;
-  border: 1px solid rgba(224, 241, 253, 0.24);
+  border: 1px solid #aec4d1;
   border-radius: 4px;
-  background: rgba(17, 36, 54, 0.54);
+  background: #edf4f8;
+  color: #27465b;
 }
 
 .joint-slider-row:focus-within {
-  border-color: #b4e2f7;
-  background: rgba(34, 69, 96, 0.76);
+  border-color: #6aa7bf;
+  background: #e0eff5;
+}
+
+.joint-slider-name,
+.joint-slider-value {
+  color: #24445a;
+  font-family: Consolas, "Courier New", monospace;
 }
 
 .joint-slider-name {
-  color: #e4f1fb;
-  font-family: Consolas, "Courier New", monospace;
   font-weight: 700;
 }
 
@@ -70,6 +74,7 @@
   cursor: pointer;
 }
 
+/* 分开声明各浏览器的滑轨和滑块，避免不兼容的伪元素使整组规则失效。 */
 .joint-slider-range::-webkit-slider-runnable-track {
   height: 5px;
   border-radius: 5px;
@@ -89,63 +94,20 @@
 .joint-slider-range::-moz-range-track {
   height: 5px;
   border-radius: 5px;
-  background: linear-gradient(90deg, #3c7692, #8dd1e8);
+  background: linear-gradient(90deg, #6b9fb3, #3e7e9c);
 }
 
 .joint-slider-range::-moz-range-thumb {
   width: 10px;
   height: 10px;
-  border: 2px solid #e3f7ff;
+  border: 2px solid #f8fcfe;
   border-radius: 50%;
-  background: #3f91b3;
+  background: #3b829e;
 }
 
 .joint-slider-value {
   overflow: hidden;
-  color: #e8f5fc;
-  font-family: Consolas, "Courier New", monospace;
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/* 浅色滑动区：让每一行拥有清晰的边界和足够的对比度。 */
-.joint-slider-panel {
-  color: #203b50;
-  background: rgba(237, 245, 249, 0.72);
-}
-
-.joint-slider-heading {
-  color: #1f3a50;
-}
-
-.joint-slider-caption {
-  color: #577286;
-}
-
-.joint-slider-row {
-  border-color: #aec4d1;
-  background: #edf4f8;
-  color: #27465b;
-}
-
-.joint-slider-row:focus-within {
-  border-color: #6aa7bf;
-  background: #e0eff5;
-}
-
-.joint-slider-name,
-.joint-slider-value {
-  color: #24445a;
-}
-
-.joint-slider-range::-webkit-slider-runnable-track,
-.joint-slider-range::-moz-range-track {
-  background: linear-gradient(90deg, #6b9fb3, #3e7e9c);
-}
-
-.joint-slider-range::-webkit-slider-thumb,
-.joint-slider-range::-moz-range-thumb {
-  border-color: #f8fcfe;
-  background: #3b829e;
 }

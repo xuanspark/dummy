@@ -1,10 +1,10 @@
+import NodeSelect from './NodeSelect.vue'
+
 const nodes = [1, 2, 3, 4, 5, 6, 7]
 
 export default {
   name: 'MotionCommandLayout',
-  props: {
-    connected: { type: Boolean, default: false },
-  },
+  components: { NodeSelect },
   emits: ['feedback'],
   data() {
     return {
@@ -22,6 +22,14 @@ export default {
         { label: '笛卡尔位姿', command: '#GETLPOS' },
         { label: '当前速度', command: '#GETSPEED' },
         { label: '查询命令模式', command: '#GETCMDMODE' },
+      ],
+      armCommands: [
+        { command: '!START', label: '启动', action: '启动机械臂', tone: 'success' },
+        { command: '!CLOSE', label: '休息', action: '休息并失能', tone: 'danger' },
+        { command: '!HOME', label: '工作姿态' },
+        { command: '!RESET', label: '回零姿态' },
+        { command: '!HD_EN', label: '手爪使能', action: '使能手爪' },
+        { command: '!HD_DIS', label: '手爪失能', action: '失能手爪' },
       ],
       offsetNode: 'all',
       rebootNode: 'all',
@@ -65,13 +73,14 @@ export default {
     run(command, label) {
       this.sendFeedback(command, label + '已执行')
     },
-    runSequence(commands, label) {
-      commands.forEach((command, index) => {
-        this.sendFeedback(command, label + ' ' + (index + 1) + '/' + commands.length + ' 已预览')
+    runForNodes(command, selection, parameters, label) {
+      const targets = selection === 'all' ? nodes : [Number(selection)]
+      targets.forEach((node, index) => {
+        this.sendFeedback(
+          command + ' ' + node + ' ' + parameters,
+          label + ' ' + (index + 1) + '/' + targets.length + ' 已预览',
+        )
       })
-    },
-    selectedNodes(value) {
-      return value === 'all' ? nodes : [Number(value)]
     },
     setCommandMode() {
       this.run('#CMDMODE ' + this.commandMode, '命令模式设置')
@@ -92,8 +101,7 @@ export default {
         this.reject('#SETLIMIT', '运动限制范围为 ACC 0.00001953125～1000、SPD 0～30、CUR 0.001～3.3')
         return
       }
-      const commands = this.selectedNodes(this.limitNode).map((node) => '#SETLIMIT ' + node + ' ' + values.join(' '))
-      this.runSequence(commands, '运动限制写入')
+      this.runForNodes('#SETLIMIT', this.limitNode, values.join(' '), '运动限制写入')
     },
     setPid() {
       const values = [this.pidValues.kp, this.pidValues.ki, this.pidValues.kd, this.pidValues.kv]
@@ -101,8 +109,7 @@ export default {
         this.reject('#SETPID', 'PID 参数必须为 0～2147483647 的整数')
         return
       }
-      const commands = this.selectedNodes(this.pidNode).map((node) => '#SETPID ' + node + ' ' + values.join(' '))
-      this.runSequence(commands, 'PID 参数写入')
+      this.runForNodes('#SETPID', this.pidNode, values.join(' '), 'PID 参数写入')
     },
     queryParameter(command, values) {
       const label = command === '#GETLIMIT' ? '查询运动限制' : '查询 PID'
@@ -110,8 +117,7 @@ export default {
         this.run(command + ' ' + values.node, label)
         return
       }
-      const commands = this.selectedNodes(values.node).map((node) => command + ' ' + node + ' ' + values.parameter)
-      this.runSequence(commands, label)
+      this.runForNodes(command, values.node, values.parameter, label)
     },
     setRgb() {
       const values = [this.rgb.r, this.rgb.g, this.rgb.b]

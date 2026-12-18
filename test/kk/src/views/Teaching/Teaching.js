@@ -52,6 +52,9 @@ export default {
     },
   },
   methods: {
+    formatIndex(index) {
+      return String(index + 1).padStart(2, '0')
+    },
     createProgram() {
       this.programs.push(makeProgram(this.nextProgramId++))
       this.selectProgram(this.programs.length - 1)

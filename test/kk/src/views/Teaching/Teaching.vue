@@ -30,7 +30,7 @@
             :aria-current="index === activeProgram ? 'true' : undefined"
             @click="selectProgram(index)"
           >
-            <span class="teaching-program-number">{{ String(index + 1).padStart(2, '0') }}</span>
+            <span class="teaching-program-number">{{ formatIndex(index) }}</span>
             <span class="teaching-program-copy">
               <b>{{ program.name }}</b>
               <small>{{ program.points.length }} 个点位</small>
@@ -55,12 +55,10 @@
               <input v-model="currentProgram.name" name="program-name" type="text" aria-label="程序名称">
             </label>
           </div>
-          <div class="teaching-action-group" aria-label="示教操作">
-            <button type="button" class="teaching-action teaching-action--warning" @click="toggleTeaching">
-              <b>{{ teaching ? 'TEACH OFF' : 'TEACH ON' }}</b>
-              <span>{{ teaching ? '退出示教' : '进入示教' }}</span>
-            </button>
-          </div>
+          <button type="button" class="teaching-action teaching-action--warning" @click="toggleTeaching">
+            <b>{{ teaching ? 'TEACH OFF' : 'TEACH ON' }}</b>
+            <span>{{ teaching ? '退出示教' : '进入示教' }}</span>
+          </button>
           <div class="teaching-mode-group" aria-label="示教模式">
             <button type="button" :class="{ 'is-active': mode === 'edit' }" @click="mode = 'edit'">
               <b>EDIT</b><span>编辑示教</span>
@@ -96,7 +94,7 @@
               </thead>
               <tbody>
                 <tr v-for="(point, index) in points" :key="point.id" :class="{ 'is-selected': selectedPoint === index }" @click="selectedPoint = index">
-                  <td><button type="button" class="teaching-point-index" @click.stop="selectedPoint = index">{{ String(index + 1).padStart(2, '0') }}</button></td>
+                  <td><button type="button" class="teaching-point-index">{{ formatIndex(index) }}</button></td>
                   <td v-for="axis in 6" :key="axis">
                     <input v-model.number="point.joints[axis - 1]" :name="`point-${index + 1}-j${axis}`" type="number" step="0.1" :aria-label="`第${index + 1}点 J${axis}`">
                   </td>
@@ -107,7 +105,7 @@
                     <input v-model.number="point.dwell" :name="`point-${index + 1}-dwell`" type="number" min="0" step="1" aria-label="停留时间">
                   </td>
                   <td class="teaching-point-actions">
-                    <button type="button" title="执行点位" @click.stop="runPoint(point)">▶</button>
+                    <button type="button" title="执行点位" @click.stop="runPoint()">▶</button>
                     <button type="button" class="teaching-copy-point" title="复制点位" aria-label="复制点位" @click.stop="copyPoint(index)">⧉</button>
                     <button type="button" title="删除点位" :disabled="points.length <= 1" @click.stop="removePoint(index)">×</button>
                   </td>
@@ -121,13 +119,17 @@
             </table>
           </div>
           <div class="teaching-point-properties">
-            <span>当前点位 {{ String(selectedPoint + 1).padStart(2, '0') }}</span>
+            <span>当前点位 {{ formatIndex(selectedPoint) }}</span>
             <label>速度<input v-model.number="currentPoint.speed" name="point-speed" type="number" min="0.1" max="100" step="0.1"></label>
             <label>备注<input v-model="currentProgram.note" name="program-note" type="text" placeholder="程序备注"></label>
             <div class="teaching-playback-inline" aria-label="程序回放设置">
               <label>循环<input v-model.number="playback.loops" name="playback-loops" type="number" min="1" max="999"></label>
               <label>倍率<input v-model.number="playback.speed" name="playback-speed" type="number" min="0.1" max="3" step="0.1"></label>
-              <label>起点<select v-model.number="playback.start" name="playback-start"><option v-for="(_, index) in points" :key="index" :value="index">{{ String(index + 1).padStart(2, '0') }}</option></select></label>
+              <label>起点
+                <select v-model.number="playback.start" name="playback-start">
+                  <option v-for="(_, index) in points" :key="index" :value="index">{{ formatIndex(index) }}</option>
+                </select>
+              </label>
               <span class="teaching-playback-state" role="status">{{ statusMessage }}</span>
             </div>
           </div>

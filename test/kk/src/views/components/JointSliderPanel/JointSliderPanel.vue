@@ -20,7 +20,7 @@
           :aria-label="'J' + joint.index + '滑动条'"
           @change="preview(joint)"
         >
-        <output class="joint-slider-value">{{ formatValue(joint) }}{{ joint.unit }}</output>
+        <output class="joint-slider-value">{{ formatValue(joint) }}</output>
       </label>
     </div>
   </section>

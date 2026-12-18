@@ -1,5 +1,3 @@
-const allowedTones = ['info', 'success', 'error', 'warn', 'test']
-
 const allCommands = [
   '!START', '!HOME', '!RESET', '!CLOSE', '!STOP', '!PAUSE', '!RESUME',
   '!HD_EN', '!HD_DIS', '!HD_O', '!HD_C', '!HD_POS', '!HD_I', '!HD_ZERO',
@@ -21,7 +19,7 @@ export default {
     return {
       command: '',
       history: [],
-      historyIndex: -1,
+      historyIndex: 0,
     }
   },
   computed: {
@@ -30,28 +28,14 @@ export default {
     },
   },
   watch: {
-    logs: {
-      deep: true,
+    'logs.length': {
+      flush: 'post',
       handler() {
-        this.scrollToTop()
+        this.$refs.output.scrollTop = 0
       },
     },
   },
-  mounted() {
-    this.scrollToTop()
-  },
   methods: {
-    toneClass(tone) {
-      return allowedTones.includes(tone) ? tone : 'info'
-    },
-    scrollToTop() {
-      this.$nextTick(() => {
-        const output = this.$refs.output
-        if (output) {
-          output.scrollTop = 0
-        }
-      })
-    },
     submitCommand() {
       const value = this.command.trim()
       if (!value) {
@@ -82,20 +66,14 @@ export default {
       }
 
       const matches = allCommands.filter((item) => item.startsWith(value))
-      if (matches.length === 1) {
-        this.command = matches[0]
-        return
-      }
-
-      if (matches.length > 1) {
-        const prefix = matches.reduce((common, item) => {
+      if (matches.length) {
+        this.command = matches.reduce((common, item) => {
           let index = 0
           while (index < common.length && common[index] === item[index]) {
             index += 1
           }
           return common.slice(0, index)
-        }, matches[0])
-        this.command = prefix
+        })
       }
     },
   },

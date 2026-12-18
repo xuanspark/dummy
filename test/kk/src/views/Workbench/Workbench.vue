@@ -2,11 +2,7 @@
 
 <template>
   <div class="prototype-stage">
-    <main
-      class="workbench-shell"
-      :class="{ 'workbench-shell--teaching': activePage === 'teaching' }"
-      aria-label="上位机测试页面"
-    >
+    <main class="workbench-shell" aria-label="上位机测试页面">
       <section class="test-block test-block-one" aria-label="品牌、导航与节点状态">
         <div class="test-brand">
           <svg
@@ -31,22 +27,14 @@
 
         <nav class="test-navigation" aria-label="工作模块">
           <button
+            v-for="(label, page) in pages"
+            :key="page"
             type="button"
             class="test-navigation-item"
-            :class="{ 'is-active': activePage === 'motion' }"
-            :aria-current="activePage === 'motion' ? 'page' : null"
-            @click="setActivePage('motion')"
+            :aria-current="activePage === page ? 'page' : null"
+            @click="activePage = page"
           >
-            运动控制
-          </button>
-          <button
-            type="button"
-            class="test-navigation-item"
-            :class="{ 'is-active': activePage === 'teaching' }"
-            :aria-current="activePage === 'teaching' ? 'page' : null"
-            @click="setActivePage('teaching')"
-          >
-            示教控制
+            {{ label }}
           </button>
         </nav>
 
@@ -80,20 +68,14 @@
         </div>
       </section>
       <section class="test-block test-block-two" aria-label="第二块，750像素宽，50像素高">
-        <ConnectionToolbar
-          @connection-change="isConnected = $event"
-          @feedback="handleFeedback"
-        />
+        <ConnectionToolbar @feedback="handleFeedback" />
       </section>
       <template v-if="activePage === 'motion'">
         <section
           class="test-block test-block-three"
           aria-label="第三块，750像素宽，180像素高，运动控制位置预览"
         >
-          <MotionCommandLayout
-            :connected="isConnected"
-            @feedback="handleFeedback"
-          />
+          <MotionCommandLayout @feedback="handleFeedback" />
         </section>
         <section
           class="test-block test-block-four"
@@ -108,7 +90,7 @@
       <section class="test-block test-block-five" aria-label="第五块本地终端，750像素宽，250像素高">
         <TerminalPanel
           :logs="feedbackLogs"
-          @clear="clearFeedback"
+          @clear="feedbackLogs = []"
           @command="handleTerminalCommand"
         />
       </section>

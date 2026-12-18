@@ -1,3 +1,4 @@
+/* 浅色命令区：按钮继续使用原有语义色，参数区域改为高对比浅色。 */
 .motion-command-layout {
   display: grid;
   width: 100%;
@@ -7,7 +8,7 @@
   grid-template-rows: repeat(5, minmax(0, 1fr));
   row-gap: 2px;
   --node-width: 38px;
-  color: #f7f4fb;
+  color: #1e3a50;
   text-align: center;
 }
 
@@ -29,14 +30,6 @@
 
 .motion-command-group--parameter-write {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  text-align: center;
-}
-
-.motion-command-group--parameter-write .motion-command-field,
-.motion-command-group--parameter-write .motion-command-parameter,
-.motion-command-group--parameter-write .motion-command-select,
-.motion-command-group--parameter-write input {
-  text-align: center;
 }
 
 .motion-command-group--lighting {
@@ -55,19 +48,16 @@
   min-width: 0;
   min-height: 0;
   height: 100%;
-  box-sizing: border-box;
-}
-
-.motion-command-button,
-.motion-command-select,
-.motion-command-input,
-.motion-command-field {
-  border: 1px solid rgba(219, 237, 255, 0.46);
-  border-radius: 4px;
-  font-family: inherit;
   line-height: 1.1;
 }
 
+.motion-command-button,
+.motion-command-field {
+  border: 1px solid #9eb8c7;
+  border-radius: 4px;
+}
+
+/* 统一为浅色按钮语义色，减少整页的暗黑感并保留操作区分。 */
 .motion-command-button {
   display: flex;
   flex-direction: column;
@@ -76,288 +66,12 @@
   gap: 1px;
   overflow: hidden;
   padding: 0 2px;
-  color: #f9fbff;
-  background: #365f86;
-  border-color: #8fb5d6;
-  box-shadow: inset 0 -2px 0 rgba(7, 27, 47, 0.38);
   cursor: pointer;
   text-align: center;
-}
-
-.motion-command-button:hover {
-  background: #4a789f;
-  border-color: #c1e4ff;
-  box-shadow: inset 0 -2px 0 rgba(7, 27, 47, 0.5);
-}
-
-.motion-command-button--accent {
-  color: #e5f5ff;
-  background: #2b83c6;
-  border-color: #91d2ff;
-  box-shadow: inset 0 -2px 0 rgba(8, 46, 83, 0.42);
-}
-
-.motion-command-button--accent:hover {
-  background: #4599d8;
-  border-color: #c2e6ff;
-}
-
-.motion-command-button--success {
-  color: #e7fff4;
-  background: #178f7c;
-  border-color: #72e1ca;
-  box-shadow: inset 0 -2px 0 rgba(0, 57, 47, 0.42);
-}
-
-.motion-command-button--success:hover {
-  background: #25ad96;
-  border-color: #a2f5e4;
-}
-
-.motion-command-button--danger {
-  color: #ffe9e6;
-  background: #c64f5a;
-  border-color: #ff9b9f;
-  box-shadow: inset 0 -2px 0 rgba(92, 16, 25, 0.42);
-}
-
-.motion-command-button--danger:hover {
-  background: #df6971;
-  border-color: #ffc0c3;
-}
-
-.motion-command-button--limit,
-.motion-command-button--pid {
-  position: relative;
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.28);
-}
-
-.motion-command-button--limit {
-  color: #ecfbff;
-  background: #087f9e;
-}
-
-.motion-command-button--limit:hover {
-  background: #0b9ab9;
-  box-shadow: inset 3px 0 0 #8be8f7;
-}
-
-.motion-command-button--pid {
-  color: #f8f1ff;
-  background: #704db1;
-}
-
-.motion-command-button--pid:hover {
-  background: #8866c9;
-  box-shadow: inset 3px 0 0 #d9c7ff;
-}
-
-.motion-command-button--limit .motion-command-code {
-  color: #d8f7ff;
-}
-
-.motion-command-button--pid .motion-command-code {
-  color: #eee5ff;
-}
-
-.motion-command-group--query > .motion-command-button {
-  background: #365f86;
-  border-color: #8fb5d6;
-}
-
-.motion-command-group--query > .motion-command-button:hover {
-  background: #4a789f;
-  border-color: #c1e4ff;
-}
-
-.motion-command-group--query > .motion-command-button:nth-child(1) {
-  background: #2f8f9d;
-  border-color: #83d4ec;
-}
-
-.motion-command-group--query > .motion-command-button:nth-child(2) {
-  background: #3f79ad;
-  border-color: #9bcfff;
-}
-
-.motion-command-group--query > .motion-command-button:nth-child(3) {
-  background: #5967b5;
-  border-color: #c0c8ff;
-}
-
-.motion-command-group--query > .motion-command-button:nth-child(4) {
-  color: #fff5e2;
-  background: #a16b36;
-  border-color: #f4c783;
-}
-
-.motion-command-group--query > .motion-command-button:nth-child(5) {
-  color: #f9f0ff;
-  background: #7b5ca8;
-  border-color: #d5c2ff;
-}
-
-.motion-command-group--query > .motion-command-button:nth-child(-n + 5):hover {
-  filter: brightness(1.12);
-}
-
-.motion-command-group--query > .motion-command-field--mode > .motion-command-button {
-  color: #f4f2ff;
-  background: #5666c3;
-  border-color: #b8c1ff;
-  box-shadow: inset 0 -2px 0 rgba(35, 34, 92, 0.46);
-}
-
-.motion-command-group--query > .motion-command-field--mode > .motion-command-button:hover {
-  background: #707fda;
-  border-color: #e0e4ff;
-}
-
-.motion-command-group--maintenance > .motion-command-button,
-.motion-command-group--maintenance > .motion-command-field > .motion-command-button {
-  border-color: rgba(225, 242, 255, 0.78);
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(2) > .motion-command-button {
-  color: #f2f2ff;
-  background: #4d64b7;
-  border-color: #abbcff;
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(2) > .motion-command-button:hover {
-  background: #667bd0;
-}
-
-.motion-command-group--maintenance > .motion-command-button:nth-child(3) {
-  color: #e9ffff;
-  background: #218b96;
-  border-color: #78dbe2;
-}
-
-.motion-command-group--maintenance > .motion-command-button:nth-child(3):hover {
-  background: #2baab5;
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(4) > .motion-command-button {
-  color: #f9f0ff;
-  background: #7352ae;
-  border-color: #cfb9ff;
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(4) > .motion-command-button:hover {
-  background: #8969c5;
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(6) > .motion-command-button {
-  color: #e8fbff;
-  background: #157f9d;
-  border-color: #6ed6e8;
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(6) > .motion-command-button:hover {
-  background: #1d9dbd;
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(7) > .motion-command-button {
-  color: #f7efff;
-  background: #7552b7;
-  border-color: #d2bdff;
-}
-
-.motion-command-group--maintenance > .motion-command-field:nth-child(7) > .motion-command-button:hover {
-  background: #8a6ed0;
-}
-
-.motion-command-group--lighting .motion-command-field > .motion-command-button {
-  border-width: 1px;
-  border-style: solid;
-  border-radius: 3px;
-}
-
-.motion-command-field--light-mode > .motion-command-button:nth-child(1) {
-  background: #178f7c;
-  border-color: #72e1ca;
-}
-
-.motion-command-field--light-mode > .motion-command-button:nth-child(2) {
-  background: #405d79;
-  border-color: #9bb7ce;
-}
-
-.motion-command-field--light-mode > .motion-command-button:nth-child(3) {
-  background: #2b83c6;
-  border-color: #91d2ff;
-}
-
-.motion-command-field--custom-light > .motion-command-button {
-  color: #f7f0ff;
-  background: #7352ae;
-  border-color: #cfb9ff;
-}
-
-.motion-command-field--online > .motion-command-button {
-  color: #e9ffff;
-  background: #218b96;
-  border-color: #78dbe2;
-}
-
-.motion-command-group--arm > .motion-command-button:nth-child(3) {
-  background: #2f78ad;
-  border-color: #91d2ff;
-}
-
-.motion-command-group--arm > .motion-command-button:nth-child(4) {
-  color: #fff4df;
-  background: #a66f2c;
-  border-color: #f0c26c;
-}
-
-.motion-command-group--arm > .motion-command-button:nth-child(5) {
-  color: #f8f0ff;
-  background: #7352ae;
-  border-color: #cfb9ff;
-}
-
-.motion-command-group--arm > .motion-command-button:nth-child(6) {
-  color: #f4e9ed;
-  background: #6d5666;
-  border-color: #c7a5b5;
-}
-
-.motion-command-group--arm > .motion-command-button:nth-child(3):hover,
-.motion-command-group--arm > .motion-command-button:nth-child(4):hover,
-.motion-command-group--arm > .motion-command-button:nth-child(5):hover,
-.motion-command-group--arm > .motion-command-button:nth-child(6):hover {
-  filter: brightness(1.12);
-}
-
-.motion-command-code,
-.motion-command-label {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.motion-command-code {
-  color: #cce6fb;
-  font-family: Consolas, "Courier New", monospace;
-  font-weight: 700;
-}
-
-.motion-command-label {
-  color: inherit;
-}
-
-.motion-command-field {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--node-width);
-  grid-template-rows: minmax(0, 1fr);
-  align-items: stretch;
-  overflow: hidden;
-  background: rgba(247, 249, 252, 0.1);
+  color: #1e4057;
+  background: #c7dce8;
+  border-color: #7398ad;
+  box-shadow: inset 0 -2px 0 rgba(60, 98, 122, 0.16);
 }
 
 .motion-command-field > .motion-command-button {
@@ -366,224 +80,10 @@
   border-radius: 0;
 }
 
-.motion-command-select,
-.motion-command-input {
-  padding: 0 1px;
-  font-family: Consolas, "Courier New", monospace;
-  border: 0;
-  border-left: 1px solid #cdd8e6;
-  border-radius: 0;
-  color: #f4f8ff;
-  background: #294f70;
-  outline: none;
-  text-align: center;
-}
-
-.motion-command-select {
-  padding: 0 12px 0 2px;
-  appearance: none;
-  text-align-last: center;
-  background-image:
-    linear-gradient(45deg, transparent 50%, #dcefff 50%),
-    linear-gradient(135deg, #dcefff 50%, transparent 50%);
-  background-position:
-    calc(100% - 8px) 50%,
-    calc(100% - 4px) 50%;
-  background-repeat: no-repeat;
-  background-size: 4px 4px, 4px 4px;
-}
-
-.motion-command-field--mode {
-  grid-template-columns: minmax(0, 1fr) 112px;
-}
-
-.motion-command-field--mode .motion-command-select,
-.motion-command-field--rgb-mode .motion-command-select {
-  font-family: inherit;
-}
-
-.motion-command-field--parameter-query {
-  grid-template-columns: minmax(0, 1fr) repeat(2, var(--node-width));
-}
-
-.motion-command-field--parameter-query .motion-command-select {
-  width: auto;
-  flex-basis: auto;
-}
-
-.motion-command-field--parameter-set {
-  grid-template-columns: 78px var(--node-width) repeat(3, minmax(0, 1fr));
-}
-
-.motion-command-field--parameter-set:nth-child(2) {
-  grid-template-columns: 78px var(--node-width) repeat(4, minmax(0, 1fr));
-}
-
-.motion-command-field--parameter-set > .motion-command-button {
-  box-shadow: none;
-}
-
-.motion-command-field--parameter-set > .motion-command-select {
-  width: auto;
-  flex-basis: auto;
-}
-
-.motion-command-parameter {
-  display: grid;
-  min-width: 0;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: stretch;
-  border-left: 1px solid #cdd8e6;
-}
-
-.motion-command-parameter > span {
-  display: grid;
-  min-width: 0;
-  place-items: center;
-  padding: 0 4px;
-  color: #f0f7ff;
-  background: #37627f;
-  font-family: Consolas, monospace;
-  font-weight: 500;
-}
-
-.motion-command-parameter > input {
-  font-family: Consolas, monospace;
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  padding: 0 2px;
-  border: 0;
-  border-radius: 0;
-  color: #f4f8ff;
-  background: #203f5d;
-  outline: none;
-  text-align: center;
-}
-
-.motion-command-unit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #d6e2f0;
-}
-
-.motion-command-field--light-mode .motion-command-button,
-.motion-command-field--custom-light .motion-command-button,
-.motion-command-field--online .motion-command-button {
-  width: auto;
-  border: 0;
-  border-radius: 0;
-}
-
-.motion-command-field--light-mode .motion-command-select {
-  width: auto;
-  flex-basis: auto;
-}
-
-.motion-command-field--custom-light {
-  grid-template-columns: 88px repeat(3, minmax(0, 1fr));
-}
-
-.motion-command-field--custom-light .motion-command-parameter > span {
-  min-width: 20px;
-  color: #f7fbff;
-  background: #375773;
-}
-
-.motion-command-field--custom-light .motion-command-parameter {
-  grid-template-columns: 20px minmax(0, 1fr);
-}
-
-.motion-command-field--online {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 38px;
-}
-
-.motion-command-field--online .motion-command-select {
-  width: auto;
-  flex-basis: auto;
-}
-
-.motion-command-select:focus,
-.motion-command-input:focus,
-.motion-command-button:focus-visible {
-  outline: 2px solid #bce4ff;
-  outline-offset: -1px;
-}
-
-.motion-command-input::-webkit-inner-spin-button {
-  appearance: none;
-}
-
-.motion-command-layout input[type='number'] {
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-
-.motion-command-layout input[type='number']::-webkit-inner-spin-button,
-.motion-command-layout input[type='number']::-webkit-outer-spin-button {
-  margin: 0;
-  appearance: none;
-}
-
-/* 浅色命令区：按钮继续使用原有语义色，参数区域改为高对比浅色。 */
-.motion-command-layout {
-  color: #1e3a50;
-}
-
-.motion-command-field {
-  background: #eef4f8;
-}
-
-.motion-command-button,
-.motion-command-select,
-.motion-command-input,
-.motion-command-field {
-  border-color: #9eb8c7;
-}
-
-.motion-command-select,
-.motion-command-input {
-  border-left-color: #a9c0cd;
-  color: #18324a;
-  background-color: #d7e6ee;
-}
-
-.motion-command-select {
-  background-image:
-    linear-gradient(45deg, transparent 50%, #45687d 50%),
-    linear-gradient(135deg, #45687d 50%, transparent 50%);
-}
-
-.motion-command-parameter {
-  border-left-color: #a9c0cd;
-}
-
-.motion-command-parameter > span {
-  color: #24475d;
-  background: #bdd4e0;
-}
-
-.motion-command-parameter > input {
-  color: #18324a;
-  background: #f8fbfd;
-}
-
-.motion-command-unit {
-  color: #48677b;
-}
-
-.motion-command-code {
-  color: #dceff8;
-}
-
-/* 统一为浅色按钮语义色，减少整页的暗黑感并保留操作区分。 */
-.motion-command-button {
-  color: #1e4057;
-  background: #c7dce8;
-  border-color: #7398ad;
-  box-shadow: inset 0 -2px 0 rgba(60, 98, 122, 0.16);
+.motion-command-group--lighting > .motion-command-field > .motion-command-button {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 3px;
 }
 
 .motion-command-button:hover {
@@ -628,6 +128,10 @@
   border-color: #d99da5;
 }
 
+.motion-command-field--parameter-set > .motion-command-button {
+  box-shadow: none;
+}
+
 .motion-command-button--limit {
   color: #1d5866;
   background: #b9dfe7;
@@ -668,6 +172,7 @@
   border-color: #9aa4d2;
 }
 
+.motion-command-group--arm > .motion-command-button:nth-child(4),
 .motion-command-group--query > .motion-command-button:nth-child(4) {
   color: #694815;
   background: #f0d9b3;
@@ -721,28 +226,14 @@
   border-color: #75b7bf;
 }
 
-.motion-command-group--arm > .motion-command-button:nth-child(4) {
-  color: #694815;
-  background: #f0d9b3;
-  border-color: #c79b55;
-}
-
 .motion-command-group--arm > .motion-command-button:nth-child(6) {
   color: #5d3e4b;
   background: #e6d3dc;
   border-color: #b68fa0;
 }
 
-.motion-command-code {
-  color: #315970;
-}
-
 .motion-command-group--maintenance > .motion-command-button.motion-command-button--success {
   border-color: #6cae96;
-}
-
-.motion-command-group--maintenance > .motion-command-field > .motion-command-button.motion-command-button--danger {
-  border-color: #c67c87;
 }
 
 .motion-command-field--light-mode > .motion-command-button:nth-child(1) {
@@ -757,10 +248,155 @@
   border-color: #9fb1bd;
 }
 
-.motion-command-field--light-mode > .motion-command-button:nth-child(3) {
-  color: #1d4e70;
-  background: #bddcf0;
-  border-color: #70a2c5;
+.motion-command-group--query > .motion-command-button:hover,
+.motion-command-group--arm > .motion-command-button:nth-child(n + 3):hover {
+  filter: brightness(1.12);
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(2) > .motion-command-button:hover {
+  background: #667bd0;
+}
+
+.motion-command-group--maintenance > .motion-command-button:nth-child(3):hover {
+  background: #2baab5;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(4) > .motion-command-button:hover {
+  background: #8969c5;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(6) > .motion-command-button:hover {
+  background: #1d9dbd;
+}
+
+.motion-command-group--maintenance > .motion-command-field:nth-child(7) > .motion-command-button:hover {
+  background: #8a6ed0;
+}
+
+.motion-command-code,
+.motion-command-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.motion-command-code {
+  color: #315970;
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: 700;
+}
+
+.motion-command-button--limit .motion-command-code {
+  color: #1f6170;
+}
+
+.motion-command-button--pid .motion-command-code {
+  color: #5a467d;
+}
+
+.motion-command-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--node-width);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  background: #eef4f8;
+}
+
+.motion-command-select,
+.motion-command-input {
+  padding: 0 1px;
+  font-family: Consolas, "Courier New", monospace;
+  border: 0;
+  border-left: 1px solid #a9c0cd;
+  border-radius: 0;
+  color: #18324a;
+  background-color: #d7e6ee;
+  outline: none;
+  text-align: center;
+}
+
+.motion-command-select {
+  padding: 0 12px 0 2px;
+  appearance: none;
+  text-align-last: center;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #45687d 50%),
+    linear-gradient(135deg, #45687d 50%, transparent 50%);
+  background-position:
+    calc(100% - 8px) 50%,
+    calc(100% - 4px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+}
+
+.motion-command-field--mode {
+  grid-template-columns: minmax(0, 1fr) 112px;
+}
+
+.motion-command-field--mode .motion-command-select,
+.motion-command-field--rgb-mode .motion-command-select {
+  font-family: inherit;
+}
+
+.motion-command-field--parameter-query {
+  grid-template-columns: minmax(0, 1fr) repeat(2, var(--node-width));
+}
+
+.motion-command-field--parameter-query .motion-command-select,
+.motion-command-field--parameter-set .motion-command-select,
+.motion-command-group--lighting .motion-command-select {
+  width: auto;
+}
+
+.motion-command-field--parameter-set {
+  grid-template-columns: 78px var(--node-width) repeat(3, minmax(0, 1fr));
+}
+
+.motion-command-field--parameter-set:nth-child(2) {
+  grid-template-columns: 78px var(--node-width) repeat(4, minmax(0, 1fr));
+}
+
+.motion-command-parameter {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: stretch;
+  border-left: 1px solid #a9c0cd;
+}
+
+.motion-command-parameter > span {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding: 0 4px;
+  color: #24475d;
+  background: #bdd4e0;
+  font-family: Consolas, monospace;
+  font-weight: 500;
+}
+
+.motion-command-parameter > input {
+  font-family: Consolas, monospace;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  color: #18324a;
+  background: #f8fbfd;
+  outline: none;
+  text-align: center;
+}
+
+.motion-command-unit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #48677b;
 }
 
 /* 为第三块中较窄的按钮组保留完整命令名和参数名称。 */
@@ -778,50 +414,29 @@
   grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2.25fr);
 }
 
-.motion-command-field--light-mode > .motion-command-button {
-  border-width: 1px;
-  border-style: solid;
-  border-radius: 4px;
-}
-
 .motion-command-field--rgb-mode {
-  display: grid;
-  min-width: 0;
-  min-height: 0;
   grid-template-columns: minmax(0, 1fr) 94px;
-  gap: 0;
-  overflow: hidden;
-  border: 1px solid #70a2c5;
-  border-radius: 4px;
+  border-color: #70a2c5;
   background: #bddcf0;
 }
 
-.motion-command-field--rgb-mode > .motion-command-button {
-  width: auto;
-  border: 0;
-  border-radius: 0;
-  color: #1d4e70;
-  background: #bddcf0;
+.motion-command-field--custom-light {
+  grid-template-columns: 88px repeat(3, minmax(0, 1fr));
 }
 
-.motion-command-field--rgb-mode > .motion-command-button:hover {
-  background: #d4e9f7;
+.motion-command-field--custom-light .motion-command-parameter > span {
+  min-width: 20px;
+  color: #f7fbff;
+  background: #375773;
 }
 
-.motion-command-group--lighting .motion-command-field--rgb-mode > .motion-command-button {
-  border: 0;
-  border-radius: 0;
+.motion-command-field--custom-light .motion-command-parameter {
+  grid-template-columns: 20px minmax(0, 1fr);
 }
 
-.motion-command-field--rgb-mode > .motion-command-select {
-  width: auto;
-  flex-basis: auto;
-}
-
-.motion-command-button--limit .motion-command-code {
-  color: #1f6170;
-}
-
-.motion-command-button--pid .motion-command-code {
-  color: #5a467d;
+.motion-command-select:focus,
+.motion-command-input:focus,
+.motion-command-button:focus-visible {
+  outline: 2px solid #bce4ff;
+  outline-offset: -1px;
 }

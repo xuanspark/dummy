@@ -29,12 +29,7 @@
         <span>Send</span>
         <span>发送</span>
       </button>
-      <button
-        type="button"
-        class="terminal-panel-clear"
-        :disabled="logs.length === 0"
-        @click="$emit('clear')"
-      >
+      <button type="button" :disabled="logs.length === 0" @click="$emit('clear')">
         <span>Clear</span>
         <span>清空终端</span>
       </button>
@@ -47,18 +42,15 @@
       </p>
 
       <template v-for="entry in displayLogs" :key="entry.id">
-        <div v-if="entry.command" class="terminal-entry terminal-entry--sent">
+        <div v-if="entry.command" class="terminal-entry">
           <time class="terminal-entry-time">[{{ entry.time }}]</time>
           <span class="terminal-entry-prefix">&gt;&gt;&gt;</span>
           <code class="terminal-entry-command">{{ entry.command }}</code>
         </div>
-        <div
-          class="terminal-entry terminal-entry--received"
-          :class="`terminal-entry--${toneClass(entry.tone)}`"
-        >
+        <div class="terminal-entry">
           <time class="terminal-entry-time">[{{ entry.time }}]</time>
           <span class="terminal-entry-prefix">&lt;&lt;&lt;</span>
-          <span class="terminal-entry-message">{{ entry.message || '无响应说明' }}</span>
+          <span class="terminal-entry-message" :data-tone="entry.tone">{{ entry.message }}</span>
         </div>
       </template>
     </div>

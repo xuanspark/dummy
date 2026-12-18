@@ -34,10 +34,7 @@
           <span class="motion-command-code">#OFFSET</span>
           <span class="motion-command-label">设置偏移</span>
         </button>
-        <select v-model="offsetNode" class="motion-command-select" aria-label="偏移节点">
-          <option value="all">ALL</option>
-          <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
-        </select>
+        <NodeSelect v-model="offsetNode" :nodes="nodes" aria-label="偏移节点" />
       </div>
       <button class="motion-command-button" type="button" @click="run('!HD_ZERO', '手爪标定')">
         <span class="motion-command-code">!HD_ZERO</span>
@@ -56,21 +53,14 @@
           <span class="motion-command-code">#REBOOT</span>
           <span class="motion-command-label">重启设备</span>
         </button>
-        <select v-model="rebootNode" class="motion-command-select" aria-label="重启节点">
-          <option value="all">ALL</option>
-          <option value="0">REF</option>
-          <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
-        </select>
+        <NodeSelect v-model="rebootNode" :nodes="nodes" include-reference aria-label="重启节点" />
       </div>
-      <div class="motion-command-field motion-command-field--parameter-query motion-command-field--limit-query">
+      <div class="motion-command-field motion-command-field--parameter-query">
         <button class="motion-command-button motion-command-button--accent" type="button" @click="queryParameter('#GETLIMIT', limitQuery)">
           <span class="motion-command-code">#GETLIMIT</span>
           <span class="motion-command-label">查询运动限制</span>
         </button>
-        <select v-model="limitQuery.node" class="motion-command-select" aria-label="运动限制查询节点">
-          <option value="all">ALL</option>
-          <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
-        </select>
+        <NodeSelect v-model="limitQuery.node" :nodes="nodes" aria-label="运动限制查询节点" />
         <select v-model="limitQuery.parameter" class="motion-command-select" aria-label="运动限制查询参数">
           <option value="" title="全部参数">ALL</option>
           <option value="ACC" title="加速度">ACC</option>
@@ -83,10 +73,7 @@
           <span class="motion-command-code">#GETPID</span>
           <span class="motion-command-label">查询 PID</span>
         </button>
-        <select v-model="pidQuery.node" class="motion-command-select" aria-label="PID 查询节点">
-          <option value="all">ALL</option>
-          <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
-        </select>
+        <NodeSelect v-model="pidQuery.node" :nodes="nodes" aria-label="PID 查询节点" />
         <select v-model="pidQuery.parameter" class="motion-command-select" aria-label="PID 查询参数">
           <option value="">ALL</option>
           <option>KP</option>
@@ -103,10 +90,7 @@
           <span class="motion-command-code">#SETLIMIT</span>
           <span class="motion-command-label">设置限制</span>
         </button>
-        <select v-model="limitNode" class="motion-command-select" aria-label="运动限制写入节点">
-          <option value="all">ALL</option>
-          <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
-        </select>
+        <NodeSelect v-model="limitNode" :nodes="nodes" aria-label="运动限制写入节点" />
         <label class="motion-command-parameter" title="加速度">
           <span>ACC</span>
           <input v-model.number="limitValues.acc" type="number" :min="1 / 51200" max="1000" step="any" aria-label="加速度限制">
@@ -125,10 +109,7 @@
           <span class="motion-command-code">#SETPID</span>
           <span class="motion-command-label">设置 PID</span>
         </button>
-        <select v-model="pidNode" class="motion-command-select" aria-label="PID 写入节点">
-          <option value="all">ALL</option>
-          <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
-        </select>
+        <NodeSelect v-model="pidNode" :nodes="nodes" aria-label="PID 写入节点" />
         <label v-for="key in ['kp', 'ki', 'kd', 'kv']" :key="key" class="motion-command-parameter">
           <span>{{ key.toUpperCase() }}</span>
           <input v-model.number="pidValues[key]" type="number" min="0" max="2147483647" step="1" :aria-label="key.toUpperCase()">
@@ -164,7 +145,7 @@
           <span class="motion-command-label">自定义颜色</span>
         </button>
         <label v-for="(key, index) in ['r', 'g', 'b']" :key="key" class="motion-command-parameter">
-          <span>{{ ['R', 'G', 'B'][index] }}</span>
+          <span>{{ key.toUpperCase() }}</span>
           <input v-model.number="rgb[key]" type="number" min="0" max="255" step="1" :aria-label="['红色', '绿色', '蓝色'][index]">
         </label>
       </form>
@@ -173,20 +154,22 @@
           <span class="motion-command-code">#ONLINE</span>
           <span class="motion-command-label">查询节点</span>
         </button>
-        <select v-model="onlineNode" class="motion-command-select" aria-label="在线查询节点">
-          <option value="all">ALL</option>
-          <option v-for="node in nodes" :key="node" :value="String(node)">J{{ node }}</option>
-        </select>
+        <NodeSelect v-model="onlineNode" :nodes="nodes" aria-label="在线查询节点" />
       </div>
     </section>
 
     <section class="motion-command-group motion-command-group--arm" role="group" aria-label="机械臂启停与姿态">
-      <button class="motion-command-button motion-command-button--success" type="button" @click="run('!START', '启动机械臂')"><span class="motion-command-code">!START</span><span class="motion-command-label">启动</span></button>
-      <button class="motion-command-button motion-command-button--danger" type="button" @click="run('!CLOSE', '休息并失能')"><span class="motion-command-code">!CLOSE</span><span class="motion-command-label">休息</span></button>
-      <button class="motion-command-button" type="button" @click="run('!HOME', '工作姿态')"><span class="motion-command-code">!HOME</span><span class="motion-command-label">工作姿态</span></button>
-      <button class="motion-command-button" type="button" @click="run('!RESET', '回零姿态')"><span class="motion-command-code">!RESET</span><span class="motion-command-label">回零姿态</span></button>
-      <button class="motion-command-button" type="button" @click="run('!HD_EN', '使能手爪')"><span class="motion-command-code">!HD_EN</span><span class="motion-command-label">手爪使能</span></button>
-      <button class="motion-command-button" type="button" @click="run('!HD_DIS', '失能手爪')"><span class="motion-command-code">!HD_DIS</span><span class="motion-command-label">手爪失能</span></button>
+      <button
+        v-for="item in armCommands"
+        :key="item.command"
+        class="motion-command-button"
+        :class="item.tone && 'motion-command-button--' + item.tone"
+        type="button"
+        @click="run(item.command, item.action || item.label)"
+      >
+        <span class="motion-command-code">{{ item.command }}</span>
+        <span class="motion-command-label">{{ item.label }}</span>
+      </button>
     </section>
   </div>
 </template>

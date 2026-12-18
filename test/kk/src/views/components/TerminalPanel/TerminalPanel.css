@@ -4,13 +4,12 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  box-sizing: border-box;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: 34px minmax(0, 1fr);
   gap: 5px 10px;
   padding: 5px 8px 7px;
-  color: #eef6ff;
-  background: #111d2e;
+  color: #203b50;
+  background: #d2e1ea;
   font-family: 'Segoe UI', sans-serif;
   text-align: left;
   font-weight: 600;
@@ -30,7 +29,7 @@
 
 .terminal-panel-title {
   gap: 6px;
-  color: #ffffff;
+  color: #1d384d;
   font-weight: 700;
 }
 
@@ -43,7 +42,7 @@
 }
 
 .terminal-panel-status {
-  color: #8fb4d4;
+  color: #557185;
   font-family: Consolas, 'Courier New', monospace;
 }
 
@@ -54,12 +53,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid #4b6884;
+  border: 1px solid #8eaabd;
   border-radius: 4px;
-  color: #e0e0e0;
-  background: #1d344d;
+  color: #24445a;
+  background: #e5eff4;
   cursor: pointer;
-  font: inherit;
   gap: 1px;
   padding: 0 4px;
   line-height: 1.1;
@@ -76,6 +74,11 @@
   opacity: 0.68;
 }
 
+.terminal-panel-input button:hover:not(:disabled) {
+  border-color: #5f9bb5;
+  background: #d5e9f1;
+}
+
 .terminal-panel-output {
   grid-column: 1 / -1;
   display: flex;
@@ -86,18 +89,17 @@
   overflow-x: hidden;
   overflow-y: auto;
   padding: 4px 6px;
-  border: 1px solid #3f5c78;
+  border: 1px solid #9cb6c5;
   border-radius: 4px;
-  background: #0b1422;
+  background: #f0f6f9;
   font-family: Consolas, 'Courier New', monospace;
-  scrollbar-color: #4f617b #151526;
+  scrollbar-color: #8caabd #dce8ee;
   scrollbar-width: thin;
 }
 
 .terminal-panel-empty {
   margin: auto 0;
-  color: #68748c;
-  font-size: 12px;
+  color: #668092;
   text-align: center;
 }
 
@@ -116,13 +118,17 @@
 }
 
 .terminal-entry-time {
-  color: #66758b;
+  color: #6a8191;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
 
+.terminal-entry-prefix,
+.terminal-entry-command {
+  color: #2b7b5e;
+}
+
 .terminal-entry-prefix {
-  color: #8be0a8;
   font-weight: 700;
 }
 
@@ -135,24 +141,16 @@
   font-size: 12px;
 }
 
-.terminal-entry-command {
-  color: #9ae6b4;
-}
-
 .terminal-entry-message {
-  color: #83cfff;
+  color: #2b6e98;
 }
 
-.terminal-entry--success .terminal-entry-message {
-  color: #78d6a4;
+.terminal-entry-message[data-tone="success"] {
+  color: #2c7b5d;
 }
 
-.terminal-entry--error .terminal-entry-message {
-  color: #e74c3c;
-}
-
-.terminal-entry--warn .terminal-entry-message {
-  color: #e67e22;
+.terminal-entry-message[data-tone="error"] {
+  color: #b4473f;
 }
 
 .terminal-panel-input {
@@ -162,7 +160,7 @@
 
 .terminal-panel-prompt {
   flex: none;
-  color: #5af;
+  color: #287da2;
   font-family: Consolas, 'Courier New', monospace;
   font-weight: 700;
 }
@@ -170,97 +168,14 @@
 .terminal-panel-input input {
   min-width: 0;
   flex: 1;
-  box-sizing: border-box;
   height: 100%;
   padding: 2px 8px;
-  border: 1px solid #4b6884;
+  border: 1px solid #8eaabd;
   border-radius: 4px;
   outline: none;
-  color: #e0e0e0;
-  background: #1d344d;
-  font-family: Consolas, "Microsoft YaHei", monospace;
-}
-
-.terminal-panel-input input:focus {
-  border-color: #8fd7ff;
-  box-shadow: 0 0 0 1px rgba(143, 215, 255, 0.32);
-}
-
-.terminal-panel-input input::placeholder {
-  color: #91a9bd;
-}
-
-/* 浅色终端：保留日志状态色，提升输入区和输出区的可读性。 */
-.terminal-panel {
-  color: #203b50;
-  background: #d2e1ea;
-}
-
-.terminal-panel-title {
-  color: #1d384d;
-}
-
-.terminal-panel-status {
-  color: #557185;
-}
-
-.terminal-panel-input button {
-  border-color: #8eaabd;
-  color: #24445a;
-  background: #e5eff4;
-}
-
-.terminal-panel-input button:hover:not(:disabled) {
-  border-color: #5f9bb5;
-  background: #d5e9f1;
-}
-
-.terminal-panel-output {
-  border-color: #9cb6c5;
-  background: #f0f6f9;
-  scrollbar-color: #8caabd #dce8ee;
-}
-
-.terminal-panel-empty {
-  color: #668092;
-}
-
-.terminal-entry-time {
-  color: #6a8191;
-}
-
-.terminal-entry-prefix {
-  color: #2b7b5e;
-}
-
-.terminal-entry-command {
-  color: #2b7b5e;
-}
-
-.terminal-entry-message {
-  color: #2b6e98;
-}
-
-.terminal-entry--success .terminal-entry-message {
-  color: #2c7b5d;
-}
-
-.terminal-entry--error .terminal-entry-message {
-  color: #b4473f;
-}
-
-.terminal-entry--warn .terminal-entry-message {
-  color: #a96322;
-}
-
-.terminal-panel-prompt {
-  color: #287da2;
-}
-
-.terminal-panel-input input {
-  border-color: #8eaabd;
   color: #203b50;
   background: #f8fbfd;
+  font-family: Consolas, "Microsoft YaHei", monospace;
 }
 
 .terminal-panel-input input:focus {
