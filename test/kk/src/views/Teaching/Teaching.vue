@@ -9,21 +9,35 @@
           <button type="button" class="teaching-icon-button" aria-label="新建程序" @click="createProgram">+</button>
         </header>
         <div class="teaching-program-list">
-          <button
+          <div
             v-for="(program, index) in programs"
             :key="program.id"
-            type="button"
-            class="teaching-program-item"
-            :class="{ 'is-active': activeProgram === index }"
-            @click="selectProgram(index)"
+            class="teaching-program-row"
           >
-            <span class="teaching-program-number">{{ String(index + 1).padStart(2, '0') }}</span>
-            <span class="teaching-program-copy">
-              <b>{{ program.name }}</b>
-              <small>{{ program.points }} 个点位</small>
-            </span>
-            <span class="teaching-program-state">{{ index === activeProgram ? '当前' : '已保存' }}</span>
-          </button>
+            <button
+              type="button"
+              class="teaching-program-item"
+              :class="{ 'is-active': activeProgram === index }"
+              @click="selectProgram(index)"
+            >
+              <span class="teaching-program-number">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="teaching-program-copy">
+                <b>{{ program.name }}</b>
+                <small>{{ program.points }} 个点位</small>
+              </span>
+              <span class="teaching-program-state">{{ index === activeProgram ? '当前' : '已保存' }}</span>
+            </button>
+            <button
+              type="button"
+              class="teaching-program-delete"
+              :disabled="programs.length <= 1"
+              :aria-label="`删除${program.name}`"
+              :title="`删除${program.name}`"
+              @click="removeProgram(index)"
+            >
+              ×
+            </button>
+          </div>
         </div>
         <footer class="teaching-sidebar-footer">
           <button type="button" class="teaching-mini-button" @click="importProgram">导入</button>

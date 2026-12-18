@@ -79,10 +79,23 @@
   padding: 5px;
 }
 
+.teaching-program-row {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  gap: 3px;
+}
+
+.teaching-program-row + .teaching-program-row {
+  margin-top: 3px;
+}
+
 .teaching-program-item {
-  width: 100%;
+  width: auto;
   min-height: 42px;
+  min-width: 0;
   gap: 6px;
+  flex: 1;
   padding: 5px 6px;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -92,8 +105,29 @@
   cursor: pointer;
 }
 
-.teaching-program-item + .teaching-program-item {
-  margin-top: 3px;
+.teaching-program-delete {
+  width: 20px;
+  min-width: 20px;
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid #a5bac8;
+  border-radius: 4px;
+  color: #6b7f8d;
+  background: #e1ebf1;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.teaching-program-delete:hover {
+  border-color: #b66b73;
+  color: #8d3f49;
+  background: #f0d5d8;
+}
+
+.teaching-program-delete:disabled {
+  cursor: not-allowed;
+  opacity: .35;
 }
 
 .teaching-program-item.is-active {

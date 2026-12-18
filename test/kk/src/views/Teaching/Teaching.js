@@ -48,6 +48,26 @@ export default {
       this.selectedPoint = 0
       this.dirty = false
     },
+    removeProgram(index) {
+      if (this.programs.length <= 1) {
+        this.playbackMessage = '至少保留一个示教程序'
+        return
+      }
+
+      const wasActive = index === this.activeProgram
+      this.programs.splice(index, 1)
+
+      if (index < this.activeProgram) {
+        this.activeProgram -= 1
+      }
+
+      if (wasActive) {
+        this.activeProgram = Math.min(index, this.programs.length - 1)
+        this.selectProgram(this.activeProgram)
+      }
+
+      this.playbackMessage = '已删除示教程序'
+    },
     importProgram() {
       this.playbackMessage = '等待导入文件'
     },
