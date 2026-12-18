@@ -367,13 +367,15 @@
 /* 端口与波特率采用统一的分段卡片布局，减少重复边框和视觉噪声。 */
 .toolbar-port-group,
 .toolbar-baud-group {
+  display: grid;
   height: 38px;
-  gap: 5px;
-  padding: 4px 5px;
+  gap: 0;
+  padding: 0;
   border-color: #8eafbf;
   border-radius: 10px;
   background: #f5fafc;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 1px 2px rgba(70, 107, 126, 0.1);
+  overflow: hidden;
 }
 
 .toolbar-field-label {
@@ -390,12 +392,14 @@
 }
 
 .toolbar-port-group {
-  gap: 4px;
+  grid-template-columns: 32px minmax(0, 1fr) 48px;
 }
 
 .toolbar-port-status {
   display: inline-flex;
+  min-width: 0;
   align-items: center;
+  justify-content: center;
   padding: 0;
   border: 0;
   color: #99671a;
@@ -415,11 +419,14 @@
 }
 
 .toolbar-refresh-button {
-  min-width: 46px;
+  width: 48px;
+  min-width: 0;
   height: 30px;
-  padding: 0 3px;
+  margin: 0;
+  padding: 0 2px;
+  border-width: 0 0 0 1px;
   border-color: #8eafbf;
-  border-radius: 7px;
+  border-radius: 0;
   color: #24506a;
   background: #d7eaf1;
   box-shadow: inset 0 -2px 0 rgba(69, 112, 135, 0.13);
@@ -432,13 +439,17 @@
 }
 
 .toolbar-baud-group {
-  gap: 5px;
+  grid-template-columns: 42px minmax(0, 1fr);
 }
 
 .toolbar-baud-group select {
+  width: 100%;
   height: 30px;
+  min-width: 0;
+  margin: 0;
   padding: 0 17px 0 4px;
   border-color: #8eafbf;
+  border-width: 0 0 0 1px;
   border-radius: 7px;
   color: #1f465e;
   background-color: #e2f0f5;
