@@ -8317,7 +8317,7 @@
 				createBaseVNode("div", _hoisted_4, [_cache[5] || (_cache[5] = createStaticVNode("<svg class=\"test-brand-mark\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h10M6 20v-2a3 3 0 0 1 6 0v2M9 15 6 9M8 6l7 2\"></path><circle cx=\"6\" cy=\"6.5\" r=\"2.5\"></circle><circle cx=\"17\" cy=\"8.5\" r=\"2\"></circle><path d=\"M17 10.5V13m-2 4-1-2 3-2 3 2-1 2\"></path></svg>", 1)), createBaseVNode("span", {
 					class: "test-project-name",
 					title: "v" + _ctx.version
-				}, "机械臂工作台 · " + toDisplayString(_ctx.edition === "ros2" ? "ROS 2" : "普通版"), 9, _hoisted_5)]),
+				}, "机械臂工作台", 8, _hoisted_5)]),
 				createBaseVNode("nav", _hoisted_6, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.pages, (label, page) => {
 					return openBlock(), createElementBlock("button", {
 						key: page,
