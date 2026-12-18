@@ -1,4 +1,4 @@
-/* 连接栏采用白色外卡片和深色字段标题，保持单行紧凑布局。 */
+/* 连接栏横向铺满，分隔线由工作台统一绘制。 */
 .connection-toolbar {
   display: grid;
   width: 100%;
@@ -7,11 +7,8 @@
   grid-template-rows: 36px;
   align-content: center;
   gap: 5px;
-  padding: 0 7px;
-  border: 1px solid #d7e0e8;
-  border-radius: 10px;
+  padding: 0 8px;
   background: #fff;
-  box-shadow: 0 3px 8px rgba(55, 79, 98, 0.14);
   color: #162235;
   font-weight: 700;
   line-height: 1.1;
