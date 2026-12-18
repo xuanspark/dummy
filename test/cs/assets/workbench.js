@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5699,7 +5699,7 @@
 						const current = getStatus().port;
 						connection.port = result.ports.find((item) => item.device === current)?.device || result.ports[0]?.device || "";
 					}
-					return { message: result.ports.length ? `发现 ${result.ports.length} 个串口` : "未发现串口，可重新刷新或手动输入端口" };
+					return { message: result.ports.length ? `发现 ${result.ports.length} 个串口` : "未发现串口，请重新刷新串口" };
 				} finally {
 					connection.scanning = false;
 				}
@@ -5718,7 +5718,7 @@
 			}
 			return perform(async () => {
 				const port = connection.port.trim();
-				if (!disconnecting && !port) throw new Error("请选择或输入设备端口，也可以点击刷新串口");
+				if (!disconnecting && !port) throw new Error("请选择已识别的设备端口，也可以点击刷新串口");
 				const baudrate = Number(connection.baudrate);
 				if (!disconnecting && (!Number.isSafeInteger(baudrate) || baudrate <= 0)) throw new Error("波特率请输入大于0的整数");
 				connection.phase = disconnecting ? "disconnecting" : "connecting";
@@ -6100,66 +6100,65 @@
 		"aria-label": "设备连接与控制"
 	};
 	var _hoisted_2$6 = { class: "toolbar-port-group" };
-	var _hoisted_3$5 = ["title", "disabled"];
-	var _hoisted_4$5 = { id: "formal-device-ports" };
-	var _hoisted_5$5 = ["value"];
-	var _hoisted_6$5 = ["disabled"];
-	var _hoisted_7$5 = { class: "toolbar-baud-group" };
-	var _hoisted_8$4 = ["disabled"];
-	var _hoisted_9$4 = ["value"];
-	var _hoisted_10$4 = {
+	var _hoisted_3$5 = ["disabled"];
+	var _hoisted_4$5 = ["value"];
+	var _hoisted_5$5 = ["disabled"];
+	var _hoisted_6$5 = { class: "toolbar-baud-group" };
+	var _hoisted_7$5 = ["disabled"];
+	var _hoisted_8$4 = ["value"];
+	var _hoisted_9$4 = {
 		class: "toolbar-actions",
 		"aria-label": "设备操作"
 	};
-	var _hoisted_11$4 = [
+	var _hoisted_10$4 = [
 		"aria-busy",
 		"aria-pressed",
 		"disabled"
 	];
-	var _hoisted_12$4 = { class: "toolbar-button-code" };
+	var _hoisted_11$4 = { class: "toolbar-button-code" };
+	var _hoisted_12$4 = ["disabled"];
 	var _hoisted_13$4 = ["disabled"];
-	var _hoisted_14$3 = ["disabled"];
-	var _hoisted_15$3 = ["disabled", "title"];
-	var _hoisted_16$3 = {
+	var _hoisted_14$3 = ["disabled", "title"];
+	var _hoisted_15$3 = {
 		class: "toolbar-status-group",
 		role: "group",
 		"aria-label": "连接状态与机械臂状态"
 	};
+	var _hoisted_16$3 = { class: "toolbar-status-card" };
 	var _hoisted_17$3 = { class: "toolbar-status-card" };
-	var _hoisted_18$3 = { class: "toolbar-status-card" };
-	var _hoisted_19$2 = ["title"];
+	var _hoisted_18$3 = ["title"];
 	function render$5(_ctx, _cache, $props, $setup, $data, $options) {
 		return openBlock(), createElementBlock("div", _hoisted_1$6, [
 			createBaseVNode("div", _hoisted_2$6, [
-				_cache[7] || (_cache[7] = createBaseVNode("label", {
+				_cache[8] || (_cache[8] = createBaseVNode("label", {
 					class: "toolbar-field-label",
 					for: "formal-device-port"
 				}, "端口", -1)),
-				withDirectives(createBaseVNode("input", {
+				withDirectives(createBaseVNode("select", {
 					id: "formal-device-port",
 					"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.bench.connection.port = $event),
-					class: "toolbar-port-input",
-					list: "formal-device-ports",
-					placeholder: "未识别",
-					title: _ctx.bench.connection.port || "请选择或输入设备端口",
+					class: "toolbar-port-select",
+					title: "请选择已识别的设备端口",
 					"aria-label": "设备端口",
 					disabled: !_ctx.policy.canEdit
-				}, null, 8, _hoisted_3$5), [[vModelText, _ctx.bench.connection.port]]),
-				createBaseVNode("datalist", _hoisted_4$5, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.bench.connection.ports, (item) => {
+				}, [_cache[7] || (_cache[7] = createBaseVNode("option", {
+					value: "",
+					disabled: ""
+				}, "未识别", -1)), (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.bench.connection.ports, (item) => {
 					return openBlock(), createElementBlock("option", {
 						key: item.device,
 						value: item.device
-					}, toDisplayString(item.description), 9, _hoisted_5$5);
-				}), 128))]),
+					}, [createTextVNode(toDisplayString(item.device), 1), item.description ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createTextVNode(" · " + toDisplayString(item.description), 1)], 64)) : createCommentVNode("v-if", true)], 8, _hoisted_4$5);
+				}), 128))], 8, _hoisted_3$5), [[vModelSelect, _ctx.bench.connection.port]]),
 				createBaseVNode("button", {
 					type: "button",
 					class: normalizeClass(["toolbar-refresh-button", { "is-refreshing": _ctx.bench.connection.scanning }]),
 					disabled: !_ctx.policy.canScan,
 					"aria-label": "刷新端口",
 					onClick: _cache[1] || (_cache[1] = (...args) => _ctx.bench.scan && _ctx.bench.scan(...args))
-				}, toDisplayString(_ctx.bench.connection.scanning ? "扫描" : "刷新"), 11, _hoisted_6$5)
+				}, toDisplayString(_ctx.bench.connection.scanning ? "扫描" : "刷新"), 11, _hoisted_5$5)
 			]),
-			createBaseVNode("label", _hoisted_7$5, [_cache[8] || (_cache[8] = createBaseVNode("span", { class: "toolbar-field-label" }, "波特率", -1)), withDirectives(createBaseVNode("select", {
+			createBaseVNode("label", _hoisted_6$5, [_cache[9] || (_cache[9] = createBaseVNode("span", { class: "toolbar-field-label" }, "波特率", -1)), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.bench.connection.baudrate = $event),
 				"aria-label": "波特率",
 				disabled: !_ctx.policy.canEdit
@@ -6167,14 +6166,14 @@
 				return openBlock(), createElementBlock("option", {
 					key: rate,
 					value: rate
-				}, toDisplayString(rate), 9, _hoisted_9$4);
-			}), 128))], 8, _hoisted_8$4), [[
+				}, toDisplayString(rate), 9, _hoisted_8$4);
+			}), 128))], 8, _hoisted_7$5), [[
 				vModelSelect,
 				_ctx.bench.connection.baudrate,
 				void 0,
 				{ number: true }
 			]])]),
-			createBaseVNode("div", _hoisted_10$4, [
+			createBaseVNode("div", _hoisted_9$4, [
 				createBaseVNode("button", {
 					type: "button",
 					class: normalizeClass(["toolbar-button toolbar-button--connect", { "is-connected": _ctx.policy.attached }]),
@@ -6182,28 +6181,28 @@
 					"aria-pressed": _ctx.policy.attached,
 					disabled: !_ctx.policy.canToggle,
 					onClick: _cache[3] || (_cache[3] = (...args) => _ctx.bench.connect && _ctx.bench.connect(...args))
-				}, [createBaseVNode("span", _hoisted_12$4, toDisplayString(_ctx.policy.attached ? "DISCONNECT" : "CONNECT"), 1), createBaseVNode("span", null, toDisplayString(_ctx.policy.label), 1)], 10, _hoisted_11$4),
+				}, [createBaseVNode("span", _hoisted_11$4, toDisplayString(_ctx.policy.attached ? "DISCONNECT" : "CONNECT"), 1), createBaseVNode("span", null, toDisplayString(_ctx.policy.label), 1)], 10, _hoisted_10$4),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--stop",
 					disabled: !_ctx.bench.controls.value.canStop,
 					onClick: _cache[4] || (_cache[4] = ($event) => _ctx.bench.control("stop"))
-				}, [_cache[9] || (_cache[9] = createBaseVNode("span", { class: "toolbar-button-code" }, "!STOP", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.state.status.simulation ? "停止模拟" : "软件急停"), 1)], 8, _hoisted_13$4),
+				}, [_cache[10] || (_cache[10] = createBaseVNode("span", { class: "toolbar-button-code" }, "!STOP", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.state.status.simulation ? "停止模拟" : "软件急停"), 1)], 8, _hoisted_12$4),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--pause",
 					disabled: !_ctx.bench.controls.value.canPause || _ctx.bench.controlBusy.value,
 					onClick: _cache[5] || (_cache[5] = ($event) => _ctx.bench.control("pause"))
-				}, [..._cache[10] || (_cache[10] = [createBaseVNode("span", { class: "toolbar-button-code" }, "!PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_14$3),
+				}, [..._cache[11] || (_cache[11] = [createBaseVNode("span", { class: "toolbar-button-code" }, "!PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_13$4),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--resume",
 					disabled: !_ctx.bench.controls.value.canResume || _ctx.bench.controlBusy.value,
 					title: _ctx.bench.controls.value.resumeTitle,
 					onClick: _cache[6] || (_cache[6] = ($event) => _ctx.bench.control("resume"))
-				}, [_cache[11] || (_cache[11] = createBaseVNode("span", { class: "toolbar-button-code" }, "!RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel || "继续运行"), 1)], 8, _hoisted_15$3)
+				}, [_cache[12] || (_cache[12] = createBaseVNode("span", { class: "toolbar-button-code" }, "!RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel || "继续运行"), 1)], 8, _hoisted_14$3)
 			]),
-			createBaseVNode("div", _hoisted_16$3, [createBaseVNode("div", _hoisted_17$3, [_cache[12] || (_cache[12] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("span", { class: normalizeClass(["toolbar-status-value", { "is-connected": _ctx.connected }]) }, toDisplayString(_ctx.connected ? "已连接" : "未连接"), 3)]), createBaseVNode("div", _hoisted_18$3, [_cache[13] || (_cache[13] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("span", {
+			createBaseVNode("div", _hoisted_15$3, [createBaseVNode("div", _hoisted_16$3, [_cache[13] || (_cache[13] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("span", { class: normalizeClass(["toolbar-status-value", { "is-connected": _ctx.connected }]) }, toDisplayString(_ctx.connected ? "已连接" : "未连接"), 3)]), createBaseVNode("div", _hoisted_17$3, [_cache[14] || (_cache[14] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("span", {
 				class: normalizeClass(["toolbar-status-value", {
 					"is-arm-stopped": [
 						"急停",
@@ -6215,7 +6214,7 @@
 					"is-arm-disabled": _ctx.robotState === "失能"
 				}]),
 				title: _ctx.bench.robotName.value
-			}, toDisplayString(_ctx.robotState), 11, _hoisted_19$2)])])
+			}, toDisplayString(_ctx.robotState), 11, _hoisted_18$3)])])
 		]);
 	}
 	// \0plugin-vue:export-helper

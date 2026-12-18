@@ -45,7 +45,7 @@
   background: #162235;
 }
 
-.toolbar-port-input,
+.toolbar-port-select,
 .toolbar-baud-group select {
   width: 100%;
   min-width: 0;
@@ -55,16 +55,24 @@
   text-align: center;
 }
 
-.toolbar-port-input {
-  padding: 0 2px;
+.toolbar-port-select {
+  height: 100%;
+  padding: 0 17px 0 5px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 10px) 50%,
+    calc(100% - 5px) 50%;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  text-align-last: center;
 }
 
-.toolbar-port-input::placeholder {
-  color: #a36508;
-}
-
-.toolbar-port-input:not(:focus)::-webkit-calendar-picker-indicator {
-  display: none;
+.toolbar-port-select option {
+  color: #1d3b51;
+  background: #eef5f8;
 }
 
 .toolbar-baud-group select {
@@ -139,7 +147,7 @@
 }
 
 .toolbar-baud-group select:focus-visible,
-.toolbar-port-input:focus-visible,
+.toolbar-port-select:focus-visible,
 .toolbar-refresh-button:focus-visible,
 .toolbar-button:focus-visible {
   outline: 2px solid #28789e;

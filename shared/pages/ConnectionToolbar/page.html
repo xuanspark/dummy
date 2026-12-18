@@ -1,21 +1,19 @@
 <div class="connection-toolbar" role="group" aria-label="设备连接与控制">
   <div class="toolbar-port-group">
     <label class="toolbar-field-label" for="formal-device-port">端口</label>
-    <input
+    <select
       id="formal-device-port"
       v-model="bench.connection.port"
-      class="toolbar-port-input"
-      list="formal-device-ports"
-      placeholder="未识别"
-      :title="bench.connection.port || '请选择或输入设备端口'"
+      class="toolbar-port-select"
+      title="请选择已识别的设备端口"
       aria-label="设备端口"
       :disabled="!policy.canEdit"
-    />
-    <datalist id="formal-device-ports">
+    >
+      <option value="" disabled>未识别</option>
       <option v-for="item in bench.connection.ports" :key="item.device" :value="item.device">
-        {{ item.description }}
+        {{ item.device }}<template v-if="item.description"> · {{ item.description }}</template>
       </option>
-    </datalist>
+    </select>
     <button
       type="button"
       class="toolbar-refresh-button"

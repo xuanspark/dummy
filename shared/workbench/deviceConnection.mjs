@@ -36,7 +36,7 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
           const current = getStatus().port
           connection.port = result.ports.find(item => item.device === current)?.device || result.ports[0]?.device || ''
         }
-        return { message: result.ports.length ? `发现 ${result.ports.length} 个串口` : '未发现串口，可重新刷新或手动输入端口' }
+        return { message: result.ports.length ? `发现 ${result.ports.length} 个串口` : '未发现串口，请重新刷新串口' }
       } finally {
         connection.scanning = false
       }
@@ -57,7 +57,7 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
     }
     return perform(async () => {
       const port = connection.port.trim()
-      if (!disconnecting && !port) throw new Error('请选择或输入设备端口，也可以点击刷新串口')
+      if (!disconnecting && !port) throw new Error('请选择已识别的设备端口，也可以点击刷新串口')
       const baudrate = Number(connection.baudrate)
       if (!disconnecting && (!Number.isSafeInteger(baudrate) || baudrate <= 0)) {
         throw new Error('波特率请输入大于0的整数')
