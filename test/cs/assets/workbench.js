@@ -5306,6 +5306,7 @@
 	var commands = [
 		"#STATUS",
 		"#GETJPOS",
+		"#GETLPOS",
 		"#GETSPEED",
 		"#GETCMDMODE",
 		"#ONLINE",
@@ -6726,6 +6727,10 @@
 					{
 						label: "关节位置",
 						command: "#GETJPOS"
+					},
+					{
+						label: "笛卡尔位姿",
+						command: "#GETLPOS"
 					},
 					{
 						label: "当前速度",

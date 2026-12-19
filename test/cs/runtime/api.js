@@ -25,7 +25,7 @@ try {
 const tasks = new Map()
 const logs = []
 const examples = [
-  '#STATUS', '#GETJPOS', '#GETSPEED', '#GETCMDMODE', '#ONLINE', '#TEACH_POINT',
+  '#STATUS', '#GETJPOS', '#GETLPOS', '#GETSPEED', '#GETCMDMODE', '#ONLINE', '#TEACH_POINT',
   '#CMDMODE 1', '#GETLIMIT all', '#GETPID all', '#SETLIMIT 1 10 5 0.5', '#SETPID 1 30 0 20 0',
   '#OFFSET_J 1', '#REBOOT 1', '!START', '!CLOSE', '!HOME', '!RESET', '!STOP', '!PAUSE', '!RESUME',
   '!TEACH_EDIT', '!TEACH_OFF', '!CALIBRATION', '!HD_O', '!HD_C', '!HD_POS 50', '!HD_I 0.5',
