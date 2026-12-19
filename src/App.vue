@@ -229,7 +229,7 @@ onMounted(() => {
       <div class="hardware-grid">
         <label class="field">
           <span>关节</span>
-          <select v-model="selectedJoint" @change="handleJointChange">
+          <select id="selected-joint" name="selectedJoint" v-model="selectedJoint" @change="handleJointChange">
             <option v-for="joint in JOINT_OPTIONS" :key="joint" :value="joint">{{ joint }}</option>
           </select>
           <small>J1～J3 为 42 电机，J4～J7 为 35 电机</small>
@@ -245,7 +245,7 @@ onMounted(() => {
         <label class="field">
           <span>标称减速比</span>
           <div class="input-with-unit">
-            <input v-model.number="tuningForm.reducerRatio" type="number" min="0.01" step="any" />
+            <input id="reducer-ratio" name="reducerRatio" v-model.number="tuningForm.reducerRatio" type="number" min="0.01" step="any" />
             <b>:1</b>
           </div>
           <small>可按实测机械数据修正</small>
@@ -269,19 +269,19 @@ onMounted(() => {
         <div class="form-grid">
           <label class="field">
             <span>主要现象</span>
-            <select v-model="symptom">
+            <select id="symptom" name="symptom" v-model="symptom">
               <option v-for="item in SYMPTOM_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
             </select>
           </label>
           <label class="field">
             <span>发生阶段</span>
-            <select v-model="motionState">
+            <select id="motion-state" name="motionState" v-model="motionState">
               <option v-for="item in MOTION_STATE_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
             </select>
           </label>
           <label class="field">
             <span>严重程度</span>
-            <select v-model="severity">
+            <select id="severity" name="severity" v-model="severity">
               <option v-for="item in SEVERITY_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
             </select>
           </label>
@@ -292,7 +292,7 @@ onMounted(() => {
           <label v-for="item in parameterFields" :key="item.field" class="field">
             <span>{{ parameterLabel(item.field) }}</span>
             <div class="input-with-unit">
-              <input v-model.number="tuningForm[item.field]" type="number" :min="item.field === 'currentLimit' ? 0.001 : 0" :step="item.step" />
+              <input :id="`parameter-${item.field}`" :name="item.field" v-model.number="tuningForm[item.field]" type="number" :min="item.field === 'currentLimit' ? 0.001 : 0" :step="item.step" />
               <b v-if="parameterUnit(item.field)">{{ parameterUnit(item.field) }}</b>
             </div>
             <em v-if="errorFor(item.field)">{{ errorFor(item.field) }}</em>
