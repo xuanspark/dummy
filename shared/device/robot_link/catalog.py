@@ -20,7 +20,8 @@ PARAMETERS = {
 
 def command_catalog():
     rows = []
-    for name in sorted(NO_ARGS | QUERIES | PARAMETERS.keys()):
+    # 笛卡尔位姿查询保留底层协议兼容，但不再暴露给上位机命令目录。
+    for name in sorted((NO_ARGS | QUERIES | PARAMETERS.keys()) - {"#GETLPOS"}):
         example, description = PARAMETERS.get(name, (name, "只读设备查询" if name in QUERIES else "设备控制指令，执行前需确认"))
         rows.append({"name": name, "example": example, "description": description,
                      "readonly": name in QUERIES})

@@ -16,6 +16,7 @@ def test_catalog_examples_match_backend_validator():
         validate_command(row["example"])
         assert row["readonly"] == (row["name"] in QUERIES)
     assert "#GET_DCE" not in {row["name"] for row in commands}
+    assert "#GETLPOS" not in {row["name"] for row in commands}
 
 
 def test_slow_logs_do_not_block_status_or_duplicate_reads():
