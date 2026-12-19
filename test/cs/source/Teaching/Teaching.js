@@ -5,6 +5,8 @@ import { activeFault, movementAllowed } from '../diagnostics.mjs'
 import { usePrograms } from './Programs.js'
 import { useCapture } from './Capture.js'
 
+const terminalTaskStates = new Set(['succeeded', 'failed', 'stopped', 'canceled', 'interrupted'])
+
 function handValue(point) {
   if (point.hand_action === 'none') return ''
   if (point.hand_action === 'open') return 100
@@ -45,6 +47,7 @@ export default {
     const mode = computed(() => teaching.value ? state.status.teach_mode : 'OFF')
     const library = usePrograms(bench)
     const { busy, points, currentProgram, selectedPoint, playback, markEdited, saveData } = library
+    const playbackTaskId = ref(null)
     const deviceIdle = computed(() => visible.value && !state.serviceOffline && state.status.connected &&
       !state.status.active_task_id && !state.status.active && !state.status.queue && !activeFault(state.status) &&
       !bench.controls.value.paused && !bench.controls.value.pending &&
@@ -60,10 +63,26 @@ export default {
       '请先连接、使能并回到 HOME，再进入编辑示教')
     const statusMessage = computed(() => {
       if (bench.controls.value.emergency) return '急停'
-      if (state.status.active_task_id) return taskNames[state.task?.state] || '执行中'
+      const task = state.task
+      const activeTask = task?.id === state.status.active_task_id ? task : null
+      if (state.status.active_task_id && !terminalTaskStates.has(activeTask?.state)) {
+        return taskNames[activeTask?.state] || '执行中'
+      }
       if (!currentProgram.value) return ''
       return `${currentProgram.value.dirty ? '未保存' : '已保存'} ${points.value.length} 个点位`
     })
+
+    function resetPlaybackPosition() {
+      selectedPoint.value = 0
+      if (playback.value) playback.value.start_index = 0
+    }
+
+    function handlePlaybackTask(task) {
+      if (!playbackTaskId.value || task?.id !== playbackTaskId.value ||
+        task.state !== 'succeeded') return
+      resetPlaybackPosition()
+      playbackTaskId.value = null
+    }
 
     let pendingConfirm = false
     onActivated(() => { visible.value = true })
@@ -188,13 +207,19 @@ export default {
         action + '请确认已松手，机械臂和手爪运动区域已清空。', teaching.value ? '退出并回放' : '开始回放', true)) return
       const result = await bench.perform(async () => {
         const saved = await prepareMotion(!point)
+        if (!point && Number.isInteger(options.start_index)) selectedPoint.value = options.start_index
         return point ? request('/motion', 'POST', point)
           : request(`/programs/${saved.id}/run`, 'POST', options)
       }, '回放任务已提交')
+      if (result?.task_id) {
+        playbackTaskId.value = result.task_id
+        handlePlaybackTask(state.task)
+      }
       if (result !== null && result !== undefined) bench.markCommandConfirmed()
     }
 
     watch(() => state.task?.state, value => {
+      handlePlaybackTask(state.task)
       if (visible.value && taskNames[value]) bench.log(`任务状态：${taskNames[value]}`)
     })
     return {

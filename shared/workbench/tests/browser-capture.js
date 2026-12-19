@@ -106,6 +106,11 @@ async () => {
     await waitFor(() => taskId, '回放未提交任务')
     await waitFor(async () => (await json('/api/tasks/' + taskId)).state === 'succeeded', '程序回放未完成')
     await waitFor(() => query('[role="log"]').textContent.includes('执行完成'), '终端未显示回放完成')
+    await waitFor(() => query('.teaching-playback-state')?.textContent.includes('已保存'), '回放完成后状态未恢复')
+    if (query('.teaching-point-table tr.is-selected .teaching-point-index')?.textContent.trim() !== '01' ||
+      query('[name="playback-start"]').value !== '0') {
+      throw new Error('回放完成后未回到点位 0')
+    }
     const task = await json('/api/tasks/' + taskId)
     if (task.state !== 'succeeded' || task.progress.completed_points !== 6) throw new Error('两轮回放未完成 6 点')
     if (modes.join() !== 'EDIT,DRAG,OFF') throw new Error('退出后回放不应再次切换示教模式')

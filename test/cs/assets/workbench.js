@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -6588,13 +6588,8 @@
 		return target;
 	};
 	// ../../test/cs/source/ConnectionToolbar/ConnectionToolbar.vue
-	var ConnectionToolbar_default = /*#__PURE__*/ _plugin_vue_export_helper_default(ConnectionToolbar_js_vue_type_script_src_true_lang_default, [["render", render$5]]);
+	var ConnectionToolbar_default = /*#__PURE__*/ _plugin_vue_export_helper_default(ConnectionToolbar_js_vue_type_script_src_true_lang_default, [["render", render$5], ["__file", "D:/Desktop/t3/test/cs/source/ConnectionToolbar/ConnectionToolbar.vue"]]);
 	// ../../test/cs/source/MotionCommandLayout/NodeSelect.vue
-	var _hoisted_1$5 = {
-		key: 0,
-		value: "0"
-	};
-	var _hoisted_2$5 = ["value"];
 	var _sfc_main = {
 		__name: "NodeSelect",
 		props: /*@__PURE__*/ mergeModels({
@@ -6611,25 +6606,37 @@
 			"modelModifiers": {}
 		}),
 		emits: ["update:modelValue"],
-		setup(__props) {
-			const selection = useModel(__props, "modelValue");
-			return (_ctx, _cache) => {
-				return withDirectives((openBlock(), createElementBlock("select", {
-					"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => selection.value = $event),
-					class: "motion-command-select"
-				}, [
-					_cache[1] || (_cache[1] = createBaseVNode("option", { value: "all" }, "ALL", -1)),
-					__props.includeReference ? (openBlock(), createElementBlock("option", _hoisted_1$5, "REF")) : createCommentVNode("v-if", true),
-					(openBlock(true), createElementBlock(Fragment, null, renderList(__props.nodes, (node) => {
-						return openBlock(), createElementBlock("option", {
-							key: node,
-							value: String(node)
-						}, "J" + toDisplayString(node), 9, _hoisted_2$5);
-					}), 128))
-				], 512)), [[vModelSelect, selection.value]]);
-			};
+		setup(__props, { expose: __expose }) {
+			__expose();
+			const __returned__ = { selection: useModel(__props, "modelValue") };
+			Object.defineProperty(__returned__, "__isScriptSetup", {
+				enumerable: false,
+				value: true
+			});
+			return __returned__;
 		}
 	};
+	var _hoisted_1$5 = {
+		key: 0,
+		value: "0"
+	};
+	var _hoisted_2$5 = ["value"];
+	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+		return withDirectives((openBlock(), createElementBlock("select", {
+			"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.selection = $event),
+			class: "motion-command-select"
+		}, [
+			_cache[1] || (_cache[1] = createBaseVNode("option", { value: "all" }, "ALL", -1)),
+			$props.includeReference ? (openBlock(), createElementBlock("option", _hoisted_1$5, "REF")) : createCommentVNode("v-if", true),
+			(openBlock(true), createElementBlock(Fragment, null, renderList($props.nodes, (node) => {
+				return openBlock(), createElementBlock("option", {
+					key: node,
+					value: String(node)
+				}, "J" + toDisplayString(node), 9, _hoisted_2$5);
+			}), 128))
+		], 512)), [[vModelSelect, $setup.selection]]);
+	}
+	var NodeSelect_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render], ["__file", "D:/Desktop/t3/test/cs/source/MotionCommandLayout/NodeSelect.vue"]]);
 	// ../../test/cs/source/MotionCommandLayout/MotionCommandLayout.js?vue&type=script&src=true&lang.js
 	var nodes = [
 		1,
@@ -6642,7 +6649,7 @@
 	];
 	var MotionCommandLayout_js_vue_type_script_src_true_lang_default = {
 		name: "MotionCommandLayout",
-		components: { NodeSelect: _sfc_main },
+		components: { NodeSelect: NodeSelect_default },
 		props: { bench: {
 			type: Object,
 			required: true
@@ -7389,7 +7396,7 @@
 		]);
 	}
 	// ../../test/cs/source/MotionCommandLayout/MotionCommandLayout.vue
-	var MotionCommandLayout_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionCommandLayout_js_vue_type_script_src_true_lang_default, [["render", render$4]]);
+	var MotionCommandLayout_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionCommandLayout_js_vue_type_script_src_true_lang_default, [["render", render$4], ["__file", "D:/Desktop/t3/test/cs/source/MotionCommandLayout/MotionCommandLayout.vue"]]);
 	// ../../test/cs/source/JointSliderPanel/JointSliderPanel.js?vue&type=script&src=true&lang.js
 	var ranges = [...jointLimits, [0, 100]];
 	function validPose(status) {
@@ -7537,7 +7544,7 @@
 		}), 128))])]);
 	}
 	// ../../test/cs/source/JointSliderPanel/JointSliderPanel.vue
-	var JointSliderPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(JointSliderPanel_js_vue_type_script_src_true_lang_default, [["render", render$3]]);
+	var JointSliderPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(JointSliderPanel_js_vue_type_script_src_true_lang_default, [["render", render$3], ["__file", "D:/Desktop/t3/test/cs/source/JointSliderPanel/JointSliderPanel.vue"]]);
 	// ../../test/cs/source/Teaching/Programs.js
 	function programData({ name, note, points }) {
 		return {
@@ -7575,7 +7582,8 @@
 				playback: {
 					loops: 1,
 					speed_scale: 1,
-					start_index: 0
+					start_index: 0,
+					...value.playback || {}
 				},
 				dirty: value.id == null
 			};
@@ -7591,7 +7599,8 @@
 			const row = programs.value[index];
 			if (!row) return focus(-1);
 			if (row.id != null && !row.dirty) {
-				Object.assign(row, await request(`/programs/${row.id}`));
+				const saved = await request(`/programs/${row.id}`);
+				Object.assign(row, saved, { dirty: false });
 				row.playback.start_index = Math.min(row.playback.start_index, Math.max(0, row.points.length - 1));
 			}
 			focus(index);
@@ -7776,6 +7785,13 @@
 		return hint;
 	}
 	// ../../test/cs/source/Teaching/Teaching.js?vue&type=script&src=true&lang.js
+	var terminalTaskStates = /* @__PURE__ */ new Set([
+		"succeeded",
+		"failed",
+		"stopped",
+		"canceled",
+		"interrupted"
+	]);
 	function handValue(point) {
 		if (point.hand_action === "none") return "";
 		if (point.hand_action === "open") return 100;
@@ -7812,6 +7828,7 @@
 			const mode = computed(() => teaching.value ? state.status.teach_mode : "OFF");
 			const library = usePrograms(bench);
 			const { busy, points, currentProgram, selectedPoint, playback, markEdited, saveData } = library;
+			const playbackTaskId = /* @__PURE__ */ ref(null);
 			const deviceIdle = computed(() => visible.value && !state.serviceOffline && state.status.connected && !state.status.active_task_id && !state.status.active && !state.status.queue && !activeFault(state.status) && !bench.controls.value.paused && !bench.controls.value.pending && (teaching.value || state.status.enabled));
 			const canToggle = computed(() => deviceIdle.value && !busy.value && !bench.controlBusy.value);
 			const canToggleTeaching = computed(() => canToggle.value && (teaching.value || Boolean(currentProgram.value)));
@@ -7822,10 +7839,21 @@
 			const toggleHint = computed(() => teaching.value ? "退出示教，保持当前位置并使能" : "请先连接、使能并回到 HOME，再进入编辑示教");
 			const statusMessage = computed(() => {
 				if (bench.controls.value.emergency) return "急停";
-				if (state.status.active_task_id) return taskNames[state.task?.state] || "执行中";
+				const task = state.task;
+				const activeTask = task?.id === state.status.active_task_id ? task : null;
+				if (state.status.active_task_id && !terminalTaskStates.has(activeTask?.state)) return taskNames[activeTask?.state] || "执行中";
 				if (!currentProgram.value) return "";
 				return `${currentProgram.value.dirty ? "未保存" : "已保存"} ${points.value.length} 个点位`;
 			});
+			function resetPlaybackPosition() {
+				selectedPoint.value = 0;
+				if (playback.value) playback.value.start_index = 0;
+			}
+			function handlePlaybackTask(task) {
+				if (!playbackTaskId.value || task?.id !== playbackTaskId.value || task.state !== "succeeded") return;
+				resetPlaybackPosition();
+				playbackTaskId.value = null;
+			}
 			let pendingConfirm = false;
 			onActivated(() => {
 				visible.value = true;
@@ -7931,11 +7959,17 @@
 				if (!await confirm(point ? "单点回放" : "程序回放", action + "请确认已松手，机械臂和手爪运动区域已清空。", teaching.value ? "退出并回放" : "开始回放", true)) return;
 				const result = await bench.perform(async () => {
 					const saved = await prepareMotion(!point);
+					if (!point && Number.isInteger(options.start_index)) selectedPoint.value = options.start_index;
 					return point ? request("/motion", "POST", point) : request(`/programs/${saved.id}/run`, "POST", options);
 				}, "回放任务已提交");
+				if (result?.task_id) {
+					playbackTaskId.value = result.task_id;
+					handlePlaybackTask(state.task);
+				}
 				if (result !== null && result !== void 0) bench.markCommandConfirmed();
 			}
 			watch(() => state.task?.state, (value) => {
+				handlePlaybackTask(state.task);
 				if (visible.value && taskNames[value]) bench.log(`任务状态：${taskNames[value]}`);
 			});
 			return {
@@ -8390,7 +8424,7 @@
 		]))])])]);
 	}
 	// ../../test/cs/source/Teaching/Teaching.vue
-	var Teaching_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teaching_js_vue_type_script_src_true_lang_default, [["render", render$2]]);
+	var Teaching_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teaching_js_vue_type_script_src_true_lang_default, [["render", render$2], ["__file", "D:/Desktop/t3/test/cs/source/Teaching/Teaching.vue"]]);
 	// ../../test/cs/source/TerminalPanel/TerminalPanel.js?vue&type=script&src=true&lang.js
 	var TerminalPanel_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "TerminalPanel",
@@ -8608,7 +8642,7 @@
 			MotionCommandLayout: MotionCommandLayout_default,
 			JointSliderPanel: JointSliderPanel_default,
 			Teaching: Teaching_default,
-			TerminalPanel: /* @__PURE__ */ _plugin_vue_export_helper_default(TerminalPanel_js_vue_type_script_src_true_lang_default, [["render", render$1]])
+			TerminalPanel: /* @__PURE__ */ _plugin_vue_export_helper_default(TerminalPanel_js_vue_type_script_src_true_lang_default, [["render", render$1], ["__file", "D:/Desktop/t3/test/cs/source/TerminalPanel/TerminalPanel.vue"]])
 		},
 		props: {
 			edition: {
@@ -8810,7 +8844,7 @@
 		])], 32)) : createCommentVNode("v-if", true)], 8, _hoisted_1);
 	}
 	// ../../test/cs/source/Workbench.vue
-	var Workbench_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Workbench_js_vue_type_script_src_true_lang_default, [["render", render]]);
+	var Workbench_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Workbench_js_vue_type_script_src_true_lang_default, [["render", render], ["__file", "D:/Desktop/t3/test/cs/source/Workbench.vue"]]);
 	// ../../test/cs/runtime/main.js
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {

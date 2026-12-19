@@ -32,7 +32,12 @@ export function usePrograms(bench) {
     return {
       ...value,
       key: ++nextKey,
-      playback: { loops: 1, speed_scale: 1, start_index: 0 },
+      playback: {
+        loops: 1,
+        speed_scale: 1,
+        start_index: 0,
+        ...(value.playback || {}),
+      },
       dirty: value.id == null,
     }
   }
@@ -50,7 +55,8 @@ export function usePrograms(bench) {
     const row = programs.value[index]
     if (!row) return focus(-1)
     if (row.id != null && !row.dirty) {
-      Object.assign(row, await request(`/programs/${row.id}`))
+      const saved = await request(`/programs/${row.id}`)
+      Object.assign(row, saved, { dirty: false })
       row.playback.start_index = Math.min(row.playback.start_index, Math.max(0, row.points.length - 1))
     }
     focus(index)
