@@ -90,12 +90,12 @@
           <span class="motion-command-label">设置限制</span>
         </button>
         <NodeSelect v-model="limitNode" :nodes="nodes" name="limit-node" aria-label="运动限制写入节点" />
-        <label class="motion-command-parameter" title="电机 ACC 应用限制：0～100 转/秒²；1000 是固件协议边界，不是安全上限"
+        <label class="motion-command-parameter" title="ACC 电机加速度限制：0.00001953125～100 转/秒²；1000 是固件协议边界，不是安全上限"
           :class="{ 'motion-command-parameter--long': longAcceleration }">
           <span>ACC</span>
           <input v-model.number="limitValues.acc" name="limit-acceleration" type="number" required
             @input="longAcceleration = $event.target.value.length > 5"
-            :min="1 / 51200" max="100" step="any" placeholder="≤100" aria-label="电机 ACC 应用限制" aria-describedby="limit-acc-unit">
+            :min="1 / 51200" max="100" step="any" placeholder="≤100" aria-label="电机加速度限制" aria-describedby="limit-acc-unit">
           <small id="limit-acc-unit">r/s²</small>
         </label>
         <label class="motion-command-parameter" title="电机限速：0～30 转/秒。运动指令的速度参数可填到 100。">

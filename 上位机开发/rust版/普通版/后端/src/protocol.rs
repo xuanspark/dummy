@@ -97,7 +97,7 @@ fn parameter(name: &str, axis: &str, v: &[&str]) -> bool {
     }
     let keys = if name == "#SETPID" { PID } else { BOUNDS };
     let valid = |k: &str, x: &str| match k {
-        "ACC" => number(x, 1. / 51200., 1000.),
+        "ACC" => number(x, 1. / 51200., 100.),
         "SPEED" => number(x, 0., 30.),
         "CURRENT" => number(x, 0.001, if uint(axis, 1, 3) { 2. } else { 1.2 }),
         _ => uint(x, 0, 5000),

@@ -332,7 +332,7 @@ fn valid_arguments(name: &str, arguments: &[&str], full: &str) -> bool {
         ("#SETLIMIT" | "#SETPID", [node, fields @ ..]) if unsigned(node, 1, 7) => {
             let keys = if name == "#SETPID" { PID } else { LIMIT };
             let valid = |field: &str, v: &str| match field {
-                "ACC" => number(v, 1. / 51200., 1000.),
+                "ACC" => number(v, 1. / 51200., 100.),
                 "SPEED" => number(v, 0., 30.),
                 "CURRENT" => number(v, 0.001, if unsigned(node, 1, 3) { 2. } else { 1.2 }),
                 _ => unsigned(v, 0, 5000),

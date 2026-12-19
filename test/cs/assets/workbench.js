@@ -5200,7 +5200,7 @@
 		if (values.length !== keys.length || values.includes("")) return "请填写完整参数";
 		if (pid) return values.every((value) => /^\d+$/.test(value) && Number(value) <= 5e3) ? "" : `PID 参数必须为 0～${pidMax} 的整数`;
 		const bounds = {
-			ACC: [1 / 51200, 1e3],
+			ACC: [1 / 51200, 100],
 			SPEED: [0, 30],
 			CURRENT: [.001, currentLimit(node)]
 		};
@@ -5210,7 +5210,7 @@
 			if (!Number.isFinite(value) || value < min || value > max) {
 				if (field === "SPEED") return "SPD 电机限速为 0～30 转/秒";
 				if (field === "CURRENT") return `CUR 电流限制为 0.001～${max} A`;
-				return "ACC 加速度限制为 0.00001953125～1000";
+				return "ACC 电机加速度限制为 0.00001953125～100；1000 仅为固件协议边界";
 			}
 		}
 		return "";
@@ -7264,7 +7264,7 @@
 				}, null, 8, ["modelValue", "nodes"]),
 				createBaseVNode("label", {
 					class: normalizeClass(["motion-command-parameter", { "motion-command-parameter--long": _ctx.longAcceleration }]),
-					title: "电机加速度上限：1000 转/秒²"
+					title: "ACC 电机加速度限制：0.00001953125～100 转/秒²；1000 是固件协议边界，不是应用上限"
 				}, [
 					_cache[44] || (_cache[44] = createBaseVNode("span", null, "ACC", -1)),
 					withDirectives(createBaseVNode("input", {
@@ -7274,10 +7274,10 @@
 						required: "",
 						onInput: _cache[18] || (_cache[18] = ($event) => _ctx.longAcceleration = $event.target.value.length > 5),
 						min: 1 / 51200,
-						max: "1000",
+						max: "100",
 						step: "any",
-						placeholder: "≤1000",
-						"aria-label": "加速度限制",
+						placeholder: "≤100",
+						"aria-label": "电机加速度限制",
 						"aria-describedby": "limit-acc-unit"
 					}, null, 544), [[
 						vModelText,
@@ -9009,6 +9009,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "2.0.0" : "3.0.0"
+		version: edition === "ros2" ? "2.0.1" : "3.0.1"
 	}).mount("#app");
 })();

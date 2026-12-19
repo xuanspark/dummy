@@ -1,7 +1,7 @@
 {
   "versions": {
-    "local": "3.0.0",
-    "ros2": "2.0.0"
+    "local": "3.0.1",
+    "ros2": "2.0.1"
   },
   "sources": {
     "devtools/html_preview/build.mjs": "6000536388dc2bdd12ee10d10fce3c50e6cab34d056ba3638d8ad06d3d16c2a1",
@@ -12,7 +12,7 @@
     "shared/pages/JointSliderPanel/page.css": "97a004b4d494bf79083bc4cf98106b92a45709f01c2e1d5005408c6049db48ff",
     "shared/pages/JointSliderPanel/page.html": "529dcb94c72b6f69f15c3bef69ecef27c49479ba83820b58387fd48af2d9bb64",
     "shared/pages/MotionCommandLayout/page.css": "95030254b02471b6f58a51f88dd3e118343255469f959ff333eb0997949f7736",
-    "shared/pages/MotionCommandLayout/page.html": "892042b9d780d96071b7bbbcfe4924827476c4b5c035a53a7f24aff805cfc3a3",
+    "shared/pages/MotionCommandLayout/page.html": "9ed9641e1989e2a0de0ad79c6a72b2272dba5841cd78e82853155e0e8427879d",
     "shared/pages/Teaching/page.css": "3fc43ee3aa43dbf5e95072339d1e3d47e8c23c9b4cc16f4ff5e4d7c83a4cb1cb",
     "shared/pages/Teaching/page.html": "fc795cbf2b001062e8eac4d3822798cc583f68629630d6f503a35813dfb6529a",
     "shared/pages/TerminalPanel/page.css": "73bbd21eabec78d9e3fef159c3c76d28c84a84a63b8654ecc11d18c58011da1d",
@@ -37,7 +37,7 @@
     "shared/workbench/Workbench.vue": "4207ff8842dcfd414007a7a07979201839b4b9e124e4eb933bdc32c989f8e282",
     "shared/workbench/api.js": "a8383cc2aef10fb93fa198fda8c04ca1039c0dc913077137da1bec3ada7fde2c",
     "shared/workbench/commandConfirmation.mjs": "835e282b15f80d6b718548eec534fa93256b039ee0fb32a728b1c363ee0bc8bd",
-    "shared/workbench/commandPolicy.mjs": "7396d80cc2d10fec295985191e86ac24c201c67945f1a86136d420e0bd8c38c1",
+    "shared/workbench/commandPolicy.mjs": "b0835abf305fbf256a316a5bfc9019b76fff11192e7bd821765c59b1d60af23e",
     "shared/workbench/controls.mjs": "8c364b351f932311afdaa7aba501decb2cfe0504324519b3ac79df96a5710bf5",
     "shared/workbench/deviceConnection.mjs": "ea6d339dec3279d36080e589a0e2f57285e94c88bc43cf4a75023c547ee65379",
     "shared/workbench/diagnostics.mjs": "767406fdd6a15a11fa8be149bcf8582ea6aa1a0bb520830e7cd01d7a88b74f58",
@@ -51,7 +51,7 @@
     "test/cs/pages/JointSliderPanel/page.css": "97a004b4d494bf79083bc4cf98106b92a45709f01c2e1d5005408c6049db48ff",
     "test/cs/pages/JointSliderPanel/page.html": "529dcb94c72b6f69f15c3bef69ecef27c49479ba83820b58387fd48af2d9bb64",
     "test/cs/pages/MotionCommandLayout/page.css": "95030254b02471b6f58a51f88dd3e118343255469f959ff333eb0997949f7736",
-    "test/cs/pages/MotionCommandLayout/page.html": "892042b9d780d96071b7bbbcfe4924827476c4b5c035a53a7f24aff805cfc3a3",
+    "test/cs/pages/MotionCommandLayout/page.html": "9ed9641e1989e2a0de0ad79c6a72b2272dba5841cd78e82853155e0e8427879d",
     "test/cs/pages/Teaching/page.css": "3fc43ee3aa43dbf5e95072339d1e3d47e8c23c9b4cc16f4ff5e4d7c83a4cb1cb",
     "test/cs/pages/Teaching/page.html": "fc795cbf2b001062e8eac4d3822798cc583f68629630d6f503a35813dfb6529a",
     "test/cs/pages/TerminalPanel/page.css": "73bbd21eabec78d9e3fef159c3c76d28c84a84a63b8654ecc11d18c58011da1d",
@@ -79,7 +79,7 @@
     "test/cs/source/Workbench.vue": "4207ff8842dcfd414007a7a07979201839b4b9e124e4eb933bdc32c989f8e282",
     "test/cs/source/api.js": "a8383cc2aef10fb93fa198fda8c04ca1039c0dc913077137da1bec3ada7fde2c",
     "test/cs/source/commandConfirmation.mjs": "835e282b15f80d6b718548eec534fa93256b039ee0fb32a728b1c363ee0bc8bd",
-    "test/cs/source/commandPolicy.mjs": "7396d80cc2d10fec295985191e86ac24c201c67945f1a86136d420e0bd8c38c1",
+    "test/cs/source/commandPolicy.mjs": "b0835abf305fbf256a316a5bfc9019b76fff11192e7bd821765c59b1d60af23e",
     "test/cs/source/controls.mjs": "8c364b351f932311afdaa7aba501decb2cfe0504324519b3ac79df96a5710bf5",
     "test/cs/source/deviceConnection.mjs": "ea6d339dec3279d36080e589a0e2f57285e94c88bc43cf4a75023c547ee65379",
     "test/cs/source/diagnostics.mjs": "767406fdd6a15a11fa8be149bcf8582ea6aa1a0bb520830e7cd01d7a88b74f58",
@@ -89,12 +89,12 @@
     "test/cs/source/terminalLog.mjs": "94cf8d361f96451752a225d23ed21055c7ba2cce7951e3f6743a4e1d0a658f77",
     "test/cs/source/useWorkbench.js": "75d2b30991de2487636344976859fd54b8f3f5d2dd52401336f6a8cf3cfdd0ff",
     "上位机开发/python/ros版/前端/LiveApp.vue": "2dcb3068b9b3cf18b309da704e28adc934f6df37cf6d08b6a4259370d825289d",
-    "上位机开发/python/ros版/前端/package.json": "33817d4a2bae92b02650772cf6cb50b077ec2fcc77f3aaf22f3072fd0bcc684e",
+    "上位机开发/python/ros版/前端/package.json": "953def5fd9e6f133d683994cea5fa32b8893c274b3de0ec0e8f6bcf29017a20f",
     "上位机开发/python/普通版/前端/LiveApp.vue": "2d150563aed37f0346a7f782501a0c581ae7cffc9779c6ced27cc9ff45e4f1b5",
-    "上位机开发/python/普通版/前端/package.json": "b9276925984afbc3ebafb4acdf189357180ddf032f00099ef82429dc653a3ce9"
+    "上位机开发/python/普通版/前端/package.json": "e425615fa26b567e50bf7c92a8b6fd202b151e1a70e09cef9f4cb86e75110110"
   },
   "outputs": {
-    "assets/workbench.js": "75ae991717df433345a7d0caf5c0ba395404e7306576a1ec551d7270e918232e",
+    "assets/workbench.js": "033a7a6192c57264c24019591219b17346d81645c70b70a6697b8333f1679e64",
     "assets/workbench.css": "6ed3f7f4c90d0cb5a3324208a706e6b220f385d4050e56a3a0367ab2b797ed60"
   }
 }

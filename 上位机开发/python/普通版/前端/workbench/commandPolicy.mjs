@@ -36,7 +36,7 @@ export function parameterIssue(name, node, args) {
     if (!Number.isFinite(value) || value < min || value > max) {
       if (field === 'SPEED') return 'SPD 电机限速为 0～30 转/秒'
       if (field === 'CURRENT') return `CUR 电流限制为 0.001～${max} A`
-      return 'ACC 加速度限制为 0.00001953125～100；1000 为固件协议边界'
+      return 'ACC 电机加速度限制为 0.00001953125～100；1000 仅为固件协议边界'
     }
   }
   return ''
