@@ -18,8 +18,18 @@ import {
   getParameterMeta,
   validateTuningForm,
 } from './utils/tuningAdvisor'
+import {
+  AI_FORMAT_OPTIONS,
+  DEFAULT_AI_CONFIG,
+  AiClientError,
+  buildAiContext,
+  normalizeAiConfig,
+  normalizeAiRecommendation,
+  requestAiRecommendation,
+} from './utils/aiClient'
 
 const STORAGE_KEY = 't3-parameter-calculator-tuning-plan'
+const AI_CONFIG_STORAGE_KEY = 't3-parameter-calculator-ai-config'
 
 const selectedJoint = ref('J1')
 const selectedMotor = ref(MOTOR_OPTIONS[0])
@@ -31,6 +41,12 @@ const analysisResult = ref(null)
 const previousSnapshot = ref(null)
 const notice = ref('')
 const savedAt = ref('')
+const analysisSource = ref('本地分析')
+const analysisLoading = ref(false)
+const showAiSettings = ref(false)
+const aiTestLoading = ref(false)
+const aiTestMessage = ref('')
+const aiConfig = reactive({ ...DEFAULT_AI_CONFIG })
 
 const tuningForm = reactive({
   reducerRatio: 50,
@@ -130,22 +146,106 @@ function handleHardwareChange(field, value) {
   runAnalysis()
 }
 
-function runAnalysis() {
-  if (Object.keys(currentErrors.value).length > 0) {
-    analysisResult.value = null
-    notice.value = '请先修正当前参数'
-    return
-  }
-
-  analysisResult.value = buildTuningRecommendation({
+function getAnalysisContext() {
+  return {
     joint: selectedJoint.value,
     profile: profileForAnalysis.value,
     symptom: symptom.value,
     severity: severity.value,
     motionState: motionState.value,
     params: { ...tuningForm },
-  })
-  notice.value = '已生成离线调参建议'
+  }
+}
+
+function buildLocalAnalysis(context) {
+  return buildTuningRecommendation(context)
+}
+
+async function runAnalysis() {
+  if (analysisLoading.value) return
+  if (Object.keys(currentErrors.value).length > 0) {
+    analysisResult.value = null
+    notice.value = '请先修正当前参数'
+    return
+  }
+
+  analysisLoading.value = true
+  const context = getAnalysisContext()
+
+  try {
+    if (aiConfig.enabled) {
+      try {
+        const recommendation = await requestAiRecommendation({
+          config: aiConfig,
+          context: buildAiContext(context),
+        })
+        analysisResult.value = normalizeAiRecommendation({
+          recommendation,
+          ...context,
+        })
+        analysisSource.value = 'AI 分析'
+        notice.value = '已生成 AI 调参建议'
+        return
+      } catch (error) {
+        const message = error instanceof AiClientError ? error.message : 'AI 暂时不可用'
+        analysisResult.value = buildLocalAnalysis(context)
+        analysisSource.value = '本地分析'
+        analysisResult.value.source = '本地分析'
+        notice.value = `AI 不可用，已切换本地分析：${message}`
+        return
+      }
+    }
+
+    analysisResult.value = buildLocalAnalysis(context)
+    analysisSource.value = '本地分析'
+    analysisResult.value.source = '本地分析'
+    notice.value = '已生成离线调参建议'
+  } finally {
+    analysisLoading.value = false
+  }
+}
+
+function saveAiSettings() {
+  const normalized = normalizeAiConfig(aiConfig)
+  Object.assign(aiConfig, normalized)
+  localStorage.setItem(AI_CONFIG_STORAGE_KEY, JSON.stringify(normalized))
+  showAiSettings.value = false
+  aiTestMessage.value = ''
+  notice.value = normalized.enabled ? 'AI 设置已保存，分析时会优先调用 AI' : 'AI 已关闭，将使用本地离线分析'
+}
+
+function loadAiSettings() {
+  const raw = localStorage.getItem(AI_CONFIG_STORAGE_KEY)
+  if (!raw) return
+
+  try {
+    Object.assign(aiConfig, normalizeAiConfig(JSON.parse(raw)))
+  } catch {
+    Object.assign(aiConfig, DEFAULT_AI_CONFIG)
+  }
+}
+
+async function testAiConnection() {
+  aiTestLoading.value = true
+  aiTestMessage.value = '正在测试接口…'
+  try {
+    await requestAiRecommendation({
+      config: normalizeAiConfig(aiConfig),
+      context: buildAiContext({
+        joint: selectedJoint.value,
+        profile: profileForAnalysis.value,
+        symptom: symptom.value,
+        severity: severity.value,
+        motionState: motionState.value,
+        params: { ...tuningForm },
+      }),
+    })
+    aiTestMessage.value = '连接成功，接口已返回可解析的 JSON'
+  } catch (error) {
+    aiTestMessage.value = error instanceof AiClientError ? error.message : '连接失败，请检查配置'
+  } finally {
+    aiTestLoading.value = false
+  }
 }
 
 function applyRecommendation() {
@@ -204,6 +304,7 @@ function loadPlan() {
     Object.assign(tuningForm, savedParameters)
     savedAt.value = record.savedAt || ''
     analysisResult.value = record.recommendation || null
+    analysisSource.value = record.recommendation?.source || '本地分析'
     notice.value = '已载入本机保存的调参记录'
   } catch {
     notice.value = '保存记录无法读取，请重新建立记录'
@@ -249,6 +350,7 @@ function formatSavedAt(value) {
 }
 
 onMounted(() => {
+  loadAiSettings()
   const raw = localStorage.getItem(STORAGE_KEY)
   if (raw) loadPlan()
   else runAnalysis()
@@ -265,10 +367,11 @@ onMounted(() => {
       </div>
       <div class="compact-header-status">
         <span class="status-dot"></span>
-        <span>本地分析</span>
+        <span>{{ analysisSource }}</span>
         <b>{{ selectedJoint }}</b>
       </div>
       <div class="compact-header-actions">
+        <button type="button" @click="showAiSettings = true">AI 设置</button>
         <button type="button" @click="savePlan">保存</button>
         <button type="button" @click="loadPlan">载入</button>
         <button type="button" @click="exportPlan">导出</button>
@@ -362,7 +465,9 @@ onMounted(() => {
         <strong>调参建议</strong>
         <span v-if="analysisResult">{{ analysisResult.title }} · {{ analysisResult.summary }}</span>
         <span v-else>点击分析生成建议</span>
-        <button class="compact-primary" type="button" @click="runAnalysis">分析</button>
+        <button class="compact-primary" type="button" :disabled="analysisLoading" @click="runAnalysis">
+          {{ analysisLoading ? '分析中…' : '分析' }}
+        </button>
       </div>
       <div v-if="analysisResult" class="compact-recommendation-body">
         <div class="compact-warning" :title="analysisResult.warning">{{ analysisResult.warning }}</div>
@@ -402,5 +507,59 @@ onMounted(() => {
         <div v-if="notice" class="compact-notice" role="status">{{ notice }}</div>
       </div>
     </section>
+
+    <div v-if="showAiSettings" class="ai-settings-overlay" role="presentation">
+      <section class="ai-settings-panel" role="dialog" aria-modal="true" aria-labelledby="ai-settings-title">
+        <div class="ai-settings-heading">
+          <div>
+            <strong id="ai-settings-title">AI 设置</strong>
+            <span>可选功能，关闭后完全使用本地离线分析</span>
+          </div>
+          <button type="button" class="ai-close-button" @click="showAiSettings = false">关闭</button>
+        </div>
+        <div class="ai-settings-grid">
+          <label class="ai-setting-field ai-setting-switch">
+            <span>启用 AI 分析</span>
+            <input v-model="aiConfig.enabled" type="checkbox" />
+          </label>
+          <label class="ai-setting-field">
+            <span>接口格式</span>
+            <select v-model="aiConfig.format">
+              <option v-for="item in AI_FORMAT_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
+            </select>
+          </label>
+          <label class="ai-setting-field ai-setting-wide">
+            <span>接口地址</span>
+            <input v-model="aiConfig.baseUrl" type="url" placeholder="https://api.openai.com/v1 或完整接口地址" />
+          </label>
+          <label class="ai-setting-field">
+            <span>模型名称</span>
+            <input v-model="aiConfig.model" type="text" placeholder="例如 gpt-4o-mini" />
+          </label>
+          <label class="ai-setting-field">
+            <span>API 密钥</span>
+            <input v-model="aiConfig.apiKey" type="password" autocomplete="off" placeholder="本地服务可留空" />
+          </label>
+          <label class="ai-setting-field">
+            <span>温度</span>
+            <input v-model.number="aiConfig.temperature" type="number" min="0" max="2" step="0.1" />
+          </label>
+          <label class="ai-setting-field">
+            <span>超时（毫秒）</span>
+            <input v-model.number="aiConfig.timeoutMs" type="number" min="1000" max="120000" step="1000" />
+          </label>
+          <label class="ai-setting-field ai-setting-wide">
+            <span>系统提示词（可选）</span>
+            <input v-model="aiConfig.systemPrompt" type="text" placeholder="留空使用内置调参提示词" />
+          </label>
+        </div>
+        <p class="ai-security-note">密钥只保存在当前浏览器的 localStorage。浏览器直连接口会让密钥暴露给当前页面，生产环境建议使用后端代理。</p>
+        <div v-if="aiTestMessage" class="ai-test-message" role="status">{{ aiTestMessage }}</div>
+        <div class="ai-settings-actions">
+          <button type="button" :disabled="aiTestLoading" @click="testAiConnection">{{ aiTestLoading ? '测试中…' : '测试连接' }}</button>
+          <button type="button" class="compact-primary" @click="saveAiSettings">保存设置</button>
+        </div>
+      </section>
+    </div>
   </main>
 </template>

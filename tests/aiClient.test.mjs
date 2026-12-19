@@ -1,0 +1,162 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+
+import {
+  AiClientError,
+  extractAiText,
+  normalizeAiRecommendation,
+  parseAiJsonText,
+  requestAiRecommendation,
+  resolveAiEndpoint,
+} from '../src/utils/aiClient.js'
+import { getJointProfile } from '../src/utils/hardwareProfiles.js'
+
+const context = {
+  joint: 'J1',
+  hardware: { motor: '42 电机（40mm 长）', reducer: 'mini11-50', ratio: 50, currentLimitMax: 2 },
+  symptom: 'jitter',
+  severity: 'moderate',
+  motionState: 'moving',
+  params: { reducerRatio: 50, acceleration: 100, speed: 20, currentLimit: 2, kp: 200, ki: 300, kd: 250, kv: 80 },
+}
+
+const config = {
+  enabled: true,
+  format: 'openai-chat',
+  baseUrl: 'https://example.test/v1',
+  model: 'test-model',
+  timeoutMs: 1000,
+}
+
+function response(payload, status = 200) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => payload,
+    text: async () => JSON.stringify(payload),
+  }
+}
+
+test('AI 客户端支持 OpenAI Chat Completions 标准响应和 Markdown JSON', async () => {
+  let requestUrl = ''
+  let requestBody = null
+  const result = await requestAiRecommendation({
+    config,
+    context,
+    fetchImpl: async (url, options) => {
+      requestUrl = url
+      requestBody = JSON.parse(options.body)
+      return response({ choices: [{ message: { content: '```json\n{"next":{"kp":190}}\n```' } }] })
+    },
+  })
+
+  assert.equal(requestUrl, 'https://example.test/v1/chat/completions')
+  assert.equal(requestBody.model, 'test-model')
+  assert.equal(requestBody.stream, false)
+  assert.deepEqual(result, { next: { kp: 190 } })
+})
+
+test('AI 客户端支持 Responses 和 Ollama Chat 响应格式', async () => {
+  const responsesResult = await requestAiRecommendation({
+    config: { ...config, format: 'openai-responses', baseUrl: 'https://example.test/v1' },
+    context,
+    fetchImpl: async () => response({ output_text: '{"next":{"kv":76}}' }),
+  })
+  assert.deepEqual(responsesResult, { next: { kv: 76 } })
+
+  const ollamaResult = await requestAiRecommendation({
+    config: { ...config, format: 'ollama-chat', baseUrl: 'http://127.0.0.1:11434' },
+    context,
+    fetchImpl: async (url, options) => {
+      assert.equal(url, 'http://127.0.0.1:11434/api/chat')
+      const body = JSON.parse(options.body)
+      assert.equal(body.stream, false)
+      return response({ message: { content: '{"next":{"speed":18}}' } })
+    },
+  })
+  assert.deepEqual(ollamaResult, { next: { speed: 18 } })
+})
+
+test('AI 客户端支持完整接口地址并拒绝非 2xx、无效 JSON 和缺少文本', async () => {
+  assert.equal(resolveAiEndpoint({ ...config, baseUrl: 'https://example.test/custom' }), 'https://example.test/custom/chat/completions')
+  assert.equal(resolveAiEndpoint({ ...config, baseUrl: 'https://example.test/custom/responses', format: 'openai-responses' }), 'https://example.test/custom/responses')
+  assert.deepEqual(parseAiJsonText('说明文字 {"next":{"kp":190}}'), { next: { kp: 190 } })
+  assert.equal(extractAiText({ output: [{ content: [{ text: '{"next":{"kp":190}}' }] }] }), '{"next":{"kp":190}}')
+
+  await assert.rejects(
+    requestAiRecommendation({ config, context, fetchImpl: async () => response({ error: 'bad' }, 401) }),
+    (error) => error instanceof AiClientError && error.code === 'HTTP_ERROR',
+  )
+  await assert.rejects(
+    requestAiRecommendation({ config, context, fetchImpl: async () => response({ choices: [{ message: { content: '不是 JSON' } }] }) }),
+    (error) => error instanceof AiClientError && error.code === 'INVALID_JSON',
+  )
+  assert.throws(() => extractAiText({ choices: [] }), (error) => error.code === 'INVALID_RESPONSE')
+})
+
+test('AI 请求超时会返回可识别错误，AI 参数越界会被拒绝', async () => {
+  await assert.rejects(
+    requestAiRecommendation({
+      config: { ...config, timeoutMs: 1000 },
+      context,
+      fetchImpl: (_url, options) => new Promise((resolve, reject) => {
+        options.signal.addEventListener('abort', () => reject({ name: 'AbortError' }))
+      }),
+    }),
+    (error) => error instanceof AiClientError && error.code === 'TIMEOUT',
+  )
+
+  assert.throws(() => normalizeAiRecommendation({
+    recommendation: { next: { currentLimit: 5 } },
+    joint: 'J1',
+    profile: getJointProfile('J1'),
+    symptom: 'jitter',
+    severity: 'moderate',
+    motionState: 'moving',
+    params: context.params,
+  }), (error) => error instanceof AiClientError && error.code === 'INVALID_RECOMMENDATION')
+})
+
+test('合法 AI 参数会保留本地字段并重新生成安全命令', () => {
+  const result = normalizeAiRecommendation({
+    recommendation: {
+      title: 'AI 建议',
+      next: { kp: 190, kv: 76, reducerRatio: 1 },
+      changes: [{ field: 'kp', before: 999, after: 1, delta: -998 }],
+    },
+    joint: 'J1',
+    profile: getJointProfile('J1'),
+    symptom: 'jitter',
+    severity: 'moderate',
+    motionState: 'moving',
+    params: context.params,
+  })
+
+  assert.equal(result.source, 'AI 分析')
+  assert.equal(result.next.kp, 190)
+  assert.equal(result.next.kv, 76)
+  assert.equal(result.next.reducerRatio, 50)
+  assert.equal(result.changes.find((item) => item.field === 'kp').before, 200)
+  assert.match(result.commands.pid, /KP 190 KI 300 KD 250 KV 76/)
+})
+
+test('AI 只返回 changes 时可以组装 next 参数', () => {
+  const result = normalizeAiRecommendation({
+    recommendation: {
+      changes: [
+        { field: 'speed', before: 999, after: 18 },
+        { field: 'kv', before: 0, after: 76 },
+      ],
+    },
+    joint: 'J1',
+    profile: getJointProfile('J1'),
+    symptom: 'stutter',
+    severity: 'moderate',
+    motionState: 'moving',
+    params: context.params,
+  })
+
+  assert.equal(result.next.speed, 18)
+  assert.equal(result.next.kv, 76)
+  assert.equal(result.changes.find((item) => item.field === 'speed').before, 20)
+})

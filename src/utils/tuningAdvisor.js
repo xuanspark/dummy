@@ -150,6 +150,56 @@ function buildCommand(jointNumber, params) {
   return { limitParts, pid }
 }
 
+function buildChanges(params, next) {
+  return Object.keys(parameterMeta)
+    .filter((field) => Number(params[field]) !== Number(next[field]))
+    .map((field) => {
+      const before = formatValue(Number(params[field]), field)
+      const after = formatValue(Number(next[field]), field)
+      const delta = formatValue(after - before, field)
+
+      return {
+        field,
+        label: parameterMeta[field].label,
+        unit: parameterMeta[field].unit,
+        direction: delta > 0 ? '增大' : '减小',
+        before,
+        after,
+        delta,
+      }
+    })
+}
+
+export function buildTuningRecommendationFromNext({
+  joint,
+  profile,
+  symptom,
+  severity,
+  motionState,
+  params,
+  next,
+  metadata = {},
+}) {
+  const base = buildTuningRecommendation({
+    joint,
+    profile,
+    symptom,
+    severity,
+    motionState,
+    params,
+  })
+  const mergedNext = { ...params, ...next }
+  const jointNumber = Number(joint.replace('J', ''))
+
+  return {
+    ...base,
+    ...metadata,
+    changes: buildChanges(params, mergedNext),
+    next: mergedNext,
+    commands: buildCommand(jointNumber, mergedNext),
+  }
+}
+
 export function buildTuningRecommendation({ joint, profile, symptom, severity, motionState, params }) {
   const rule = symptomRules[symptom] || symptomRules.jitter
   const scale = severityScale[severity] || 1
