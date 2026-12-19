@@ -84,6 +84,10 @@ function applyHardwarePreset(preset, resetParameters = true) {
     Object.assign(tuningForm, defaults, { reducerRatio: preset.ratio })
   } else {
     tuningForm.reducerRatio = preset.ratio
+    const currentLimitMax = getJointProfile(nextJoint).currentLimitMax
+    if (Number(tuningForm.currentLimit) > currentLimitMax) {
+      tuningForm.currentLimit = currentLimitMax
+    }
   }
 
   analysisResult.value = null
@@ -122,7 +126,7 @@ function handleHardwareChange(field, value) {
     || candidates[0]
 
   if (!nextPreset) return
-  applyHardwarePreset(nextPreset)
+  applyHardwarePreset(nextPreset, false)
   runAnalysis()
 }
 
