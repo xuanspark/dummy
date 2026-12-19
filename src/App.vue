@@ -200,239 +200,141 @@ onMounted(() => {
 
 <template>
   <main class="app-shell">
-    <header class="page-header">
-      <div>
-        <p class="eyebrow">T3 机械臂离线工具</p>
-        <h1>参数调优助手</h1>
-        <p class="page-summary">根据关节硬件、运动阶段和现场现象，生成保守、可回退的参数调整建议。</p>
+    <header class="compact-block compact-header">
+      <div class="compact-brand">
+        <span class="compact-brand-mark">◆</span>
+        <strong>机械臂参数调优</strong>
+        <small>离线计算器</small>
       </div>
-      <div class="header-badge">
+      <div class="compact-header-status">
         <span class="status-dot"></span>
-        纯离线分析
+        <span>本地分析</span>
+        <b>{{ selectedJoint }}</b>
+      </div>
+      <div class="compact-header-actions">
+        <button type="button" @click="savePlan">保存</button>
+        <button type="button" @click="loadPlan">载入</button>
+        <button type="button" @click="exportPlan">导出</button>
       </div>
     </header>
 
-    <section class="offline-panel">
-      <strong>离线模式</strong>
-      <span>本工具不连接设备、不发送命令，所有规则和记录只保存在当前浏览器。</span>
+    <section class="compact-block compact-context" aria-label="硬件和现象设置">
+      <label class="compact-field">
+        <span>关节</span>
+        <select id="selected-joint" name="selectedJoint" v-model="selectedJoint" @change="handleJointChange">
+          <option v-for="joint in JOINT_OPTIONS" :key="joint" :value="joint">{{ joint }}</option>
+        </select>
+      </label>
+      <div class="compact-metric"><span>电机</span><strong>{{ profile.motor }}</strong></div>
+      <div class="compact-metric"><span>减速机</span><strong>{{ profile.reducer }}</strong></div>
+      <label class="compact-field">
+        <span>减速比</span>
+        <div class="compact-input-unit">
+          <input id="reducer-ratio" name="reducerRatio" v-model.number="tuningForm.reducerRatio" type="number" min="0.01" step="any" />
+          <b>:1</b>
+        </div>
+      </label>
+      <label class="compact-field compact-field-wide">
+        <span>现象</span>
+        <select id="symptom" name="symptom" v-model="symptom">
+          <option v-for="item in SYMPTOM_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
+        </select>
+      </label>
+      <label class="compact-field">
+        <span>阶段</span>
+        <select id="motion-state" name="motionState" v-model="motionState">
+          <option v-for="item in MOTION_STATE_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
+        </select>
+      </label>
+      <label class="compact-field">
+        <span>程度</span>
+        <select id="severity" name="severity" v-model="severity">
+          <option v-for="item in SEVERITY_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
+        </select>
+      </label>
     </section>
 
-    <section class="hardware-panel">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">硬件映射</p>
-          <h2>先选择需要分析的关节</h2>
-        </div>
-        <span class="mapping-badge">按你提供的装配关系</span>
+    <section class="compact-block compact-input-block" aria-label="当前参数和基础计算">
+      <div class="compact-section-title">
+        <strong>当前参数</strong>
+        <span>ACC、SPEED、CURRENT、PIDV</span>
+        <button type="button" @click="applyProfileDefaults">恢复默认</button>
       </div>
-
-      <div class="hardware-grid">
-        <label class="field">
-          <span>关节</span>
-          <select id="selected-joint" name="selectedJoint" v-model="selectedJoint" @change="handleJointChange">
-            <option v-for="joint in JOINT_OPTIONS" :key="joint" :value="joint">{{ joint }}</option>
-          </select>
-          <small>J1～J3 为 42 电机，J4～J7 为 35 电机</small>
-        </label>
-        <div class="hardware-detail">
-          <span>电机</span>
-          <strong>{{ profile.motor }}</strong>
-        </div>
-        <div class="hardware-detail">
-          <span>减速机</span>
-          <strong>{{ profile.reducer }}</strong>
-        </div>
-        <label class="field">
-          <span>标称减速比</span>
-          <div class="input-with-unit">
-            <input id="reducer-ratio" name="reducerRatio" v-model.number="tuningForm.reducerRatio" type="number" min="0.01" step="any" />
-            <b>:1</b>
-          </div>
-          <small>可按实测机械数据修正</small>
-          <em v-if="errorFor('reducerRatio')">{{ errorFor('reducerRatio') }}</em>
-        </label>
-      </div>
-      <p class="hardware-note">{{ profile.note }} 当前电流上限仅作上位机策略参考，最终以实际板卡配置、电流反馈和温升为准。</p>
-    </section>
-
-    <section class="tuning-grid">
-      <article class="calculator-card">
-        <div class="card-heading">
-          <div>
-            <p class="card-index">01</p>
-            <h2>现场现象</h2>
-          </div>
-          <span class="unit-chip">INPUT</span>
-        </div>
-        <p class="card-description">选择最接近的现象和发生阶段。建议每次只处理一类问题，固定同一段动作复测。</p>
-
-        <div class="form-grid">
-          <label class="field">
-            <span>主要现象</span>
-            <select id="symptom" name="symptom" v-model="symptom">
-              <option v-for="item in SYMPTOM_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>发生阶段</span>
-            <select id="motion-state" name="motionState" v-model="motionState">
-              <option v-for="item in MOTION_STATE_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>严重程度</span>
-            <select id="severity" name="severity" v-model="severity">
-              <option v-for="item in SEVERITY_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
-            </select>
-          </label>
-        </div>
-
-        <h3 class="subheading">当前参数</h3>
-        <div class="parameter-grid">
-          <label v-for="item in parameterFields" :key="item.field" class="field">
+      <div class="compact-input-layout">
+        <div class="compact-parameter-grid">
+          <label v-for="item in parameterFields" :key="item.field" class="compact-parameter-field">
             <span>{{ parameterLabel(item.field) }}</span>
-            <div class="input-with-unit">
+            <div class="compact-input-unit">
               <input :id="`parameter-${item.field}`" :name="item.field" v-model.number="tuningForm[item.field]" type="number" :min="item.field === 'currentLimit' ? 0.001 : 0" :step="item.step" />
               <b v-if="parameterUnit(item.field)">{{ parameterUnit(item.field) }}</b>
             </div>
             <em v-if="errorFor(item.field)">{{ errorFor(item.field) }}</em>
           </label>
         </div>
-
-        <div v-if="accelerationState.result && pidvState.result" class="basic-result-panel">
-          <div class="basic-result-heading">
-            <h3 class="subheading">基础计算结果</h3>
-            <span>跟随当前 ACC、SPEED 和 PIDV 输入更新</span>
+        <div class="compact-calc-panel">
+          <div class="compact-section-title compact-section-title-small">
+            <strong>基础计算结果</strong>
+            <span>实时更新</span>
           </div>
-          <div class="result-grid">
-            <div class="result-item">
-              <span>固件加速度</span>
-              <strong>{{ formatNumber(accelerationState.result.accelerationSubsteps, 2) }}</strong>
-              <small>子步/秒²</small>
-            </div>
-            <div class="result-item">
-              <span>固件目标速度</span>
-              <strong>{{ formatNumber(accelerationState.result.targetSpeedSubsteps, 2) }}</strong>
-              <small>子步/秒</small>
-            </div>
-            <div class="result-item">
-              <span>达到目标速度</span>
-              <strong>{{ formatNumber(accelerationState.result.rampTime, 4) }}</strong>
-              <small>秒</small>
-            </div>
-            <div class="result-item">
-              <span>加速距离</span>
-              <strong>{{ formatNumber(accelerationState.result.distance, 4) }}</strong>
-              <small>圈</small>
-            </div>
+          <div v-if="accelerationState.result && pidvState.result" class="compact-result-grid">
+            <div><span>固件加速度</span><b>{{ formatNumber(accelerationState.result.accelerationSubsteps, 1) }}</b></div>
+            <div><span>目标速度</span><b>{{ formatNumber(accelerationState.result.targetSpeedSubsteps, 1) }}</b></div>
+            <div><span>达到目标</span><b>{{ formatNumber(accelerationState.result.rampTime, 3) }} 秒</b></div>
+            <div><span>加速距离</span><b>{{ formatNumber(accelerationState.result.distance, 3) }} 圈</b></div>
           </div>
-          <div class="gain-list compact-gain-list">
-            <div v-for="field in ['kp', 'ki', 'kd', 'kv']" :key="field" class="gain-row">
-              <span>{{ field.toUpperCase() }}</span>
-              <strong>{{ pidvState.result[field] }}</strong>
-              <div class="gain-track"><i :style="{ width: `${pidvState.result[`${field}Percent`]}%` }"></i></div>
-              <small>{{ formatNumber(pidvState.result[`${field}Percent`], 1) }}%</small>
-            </div>
+          <div v-if="accelerationState.result && pidvState.result" class="compact-command-list">
+            <div class="compact-command-row"><code>{{ accelerationState.result.command }}</code><button type="button" @click="copyText(accelerationState.result.command)">复制</button></div>
+            <div class="compact-command-row"><code>{{ pidvState.result.command }}</code><button type="button" @click="copyText(pidvState.result.command)">复制</button></div>
           </div>
-          <div class="command-row">
-            <code>{{ accelerationState.result.command }}</code>
-            <button class="copy-button" type="button" @click="copyText(accelerationState.result.command)">复制</button>
-          </div>
-          <div class="command-row">
-            <code>{{ pidvState.result.command }}</code>
-            <button class="copy-button" type="button" @click="copyText(pidvState.result.command)">复制</button>
-          </div>
+          <span v-else class="compact-empty">请输入合法参数</span>
         </div>
-
-        <div class="card-actions">
-          <button class="primary-button" type="button" @click="runAnalysis">分析并生成建议</button>
-          <button class="text-button" type="button" @click="applyProfileDefaults">恢复当前关节默认值</button>
-        </div>
-      </article>
-
-      <article class="calculator-card recommendation-card">
-        <div class="card-heading">
-          <div>
-            <p class="card-index">02</p>
-            <h2>调参建议</h2>
-          </div>
-          <span class="unit-chip accent">ADVISOR</span>
-        </div>
-
-        <div v-if="analysisResult" class="recommendation-content">
-          <div class="recommendation-title">
-            <strong>{{ analysisResult.title }}</strong>
-            <span>{{ analysisResult.summary }}</span>
-          </div>
-          <p class="recommendation-reason">{{ analysisResult.reason }}</p>
-          <div class="warning-panel">{{ analysisResult.warning }}</div>
-
-          <div class="change-table">
-            <div class="change-row change-header">
-              <span>参数</span>
-              <span>原值</span>
-              <span>建议值</span>
-              <span>方向</span>
-            </div>
-            <div v-for="change in analysisResult.changes" :key="change.field" class="change-row">
-              <span>{{ change.label }}<small v-if="change.unit">{{ change.unit }}</small></span>
-              <strong>{{ change.before }}</strong>
-              <strong class="after-value">{{ change.after }}</strong>
-              <span>{{ change.direction }} {{ Math.abs(Number(change.delta)) }}</span>
-            </div>
-          </div>
-
-          <h3 class="subheading">建议操作顺序</h3>
-          <ol class="steps-list">
-            <li v-for="step in analysisResult.steps" :key="step">{{ step }}</li>
-          </ol>
-
-          <div class="command-stack">
-            <div v-for="command in analysisResult.commands.limitParts" :key="command" class="command-row">
-              <code>{{ command }}</code>
-              <button class="copy-button" type="button" @click="copyText(command)">复制</button>
-            </div>
-            <div class="command-row">
-              <code>{{ analysisResult.commands.pid }}</code>
-              <button class="copy-button" type="button" @click="copyText(analysisResult.commands.pid)">复制</button>
-            </div>
-          </div>
-
-          <div class="card-actions">
-            <button class="primary-button" type="button" @click="applyRecommendation">应用建议值</button>
-            <button class="text-button" type="button" @click="rollbackRecommendation">回退上一版本</button>
-          </div>
-        </div>
-        <div v-else class="empty-state">输入当前参数后点击“分析并生成建议”。</div>
-      </article>
-    </section>
-
-    <section class="record-panel">
-      <div>
-        <p class="eyebrow">记录</p>
-        <h2>保存每次调整前后的参数</h2>
-        <p v-if="savedAt" class="saved-text">最近记录：{{ formatSavedAt(savedAt) }}</p>
-      </div>
-      <div class="record-actions">
-        <button class="primary-button" type="button" @click="savePlan">保存到本机</button>
-        <button class="text-button" type="button" @click="loadPlan">载入记录</button>
-        <button class="text-button" type="button" @click="exportPlan">导出 JSON</button>
       </div>
     </section>
 
-    <section class="formula-panel">
-      <div>
-        <p class="eyebrow">调参边界</p>
-        <h2>建议需要实测确认</h2>
+    <section class="compact-block compact-recommendation-block" aria-label="调参建议">
+      <div class="compact-section-title">
+        <strong>调参建议</strong>
+        <span v-if="analysisResult">{{ analysisResult.title }} · {{ analysisResult.summary }}</span>
+        <span v-else>点击分析生成建议</span>
+        <button class="compact-primary" type="button" @click="runAnalysis">分析</button>
       </div>
-      <div class="formula-list">
-        <p>每次只修改一组参数，记录原值、建议值、负载、温升和是否触发堵转。</p>
-        <p>抖动、噪声、卡顿和发热可能由机械阻力、编码器校准、供电或线缆引起，软件建议不能替代硬件排查。</p>
-        <p>工具不自动整定 PID，也不会把减速比直接换算成最佳 PID。</p>
-        <p>目标是给出可回退的调节起点，而不是宣称一次调整必然解决问题。</p>
+      <div v-if="analysisResult" class="compact-recommendation-body">
+        <div class="compact-warning" :title="analysisResult.warning">{{ analysisResult.warning }}</div>
+        <div class="compact-change-table">
+          <div class="compact-change-row compact-change-header"><span>参数</span><span>原值</span><span>建议值</span><span>方向</span></div>
+          <div v-for="change in analysisResult.changes" :key="change.field" class="compact-change-row">
+            <span>{{ change.label }}</span>
+            <b>{{ change.before }}</b>
+            <b class="compact-after-value">{{ change.after }}</b>
+            <span>{{ change.direction }}{{ Math.abs(Number(change.delta)) }}</span>
+          </div>
+        </div>
+        <div class="compact-recommendation-actions">
+          <span :title="analysisResult.steps.join('；')">顺序：{{ analysisResult.steps.slice(0, 2).join('；') }}</span>
+          <button class="compact-primary" type="button" @click="applyRecommendation">应用建议</button>
+          <button type="button" @click="rollbackRecommendation">回退</button>
+        </div>
       </div>
+      <div v-else class="compact-empty">选择现象和当前参数后点击“分析”。</div>
     </section>
 
-    <div v-if="notice" class="copy-notice" role="status">{{ notice }}</div>
+    <section class="compact-block compact-footer-block" aria-label="保存和调参边界">
+      <div class="compact-footer-column">
+        <div class="compact-section-title compact-section-title-small"><strong>本机记录</strong><span>只保存在当前浏览器</span></div>
+        <p v-if="savedAt" class="compact-saved-time">最近保存：{{ formatSavedAt(savedAt) }}</p>
+        <p class="compact-footer-note">每次只修改一组参数，记录负载、温升和是否堵转。</p>
+        <div class="compact-footer-actions">
+          <button class="compact-primary" type="button" @click="savePlan">保存到本机</button>
+          <button type="button" @click="loadPlan">载入记录</button>
+          <button type="button" @click="exportPlan">导出 JSON</button>
+        </div>
+      </div>
+      <div class="compact-footer-column compact-boundary-column">
+        <div class="compact-section-title compact-section-title-small"><strong>硬件提示</strong><span>{{ selectedJoint }} · {{ profile.motor }} · {{ profile.reducer }}</span></div>
+        <p class="compact-footer-note">{{ profile.note }}</p>
+        <p class="compact-footer-note">建议值是可回退的调节起点，仍需结合实际电流反馈、温升和机械阻力复测。</p>
+        <div v-if="notice" class="compact-notice" role="status">{{ notice }}</div>
+      </div>
+    </section>
   </main>
 </template>
