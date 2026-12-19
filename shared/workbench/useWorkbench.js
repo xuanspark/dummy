@@ -8,6 +8,7 @@ import { channelLabel } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
 import { createTerminalLog } from './terminalLog.mjs'
+import { readyNotice } from './workbenchIdentity.mjs'
 
 export function useWorkbench(edition, backendName = '') {
   const state = reactive({
@@ -34,6 +35,7 @@ export function useWorkbench(edition, backendName = '') {
   let loadingCommands = false
   let commandError = false
   let rescanPorts = null
+  let readyNoticeLogged = false
   async function loadCommands() {
     if (loadingCommands || state.commands.length) return
     loadingCommands = true
@@ -73,6 +75,13 @@ export function useWorkbench(edition, backendName = '') {
     onTask: (task) => { state.task = task },
     onHealth: (health) => {
       state.health = health
+      if (!readyNoticeLogged) {
+        const notice = readyNotice(edition, backendName, health.runtime)
+        if (notice) {
+          log(notice)
+          readyNoticeLogged = true
+        }
+      }
       // 首次打开页面时服务可能还在启动，随健康检查重试只读目录。
       if (commandError) void loadCommands()
     },
@@ -226,10 +235,6 @@ export function useWorkbench(edition, backendName = '') {
   }
   onMounted(() => {
     updates.start()
-    const editionName = edition === 'ros2' ? 'ROS版' : '普通版'
-    const workbenchName = backendName ? `${backendName}${editionName}` : `${edition === 'ros2' ? 'ROS 2 版' : '普通版'}`
-    log(state.health.runtime === 'offline_preview' ? '模拟工作台已就绪，仅使用本地演示数据'
-      : `${workbenchName}工作台已就绪，请连接设备`)
     scan()
     void loadCommands()
   })

@@ -6180,6 +6180,15 @@
 			clear: () => setRows([])
 		};
 	}
+	// ../../test/cs/source/workbenchIdentity.mjs
+	function workbenchName(edition, backendName = "") {
+		return backendName ? `${backendName}${edition === "ros2" ? "ROS版" : "普通版"}` : `${edition === "ros2" ? "ROS 2 版" : "普通版"}`;
+	}
+	function readyNotice(edition, backendName = "", runtime = "") {
+		if (runtime === "offline_preview") return "模拟工作台已就绪，仅使用本地演示数据";
+		if (!runtime) return "";
+		return `${workbenchName(edition, backendName)}工作台已就绪，请连接设备`;
+	}
 	// ../../test/cs/source/useWorkbench.js
 	function useWorkbench(edition, backendName = "") {
 		const state = /* @__PURE__ */ reactive({
@@ -6224,6 +6233,7 @@
 		let loadingCommands = false;
 		let commandError = false;
 		let rescanPorts = null;
+		let readyNoticeLogged = false;
 		async function loadCommands() {
 			if (loadingCommands || state.commands.length) return;
 			loadingCommands = true;
@@ -6263,6 +6273,13 @@
 			},
 			onHealth: (health) => {
 				state.health = health;
+				if (!readyNoticeLogged) {
+					const notice = readyNotice(edition, backendName, health.runtime);
+					if (notice) {
+						log(notice);
+						readyNoticeLogged = true;
+					}
+				}
 				if (commandError) loadCommands();
 			},
 			onLogs: terminalLog.receive,
@@ -6424,8 +6441,6 @@
 		}
 		onMounted(() => {
 			updates.start();
-			const workbenchName = backendName ? `${backendName}${edition === "ros2" ? "ROS版" : "普通版"}` : `${edition === "ros2" ? "ROS 2 版" : "普通版"}`;
-			log(state.health.runtime === "offline_preview" ? "模拟工作台已就绪，仅使用本地演示数据" : `${workbenchName}工作台已就绪，请连接设备`);
 			scan();
 			loadCommands();
 		});
@@ -9023,6 +9038,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "2.0.2" : "3.0.2"
+		version: edition === "ros2" ? "2.0.3" : "3.0.3"
 	}).mount("#app");
 })();
