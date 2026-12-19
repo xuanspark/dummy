@@ -28,15 +28,15 @@ test('维护命令要求已失能且七节点有效，查询仍可用于定位�
 })
 
 test('批量写入先检查最小限流；单节点、整组和终端都遵守相同上限', () => {
-  assert.equal(parameterIssue('#SETLIMIT', 'all', [1000, 30, 1.2]), '')
+  assert.equal(parameterIssue('#SETLIMIT', 'all', [100, 30, 1.2]), '')
   assert.match(parameterIssue('#SETLIMIT', 'all', [10, 5, 2]), /1\.2 A/)
   for (const node of [1, 2, 3, 4, 5, 6, 7]) {
     const max = node <= 3 ? 2 : 1.2
-    assert.equal(commandIssue(idle, `#SETLIMIT ${node} 1000 30 ${max}`), '')
+    assert.equal(commandIssue(idle, `#SETLIMIT ${node} 100 30 ${max}`), '')
     assert.match(commandIssue(idle, `#SETLIMIT ${node} CURRENT ${max + 0.001}`), /CUR/)
   }
   assert.match(commandIssue(idle, '#SETLIMIT 1 SPEED 50'), /SPD/)
-  assert.match(commandIssue(idle, '#SETLIMIT 1 1001 30 2'), /ACC/)
+  assert.match(commandIssue(idle, '#SETLIMIT 1 101 30 2'), /ACC/)
   assert.equal(commandIssue(idle, '#SETPID 1 5000 5000 5000 5000'), '')
   assert.match(commandIssue(idle, '#SETPID 1 0 0 0 5001'), /5000/)
   assert.match(commandIssue(idle, '#SETPID 1 KP 1.2'), /整数/)
