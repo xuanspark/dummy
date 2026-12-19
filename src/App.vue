@@ -12,6 +12,8 @@ import {
 import {
   ACCELERATION_MAX,
   ACCELERATION_MIN,
+  PID_MAX,
+  SPEED_MAX,
   calculateAcceleration,
   calculatePidv,
   formatNumber,
@@ -576,6 +578,20 @@ function parameterUnit(field) {
   return getParameterMeta(field).unit
 }
 
+function parameterMin(field) {
+  if (field === 'acceleration') return ACCELERATION_MIN
+  if (field === 'currentLimit') return 0.001
+  return 0
+}
+
+function parameterMax(field) {
+  if (field === 'acceleration') return ACCELERATION_MAX
+  if (field === 'speed') return SPEED_MAX
+  if (field === 'currentLimit') return profile.value.currentLimitMax
+  if (['kp', 'ki', 'kd', 'kv'].includes(field)) return PID_MAX
+  return undefined
+}
+
 function formatSavedAt(value) {
   if (!value) return ''
   return new Date(value).toLocaleString('zh-CN', { hour12: false })
@@ -667,7 +683,7 @@ onMounted(() => {
           <label v-for="item in parameterFields" :key="item.field" class="compact-parameter-field">
             <span>{{ parameterLabel(item.field) }}</span>
             <div class="compact-input-unit">
-              <input :id="`parameter-${item.field}`" :name="item.field" v-model.number="tuningForm[item.field]" type="number" :min="item.field === 'currentLimit' ? 0.001 : 0" :step="item.step" />
+              <input :id="`parameter-${item.field}`" :name="item.field" v-model.number="tuningForm[item.field]" type="number" :min="parameterMin(item.field)" :max="parameterMax(item.field)" :step="item.step" />
               <b v-if="parameterUnit(item.field)">{{ parameterUnit(item.field) }}</b>
             </div>
             <em v-if="errorFor(item.field)">{{ errorFor(item.field) }}</em>
