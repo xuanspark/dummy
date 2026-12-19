@@ -65,5 +65,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 use t3_serial as backend;
-const DEV_ORIGIN: &str = "http://127.0.0.1:5179";
+const DEV_ORIGIN: &str = "http://127.0.0.1:5178";
 const API_PORT: u16 = 8137;
