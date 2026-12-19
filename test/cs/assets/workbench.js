@@ -1,5 +1,5 @@
 (function() {
-	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -6588,8 +6588,13 @@
 		return target;
 	};
 	// ../../test/cs/source/ConnectionToolbar/ConnectionToolbar.vue
-	var ConnectionToolbar_default = /*#__PURE__*/ _plugin_vue_export_helper_default(ConnectionToolbar_js_vue_type_script_src_true_lang_default, [["render", render$5], ["__file", "D:/Desktop/t3/test/cs/source/ConnectionToolbar/ConnectionToolbar.vue"]]);
+	var ConnectionToolbar_default = /*#__PURE__*/ _plugin_vue_export_helper_default(ConnectionToolbar_js_vue_type_script_src_true_lang_default, [["render", render$5]]);
 	// ../../test/cs/source/MotionCommandLayout/NodeSelect.vue
+	var _hoisted_1$5 = {
+		key: 0,
+		value: "0"
+	};
+	var _hoisted_2$5 = ["value"];
 	var _sfc_main = {
 		__name: "NodeSelect",
 		props: /*@__PURE__*/ mergeModels({
@@ -6606,37 +6611,25 @@
 			"modelModifiers": {}
 		}),
 		emits: ["update:modelValue"],
-		setup(__props, { expose: __expose }) {
-			__expose();
-			const __returned__ = { selection: useModel(__props, "modelValue") };
-			Object.defineProperty(__returned__, "__isScriptSetup", {
-				enumerable: false,
-				value: true
-			});
-			return __returned__;
+		setup(__props) {
+			const selection = useModel(__props, "modelValue");
+			return (_ctx, _cache) => {
+				return withDirectives((openBlock(), createElementBlock("select", {
+					"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => selection.value = $event),
+					class: "motion-command-select"
+				}, [
+					_cache[1] || (_cache[1] = createBaseVNode("option", { value: "all" }, "ALL", -1)),
+					__props.includeReference ? (openBlock(), createElementBlock("option", _hoisted_1$5, "REF")) : createCommentVNode("v-if", true),
+					(openBlock(true), createElementBlock(Fragment, null, renderList(__props.nodes, (node) => {
+						return openBlock(), createElementBlock("option", {
+							key: node,
+							value: String(node)
+						}, "J" + toDisplayString(node), 9, _hoisted_2$5);
+					}), 128))
+				], 512)), [[vModelSelect, selection.value]]);
+			};
 		}
 	};
-	var _hoisted_1$5 = {
-		key: 0,
-		value: "0"
-	};
-	var _hoisted_2$5 = ["value"];
-	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-		return withDirectives((openBlock(), createElementBlock("select", {
-			"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.selection = $event),
-			class: "motion-command-select"
-		}, [
-			_cache[1] || (_cache[1] = createBaseVNode("option", { value: "all" }, "ALL", -1)),
-			$props.includeReference ? (openBlock(), createElementBlock("option", _hoisted_1$5, "REF")) : createCommentVNode("v-if", true),
-			(openBlock(true), createElementBlock(Fragment, null, renderList($props.nodes, (node) => {
-				return openBlock(), createElementBlock("option", {
-					key: node,
-					value: String(node)
-				}, "J" + toDisplayString(node), 9, _hoisted_2$5);
-			}), 128))
-		], 512)), [[vModelSelect, $setup.selection]]);
-	}
-	var NodeSelect_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render], ["__file", "D:/Desktop/t3/test/cs/source/MotionCommandLayout/NodeSelect.vue"]]);
 	// ../../test/cs/source/MotionCommandLayout/MotionCommandLayout.js?vue&type=script&src=true&lang.js
 	var nodes = [
 		1,
@@ -6649,7 +6642,7 @@
 	];
 	var MotionCommandLayout_js_vue_type_script_src_true_lang_default = {
 		name: "MotionCommandLayout",
-		components: { NodeSelect: NodeSelect_default },
+		components: { NodeSelect: _sfc_main },
 		props: { bench: {
 			type: Object,
 			required: true
@@ -6866,7 +6859,7 @@
 				const before = bench.state.status;
 				const confirmationNeeded = needsCommandConfirmation(command);
 				if (confirmationNeeded && !await bench.confirmCommand("确认" + label, `节点：J${targets.join("、J")}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return;
-				return bench.perform(async () => {
+				const result = await bench.perform(async () => {
 					let result;
 					for (const node of targets) {
 						const status = query ? bench.state.status : await request("/status");
@@ -6876,11 +6869,14 @@
 							confirmed: !query
 						});
 						if (result.verified === false) throw new Error("J" + node + " 写入结果未核实，已停止后续操作");
-						if (confirmationNeeded) bench.markCommandConfirmed();
-						else if (!query) bench.touchCommandConfirmation();
 					}
 					return result;
 				});
+				if (result !== null && result !== void 0) {
+					if (confirmationNeeded) bench.markCommandConfirmed();
+					else if (!query) bench.touchCommandConfirmation();
+				}
+				return result;
 			},
 			setCommandMode() {
 				this.run("#CMDMODE " + this.commandMode, "命令模式设置");
@@ -7393,7 +7389,7 @@
 		]);
 	}
 	// ../../test/cs/source/MotionCommandLayout/MotionCommandLayout.vue
-	var MotionCommandLayout_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionCommandLayout_js_vue_type_script_src_true_lang_default, [["render", render$4], ["__file", "D:/Desktop/t3/test/cs/source/MotionCommandLayout/MotionCommandLayout.vue"]]);
+	var MotionCommandLayout_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionCommandLayout_js_vue_type_script_src_true_lang_default, [["render", render$4]]);
 	// ../../test/cs/source/JointSliderPanel/JointSliderPanel.js?vue&type=script&src=true&lang.js
 	var ranges = [...jointLimits, [0, 100]];
 	function validPose(status) {
@@ -7541,7 +7537,7 @@
 		}), 128))])]);
 	}
 	// ../../test/cs/source/JointSliderPanel/JointSliderPanel.vue
-	var JointSliderPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(JointSliderPanel_js_vue_type_script_src_true_lang_default, [["render", render$3], ["__file", "D:/Desktop/t3/test/cs/source/JointSliderPanel/JointSliderPanel.vue"]]);
+	var JointSliderPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(JointSliderPanel_js_vue_type_script_src_true_lang_default, [["render", render$3]]);
 	// ../../test/cs/source/Teaching/Programs.js
 	function programData({ name, note, points }) {
 		return {
@@ -8394,7 +8390,7 @@
 		]))])])]);
 	}
 	// ../../test/cs/source/Teaching/Teaching.vue
-	var Teaching_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teaching_js_vue_type_script_src_true_lang_default, [["render", render$2], ["__file", "D:/Desktop/t3/test/cs/source/Teaching/Teaching.vue"]]);
+	var Teaching_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teaching_js_vue_type_script_src_true_lang_default, [["render", render$2]]);
 	// ../../test/cs/source/TerminalPanel/TerminalPanel.js?vue&type=script&src=true&lang.js
 	var TerminalPanel_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "TerminalPanel",
@@ -8612,7 +8608,7 @@
 			MotionCommandLayout: MotionCommandLayout_default,
 			JointSliderPanel: JointSliderPanel_default,
 			Teaching: Teaching_default,
-			TerminalPanel: /* @__PURE__ */ _plugin_vue_export_helper_default(TerminalPanel_js_vue_type_script_src_true_lang_default, [["render", render$1], ["__file", "D:/Desktop/t3/test/cs/source/TerminalPanel/TerminalPanel.vue"]])
+			TerminalPanel: /* @__PURE__ */ _plugin_vue_export_helper_default(TerminalPanel_js_vue_type_script_src_true_lang_default, [["render", render$1]])
 		},
 		props: {
 			edition: {
@@ -8814,7 +8810,7 @@
 		])], 32)) : createCommentVNode("v-if", true)], 8, _hoisted_1);
 	}
 	// ../../test/cs/source/Workbench.vue
-	var Workbench_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Workbench_js_vue_type_script_src_true_lang_default, [["render", render], ["__file", "D:/Desktop/t3/test/cs/source/Workbench.vue"]]);
+	var Workbench_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Workbench_js_vue_type_script_src_true_lang_default, [["render", render]]);
 	// ../../test/cs/runtime/main.js
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
