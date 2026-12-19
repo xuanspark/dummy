@@ -487,6 +487,7 @@ code {
 html,
 body,
 #app {
+  width: 100%;
   min-height: 100%;
   margin: 0;
 }
@@ -505,28 +506,50 @@ body {
 
 #app {
   display: grid;
+  height: 100vh;
   min-width: 750px;
-  min-height: 100vh;
+  min-height: 0;
   padding-block: clamp(0px, (100vh - 700px) / 2, 28px);
   place-items: center;
   background: #d7e2ea;
+  box-sizing: border-box;
 }
 
 .app-shell {
   display: grid;
   position: relative;
-  width: 750px;
-  height: 700px;
+  width: min(750px, calc(100vw - 24px));
+  height: min(700px, calc(100vh - 20px));
   grid-template-rows: 30px 50px 180px minmax(0, 1fr) 250px;
   max-width: none;
-  min-width: 750px;
-  min-height: 700px;
+  min-width: 0;
+  min-height: 0;
   margin: 0;
   padding: 0;
   outline: 1px solid #aabfcd;
   overflow: hidden;
   background: #eef3f7;
   box-shadow: 0 20px 46px rgba(57, 83, 102, 0.2);
+}
+
+@media (max-height: 700px) {
+  .app-shell {
+    grid-template-rows: 28px 46px 160px minmax(0, 1fr) 180px;
+  }
+
+  .compact-context {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .compact-input-block {
+    padding: 4px 6px;
+  }
+
+  .compact-footer-block {
+    gap: 8px;
+    padding: 6px;
+  }
 }
 
 /* 五块工作台内部使用固定行高，所有内容在单屏内完成展示。 */
