@@ -27,6 +27,15 @@ import {
   normalizeAiRecommendation,
   requestAiRecommendation,
 } from './utils/aiClient'
+import {
+  DEVICE_BAUDRATE_OPTIONS,
+  DeviceClientError,
+  connectDevice,
+  disconnectDevice,
+  getDeviceParameters,
+  getDeviceStatus,
+  listDevicePorts,
+} from './utils/deviceClient'
 
 const STORAGE_KEY = 't3-parameter-calculator-tuning-plan'
 const AI_CONFIG_STORAGE_KEY = 't3-parameter-calculator-ai-config'
@@ -47,6 +56,19 @@ const showAiSettings = ref(false)
 const aiTestLoading = ref(false)
 const aiTestMessage = ref('')
 const aiConfig = reactive({ ...DEFAULT_AI_CONFIG })
+const showDevicePanel = ref(false)
+const devicePorts = ref([])
+const devicePort = ref('')
+const deviceBaudrate = ref(115200)
+const deviceLoading = ref(false)
+const deviceMessage = ref('')
+const deviceSnapshot = ref(null)
+const deviceStatus = reactive({
+  connected: false,
+  port: '',
+  baudrate: 115200,
+  sampledAt: '',
+})
 
 const tuningForm = reactive({
   reducerRatio: 50,
@@ -143,6 +165,210 @@ function handleHardwareChange(field, value) {
 
   if (!nextPreset) return
   applyHardwarePreset(nextPreset, false)
+  runAnalysis()
+}
+
+function normalizePort(port) {
+  if (typeof port === 'string') return { device: port, label: port }
+  const device = port?.device || port?.port || port?.name || ''
+  const description = port?.description || port?.manufacturer || ''
+  return {
+    ...port,
+    device,
+    label: description ? `${device}（${description}）` : device,
+  }
+}
+
+function applyDeviceStatus(payload) {
+  const status = payload?.status || payload || {}
+  const hasConnection = status.connected !== undefined || status.port_open !== undefined
+  const hasPort = status.port !== undefined || status.device !== undefined
+  const hasBaudrate = status.baudrate !== undefined
+  const next = {}
+  if (hasConnection) next.connected = Boolean(status.connected || status.port_open)
+  if (hasPort) next.port = status.port || status.device || devicePort.value || ''
+  if (hasBaudrate) next.baudrate = Number(status.baudrate || 115200)
+  if (status.sampledAt || status.sampled_at || status.readAt) {
+    next.sampledAt = status.sampledAt || status.sampled_at || status.readAt
+  }
+  Object.assign(deviceStatus, next)
+}
+
+async function refreshDevicePorts() {
+  deviceLoading.value = true
+  deviceMessage.value = '正在读取可用串口'
+  try {
+    const payload = await listDevicePorts()
+    const rows = Array.isArray(payload) ? payload : payload?.ports || []
+    devicePorts.value = rows.map(normalizePort).filter((port) => port.device)
+    if (!devicePort.value && devicePorts.value.length > 0) {
+      devicePort.value = devicePorts.value[0].device
+    }
+    deviceMessage.value = devicePorts.value.length > 0
+      ? `已发现 ${devicePorts.value.length} 个可用串口`
+      : '没有发现可用串口，请检查 USB 连接'
+  } catch (error) {
+    deviceMessage.value = error instanceof DeviceClientError
+      ? error.message
+      : '无法读取串口列表，将继续使用离线功能'
+  } finally {
+    deviceLoading.value = false
+  }
+}
+
+async function openDevicePanel() {
+  showDevicePanel.value = true
+  await refreshDevicePorts()
+  try {
+    applyDeviceStatus(await getDeviceStatus())
+  } catch {
+    deviceStatus.connected = false
+  }
+}
+
+async function connectHardware() {
+  if (!devicePort.value) {
+    deviceMessage.value = '请先选择实机串口'
+    return
+  }
+
+  deviceLoading.value = true
+  deviceMessage.value = '正在连接实机'
+  try {
+    const payload = await connectDevice({
+      port: devicePort.value,
+      baudrate: Number(deviceBaudrate.value),
+    })
+    applyDeviceStatus(payload)
+    deviceMessage.value = '实机已连接，可以读取参数'
+  } catch (error) {
+    deviceMessage.value = error instanceof DeviceClientError
+      ? error.message
+      : '实机连接失败，已保留离线计算功能'
+    deviceStatus.connected = false
+  } finally {
+    deviceLoading.value = false
+  }
+}
+
+async function disconnectHardware() {
+  deviceLoading.value = true
+  deviceMessage.value = '正在断开实机'
+  try {
+    const payload = await disconnectDevice()
+    applyDeviceStatus(payload)
+    deviceStatus.connected = false
+    deviceSnapshot.value = null
+    deviceMessage.value = '实机已断开，当前使用离线参数'
+  } catch (error) {
+    deviceMessage.value = error instanceof DeviceClientError
+      ? error.message
+      : '实机断开失败，请检查后端状态'
+  } finally {
+    deviceLoading.value = false
+  }
+}
+
+function unwrapParameter(value) {
+  if (value && typeof value === 'object') {
+    return value.applied ?? value.value ?? value.configured ?? value.raw
+  }
+  return value
+}
+
+function getDeviceJointParameters(snapshot) {
+  const joints = snapshot?.joints || snapshot?.parameters?.joints || {}
+  const jointNumberValue = selectedJoint.value.replace('J', '')
+  return joints[selectedJoint.value]
+    || joints[jointNumberValue]
+    || joints[Number(jointNumberValue)]
+    || snapshot?.[selectedJoint.value]
+    || null
+}
+
+async function readHardwareParameters() {
+  if (!deviceStatus.connected) {
+    deviceMessage.value = '请先连接实机，再读取参数'
+    return
+  }
+
+  deviceLoading.value = true
+  deviceMessage.value = '正在读取实机参数'
+  try {
+    const payload = await getDeviceParameters()
+    deviceSnapshot.value = payload
+    applyDeviceStatus(payload)
+    const warningCount = Array.isArray(payload?.warnings) ? payload.warnings.length : 0
+    deviceMessage.value = warningCount > 0
+      ? `参数读取完成，有 ${warningCount} 条校验提示`
+      : '参数读取完成，请确认后载入当前节点'
+  } catch (error) {
+    deviceMessage.value = error instanceof DeviceClientError
+      ? error.message
+      : '实机参数读取失败，当前仍可使用离线参数'
+  } finally {
+    deviceLoading.value = false
+  }
+}
+
+function loadHardwareParameters() {
+  const params = getDeviceJointParameters(deviceSnapshot.value)
+  if (!params) {
+    deviceMessage.value = '没有当前节点的实机参数，请先读取完整参数'
+    return
+  }
+
+  const next = {}
+  const fieldMap = {
+    acceleration: ['acceleration', 'acc', 'ACC'],
+    speed: ['speed', 'SPEED'],
+    currentLimit: ['currentLimit', 'current', 'CURRENT'],
+    kp: ['kp', 'KP'],
+    ki: ['ki', 'KI'],
+    kd: ['kd', 'KD'],
+    kv: ['kv', 'KV'],
+  }
+
+  const skipped = []
+  for (const [field, names] of Object.entries(fieldMap)) {
+    const key = names.find((name) => params[name] !== undefined)
+    const rawParameter = key ? params[key] : null
+    const value = key ? Number(unwrapParameter(rawParameter)) : NaN
+    if (!Number.isFinite(value)) continue
+    if (rawParameter?.outOfRange === true) {
+      skipped.push(field.toUpperCase())
+      continue
+    }
+    if (field === 'acceleration' && (value < 1 / 51200 || value > 100)) {
+      skipped.push('ACC')
+      continue
+    }
+    if (field === 'speed' && (value < 0 || value > 30)) {
+      skipped.push('SPEED')
+      continue
+    }
+    if (field === 'currentLimit' && (value < 0.001 || value > profile.value.currentLimitMax)) {
+      skipped.push('CURRENT')
+      continue
+    }
+    if (['kp', 'ki', 'kd', 'kv'].includes(field) && (value < 0 || value > 5000)) {
+      skipped.push(field.toUpperCase())
+      continue
+    }
+    next[field] = value
+  }
+
+  if (Object.keys(next).length === 0) {
+    deviceMessage.value = '当前节点的实机回执缺少可用参数'
+    return
+  }
+
+  Object.assign(tuningForm, next)
+  analysisResult.value = null
+  analysisSource.value = '实机参数'
+  deviceMessage.value = skipped.length > 0
+    ? `${selectedJoint.value} 实机参数已载入，已跳过越界字段：${skipped.join('、')}`
+    : `${selectedJoint.value} 实机参数已载入，可继续进行本地或 AI 分析`
   runAnalysis()
 }
 
@@ -371,6 +597,7 @@ onMounted(() => {
         <b>{{ selectedJoint }}</b>
       </div>
       <div class="compact-header-actions">
+        <button type="button" @click="openDevicePanel">实机读取</button>
         <button type="button" @click="showAiSettings = true">AI 设置</button>
         <button type="button" @click="savePlan">保存</button>
         <button type="button" @click="loadPlan">载入</button>
@@ -507,6 +734,51 @@ onMounted(() => {
         <div v-if="notice" class="compact-notice" role="status">{{ notice }}</div>
       </div>
     </section>
+
+    <div v-if="showDevicePanel" class="device-overlay" role="presentation">
+      <section class="device-panel" role="dialog" aria-modal="true" aria-labelledby="device-panel-title">
+        <div class="device-heading">
+          <div>
+            <strong id="device-panel-title">实机参数读取</strong>
+            <span>只读取 dummy 实机参数，不会自动写回控制板</span>
+          </div>
+          <button type="button" class="device-close-button" @click="showDevicePanel = false">关闭</button>
+        </div>
+        <div class="device-status-row">
+          <span :class="['device-status-dot', { connected: deviceStatus.connected }]" aria-hidden="true"></span>
+          <strong>{{ deviceStatus.connected ? '已连接' : '未连接' }}</strong>
+          <span>{{ deviceStatus.port || '未选择串口' }}</span>
+          <span>{{ deviceStatus.baudrate }} 波特</span>
+        </div>
+        <div class="device-form-grid">
+          <label class="device-field">
+            <span>实机串口</span>
+            <select v-model="devicePort" :disabled="deviceStatus.connected || deviceLoading">
+              <option value="">请选择已识别串口</option>
+              <option v-for="port in devicePorts" :key="port.device" :value="port.device">{{ port.label }}</option>
+            </select>
+          </label>
+          <label class="device-field">
+            <span>波特率</span>
+            <select v-model.number="deviceBaudrate" :disabled="deviceStatus.connected || deviceLoading">
+              <option v-for="baudrate in DEVICE_BAUDRATE_OPTIONS" :key="baudrate" :value="baudrate">{{ baudrate }}</option>
+            </select>
+          </label>
+        </div>
+        <div class="device-actions">
+          <button type="button" :disabled="deviceLoading" @click="refreshDevicePorts">刷新串口</button>
+          <button v-if="!deviceStatus.connected" class="compact-primary" type="button" :disabled="deviceLoading" @click="connectHardware">连接实机</button>
+          <button v-else type="button" :disabled="deviceLoading" @click="disconnectHardware">断开实机</button>
+          <button class="compact-primary" type="button" :disabled="deviceLoading || !deviceStatus.connected" @click="readHardwareParameters">读取参数</button>
+          <button type="button" :disabled="deviceLoading || !deviceSnapshot" @click="loadHardwareParameters">载入当前节点</button>
+        </div>
+        <div v-if="deviceMessage" class="device-message" role="status">{{ deviceMessage }}</div>
+        <div v-if="deviceSnapshot?.warnings?.length" class="device-warning">
+          {{ deviceSnapshot.warnings.slice(0, 2).join('；') }}
+        </div>
+        <p class="device-safety-note">读取结果会保留配置值和生效值。发现缺失、重复或越界字段时，只展示并提示，不会直接沿用异常值。</p>
+      </section>
+    </div>
 
     <div v-if="showAiSettings" class="ai-settings-overlay" role="presentation">
       <section class="ai-settings-panel" role="dialog" aria-modal="true" aria-labelledby="ai-settings-title">
