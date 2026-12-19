@@ -1,24 +1,17 @@
-const terminalStates = new Set(['succeeded', 'failed', 'stopped', 'canceled', 'interrupted'])
-
 export function controlState(status = {}, task = null) {
   const taskActive = Boolean(status.active_task_id)
   const taskState = task?.id === status.active_task_id ? task?.state : null
   const emergency = status.state === 'EMERGENCY_STOP'
   const pending = status.state === 'PAUSE_PENDING'
   const paused = !emergency && !pending && (status.state === 'PAUSED' || (taskActive && taskState === 'paused'))
-  const fault = status.fault && !['none', 'unknown'].includes(status.fault)
-  const offline = (status.nodes || []).some(node => !node.online)
-  const blocked = !status.connected || fault || offline || status.teaching
-  const moving = Boolean(status.active || status.queue || (taskActive && !terminalStates.has(taskState)))
   return {
     emergency,
     pending,
     paused,
-    canStop: Boolean(status.connected),
-    canPause: Boolean(!blocked && !status.requires_review && !emergency && !pending && !paused && moving),
-    canResume: Boolean(!blocked && (emergency
-      ? !taskActive && !status.active && !status.queue
-      : paused && !status.requires_review)),
+    // 急停、暂停、恢复始终保持可触发，设备是否接受由后端返回结果决定。
+    canStop: true,
+    canPause: true,
+    canResume: true,
     resumeLabel: emergency ? '解除急停' : '继续运行',
     resumeTitle: emergency
       ? '核对现场及残留任务后解除急停，不自动重放程序'

@@ -52,7 +52,6 @@
     <button
       type="button"
       class="toolbar-button toolbar-button--stop"
-      :disabled="!bench.controls.value.canStop"
       @click="bench.control('stop')"
     >
       <span class="toolbar-button-code">!STOP</span>
@@ -61,7 +60,6 @@
     <button
       type="button"
       class="toolbar-button toolbar-button--pause"
-      :disabled="!bench.controls.value.canPause || bench.controlBusy.value"
       @click="bench.control('pause')"
     >
       <span class="toolbar-button-code">!PAUSE</span>
@@ -70,7 +68,6 @@
     <button
       type="button"
       class="toolbar-button toolbar-button--resume"
-      :disabled="!bench.controls.value.canResume || bench.controlBusy.value"
       :title="bench.controls.value.resumeTitle"
       @click="bench.control('resume')"
     >

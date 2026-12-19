@@ -162,9 +162,9 @@ export function useWorkbench(edition) {
     return result
   }
   async function control(value) {
+    if (controlBusy.value) return
     if (value === 'stop') {
       // 模拟任务只走调度接口，真实设备仍独立发送急停，不受其他请求阻塞。
-      if (!controls.value.canStop) return
       try {
         if (!state.status.simulation || state.health.runtime === 'offline_preview') {
           await request('/device/command', 'POST', { command: '!STOP', confirmed: true })
@@ -176,12 +176,6 @@ export function useWorkbench(edition) {
       } catch (error) { log(error.message, 'error') }
       return
     }
-    if (controlBusy.value) return
-    const policy = controls.value
-    if ((value === 'pause' && !policy.canPause) || (value === 'resume' && !policy.canResume)) {
-      log(value === 'pause' ? '当前状态不能暂停，请核对设备反馈' : '当前状态不能恢复，请核对设备及残留任务', 'error')
-      return
-    }
     controlBusy.value = true
     try {
       const identifier = state.status.active_task_id || null
@@ -191,7 +185,7 @@ export function useWorkbench(edition) {
         if (!await confirm(emergency ? '解除急停' : '继续已暂停动作', emergency
           ? '请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。'
           : '将继续当前暂停的动作或任务，请确认已松手且运动区域安全。')) return
-        if (!sameDevice(before, state.status) || !controls.value.canResume || controls.value.emergency !== emergency ||
+        if (!sameDevice(before, state.status) || controls.value.emergency !== emergency ||
           (state.status.active_task_id || null) !== identifier) {
           throw new Error('设备状态已变化，本次未发送恢复指令，请重新核对')
         }

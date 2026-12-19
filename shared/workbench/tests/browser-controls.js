@@ -37,7 +37,7 @@ async () => {
   try {
     qa.override = { ...base, state: 'PAUSE_PENDING' }
     await waitFor(() => statusName() === '暂停中', '暂停处理中显示错误')
-    if (!button('resume').disabled || !button('pause').disabled) throw new Error('暂停未确认前不能恢复')
+    if (button('resume').disabled || button('pause').disabled || button('stop').disabled) throw new Error('暂停请求期间控制按钮不应禁用')
     if (!document.querySelector('.teaching-playback-button').disabled) throw new Error('暂停处理中不应允许新回放')
 
     qa.override = { ...base, state: 'PAUSED' }
@@ -61,7 +61,7 @@ async () => {
     await confirm()
     await waitFor(() => document.querySelector('[role="log"]').textContent.includes('设备状态已变化'), '状态变化未阻止旧恢复确认')
     if (controls.length) throw new Error('过期确认不应提交指令')
-    await waitFor(() => !button('resume').disabled, '无残留急停不能独立恢复')
+    await waitFor(() => !button('resume').disabled, '急停状态恢复按钮不可用')
     if (!button('resume').textContent.includes('解除急停')) throw new Error('急停恢复按钮名称错误')
     button('resume').click()
     await waitFor(dialog, '解除急停缺少确认')
@@ -71,7 +71,7 @@ async () => {
     await waitFor(() => controls.length === 1 && !button('resume').disabled, '未完成独立急停恢复')
     if (controls[0].command !== '!RESUME') throw new Error('解除急停路由错误')
     qa.override = { ...qa.override, queue: 2 }
-    await waitFor(() => button('resume').disabled, '急停有残留队列时不应允许恢复')
+    await waitFor(() => !button('resume').disabled, '急停有残留队列时恢复按钮被禁用')
 
     // 普通请求等待期间仍应允许独立提交暂停、恢复和急停。
     qa.override = { ...base, state: 'NORMAL', active: false, queue: 0 }

@@ -5036,30 +5036,18 @@
 		};
 	}
 	// ../../test/cs/source/controls.mjs
-	var terminalStates = /* @__PURE__ */ new Set([
-		"succeeded",
-		"failed",
-		"stopped",
-		"canceled",
-		"interrupted"
-	]);
 	function controlState(status = {}, task = null) {
 		const taskActive = Boolean(status.active_task_id);
 		const taskState = task?.id === status.active_task_id ? task?.state : null;
 		const emergency = status.state === "EMERGENCY_STOP";
 		const pending = status.state === "PAUSE_PENDING";
-		const paused = !emergency && !pending && (status.state === "PAUSED" || taskActive && taskState === "paused");
-		const fault = status.fault && !["none", "unknown"].includes(status.fault);
-		const offline = (status.nodes || []).some((node) => !node.online);
-		const blocked = !status.connected || fault || offline || status.teaching;
-		const moving = Boolean(status.active || status.queue || taskActive && !terminalStates.has(taskState));
 		return {
 			emergency,
 			pending,
-			paused,
-			canStop: Boolean(status.connected),
-			canPause: Boolean(!blocked && !status.requires_review && !emergency && !pending && !paused && moving),
-			canResume: Boolean(!blocked && (emergency ? !taskActive && !status.active && !status.queue : paused && !status.requires_review)),
+			paused: !emergency && !pending && (status.state === "PAUSED" || taskActive && taskState === "paused"),
+			canStop: true,
+			canPause: true,
+			canResume: true,
 			resumeLabel: emergency ? "解除急停" : "继续运行",
 			resumeTitle: emergency ? "核对现场及残留任务后解除急停，不自动重放程序" : pending ? "等待设备确认已暂停" : "继续已暂停的动作或任务"
 		};
@@ -6313,8 +6301,8 @@
 			return result;
 		}
 		async function control(value) {
+			if (controlBusy.value) return;
 			if (value === "stop") {
-				if (!controls.value.canStop) return;
 				try {
 					if (!state.status.simulation || state.health.runtime === "offline_preview") await request("/device/command", "POST", {
 						command: "!STOP",
@@ -6330,12 +6318,6 @@
 				}
 				return;
 			}
-			if (controlBusy.value) return;
-			const policy = controls.value;
-			if (value === "pause" && !policy.canPause || value === "resume" && !policy.canResume) {
-				log(value === "pause" ? "当前状态不能暂停，请核对设备反馈" : "当前状态不能恢复，请核对设备及残留任务", "error");
-				return;
-			}
 			controlBusy.value = true;
 			try {
 				const identifier = state.status.active_task_id || null;
@@ -6343,7 +6325,7 @@
 					const before = state.status;
 					const emergency = controls.value.emergency;
 					if (!await confirm(emergency ? "解除急停" : "继续已暂停动作", emergency ? "请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。" : "将继续当前暂停的动作或任务，请确认已松手且运动区域安全。")) return;
-					if (!sameDevice(before, state.status) || !controls.value.canResume || controls.value.emergency !== emergency || (state.status.active_task_id || null) !== identifier) throw new Error("设备状态已变化，本次未发送恢复指令，请重新核对");
+					if (!sameDevice(before, state.status) || controls.value.emergency !== emergency || (state.status.active_task_id || null) !== identifier) throw new Error("设备状态已变化，本次未发送恢复指令，请重新核对");
 				}
 				const result = identifier ? await request(`/tasks/${identifier}/control`, "POST", { command: value }) : await request("/device/command", "POST", {
 					command: value === "pause" ? "!PAUSE" : "!RESUME",
@@ -6495,17 +6477,15 @@
 		"disabled"
 	];
 	var _hoisted_12$4 = { class: "toolbar-button-code" };
-	var _hoisted_13$4 = ["disabled"];
-	var _hoisted_14$4 = ["disabled"];
-	var _hoisted_15$3 = ["disabled", "title"];
-	var _hoisted_16$3 = {
+	var _hoisted_13$4 = ["title"];
+	var _hoisted_14$4 = {
 		class: "toolbar-status-group",
 		role: "group",
 		"aria-label": "连接状态与机械臂状态"
 	};
-	var _hoisted_17$3 = { class: "toolbar-status-card" };
-	var _hoisted_18$3 = { class: "toolbar-status-card" };
-	var _hoisted_19$2 = ["title"];
+	var _hoisted_15$3 = { class: "toolbar-status-card" };
+	var _hoisted_16$3 = { class: "toolbar-status-card" };
+	var _hoisted_17$3 = ["title"];
 	function render$5(_ctx, _cache, $props, $setup, $data, $options) {
 		return openBlock(), createElementBlock("div", _hoisted_1$6, [
 			createBaseVNode("div", _hoisted_2$6, [
@@ -6560,24 +6540,21 @@
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--stop",
-					disabled: !_ctx.bench.controls.value.canStop,
 					onClick: _cache[4] || (_cache[4] = ($event) => _ctx.bench.control("stop"))
-				}, [_cache[9] || (_cache[9] = createBaseVNode("span", { class: "toolbar-button-code" }, "!STOP", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.state.status.simulation ? "停止模拟" : "软件急停"), 1)], 8, _hoisted_13$4),
+				}, [_cache[9] || (_cache[9] = createBaseVNode("span", { class: "toolbar-button-code" }, "!STOP", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.state.status.simulation ? "停止模拟" : "软件急停"), 1)]),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--pause",
-					disabled: !_ctx.bench.controls.value.canPause || _ctx.bench.controlBusy.value,
 					onClick: _cache[5] || (_cache[5] = ($event) => _ctx.bench.control("pause"))
-				}, [..._cache[10] || (_cache[10] = [createBaseVNode("span", { class: "toolbar-button-code" }, "!PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])], 8, _hoisted_14$4),
+				}, [..._cache[10] || (_cache[10] = [createBaseVNode("span", { class: "toolbar-button-code" }, "!PAUSE", -1), createBaseVNode("span", null, "暂停", -1)])]),
 				createBaseVNode("button", {
 					type: "button",
 					class: "toolbar-button toolbar-button--resume",
-					disabled: !_ctx.bench.controls.value.canResume || _ctx.bench.controlBusy.value,
 					title: _ctx.bench.controls.value.resumeTitle,
 					onClick: _cache[6] || (_cache[6] = ($event) => _ctx.bench.control("resume"))
-				}, [_cache[11] || (_cache[11] = createBaseVNode("span", { class: "toolbar-button-code" }, "!RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel || "继续运行"), 1)], 8, _hoisted_15$3)
+				}, [_cache[11] || (_cache[11] = createBaseVNode("span", { class: "toolbar-button-code" }, "!RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel || "继续运行"), 1)], 8, _hoisted_13$4)
 			]),
-			createBaseVNode("div", _hoisted_16$3, [createBaseVNode("div", _hoisted_17$3, [_cache[12] || (_cache[12] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("span", { class: normalizeClass(["toolbar-status-value", { "is-connected": _ctx.connected }]) }, toDisplayString(_ctx.connected ? "已连接" : "未连接"), 3)]), createBaseVNode("div", _hoisted_18$3, [_cache[13] || (_cache[13] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("span", {
+			createBaseVNode("div", _hoisted_14$4, [createBaseVNode("div", _hoisted_15$3, [_cache[12] || (_cache[12] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("span", { class: normalizeClass(["toolbar-status-value", { "is-connected": _ctx.connected }]) }, toDisplayString(_ctx.connected ? "已连接" : "未连接"), 3)]), createBaseVNode("div", _hoisted_16$3, [_cache[13] || (_cache[13] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("span", {
 				class: normalizeClass(["toolbar-status-value", {
 					"is-arm-stopped": [
 						"急停",
@@ -6589,7 +6566,7 @@
 					"is-arm-disabled": _ctx.robotState === "失能"
 				}]),
 				title: _ctx.bench.robotName.value
-			}, toDisplayString(_ctx.robotState), 11, _hoisted_19$2)])])
+			}, toDisplayString(_ctx.robotState), 11, _hoisted_17$3)])])
 		]);
 	}
 	// \0plugin-vue:export-helper
