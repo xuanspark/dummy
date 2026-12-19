@@ -483,22 +483,28 @@ code {
   }
 }
 
-/* 桌面端固定为 800 × 800，内容超出时在页面内部滚动。 */
+/* 整个页面固定为 800 × 800，内容超出时在主容器内部滚动。 */
+html,
+body,
+#app {
+  width: 800px;
+  height: 800px;
+  min-width: 800px;
+  min-height: 800px;
+  margin: 0;
+  overflow: hidden;
+}
+
 .app-shell {
   width: 800px;
   height: 800px;
-  max-width: calc(100vw - 24px);
+  max-width: none;
+  min-width: 800px;
   min-height: 0;
-  margin: 0 auto;
+  margin: 0;
   padding: 28px 24px 32px;
   overflow-x: hidden;
   overflow-y: auto;
-}
-
-@media (max-width: 824px) {
-  .app-shell {
-    width: calc(100vw - 24px);
-  }
 }
 
 select {
