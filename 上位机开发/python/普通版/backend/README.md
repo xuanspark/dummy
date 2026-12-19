@@ -5,12 +5,12 @@
 ## 运行
 
 ```powershell
-cd 后端
+cd backend
 python -m pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8136
 ```
 
-构建前端后浏览器访问 `http://127.0.0.1:8136/`。默认数据库位于 `后端/data/teach.db`，可使用 `TEACH_DB_PATH` 指定其他路径。
+构建前端后浏览器访问 `http://127.0.0.1:8136/`。默认数据库位于 `backend/data/teach.db`，可使用 `TEACH_DB_PATH` 指定其他路径。
 
 ## 结构
 

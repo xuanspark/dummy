@@ -8,9 +8,9 @@ Windows 上的项目使用 Python 3.11 检查普通工具；ROS 后端按 Linux 
 
 ```bash
 source /opt/ros/humble/setup.bash
-source 上位机开发/python/ros版/后端/ros2_ws/install/setup.bash
+source 上位机开发/python/ros版/backend/ros2_ws/install/setup.bash
 python3 devtools/ros_editor_env.py export \
-  --install-root 上位机开发/python/ros版/后端/ros2_ws/install \
+  --install-root 上位机开发/python/ros版/backend/ros2_ws/install \
   --output ros-editor.tar.gz
 ```
 

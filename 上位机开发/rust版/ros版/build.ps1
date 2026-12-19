@@ -6,8 +6,8 @@
     [switch]$SkipFrontend
 )
 $ErrorActionPreference = 'Stop'
-$api = Join-Path $PSScriptRoot '后端'
-$ui = Join-Path $PSScriptRoot '前端'
+$api = Join-Path $PSScriptRoot 'backend'
+$ui = Join-Path $PSScriptRoot 'frontend'
 $meta = Get-Content -Encoding UTF8 (Join-Path $ui 'package.json') -Raw | ConvertFrom-Json
 $version = $meta.version
 if (-not $OutputDir) { $OutputDir = Join-Path $PSScriptRoot "artifacts\$version" }

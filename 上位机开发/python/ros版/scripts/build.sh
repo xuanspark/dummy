@@ -26,11 +26,7 @@ cd "$TEACH_ROOT"
 .venv/bin/python -c 'import rclpy, robot_interfaces, robot_nodes, robot_core, robot_link, app; print("ROS 2 与后端依赖检查通过")'
 
 if [[ "${TEACH_BUILD_FRONTEND:-0}" == 1 ]]; then
-  if [[ -d "$TEACH_ROOT/前端" ]]; then
-    cd "$TEACH_ROOT/前端"
-  else
-    cd "$TEACH_ROOT/frontend"
-  fi
+  cd "$TEACH_ROOT/frontend"
   npm ci
   npm run build
 fi

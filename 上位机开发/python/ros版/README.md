@@ -25,8 +25,8 @@ Windows 桌面程序通过 HTTP 与 WebSocket 转发到已有的 ROS 2 网关，
 在本版目录构建前端并安装 WebView2 运行库后，使用本版 Python 环境执行：
 
 ```powershell
-python -m pip install -r 后端/requirements-desktop.txt
-python 后端/desktop.py
+python -m pip install -r backend/requirements-desktop.txt
+python backend/desktop.py
 ```
 
 默认桌面数据目录为 `%LOCALAPPDATA%\T3\python-ros2`，可通过 `T3_DATA_DIR` 指定。ROS 程序库由虚拟机上的网关独立保存。桌面窗口关闭前检查设备和任务状态，关闭窗口不停止 ROS 网关。
@@ -37,7 +37,7 @@ python 后端/desktop.py
 
 ## 虚拟机运行入口
 
-Windows 保留 `前端` 和 `后端`。部分 Humble 环境的 rosidl 无法解析中文路径，Linux 部署时将这两个目录分别复制为 `frontend` 和 `backend`，默认部署根目录为 `/opt/t3/py2`。其他路径可用 `TEACH_ROOT` 和 `TEACH_BACKEND` 指定绝对路径。服务默认监听虚拟机本地 `127.0.0.1:8016`，宿主机可使用端口转发访问。
+Windows 和 Linux 均使用 `frontend` 和 `backend`。默认部署根目录为 `/opt/t3/py2`，其他路径可用 `TEACH_ROOT` 和 `TEACH_BACKEND` 指定绝对路径。服务默认监听虚拟机本地 `127.0.0.1:8016`，宿主机可使用端口转发访问。
 
 详细步骤见 `docs/虚拟机部署说明.md`。构建与启动脚本默认使用 Humble，默认 ROS 域为 26，测试使用域 27；DDS 通信限制在虚拟机本机，宿主机通过 HTTP / WebSocket 访问。
 
@@ -54,8 +54,8 @@ bash scripts/run.sh
 
 ```text
 ros版/
-├── 前端/                          # ROS 2 版工作台入口和 Vite 配置
-├── 后端/
+├── frontend/                      # ROS 2 版工作台入口和 Vite 配置
+├── backend/
 │   ├── app/api/                    # HTTP 接口
 │   ├── app/core/store.py           # SQLite
 │   ├── app/core/ros_gateway.py     # ROS 2 网关节点
@@ -87,7 +87,7 @@ bash scripts/run.sh
 
 浏览器访问 `http://127.0.0.1:8016/`。默认 `TEACH_RUNTIME=ros2_embedded`，后端创建并管理三个 ROS 2 节点，节点之间仍通过真实 Topic、Service、Action 通信。缺少 ROS 2 或消息接口时明确报错，不会自动退回本地模拟。
 
-Windows 下也需要先安装并编译匹配的 ROS 2 环境，在已加载 ROS 2 的终端进入 `后端/ros2_ws` 执行 `colcon build --merge-install`，再加载 `install/local_setup.ps1`，安装后端依赖并启动。Windows ROS 2 构建流程本轮尚未验证。
+Windows 下也需要先安装并编译匹配的 ROS 2 环境，在已加载 ROS 2 的终端进入 `backend/ros2_ws` 执行 `colcon build --merge-install`，再加载 `install/local_setup.ps1`，安装后端依赖并启动。Windows ROS 2 构建流程本轮尚未验证。
 
 这里的“统一启动”仅指进程内统一管理三节点，**尚未生成包含 ROS 2 运行库的免安装发行包**。
 
@@ -125,7 +125,7 @@ ros2 launch robot_nodes fastapi_bridge.launch.py base_url:=http://127.0.0.1:8016
 ROS 2 版 Vite 使用 `5176` 端口，默认将 `/api` 和 `/ws` 转发至 `127.0.0.1:8016`。普通版使用 `5177 → 8136`。若后端位于虚拟机，请在启动 Vite 前将 `T3_BACKEND_URL` 设为可访问的后端地址。
 
 ```bash
-cd 前端
+cd frontend
 npm run dev
 ```
 
@@ -140,8 +140,8 @@ Windows PowerShell 使用 `npm.cmd run dev`。浏览器访问 `http://127.0.0.1:
 ```powershell
 # 在 ros版 下执行
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r 后端/requirements-dev.txt -e 后端/ros2_ws/src/robot_core -e 后端
-.\.venv\Scripts\python.exe -m pytest 后端/tests -q --junitxml=artifacts/unit-results.xml
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt -e backend/ros2_ws/src/robot_core -e backend
+.\.venv\Scripts\python.exe -m pytest backend/tests -q --junitxml=artifacts/unit-results.xml
 ```
 
 实际 ROS 2 集成测试需在构建并加载工作区后执行：
@@ -152,7 +152,7 @@ bash scripts/verify.sh
 
 `robot_tests` 使用独立测试域启动驱动与调度进程；网关测试验证内嵌三节点的 HTTP 到 Action 链路。缺少 `rclpy` 时，网关集成测试明确跳过，跳过不等于通过。
 
-若只验收页面，可在 `后端/` 下显式启动测试夹具：
+若只验收页面，可在 `backend/` 下显式启动测试夹具：
 
 ```powershell
 ..\.venv\Scripts\python.exe -m uvicorn tests.preview_app:create_preview_app --factory --host 127.0.0.1 --port 8016

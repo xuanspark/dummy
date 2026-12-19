@@ -9,7 +9,7 @@
 1. 启动后端：
 
    ```powershell
-   cd 后端
+   cd backend
    python -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
    .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8136
@@ -18,22 +18,22 @@
 2. 启动前端开发服务器：
 
    ```powershell
-   cd 前端
+   cd frontend
    npm.cmd ci
    npm.cmd run dev
    ```
 
 3. 打开 `http://127.0.0.1:5177/`。
 
-单进程运行时，先在前端执行 `npm.cmd run build`，再从 `后端` 启动服务，自动托管 `前端/dist`。
+单进程运行时，先在 `frontend` 执行 `npm.cmd run build`，再从 `backend` 启动服务，自动托管 `frontend/dist`。
 
 ## Windows 桌面版
 
 桌面入口需要 WebView2 运行库。先在本版目录构建前端，再使用专属 Python 环境执行：
 
 ```powershell
-python -m pip install -r 后端/requirements-desktop.txt
-python 后端/desktop.py
+python -m pip install -r backend/requirements-desktop.txt
+python backend/desktop.py
 ```
 
 默认数据目录为 `%LOCALAPPDATA%\T3\python-local`，包含程序库 `teach.db`、串口日志和窗口配置。可用 `T3_DATA_DIR` 指定独立目录。程序绑定本机回环地址，不会自动连接串口。窗口关闭前检查活动任务、排队状态、示教、使能及待复核标记，关闭窗口不会发送回零、急停或失能指令。
@@ -56,6 +56,6 @@ python 后端/desktop.py
 ## 测试
 
 ```powershell
-cd 后端
+cd backend
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```

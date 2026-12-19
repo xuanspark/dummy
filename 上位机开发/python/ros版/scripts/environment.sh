@@ -5,10 +5,7 @@ TEACH_ROOT="${TEACH_ROOT:-$(dirname -- "${BASH_SOURCE[0]}")/..}"
 TEACH_ROOT="$(cd -- "$TEACH_ROOT" && pwd)" || return 1
 # Humble 的 rosidl 在部分系统无法解析中文绝对路径，部署包可使用纯英文目录。
 if [[ -z "${TEACH_BACKEND:-}" ]]; then
-  TEACH_BACKEND="$TEACH_ROOT/后端"
-  if [[ ! -d "$TEACH_BACKEND" && -d "$TEACH_ROOT/backend" ]]; then
-    TEACH_BACKEND="$TEACH_ROOT/backend"
-  fi
+  TEACH_BACKEND="$TEACH_ROOT/backend"
 fi
 TEACH_BACKEND="$(cd -- "$TEACH_BACKEND" && pwd)" || return 1
 TEACH_WS="$TEACH_BACKEND/ros2_ws"

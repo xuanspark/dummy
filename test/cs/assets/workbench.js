@@ -1,5 +1,5 @@
 (function() {
-	// ../../上位机开发/python/普通版/前端/node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../上位机开发/python/普通版/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// ../../上位机开发/python/普通版/前端/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../上位机开发/python/普通版/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// ../../上位机开发/python/普通版/前端/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../上位机开发/python/普通版/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// ../../上位机开发/python/普通版/前端/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../上位机开发/python/普通版/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors

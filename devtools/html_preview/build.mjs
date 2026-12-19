@@ -7,8 +7,8 @@ import { inspectSync, syncCopies } from './sync.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const output = join(root, 'test/cs')
-const localPath = '上位机开发/python/普通版/前端'
-const rosPath = '上位机开发/python/ros版/前端'
+const localPath = '上位机开发/python/普通版/frontend'
+const rosPath = '上位机开发/python/ros版/frontend'
 const frontend = join(root, localPath)
 export const previewEntries = [localPath, rosPath].flatMap(dir => [dir + '/package.json', dir + '/LiveApp.vue'])
 const hash = value => createHash('sha256').update(value).digest('hex')

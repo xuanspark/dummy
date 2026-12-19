@@ -4,7 +4,7 @@ fn main() {
     if env::var_os("CARGO_FEATURE_DESKTOP").is_none() {
         return;
     }
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../前端/dist");
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../frontend/dist");
     println!("cargo:rerun-if-changed={}", dir.display());
     let html = fs::read_to_string(dir.join("index.html")).expect("请先构建本版前端");
     let mut paths = vec!["/index.html".to_owned(), "/favicon.svg".to_owned()];

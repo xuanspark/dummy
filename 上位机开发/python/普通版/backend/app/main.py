@@ -101,7 +101,7 @@ def create_app(settings=None, *, serve_frontend=True):
             listeners.discard(changed)
             logs.close()
 
-    frontend_dist = Path(__file__).resolve().parents[2] / "前端" / "dist"
+    frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
     if serve_frontend and frontend_dist.is_dir():
         application.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
     return application

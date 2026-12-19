@@ -13,8 +13,8 @@ param(
 $ErrorActionPreference = "Stop"
 $ProductName = "T3普通版"
 $Root = $PSScriptRoot
-$FrontDir = Join-Path $Root "前端"
-$BackDir = Join-Path $Root "后端"
+$FrontDir = Join-Path $Root "frontend"
+$BackDir = Join-Path $Root "backend"
 $Assets = Join-Path $FrontDir "dist"
 $BuildDir = Join-Path $Root ("artifacts\" + (Get-Date -Format "yyyyMMdd-HHmmss-fff"))
 if (-not $OutputDir) { $OutputDir = $BuildDir }
