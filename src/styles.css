@@ -483,6 +483,24 @@ code {
   }
 }
 
+/* 桌面端固定为 800 × 800，内容超出时在页面内部滚动。 */
+.app-shell {
+  width: 800px;
+  height: 800px;
+  max-width: calc(100vw - 24px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 28px 24px 32px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (max-width: 824px) {
+  .app-shell {
+    width: calc(100vw - 24px);
+  }
+}
+
 select {
   width: 100%;
   min-height: 44px;
