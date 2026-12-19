@@ -101,8 +101,26 @@
               <thead>
                 <tr>
                   <th>点位</th>
-                  <th v-for="axis in 6" :key="axis">J{{ axis }}<small>°</small></th>
-                  <th>手爪<small>%</small></th>
+                  <th v-for="axis in 6" :key="axis" class="teaching-axis-header">
+                    <div class="teaching-axis-title">
+                      <span>J{{ axis }}</span>
+                      <small>°</small>
+                    </div>
+                    <div class="teaching-axis-limits" :title="`最小值 ${jointLimits[axis - 1][0]}°，最大值 ${jointLimits[axis - 1][1]}°`">
+                      <span>最小 {{ jointLimits[axis - 1][0] }}</span>
+                      <span>最大 {{ jointLimits[axis - 1][1] }}</span>
+                    </div>
+                  </th>
+                  <th class="teaching-axis-header">
+                    <div class="teaching-axis-title">
+                      <span>手爪</span>
+                      <small>%</small>
+                    </div>
+                    <div class="teaching-axis-limits" title="手爪开度范围：最小值 0%，最大值 100%">
+                      <span>最小 0</span>
+                      <span>最大 100</span>
+                    </div>
+                  </th>
                   <th>程序速度<small>%</small></th>
                   <th>操作</th>
                 </tr>
