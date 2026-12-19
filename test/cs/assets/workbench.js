@@ -8277,13 +8277,13 @@
 					class: "teaching-axis-header"
 				}, [createBaseVNode("div", _hoisted_32, [createBaseVNode("span", null, "J" + toDisplayString(axis), 1), _cache[35] || (_cache[35] = createBaseVNode("small", null, "°", -1))]), createBaseVNode("div", {
 					class: "teaching-axis-limits",
-					title: `最小值 ${_ctx.jointLimits[axis - 1][0]}°，最大值 ${_ctx.jointLimits[axis - 1][1]}°`
-				}, [createBaseVNode("span", null, "最小 " + toDisplayString(_ctx.jointLimits[axis - 1][0]), 1), createBaseVNode("span", null, "最大 " + toDisplayString(_ctx.jointLimits[axis - 1][1]), 1)], 8, _hoisted_33)]);
+					title: `${_ctx.jointLimits[axis - 1][0]}~${_ctx.jointLimits[axis - 1][1]}°`
+				}, [createBaseVNode("span", null, toDisplayString(_ctx.jointLimits[axis - 1][0]) + "~" + toDisplayString(_ctx.jointLimits[axis - 1][1]), 1)], 8, _hoisted_33)]);
 			}), 64)),
 			_cache[37] || (_cache[37] = createBaseVNode("th", { class: "teaching-axis-header" }, [createBaseVNode("div", { class: "teaching-axis-title" }, [createBaseVNode("span", null, "手爪"), createBaseVNode("small", null, "%")]), createBaseVNode("div", {
 				class: "teaching-axis-limits",
-				title: "手爪开度范围：最小值 0%，最大值 100%"
-			}, [createBaseVNode("span", null, "最小 0"), createBaseVNode("span", null, "最大 100")])], -1)),
+				title: "0~100%"
+			}, [createBaseVNode("span", null, "0~100")])], -1)),
 			_cache[38] || (_cache[38] = createBaseVNode("th", null, [createTextVNode("程序速度"), createBaseVNode("small", null, "%")], -1)),
 			_cache[39] || (_cache[39] = createBaseVNode("th", null, "操作", -1))
 		])]), createBaseVNode("tbody", null, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.points, (point, index) => {
@@ -8899,6 +8899,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.2.2" : "2.2.2"
+		version: edition === "ros2" ? "1.2.3" : "2.2.3"
 	}).mount("#app");
 })();
