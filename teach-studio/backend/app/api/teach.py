@@ -17,7 +17,8 @@ def list_programs(request: Request):
 @router.post("/programs", status_code=201)
 def create_program(body: ProgramBody, request: Request):
     return request.app.state.store.save_program(
-        body.name, body.note, [point.model_dump() for point in body.points]
+        body.name, body.note, [point.model_dump() for point in body.points],
+        program_speed=body.program_speed,
     )
 
 
@@ -30,7 +31,7 @@ def get_program(program_id: int, request: Request):
 def update_program(program_id: int, body: ProgramBody, request: Request):
     return request.app.state.store.save_program(
         body.name, body.note, [point.model_dump() for point in body.points],
-        program_id, body.expected_revision,
+        program_id, body.expected_revision, body.program_speed,
     )
 
 
@@ -102,15 +103,19 @@ def record_point(program_id: int, request: Request, include_hand: bool = True):
     }
     return store.save_program(
         program["name"], program["note"], [*program["points"], point],
-        program_id, program["revision"],
+        program_id, program["revision"], program["program_speed"],
     )
 
 
 @router.post("/programs/{program_id}/run", status_code=202)
 def run(program_id: int, body: RunBody, request: Request):
+    program = request.app.state.store.get_program(program_id)
+    options = body.model_dump()
+    if options["program_speed"] is None:
+        options["program_speed"] = program["program_speed"]
     snapshot = {
-        "program": request.app.state.store.get_program(program_id),
-        "options": body.model_dump(),
+        "program": program,
+        "options": options,
     }
     task_id = request.app.state.runtime.submit(snapshot)
     return {"task_id": task_id, "message": "任务已提交，请查询最终结果"}

@@ -1,8 +1,13 @@
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { newPoint, request } from '../api.js'
 
-function programData({ name, note, points }) {
-  return { name: name.trim(), note: note || '', points }
+function programData({ name, note, points, playback, program_speed }) {
+  return {
+    name: name.trim(),
+    note: note || '',
+    program_speed: Number(playback?.program_speed ?? program_speed ?? 5),
+    points,
+  }
 }
 
 export function usePrograms(bench) {
@@ -29,15 +34,18 @@ export function usePrograms(bench) {
   let nextKey = 0
 
   function makeRow(value) {
+    const storedPlayback = value.playback || {}
+    const rowPlayback = {
+      loops: 1,
+      speed_scale: 1,
+      start_index: 0,
+      program_speed: value.program_speed ?? 5,
+      ...storedPlayback,
+    }
     return {
       ...value,
       key: ++nextKey,
-      playback: {
-        loops: 1,
-        speed_scale: 1,
-        start_index: 0,
-        ...(value.playback || {}),
-      },
+      playback: rowPlayback,
       dirty: value.id == null,
     }
   }
@@ -57,6 +65,7 @@ export function usePrograms(bench) {
     if (row.id != null && !row.dirty) {
       const saved = await request(`/programs/${row.id}`)
       Object.assign(row, saved, { dirty: false })
+      row.playback.program_speed = saved.program_speed ?? row.playback.program_speed ?? 5
       row.playback.start_index = Math.min(row.playback.start_index, Math.max(0, row.points.length - 1))
     }
     focus(index)
@@ -116,6 +125,7 @@ export function usePrograms(bench) {
       ? await request('/programs', 'POST', body)
       : await request(`/programs/${row.id}`, 'PUT', { ...body, expected_revision: row.revision })
     Object.assign(row, saved, { dirty: false })
+    row.playback.program_speed = saved.program_speed ?? body.program_speed
     return saved
   }
 

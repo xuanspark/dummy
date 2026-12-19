@@ -22,6 +22,7 @@ class PointBody(StrictModel):
 class ProgramBody(StrictModel):
     name: str = Field(min_length=1, max_length=100)
     note: str = Field(default="", max_length=2000)
+    program_speed: float = Field(default=5, gt=0, le=100)
     points: list[PointBody] = Field(default_factory=list, max_length=1000)
     expected_revision: int | None = Field(default=None, ge=1)
 
@@ -30,6 +31,7 @@ class RunBody(StrictModel):
     loops: int = Field(default=1, ge=1, le=999, strict=True)
     speed_scale: float = Field(default=1.0, ge=0.1, le=3)
     start_index: int = Field(default=0, ge=0, strict=True)
+    program_speed: float | None = Field(default=None, gt=0, le=100)
 
 
 class ControlBody(StrictModel):

@@ -1,5 +1,6 @@
 """顺序点位调度；暂停在动作边界生效，停止与取消可打断模拟动作。"""
 
+from dataclasses import replace
 import threading
 import time
 
@@ -57,11 +58,11 @@ class RunControl:
                 remaining -= time.monotonic() - started
 
 
-def run_program(device, points, control, emit, loops=1, speed_scale=1.0, start_index=0):
+def run_program(device, points, control, emit, loops=1, speed_scale=1.0, start_index=0, program_speed=None):
     """设备接口由本地模拟器或 ROS 2 单步 Action 客户端实现。"""
     from .models import validate_program
 
-    validate_program(points, loops, speed_scale, start_index)
+    validate_program(points, loops, speed_scale, start_index, program_speed)
     completed = 0
     started = time.monotonic()
     current_index = start_index
@@ -83,7 +84,8 @@ def run_program(device, points, control, emit, loops=1, speed_scale=1.0, start_i
             for current_index in range(start_index, len(points)):
                 control.wait(on_pause=lambda: report("paused", "已在动作边界暂停"))
                 report("running", "正在执行点位")
-                device.execute(points[current_index], speed_scale, control)
+                point = replace(points[current_index], speed=program_speed) if program_speed is not None else points[current_index]
+                device.execute(point, speed_scale, control)
                 report("dwelling", "正在执行点位停留")
                 control.wait(
                     points[current_index].dwell_ms / 1000,

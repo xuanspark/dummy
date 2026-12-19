@@ -54,6 +54,20 @@ def test_sequence_hand_actions_and_loops():
     assert robot.snapshot()["joints_deg"][0] == 10
 
 
+def test_program_speed_overrides_each_point_without_mutating_point_speed():
+    robot = SimulatedRobot(step_seconds=0.001)
+    points = [
+        Point(HOME_JOINTS, speed=2),
+        Point((10, 0, 90, 0, 0, 0), speed=9),
+    ]
+    state, completed, _ = run_program(
+        robot, points, RunControl(), lambda event: None, program_speed=12, speed_scale=0.5,
+    )
+    assert (state, completed) == ("succeeded", 2)
+    assert [command.rsplit(',', 1)[-1] for command in robot.commands] == ["6.0000", "6.0000"]
+    assert [point.speed for point in points] == [2, 9]
+
+
 def test_teach_uses_required_commands_and_blocks_motion():
     robot = SimulatedRobot(step_seconds=0.001)
     robot.set_teach(True)

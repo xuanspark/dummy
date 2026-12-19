@@ -58,13 +58,16 @@ class Point:
         return asdict(self)
 
 
-def validate_program(points, loops=1, speed_scale=1.0, start_index=0):
+def validate_program(points, loops=1, speed_scale=1.0, start_index=0, program_speed=None):
     if not 1 <= len(points) <= 1000:
         raise ValueError("程序必须包含 1～1000 个点位")
     integer(loops, "循环次数", 1, 999)
     integer(start_index, "起始点下标", 0, len(points) - 1)
     finite_number(speed_scale, "速度倍率", 0.1, 3.0)
 
+
+    if program_speed is not None:
+        finite_number(program_speed, "程序速度", 0.1, 100.0)
 
 def motion_command(point, speed_scale=1.0):
     finite_number(speed_scale, "速度倍率", 0.1, 3.0)

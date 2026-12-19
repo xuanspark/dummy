@@ -36,6 +36,26 @@ def test_program_run_history_and_settings(client, point_data):
     assert len(client.get('/api/settings/limits').json()["joints"]) == 6
 
 
+def test_program_speed_is_separate_from_point_speed(client, point_data):
+    first = {**point_data, "speed": 2}
+    second = {**point_data, "joints_deg": [10, 0, 90, 0, 0, 0], "speed": 8}
+    response = client.post(
+        "/api/programs", json={"name": "程序速度", "program_speed": 12, "points": [first, second]},
+    )
+    assert response.status_code == 201
+    program = response.json()
+    assert program["program_speed"] == 12
+    assert [point["speed"] for point in program["points"]] == [2, 8]
+    task_id = client.post(f"/api/programs/{program['id']}/run", json={}).json()["task_id"]
+    assert wait_task(client, task_id, {"succeeded"})["state"] == "succeeded"
+    commands = client.app.state.runtime.device.commands
+    assert [command.rsplit(",", 1)[-1] for command in commands] == ["12.0000", "12.0000"]
+    client.put("/api/settings", json={"edit_speed_limit": 100})
+    single_id = client.post("/api/motion", json={**first, "speed": 2}).json()["task_id"]
+    assert wait_task(client, single_id, {"succeeded"})["state"] == "succeeded"
+    assert client.app.state.runtime.device.commands[-1].rsplit(",", 1)[-1] == "2.0000"
+
+
 def test_disabled_device_cannot_create_a_task(client, point_data):
     device = client.app.state.runtime.device
     device.enabled = False

@@ -48,6 +48,7 @@ export default {
     const library = usePrograms(bench)
     const { busy, points, currentProgram, selectedPoint, playback, markEdited, saveData } = library
     const playbackTaskId = ref(null)
+    const playbackTaskMode = ref(null)
     const deviceIdle = computed(() => visible.value && !state.serviceOffline && state.status.connected &&
       !state.status.active_task_id && !state.status.active && !state.status.queue && !activeFault(state.status) &&
       !bench.controls.value.paused && !bench.controls.value.pending &&
@@ -89,10 +90,17 @@ export default {
     function handlePlaybackTask(task) {
       if (!playbackTaskId.value || task?.id !== playbackTaskId.value) return
       if (task.state === 'succeeded') {
-        resetPlaybackPosition()
+        if (playbackTaskMode.value === 'program') resetPlaybackPosition()
         playbackTaskId.value = null
+        playbackTaskMode.value = null
         return
       }
+      if (terminalTaskStates.has(task.state)) {
+        playbackTaskId.value = null
+        playbackTaskMode.value = null
+        return
+      }
+      if (playbackTaskMode.value !== 'program') return
       syncPlaybackPosition(task)
     }
 
@@ -210,8 +218,9 @@ export default {
       if (!canRun.value || !points.value.length) return
       const options = { ...playback.value }
       if (!point && (!Number.isInteger(options.loops) || options.loops < 1 || options.loops > 999 ||
-        !Number.isFinite(options.speed_scale) || options.speed_scale < 0.1 || options.speed_scale > 3)) {
-        bench.log('循环次数请输入 1～999 的整数，倍率请输入 0.1～3', 'error')
+        !Number.isFinite(options.speed_scale) || options.speed_scale < 0.1 || options.speed_scale > 3 ||
+        !Number.isFinite(options.program_speed) || options.program_speed < 0.1 || options.program_speed > 100)) {
+        bench.log('循环次数请输入 1～999 的整数，倍率请输入 0.1～3，程序速度请输入 0.1～100', 'error')
         return
       }
       const action = teaching.value ? '将退出示教并使能后回放。' : ''
@@ -225,6 +234,7 @@ export default {
       }, '回放任务已提交')
       if (result?.task_id) {
         playbackTaskId.value = result.task_id
+        playbackTaskMode.value = point ? 'point' : 'program'
         handlePlaybackTask(state.task)
       }
       if (result !== null && result !== undefined) bench.markCommandConfirmed()

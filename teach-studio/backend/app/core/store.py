@@ -37,6 +37,7 @@ class Store:
                     id INTEGER PRIMARY KEY,
                     name TEXT NOT NULL UNIQUE,
                     note TEXT NOT NULL,
+                    program_speed REAL NOT NULL DEFAULT 5.0,
                     revision INTEGER NOT NULL DEFAULT 1,
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
@@ -67,6 +68,9 @@ class Store:
                     payload TEXT NOT NULL
                 );
             """)
+            columns = {row[1] for row in db.execute("PRAGMA table_info(programs)")}
+            if "program_speed" not in columns:
+                db.execute("ALTER TABLE programs ADD COLUMN program_speed REAL NOT NULL DEFAULT 5.0")
 
     @contextmanager
     def connection(self):
@@ -95,27 +99,28 @@ class Store:
                         (task["id"], now(), encode(event)),
                     )
 
-    def save_program(self, name, note, points, program_id=None, expected_revision=None):
+    def save_program(self, name, note, points, program_id=None, expected_revision=None, program_speed=5.0):
         name = name.strip()
         if not name or len(name) > 100:
             raise ValueError("程序名称必须为 1～100 字")
         if len(note) > 2000 or len(points) > 1000:
             raise ValueError("程序备注或点位数量超出限制")
+        program_speed = finite_number(program_speed, "程序速度", 0.1, 100.0)
         validated = [Point(**point).to_dict() for point in points]
         timestamp = now()
         try:
             with self.connection() as db:
                 if program_id is None:
                     cursor = db.execute(
-                        "INSERT INTO programs(name,note,created_at,updated_at) VALUES (?,?,?,?)",
-                        (name, note, timestamp, timestamp),
+                        "INSERT INTO programs(name,note,program_speed,created_at,updated_at) VALUES (?,?,?,?,?)",
+                        (name, note, program_speed, timestamp, timestamp),
                     )
                     program_id = cursor.lastrowid
                 else:
                     cursor = db.execute(
-                        "UPDATE programs SET name=?,note=?,updated_at=?,revision=revision+1 "
+                        "UPDATE programs SET name=?,note=?,program_speed=?,updated_at=?,revision=revision+1 "
                         "WHERE id=? AND revision=?",
-                        (name, note, timestamp, program_id, expected_revision),
+                        (name, note, program_speed, timestamp, program_id, expected_revision),
                     )
                     if not cursor.rowcount:
                         raise ValueError("程序不存在或已被修改，请重新读取后保存")

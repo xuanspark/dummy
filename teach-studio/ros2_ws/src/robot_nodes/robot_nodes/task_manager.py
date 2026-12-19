@@ -96,7 +96,8 @@ class TaskManagerNode(Node):
     def accept(self, request):
         try:
             points = [point_from_message(point) for point in request.points]
-            validate_program(points, request.loops, request.speed_scale, request.start_index)
+            program_speed = request.program_speed or 5.0
+            validate_program(points, request.loops, request.speed_scale, request.start_index, program_speed)
             if not request.task_id or len(request.task_id) > 64:
                 return GoalResponse.REJECT
         except (TypeError, ValueError):
@@ -131,9 +132,10 @@ class TaskManagerNode(Node):
 
         try:
             request = handle.request
+            program_speed = request.program_speed or 5.0
             state, completed, message = run_program(
                 RosStepDevice(self, emit), [point_from_message(point) for point in request.points], control, emit,
-                request.loops, request.speed_scale, request.start_index,
+                request.loops, request.speed_scale, request.start_index, program_speed,
             )
             if handle.is_cancel_requested:
                 handle.canceled()
