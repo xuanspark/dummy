@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, parameterIssue, sameDevice } from '../commandPolicy.mjs'
+import { commandButtonEnabled, commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, parameterIssue, sameDevice } from '../commandPolicy.mjs'
 
 const idle = {
   connected: true, enabled: false, active: false, queue: 0, log_session_id: 'first',
@@ -56,6 +56,24 @@ test('连接不代表已使能；启动、运动和示教入口服从不同前�
   assert.match(commandIssue(enabled, '!HD_POS 50'), /开度参考/)
   assert.equal(commandIssue({ ...enabled, hand_reference: true, hand_percent: 0 }, '!HD_POS 50'), '')
   assert.equal(commandIssue({ ...idle, teaching: true, state: 'TEACHING', teach_mode: 'DRAG' }, '!TEACH_OFF'), '')
+})
+
+test('连接开放普通按钮，启动回包后开放运动，失能及异常重新限制', () => {
+  const started = { ...idle, enabled: true }
+  for (const command of ['#STATUS', '#SETLIMIT', '!RGB_ON', '!START']) {
+    assert.equal(commandButtonEnabled({ ...idle, connected: false }, command), false)
+    assert.equal(commandButtonEnabled(idle, command), true)
+    assert.equal(commandButtonEnabled(started, command), true)
+  }
+  assert.ok(commandIssue(started, '#SETLIMIT 1 10 5 1'))
+  for (const command of ['!HOME', '!RESET', '!CLOSE', '!HD_EN', '!HD_DIS', '!CALIBRATION']) {
+    assert.equal(commandButtonEnabled(idle, command), false)
+    assert.equal(commandButtonEnabled(started, command), true)
+    for (const change of [{ enabled: false }, { connected: false }, { state: 'EMERGENCY_STOP' },
+      { state: 'PAUSED' }, { operation: { state: 'waiting' } }, { active: true }, { requires_review: true }]) {
+      assert.equal(commandButtonEnabled({ ...started, ...change }, command), false)
+    }
+  }
 })
 
 test('灯光和常规参数直接写入，运动及维护操作仍需确认', () => {

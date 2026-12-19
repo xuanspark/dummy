@@ -58,10 +58,24 @@ def test_non_wire_unsigned_rejected_before_send(device, command):
 
 @pytest.mark.parametrize("command", [
     "#SETLIMIT 1 ACC 1.953125e-5", "#SETLIMIT 1 2.2 0 0.001",
-    "#SETPID 7 2147483647 0 0 0", "!HD_I 0.5", "#REBOOT 0", "!RGB_MODE 00",
+    "#SETLIMIT 1 1000 30 2", "#SETLIMIT 3 CURRENT 2", "#SETLIMIT 4 CURRENT 1.2",
+    "#SETLIMIT 7 1000 30 1.2", "#SETPID 7 5000 5000 5000 5000", "#SETPID 1 KV 5000",
+    "!HD_I 2", "#REBOOT 0", "!RGB_MODE 00",
 ])
 def test_valid_decimal_and_unsigned_fields(command):
     assert validate_command(command) == command
+
+
+@pytest.mark.parametrize("command", [
+    "#SETLIMIT 1 ACC 1001", "#SETLIMIT 2 10 30.1 1", "#SETLIMIT 3 CURRENT 2.001",
+    "#SETLIMIT 4 10 30 1.201", "#SETLIMIT 7 CURRENT 2", "#SETPID 2 1 2 3 5001",
+    "#SETPID 1 KP 5001", "#SETPID 2 KI 5001", "#SETPID 3 KD 5001", "#SETPID 7 KV 5001",
+])
+def test_parameter_limit_rejected_before_send(device, command):
+    before = list(device.link.commands)
+    with pytest.raises(ValueError):
+        device.command(command)
+    assert device.link.commands == before
 
 
 def test_online_all_uses_firmware_no_argument_query(device):
@@ -92,6 +106,11 @@ def test_complete_parameter_and_applied_values(device):
                for line in (f"J{node}  OL:", "KP:61", "KI:0", "KD:1", "KV:3")]
     device.link.replies["#GETPID all"] = [*all_pid, "GetPid OK STATE:NORMAL"]
     device.link.replies["#GETPID 7 KP"] = ["J7  OL:", "KP:61", "GetPid OK STATE:NORMAL"]
+    # 旧配置即使高于新的写入上限，也应原样展示。
+    device.link.replies["#GETPID 4 KV"] = ["J4  OL:", "KV:6800", "GetPid OK STATE:NORMAL"]
+    device.link.replies["#GETLIMIT 7 CURRENT"] = [
+        "GetLimit Begin STATE:NORMAL", "LIMIT NODE:7 CURRENT:2.000000 APPLIED:2.000000", "GetLimit End",
+    ]
     device.link.replies["#GETLIMIT 1 ACC"] = [
         "GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 ACC:4.000000 APPLIED:1.000000", "GetLimit End",
     ]

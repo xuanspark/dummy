@@ -1,0 +1,110 @@
+  <div class="prototype-stage" :data-edition="edition">
+    <main class="workbench-shell" aria-label="机械臂工作台" :inert="Boolean(bench.dialog.value)">
+      <section class="test-block test-block-one" aria-label="品牌、导航与节点状态">
+        <div class="test-brand">
+          <svg
+            class="test-brand-mark"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 20h10M6 20v-2a3 3 0 0 1 6 0v2M9 15 6 9M8 6l7 2" />
+            <circle cx="6" cy="6.5" r="2.5" />
+            <circle cx="17" cy="8.5" r="2" />
+            <path d="M17 10.5V13m-2 4-1-2 3-2 3 2-1 2" />
+          </svg>
+          <span class="test-project-name" :title="'v' + version">机械臂工作台</span>
+        </div>
+
+        <nav class="test-navigation" aria-label="工作模块">
+          <button
+            v-for="(label, page) in pages"
+            :key="page"
+            type="button"
+            class="test-navigation-item"
+            :aria-current="activePage === page ? 'page' : null"
+            @click="activePage = page"
+          >
+            {{ label }}
+          </button>
+        </nav>
+
+        <div class="test-node-status" role="group" aria-label="节点状态" :title="bench.statusChannelLabel.value">
+          <span class="test-node-label">节点状态</span>
+          <span class="test-node-collection" :class="{ alert: fault || state.serviceOffline }">{{ nodeLabel }}</span>
+          <ul class="test-node-list">
+            <li
+              v-for="node in nodes"
+              :key="node.id"
+              class="test-node-item"
+              :title="node.title"
+              :data-status="node.state"
+              :aria-label="node.title"
+            >
+              <span class="test-node-indicator" aria-hidden="true"></span>
+              <span>J{{ node.id }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="test-window-actions" role="group" aria-label="窗口操作">
+          <button type="button" class="test-window-action" aria-label="最小化" :disabled="!desktop"
+            :title="desktop ? '最小化' : '请使用窗口的最小化按钮'" @click="windowAction('minimize')">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M1 6h10" />
+            </svg>
+          </button>
+          <button type="button" class="test-window-action" aria-label="关闭" :disabled="!desktop"
+            :title="desktop ? '关闭' : '请使用窗口的关闭按钮'" @click="windowAction('close')">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="m2 2 8 8m0-8-8 8" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <section class="test-block test-block-two" aria-label="第二块，750像素宽，50像素高">
+        <ConnectionToolbar :bench="bench" />
+      </section>
+      <template v-if="activePage === 'motion'">
+        <section
+          class="test-block test-block-three"
+          aria-label="运动控制"
+        >
+          <MotionCommandLayout :bench="bench" />
+        </section>
+        <section
+          class="test-block test-block-four"
+          aria-label="第四块，750像素宽，190像素高，关节滑动控制"
+        >
+          <JointSliderPanel :bench="bench" />
+        </section>
+      </template>
+      <KeepAlive>
+        <Teaching v-if="activePage === 'teaching'" :bench="bench" />
+      </KeepAlive>
+      <section class="test-block test-block-five" aria-label="设备终端">
+        <TerminalPanel :bench="bench" />
+      </section>
+    </main>
+    <div v-if="bench.dialog.value" class="dialog-backdrop" @keydown.esc="bench.finishConfirm(false)">
+      <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmation-title">
+        <h2 id="confirmation-title">{{ bench.dialog.value.title }}</h2>
+        <p>{{ bench.dialog.value.message }}</p>
+        <label v-if="bench.dialog.value.requiresCheck">
+          <input v-model="bench.confirmed.value" name="confirmation-check" type="checkbox" />
+          {{ bench.dialog.value.checkLabel }}
+        </label>
+        <div class="dialog-actions">
+          <button v-if="bench.controls.value.canStop" class="stop" @click="stop">急停</button>
+          <button :ref="el => el && !bench.confirmed.value && el.focus()" @click="bench.finishConfirm(false)">取消</button>
+          <button class="accept" :disabled="bench.dialog.value.requiresCheck && !bench.confirmed.value" @click="bench.finishConfirm(true)">
+            {{ bench.dialog.value.action }}
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>

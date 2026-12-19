@@ -52,12 +52,14 @@
         </div>
 
         <div class="test-window-actions" role="group" aria-label="窗口操作">
-          <button type="button" class="test-window-action" aria-label="最小化" disabled title="请使用窗口的最小化按钮">
+          <button type="button" class="test-window-action" aria-label="最小化" :disabled="!desktop"
+            :title="desktop ? '最小化' : '请使用窗口的最小化按钮'" @click="windowAction('minimize')">
             <svg viewBox="0 0 12 12" aria-hidden="true">
               <path d="M1 6h10" />
             </svg>
           </button>
-          <button type="button" class="test-window-action" aria-label="关闭" disabled title="请使用窗口的关闭按钮">
+          <button type="button" class="test-window-action" aria-label="关闭" :disabled="!desktop"
+            :title="desktop ? '关闭' : '请使用窗口的关闭按钮'" @click="windowAction('close')">
             <svg viewBox="0 0 12 12" aria-hidden="true">
               <path d="m2 2 8 8m0-8-8 8" />
             </svg>

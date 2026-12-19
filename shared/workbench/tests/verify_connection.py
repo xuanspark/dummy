@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from importlib import import_module
 import json
 from pathlib import Path
 import sys
@@ -14,8 +15,15 @@ from playwright.sync_api import Error as PlaywrightError, expect, sync_playwrigh
 
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "shared/device"))
-from robot_link.catalog import command_catalog
+PYTHON_ROOT = ROOT / "上位机开发" / "python"
+EDITIONS = {"local": PYTHON_ROOT / "普通版", "ros2": PYTHON_ROOT / "ros版"}
+sys.path.insert(0, str(ROOT))
+
+
+def command_catalog(edition):
+    # 两个后端的包名相同，按完整包路径分别加载，避免复用上一版的模块缓存。
+    package = ".".join(EDITIONS[edition].relative_to(ROOT).parts)
+    return import_module(f"{package}.后端.robot_link.catalog").command_catalog()
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -41,12 +49,12 @@ def check_resource_hold(folder):
 
 
 def verify(browser, edition, folder):
-    directory = ROOT / edition / "frontend" / "dist"
+    directory = EDITIONS[edition] / "前端" / "dist"
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(directory)))
     worker = Thread(target=server.serve_forever, daemon=True)
     worker.start()
     context = browser.new_context(viewport={"width": 1036, "height": 850}, service_workers="block")
-    device_port = "COM3" if edition == "host-pc" else "/dev/ttyACM0"
+    device_port = "COM3" if edition == "local" else "/dev/ttyACM0"
     status = {
         "connected": True, "port_open": True, "simulation": False,
         "port": device_port, "baudrate": 57600, "state": "NORMAL",
@@ -98,7 +106,7 @@ def verify(browser, edition, folder):
         elif path == "/api/device/logs":
             body = {"cursor": 0, "entries": []}
         elif path == "/api/device/commands":
-            body = command_catalog()
+            body = command_catalog(edition)
         elif path == "/api/programs":
             body = []
         elif path in ("/api/device/connect", "/api/device/disconnect"):
@@ -143,12 +151,12 @@ def verify(browser, edition, folder):
         expect(toggle).to_be_disabled()
         expect(port).to_have_value("")
         available_ports.extend([
-            {"device": "COM9" if edition == "host-pc" else "/dev/ttyUSB0", "description": "USB Serial"},
+            {"device": "COM9" if edition == "local" else "/dev/ttyUSB0", "description": "USB Serial"},
             {"device": device_port, "description": "REF 1.1 CDC Interface"},
         ])
         refresh.click()
         expect(port).to_have_value(device_port)
-        expect(port.locator("option")).to_have_text(["COM3" if edition == "host-pc" else "ACM0"])
+        expect(port.locator("option")).to_have_text(["COM3" if edition == "local" else "ACM0"])
         expect(toggle).to_be_enabled()
         toggle.click()
         expect(toggle).to_contain_text("断开连接")
@@ -226,7 +234,7 @@ def main():
     with sync_playwright() as playwright:
         browser = launch_browser(playwright)
         try:
-            for edition in ("host-pc", "teach-studio"):
+            for edition in EDITIONS:
                 check_resource_hold(args.folder)
                 results.append(verify(browser, edition, args.folder))
                 (args.folder / "连接页面验收.json").write_text(json.dumps({

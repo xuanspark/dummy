@@ -1,4 +1,4 @@
-import { computed, defineComponent, ref } from 'vue'
+import { computed, defineComponent, onMounted, onUnmounted, ref } from 'vue'
 import { useWorkbench } from './useWorkbench.js'
 import { activeFault, nodeStates } from './diagnostics.mjs'
 import ConnectionToolbar from './ConnectionToolbar/ConnectionToolbar.vue'
@@ -31,6 +31,19 @@ export default defineComponent({
       bench.finishConfirm(false)
       bench.control('stop')
     }
-    return { bench, state, activePage, pages, nodes, fault, nodeLabel, stop }
+    const desktop = ref(false)
+    function detectWindow() {
+      desktop.value = Boolean(window.t3Window || window.pywebview?.api?.close)
+    }
+    function windowAction(action) {
+      if (window.t3Window) window.t3Window(action)
+      else window.pywebview?.api?.[action]?.()
+    }
+    onMounted(() => {
+      detectWindow()
+      window.addEventListener('pywebviewready', detectWindow)
+    })
+    onUnmounted(() => window.removeEventListener('pywebviewready', detectWindow))
+    return { bench, state, activePage, pages, nodes, fault, nodeLabel, stop, desktop, windowAction }
   },
 })

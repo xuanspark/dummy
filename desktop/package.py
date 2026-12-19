@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from desktop.service import ROOT
+from desktop.service import DesktopConfig, EDITIONS, ROOT, ROS_SCRIPTS
 from desktop.toolchain import inspect
 
 
@@ -47,7 +47,7 @@ def main():
     npm = shutil.which("npm.cmd")
     if not npm:
         raise RuntimeError("未找到npm.cmd")
-    sys.path.insert(0, str(ROOT / "teach-studio/scripts"))
+    sys.path.insert(0, str(ROS_SCRIPTS))
     from background_guard import cpu_job, acquire_lock, snapshot, violations
 
     lock = acquire_lock()
@@ -66,23 +66,21 @@ def main():
                            stdout=stream, stderr=stream, creationflags=subprocess.CREATE_NO_WINDOW, check=True)
 
     try:
-        for folder in ("host-pc", "teach-studio"):
-            run([npm, "run", "build"], ROOT / folder / "frontend")
+        for edition in EDITIONS:
+            run([npm, "run", "build"], DesktopConfig(edition).frontend)
         command = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile", "--noconsole",
                    "--noupx", "--name", "t3-backend", "--distpath", str(output / "python-dist"),
                    "--workpath", str(output / "python-work"), "--specpath", str(output),
-                   "--paths", str(ROOT), "--paths", str(ROOT / "host-pc/backend"),
-                   "--paths", str(ROOT / "shared/device"),
-                   "--paths", str(ROOT / "teach-studio/ros2_ws/src/robot_core"),
-                   "--paths", str(ROOT / "teach-studio/scripts")]
+                   "--paths", str(ROOT), "--paths", str(DesktopConfig("local").backend_path),
+                   "--paths", str(ROS_SCRIPTS)]
         for name in ("PyQt5", "PyQt6", "PySide2", "PySide6", "webview", "tkinter", "numpy", "scipy", "matplotlib", "pandas", "IPython"):
             command.extend(["--exclude-module", name])
         for name in ("app.main", "background_guard", "uvicorn.logging", "uvicorn.loops.asyncio",
                      "uvicorn.protocols.http.h11_impl", "uvicorn.protocols.websockets.websockets_sansio_impl",
                      "uvicorn.lifespan.on"):
             command.extend(["--hidden-import", name])
-        for edition, folder in (("local", "host-pc"), ("ros2", "teach-studio")):
-            command.extend(["--add-data", f"{ROOT / folder / 'frontend/dist'};frontend/{edition}"])
+        for edition in EDITIONS:
+            command.extend(["--add-data", f"{DesktopConfig(edition).frontend / 'dist'};frontend/{edition}"])
         command.append(str(ROOT / "desktop/sidecar_entry.py"))
         run(command)
         run([sys.executable, "-m", "desktop.smoke", "--exe", str(output / "python-dist/t3-backend.exe"),

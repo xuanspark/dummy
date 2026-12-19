@@ -29,16 +29,16 @@ def create_simulation():
 
 def simulation_environment(backend, database):
     environment = os.environ.copy()
-    paths = [backend, ROOT / "shared/device", Path(__file__).resolve().parent]
-    if backend.parent.name == "teach-studio":
-        paths.append(ROOT / "teach-studio/ros2_ws/src/robot_core")
+    paths = [backend, Path(__file__).resolve().parent]
+    if (backend / "ros2_ws").is_dir():
+        paths.append(backend / "ros2_ws/src/robot_core")
     environment.update(
         PYTHONPATH=os.pathsep.join(map(str, paths)),
         PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1",
         T3_UI_SIMULATION_DATABASE=str(database.resolve()),
     )
-    candidates = (backend.parent / ".venv/Scripts/python.exe", Path(sys.executable),
-                  ROOT / "teach-studio/.venv/Scripts/python.exe")
+    candidates = (backend / ".venv/Scripts/python.exe", backend.parent / ".venv/Scripts/python.exe",
+                  Path(sys.executable))
     for candidate in dict.fromkeys(candidates):
         if not candidate.is_file():
             continue
@@ -100,8 +100,9 @@ def wait_server(process, url):
 
 def verify_edition(browser, edition, folder):
     import psutil
+    from verify_connection import EDITIONS
 
-    backend = ROOT / ("host-pc" if edition == "local" else "teach-studio") / "backend"
+    backend = EDITIONS[edition] / "后端"
     python, environment = simulation_environment(backend, folder / f"{edition}-simulation.db")
     # 由系统选择本机空闲端口，验收脚本不复用开发服务。
     with socket.socket() as probe:

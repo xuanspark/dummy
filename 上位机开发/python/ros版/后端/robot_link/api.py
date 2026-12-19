@@ -1,4 +1,4 @@
-"""两版共用设备接口，ROS 2 版由运行器转发到驱动服务。"""
+"""ROS 2 设备接口，由运行器转发到驱动服务。"""
 
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict

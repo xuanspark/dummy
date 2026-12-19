@@ -4,14 +4,16 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/t3/teach-studio
+Environment=TEACH_ROOT=/opt/t3/py2
 Environment=TEACH_ROS_DISTRO=humble
 Environment=TEACH_RUNTIME=ros2_embedded
-Environment=TEACH_HOST=0.0.0.0
+Environment=TEACH_DEVICE=serial
+Environment=TEACH_HOST=127.0.0.1
 Environment=TEACH_PORT=8016
 Environment=ROS_DOMAIN_ID=26
 Environment=TEACH_ROS_LOCALHOST_ONLY=1
-ExecStart=/bin/bash /opt/t3/teach-studio/scripts/run.sh
+EnvironmentFile=-/etc/default/t3-python-ros
+ExecStart=/bin/bash ${TEACH_ROOT}/scripts/run.sh
 Restart=on-failure
 RestartSec=3
 TimeoutStopSec=30

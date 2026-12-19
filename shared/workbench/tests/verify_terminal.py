@@ -12,21 +12,18 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from verify_connection import QuietHandler, ROOT, check_resource_hold, launch_browser
-
-sys.path.insert(0, str(ROOT / 'shared/device'))
-from robot_link.catalog import command_catalog
+from verify_connection import EDITIONS, QuietHandler, check_resource_hold, command_catalog, launch_browser
 
 
 def verify(browser, edition, folder):
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(
-        QuietHandler, directory=str(ROOT / edition / "frontend" / "dist")))
+        QuietHandler, directory=str(EDITIONS[edition] / "前端" / "dist")))
     worker = Thread(target=server.serve_forever, daemon=True)
     worker.start()
     context = browser.new_context(viewport={"width": 1036, "height": 850}, service_workers="block")
     status = {
         "connected": True, "port_open": True, "simulation": False,
-        "port": "COM3" if edition == "host-pc" else "/dev/pts/7",
+        "port": "COM3" if edition == "local" else "/dev/pts/7",
         "baudrate": 115200, "state": "NORMAL", "fault": "none",
         "enabled": False, "active": False, "queue": 0,
         "log_session_id": "terminal-fixture",
@@ -58,7 +55,7 @@ def verify(browser, edition, folder):
         elif path == "/api/device/ports":
             body = {"ports": []}
         elif path == "/api/device/commands":
-            body = command_catalog()
+            body = command_catalog(edition)
         elif path == "/api/device/logs":
             log_fetches += 1
             # 每批日志同时维持状态心跳，避免夹具静默制造无关的过期提示。
@@ -210,8 +207,7 @@ def main():
     parser = argparse.ArgumentParser(description="双版终端无头验收")
     parser.add_argument("--folder", type=Path, required=True)
     args = parser.parse_args()
-    sys.path.insert(0, str(ROOT / 'teach-studio/scripts'))
-    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(EDITIONS["ros2"] / "scripts"))
     from background_guard import snapshot, violations
     from desktop.resources import cpu_limit
     job = cpu_limit()
@@ -223,7 +219,7 @@ def main():
     with sync_playwright() as playwright:
         browser = launch_browser(playwright)
         try:
-            for edition in ("host-pc", "teach-studio"):
+            for edition in EDITIONS:
                 check_resource_hold(args.folder)
                 results.append(verify(browser, edition, args.folder))
                 (args.folder / "终端页面验收.json").write_text(json.dumps({

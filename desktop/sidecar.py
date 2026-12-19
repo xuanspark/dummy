@@ -15,15 +15,14 @@ from fastapi import FastAPI, Request, WebSocket
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from desktop.service import DesktopConfig, InstanceLock, ROS_SCRIPTS, backend_origin
+
 
 VERSION = "0.2.0"
-ROOT = Path(__file__).resolve().parents[1]
 HOP_HEADERS = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailer", "transfer-encoding", "upgrade", "host", "content-length", "content-encoding"}
 
 
 def origin(value):
-    from desktop.service import backend_origin
-
     return backend_origin(value)
 
 
@@ -43,7 +42,7 @@ def parser():
 def frontend_path(edition):
     if getattr(sys, "frozen", False):
         return Path(getattr(sys, "_MEIPASS")) / "frontend" / edition
-    return ROOT / ("host-pc" if edition == "local" else "teach-studio") / "frontend/dist"
+    return DesktopConfig(edition).frontend / "dist"
 
 
 def can_shutdown(status):
@@ -81,9 +80,7 @@ def create_app(args, token, ready, publish):
         app.state.external_backend = args.backend_url
     else:
         if not getattr(sys, "frozen", False):
-            sys.path.insert(0, str(ROOT / "host-pc/backend"))
-            sys.path.insert(0, str(ROOT / "shared/device"))
-            sys.path.insert(0, str(ROOT / "teach-studio/ros2_ws/src/robot_core"))
+            sys.path.insert(0, str(DesktopConfig("local").backend_path))
         from app.config import Settings
         from app.main import create_app as backend_app
 
@@ -94,8 +91,6 @@ def create_app(args, token, ready, publish):
 
     @asynccontextmanager
     async def lifespan(application):
-        from desktop.service import InstanceLock
-
         instance = InstanceLock(args.data_dir / "sidecar.lock")
         if not instance.acquire():
             raise RuntimeError("此数据目录的侧车已运行，请复用原会话")
@@ -257,7 +252,7 @@ def main():
     if not 0 <= args.port <= 65535:
         raise ValueError("端口必须位于0至65535之间")
     if not getattr(sys, "frozen", False):
-        sys.path.insert(0, str(ROOT / "teach-studio/scripts"))
+        sys.path.insert(0, str(ROS_SCRIPTS))
     from desktop.resources import cpu_limit
     import uvicorn
 

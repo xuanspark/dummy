@@ -1,29 +1,46 @@
 # 机械臂普通版工作台
 
-版本：`1.5.1`
+版本：`3.0.0`
 
-`host-pc` 是不依赖 ROS2 的普通版本，目录格式与 `teach-studio` 一致。`teach-studio` 保留为 ROS2 版本，两个版本共享页面和 API 的组织方式，但运行核心独立维护。
+本版独立包含 Vue 前端、Python 调度器、串口驱动和 SQLite 存储。以下命令从本版根目录执行，前后端各使用一个终端。
 
 ## 启动顺序
 
 1. 启动后端：
 
    ```powershell
-   cd host-pc/backend
-   python -m uvicorn app.main:app --host 127.0.0.1 --port 8017
+   cd 后端
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+   .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8136
    ```
 
 2. 启动前端开发服务器：
 
    ```powershell
-   cd host-pc/frontend
+   cd 前端
    npm.cmd ci
    npm.cmd run dev
    ```
 
 3. 打开 `http://127.0.0.1:5177/`。
 
-生产式单进程运行时，先执行 `npm.cmd run build`，再从 `host-pc/backend` 启动后端，后端会自动托管 `frontend/dist`。
+单进程运行时，先在前端执行 `npm.cmd run build`，再从 `后端` 启动服务，自动托管 `前端/dist`。
+
+## Windows 桌面版
+
+桌面入口需要 WebView2 运行库。先在本版目录构建前端，再使用专属 Python 环境执行：
+
+```powershell
+python -m pip install -r 后端/requirements-desktop.txt
+python 后端/desktop.py
+```
+
+默认数据目录为 `%LOCALAPPDATA%\T3\python-local`，包含程序库 `teach.db`、串口日志和窗口配置。可用 `T3_DATA_DIR` 指定独立目录。程序绑定本机回环地址，不会自动连接串口。窗口关闭前检查活动任务、排队状态、示教、使能及待复核标记，关闭窗口不会发送回零、急停或失能指令。
+
+从本版根目录执行 `.\build.ps1 -PythonExe 解释器路径`，生成 `artifacts/时间戳/T3普通版.exe`。使用 `-Check` 只预检；已安装依赖、已构建前端时可分别传入 `-SkipInstall`、`-SkipFrontend`。使用 `-OutputDir` 指定输出目录，已有同名程序不会覆盖。
+
+自动化验收可指定 `--headless --port 0`，端口由系统分配，数据目录下的 `ready.json` 提供本次进程号、地址和退出凭据。写入操作应带本机页面的 `Origin`。退出使用 `POST /__desktop/shutdown`，请求头 `x-desktop-token` 取该会话凭据；忙碌时返回 409。
 
 ## 普通版边界
 
@@ -34,12 +51,11 @@
 - 七节点在线状态、故障节点、反馈年龄和等待命令常驻显示；故障或节点离线时禁用点位回放，可导出故障时的状态、任务和最近日志。
 - 拖动示教默认采集手爪开度，各点保留真实目标。回放时按整数百分比比较最新反馈，开度未变不重复下发手爪指令；取消采集的点不执行手爪动作，0仍是有效目标。
 - 暂停处理中、已暂停与急停分别显示。继续暂停动作和解除急停分别确认，急停残留任务或队列时不允许恢复；HOME等待期间控制指令独立提交。
-- 本轮验收见 [双版上位机控制与手爪回放开发验收](../开发清单/双版上位机控制与手爪回放开发验收.md)，未新增实机运动。
-- 本轮软件验收说明见 [双版上位机故障诊断开发验收](../开发清单/双版上位机故障诊断开发验收.md)。设备保护、固件及硬件未在本轮修改。
+- 历史验收见 [双版上位机控制与手爪回放开发验收](../../../开发清单/双版上位机控制与手爪回放开发验收.md) 和 [双版上位机故障诊断开发验收](../../../开发清单/双版上位机故障诊断开发验收.md)。
 
 ## 测试
 
 ```powershell
-cd host-pc/backend
-python -m pytest tests -q
+cd 后端
+.\.venv\Scripts\python.exe -m pytest tests -q
 ```

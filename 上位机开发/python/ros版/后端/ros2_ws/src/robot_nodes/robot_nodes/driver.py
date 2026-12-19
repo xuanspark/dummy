@@ -40,7 +40,6 @@ class DriverNode(Node):
         self.control = None
         self.step_task_id = None
         self.parameters = {node: {} for node in range(1, 8)}
-        self.parameter_names = {"ACC", "SPEED", "CURRENT", "KP", "KI", "KD", "KV"}
         self.group = ReentrantCallbackGroup()
         self.status_pub = self.create_publisher(RobotStatus, "/robot/status", 10)
         self.joint_pub = self.create_publisher(JointState, "/joint_states", qos_profile_sensor_data)
@@ -186,10 +185,20 @@ class DriverNode(Node):
         try:
             node = int(request.node)
             name = request.name.strip().upper()
-            value = finite_number(request.value, "参数值", -1_000_000.0, 1_000_000.0)
             if not 0 <= node <= 7:
                 raise ValueError("节点必须为 0～7，0 表示全部节点")
-            if name not in self.parameter_names:
+            # 独立模拟节点不依赖串口包。全节点写入先按最严格的节点校验，避免只写入前三轴。
+            limits = {"ACC": (1 / 51200, 1000), "SPEED": (0, 30),
+                      "CURRENT": (0.001, 2 if 1 <= node <= 3 else 1.2)}
+            if name in limits:
+                value = finite_number(request.value, name, *limits[name])
+                prefix, argument = "#SETLIMIT", repr(value)
+            elif name in {"KP", "KI", "KD", "KV"}:
+                value = finite_number(request.value, name, 0, 5000)
+                if not value.is_integer():
+                    raise ValueError("PID 参数必须为整数")
+                prefix, argument = "#SETPID", str(int(value))
+            else:
                 raise ValueError("参数名必须为 ACC、SPEED、CURRENT、KP、KI、KD 或 KV")
             targets = range(1, 8) if node == 0 else (node,)
             with self.lock:
@@ -201,11 +210,6 @@ class DriverNode(Node):
 
                         if not isinstance(self.robot, SerialRobot):
                             raise ValueError("当前驱动不支持串口参数设置")
-                        prefix = "#SETLIMIT" if name in {"ACC", "SPEED", "CURRENT"} else "#SETPID"
-                        # PID 只能使用十进制整数；限制值保留浮点精度，避免六位有效数舍入。
-                        if prefix == "#SETPID" and not float(value).is_integer():
-                            raise ValueError("PID 参数必须为整数")
-                        argument = str(int(value)) if prefix == "#SETPID" else repr(float(value))
                         self.robot.command(f"{prefix} {target} {name} {argument}")
                     else:
                         self.parameters[target][name] = value

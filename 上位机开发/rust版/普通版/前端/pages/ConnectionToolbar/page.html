@@ -1,0 +1,102 @@
+<div class="connection-toolbar" role="group" aria-label="设备连接与控制">
+  <div class="toolbar-port-group">
+    <label class="toolbar-field-label" for="formal-device-port">端口</label>
+    <select
+      id="formal-device-port"
+      v-model="bench.connection.port"
+      class="toolbar-port-select"
+      :title="portTitle"
+      aria-label="设备端口"
+      :disabled="!policy.canEdit"
+    >
+      <option v-if="port" :value="port.device">{{ portLabel }}</option>
+      <option v-else value="" disabled>未识别</option>
+    </select>
+    <button
+      type="button"
+      class="toolbar-refresh-button"
+      :disabled="!policy.canScan"
+      :class="{ 'is-refreshing': bench.connection.scanning }"
+      aria-label="刷新端口"
+      @click="bench.scan"
+    >
+      {{ bench.connection.scanning ? '扫描' : '刷新' }}
+    </button>
+  </div>
+
+  <label class="toolbar-baud-group">
+    <span class="toolbar-field-label">波特率</span>
+    <select
+      v-model.number="bench.connection.baudrate"
+      name="baudrate"
+      aria-label="波特率"
+      :disabled="!policy.canEdit"
+    >
+      <option v-for="rate in baudRates" :key="rate" :value="rate">{{ rate }}</option>
+    </select>
+  </label>
+
+  <div class="toolbar-actions" aria-label="设备操作">
+    <button
+      type="button"
+      class="toolbar-button toolbar-button--connect"
+      :class="{ 'is-connected': policy.attached }"
+      :aria-busy="Boolean(bench.connection.phase)"
+      :aria-pressed="policy.attached"
+      :disabled="!policy.canToggle"
+      @click="bench.connect"
+    >
+      <span class="toolbar-button-code">{{ policy.attached ? 'DISCONNECT' : 'CONNECT' }}</span>
+      <span>{{ policy.label }}</span>
+    </button>
+    <button
+      type="button"
+      class="toolbar-button toolbar-button--stop"
+      @click="bench.control('stop')"
+    >
+      <span class="toolbar-button-code">!STOP</span>
+      <span>{{ bench.state.status.simulation ? '停止模拟' : '软件急停' }}</span>
+    </button>
+    <button
+      type="button"
+      class="toolbar-button toolbar-button--pause"
+      @click="bench.control('pause')"
+    >
+      <span class="toolbar-button-code">!PAUSE</span>
+      <span>暂停</span>
+    </button>
+    <button
+      type="button"
+      class="toolbar-button toolbar-button--resume"
+      :title="bench.controls.value.resumeTitle"
+      @click="bench.control('resume')"
+    >
+      <span class="toolbar-button-code">!RESUME</span>
+      <span>{{ bench.controls.value.resumeLabel || '恢复运行' }}</span>
+    </button>
+  </div>
+
+  <div class="toolbar-status-group" role="group" aria-label="连接状态与机械臂状态">
+    <div class="toolbar-status-card">
+      <span>连接状态</span>
+      <span class="toolbar-status-value" :class="{ 'is-connected': connected }">
+        {{ connected ? '已连接' : '未连接' }}
+      </span>
+    </div>
+    <div class="toolbar-status-card">
+      <span>机械臂状态</span>
+      <span
+        class="toolbar-status-value"
+        :title="bench.robotName.value"
+        :class="{
+          'is-arm-stopped': ['急停', '故障', '待核对'].includes(robotState),
+          'is-arm-paused': ['暂停', '暂停中'].includes(robotState),
+          'is-arm-enabled': ['使能', '工作'].includes(robotState),
+          'is-arm-disabled': robotState === '失能',
+        }"
+      >
+        {{ robotState }}
+      </span>
+    </div>
+  </div>
+</div>

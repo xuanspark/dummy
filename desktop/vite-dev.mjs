@@ -1,4 +1,4 @@
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
 
 const [root, port, backend] = process.argv.slice(2)
@@ -10,7 +10,14 @@ const server = await createServer({
   root,
   configFile: path.join(root, 'vite.config.js'),
   clearScreen: false,
-  server: { host: '127.0.0.1', port: Number(port), strictPort: true, open: false },
+  server: {
+    host: '127.0.0.1',
+    port: Number(port),
+    strictPort: true,
+    open: false,
+    // 项目外只允许验收脚本使用的热更新探针。
+    fs: { allow: [root, fileURLToPath(new URL('./tests/hmr-probe.css', import.meta.url))] },
+  },
 })
 let stopping = false
 async function shutdown(code = 0) {

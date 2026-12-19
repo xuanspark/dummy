@@ -22,8 +22,8 @@ export function useWorkbench(edition) {
   const commandConfirmation = createCommandConfirmation()
   let confirmResolve
   let lastFaultKey = ''
-  const ready = computed(() => state.status.connected && !state.busy && !controlBusy.value)
-  const canMove = computed(() => movementAllowed(state.status, state.busy))
+  const ready = computed(() => !state.serviceOffline && state.status.connected && !state.busy && !controlBusy.value)
+  const canMove = computed(() => ready.value && movementAllowed(state.status))
   const controls = computed(() => controlState(state.status, state.task))
   const robotName = computed(() => robotStateName(state.status, state.task))
   const statusChannelLabel = computed(() => state.health.runtime === 'offline_preview'

@@ -2,16 +2,15 @@
     "typeCheckingMode": "basic",
     "executionEnvironments": [
         {
-            "root": "host-pc/backend",
-            "extraPaths": ["host-pc/backend", "shared/device"]
+            "root": "上位机开发/python/普通版/后端",
+            "extraPaths": ["上位机开发/python/普通版/后端"]
         },
         {
-            "root": "teach-studio/backend",
+            "root": "上位机开发/python/ros版/后端",
             "extraPaths": [
-                "teach-studio/backend",
-                "teach-studio/ros2_ws/src/robot_core",
-                "teach-studio/ros2_ws/src/robot_nodes",
-                "shared/device",
+                "上位机开发/python/ros版/后端",
+                "上位机开发/python/ros版/后端/ros2_ws/src/robot_core",
+                "上位机开发/python/ros版/后端/ros2_ws/src/robot_nodes",
                 ".ros-editor/humble-20261208/site-packages"
             ],
             "pythonVersion": "3.10",
@@ -21,10 +20,9 @@
             "root": "desktop",
             "extraPaths": [
                 ".",
-                "teach-studio/scripts",
-                "host-pc/backend",
-                "shared/device",
-                "teach-studio/ros2_ws/src/robot_core"
+                "上位机开发/python/ros版/scripts",
+                "上位机开发/python/普通版/后端",
+                "上位机开发/python/ros版/后端/ros2_ws/src/robot_core"
             ]
         },
         {
@@ -39,12 +37,13 @@
             "root": ".",
             "extraPaths": [
                 ".",
-                "shared/device",
+                "上位机开发/python/普通版/后端",
+                "上位机开发/python/ros版/后端",
                 "test",
                 "recovered/src",
-                "teach-studio/scripts",
-                "teach-studio/ros2_ws/src/robot_core",
-                "teach-studio/ros2_ws/src/robot_nodes",
+                "上位机开发/python/ros版/scripts",
+                "上位机开发/python/ros版/后端/ros2_ws/src/robot_core",
+                "上位机开发/python/ros版/后端/ros2_ws/src/robot_nodes",
                 ".ros-editor/humble-20261208/site-packages"
             ]
         }

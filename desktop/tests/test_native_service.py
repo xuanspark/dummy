@@ -6,15 +6,24 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import MagicMock, patch
 
+from desktop.service import DesktopConfig, ROOT
 from desktop.webview2_dev import BackendService, request_shutdown, source_signature, wait_ready
 
 
 class NativeLifecycleTests(unittest.TestCase):
-    def test_reload_includes_shared_model_without_scanning_runtime_cache(self):
-        watched = [Path(row[0]).as_posix() for row in source_signature()]
-        self.assertTrue(any(path.endswith("robot_core/robot_core/models.py") for path in watched))
-        self.assertTrue(any(path.endswith("desktop/sidecar.py") for path in watched))
-        self.assertFalse(any("/artifacts/" in path or "/tests/" in path for path in watched))
+    def test_reload_watches_only_the_current_backend_and_desktop_sources(self):
+        for edition, model in (("local", "robot_core/models.py"),
+                               ("ros2", "ros2_ws/src/robot_core/robot_core/models.py")):
+            with self.subTest(edition=edition):
+                backend = DesktopConfig(edition).backend_path
+                watched = {Path(row[0]) for row in source_signature(edition)}
+                self.assertIn(backend / model, watched)
+                self.assertIn(backend / "app/config.py", watched)
+                self.assertIn(backend / "robot_link/device.py", watched)
+                self.assertIn(ROOT / "desktop/sidecar.py", watched)
+                for path in watched:
+                    self.assertTrue(backend in path.parents or path.parent == ROOT / "desktop", path)
+                    self.assertFalse({"artifacts", "tests", "__pycache__"}.intersection(path.parts))
 
     def backend(self):
         args = SimpleNamespace(data_dir=Path("desktop/artifacts/unit-native"), edition="local", backend_port=0, frontend_port=None)

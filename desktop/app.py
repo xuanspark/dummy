@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 import threading
 
-from desktop.service import DesktopConfig, EDITIONS, FrontendService, InstanceLock, ROOT
+from desktop.service import DesktopConfig, EDITIONS, FrontendService, InstanceLock, ROOT, ROS_SCRIPTS
 
 
 def parser():
@@ -46,7 +46,7 @@ def run(args, verifier=None, hidden=False, output_folder=None):
     stopped = threading.Event()
     monitor = None
     try:
-        sys.path.insert(0, str(ROOT / "teach-studio/scripts"))
+        sys.path.insert(0, str(ROS_SCRIPTS))
         from background_guard import cpu_job, snapshot, violations
 
         kernel, job = cpu_job()

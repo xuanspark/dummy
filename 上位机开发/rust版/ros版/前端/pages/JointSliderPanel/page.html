@@ -1,0 +1,28 @@
+  <section class="joint-slider-panel" aria-label="第四块关节滑动控制">
+    <header class="joint-slider-heading">
+      <span>关节滑动控制</span>
+      <span class="joint-slider-caption">{{ caption }}</span>
+    </header>
+
+    <div class="joint-slider-list">
+      <label v-for="joint in joints" :key="joint.index" class="joint-slider-row">
+        <span class="joint-slider-name">J{{ joint.index }}</span>
+        <input
+          :value="joint.value ?? joint.initial"
+          :name="`joint-${joint.index}`"
+          class="joint-slider-range"
+          type="range"
+          :min="joint.min"
+          :max="joint.max"
+          :step="joint.index === 7 ? 1 : 0.1"
+          :disabled="!joint.available"
+          :aria-label="'J' + joint.index + '滑动条'"
+          :aria-valuetext="formatValue(joint)"
+          @input="draft = { index: joint.index, value: $event.target.valueAsNumber }"
+          @pointercancel="draft = null"
+          @change="move(joint, $event.target.valueAsNumber)"
+        >
+        <output class="joint-slider-value">{{ formatValue(joint) }}</output>
+      </label>
+    </div>
+  </section>

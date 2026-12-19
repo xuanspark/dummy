@@ -14,7 +14,7 @@ import threading
 import traceback
 from urllib.request import ProxyHandler, Request, build_opener
 
-from desktop.service import DesktopConfig, EDITIONS, FrontendService, InstanceLock, ROOT
+from desktop.service import DesktopConfig, EDITIONS, FrontendService, InstanceLock, ROOT, ROS_SCRIPTS
 
 VERSION = "0.2.2"
 
@@ -155,11 +155,16 @@ class BackendService:
             return False
 
 
-def source_signature():
+def source_signature(edition="local"):
     # 不遍历WebView2缓存和编译目录，避免每轮监视扫描大量运行文件。
     paths = [ROOT / "desktop" / name for name in ("sidecar.py", "service.py", "resources.py")]
-    roots = (ROOT / "host-pc/backend/app", ROOT / "shared/device",
-             ROOT / "teach-studio/ros2_ws/src/robot_core/robot_core")
+    backend = DesktopConfig(edition).backend_path
+    roots = [backend / "app", backend / "robot_link"]
+    if edition == "local":
+        roots.append(backend / "robot_core")
+    else:
+        workspace = backend / "ros2_ws/src"
+        roots.extend([workspace / "robot_core/robot_core", workspace / "robot_nodes/robot_nodes"])
     for root in roots:
         for directory, folders, filenames in os.walk(root):
             folders[:] = [name for name in folders if name not in {"__pycache__", "artifacts", "tests"}]
@@ -168,11 +173,11 @@ def source_signature():
 
 
 def watch_backend(backend, stop, emit):
-    signature = source_signature()
+    signature = source_signature(backend.args.edition)
     deferred = False
     while not stop.wait(2):
         try:
-            current = source_signature()
+            current = source_signature(backend.args.edition)
             if current == signature:
                 continue
             if not backend.stop():
@@ -213,7 +218,7 @@ def run(args):
     stopped = threading.Event()
     watcher = None
     try:
-        sys.path.insert(0, str(ROOT / "teach-studio/scripts"))
+        sys.path.insert(0, str(ROS_SCRIPTS))
         from desktop.resources import cpu_limit
         from background_guard import snapshot, violations
 

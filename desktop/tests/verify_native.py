@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-from desktop.service import ROOT, read_json
+from desktop.service import DesktopConfig, ROOT, ROS_SCRIPTS, read_json
 from desktop.webview2_dev import request_shutdown, wait_ready
 
 
@@ -44,7 +44,7 @@ def main():
     parser = argparse.ArgumentParser(description="原生桌面隔离验收")
     parser.add_argument("--edition", choices=("local", "ros2"), default="local")
     args = parser.parse_args()
-    sys.path.insert(0, str(ROOT / "teach-studio/scripts"))
+    sys.path.insert(0, str(ROS_SCRIPTS))
     from desktop.resources import cpu_limit
     from background_guard import snapshot, violations
 
@@ -167,7 +167,7 @@ def main():
         # 只改变源码时间戳，触发后端重载，不改写文件内容。
         import os
 
-        watched = ROOT / "host-pc/backend/app/config.py"
+        watched = DesktopConfig(args.edition).backend_path / "app/config.py"
         os.utime(watched, None)
 
         def reloaded():

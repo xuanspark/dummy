@@ -1,7 +1,7 @@
 import NodeSelect from './NodeSelect.vue'
 import { request } from '../api.js'
 import {
-  commandIssue, currentLimit, isQuery, needsCommandConfirmation, parameterIssue, pidMax, sameDevice,
+  commandButtonEnabled, commandIssue, currentLimit, isQuery, needsCommandConfirmation, parameterIssue, pidMax, sameDevice,
 } from '../commandPolicy.mjs'
 
 const nodes = [1, 2, 3, 4, 5, 6, 7]
@@ -110,7 +110,7 @@ export default {
       this.bench.log(command + '：' + message, 'error')
     },
     canRun(command) {
-      return this.canQuery && !commandIssue(this.bench.state.status, command)
+      return this.canQuery && commandButtonEnabled(this.bench.state.status, command)
     },
     run(command, label) {
       return this.bench.command(command, label)
@@ -130,8 +130,10 @@ export default {
         let result
         for (const node of targets) {
           const status = query ? bench.state.status : await request('/status')
+          const issue = commandIssue(status, command)
+          if (issue) throw new Error('J' + node + '：' + issue)
           if (!sameDevice(before, status) || !sameDevice(before, bench.state.status) ||
-            commandIssue(status, command) || bench.controlBusy.value) {
+            bench.controlBusy.value) {
             throw new Error(`设备状态已变化，已停止从 J${node} 开始的后续操作`)
           }
           result = await request('/device/command', 'POST', {

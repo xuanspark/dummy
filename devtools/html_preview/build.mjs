@@ -7,7 +7,10 @@ import { inspectSync, syncCopies } from './sync.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const output = join(root, 'test/cs')
-const frontend = join(root, 'host-pc/frontend')
+const localPath = '上位机开发/python/普通版/前端'
+const rosPath = '上位机开发/python/ros版/前端'
+const frontend = join(root, localPath)
+export const previewEntries = [localPath, rosPath].flatMap(dir => [dir + '/package.json', dir + '/LiveApp.vue'])
 const hash = value => createHash('sha256').update(value).digest('hex')
 const normalize = value => value.replaceAll('\\', '/')
 const delay = duration => new Promise(resolveDelay => setTimeout(resolveDelay, duration))
@@ -15,7 +18,7 @@ const delay = duration => new Promise(resolveDelay => setTimeout(resolveDelay, d
 export function isPreviewSource(file) {
   const relative = normalize(resolve(file)).slice(normalize(root).length + 1)
   return /^(shared\/(workbench|pages)\/(?!tests\/)|test\/cs\/(source|pages|runtime)\/|devtools\/html_preview\/)/.test(relative)
-    || /^(host-pc|teach-studio)\/frontend\/(package\.json|LiveApp\.vue)$/.test(relative)
+    || previewEntries.includes(relative)
 }
 
 async function sourceHashes() {
@@ -28,7 +31,7 @@ async function sourceHashes() {
     }
   }
   for (const folder of ['shared/workbench', 'shared/pages', 'test/cs/source', 'test/cs/pages', 'test/cs/runtime', 'devtools/html_preview']) await walk(folder)
-  files.push('host-pc/frontend/package.json', 'teach-studio/frontend/package.json', 'host-pc/frontend/LiveApp.vue', 'teach-studio/frontend/LiveApp.vue')
+  files.push(...previewEntries)
   const entries = await Promise.all(files.sort().map(async file => [file, hash(await readFile(join(root, file)))]))
   return Object.fromEntries(entries)
 }
@@ -95,7 +98,7 @@ export async function syncHtml({ check = false, offlineOnly = false } = {}) {
     const { build } = await import(pathToFileURL(join(frontend, 'node_modules/vite/dist/node/index.js')))
     const { default: vue } = await import(pathToFileURL(join(frontend, 'node_modules/@vitejs/plugin-vue/dist/index.mjs')))
     const local = JSON.parse(await readFile(join(frontend, 'package.json'), 'utf8'))
-    const ros = JSON.parse(await readFile(join(root, 'teach-studio/frontend/package.json'), 'utf8'))
+    const ros = JSON.parse(await readFile(join(root, rosPath, 'package.json'), 'utf8'))
     const bundle = await build({
       configFile: false, root: frontend, publicDir: false, logLevel: 'warn',
       plugins: [offlineRuntime(), vue()],

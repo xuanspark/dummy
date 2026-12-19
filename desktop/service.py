@@ -13,10 +13,12 @@ from urllib.request import ProxyHandler, build_opener
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PYTHON_ROOT = ROOT / "上位机开发" / "python"
 EDITIONS = {
-    "local": {"folder": "host-pc", "port": 5177, "backend": "http://127.0.0.1:8136", "name": "普通版"},
-    "ros2": {"folder": "teach-studio", "port": 5176, "backend": "http://127.0.0.1:8016", "name": "ROS 2版"},
+    "local": {"folder": "普通版", "port": 5177, "backend": "http://127.0.0.1:8136", "name": "普通版"},
+    "ros2": {"folder": "ros版", "port": 5176, "backend": "http://127.0.0.1:8016", "name": "ROS 2版"},
 }
+ROS_SCRIPTS = PYTHON_ROOT / EDITIONS["ros2"]["folder"] / "scripts"
 
 
 def backend_origin(value):
@@ -47,8 +49,16 @@ class DesktopConfig:
             object.__setattr__(self, "backend", backend_origin(self.backend))
 
     @property
+    def project(self):
+        return PYTHON_ROOT / EDITIONS[self.edition]["folder"]
+
+    @property
     def frontend(self):
-        return ROOT / EDITIONS[self.edition]["folder"] / "frontend"
+        return self.project / "前端"
+
+    @property
+    def backend_path(self):
+        return self.project / "后端"
 
     @property
     def url(self):

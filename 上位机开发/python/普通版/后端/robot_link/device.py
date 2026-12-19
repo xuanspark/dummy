@@ -17,7 +17,7 @@ from .interfaces import DeviceTransport
 from .groups import JOINT_LIMITS, check_group_ready, group_command, group_result, hand_feedback
 from .maintenance import (
     LIMIT_BOUNDS, MAINTENANCE, PID_FIELDS, RGB_COMMANDS,
-    check_maintenance_ready, check_parameter_reply, check_rgb_reply,
+    check_maintenance_ready, check_parameter_reply, check_rgb_reply, write_bounds,
 )
 
 
@@ -118,9 +118,9 @@ def validate_command(command):
             values = zip(fields, arguments[1:])
         for field, value in values:
             if name == "#SETPID":
-                unsigned(value, 0, 2147483647)
+                unsigned(value, 0, 5000)
             else:
-                finite(value, *LIMIT_BOUNDS[field])
+                finite(value, *write_bounds(int(arguments[0]), field))
     elif name in {"#OFFSET_J", "#REBOOT"}:
         valid_all = (name == "#REBOOT" and not arguments) or (name == "#OFFSET_J" and arguments == ["all"])
         if not valid_all:

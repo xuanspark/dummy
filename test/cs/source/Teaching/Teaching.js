@@ -58,7 +58,9 @@ export default {
     const canSwitchMode = computed(() => teaching.value && canToggle.value && Boolean(currentProgram.value))
     const canRun = computed(() => canToggle.value && Boolean(currentProgram.value) &&
       (teaching.value || movementAllowed(state.status)))
-    const canEdit = computed(() => canToggle.value && mode.value !== 'DRAG' && Boolean(currentProgram.value))
+    const canEdit = computed(() => visible.value && bench.ready.value && !busy.value &&
+      !state.status.active && !state.status.active_task_id && !state.status.queue &&
+      mode.value !== 'DRAG' && Boolean(currentProgram.value))
     const canAdd = computed(() => canEdit.value && points.value.length < 1000)
     const toggleHint = computed(() => teaching.value ? '退出示教，保持当前位置并使能' :
       '请先连接、使能并回到 HOME，再进入编辑示教')

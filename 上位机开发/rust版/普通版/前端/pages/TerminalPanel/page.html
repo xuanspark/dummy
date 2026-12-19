@@ -1,0 +1,90 @@
+<section class="terminal-panel" aria-label="设备终端">
+  <header class="terminal-panel-header">
+    <div class="terminal-panel-title">
+      <span class="terminal-panel-dot" aria-hidden="true"></span>
+      <span>{{ state.status.simulation ? '模拟终端' : '设备终端' }}</span>
+    </div>
+    <select v-model="filter" name="log-filter" aria-label="日志筛选">
+      <option value="all">全部</option>
+      <option value="tx">发送</option>
+      <option value="rx">接收</option>
+      <option value="error">异常</option>
+    </select>
+    <button v-if="!following" type="button" @click="follow">回到最新</button>
+    <button v-if="state.faultSnapshot" type="button" @click="bench.exportFault">导出故障</button>
+  </header>
+  <form class="terminal-panel-input" @submit.prevent="submitCommand">
+    <span class="terminal-panel-prompt" aria-hidden="true">&gt;&gt;&gt;</span>
+    <input
+      id="terminal-command"
+      ref="commandInput"
+      v-model="command"
+      name="terminal-command"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="输入命令，如 #STATUS；↑ ↓ 历史，Tab 补全"
+      aria-label="终端命令"
+      @input="suggestions = []"
+      @keydown.up.prevent="moveHistory(-1)"
+      @keydown.down.prevent="moveHistory(1)"
+      @keydown.tab="complete"
+      @keydown.esc="suggestions = []"
+    />
+    <button type="submit" :disabled="!canSend">
+      <span>Send</span>
+      <span>发送</span>
+    </button>
+    <button type="button" :disabled="!state.logs.length" @click="bench.exportLogs">
+      <span>Export</span>
+      <span>导出日志</span>
+    </button>
+    <button type="button" :disabled="!state.logs.length" @click="bench.clearLogs">
+      <span>Clear</span>
+      <span>清空终端</span>
+    </button>
+    <div v-if="suggestions.length" class="terminal-suggestions" aria-label="命令补全候选">
+      <button
+        v-for="item in suggestions"
+        :key="item.name"
+        type="button"
+        :title="item.description"
+        @click="choose(item)"
+      >
+        {{ item.name }}
+      </button>
+    </div>
+  </form>
+  <div
+    ref="output"
+    class="terminal-panel-output"
+    role="log"
+    aria-live="off"
+    @scroll="following = $event.target.scrollTop < 10"
+  >
+    <p v-if="!displayLogs.length" class="terminal-panel-empty">
+      <span class="terminal-panel-empty-prompt">~</span>
+      {{ filter === 'all' ? '等待设备信息…' : '暂无匹配信息' }}
+    </p>
+    <div
+      v-for="row in displayLogs"
+      :key="row.id"
+      class="terminal-entry"
+      :data-level="row.level"
+      :title="row.text"
+      :data-transaction="row.transactionId"
+    >
+      <time class="terminal-entry-time">[{{ row.at }}]</time>
+      <span class="terminal-entry-prefix">{{ row.marker }}</span>
+      <div class="terminal-entry-lines">
+        <div
+          v-for="line in row.lines"
+          :key="line.id"
+          class="terminal-entry-message"
+          :data-level="line.level"
+          :data-tone="line.error ? 'error' : line.direction"
+        >{{ line.displayText }}</div>
+      </div>
+    </div>
+  </div>
+</section>

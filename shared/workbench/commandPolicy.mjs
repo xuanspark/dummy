@@ -1,4 +1,4 @@
-import { activeFault } from './diagnostics.mjs'
+import { activeFault, movementAllowed } from './diagnostics.mjs'
 
 const queries = new Set([
   '#STATUS', '#GETJPOS', '#GETLPOS', '#GETSPEED', '#GETCMDMODE',
@@ -44,6 +44,18 @@ export function parameterIssue(name, node, args) {
 
 export function isQuery(command) {
   return queries.has(command.split(/\s+/, 1)[0])
+}
+
+// 界面只按连接、使能和运行状态分级；写入时仍校验固件要求的失能、节点与参数。
+export function commandButtonEnabled(status, command) {
+  if (!status.connected) return false
+  const name = command.split(/\s+/, 1)[0]
+  if (queries.has(name)) return true
+  if (name === '!START' || maintenance.has(name)) {
+    return !activeFault(status) && !status.teaching && !status.active && !status.active_task_id &&
+      !status.queue && status.operation?.state !== 'waiting' && status.state === 'NORMAL'
+  }
+  return movementAllowed(status)
 }
 
 // 常规设置由点击或回车直接提交，仍按写入检查设备状态。

@@ -7,7 +7,7 @@ import time
 import unittest
 from unittest.mock import MagicMock, patch
 
-from desktop.service import DesktopConfig, FrontendService, InstanceLock, ROOT, backend_origin
+from desktop.service import DesktopConfig, FrontendService, InstanceLock, ROOT, ROS_SCRIPTS, backend_origin
 
 
 def metadata(edition="local", backend="http://127.0.0.1:8136"):
@@ -22,7 +22,17 @@ class DesktopServiceTests(unittest.TestCase):
     def test_defaults_keep_editions_on_separate_ports(self):
         self.assertEqual(DesktopConfig().url, "http://127.0.0.1:5177")
         self.assertEqual(DesktopConfig("ros2").url, "http://127.0.0.1:5176")
-        self.assertEqual(DesktopConfig("ros2").frontend.name, "frontend")
+
+    def test_python_editions_use_their_own_sources(self):
+        for edition, folder in (("local", "普通版"), ("ros2", "ros版")):
+            with self.subTest(edition=edition):
+                config = DesktopConfig(edition)
+                project = ROOT / "上位机开发" / "python" / folder
+                self.assertEqual(config.frontend, project / "前端")
+                self.assertEqual(config.backend_path, project / "后端")
+                self.assertTrue((config.frontend / "vite.config.js").is_file())
+                self.assertTrue((config.backend_path / "app/config.py").is_file())
+        self.assertTrue((ROS_SCRIPTS / "background_guard.py").is_file())
 
     def test_invalid_edition_and_ports_are_rejected(self):
         for config in [("other", None), ("local", 80), ("ros2", 65536)]:

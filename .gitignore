@@ -172,3 +172,17 @@ host-pc/data/ui-*.db
 
 # 未跟踪的本地实机测试归档不自动提交；已被 Git 跟踪的历史记录保持不变。
 /测试结果/*/
+
+# 四个独立上位机的本机数据、构建结果及桌面发布包
+/上位机开发/**/target/
+/上位机开发/**/data/
+/上位机开发/**/artifacts/
+/上位机开发/**/后端/ros2_ws/install/
+/上位机开发/**/后端/ros2_ws/log/
+/上位机开发/**/*.log
+/上位机开发/**/*.err
+/上位机开发/**/*.db*
+/上位机开发/**/*.sqlite*
+/上位机开发/**/前端/dist-*/
+!/上位机开发/**/robot_tests/test/
+!/上位机开发/**/robot_tests/test/test_communication.py

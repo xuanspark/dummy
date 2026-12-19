@@ -18,7 +18,7 @@ from robot_link.api import router as device_router
 from robot_link.events import DeviceLogStream
 
 
-def create_app(settings=None):
+def create_app(settings=None, *, serve_frontend=True):
     settings = settings or Settings.from_environment()
 
     @asynccontextmanager
@@ -102,7 +102,7 @@ def create_app(settings=None):
             logs.close()
 
     frontend_dist = Path(__file__).resolve().parents[2] / "前端" / "dist"
-    if frontend_dist.is_dir():
+    if serve_frontend and frontend_dist.is_dir():
         application.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
     return application
 

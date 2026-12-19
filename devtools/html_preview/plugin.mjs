@@ -1,5 +1,5 @@
 import { join } from 'node:path'
-import { isPreviewSource, root, syncHtml } from './build.mjs'
+import { isPreviewSource, previewEntries, root, syncHtml } from './build.mjs'
 
 export function htmlPreviewSync() {
   let development = false
@@ -30,7 +30,7 @@ export function htmlPreviewSync() {
         return activeUpdate
       }
       finishDevelopment = () => activeUpdate
-      server.watcher.add(['shared/workbench', 'shared/pages', 'test/cs/source', 'test/cs/pages', 'test/cs/runtime', 'host-pc/frontend/package.json', 'teach-studio/frontend/package.json'].map(path => join(root, path)))
+      server.watcher.add(['shared/workbench', 'shared/pages', 'test/cs/source', 'test/cs/pages', 'test/cs/runtime', ...previewEntries].map(path => join(root, path)))
       const listener = (_event, file) => {
         if (!isPreviewSource(file)) return
         clearTimeout(timer)

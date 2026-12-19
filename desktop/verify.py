@@ -7,11 +7,11 @@ import threading
 import time
 import unittest
 
-from desktop.service import InstanceLock, ROOT
+from desktop.service import InstanceLock, ROOT, ROS_SCRIPTS
 
 
 def main():
-    sys.path.insert(0, str(ROOT / "teach-studio/scripts"))
+    sys.path.insert(0, str(ROS_SCRIPTS))
     from background_guard import cpu_job, snapshot
 
     # 既有现场服务持有全局测试锁。此锁仅覆盖独立的软件验证，不接触现场服务。

@@ -1,0 +1,234 @@
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
+import { request } from './api.js'
+import { createCommandConfirmation } from './commandConfirmation.mjs'
+import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
+import { controlState, robotStateName } from './controls.mjs'
+import { commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, sameDevice } from './commandPolicy.mjs'
+import { channelNames } from './statusChannel.mjs'
+import { createStatusUpdates } from './statusUpdates.mjs'
+import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
+import { createTerminalLog } from './terminalLog.mjs'
+
+export function useWorkbench(edition) {
+  const state = reactive({
+    status: {}, health: {}, task: null, busy: false, serviceOffline: false,
+    logs: [], faultSnapshot: null, statusChannel: 'connecting', commands: [],
+  })
+  const connection = reactive({ port: '', baudrate: 115200, ports: [], phase: '', scanning: false, scanned: false })
+  const connectionControls = computed(() => connectionPolicy(state.status, connection, state.busy))
+  const dialog = ref(null)
+  const confirmed = ref(false)
+  const controlBusy = ref(false)
+  const commandConfirmation = createCommandConfirmation()
+  let confirmResolve
+  let lastFaultKey = ''
+  const ready = computed(() => !state.serviceOffline && state.status.connected && !state.busy && !controlBusy.value)
+  const canMove = computed(() => ready.value && movementAllowed(state.status))
+  const controls = computed(() => controlState(state.status, state.task))
+  const robotName = computed(() => robotStateName(state.status, state.task))
+  const statusChannelLabel = computed(() => state.health.runtime === 'offline_preview'
+    ? '本地模拟' : channelNames[state.statusChannel])
+  const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
+  const log = terminalLog.log
+  const clearLogs = terminalLog.clear
+  let loadingCommands = false
+  let commandError = false
+  async function loadCommands() {
+    if (loadingCommands || state.commands.length) return
+    loadingCommands = true
+    try {
+      const result = await request('/device/commands')
+      if (!Array.isArray(result.commands) || !result.commands.length) throw new Error('命令目录为空')
+      state.commands = result.commands.filter(item => !['!TEACH_ON', '!TEACH_DRAG'].includes(item.name))
+      if (commandError) log('命令补全已恢复')
+      commandError = false
+    } catch (error) {
+      if (!commandError) log('命令补全暂不可用：' + error.message, 'warning')
+      commandError = true
+    } finally {
+      loadingCommands = false
+    }
+  }
+  function updateStatus(status) {
+    if (state.status.log_session_id && !sameDevice(state.status, status)) {
+      commandConfirmation.clear()
+    }
+    if (dialog.value && !sameDevice(state.status, status)) {
+      finishConfirm(false)
+      log('设备连接已变化，已取消本次确认', 'warning')
+    }
+    state.status = status
+    syncConnectionStatus(connection, status)
+    const fault = activeFault(status)
+    if (fault && fault.key !== lastFaultKey) {
+      log(fault.title, status.requires_reconnect ? 'warning' : 'error')
+      state.faultSnapshot = makeFaultSnapshot(edition, status, state.task, state.logs)
+    }
+    lastFaultKey = fault?.key || ''
+  }
+  const updates = createStatusUpdates({
+    request,
+    onStatus: updateStatus,
+    onTask: (task) => { state.task = task },
+    onHealth: (health) => {
+      state.health = health
+      // 首次打开页面时服务可能还在启动，随健康检查重试只读目录。
+      if (commandError) void loadCommands()
+    },
+    onLogs: terminalLog.receive,
+    onError: (message) => {
+      if (!state.serviceOffline) log(message, 'error')
+      state.serviceOffline = true
+    },
+    onRecovered: () => {
+      if (state.serviceOffline) log('后端服务连接已恢复')
+      state.serviceOffline = false
+    },
+    onChannel: (value) => { state.statusChannel = value },
+    getTask: () => state.task,
+  })
+  const refresh = updates.refresh
+  async function perform(action) {
+    if (state.busy) return
+    state.busy = true
+    try {
+      const result = await action()
+      if (result?.task_id) state.task = await request(`/tasks/${result.task_id}`)
+      await refresh()
+      return result
+    } catch (error) {
+      log(error.message, 'error')
+      return null
+    } finally {
+      state.busy = false
+    }
+  }
+  function confirm(title, message, action = '确认执行', checkLabel = '我已核对现场条件，可以执行', requiresCheck = true) {
+    if (dialog.value) return Promise.resolve(false)
+    confirmed.value = !requiresCheck
+    dialog.value = { title, message, action, checkLabel, requiresCheck }
+    return new Promise((resolve) => { confirmResolve = resolve })
+  }
+  function finishConfirm(accepted) {
+    dialog.value = null
+    confirmResolve?.(accepted)
+    confirmResolve = null
+  }
+  async function confirmCommand(title, message, action = '确认执行', checkLabel = '我已核对现场条件，可以执行') {
+    if (commandConfirmation.active(state.status)) return true
+    return confirm(title, message, action, checkLabel)
+  }
+  function markCommandConfirmed() {
+    commandConfirmation.grant(state.status)
+  }
+  function touchCommandConfirmation() {
+    commandConfirmation.touch(state.status)
+  }
+  const deviceConnection = createDeviceConnection({
+    connection,
+    getStatus: () => state.status,
+    isBusy: () => state.busy,
+    request,
+    perform,
+    applyStatus: updates.applyDeviceStatus,
+    refreshStatus: updates.refreshDeviceStatus,
+    confirm,
+    resetLogs: updates.resetLogs,
+  })
+  const scan = deviceConnection.scan
+  const connect = deviceConnection.toggle
+  async function command(value, label = '设备操作') {
+    const action = controlAction(value)
+    if (action) return control(action)
+    const before = state.status
+    const issue = commandIssue(before, value)
+    if (issue) return log(value + '：' + issue, 'warning')
+    if (!ready.value) return
+    const query = isQuery(value)
+    const confirmationNeeded = needsCommandConfirmation(value)
+    if (confirmationNeeded) {
+      if (!await confirmCommand('确认' + label, commandPrompt(value))) return
+      if (!ready.value || !sameDevice(before, state.status) || commandIssue(state.status, value)) {
+        return log('设备状态已变化，已取消本次命令', 'warning')
+      }
+    }
+    const result = await perform(() => request('/device/command', 'POST', { command: value, confirmed: !query }))
+    if (result !== null && result !== undefined) {
+      if (confirmationNeeded) markCommandConfirmed()
+      else if (!query) touchCommandConfirmation()
+    }
+    return result
+  }
+  async function control(value) {
+    if (value === 'stop') {
+      // 模拟任务只走调度接口，真实设备仍独立发送急停，不受其他请求阻塞。
+      try {
+        if (!state.status.simulation || state.health.runtime === 'offline_preview') {
+          await request('/device/command', 'POST', { command: '!STOP', confirmed: true })
+        } else if (state.status.active_task_id) {
+          const result = await request(`/tasks/${state.status.active_task_id}/control`, 'POST', { command: 'stop' })
+          log(result.message)
+        }
+        await refresh()
+      } catch (error) { log(error.message, 'error') }
+      return
+    }
+    if (controlBusy.value) return
+    controlBusy.value = true
+    try {
+      const identifier = state.status.active_task_id || null
+      if (value === 'resume') {
+        const before = state.status
+        const emergency = controls.value.emergency
+        if (!await confirm(emergency ? '解除急停' : '继续已暂停动作', emergency
+          ? '请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。'
+          : '将继续当前暂停的动作或任务，请确认已松手且运动区域安全。')) return
+        if (!sameDevice(before, state.status) || controls.value.emergency !== emergency ||
+          (state.status.active_task_id || null) !== identifier) {
+          throw new Error('设备状态已变化，本次未发送恢复指令，请重新核对')
+        }
+      }
+      // HOME 等长请求占用普通操作入口时，暂停与恢复仍须独立提交。
+      const deviceCommand = value === 'pause' ? '!PAUSE' : '!RESUME'
+      const result = identifier
+        ? await request(`/tasks/${identifier}/control`, 'POST', { command: value })
+        : await request('/device/command', 'POST', { command: deviceCommand, confirmed: true })
+      if (state.status.simulation) log(result.message)
+      await refresh()
+    } catch (error) { log(error.message, 'error') }
+    finally { controlBusy.value = false }
+  }
+  function exportLogs() {
+    const blob = new Blob([state.logs.map(row => `${new Date(row.timestamp).toISOString()}\t${row.direction}\t${row.text}`).join('\n')], { type: 'text/plain;charset=utf-8' })
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = `机械臂终端日志-${new Date().toISOString().slice(0, 10)}.txt`
+    link.click()
+    URL.revokeObjectURL(link.href)
+  }
+  function exportFault() {
+    if (!state.faultSnapshot) return
+    const blob = new Blob([JSON.stringify(state.faultSnapshot, null, 2)], { type: 'application/json;charset=utf-8' })
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(blob)
+    link.href = url
+    link.download = `机械臂故障快照-${edition === 'ros2' ? 'ROS2版' : '普通版'}-${Date.now()}.json`
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  onMounted(() => {
+    updates.start()
+    log(state.health.runtime === 'offline_preview' ? '模拟工作台已就绪，仅使用本地演示数据'
+      : `${edition === 'ros2' ? 'ROS 2 版' : '普通版'}工作台已就绪，请连接设备`)
+    scan()
+    void loadCommands()
+  })
+  onUnmounted(() => { updates.stop(); finishConfirm(false) })
+  return {
+    state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove,
+    robotName, statusChannelLabel, log, clearLogs, refresh,
+    refreshDeviceStatus: updates.refreshDeviceStatus, perform, confirm, confirmCommand,
+    markCommandConfirmed, touchCommandConfirmation, finishConfirm, scan, connect, command, control,
+    exportLogs, exportFault,
+  }
+}

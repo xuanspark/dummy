@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from desktop.service import DesktopConfig, FrontendService, ROOT
+from desktop.service import DesktopConfig, FrontendService, ROOT, ROS_SCRIPTS
 from desktop.toolchain import inspect
 
 
@@ -28,7 +28,7 @@ def main():
     if state["blockers"]:
         print("启动暂缓：请先解决以上构建条件；本程序不会自动安装工具。")
         return 2
-    sys.path.insert(0, str(ROOT / "teach-studio/scripts"))
+    sys.path.insert(0, str(ROS_SCRIPTS))
     from background_guard import cpu_job, acquire_lock
 
     lock = acquire_lock()
