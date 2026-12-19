@@ -1,0 +1,19 @@
+[package]
+name = "t3-serial"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "sync"] }
+tower-http = { version = "0.6", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+chrono = "0.4"
+serialport = { version = "4", default-features = false }
+regex = "1"
+
+[[bin]]
+name = "t3-serial"
+path = "src/main.rs"

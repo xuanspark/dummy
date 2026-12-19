@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_tests</name>
+  <version>0.3.2</version>
+  <description>机械臂 ROS 2 通信与调度集成测试</description>
+  <maintainer email="maintainer@example.invalid">Teach Studio</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <test_depend>ament_cmake_ros</test_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <test_depend>launch_testing</test_depend>
+  <test_depend>launch_ros</test_depend>
+  <test_depend>rclpy</test_depend>
+  <test_depend>robot_nodes</test_depend>
+  <test_depend>robot_interfaces</test_depend>
+  <test_depend>sensor_msgs</test_depend>
+  <test_depend>action_msgs</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
