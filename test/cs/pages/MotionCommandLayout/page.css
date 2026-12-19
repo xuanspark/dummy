@@ -29,7 +29,7 @@
 }
 
 .motion-command-group--parameter-write {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) 352px;
 }
 
 .motion-command-group--lighting {
@@ -360,11 +360,38 @@
 }
 
 .motion-command-field--parameter-set {
-  grid-template-columns: 72px var(--node-width) minmax(0, 1fr) 64px 70px;
+  grid-template-columns: 64px var(--node-width) repeat(4, minmax(0, 1fr));
 }
 
-.motion-command-field--parameter-set:nth-child(2) {
-  grid-template-columns: 64px var(--node-width) repeat(4, minmax(0, 1fr));
+.motion-command-field--limits {
+  grid-template-columns: 68px var(--node-width) repeat(3, minmax(0, 1fr));
+}
+
+.motion-command-field--limits .motion-command-parameter {
+  grid-template-columns: 26px minmax(0, 1fr) 21px;
+}
+
+.motion-command-field--limits small {
+  display: grid;
+  place-items: center;
+  color: #36576b;
+  background: #e6eff4;
+  font: 500 12px Arial, sans-serif;
+  white-space: nowrap;
+}
+
+/* 长小数独占本格下半行，保留完整的数值、标签和单位。 */
+.motion-command-field--limits .motion-command-parameter--long {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.motion-command-field--limits .motion-command-parameter--long > input {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-height: 0;
+  padding-inline: 0;
+  letter-spacing: -0.25px;
 }
 
 .motion-command-field--parameter-set .motion-command-parameter > span {

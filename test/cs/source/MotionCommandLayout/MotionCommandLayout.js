@@ -82,6 +82,7 @@ export default {
       pidNode: 'all',
       pidMax,
       limitValues: { acc: 10, speed: 5, current: 0.5 },
+      longAcceleration: false,
       pidValues: { kp: 30, ki: 0, kd: 20, kv: 0 },
       limitQuery: { node: 'all', parameter: '' },
       pidQuery: { node: 'all', parameter: '' },

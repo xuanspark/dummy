@@ -84,26 +84,31 @@
 
     <section class="motion-command-group motion-command-group--parameter-write" role="group" aria-label="节点参数写入"
       @input.capture="checkParameterInput">
-      <form class="motion-command-field motion-command-field--parameter-set" @submit.prevent="setLimits">
+      <form class="motion-command-field motion-command-field--parameter-set motion-command-field--limits" @submit.prevent="setLimits">
         <button class="motion-command-button motion-command-button--limit" type="submit" :disabled="!canWrite" :title="maintenanceHint">
           <span class="motion-command-code">#SETLIMIT</span>
           <span class="motion-command-label">设置限制</span>
         </button>
         <NodeSelect v-model="limitNode" :nodes="nodes" name="limit-node" aria-label="运动限制写入节点" />
-        <label class="motion-command-parameter" title="加速度上限：1000">
+        <label class="motion-command-parameter" title="电机加速度上限：1000 转/秒²"
+          :class="{ 'motion-command-parameter--long': longAcceleration }">
           <span>ACC</span>
           <input v-model.number="limitValues.acc" name="limit-acceleration" type="number" required
-            :min="1 / 51200" max="1000" step="any" placeholder="≤1000" aria-label="加速度限制">
+            @input="longAcceleration = $event.target.value.length > 5"
+            :min="1 / 51200" max="1000" step="any" placeholder="≤1000" aria-label="加速度限制" aria-describedby="limit-acc-unit">
+          <small id="limit-acc-unit">r/s²</small>
         </label>
         <label class="motion-command-parameter" title="电机限速：0～30 转/秒。运动指令的速度参数可填到 100。">
           <span>SPD</span>
           <input v-model.number="limitValues.speed" name="limit-speed" type="number" required
-            min="0" max="30" step="0.1" placeholder="≤30" aria-label="速度限制">
+            min="0" max="30" step="0.1" placeholder="≤30" aria-label="速度限制" aria-describedby="limit-speed-unit">
+          <small id="limit-speed-unit">r/s</small>
         </label>
         <label class="motion-command-parameter" :title="`电流上限：${currentMax} A（J1～J3 为 2 A，J4～J7 和 ALL 为 1.2 A）`">
           <span>CUR</span>
           <input v-model.number="limitValues.current" name="limit-current" type="number" required
-            min="0.001" :max="currentMax" step="0.001" :placeholder="'≤' + currentMax" aria-label="电流限制">
+            min="0.001" :max="currentMax" step="0.001" :placeholder="'≤' + currentMax" aria-label="电流限制" aria-describedby="limit-current-unit">
+          <small id="limit-current-unit">A</small>
         </label>
       </form>
       <form class="motion-command-field motion-command-field--parameter-set" @submit.prevent="setPid">
