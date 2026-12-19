@@ -96,12 +96,14 @@ async fn connect(
     State(state): State<Arc<AppState>>,
     Json(payload): Json<ConnectRequest>,
 ) -> Result<Json<Value>, ApiError> {
-    let mut guard = state
-        .session
-        .lock()
-        .map_err(|_| ApiError::internal("连接状态锁已损坏"))?;
-    if guard.is_some() {
-        return Err(ApiError::conflict("当前已有串口连接，请先断开"));
+    {
+        let guard = state
+            .session
+            .lock()
+            .map_err(|_| ApiError::internal("连接状态锁已损坏"))?;
+        if guard.is_some() {
+            return Err(ApiError::conflict("当前已有串口连接，请先断开"));
+        }
     }
     if payload.port.trim().is_empty() || payload.port.len() > 160 {
         return Err(ApiError::bad_request("串口名称无效"));
@@ -116,6 +118,13 @@ async fn connect(
     let status = session
         .status()
         .ok_or_else(|| ApiError::bad_request("设备状态未建立"))?;
+    let mut guard = state
+        .session
+        .lock()
+        .map_err(|_| ApiError::internal("连接状态锁已损坏"))?;
+    if guard.is_some() {
+        return Err(ApiError::conflict("当前已有串口连接，请先断开"));
+    }
     *guard = Some(session.clone());
     Ok(Json(json!({
         "ok": true,
