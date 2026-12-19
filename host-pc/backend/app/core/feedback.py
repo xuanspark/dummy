@@ -30,13 +30,13 @@ class FeedbackRobot(SerialRobot):
         delay = 0.4
         while not self.stop_event.wait(delay):
             delay = 0.4
-            if not self.link:
+            link = self.link
+            if not link:
                 continue
             started = time.monotonic()
             try:
                 self.refresh()
             except Exception as exc:
-                with self.lock:
-                    self.current["last_error"] = str(exc)
+                self._handle_poll_error(link, exc)
                 continue
             delay = max(0.025, self._period() - (time.monotonic() - started))

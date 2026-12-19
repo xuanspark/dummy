@@ -171,6 +171,22 @@ def test_connection_only_queries_and_offline_hand_has_no_percent(robot):
     assert robot.refresh()["hand_percent"] is None
 
 
+def test_transport_failure_releases_stale_port_and_allows_reconnect(robot):
+    failed_link = robot.link
+    failed_link.error = "串口连接中断：设备返回空数据"
+
+    assert robot._handle_poll_error(failed_link, ConnectionError(failed_link.error))
+    state = robot.snapshot()
+    assert robot.link is None
+    assert failed_link.closed
+    assert not state["connected"]
+    assert not state["port_open"]
+    assert state["last_error"] == failed_link.error
+
+    robot.connect("memory")
+    assert robot.snapshot()["connected"]
+
+
 @pytest.mark.parametrize("baudrate", [9600, 230400, 250000, 921600])
 def test_custom_baudrate_reaches_transport_without_motion(tmp_path, baudrate):
     received = []

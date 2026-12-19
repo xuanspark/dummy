@@ -371,13 +371,38 @@ class SerialRobot:
 
     def _poll(self):
         while not self.stop_event.wait(0.4):
-            if not self.link:
+            link = self.link
+            if not link:
                 continue
             try:
                 self.refresh()
             except Exception as exc:
+                self._handle_poll_error(link, exc)
+
+    def _handle_poll_error(self, link, error):
+        """记录轮询错误；只有传输层已判定断线时才释放串口句柄。"""
+        message = str(getattr(link, "error", None) or error)
+        transport_failed = bool(getattr(link, "error", None)) or getattr(link, "running", True) is False
+        if not transport_failed:
+            with self.lock:
+                if self.link is link:
+                    self.current["last_error"] = message
+            return False
+
+        with self.operation_lock:
+            with self.refresh_lock:
                 with self.lock:
-                    self.current["last_error"] = str(exc)
+                    if self.link is not link:
+                        return True
+                    self.current["last_error"] = message
+                    self.last_update = 0
+                    self.reference = False
+                    self.link = None
+                try:
+                    link.close()
+                except Exception:
+                    pass
+        return True
 
     def execute_group(self, row):
         return self.command(group_command(row))
