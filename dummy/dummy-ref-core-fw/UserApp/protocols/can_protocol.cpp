@@ -43,7 +43,8 @@ void OnCanMessage(CAN_context* canCtx, CAN_RxHeaderTypeDef* rxHeader, uint8_t* d
             uint32_t bits;
             memcpy(&bits, data, sizeof(bits));
             if (rxHeader->IDE != CAN_ID_STD || rxHeader->RTR != CAN_RTR_DATA ||
-                rxHeader->DLC != 8 || !dummy.motorJ[id] || (bits & 0x7f800000u) == 0x7f800000u) {
+                rxHeader->DLC != 8 || !dummy.motorJ[id] || (bits & 0x7f800000u) == 0x7f800000u ||
+                data[4] > 1 || (id == 7 && (!dummy.hand2 || data[5] > 1))) {
                 ++dummy.canDroppedFrames;
                 return;
             }
@@ -51,6 +52,8 @@ void OnCanMessage(CAN_context* canCtx, CAN_RxHeaderTypeDef* rxHeader, uint8_t* d
             memcpy(&position, &bits, sizeof(position));
             auto* motor = dummy.motorJ[id];
             motor->StatusFlagsCallback(data[7]);
+            // 35 手爪的原始状态与 REF 的完成位不是同一个枚举，不能强制转换。
+            if (id == 7) dummy.hand2->OnHandStatus(data[4], data[5], data[6], data[7]);
             motor->UpdateAngleCallback(position, data[4], id == 7 && data[5]);
             motor->OnlineCallback();
             // 运动判断直接使用六轴坐标，不能等上位机下一次查询才刷新。

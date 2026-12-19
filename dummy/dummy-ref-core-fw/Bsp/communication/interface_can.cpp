@@ -120,15 +120,21 @@ bool StartCanServer(CAN_TypeDef* hcan)
     return true;
 }
 
+// HAL 返回邮箱掩码，回调传入下标。旧急停回调到达时同一邮箱可能已装入新帧。
+static void ReleaseTxToken(CAN_context* ctx, uint8_t mailbox)
+{
+    if (ctx->txTokenMailbox != (1u << mailbox) ||
+        !(ctx->handle->Instance->TSR & (CAN_TSR_TME0 << mailbox))) return;
+    ctx->txTokenMailbox = 0;
+    osSemaphoreRelease(ctx->handle->Instance == CAN1 ? sem_can1_tx : sem_can2_tx);
+}
+
 void tx_complete_callback(CAN_HandleTypeDef* hcan, uint8_t mailbox_idx)
 {
     CAN_context* ctx = get_can_ctx(hcan);
-    if (ctx) ctx->tx_complete_cnt++;
-
-    if (hcan->Instance == CAN1)
-        osSemaphoreRelease(sem_can1_tx);
-    else if (hcan->Instance == CAN2)
-        osSemaphoreRelease(sem_can2_tx);
+    if (!ctx) return;
+    ctx->tx_complete_cnt++;
+    ReleaseTxToken(ctx, mailbox_idx);
 }
 
 void tx_aborted_callback(CAN_HandleTypeDef* hcan, uint8_t mailbox_idx)
@@ -139,28 +145,7 @@ void tx_aborted_callback(CAN_HandleTypeDef* hcan, uint8_t mailbox_idx)
     ctx->TxMailboxAbortCallbackCnt++;
     ctx->tx_abort_cnt++;
 
-    // 修复：abort 同样意味着邮箱不再持有该消息，必须释放对应 TX 信号量，
-    // 否则 CanSendMessage 中的 osSemaphoreAcquire 会永久阻塞 ASCII 处理线程。
-    if (hcan->Instance == CAN1)
-        osSemaphoreRelease(sem_can1_tx);
-    else if (hcan->Instance == CAN2)
-        osSemaphoreRelease(sem_can2_tx);
-}
-
-void tx_error(CAN_context* ctx, uint8_t mailbox_idx)
-{
-    // 修复：原本是空函数。CAN 总线上无节点应答时（例如 REF 板单飞），
-    // HAL_CAN_ErrorCallback 走 TX_TERR{0,1,2} 分支调到这里 —— 必须把
-    // 对应 CAN TX 信号量释放，否则配对的 osSemaphoreAcquire 永远等不到回调，
-    // 会拖死整个 ASCII 命令处理线程，使 #ONLINE / #GET_DCE 等触 CAN 命令把
-    // 后续所有命令拖累超时（host-pc 端表现为"中毒"）。
-    if (!ctx)
-        return;
-    ctx->tx_error_cnt++;
-    if (ctx->handle->Instance == CAN1)
-        osSemaphoreRelease(sem_can1_tx);
-    else if (ctx->handle->Instance == CAN2)
-        osSemaphoreRelease(sem_can2_tx);
+    ReleaseTxToken(ctx, mailbox_idx);
 }
 
 void HAL_CAN_TxMailbox0CompleteCallback(CAN_HandleTypeDef* hcan)
@@ -226,130 +211,119 @@ extern "C" void CaptureCan1Error(void)
 
 void HAL_CAN_ErrorCallback(CAN_HandleTypeDef* hcan)
 {
-    //__asm volatile ("bkpt");
     CAN_context* ctx = get_can_ctx(hcan);
     if (!ctx) return;
-    volatile uint32_t original_error = hcan->ErrorCode;
+    const uint32_t original_error = hcan->ErrorCode;
     ctx->ErrorCallbackCnt++;
     ctx->tx_last_error_code = original_error;
 
-    // 处理 3 个 TX 邮箱的发送错误（主要为 NAK / Bus-Off / 付错重传超限）
-    if (hcan->ErrorCode & HAL_CAN_ERROR_TX_ALST0)
-    {
-        SET_BIT(hcan->Instance->sTxMailBox[0].TIR, CAN_TI0R_TXRQ);
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_TX_ALST0;
-    } else if (hcan->ErrorCode & HAL_CAN_ERROR_TX_TERR0)
-    {
-        tx_error(ctx, 0);
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_EWG;
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_ACK;
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_TX_TERR0;
-    }
-
-    if (hcan->ErrorCode & HAL_CAN_ERROR_TX_ALST1)
-    {
-        SET_BIT(hcan->Instance->sTxMailBox[1].TIR, CAN_TI1R_TXRQ);
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_TX_ALST1;
-    } else if (hcan->ErrorCode & HAL_CAN_ERROR_TX_TERR1)
-    {
-        tx_error(ctx, 1);
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_EWG;
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_ACK;
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_TX_TERR1;
-    }
-
-    if (hcan->ErrorCode & HAL_CAN_ERROR_TX_ALST2)
-    {
-        SET_BIT(hcan->Instance->sTxMailBox[2].TIR, CAN_TI2R_TXRQ);
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_TX_ALST2;
-    } else if (hcan->ErrorCode & HAL_CAN_ERROR_TX_TERR2)
-    {
-        tx_error(ctx, 2);
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_EWG;
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_ACK;
-        hcan->ErrorCode &= ~HAL_CAN_ERROR_TX_TERR2;
+    // 硬件已开自动重传。仅 HAL 收到 RQCP 后的邮箱终态回收令牌；
+    // 预警、错误被动等总线事件仍可能在重试中，不能提前放行或重发已撤销的帧。
+    constexpr uint32_t terminal[] = {
+        HAL_CAN_ERROR_TX_ALST0 | HAL_CAN_ERROR_TX_TERR0,
+        HAL_CAN_ERROR_TX_ALST1 | HAL_CAN_ERROR_TX_TERR1,
+        HAL_CAN_ERROR_TX_ALST2 | HAL_CAN_ERROR_TX_TERR2
+    };
+    for (uint8_t mailbox = 0; mailbox < 3; ++mailbox) {
+        if (!(original_error & terminal[mailbox])) continue;
+        hcan->ErrorCode &= ~terminal[mailbox];
+        ctx->tx_error_cnt++;
+        ReleaseTxToken(ctx, mailbox);
     }
 
     if (hcan->ErrorCode)
         ctx->unexpected_errors++;
 }
 
-bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* txHeader)
+bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* txHeader,
+                    bool emergencyHold)
 {
     extern DummyRobot dummy;
-    if (!canCtx || !canCtx->handle) return false;
-    uint8_t command = txHeader->StdId & 0x7f;
+    if (!canCtx || !canCtx->handle || !txHeader || !txData) return false;
+    const bool isCan1 = canCtx->handle->Instance == CAN1;
+    if (!isCan1 && canCtx->handle->Instance != CAN2) return false;
+    const uint32_t epoch = dummy.stopEpoch;
+    const uint8_t command = txHeader->StdId & 0x7f;
     canCtx->tx_attempt_cnt++;
     canCtx->tx_last_node_id = static_cast<uint8_t>(txHeader->StdId >> 7);
     canCtx->tx_last_command = command;
-    if (canCtx->handle->Instance == CAN1 && !dummy.CanTransmit(command, txData)) {
+    if (isCan1 && !dummy.CanTransmit(command, txData, emergencyHold)) {
         canCtx->tx_policy_reject_cnt++;
         return false;
     }
-    if (canCtx->handle->Instance == CAN1 && dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP &&
+    if (isCan1 && dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP &&
         (command == 0x04 || command == 0x01)) {
         // 急停不等待普通发送信号量；撤销尚未发出的普通报文并直接抢占邮箱。
-        uint32_t mask = __get_PRIMASK();
+        const uint32_t mask = __get_PRIMASK();
         __disable_irq();
+        if (epoch != dummy.stopEpoch || dummy.robotState != DummyRobot::STATE_EMERGENCY_STOP ||
+            !dummy.CanTransmit(command, txData, emergencyHold)) {
+            canCtx->tx_policy_reject_cnt++;
+            __set_PRIMASK(mask);
+            return false;
+        }
         static uint32_t abortedEpoch = 0;
         // 每次急停只撤销一次，后续重试不能撤销已经排入的制动和保持使能报文。
-        if (abortedEpoch != dummy.stopEpoch) {
-            HAL_CAN_AbortTxRequest(canCtx->handle, CAN_TX_MAILBOX0 | CAN_TX_MAILBOX1 | CAN_TX_MAILBOX2);
-            abortedEpoch = dummy.stopEpoch;
+        if (abortedEpoch != epoch) {
+            // TSR 的 RQCP 位写一清零，不能读改写，否则会吞掉尚未处理的完成中断。
+            canCtx->handle->Instance->TSR = CAN_TSR_ABRQ0 | CAN_TSR_ABRQ1 | CAN_TSR_ABRQ2;
+            abortedEpoch = epoch;
         }
-        uint32_t mailbox;
-        auto result = HAL_CAN_AddTxMessage(canCtx->handle, txHeader, txData, &mailbox);
-        __set_PRIMASK(mask);
+        uint32_t mailbox = 0;
+        const auto result = HAL_CAN_AddTxMessage(canCtx->handle, txHeader, txData, &mailbox);
+        // 若撤销已生效、旧回调还未执行，急停复用了该空槽，需要补还旧帧的令牌。
+        const bool reclaim = result == HAL_OK && canCtx->txTokenMailbox == mailbox;
+        if (reclaim) canCtx->txTokenMailbox = 0;
         if (result == HAL_OK) {
             canCtx->tx_msg_cnt++;
         } else {
             canCtx->tx_add_fail_cnt++;
             canCtx->tx_last_error_code = canCtx->handle->ErrorCode;
         }
+        __set_PRIMASK(mask);
+        if (reclaim) osSemaphoreRelease(sem_can1_tx);
         return result == HAL_OK;
     }
     // 发送等待有明确的毫秒上限；超时放弃本次发送，由在线查询层负责有限重试。
-    osStatus semaphore_status;
-    const uint32_t waitTicks = CanTxWaitTicks();
-    if (canCtx->handle->Instance == CAN1)
-        semaphore_status = osSemaphoreAcquire(sem_can1_tx, waitTicks);
-    else if (canCtx->handle->Instance == CAN2)
-        semaphore_status = osSemaphoreAcquire(sem_can2_tx, waitTicks);
-    else
+    const auto token = isCan1 ? sem_can1_tx : sem_can2_tx;
+    if (osSemaphoreAcquire(token, CanTxWaitTicks()) != osOK) {
+        canCtx->tx_semaphore_timeout_cnt++;
         return false;
-
-    if (semaphore_status == osOK) {
-        uint32_t mask = __get_PRIMASK();
-        __disable_irq();
-        bool allowed = canCtx->handle->Instance != CAN1 || dummy.CanTransmit(command, txData);
-        if (!allowed) canCtx->tx_policy_reject_cnt++;
-        const uint8_t node = txHeader->StdId >> 7;
-        const bool angle = allowed && canCtx->handle->Instance == CAN1 && command == 0x23 &&
-                           txHeader->IDE == CAN_ID_STD && txHeader->RTR == CAN_RTR_DATA;
-        // 在取得邮箱后判断，避免等待信号量期间已有回包到达。
-        if (angle && canCtx->angles.join(node, HAL_GetTick())) {
-            __set_PRIMASK(mask);
-            osSemaphoreRelease(sem_can1_tx);
-            return true;
-        }
-        HAL_StatusTypeDef result = allowed ?
-            HAL_CAN_AddTxMessage(canCtx->handle, txHeader, txData, &canCtx->last_heartbeat_mailbox) : HAL_ERROR;
-        if (angle && result == HAL_OK) canCtx->angles.submitted(node, HAL_GetTick());
-        __set_PRIMASK(mask);
-        if (result != HAL_OK) {
-            if (allowed) {
-                canCtx->tx_add_fail_cnt++;
-                canCtx->tx_last_error_code = canCtx->handle->ErrorCode;
-            }
-            if (canCtx->handle->Instance == CAN1) osSemaphoreRelease(sem_can1_tx);
-            else osSemaphoreRelease(sem_can2_tx);
-        } else {
-            canCtx->tx_msg_cnt++;
-        }
-        return result == HAL_OK;
     }
-    // 拿不到就直接返回 —— 上层 osDelay + 回调超时已经能识别该节点没回包。
-    canCtx->tx_semaphore_timeout_cnt++;
-    return false;
+    const uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    // 等待令牌期间可能进入急停，不能让上一轮的运动或使能指令越过制动。
+    const bool query = command >= 0x20 && command <= 0x2e;
+    if (isCan1 && ((!query && epoch != dummy.stopEpoch) ||
+                   !dummy.CanTransmit(command, txData, emergencyHold))) {
+        canCtx->tx_policy_reject_cnt++;
+        __set_PRIMASK(mask);
+        osSemaphoreRelease(token);
+        return false;
+    }
+    const uint8_t node = txHeader->StdId >> 7;
+    const bool standard = isCan1 && txHeader->IDE == CAN_ID_STD && txHeader->DLC == 8;
+    const bool angle = standard && command == 0x23 && txHeader->RTR == CAN_RTR_REMOTE;
+    // 运动指令也会产生 0x23 回包，但只能合并纯查询，不能跳过运动指令。
+    const bool responds = standard && txHeader->RTR == CAN_RTR_DATA &&
+        (command == 0x07 || ((command == 0x05 || command == 0x06) && txData[4] != 0));
+    if (angle && canCtx->angles.join(node, HAL_GetTick())) {
+        __set_PRIMASK(mask);
+        osSemaphoreRelease(token);
+        return true;
+    }
+    uint32_t mailbox = 0;
+    const auto result = HAL_CAN_AddTxMessage(canCtx->handle, txHeader, txData, &mailbox);
+    if (result == HAL_OK) {
+        canCtx->txTokenMailbox = mailbox;
+        if (angle || responds) canCtx->angles.submitted(node, HAL_GetTick());
+        canCtx->tx_msg_cnt++;
+    } else {
+        canCtx->tx_add_fail_cnt++;
+        canCtx->tx_last_error_code = canCtx->handle->ErrorCode;
+    }
+    __set_PRIMASK(mask);
+    if (result != HAL_OK) osSemaphoreRelease(token);
+    return result == HAL_OK;
 }
 

@@ -17,7 +17,8 @@ bool CtrlStepMotor::Send(uint8_t command, const void* value, uint8_t save)
     CAN_TxHeaderTypeDef header = {};
     header.StdId = (nodeID << 7) | command;
     header.IDE = CAN_ID_STD;
-    header.RTR = CAN_RTR_DATA;
+    // 子板按同一标识符返回数据；仅角度查询使用远程帧，长度仍为 8。
+    header.RTR = command == 0x23 ? CAN_RTR_REMOTE : CAN_RTR_DATA;
     header.DLC = 8;
     return CanSendMessage(get_can_ctx(hcan), data, &header);
 }
@@ -34,7 +35,7 @@ void CtrlStepMotor::DoCalibration() { Send(0x02); }
 bool CtrlStepMotor::SetCurrentSetPoint(float v) { state = RUNNING; return Send(0x03, &v); }
 void CtrlStepMotor::SetVelocitySetPoint(float v) { state = RUNNING; Send(0x04, &v); }
 void CtrlStepMotor::SetPositionSetPoint(float v) { Send(0x05, &v, 1); }
-bool CtrlStepMotor::SetPositionWithVelocityLimit(float position, float velocity)
+bool CtrlStepMotor::SetPositionWithVelocityLimit(float position, float velocity, bool emergencyHold)
 {
     uint8_t data[8];
     std::memcpy(data, &position, 4);
@@ -44,7 +45,7 @@ bool CtrlStepMotor::SetPositionWithVelocityLimit(float position, float velocity)
     header.IDE = CAN_ID_STD;
     header.RTR = CAN_RTR_DATA;
     header.DLC = 8;
-    return CanSendMessage(get_can_ctx(hcan), data, &header);
+    return CanSendMessage(get_can_ctx(hcan), data, &header, emergencyHold);
 }
 void CtrlStepMotor::SetNodeID(uint32_t v) { Send(0x11, &v, 1); }
 bool CtrlStepMotor::SetCurrentLimit(float v) { return Send(0x12, &v, 1); }
@@ -89,9 +90,9 @@ void CtrlStepMotor::SetAngle(float value)
 {
     SetPositionSetPoint((inverseDirection ? -value : value) / 360.0f * reduction);
 }
-bool CtrlStepMotor::SetAngleWithVelocityLimit(float value, float velocity)
+bool CtrlStepMotor::SetAngleWithVelocityLimit(float value, float velocity, bool emergencyHold)
 {
-    return SetPositionWithVelocityLimit((inverseDirection ? -value : value) / 360.0f * reduction, velocity);
+    return SetPositionWithVelocityLimit((inverseDirection ? -value : value) / 360.0f * reduction, velocity, emergencyHold);
 }
 void CtrlStepMotor::UpdateAngle() { Send(0x23); }
 void CtrlStepMotor::UpdateAngleCallback(float position, bool finished, bool stalled)

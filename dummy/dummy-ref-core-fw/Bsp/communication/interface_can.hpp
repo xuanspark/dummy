@@ -41,7 +41,7 @@ struct CAN_context
     uint32_t node_ids_in_use_0[4]; // 128 bits (indicate if a node ID was in use up to 1 second ago)
     uint32_t node_ids_in_use_1[4]; // 128 bits (indicats if a node ID was in use 1-2 seconds ago)
 
-    uint32_t last_heartbeat_mailbox = 0;     // 最近一次心跳占用的 TX 邮箱号
+    volatile uint32_t txTokenMailbox = 0;    // 普通发送占用的邮箱掩码；急停直发不持有令牌
     uint32_t tx_msg_cnt = 0;                 // 累计成功发送计数
 
     uint8_t node_id_rng_state = 0;           // 节点 ID 随机分配状态机
@@ -77,7 +77,8 @@ bool StartCanServer(CAN_TypeDef* hcan);
 
 // 标准 8 字节 CAN 帧发送。带明确的信号量超时，超时静默放弃。
 // txHeader.StdId 由调用方设好，本函数仅负责 TX 邮箱占用与超时管理。
-bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* txHeader);
+bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* txHeader,
+                    bool emergencyHold = false);
 
 // CAN RX 顶层回调入口：communication 层将 HAL 中断结果转交此处，
 // 实现见 UserApp/protocols/can_protocol.cpp，按 StdId 分发到具体节点。

@@ -85,6 +85,7 @@ const char* DummyRobot::StateName() const
 void DummyRobot::CaptureEmergencyHoldPose()
 {
     lastGroupAction = -1;
+    hand2->ClearClosingContact();
     for (int n = 1; n <= 6; ++n) {
         emergencyHoldPose.a[n - 1] = motorJ[n]->angle;
     }
@@ -95,7 +96,6 @@ void DummyRobot::RequestEmergencyStopFromISR()
     if (robotState != STATE_EMERGENCY_STOP) {
         restoreEnablePending = enableTransitionActive;
         CaptureEmergencyHoldPose();
-        hand2->ClearClosingContact();
         ++stopEpoch;
         emergencyHoldActive = true;
         emergencyBrakeEpoch = 0xffffffffu;
@@ -138,12 +138,14 @@ void DummyRobot::ApplyEmergencyBrake()
     if (emergencyBrakeEpoch == stopEpoch) return;
     for (int n = 1; n <= 6; ++n) {
         const float hold = emergencyHoldPose.a[n - 1];
-        if (std::isfinite(hold)) motorJ[n]->SetAngleWithVelocityLimit(hold, 1.0f);
+        if (std::isfinite(hold)) motorJ[n]->SetAngleWithVelocityLimit(hold, 1.0f, true);
     }
     emergencyBrakeEpoch = stopEpoch;
 }
-bool DummyRobot::CanTransmit(uint8_t command, const uint8_t* data) const
+bool DummyRobot::CanTransmit(uint8_t command, const uint8_t* data, bool emergencyHold) const
 {
+    if (emergencyHold)
+        return command == 0x07 && robotState == STATE_EMERGENCY_STOP && emergencyHoldActive;
     if (command >= 0x20 && command <= 0x2e) return true;
     if (robotState == STATE_EMERGENCY_STOP) {
         if (command == 0x01 && restoreEnablePending) {
@@ -151,7 +153,6 @@ bool DummyRobot::CanTransmit(uint8_t command, const uint8_t* data) const
             std::memcpy(&enabled, data, sizeof(enabled));
             return enabled == 1;
         }
-        if (command == 0x07 && emergencyHoldActive) return true;
         float value = 1;
         std::memcpy(&value, data, sizeof(value));
         return command == 0x04 && value == 0;
@@ -160,6 +161,11 @@ bool DummyRobot::CanTransmit(uint8_t command, const uint8_t* data) const
     if (command == 0x01) {
         uint32_t enabled;
         std::memcpy(&enabled, data, sizeof(enabled));
+        // 等待发送令牌时如果出现了新反馈，不能再按上一批样本授权单独失能。
+        if (!enabled && handReleasePending &&
+            (handReleaseEpoch != stopEpoch || handReleaseSequence != hand2->angleSequence ||
+             HAL_GetTick() - hand2->lastAngleTick > 40))
+            return false;
         const bool teachEnable = robotState == STATE_TEACHING && enabled != 0 && taskActive;
         return (robotState == STATE_NORMAL && (enabled != 0 || disableAuthorized || handDisableAuthorized)) ||
             teachEnable || (robotState == STATE_TEACHING && enabled == 0 && disableAuthorized);
@@ -463,31 +469,79 @@ bool DummyRobot::SyncDragPose(uint32_t epoch)
 bool DummyRobot::SetHandEnable(bool enabled)
 {
     lastGroupAction = -1;
-    if (robotState != STATE_NORMAL || !IsEnabled() || armMotionActive) return false;
+    const auto reject = [&](const char* reason, float error = 0) {
+        const auto mask = __get_PRIMASK();
+        __disable_irq();
+        motionFault = {reason, 7, hand2->angleSequence ? HAL_GetTick() - hand2->lastAngleTick : UINT32_MAX,
+                       error, hand2->state == CtrlStepMotor::FINISH, hand2->isStalled};
+        __set_PRIMASK(mask);
+        return false;
+    };
+    if (robotState != STATE_NORMAL || armMotionActive) return reject("hand_busy");
+    if (!IsEnabled()) return reject("not_enabled");
     if (enabled) {
         if (hand2->isEnabled() && !hand2->safetyLatched) return true;
         // 子板安全看门狗锁存只能由失能指令清除，且 REF 不一定知道子板已锁存：总是先失能再使能。
         handDisableAuthorized = true;
-        hand2->CtrlStepMotor::SetEnable(false);
+        const bool cleared = hand2->CtrlStepMotor::SetEnable(false);
         handDisableAuthorized = false;
+        if (!cleared) return reject("hand_disable_send_failed");
         const bool result = hand2->SetEnable(true);
         if (result) {
             hand2->enabledFlag = true;
             MarkNodesEnabled(7, 7);
             SetRGBAutoSubState(RGB::AUTO_WORKING);
         }
-        return result;
+        if (!result) return reject("hand_enable_send_failed");
+        return true;
     }
     if (!hand2->isEnabled()) return true;
-    if (hand2->state == CtrlStepMotor::RUNNING) return false;
+    const auto epoch = stopEpoch;
+    const auto hold = hand2->confirmedHold;
+    HandRelease::Samples samples;
+    while (samples.count < HandRelease::Samples::required) {
+        if (samples.count) osDelay(20);
+        if (stopEpoch != epoch || robotState != STATE_NORMAL) return reject("hand_interrupted");
+        const auto before = hand2->angleSequence;
+        const auto start = HAL_GetTick();
+        if (!hand2->RequestAngle()) return reject("hand_query_send_failed");
+        while (hand2->angleSequence == before && HAL_GetTick() - start < 40) osDelay(1);
+        const auto mask = __get_PRIMASK();
+        __disable_irq();
+        const auto seq = hand2->angleSequence;
+        const auto angle = hand2->angle;
+        const auto drive = hand2->drive;
+        const auto stalled = hand2->isStalled;
+        const auto currentHold = hand2->confirmedHold;
+        const bool latched = hand2->safetyLatched;
+        const bool referenced = HasHandReference();
+        const bool fresh = seq != before && HAL_GetTick() - start <= 40;
+        __set_PRIMASK(mask);
+        if (stopEpoch != epoch || robotState != STATE_NORMAL || !IsEnabled() || armMotionActive)
+            return reject("hand_interrupted");
+        if (!fresh) return reject("hand_feedback_timeout");
+        if (latched) return reject("hand_safety_latched");
+        if (!handCalibrationValid || !referenced) return reject("hand_reference_required");
+        const float error = hold == HandRelease::Hold::None ? 0 :
+            angle - (HandRelease::open(hold) ? hand2->OpenedAngle : hand2->ClosedAngle);
+        if (const char* reason = samples.check(drive, currentHold, stalled, angle, error))
+            return reject(reason, error);
+        if (currentHold != hold) return reject("hand_hold_changed", error);
+        handReleaseSequence = seq;
+    }
+    handReleaseEpoch = epoch;
+    handReleasePending = true;
     handDisableAuthorized = true;
     const bool result = hand2->SetEnable(false);
     handDisableAuthorized = false;
-    if (result) {
-        hand2->enabledFlag = false;
-        SetRGBAutoSubState(RGB::AUTO_STANDBY);
-    }
-    return result;
+    handReleasePending = false;
+    if (!result && epoch != stopEpoch) return reject("hand_interrupted");
+    if (!result && HAL_GetTick() - hand2->lastAngleTick > 40)
+        return reject("hand_feedback_timeout");
+    if (!result) return reject(handReleaseSequence == hand2->angleSequence ?
+                               "hand_disable_send_failed" : "hand_feedback_changed");
+    SetRGBAutoSubState(RGB::AUTO_STANDBY);
+    return true;
 }
 bool DummyRobot::Startup()
 {
@@ -922,6 +976,7 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
             confirmation.count = 0;
             nearEndMs = 0;
             openHold = false;
+            hand2->ClearClosingContact();
             const bool sent = positionMode ? hand2->SetPercentToAngle(percent, reportClosing) :
                 hand2->SetAngleWithCurrentLimit(opening ? -1 : 1);
             if (!sent) {
@@ -971,12 +1026,21 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
         if (fresh && arrived && settlingTime >= 350 && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP) {
             // 闭合已在目标电流，重复发送会清掉子板的接触标志。
             if (closing) {
-                if (hand2->safetyLatched || !hand2->isEnabled()) {
+                const auto mask = __get_PRIMASK();
+                __disable_irq();
+                const bool disabled = hand2->safetyLatched || !hand2->isEnabled();
+                const bool confirmed = !disabled && seenStop == stopEpoch && robotState != STATE_EMERGENCY_STOP &&
+                    hand2->isStalled && hand2->state == CtrlStepMotor::FINISH;
+                if (confirmed) hand2->ConfirmClosingContact();
+                __set_PRIMASK(mask);
+                if (disabled) {
                     TryMotionFault("hand_disabled", 7, 0, seenStop);
                     return false;
                 }
-                hand2->ConfirmClosingContact();
-                return true;
+                if (confirmed) return true;
+                if (activeTime >= 10000 && TryMotionFault("hand_contact_not_reported", 7, 0, seenStop))
+                    return false;
+                continue;
             }
             if (opening && !openHold) {
                 if (handCalibrationValid && !ReReferenceHandAtOpenLimit()) {
@@ -1003,6 +1067,18 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
                 TryMotionFault("hand_hold_send_failed", 7, 0, seenStop);
                 return false;
             }
+            // 只在完成确认之后记录端点，不能把 0x07 的即时回包当成到位。
+            const auto mask = __get_PRIMASK();
+            __disable_irq();
+            const bool interrupted = seenStop != stopEpoch || robotState == STATE_EMERGENCY_STOP;
+            if (!interrupted && !hand2->safetyLatched && HasHandReference() &&
+                hand2->drive == HandRelease::Drive::Finished) {
+                if (openHold) hand2->confirmedHold = HandRelease::Hold::CurrentOpen;
+                else if (percent == 0) hand2->confirmedHold = HandRelease::Hold::PositionClosed;
+                else if (percent == 100) hand2->confirmedHold = HandRelease::Hold::PositionOpen;
+            }
+            __set_PRIMASK(mask);
+            if (interrupted) continue;
             return true;
         }
         const bool enabledNow = handCalibrationActive ? hand2->isEnabled() : IsEnabled();
@@ -1281,6 +1357,7 @@ void DummyRobot::PollJointAngle()
 void DummyRobot::MarkNodesEnabled(uint8_t first, uint8_t last)
 {
     const uint32_t now = HAL_GetTick();
+    if (first <= 7 && last >= 7) hand2->ClearClosingContact();
     for (uint8_t n = first; n <= last; ++n) motorJ[n]->enableTick = now;
 }
 void DummyRobot::MonitorSafetyLatch()

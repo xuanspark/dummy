@@ -16,6 +16,7 @@
 #include "rgb_memory.hpp"
 #include "runtime_failure.hpp"
 #include "pending_actions.hpp"
+#include "hand_release.hpp"
 #define ALL 0
 
 // EEPROM 地址分配
@@ -94,8 +95,27 @@ public:
         lastCloseRequested = (inverse > 0);
         return true;
     }
-    void ConfirmClosingContact() { currentClosing = true; }
-    void ClearClosingContact() { currentClosing = false; }
+    volatile HandRelease::Drive drive = HandRelease::Drive::Invalid;
+    volatile HandRelease::Hold confirmedHold = HandRelease::Hold::None;
+    void OnHandStatus(bool finished, bool stalled, uint8_t raw, uint8_t flags)
+    {
+        drive = HandRelease::decode(finished, stalled, raw, flags);
+        // 短暂丢失保持后，即便又变回 FINISH，也不能当作普通空载完成。
+        if (confirmedHold != HandRelease::Hold::None &&
+            (safetyLatched || positionUnreferenced ||
+             (drive != HandRelease::Drive::Finished && drive != HandRelease::Drive::Stall)))
+            confirmedHold = HandRelease::Hold::Lost;
+    }
+    void ConfirmClosingContact()
+    {
+        currentClosing = true;
+        confirmedHold = HandRelease::Hold::CurrentClosed;
+    }
+    void ClearClosingContact()
+    {
+        currentClosing = false;
+        confirmedHold = HandRelease::Hold::None;
+    }
 
     //
     // 校准：用电流模式顶到机械限位，再读编码器 → 不依赖任何旧的 OpenedAngle/ClosedAngle 值，
@@ -361,7 +381,7 @@ public:
     void RequestEmergencyStop();
     void RequestEmergencyStopFromISR();
     void ApplyEmergencyBrake();
-    bool CanTransmit(uint8_t command, const uint8_t* data) const;
+    bool CanTransmit(uint8_t command, const uint8_t* data, bool emergencyHold = false) const;
     volatile uint32_t stopEpoch = 0;
     PendingActions pendingActions;
     volatile bool taskActive = false;
@@ -480,6 +500,9 @@ private:
     volatile bool isEnabled = false;
     volatile bool disableAuthorized = false;
     volatile bool handDisableAuthorized = false;
+    uint32_t handReleaseSequence = 0;
+    uint32_t handReleaseEpoch = 0;
+    bool handReleasePending = false;
     volatile bool enableTransitionActive = false;
     enum TeachMode { TEACH_OFF, TEACH_DRAG, TEACH_EDIT };
     volatile TeachMode teachMode = TEACH_OFF;
