@@ -27,7 +27,7 @@ export default defineComponent({
     // 连接成功不等于已使能。只按设备回传状态显示，按钮点击不预设结果。
     const robotState = computed(() => {
       const status = bench.state.status
-      if (!connected.value) return '待机'
+      if (!connected.value) return '离线'
       if (bench.controls.value.emergency) return '急停'
       if (status.fault && !['none', 'unknown'].includes(status.fault)) return '故障'
       if (status.requires_review) return '待核对'

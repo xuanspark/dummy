@@ -139,7 +139,7 @@ def verify(browser, edition, folder):
 
         toggle.click()
         expect(toggle).to_contain_text("连接设备")
-        expect(page.locator(".toolbar-status-value")).to_have_text(["未连接", "待机"])
+        expect(page.locator(".toolbar-status-value")).to_have_text(["未连接", "离线"])
         expect(toggle).to_be_disabled()
         expect(port).to_have_value("")
         available_ports.extend([
