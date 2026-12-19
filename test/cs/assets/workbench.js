@@ -6301,7 +6301,6 @@
 			return result;
 		}
 		async function control(value) {
-			if (controlBusy.value) return;
 			if (value === "stop") {
 				try {
 					if (!state.status.simulation || state.health.runtime === "offline_preview") await request("/device/command", "POST", {
@@ -6318,6 +6317,7 @@
 				}
 				return;
 			}
+			if (controlBusy.value) return;
 			controlBusy.value = true;
 			try {
 				const identifier = state.status.active_task_id || null;

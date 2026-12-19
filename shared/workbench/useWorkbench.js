@@ -162,7 +162,6 @@ export function useWorkbench(edition) {
     return result
   }
   async function control(value) {
-    if (controlBusy.value) return
     if (value === 'stop') {
       // 模拟任务只走调度接口，真实设备仍独立发送急停，不受其他请求阻塞。
       try {
@@ -176,6 +175,7 @@ export function useWorkbench(edition) {
       } catch (error) { log(error.message, 'error') }
       return
     }
+    if (controlBusy.value) return
     controlBusy.value = true
     try {
       const identifier = state.status.active_task_id || null
