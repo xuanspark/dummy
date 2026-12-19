@@ -1,4 +1,4 @@
-import { ACCELERATION_MIN, ACCELERATION_MAX, PID_MAX, SPEED_MAX } from './calculations'
+import { ACCELERATION_MIN, ACCELERATION_MAX, PID_MAX, SPEED_MAX } from './calculations.js'
 
 export const SYMPTOM_OPTIONS = Object.freeze([
   { value: 'jitter', label: '抖动或震荡' },

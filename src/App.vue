@@ -1,6 +1,7 @@
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { JOINT_OPTIONS, getJointProfile } from './utils/hardwareProfiles'
+import { calculateAcceleration, calculatePidv, formatNumber } from './utils/calculations'
 import {
   MOTION_STATE_OPTIONS,
   SEVERITY_OPTIONS,
@@ -38,6 +39,19 @@ const profileForAnalysis = computed(() => ({
   ...profile.value,
   ratio: Number(tuningForm.reducerRatio),
 }))
+const jointNumber = computed(() => Number(selectedJoint.value.replace('J', '')))
+const accelerationState = computed(() => calculateAcceleration({
+  node: jointNumber.value,
+  acceleration: Number(tuningForm.acceleration),
+  targetSpeed: Number(tuningForm.speed),
+}))
+const pidvState = computed(() => calculatePidv({
+  node: jointNumber.value,
+  kp: Number(tuningForm.kp),
+  ki: Number(tuningForm.ki),
+  kd: Number(tuningForm.kd),
+  kv: Number(tuningForm.kv),
+}))
 
 const parameterFields = [
   { field: 'acceleration', label: 'ACC', unit: '转/秒²', step: 'any' },
@@ -54,6 +68,11 @@ function applyProfileDefaults() {
   Object.assign(tuningForm, defaults, { reducerRatio: profile.value.ratio })
   analysisResult.value = null
   previousSnapshot.value = null
+}
+
+function handleJointChange() {
+  applyProfileDefaults()
+  runAnalysis()
 }
 
 function runAnalysis() {
@@ -121,6 +140,7 @@ function loadPlan() {
   try {
     const record = JSON.parse(raw)
     selectedJoint.value = record.joint || 'J1'
+    applyProfileDefaults()
     symptom.value = record.symptom || 'jitter'
     severity.value = record.severity || 'moderate'
     motionState.value = record.motionState || 'stationary'
@@ -171,8 +191,6 @@ function formatSavedAt(value) {
   return new Date(value).toLocaleString('zh-CN', { hour12: false })
 }
 
-watch(selectedJoint, applyProfileDefaults)
-
 onMounted(() => {
   const raw = localStorage.getItem(STORAGE_KEY)
   if (raw) loadPlan()
@@ -211,7 +229,7 @@ onMounted(() => {
       <div class="hardware-grid">
         <label class="field">
           <span>关节</span>
-          <select v-model="selectedJoint">
+          <select v-model="selectedJoint" @change="handleJointChange">
             <option v-for="joint in JOINT_OPTIONS" :key="joint" :value="joint">{{ joint }}</option>
           </select>
           <small>J1～J3 为 42 电机，J4～J7 为 35 电机</small>
@@ -279,6 +297,51 @@ onMounted(() => {
             </div>
             <em v-if="errorFor(item.field)">{{ errorFor(item.field) }}</em>
           </label>
+        </div>
+
+        <div v-if="accelerationState.result && pidvState.result" class="basic-result-panel">
+          <div class="basic-result-heading">
+            <h3 class="subheading">基础计算结果</h3>
+            <span>跟随当前 ACC、SPEED 和 PIDV 输入更新</span>
+          </div>
+          <div class="result-grid">
+            <div class="result-item">
+              <span>固件加速度</span>
+              <strong>{{ formatNumber(accelerationState.result.accelerationSubsteps, 2) }}</strong>
+              <small>子步/秒²</small>
+            </div>
+            <div class="result-item">
+              <span>固件目标速度</span>
+              <strong>{{ formatNumber(accelerationState.result.targetSpeedSubsteps, 2) }}</strong>
+              <small>子步/秒</small>
+            </div>
+            <div class="result-item">
+              <span>达到目标速度</span>
+              <strong>{{ formatNumber(accelerationState.result.rampTime, 4) }}</strong>
+              <small>秒</small>
+            </div>
+            <div class="result-item">
+              <span>加速距离</span>
+              <strong>{{ formatNumber(accelerationState.result.distance, 4) }}</strong>
+              <small>圈</small>
+            </div>
+          </div>
+          <div class="gain-list compact-gain-list">
+            <div v-for="field in ['kp', 'ki', 'kd', 'kv']" :key="field" class="gain-row">
+              <span>{{ field.toUpperCase() }}</span>
+              <strong>{{ pidvState.result[field] }}</strong>
+              <div class="gain-track"><i :style="{ width: `${pidvState.result[`${field}Percent`]}%` }"></i></div>
+              <small>{{ formatNumber(pidvState.result[`${field}Percent`], 1) }}%</small>
+            </div>
+          </div>
+          <div class="command-row">
+            <code>{{ accelerationState.result.command }}</code>
+            <button class="copy-button" type="button" @click="copyText(accelerationState.result.command)">复制</button>
+          </div>
+          <div class="command-row">
+            <code>{{ pidvState.result.command }}</code>
+            <button class="copy-button" type="button" @click="copyText(pidvState.result.command)">复制</button>
+          </div>
         </div>
 
         <div class="card-actions">
