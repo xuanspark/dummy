@@ -58,7 +58,7 @@ function terminalLevel(direction, text) {
     if (/^(?:[\w!#-]+\s+)?(?:OK|Done|Completed)\b/i.test(text)) return 'success'
   }
   if (/未识别到端口|暂不可用|待核对|已取消|请重新核对/.test(text)) return 'warning'
-  if (direction === 'success' || /^(?:设备已确认指令完成|灯光设置已通过主控回读核验|串口连接成功|离线交互完成|离线任务：完成)/.test(text) ||
+  if (direction === 'success' || /^(?:灯光设置已通过主控回读核验|串口连接成功|离线交互完成|离线任务：完成)/.test(text) ||
       /^(?:任务状态：)?(?:执行|指令|操作|任务)?已?完成$/.test(text)) return 'success'
   return direction === 'rx' ? 'rx' : 'system'
 }

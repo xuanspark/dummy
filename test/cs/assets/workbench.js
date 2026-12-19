@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5969,7 +5969,7 @@
 			if (/^(?:[\w!#-]+\s+)?(?:OK|Done|Completed)\b/i.test(text)) return "success";
 		}
 		if (/未识别到端口|暂不可用|待核对|已取消|请重新核对/.test(text)) return "warning";
-		if (direction === "success" || /^(?:设备已确认指令完成|灯光设置已通过主控回读核验|串口连接成功|离线交互完成|离线任务：完成)/.test(text) || /^(?:任务状态：)?(?:执行|指令|操作|任务)?已?完成$/.test(text)) return "success";
+		if (direction === "success" || /^(?:灯光设置已通过主控回读核验|串口连接成功|离线交互完成|离线任务：完成)/.test(text) || /^(?:任务状态：)?(?:执行|指令|操作|任务)?已?完成$/.test(text)) return "success";
 		return direction === "rx" ? "rx" : "system";
 	}
 	function terminalDisplay(row) {
@@ -6047,6 +6047,7 @@
 			setRows([...getRows(), ...entries].sort((left, right) => left.timestamp - right.timestamp || left.order - right.order).slice(-limit));
 		}
 		function log(text, direction = "system", at) {
+			if (direction === "system" && text === "设备已确认指令完成") return;
 			append([row(text, direction, at)]);
 		}
 		function receive(entries, { sessionId = "legacy" } = {}) {
@@ -8738,6 +8739,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.1.0" : "2.1.0"
+		version: edition === "ros2" ? "1.1.1" : "2.1.1"
 	}).mount("#app");
 })();

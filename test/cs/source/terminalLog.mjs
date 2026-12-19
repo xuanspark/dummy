@@ -25,6 +25,7 @@ export function createTerminalLog({ getRows, setRows, now = Date.now, limit = 60
   }
 
   function log(text, direction = 'system', at) {
+    if (direction === 'system' && text === '设备已确认指令完成') return
     append([row(text, direction, at)])
   }
 

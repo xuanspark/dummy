@@ -64,6 +64,6 @@ test('终端区分接收明细、完成回执和异常，方向与等级互不�
   const system = text => terminalDisplay({ direction: 'system', text }).level
   assert.equal(system('识别到 1 个端口'), 'system')
   assert.equal(system('未识别到端口'), 'warning')
-  assert.equal(system('设备已确认指令完成'), 'success')
+  assert.equal(system('串口连接成功'), 'success')
   assert.equal(system('任务状态：执行失败'), 'error')
 })

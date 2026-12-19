@@ -110,7 +110,7 @@ def verify(browser, edition, folder):
         page.wait_for_timeout(1200)
         expect(tx).to_have_count(1)
         expect(rx).to_have_count(1)
-        expect(terminal.get_by_text("设备已确认指令完成", exact=True)).to_have_count(1)
+        expect(terminal).not_to_contain_text("设备已确认指令完成")
         expect(terminal).not_to_contain_text("T:100")
         expect(tx.first.locator(".terminal-entry-prefix")).to_have_text(">>>")
         expect(tx.first.locator(".terminal-entry-message")).to_have_text("#GETSPEED")
@@ -148,6 +148,7 @@ def verify(browser, edition, folder):
             add("rx", f"R:103 {line}", "operation")
         expect(messages).to_have_text(status_lines)
         expect(rx).to_have_count(3)
+        expect(terminal).not_to_contain_text("设备已确认指令完成")
         expect(tx.locator(".terminal-entry-message")).to_have_text(["#STATUS", "#GETSPEED", "#GETSPEED"])
         expect(rx.first.locator(".terminal-entry-time")).to_have_count(1)
         expect(rx.first.locator(".terminal-entry-prefix")).to_have_text(["<<<"])
@@ -190,7 +191,7 @@ def verify(browser, edition, folder):
         return {"edition": edition, "passed": True, "poll_hidden": True,
                 "ordered_once": True, "clear_keeps_cursor": True, "same_command_retained": True,
                 "multiline_expanded_once": True, "filtered_reply_complete": True,
-                "success_notice_once": True, "history_draft_restored": True, "log_fetches": log_fetches,
+                "success_notice_hidden": True, "history_draft_restored": True, "log_fetches": log_fetches,
                 "displayed_before_clear": displayed, "palette": palette, "page_errors": errors}
     except Exception:
         (folder / f"{edition}-failure.json").write_text(json.dumps({
