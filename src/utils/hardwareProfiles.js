@@ -1,5 +1,49 @@
 export const JOINT_OPTIONS = ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7']
 
+export const MOTOR_OPTIONS = Object.freeze([
+  '42 电机（40mm 长）',
+  '35 电机（28mm 型）',
+])
+
+export const REDUCER_OPTIONS = Object.freeze([
+  'mini11-50',
+  'mini8-50',
+  '无减速机',
+])
+
+export const REDUCER_RATIO_OPTIONS = Object.freeze([1, 50])
+
+export const HARDWARE_PRESETS = Object.freeze([
+  Object.freeze({
+    id: '42-mini11-50',
+    joints: Object.freeze(['J1', 'J2', 'J3']),
+    motor: MOTOR_OPTIONS[0],
+    reducer: REDUCER_OPTIONS[0],
+    ratio: 50,
+  }),
+  Object.freeze({
+    id: '35-mini11-50',
+    joints: Object.freeze(['J4']),
+    motor: MOTOR_OPTIONS[1],
+    reducer: REDUCER_OPTIONS[0],
+    ratio: 50,
+  }),
+  Object.freeze({
+    id: '35-mini8-50',
+    joints: Object.freeze(['J5', 'J6']),
+    motor: MOTOR_OPTIONS[1],
+    reducer: REDUCER_OPTIONS[1],
+    ratio: 50,
+  }),
+  Object.freeze({
+    id: '35-direct',
+    joints: Object.freeze(['J7']),
+    motor: MOTOR_OPTIONS[1],
+    reducer: REDUCER_OPTIONS[2],
+    ratio: 1,
+  }),
+])
+
 const common42Defaults = {
   acceleration: 100,
   speed: 30,
@@ -44,4 +88,8 @@ export const HARDWARE_PROFILES = Object.freeze({
 
 export function getJointProfile(joint) {
   return HARDWARE_PROFILES[joint] || HARDWARE_PROFILES.J1
+}
+
+export function getHardwarePresetForJoint(joint) {
+  return HARDWARE_PRESETS.find((preset) => preset.joints.includes(joint)) || HARDWARE_PRESETS[0]
 }

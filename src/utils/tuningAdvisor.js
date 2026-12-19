@@ -1,4 +1,5 @@
 import { ACCELERATION_MIN, ACCELERATION_MAX, PID_MAX, SPEED_MAX } from './calculations.js'
+import { REDUCER_RATIO_OPTIONS } from './hardwareProfiles.js'
 
 export const SYMPTOM_OPTIONS = Object.freeze([
   { value: 'jitter', label: '抖动或震荡' },
@@ -122,7 +123,7 @@ export function validateTuningForm(form, profile) {
   }
 
   const ratio = Number(form.reducerRatio)
-  if (!Number.isFinite(ratio) || ratio <= 0) errors.reducerRatio = '减速比必须大于 0'
+  if (!REDUCER_RATIO_OPTIONS.includes(ratio)) errors.reducerRatio = '减速比必须从 1:1 或 50:1 中选择'
   return errors
 }
 

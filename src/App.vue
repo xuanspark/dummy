@@ -1,6 +1,14 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
-import { JOINT_OPTIONS, getJointProfile } from './utils/hardwareProfiles'
+import {
+  HARDWARE_PRESETS,
+  JOINT_OPTIONS,
+  MOTOR_OPTIONS,
+  REDUCER_OPTIONS,
+  REDUCER_RATIO_OPTIONS,
+  getHardwarePresetForJoint,
+  getJointProfile,
+} from './utils/hardwareProfiles'
 import { calculateAcceleration, calculatePidv, formatNumber } from './utils/calculations'
 import {
   MOTION_STATE_OPTIONS,
@@ -14,6 +22,8 @@ import {
 const STORAGE_KEY = 't3-parameter-calculator-tuning-plan'
 
 const selectedJoint = ref('J1')
+const selectedMotor = ref(MOTOR_OPTIONS[0])
+const selectedReducer = ref(REDUCER_OPTIONS[0])
 const symptom = ref('jitter')
 const severity = ref('moderate')
 const motionState = ref('stationary')
@@ -63,15 +73,56 @@ const parameterFields = [
   { field: 'kv', label: 'KV', unit: '', step: '1' },
 ]
 
-function applyProfileDefaults() {
-  const defaults = profile.value.defaults
-  Object.assign(tuningForm, defaults, { reducerRatio: profile.value.ratio })
+function applyHardwarePreset(preset, resetParameters = true) {
+  const nextJoint = preset.joints.includes(selectedJoint.value) ? selectedJoint.value : preset.joints[0]
+  selectedJoint.value = nextJoint
+  selectedMotor.value = preset.motor
+  selectedReducer.value = preset.reducer
+
+  if (resetParameters) {
+    const defaults = getJointProfile(nextJoint).defaults
+    Object.assign(tuningForm, defaults, { reducerRatio: preset.ratio })
+  } else {
+    tuningForm.reducerRatio = preset.ratio
+  }
+
   analysisResult.value = null
   previousSnapshot.value = null
 }
 
-function handleJointChange() {
+function applyProfileDefaults() {
+  applyHardwarePreset(getHardwarePresetForJoint(selectedJoint.value))
+}
+
+function handleJointChange(nextJoint) {
+  selectedJoint.value = nextJoint
   applyProfileDefaults()
+  runAnalysis()
+}
+
+function handleHardwareChange(field, value) {
+  const current = {
+    motor: field === 'motor' ? value : selectedMotor.value,
+    reducer: field === 'reducer' ? value : selectedReducer.value,
+    ratio: field === 'ratio' ? Number(value) : Number(tuningForm.reducerRatio),
+  }
+  const candidates = HARDWARE_PRESETS.filter((preset) => {
+    if (field === 'motor') return preset.motor === current.motor
+    if (field === 'reducer') return preset.reducer === current.reducer
+    return preset.ratio === current.ratio
+  })
+  const nextPreset = candidates.find((preset) => (
+    preset.motor === current.motor
+    && preset.reducer === current.reducer
+    && preset.ratio === current.ratio
+  ))
+    || candidates.find((preset) => preset.motor === current.motor)
+    || candidates.find((preset) => preset.reducer === current.reducer)
+    || candidates.find((preset) => preset.ratio === current.ratio)
+    || candidates[0]
+
+  if (!nextPreset) return
+  applyHardwarePreset(nextPreset)
   runAnalysis()
 }
 
@@ -144,7 +195,9 @@ function loadPlan() {
     symptom.value = record.symptom || 'jitter'
     severity.value = record.severity || 'moderate'
     motionState.value = record.motionState || 'stationary'
-    Object.assign(tuningForm, record.currentParameters || {})
+    const savedParameters = { ...(record.currentParameters || {}) }
+    delete savedParameters.reducerRatio
+    Object.assign(tuningForm, savedParameters)
     savedAt.value = record.savedAt || ''
     analysisResult.value = record.recommendation || null
     notice.value = '已载入本机保存的调参记录'
@@ -220,19 +273,28 @@ onMounted(() => {
 
     <section class="compact-block compact-context" aria-label="硬件和现象设置">
       <label class="compact-field">
-        <span>关节</span>
-        <select id="selected-joint" name="selectedJoint" v-model="selectedJoint" @change="handleJointChange">
+        <span>节点</span>
+        <select id="selected-joint" name="selectedJoint" :value="selectedJoint" @change="handleJointChange($event.target.value)">
           <option v-for="joint in JOINT_OPTIONS" :key="joint" :value="joint">{{ joint }}</option>
         </select>
       </label>
-      <div class="compact-metric"><span>电机</span><strong>{{ profile.motor }}</strong></div>
-      <div class="compact-metric"><span>减速机</span><strong>{{ profile.reducer }}</strong></div>
+      <label class="compact-field">
+        <span>电机</span>
+        <select id="motor" name="motor" :value="selectedMotor" @change="handleHardwareChange('motor', $event.target.value)">
+          <option v-for="motor in MOTOR_OPTIONS" :key="motor" :value="motor">{{ motor }}</option>
+        </select>
+      </label>
+      <label class="compact-field">
+        <span>减速器</span>
+        <select id="reducer" name="reducer" :value="selectedReducer" @change="handleHardwareChange('reducer', $event.target.value)">
+          <option v-for="reducer in REDUCER_OPTIONS" :key="reducer" :value="reducer">{{ reducer }}</option>
+        </select>
+      </label>
       <label class="compact-field">
         <span>减速比</span>
-        <div class="compact-input-unit">
-          <input id="reducer-ratio" name="reducerRatio" v-model.number="tuningForm.reducerRatio" type="number" min="0.01" step="any" />
-          <b>:1</b>
-        </div>
+        <select id="reducer-ratio" name="reducerRatio" :value="tuningForm.reducerRatio" @change="handleHardwareChange('ratio', $event.target.value)">
+          <option v-for="ratio in REDUCER_RATIO_OPTIONS" :key="ratio" :value="ratio">{{ ratio }}:1</option>
+        </select>
       </label>
       <label class="compact-field compact-field-wide">
         <span>现象</span>

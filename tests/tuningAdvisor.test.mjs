@@ -1,7 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { getJointProfile, HARDWARE_PROFILES } from '../src/utils/hardwareProfiles.js'
+import {
+  getHardwarePresetForJoint,
+  getJointProfile,
+  HARDWARE_PRESETS,
+  HARDWARE_PROFILES,
+} from '../src/utils/hardwareProfiles.js'
 import {
   ACCELERATION_MAX,
   ACCELERATION_MIN,
@@ -60,6 +65,29 @@ test('硬件配置应按关节返回正确的电机和减速机', () => {
 
   assert.equal(getJointProfile('unknown').joint, 'J1')
   assert.deepEqual(Object.keys(HARDWARE_PROFILES), ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7'])
+})
+
+test('硬件下拉预设应覆盖四种有效组合并限制减速比', () => {
+  assert.deepEqual(HARDWARE_PRESETS.map((preset) => preset.id), [
+    '42-mini11-50',
+    '35-mini11-50',
+    '35-mini8-50',
+    '35-direct',
+  ])
+  assert.equal(getHardwarePresetForJoint('J6').id, '35-mini8-50')
+
+  const errors = validateTuningForm({
+    reducerRatio: 25,
+    acceleration: 100,
+    speed: 30,
+    currentLimit: 2,
+    kp: 200,
+    ki: 300,
+    kd: 250,
+    kv: 80,
+  }, getJointProfile('J1'))
+
+  assert.match(errors.reducerRatio, /1:1|50:1/)
 })
 
 test('调参表单应接受合法边界并拒绝越界或非整数 PIDV', () => {
