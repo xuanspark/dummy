@@ -5824,6 +5824,9 @@
 		polling: "HTTP轮询",
 		stopped: "状态订阅已停止"
 	};
+	function channelLabel(value) {
+		return channelNames[value] || "状态通道未知";
+	}
 	// ../../test/cs/runtime/statusUpdates.js
 	function createStatusUpdates(options) {
 		let timer;
@@ -6209,7 +6212,7 @@
 		const canMove = computed(() => ready.value && movementAllowed(state.status));
 		const controls = computed(() => controlState(state.status, state.task));
 		const robotName = computed(() => robotStateName(state.status, state.task));
-		const statusChannelLabel = computed(() => state.health.runtime === "offline_preview" ? "本地模拟" : channelNames[state.statusChannel]);
+		const statusChannelLabel = computed(() => state.health.runtime === "offline_preview" ? "本地模拟" : channelLabel(state.statusChannel));
 		const terminalLog = createTerminalLog({
 			getRows: () => state.logs,
 			setRows: (rows) => {
@@ -6220,6 +6223,7 @@
 		const clearLogs = terminalLog.clear;
 		let loadingCommands = false;
 		let commandError = false;
+		let rescanPorts = null;
 		async function loadCommands() {
 			if (loadingCommands || state.commands.length) return;
 			loadingCommands = true;
@@ -6267,8 +6271,12 @@
 				state.serviceOffline = true;
 			},
 			onRecovered: () => {
-				if (state.serviceOffline) log("后端服务连接已恢复");
+				const wasOffline = state.serviceOffline;
+				if (wasOffline) log("后端服务连接已恢复");
 				state.serviceOffline = false;
+				if (wasOffline && rescanPorts) setTimeout(() => {
+					if (!state.busy && !state.status.simulation) rescanPorts();
+				}, 0);
 			},
 			onChannel: (value) => {
 				state.statusChannel = value;
@@ -6333,6 +6341,7 @@
 		});
 		const scan = deviceConnection.scan;
 		const connect = deviceConnection.toggle;
+		rescanPorts = scan;
 		async function command(value, label = "设备操作") {
 			const action = controlAction(value);
 			if (action) return control(action);

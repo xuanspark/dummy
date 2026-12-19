@@ -4,7 +4,7 @@ import { createCommandConfirmation } from './commandConfirmation.mjs'
 import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
 import { controlState, robotStateName } from './controls.mjs'
 import { commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, sameDevice } from './commandPolicy.mjs'
-import { channelNames } from './statusChannel.mjs'
+import { channelLabel } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
 import { createTerminalLog } from './terminalLog.mjs'
@@ -27,12 +27,13 @@ export function useWorkbench(edition, backendName = '') {
   const controls = computed(() => controlState(state.status, state.task))
   const robotName = computed(() => robotStateName(state.status, state.task))
   const statusChannelLabel = computed(() => state.health.runtime === 'offline_preview'
-    ? '本地模拟' : channelNames[state.statusChannel])
+    ? '本地模拟' : channelLabel(state.statusChannel))
   const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
   const log = terminalLog.log
   const clearLogs = terminalLog.clear
   let loadingCommands = false
   let commandError = false
+  let rescanPorts = null
   async function loadCommands() {
     if (loadingCommands || state.commands.length) return
     loadingCommands = true
@@ -81,8 +82,14 @@ export function useWorkbench(edition, backendName = '') {
       state.serviceOffline = true
     },
     onRecovered: () => {
-      if (state.serviceOffline) log('后端服务连接已恢复')
+      const wasOffline = state.serviceOffline
+      if (wasOffline) log('后端服务连接已恢复')
       state.serviceOffline = false
+      if (wasOffline && rescanPorts) {
+        setTimeout(() => {
+          if (!state.busy && !state.status.simulation) void rescanPorts()
+        }, 0)
+      }
     },
     onChannel: (value) => { state.statusChannel = value },
     getTask: () => state.task,
@@ -137,6 +144,7 @@ export function useWorkbench(edition, backendName = '') {
   })
   const scan = deviceConnection.scan
   const connect = deviceConnection.toggle
+  rescanPorts = scan
   async function command(value, label = '设备操作') {
     const action = controlAction(value)
     if (action) return control(action)

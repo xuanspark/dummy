@@ -7,6 +7,10 @@ export const channelNames = {
   stopped: '状态订阅已停止',
 }
 
+export function channelLabel(value) {
+  return channelNames[value] || '状态通道未知'
+}
+
 export function createStatusChannel({
   onPacket,
   onState = () => {},
