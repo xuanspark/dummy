@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5535,7 +5535,7 @@
 			else if (command === "#STATUS") detail = `状态：${status.state}，${status.enabled ? "已使能" : "已失能"}，灯光：${status.rgb_enabled ? "开启" : "关闭"}，模式：${status.rgb_mode}`;
 			else if (command === "#TEACH_POINT") {
 				const sample = await request("/teach/point");
-				detail = `示教点：${sample.joints_deg.join(" ")}，手爪 ${sample.hand_percent}%`;
+				detail = `>${[...sample.joints_deg, sample.hand_percent].map((value) => String(Number(value))).join(",")}`;
 			} else if (command === "!TEACH_OFF" || command === "!TEACH_EDIT") await request("/teach/mode", "POST", {
 				enabled: command === "!TEACH_EDIT",
 				mode: command.slice(7)
@@ -5595,7 +5595,7 @@
 				if (!status.active_task_id) throw new Error("当前没有可操作的离线任务");
 				await request(`/tasks/${status.active_task_id}/control`, "POST", { command: command.slice(1).toLowerCase() });
 			}
-			const response = "离线演示：" + detail;
+			const response = command === "#TEACH_POINT" ? detail : "离线演示：" + detail;
 			log(response);
 			return {
 				id: sequence++,
@@ -6018,17 +6018,25 @@
 		if (direction === "success" || /^(?:灯光设置已通过主控回读核验|串口连接成功|离线交互完成|离线任务：完成)/.test(text) || /^(?:任务状态：)?(?:执行|指令|操作|任务)?已?完成$/.test(text)) return "success";
 		return direction === "rx" ? "rx" : "system";
 	}
+	function formatTeachPoint(text) {
+		const match = /^TeachPoint OK ((?:[+-]?(?:\d+(?:\.\d+)?|\.\d+)\s+){6})HAND:([+-]?(?:\d+(?:\.\d+)?|\.\d+))\b/.exec(text);
+		if (!match) return text;
+		const joints = match[1].trim().split(/\s+/).map((value) => String(Number(value)));
+		const hand = String(Number(match[2]));
+		return `>${[...joints, hand].join(",")}`;
+	}
 	function terminalDisplay(row) {
 		const match = (row.direction === "tx" ? /^T:(\d+) / : row.direction === "rx" ? /^R:(\d+) / : null)?.exec(row.text);
 		const matches = !match || String(row.transactionId) === match[1];
 		const text = match && matches ? row.text.slice(match[0].length) : row.text;
+		const displayText = row.direction === "rx" ? formatTeachPoint(text) : text;
 		const replyKey = row.direction === "rx" && row.sessionId && matches && /^\d+$/.test(row.transactionId) ? `rx:${row.sessionId}:${row.transactionId}` : null;
 		const level = terminalLevel(row.direction, text);
 		const marker = row.direction === "tx" ? ">>>" : row.direction === "rx" ? "<<<" : level === "error" ? "!!!" : level === "warning" ? "!" : "·";
 		return {
 			...row,
 			marker,
-			displayText: text,
+			displayText,
 			level,
 			error: level === "error",
 			replyKey

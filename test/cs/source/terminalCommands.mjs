@@ -63,18 +63,27 @@ function terminalLevel(direction, text) {
   return direction === 'rx' ? 'rx' : 'system'
 }
 
+function formatTeachPoint(text) {
+  const match = /^TeachPoint OK ((?:[+-]?(?:\d+(?:\.\d+)?|\.\d+)\s+){6})HAND:([+-]?(?:\d+(?:\.\d+)?|\.\d+))\b/.exec(text)
+  if (!match) return text
+  const joints = match[1].trim().split(/\s+/).map(value => String(Number(value)))
+  const hand = String(Number(match[2]))
+  return `>${[...joints, hand].join(',')}`
+}
+
 export function terminalDisplay(row) {
   const envelope = row.direction === 'tx' ? /^T:(\d+) / : row.direction === 'rx' ? /^R:(\d+) / : null
   const match = envelope?.exec(row.text)
   // 仅剥离与事件事务号一致的协议封套；原始text与导出内容保持不变。
   const matches = !match || String(row.transactionId) === match[1]
   const text = match && matches ? row.text.slice(match[0].length) : row.text
+  const displayText = row.direction === 'rx' ? formatTeachPoint(text) : text
   const replyKey = row.direction === 'rx' && row.sessionId && matches && /^\d+$/.test(row.transactionId)
     ? `rx:${row.sessionId}:${row.transactionId}` : null
   const level = terminalLevel(row.direction, text)
   const marker = row.direction === 'tx' ? '>>>' : row.direction === 'rx' ? '<<<'
     : level === 'error' ? '!!!' : level === 'warning' ? '!' : '·'
-  return { ...row, marker, displayText: text, level, error: level === 'error', replyKey }
+  return { ...row, marker, displayText, level, error: level === 'error', replyKey }
 }
 
 const replyPriority = ['rx', 'success', 'warning', 'error']
