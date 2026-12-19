@@ -9,6 +9,7 @@
         <span class="joint-slider-name">J{{ joint.index }}</span>
         <input
           :value="joint.value ?? joint.initial"
+          :name="`joint-${joint.index}`"
           class="joint-slider-range"
           type="range"
           :min="joint.min"

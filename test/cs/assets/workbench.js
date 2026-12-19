@@ -6454,6 +6454,7 @@
 			]),
 			createBaseVNode("label", _hoisted_7$5, [_cache[8] || (_cache[8] = createBaseVNode("span", { class: "toolbar-field-label" }, "波特率", -1)), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.bench.connection.baudrate = $event),
+				name: "baudrate",
 				"aria-label": "波特率",
 				disabled: !_ctx.policy.canEdit
 			}, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.baudRates, (rate) => {
@@ -6918,7 +6919,11 @@
 		title: "电流"
 	};
 	var _hoisted_26$1 = ["disabled", "title"];
-	var _hoisted_27$1 = ["onUpdate:modelValue", "aria-label"];
+	var _hoisted_27$1 = [
+		"onUpdate:modelValue",
+		"name",
+		"aria-label"
+	];
 	var _hoisted_28$1 = {
 		class: "motion-command-group motion-command-group--lighting",
 		role: "group",
@@ -6931,7 +6936,11 @@
 	var _hoisted_33$1 = ["disabled"];
 	var _hoisted_34$1 = ["value"];
 	var _hoisted_35$1 = ["disabled", "title"];
-	var _hoisted_36$1 = ["onUpdate:modelValue", "aria-label"];
+	var _hoisted_36$1 = [
+		"onUpdate:modelValue",
+		"name",
+		"aria-label"
+	];
 	var _hoisted_37$1 = { class: "motion-command-field motion-command-field--online" };
 	var _hoisted_38$1 = ["disabled"];
 	var _hoisted_39$1 = {
@@ -6961,6 +6970,7 @@
 				onClick: _cache[0] || (_cache[0] = (...args) => _ctx.setCommandMode && _ctx.setCommandMode(...args))
 			}, [..._cache[30] || (_cache[30] = [createBaseVNode("span", { class: "motion-command-code" }, "#CMDMODE", -1), createBaseVNode("span", { class: "motion-command-label" }, "命令模式", -1)])], 8, _hoisted_7$4), withDirectives(createBaseVNode("select", {
 				"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.commandMode = $event),
+				name: "command-mode",
 				class: "motion-command-select",
 				"aria-label": "命令模式"
 			}, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.commandModes, (item) => {
@@ -6992,6 +7002,7 @@
 					modelValue: _ctx.offsetNode,
 					"onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => _ctx.offsetNode = $event),
 					nodes: _ctx.nodes,
+					name: "offset-node",
 					"aria-label": "偏移节点"
 				}, null, 8, ["modelValue", "nodes"])]),
 				createBaseVNode("button", {
@@ -7013,6 +7024,7 @@
 					}, [..._cache[34] || (_cache[34] = [createBaseVNode("span", { class: "motion-command-code" }, "!HD_I", -1), createBaseVNode("span", { class: "motion-command-label" }, "电流", -1)])], 8, _hoisted_14$3),
 					withDirectives(createBaseVNode("input", {
 						"onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => _ctx.handCurrent = $event),
+						name: "hand-current",
 						class: "motion-command-input",
 						"aria-label": "手爪电流",
 						type: "number",
@@ -7038,6 +7050,7 @@
 					"onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => _ctx.rebootNode = $event),
 					nodes: _ctx.nodes,
 					"include-reference": "",
+					name: "reboot-node",
 					"aria-label": "重启节点"
 				}, null, 8, ["modelValue", "nodes"])]),
 				createBaseVNode("div", _hoisted_17$2, [
@@ -7051,10 +7064,12 @@
 						modelValue: _ctx.limitQuery.node,
 						"onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => _ctx.limitQuery.node = $event),
 						nodes: _ctx.nodes,
+						name: "limit-query-node",
 						"aria-label": "运动限制查询节点"
 					}, null, 8, ["modelValue", "nodes"]),
 					withDirectives(createBaseVNode("select", {
 						"onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => _ctx.limitQuery.parameter = $event),
+						name: "limit-query-parameter",
 						class: "motion-command-select",
 						"aria-label": "运动限制查询参数"
 					}, [..._cache[38] || (_cache[38] = [
@@ -7087,10 +7102,12 @@
 						modelValue: _ctx.pidQuery.node,
 						"onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => _ctx.pidQuery.node = $event),
 						nodes: _ctx.nodes,
+						name: "pid-query-node",
 						"aria-label": "PID 查询节点"
 					}, null, 8, ["modelValue", "nodes"]),
 					withDirectives(createBaseVNode("select", {
 						"onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => _ctx.pidQuery.parameter = $event),
+						name: "pid-query-parameter",
 						class: "motion-command-select",
 						"aria-label": "PID 查询参数"
 					}, [..._cache[40] || (_cache[40] = [
@@ -7116,10 +7133,12 @@
 					modelValue: _ctx.limitNode,
 					"onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => _ctx.limitNode = $event),
 					nodes: _ctx.nodes,
+					name: "limit-node",
 					"aria-label": "运动限制写入节点"
 				}, null, 8, ["modelValue", "nodes"]),
 				createBaseVNode("label", _hoisted_23$1, [_cache[42] || (_cache[42] = createBaseVNode("span", null, "ACC", -1)), withDirectives(createBaseVNode("input", {
 					"onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => _ctx.limitValues.acc = $event),
+					name: "limit-acceleration",
 					type: "number",
 					min: 1 / 51200,
 					max: "1000",
@@ -7133,6 +7152,7 @@
 				]])]),
 				createBaseVNode("label", _hoisted_24$1, [_cache[43] || (_cache[43] = createBaseVNode("span", null, "SPD", -1)), withDirectives(createBaseVNode("input", {
 					"onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => _ctx.limitValues.speed = $event),
+					name: "limit-speed",
 					type: "number",
 					min: "0",
 					max: "30",
@@ -7146,6 +7166,7 @@
 				]])]),
 				createBaseVNode("label", _hoisted_25$1, [_cache[44] || (_cache[44] = createBaseVNode("span", null, "CUR", -1)), withDirectives(createBaseVNode("input", {
 					"onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => _ctx.limitValues.current = $event),
+					name: "limit-current",
 					type: "number",
 					min: "0.001",
 					max: "3.3",
@@ -7171,6 +7192,7 @@
 					modelValue: _ctx.pidNode,
 					"onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => _ctx.pidNode = $event),
 					nodes: _ctx.nodes,
+					name: "pid-node",
 					"aria-label": "PID 写入节点"
 				}, null, 8, ["modelValue", "nodes"]),
 				(openBlock(), createElementBlock(Fragment, null, renderList([
@@ -7184,6 +7206,7 @@
 						class: "motion-command-parameter"
 					}, [createBaseVNode("span", null, toDisplayString(key.toUpperCase()), 1), withDirectives(createBaseVNode("input", {
 						"onUpdate:modelValue": ($event) => _ctx.pidValues[key] = $event,
+						name: `pid-${key}`,
 						type: "number",
 						min: "0",
 						max: "2147483647",
@@ -7223,6 +7246,7 @@
 						onClick: _cache[25] || (_cache[25] = ($event) => _ctx.run("!RGB_MODE " + _ctx.rgbMode, "设置灯效模式"))
 					}, [..._cache[48] || (_cache[48] = [createBaseVNode("span", { class: "motion-command-code" }, "!RGB_MODE", -1), createBaseVNode("span", { class: "motion-command-label" }, "设置模式", -1)])], 8, _hoisted_33$1), withDirectives(createBaseVNode("select", {
 						"onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => _ctx.rgbMode = $event),
+						name: "rgb-mode",
 						class: "motion-command-select",
 						"aria-label": "灯效模式"
 					}, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.rgbModes, (mode) => {
@@ -7255,6 +7279,7 @@
 						class: "motion-command-parameter"
 					}, [createBaseVNode("span", null, toDisplayString(key.toUpperCase()), 1), withDirectives(createBaseVNode("input", {
 						"onUpdate:modelValue": ($event) => _ctx.rgb[key] = $event,
+						name: `rgb-${key}`,
 						type: "number",
 						min: "0",
 						max: "255",
@@ -7280,6 +7305,7 @@
 					modelValue: _ctx.onlineNode,
 					"onUpdate:modelValue": _cache[29] || (_cache[29] = ($event) => _ctx.onlineNode = $event),
 					nodes: _ctx.nodes,
+					name: "online-node",
 					"aria-label": "在线查询节点"
 				}, null, 8, ["modelValue", "nodes"])])
 			]),
@@ -7401,6 +7427,7 @@
 	var _hoisted_5$3 = { class: "joint-slider-name" };
 	var _hoisted_6$3 = [
 		"value",
+		"name",
 		"min",
 		"max",
 		"step",
@@ -7420,6 +7447,7 @@
 				createBaseVNode("span", _hoisted_5$3, "J" + toDisplayString(joint.index), 1),
 				createBaseVNode("input", {
 					value: joint.value ?? joint.initial,
+					name: `joint-${joint.index}`,
 					class: "joint-slider-range",
 					type: "range",
 					min: joint.min,
@@ -7977,6 +8005,7 @@
 	var _hoisted_45 = ["disabled"];
 	var _hoisted_46 = {
 		key: 1,
+		name: "point-speed",
 		type: "number",
 		disabled: ""
 	};
@@ -8031,6 +8060,7 @@
 			createBaseVNode("footer", _hoisted_12$2, [
 				createBaseVNode("input", {
 					ref: "fileInput",
+					name: "teaching-import",
 					type: "file",
 					hidden: "",
 					accept: ".json,application/json",
@@ -8398,6 +8428,7 @@
 				}, null, -1)), createBaseVNode("span", null, toDisplayString(_ctx.state.status.simulation ? "模拟终端" : "设备终端"), 1)]),
 				withDirectives(createBaseVNode("select", {
 					"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.filter = $event),
+					name: "log-filter",
 					"aria-label": "日志筛选"
 				}, [..._cache[14] || (_cache[14] = [
 					createBaseVNode("option", { value: "all" }, "全部", -1),
@@ -8680,6 +8711,7 @@
 			createBaseVNode("p", null, toDisplayString(_ctx.bench.dialog.value.message), 1),
 			createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
 				"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.bench.confirmed.value = $event),
+				name: "confirmation-check",
 				type: "checkbox"
 			}, null, 512), [[vModelCheckbox, _ctx.bench.confirmed.value]]), createTextVNode(" " + toDisplayString(_ctx.bench.dialog.value.checkLabel), 1)]),
 			createBaseVNode("div", _hoisted_17, [

@@ -4,7 +4,7 @@
       <span class="terminal-panel-dot" aria-hidden="true"></span>
       <span>{{ state.status.simulation ? '模拟终端' : '设备终端' }}</span>
     </div>
-    <select v-model="filter" aria-label="日志筛选">
+    <select v-model="filter" name="log-filter" aria-label="日志筛选">
       <option value="all">全部</option>
       <option value="tx">发送</option>
       <option value="rx">接收</option>
