@@ -18,17 +18,24 @@ from .common import await_future, point_from_message, point_to_message, spin_nod
 
 
 class RosStepDevice:
-    def __init__(self, node):
+    def __init__(self, node, emit):
         self.node = node
+        self.emit = emit
 
     def execute(self, point, speed_scale, control):
         client = self.node.step_client
         if not client.wait_for_server(timeout_sec=2):
             raise TimeoutError("驱动 Action 不可用")
-        control.check()
-        future = client.send_goal_async(ExecuteStep.Goal(
+        goal = ExecuteStep.Goal(
             point=point_to_message(point), speed_scale=float(speed_scale), task_id=self.node.active_id,
-        ))
+        )
+        # 等待驱动时也可能收到暂停。最后一次检查与派发必须和控制请求互斥。
+        with control.condition:
+            control.wait(
+                on_pause=lambda: self.emit({"state": "paused", "message": "已在点位派发前暂停"}),
+                on_resume=lambda: self.emit({"state": "running", "message": "继续执行点位"}),
+            )
+            future = client.send_goal_async(goal)
         try:
             handle = await_future(future)
         except TimeoutError:
@@ -51,8 +58,6 @@ class RosStepDevice:
                     self.node.faulted = True
                     raise TimeoutError("驱动取消未确认，调度已锁定，需核对后重启")
                 raise
-            if control.paused:
-                deadline = time.monotonic() + 190
             if time.monotonic() > deadline:
                 handle.cancel_goal_async()
                 self.node.faulted = True
@@ -109,7 +114,15 @@ class TaskManagerNode(Node):
             self.goal_handle = handle
             control = self.control
 
+        started = time.monotonic()
+
         def emit(event):
+            if "point_index" not in event:
+                # 派发等待沿用当前点位与循环进度，不计为新的动作。
+                event = {
+                    **{key: self.last_event[key] for key in ("point_index", "loop_index", "completed_points")},
+                    "elapsed_ms": int((time.monotonic() - started) * 1000), **event,
+                }
             self.last_event = {"task_id": handle.request.task_id, **event}
             self.publisher.publish(TaskStatus(
                 stamp=self.get_clock().now().to_msg(), task_id=handle.request.task_id, **event,
@@ -119,7 +132,7 @@ class TaskManagerNode(Node):
         try:
             request = handle.request
             state, completed, message = run_program(
-                RosStepDevice(self), [point_from_message(point) for point in request.points], control, emit,
+                RosStepDevice(self, emit), [point_from_message(point) for point in request.points], control, emit,
                 request.loops, request.speed_scale, request.start_index,
             )
             if handle.is_cancel_requested:
@@ -159,6 +172,13 @@ class TaskManagerNode(Node):
                 if request.command == "cancel":
                     raise ValueError("ROS 2 取消请使用 Action 取消接口")
                 self.control.command(request.command)
+                # 单点结束后驱动会释放控制对象，转发暂停会让主控停在 PAUSED。
+                # 任务只在完整点位之间或停留期间暂停，停止仍需通知正在动作的驱动。
+                if request.command in ("pause", "resume"):
+                    response.accepted = True
+                    response.message = ("已请求暂停，当前点位及手爪动作完成后暂停"
+                                        if request.command == "pause" else "调度器已接收继续请求")
+                    return response
             except ValueError as exc:
                 response.message = str(exc)
                 return response

@@ -1,5 +1,6 @@
 """有 ROS 2 环境时验证三节点内嵌启动和实际 Action 网关。"""
 
+import threading
 import time
 
 import pytest
@@ -73,6 +74,57 @@ def test_ros_task_control_and_exclusion(ros_client, command, state):
     assert client.post(control_url, json={"command": command}).json()["accepted"]
     wait_task(client, task_id, state)
     wait_for(lambda: client.get('/api/status').json()["active_task_id"] is None)
+
+
+@pytest.mark.parametrize("phase", ["before_dispatch", "in_step"])
+def test_pause_holds_program_without_latching_driver(ros_client, monkeypatch, phase):
+    """派发前不许起动，已派发的点位连同手爪完成后暂停，恢复不重放。"""
+    client = ros_client
+    driver, manager = client.app.state.runtime.embedded_nodes
+    assert driver.mode == "simulation"
+    robot = driver.robot
+    reached, release = threading.Event(), threading.Event()
+    held = []
+
+    def hold_once(original):
+        def wrapped(*args, **kwargs):
+            if not reached.is_set():
+                reached.set()
+                assert release.wait(6)
+                if phase == "in_step":
+                    held.append(args[2].paused)
+            return original(*args, **kwargs)
+        return wrapped
+
+    if phase == "before_dispatch":
+        step = manager.step_client
+        monkeypatch.setattr(step, "wait_for_server", hold_once(step.wait_for_server))
+    else:
+        monkeypatch.setattr(robot, "execute", hold_once(robot.execute))
+    points = [
+        {"joints_deg": [2, 0, 90, 0, 0, 0], "hand_action": "percent", "hand_percent": 25, "speed": 2},
+        {"joints_deg": [0, 0, 90, 0, 0, 0], "hand_action": "close", "speed": 2},
+    ]
+    program = client.post("/api/programs", json={"name": "暂停边界", "points": points}).json()
+    task_id = client.post(f'/api/programs/{program["id"]}/run', json={}).json()["task_id"]
+    url = f"/api/tasks/{task_id}/control"
+    try:
+        assert reached.wait(5)
+        wait_task(client, task_id, "running")
+        assert client.post(url, json={"command": "pause"}).json()["accepted"]
+    finally:
+        release.set()
+    wait_task(client, task_id, "paused")
+    if phase == "before_dispatch":
+        assert robot.commands == []
+    else:
+        assert held == [False]
+        assert len(robot.commands) == 2 and robot.hand_percent == 25
+    assert client.post(url, json={"command": "resume"}).json()["accepted"]
+    task = wait_task(client, task_id, "succeeded")
+    assert task["progress"]["completed_points"] == 2
+    assert len(robot.commands) == 4 and robot.hand_percent == 0
+    wait_for(lambda: client.get("/api/status").json()["active_task_id"] is None)
 
 
 def test_embedded_ros_gateway(tmp_path):
