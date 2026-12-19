@@ -72,13 +72,16 @@ export default {
       if (pendingConfirm) bench.finishConfirm(false)
     })
 
-    async function confirm(title, message, action) {
+    async function confirm(title, message, action, command = false) {
       const previous = mode.value
       const program = currentProgram.value
       const session = state.status.log_session_id
       pendingConfirm = true
       try {
-        return await bench.confirm(title, message, action) &&
+        const accepted = command
+          ? await bench.confirmCommand(title, message, action)
+          : await bench.confirm(title, message, action)
+        return accepted &&
           canToggle.value && previous === mode.value && program === currentProgram.value &&
           session === state.status.log_session_id
       } finally {
@@ -161,14 +164,15 @@ export default {
     async function finishTeaching() {
       if (!canRun.value) return
       const action = teaching.value ? '保存程序并退出示教' : '保存程序'
-      if (!await confirm('结束并休息', action + '后，将回到 REST、闭合手爪并失能。请确认运动区域已清空。', '结束并休息')) return
-      await bench.perform(async () => {
+      if (!await confirm('结束并休息', action + '后，将回到 REST、闭合手爪并失能。请确认运动区域已清空。', '结束并休息', true)) return
+      const result = await bench.perform(async () => {
         await prepareMotion(true)
         if (state.status.simulation && state.health.runtime !== 'offline_preview') {
           throw new Error('已保存程序，当前模拟后端不支持休息指令')
         }
         return request('/device/command', 'POST', { command: '!CLOSE', confirmed: true })
       }, '已保存并提交休息指令，请核对 REST 与失能反馈')
+      if (result !== null && result !== undefined) bench.markCommandConfirmed()
     }
 
     async function runProgram(point) {
@@ -181,12 +185,13 @@ export default {
       }
       const action = teaching.value ? '将退出示教并使能后回放。' : ''
       if (!await confirm(point ? '单点回放' : '程序回放',
-        action + '请确认已松手，机械臂和手爪运动区域已清空。', teaching.value ? '退出并回放' : '开始回放')) return
-      await bench.perform(async () => {
+        action + '请确认已松手，机械臂和手爪运动区域已清空。', teaching.value ? '退出并回放' : '开始回放', true)) return
+      const result = await bench.perform(async () => {
         const saved = await prepareMotion(!point)
         return point ? request('/motion', 'POST', point)
           : request(`/programs/${saved.id}/run`, 'POST', options)
       }, '回放任务已提交')
+      if (result !== null && result !== undefined) bench.markCommandConfirmed()
     }
 
     watch(() => state.task?.state, value => {

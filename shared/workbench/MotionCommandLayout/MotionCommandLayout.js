@@ -111,7 +111,8 @@ export default {
       const targets = selection === 'all' ? nodes : [Number(selection)]
       const query = isQuery(command)
       const before = bench.state.status
-      if (needsCommandConfirmation(command) && !await bench.confirm('确认' + label,
+      const confirmationNeeded = needsCommandConfirmation(command)
+      if (confirmationNeeded && !await bench.confirmCommand('确认' + label,
         `节点：J${targets.join('、J')}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return
 
       // 后端仅支持逐节点写入。中途急停、断开或切换设备时不再继续。
@@ -127,6 +128,8 @@ export default {
             command: `${command} ${node} ${parameters}`, confirmed: !query,
           })
           if (result.verified === false) throw new Error('J' + node + ' 写入结果未核实，已停止后续操作')
+          if (confirmationNeeded) bench.markCommandConfirmed()
+          else if (!query) bench.touchCommandConfirmation()
         }
         return result
       })

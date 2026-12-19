@@ -1,5 +1,6 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { request } from './api.js'
+import { createCommandConfirmation } from './commandConfirmation.mjs'
 import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
 import { controlState, robotStateName } from './controls.mjs'
 import { commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, sameDevice } from './commandPolicy.mjs'
@@ -18,6 +19,7 @@ export function useWorkbench(edition) {
   const dialog = ref(null)
   const confirmed = ref(false)
   const controlBusy = ref(false)
+  const commandConfirmation = createCommandConfirmation()
   let confirmResolve
   let lastFaultKey = ''
   const ready = computed(() => state.status.connected && !state.busy && !controlBusy.value)
@@ -48,6 +50,9 @@ export function useWorkbench(edition) {
     }
   }
   function updateStatus(status) {
+    if (state.status.log_session_id && !sameDevice(state.status, status)) {
+      commandConfirmation.clear()
+    }
     if (dialog.value && !sameDevice(state.status, status)) {
       finishConfirm(false)
       log('设备连接已变化，已取消本次确认', 'warning')
@@ -111,6 +116,16 @@ export function useWorkbench(edition) {
     confirmResolve?.(accepted)
     confirmResolve = null
   }
+  async function confirmCommand(title, message, action = '确认执行', checkLabel = '我已核对现场条件，可以执行') {
+    if (commandConfirmation.active(state.status)) return true
+    return confirm(title, message, action, checkLabel)
+  }
+  function markCommandConfirmed() {
+    commandConfirmation.grant(state.status)
+  }
+  function touchCommandConfirmation() {
+    commandConfirmation.touch(state.status)
+  }
   const deviceConnection = createDeviceConnection({
     connection,
     getStatus: () => state.status,
@@ -132,13 +147,19 @@ export function useWorkbench(edition) {
     if (issue) return log(value + '：' + issue, 'warning')
     if (!ready.value) return
     const query = isQuery(value)
-    if (needsCommandConfirmation(value)) {
-      if (!await confirm('确认' + label, commandPrompt(value))) return
+    const confirmationNeeded = needsCommandConfirmation(value)
+    if (confirmationNeeded) {
+      if (!await confirmCommand('确认' + label, commandPrompt(value))) return
       if (!ready.value || !sameDevice(before, state.status) || commandIssue(state.status, value)) {
         return log('设备状态已变化，已取消本次命令', 'warning')
       }
     }
-    return perform(() => request('/device/command', 'POST', { command: value, confirmed: !query }))
+    const result = await perform(() => request('/device/command', 'POST', { command: value, confirmed: !query }))
+    if (result !== null && result !== undefined) {
+      if (confirmationNeeded) markCommandConfirmed()
+      else if (!query) touchCommandConfirmation()
+    }
+    return result
   }
   async function control(value) {
     if (value === 'stop') {
@@ -211,5 +232,11 @@ export function useWorkbench(edition) {
     void loadCommands()
   })
   onUnmounted(() => { updates.stop(); finishConfirm(false) })
-  return { state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, clearLogs, refresh, refreshDeviceStatus: updates.refreshDeviceStatus, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
+  return {
+    state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove,
+    robotName, statusChannelLabel, log, clearLogs, refresh,
+    refreshDeviceStatus: updates.refreshDeviceStatus, perform, confirm, confirmCommand,
+    markCommandConfirmed, touchCommandConfirmation, finishConfirm, scan, connect, command, control,
+    exportLogs, exportFault,
+  }
 }

@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5738,6 +5738,44 @@
 		}
 		throw new Error(`离线预览尚未实现此接口：${path}`);
 	}
+	// ../../test/cs/source/commandConfirmation.mjs
+	var COMMAND_CONFIRMATION_WINDOW_MS = 3e5;
+	function deviceKey(status = {}) {
+		return [
+			status.log_session_id || "",
+			status.port || "",
+			status.simulation ? "simulation" : "device",
+			status.connected ? "connected" : "disconnected"
+		].join("|");
+	}
+	function createCommandConfirmation(now = Date.now, windowMs = COMMAND_CONFIRMATION_WINDOW_MS) {
+		let expiresAt = 0;
+		let key = "";
+		function active(status = {}) {
+			return Boolean(status.connected && expiresAt > now() && key === deviceKey(status));
+		}
+		function grant(status = {}) {
+			if (!status.connected) return false;
+			key = deviceKey(status);
+			expiresAt = now() + windowMs;
+			return true;
+		}
+		function touch(status = {}) {
+			if (!active(status)) return false;
+			expiresAt = now() + windowMs;
+			return true;
+		}
+		function clear() {
+			expiresAt = 0;
+			key = "";
+		}
+		return {
+			active,
+			grant,
+			touch,
+			clear
+		};
+	}
 	// ../../test/cs/source/statusChannel.mjs
 	var channelNames = {
 		connecting: "WebSocket连接中",
@@ -6108,6 +6146,7 @@
 		const dialog = /* @__PURE__ */ ref(null);
 		const confirmed = /* @__PURE__ */ ref(false);
 		const controlBusy = /* @__PURE__ */ ref(false);
+		const commandConfirmation = createCommandConfirmation();
 		let confirmResolve;
 		let lastFaultKey = "";
 		const ready = computed(() => state.status.connected && !state.busy && !controlBusy.value);
@@ -6142,6 +6181,7 @@
 			}
 		}
 		function updateStatus(status) {
+			if (state.status.log_session_id && !sameDevice(state.status, status)) commandConfirmation.clear();
 			if (dialog.value && !sameDevice(state.status, status)) {
 				finishConfirm(false);
 				log("设备连接已变化，已取消本次确认", "warning");
@@ -6215,6 +6255,16 @@
 			confirmResolve?.(accepted);
 			confirmResolve = null;
 		}
+		async function confirmCommand(title, message, action = "确认执行", checkLabel = "我已核对现场条件，可以执行") {
+			if (commandConfirmation.active(state.status)) return true;
+			return confirm(title, message, action, checkLabel);
+		}
+		function markCommandConfirmed() {
+			commandConfirmation.grant(state.status);
+		}
+		function touchCommandConfirmation() {
+			commandConfirmation.touch(state.status);
+		}
 		const deviceConnection = createDeviceConnection({
 			connection,
 			getStatus: () => state.status,
@@ -6236,14 +6286,20 @@
 			if (issue) return log(value + "：" + issue, "warning");
 			if (!ready.value) return;
 			const query = isQuery(value);
-			if (needsCommandConfirmation(value)) {
-				if (!await confirm("确认" + label, commandPrompt(value))) return;
+			const confirmationNeeded = needsCommandConfirmation(value);
+			if (confirmationNeeded) {
+				if (!await confirmCommand("确认" + label, commandPrompt(value))) return;
 				if (!ready.value || !sameDevice(before, state.status) || commandIssue(state.status, value)) return log("设备状态已变化，已取消本次命令", "warning");
 			}
-			return perform(() => request("/device/command", "POST", {
+			const result = await perform(() => request("/device/command", "POST", {
 				command: value,
 				confirmed: !query
 			}));
+			if (result !== null && result !== void 0) {
+				if (confirmationNeeded) markCommandConfirmed();
+				else if (!query) touchCommandConfirmation();
+			}
+			return result;
 		}
 		async function control(value) {
 			if (value === "stop") {
@@ -6336,6 +6392,9 @@
 			refreshDeviceStatus: updates.refreshDeviceStatus,
 			perform,
 			confirm,
+			confirmCommand,
+			markCommandConfirmed,
+			touchCommandConfirmation,
 			finishConfirm,
 			scan,
 			connect,
@@ -6805,7 +6864,8 @@
 				const targets = selection === "all" ? nodes : [Number(selection)];
 				const query = isQuery(command);
 				const before = bench.state.status;
-				if (needsCommandConfirmation(command) && !await bench.confirm("确认" + label, `节点：J${targets.join("、J")}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return;
+				const confirmationNeeded = needsCommandConfirmation(command);
+				if (confirmationNeeded && !await bench.confirmCommand("确认" + label, `节点：J${targets.join("、J")}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return;
 				return bench.perform(async () => {
 					let result;
 					for (const node of targets) {
@@ -6816,6 +6876,8 @@
 							confirmed: !query
 						});
 						if (result.verified === false) throw new Error("J" + node + " 写入结果未核实，已停止后续操作");
+						if (confirmationNeeded) bench.markCommandConfirmed();
+						else if (!query) bench.touchCommandConfirmation();
 					}
 					return result;
 				});
@@ -7402,8 +7464,8 @@
 						value
 					});
 					const detail = hand ? "仅调节手爪开度" : "其余五轴保持最新回读位置，速度为 5";
-					if (!await bench.confirm("确认关节运动", `将 J${index} 调至 ${target}，${detail}。请确认路径与运动区域安全。`)) return;
-					await bench.perform(async () => {
+					if (!await bench.confirmCommand("确认关节运动", `将 J${index} 调至 ${target}，${detail}。请确认路径与运动区域安全。`)) return;
+					const result = await bench.perform(async () => {
 						const status = await request("/status");
 						const current = bench.state.status;
 						if (!movementAllowed(status) || !movementAllowed(current) || bench.controlBusy.value || status.log_session_id !== session || current.log_session_id !== session) throw new Error("设备状态已变化，本次运动已取消");
@@ -7420,6 +7482,7 @@
 						point.joints_deg[index - 1] = value;
 						return request("/motion", "POST", point);
 					});
+					if (result !== null && result !== void 0) bench.markCommandConfirmed();
 				} finally {
 					this.draft = null;
 				}
@@ -7775,13 +7838,13 @@
 				visible.value = false;
 				if (pendingConfirm) bench.finishConfirm(false);
 			});
-			async function confirm(title, message, action) {
+			async function confirm(title, message, action, command = false) {
 				const previous = mode.value;
 				const program = currentProgram.value;
 				const session = state.status.log_session_id;
 				pendingConfirm = true;
 				try {
-					return await bench.confirm(title, message, action) && canToggle.value && previous === mode.value && program === currentProgram.value && session === state.status.log_session_id;
+					return (command ? await bench.confirmCommand(title, message, action) : await bench.confirm(title, message, action)) && canToggle.value && previous === mode.value && program === currentProgram.value && session === state.status.log_session_id;
 				} finally {
 					pendingConfirm = false;
 				}
@@ -7850,8 +7913,8 @@
 			}
 			async function finishTeaching() {
 				if (!canRun.value) return;
-				if (!await confirm("结束并休息", (teaching.value ? "保存程序并退出示教" : "保存程序") + "后，将回到 REST、闭合手爪并失能。请确认运动区域已清空。", "结束并休息")) return;
-				await bench.perform(async () => {
+				if (!await confirm("结束并休息", (teaching.value ? "保存程序并退出示教" : "保存程序") + "后，将回到 REST、闭合手爪并失能。请确认运动区域已清空。", "结束并休息", true)) return;
+				const result = await bench.perform(async () => {
 					await prepareMotion(true);
 					if (state.status.simulation && state.health.runtime !== "offline_preview") throw new Error("已保存程序，当前模拟后端不支持休息指令");
 					return request("/device/command", "POST", {
@@ -7859,6 +7922,7 @@
 						confirmed: true
 					});
 				}, "已保存并提交休息指令，请核对 REST 与失能反馈");
+				if (result !== null && result !== void 0) bench.markCommandConfirmed();
 			}
 			async function runProgram(point) {
 				if (!canRun.value || !points.value.length) return;
@@ -7868,11 +7932,12 @@
 					return;
 				}
 				const action = teaching.value ? "将退出示教并使能后回放。" : "";
-				if (!await confirm(point ? "单点回放" : "程序回放", action + "请确认已松手，机械臂和手爪运动区域已清空。", teaching.value ? "退出并回放" : "开始回放")) return;
-				await bench.perform(async () => {
+				if (!await confirm(point ? "单点回放" : "程序回放", action + "请确认已松手，机械臂和手爪运动区域已清空。", teaching.value ? "退出并回放" : "开始回放", true)) return;
+				const result = await bench.perform(async () => {
 					const saved = await prepareMotion(!point);
 					return point ? request("/motion", "POST", point) : request(`/programs/${saved.id}/run`, "POST", options);
 				}, "回放任务已提交");
+				if (result !== null && result !== void 0) bench.markCommandConfirmed();
 			}
 			watch(() => state.task?.state, (value) => {
 				if (visible.value && taskNames[value]) bench.log(`任务状态：${taskNames[value]}`);
@@ -8754,6 +8819,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.1.4" : "2.1.4"
+		version: edition === "ros2" ? "1.1.5" : "2.1.5"
 	}).mount("#app");
 })();

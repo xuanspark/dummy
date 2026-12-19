@@ -64,11 +64,11 @@ export default {
         if (!joint.available || !Number.isFinite(value) || value < min || value > max) return
         const target = this.formatValue({ index, value })
         const detail = hand ? '仅调节手爪开度' : '其余五轴保持最新回读位置，速度为 5'
-        if (!await bench.confirm('确认关节运动',
+        if (!await bench.confirmCommand('确认关节运动',
           `将 J${index} 调至 ${target}，${detail}。请确认路径与运动区域安全。`)) return
 
         // 拖动时只显示目标；确认后再次查询，避免沿用拖动前的其它轴角度。
-        await bench.perform(async () => {
+        const result = await bench.perform(async () => {
           const status = await request('/status')
           const current = bench.state.status
           if (!movementAllowed(status) || !movementAllowed(current) || bench.controlBusy.value ||
@@ -85,6 +85,7 @@ export default {
           point.joints_deg[index - 1] = value
           return request('/motion', 'POST', point)
         })
+        if (result !== null && result !== undefined) bench.markCommandConfirmed()
       } finally {
         this.draft = null
       }
