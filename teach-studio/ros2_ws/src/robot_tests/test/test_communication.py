@@ -23,7 +23,8 @@ from robot_interfaces.srv import ControlTask, GetLimits, SetParameter, SetTeachM
 
 def generate_test_description():
     return launch.LaunchDescription([
-        launch_ros.actions.Node(package="robot_nodes", executable="robot_driver", output="screen"),
+        launch_ros.actions.Node(package="robot_nodes", executable="robot_driver", output="screen",
+                                parameters=[{"mode": "simulation"}]),
         launch_ros.actions.Node(package="robot_nodes", executable="task_manager", output="screen"),
         launch_testing.actions.ReadyToTest(),
     ])
@@ -94,6 +95,15 @@ class TestCommunication(unittest.TestCase):
         result = self.service(SetParameter, "/robot/set_parameter", parameter)
         self.assertTrue(result.success)
         self.assertIn("全部节点", result.message)
+        for node, name, value, accepted in [
+            (0, "CURRENT", 1.2, True), (0, "CURRENT", 1.201, False),
+            (3, "CURRENT", 2.0, True), (4, "CURRENT", 2.0, False),
+            (0, "KP", 5000.0, True), (0, "KV", 5001.0, False), (7, "KI", 1.5, False),
+        ]:
+            with self.subTest(node=node, name=name, value=value):
+                parameter = SetParameter.Request(node=node, name=name, value=value)
+                result = self.service(SetParameter, "/robot/set_parameter", parameter)
+                self.assertEqual(result.success, accepted, result.message)
         try:
             result = self.service(SetTeachMode, "/robot/set_teach_mode", SetTeachMode.Request(enabled=True))
             self.assertTrue(result.success)

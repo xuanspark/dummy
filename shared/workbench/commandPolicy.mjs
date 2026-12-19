@@ -11,6 +11,37 @@ const directSettings = new Set([
 const maintenance = new Set([...directSettings, '#OFFSET_J', '#REBOOT', '!HD_ZERO'])
 const controls = new Map([['!STOP', 'stop'], ['!PAUSE', 'pause'], ['!RESUME', 'resume']])
 
+export const pidMax = 5000
+
+export function currentLimit(node) {
+  return [1, 2, 3].includes(Number(node)) ? 2 : 1.2
+}
+
+// ALL 在拆成七次写入前，按所有目标中最小的电流上限校验。
+export function parameterIssue(name, node, args) {
+  const pid = name === '#SETPID'
+  const fields = pid ? ['KP', 'KI', 'KD', 'KV'] : ['ACC', 'SPEED', 'CURRENT']
+  const single = fields.includes(args[0])
+  const keys = single ? [args[0]] : fields
+  const values = single ? args.slice(1) : args
+  if (values.length !== keys.length || values.includes('')) return '请填写完整参数'
+  if (pid) {
+    return values.every(value => /^\d+$/.test(value) && Number(value) <= pidMax)
+      ? '' : `PID 参数必须为 0～${pidMax} 的整数`
+  }
+  const bounds = { ACC: [1 / 51200, 1000], SPEED: [0, 30], CURRENT: [0.001, currentLimit(node)] }
+  for (const [index, field] of keys.entries()) {
+    const [min, max] = bounds[field]
+    const value = Number(values[index])
+    if (!Number.isFinite(value) || value < min || value > max) {
+      if (field === 'SPEED') return 'SPD 电机限速为 0～30 转/秒'
+      if (field === 'CURRENT') return `CUR 电流限制为 0.001～${max} A`
+      return 'ACC 加速度限制为 0.00001953125～1000'
+    }
+  }
+  return ''
+}
+
 export function isQuery(command) {
   return queries.has(command.split(/\s+/, 1)[0])
 }
@@ -58,6 +89,10 @@ export function commandIssue(status, command) {
     if (status.teach_mode !== 'OFF') return '请核对示教模式'
     if (status.enabled !== false || status.hand_enabled === true) return '请先确认机械臂和手爪均已失能'
     if (!freshNodes(status.nodes)) return '请核对七个节点的在线状态和反馈时间'
+    if (name === '#SETLIMIT' || name === '#SETPID') {
+      const [, node, ...args] = command.trim().split(/\s+/)
+      if (node) return parameterIssue(name, node, args)
+    }
   } else if (name !== '!START' && status.enabled !== true) {
     return '请先启动机械臂，等待使能反馈'
   }

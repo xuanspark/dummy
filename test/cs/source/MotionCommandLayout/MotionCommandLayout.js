@@ -1,6 +1,8 @@
 import NodeSelect from './NodeSelect.vue'
 import { request } from '../api.js'
-import { commandIssue, isQuery, needsCommandConfirmation, sameDevice } from '../commandPolicy.mjs'
+import {
+  commandIssue, currentLimit, isQuery, needsCommandConfirmation, parameterIssue, pidMax, sameDevice,
+} from '../commandPolicy.mjs'
 
 const nodes = [1, 2, 3, 4, 5, 6, 7]
 
@@ -9,6 +11,9 @@ export default {
   components: { NodeSelect },
   props: { bench: { type: Object, required: true } },
   computed: {
+    currentMax() {
+      return currentLimit(this.limitNode)
+    },
     canQuery() {
       return this.bench.ready.value
     },
@@ -33,6 +38,9 @@ export default {
     },
   },
   watch: {
+    currentMax(max) {
+      if (this.limitValues.current > max) this.limitValues.current = ''
+    },
     // 仅在设备实际切换灯效或更换串口时同步，普通轮询不能覆盖待提交的选择。
     reportedMode: {
       immediate: true,
@@ -72,6 +80,7 @@ export default {
       handCurrent: 0.5,
       limitNode: 'all',
       pidNode: 'all',
+      pidMax,
       limitValues: { acc: 10, speed: 5, current: 0.5 },
       pidValues: { kp: 30, ki: 0, kd: 20, kv: 0 },
       limitQuery: { node: 'all', parameter: '' },
@@ -147,23 +156,24 @@ export default {
       }
       this.run('!HD_I ' + this.handCurrent, '手爪电流设置')
     },
+    checkParameterInput({ target }) {
+      if (target.type !== 'number') return
+      // 在 v-model 读取前拒绝超限输入，避免把错误值悄悄改成最大值并写入设备。
+      if (target.validity.rangeOverflow || target.valueAsNumber < 0 ||
+        (target.step === '1' && target.validity.stepMismatch)) {
+        target.value = ''
+      }
+    },
     setLimits() {
       const values = [this.limitValues.acc, this.limitValues.speed, this.limitValues.current]
-      const valid = Number.isFinite(values[0]) && values[0] >= 1 / 51200 && values[0] <= 1000
-        && Number.isFinite(values[1]) && values[1] >= 0 && values[1] <= 30
-        && Number.isFinite(values[2]) && values[2] >= 0.001 && values[2] <= 3.3
-      if (!valid) {
-        this.reject('#SETLIMIT', '运动限制范围为 ACC 0.00001953125～1000、SPD 0～30、CUR 0.001～3.3')
-        return
-      }
+      const issue = parameterIssue('#SETLIMIT', this.limitNode, values)
+      if (issue) return this.reject('#SETLIMIT', issue)
       this.runForNodes('#SETLIMIT', this.limitNode, values.join(' '), '运动限制写入')
     },
     setPid() {
       const values = [this.pidValues.kp, this.pidValues.ki, this.pidValues.kd, this.pidValues.kv]
-      if (!values.every((value) => Number.isInteger(value) && value >= 0 && value <= 2147483647)) {
-        this.reject('#SETPID', 'PID 参数必须为 0～2147483647 的整数')
-        return
-      }
+      const issue = parameterIssue('#SETPID', this.pidNode, values)
+      if (issue) return this.reject('#SETPID', issue)
       this.runForNodes('#SETPID', this.pidNode, values.join(' '), 'PID 参数写入')
     },
     queryParameter(command, values) {

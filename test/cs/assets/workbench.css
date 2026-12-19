@@ -528,10 +528,23 @@
   width: auto;
 }
 .motion-command-field--parameter-set {
-  grid-template-columns: 78px var(--node-width) repeat(3, minmax(0, 1fr));
+  grid-template-columns: 72px var(--node-width) minmax(0, 1fr) 64px 70px;
 }
 .motion-command-field--parameter-set:nth-child(2) {
-  grid-template-columns: 78px var(--node-width) repeat(4, minmax(0, 1fr));
+  grid-template-columns: 64px var(--node-width) repeat(4, minmax(0, 1fr));
+}
+.motion-command-field--parameter-set .motion-command-parameter > span {
+  padding: 0 3px;
+}
+.motion-command-field--parameter-set input:focus {
+  box-shadow: inset 0 0 0 1px #247ca8;
+}
+.motion-command-field--parameter-set input:invalid {
+  box-shadow: inset 0 0 0 1px #b54139;
+  background: #fff4ef;
+}
+.motion-command-field--parameter-set input::placeholder {
+  color: #9b342d;
 }
 .motion-command-parameter {
   display: grid;
