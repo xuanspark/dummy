@@ -1,8 +1,8 @@
 # ROS 2 机械臂示教工作台
 
-前端版本：1.1.2。论文范围：ROS 2 通信与调度。
+前端版本：1.1.3。论文范围：ROS 2 通信与调度。
 
-本目录为 ROS 2 版；`../host-pc/` 为普通版，普通版前端版本为 2.1.2。两版各自的 `frontend/LiveApp.vue` 加载 [共享工作台](../shared/workbench/Workbench.vue)，使用 `../shared/pages/` 的模板和页面样式、`../shared/workbench/` 的逻辑和基础样式。ROS 2 版传入 `ros2` 标识，使用本版后端。
+本目录为 ROS 2 版；`../host-pc/` 为普通版，普通版前端版本为 2.1.3。两版各自的 `frontend/LiveApp.vue` 加载 [共享工作台](../shared/workbench/Workbench.vue)，使用 `../shared/pages/` 的模板和页面样式、`../shared/workbench/` 的逻辑和基础样式。ROS 2 版传入 `ros2` 标识，使用本版后端。
 
 ## 当前实现与边界
 
