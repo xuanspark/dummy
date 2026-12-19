@@ -169,6 +169,11 @@ export function extractAiText(payload) {
     if (text.trim()) return text.trim()
   }
 
+  if (payload && typeof payload === 'object' && !Array.isArray(payload)
+    && (payload.next || Array.isArray(payload.changes))) {
+    return JSON.stringify(payload)
+  }
+
   if (Array.isArray(payload?.output)) {
     const text = payload.output
       .flatMap((item) => item?.content || [])
@@ -209,10 +214,12 @@ export function parseAiJsonText(text) {
 }
 
 async function readResponseBody(response) {
+  const text = await response.text().catch(() => '')
+  if (!text.trim()) return {}
+
   try {
-    return await response.json()
+    return JSON.parse(text)
   } catch {
-    const text = await response.text().catch(() => '')
     return { output_text: text }
   }
 }

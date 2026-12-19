@@ -32,8 +32,15 @@ function response(payload, status = 200) {
   return {
     ok: status >= 200 && status < 300,
     status,
-    json: async () => payload,
     text: async () => JSON.stringify(payload),
+  }
+}
+
+function textResponse(text, status = 200) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    text: async () => text,
   }
 }
 
@@ -75,6 +82,16 @@ test('AI 客户端支持 Responses 和 Ollama Chat 响应格式', async () => {
     },
   })
   assert.deepEqual(ollamaResult, { next: { speed: 18 } })
+})
+
+test('AI 客户端可以解析接口返回的纯文本 JSON', async () => {
+  const result = await requestAiRecommendation({
+    config,
+    context,
+    fetchImpl: async () => textResponse('{"next":{"kp":190}}'),
+  })
+
+  assert.deepEqual(result, { next: { kp: 190 } })
 })
 
 test('AI 客户端支持完整接口地址并拒绝非 2xx、无效 JSON 和缺少文本', async () => {

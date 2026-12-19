@@ -9,7 +9,13 @@ import {
   getHardwarePresetForJoint,
   getJointProfile,
 } from './utils/hardwareProfiles'
-import { calculateAcceleration, calculatePidv, formatNumber } from './utils/calculations'
+import {
+  ACCELERATION_MAX,
+  ACCELERATION_MIN,
+  calculateAcceleration,
+  calculatePidv,
+  formatNumber,
+} from './utils/calculations'
 import {
   MOTION_STATE_OPTIONS,
   SEVERITY_OPTIONS,
@@ -171,7 +177,7 @@ function handleHardwareChange(field, value) {
 function normalizePort(port) {
   if (typeof port === 'string') return { device: port, label: port }
   const device = port?.device || port?.port || port?.name || ''
-  const description = port?.description || port?.manufacturer || ''
+  const description = port?.description || port?.product || port?.manufacturer || port?.name || ''
   return {
     ...port,
     device,
@@ -339,7 +345,7 @@ function loadHardwareParameters() {
       skipped.push(field.toUpperCase())
       continue
     }
-    if (field === 'acceleration' && (value < 1 / 51200 || value > 100)) {
+    if (field === 'acceleration' && (value < ACCELERATION_MIN || value > ACCELERATION_MAX)) {
       skipped.push('ACC')
       continue
     }

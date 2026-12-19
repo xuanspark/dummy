@@ -128,7 +128,7 @@ async fn connect(
     *guard = Some(session.clone());
     Ok(Json(json!({
         "ok": true,
-        "status": status_payload(&session, status, None),
+        "status": status_payload(&session, Some(status), None),
         "message": "串口连接成功，已回读设备状态",
     })))
 }

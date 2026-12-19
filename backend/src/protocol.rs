@@ -3,6 +3,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 const LIMIT_FIELDS: [&str; 3] = ["ACC", "SPEED", "CURRENT"];
 const PID_FIELDS: [&str; 4] = ["KP", "KI", "KD", "KV"];
+const ACCELERATION_MIN: f64 = 1.0 / 51200.0;
+const ACCELERATION_MAX: f64 = 1000.0;
 
 #[derive(Debug, Clone, Serialize)]
 pub struct NumericParameter {
@@ -104,7 +106,9 @@ pub fn parse_status(lines: &[String]) -> Result<DeviceStatus, String> {
         if let Some(node) = node {
             if fields[1].trim_end_matches(':') == "OL" {
                 if let Ok(number) = node.parse::<u8>() {
-                    nodes.insert(number);
+                    if !nodes.insert(number) {
+                        return Err(format!("设备状态重复报告 J{number} 节点"));
+                    }
                 }
             }
         }
@@ -177,7 +181,7 @@ pub fn parse_parameters(
                 .ok_or_else(|| format!("J{node} 缺少 {field} 参数"))
         };
 
-        let acceleration = numeric_parameter(get_limit("ACC")?, 1.0 / 51200.0, 100.0);
+        let acceleration = numeric_parameter(get_limit("ACC")?, ACCELERATION_MIN, ACCELERATION_MAX);
         let speed = numeric_parameter(get_limit("SPEED")?, 0.0, 30.0);
         let current_max = if node <= 3 { 2.0 } else { 1.2 };
         let current_limit = numeric_parameter(get_limit("CURRENT")?, 0.001, current_max);
@@ -408,7 +412,7 @@ pub fn parse_response_line(line: &str) -> Result<(u32, String), String> {
     let id = id
         .parse::<u32>()
         .map_err(|_| format!("串口事务号无效：{line}"))?;
-    if body.is_empty() {
+    if body.trim().is_empty() {
         return Err("串口回执内容为空".into());
     }
     Ok((id, body.to_string()))
@@ -459,6 +463,23 @@ mod tests {
     }
 
     #[test]
+    fn accepts_acceleration_upper_boundary() {
+        let mut lines = limit_lines();
+        lines[1] = "LIMIT NODE:1 ACC:1000 APPLIED:1000".into();
+        let snapshot = parse_parameters(
+            &lines,
+            &pid_lines(),
+            "now".into(),
+            "session".into(),
+            "COM3".into(),
+            115200,
+        )
+        .expect("ACC upper boundary should parse");
+        assert_eq!(snapshot.joints["J1"].acceleration.value, 1000.0);
+        assert!(snapshot.joints["J1"].warnings.is_empty());
+    }
+
+    #[test]
     fn rejects_duplicate_limit_field() {
         let mut lines = limit_lines();
         lines.insert(2, "LIMIT NODE:1 ACC:90 APPLIED:90".into());
@@ -497,5 +518,121 @@ mod tests {
             parse_response_line("R:42 GetLimit End\r\n").unwrap(),
             (42, "GetLimit End".to_string())
         );
+    }
+
+    #[test]
+    fn rejects_unknown_read_command() {
+        assert!(validate_read_command("#SETLIMIT J1 ACC:10").is_err());
+    }
+
+    #[test]
+    fn rejects_incomplete_limit_snapshot() {
+        let mut lines = limit_lines();
+        lines.retain(|line| !line.contains("NODE:7 CURRENT:"));
+        assert!(parse_parameters(
+            &lines,
+            &pid_lines(),
+            "now".into(),
+            "session".into(),
+            "COM3".into(),
+            115200,
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn rejects_non_finite_limit_value() {
+        let mut lines = limit_lines();
+        lines[1] = "LIMIT NODE:1 ACC:NaN APPLIED:95".into();
+        assert!(parse_parameters(
+            &lines,
+            &pid_lines(),
+            "now".into(),
+            "session".into(),
+            "COM3".into(),
+            115200,
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn applies_joint_specific_current_limits() {
+        let mut lines = limit_lines();
+        let index = lines
+            .iter()
+            .position(|line| line == "LIMIT NODE:7 CURRENT:1 APPLIED:0.8")
+            .expect("J7 current line should exist");
+        lines[index] = "LIMIT NODE:7 CURRENT:1.5 APPLIED:1.5".into();
+        let snapshot = parse_parameters(
+            &lines,
+            &pid_lines(),
+            "now".into(),
+            "session".into(),
+            "COM3".into(),
+            115200,
+        )
+        .expect("current value should remain readable");
+        assert!(snapshot.joints["J7"].current_limit.out_of_range);
+        assert!(!snapshot.joints["J1"].current_limit.out_of_range);
+    }
+
+    #[test]
+    fn rejects_duplicate_status_node() {
+        let mut lines = vec!["Status OK STATE:NORMAL FAULT:none ENABLED:1 ACTIVE:0 QUEUE:0".into()];
+        for node in 1..=7 {
+            lines.push(format!("J{node} OL:"));
+        }
+        lines.push("J1 OL:".into());
+        lines.push("Status End".into());
+        assert!(parse_status(&lines).is_err());
+    }
+
+    #[test]
+    fn accepts_complete_status_snapshot() {
+        let mut lines = vec!["Status OK STATE:NORMAL FAULT:none ENABLED:1 ACTIVE:0 QUEUE:0".into()];
+        for node in 1..=7 {
+            lines.push(format!("J{node} OL:"));
+        }
+        lines.push("Status End".into());
+        let status = parse_status(&lines).expect("complete status should parse");
+        assert!(status.connected);
+        assert_eq!(status.nodes_online, 7);
+        assert!(status.ensure_safe_for_read().is_ok());
+    }
+
+    #[test]
+    fn rejects_incomplete_pid_snapshot() {
+        let mut lines = pid_lines();
+        lines.retain(|line| line != "KV:80");
+        assert!(parse_parameters(
+            &limit_lines(),
+            &lines,
+            "now".into(),
+            "session".into(),
+            "COM3".into(),
+            115200,
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn rejects_unsafe_status() {
+        let status = DeviceStatus {
+            connected: true,
+            state: "NORMAL".into(),
+            fault: "none".into(),
+            enabled: true,
+            active: true,
+            queue: 0,
+            nodes_online: 7,
+        };
+        assert!(status.ensure_safe_for_read().is_err());
+    }
+
+    #[test]
+    fn rejects_invalid_transaction_response() {
+        assert!(parse_response_line("R:42   \r\n").is_err());
+        assert!(parse_response_line("R:x Status End").is_err());
+        assert!(parse_response_line("X:42 Status End").is_err());
     }
 }
