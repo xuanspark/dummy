@@ -1,5 +1,5 @@
 (function() {
-	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -7849,10 +7849,19 @@
 				selectedPoint.value = 0;
 				if (playback.value) playback.value.start_index = 0;
 			}
+			function syncPlaybackPosition(task) {
+				if (!playbackTaskId.value || task?.id !== playbackTaskId.value || terminalTaskStates.has(task?.state)) return;
+				const pointIndex = task?.progress?.point_index;
+				if (Number.isInteger(pointIndex) && pointIndex >= 0 && pointIndex < points.value.length) selectedPoint.value = pointIndex;
+			}
 			function handlePlaybackTask(task) {
-				if (!playbackTaskId.value || task?.id !== playbackTaskId.value || task.state !== "succeeded") return;
-				resetPlaybackPosition();
-				playbackTaskId.value = null;
+				if (!playbackTaskId.value || task?.id !== playbackTaskId.value) return;
+				if (task.state === "succeeded") {
+					resetPlaybackPosition();
+					playbackTaskId.value = null;
+					return;
+				}
+				syncPlaybackPosition(task);
 			}
 			let pendingConfirm = false;
 			onActivated(() => {
@@ -7968,8 +7977,14 @@
 				}
 				if (result !== null && result !== void 0) bench.markCommandConfirmed();
 			}
-			watch(() => state.task?.state, (value) => {
+			watch(() => [
+				state.task?.id,
+				state.task?.state,
+				state.task?.progress?.point_index
+			], () => {
 				handlePlaybackTask(state.task);
+			});
+			watch(() => state.task?.state, (value) => {
 				if (visible.value && taskNames[value]) bench.log(`任务状态：${taskNames[value]}`);
 			});
 			return {

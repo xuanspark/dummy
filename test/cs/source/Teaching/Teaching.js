@@ -77,11 +77,23 @@ export default {
       if (playback.value) playback.value.start_index = 0
     }
 
-    function handlePlaybackTask(task) {
+    function syncPlaybackPosition(task) {
       if (!playbackTaskId.value || task?.id !== playbackTaskId.value ||
-        task.state !== 'succeeded') return
-      resetPlaybackPosition()
-      playbackTaskId.value = null
+        terminalTaskStates.has(task?.state)) return
+      const pointIndex = task?.progress?.point_index
+      if (Number.isInteger(pointIndex) && pointIndex >= 0 && pointIndex < points.value.length) {
+        selectedPoint.value = pointIndex
+      }
+    }
+
+    function handlePlaybackTask(task) {
+      if (!playbackTaskId.value || task?.id !== playbackTaskId.value) return
+      if (task.state === 'succeeded') {
+        resetPlaybackPosition()
+        playbackTaskId.value = null
+        return
+      }
+      syncPlaybackPosition(task)
     }
 
     let pendingConfirm = false
@@ -218,8 +230,10 @@ export default {
       if (result !== null && result !== undefined) bench.markCommandConfirmed()
     }
 
-    watch(() => state.task?.state, value => {
+    watch(() => [state.task?.id, state.task?.state, state.task?.progress?.point_index], () => {
       handlePlaybackTask(state.task)
+    })
+    watch(() => state.task?.state, value => {
       if (visible.value && taskNames[value]) bench.log(`任务状态：${taskNames[value]}`)
     })
     return {
