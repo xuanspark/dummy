@@ -12,9 +12,10 @@ export default defineComponent({
   props: {
     edition: { type: String, required: true },
     version: { type: String, required: true },
+    backendName: { type: String, default: '' },
   },
   setup(props) {
-    const bench = useWorkbench(props.edition)
+    const bench = useWorkbench(props.edition, props.backendName)
     const state = bench.state
     const activePage = ref('motion')
     const pages = { motion: '运动控制', teaching: '示教控制' }

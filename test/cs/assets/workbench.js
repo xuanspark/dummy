@@ -6178,7 +6178,7 @@
 		};
 	}
 	// ../../test/cs/source/useWorkbench.js
-	function useWorkbench(edition) {
+	function useWorkbench(edition, backendName = "") {
 		const state = /* @__PURE__ */ reactive({
 			status: {},
 			health: {},
@@ -6415,7 +6415,8 @@
 		}
 		onMounted(() => {
 			updates.start();
-			log(state.health.runtime === "offline_preview" ? "模拟工作台已就绪，仅使用本地演示数据" : `${edition === "ros2" ? "ROS 2 版" : "普通版"}工作台已就绪，请连接设备`);
+			const workbenchName = backendName ? `${backendName}${edition === "ros2" ? "ROS版" : "普通版"}` : `${edition === "ros2" ? "ROS 2 版" : "普通版"}`;
+			log(state.health.runtime === "offline_preview" ? "模拟工作台已就绪，仅使用本地演示数据" : `${workbenchName}工作台已就绪，请连接设备`);
 			scan();
 			loadCommands();
 		});
@@ -8791,10 +8792,14 @@
 			version: {
 				type: String,
 				required: true
+			},
+			backendName: {
+				type: String,
+				default: ""
 			}
 		},
 		setup(props) {
-			const bench = useWorkbench(props.edition);
+			const bench = useWorkbench(props.edition, props.backendName);
 			const state = bench.state;
 			const activePage = /* @__PURE__ */ ref("motion");
 			const pages = {
@@ -9009,6 +9014,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "2.0.1" : "3.0.1"
+		version: edition === "ros2" ? "2.0.2" : "3.0.2"
 	}).mount("#app");
 })();

@@ -9,7 +9,7 @@ import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
 import { createTerminalLog } from './terminalLog.mjs'
 
-export function useWorkbench(edition) {
+export function useWorkbench(edition, backendName = '') {
   const state = reactive({
     status: {}, health: {}, task: null, busy: false, serviceOffline: false,
     logs: [], faultSnapshot: null, statusChannel: 'connecting', commands: [],
@@ -218,8 +218,10 @@ export function useWorkbench(edition) {
   }
   onMounted(() => {
     updates.start()
+    const editionName = edition === 'ros2' ? 'ROS版' : '普通版'
+    const workbenchName = backendName ? `${backendName}${editionName}` : `${edition === 'ros2' ? 'ROS 2 版' : '普通版'}`
     log(state.health.runtime === 'offline_preview' ? '模拟工作台已就绪，仅使用本地演示数据'
-      : `${edition === 'ros2' ? 'ROS 2 版' : '普通版'}工作台已就绪，请连接设备`)
+      : `${workbenchName}工作台已就绪，请连接设备`)
     scan()
     void loadCommands()
   })
