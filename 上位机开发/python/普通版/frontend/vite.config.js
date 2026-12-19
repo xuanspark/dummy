@@ -13,6 +13,6 @@ export default defineConfig({
     emptyOutDir: false,
   },
   server: {
-    ...developmentServer('local', 5177, 'http://127.0.0.1:8136'),
+    ...developmentServer('local', 5176, 'http://127.0.0.1:8136'),
   },
 })

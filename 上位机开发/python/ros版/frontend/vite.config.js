@@ -10,6 +10,6 @@ export default defineConfig({
   },
   build: { emptyOutDir: false },
   server: {
-    ...developmentServer('ros2', 5176, 'http://127.0.0.1:8016'),
+    ...developmentServer('ros2', 5177, 'http://127.0.0.1:8016'),
   },
 })
