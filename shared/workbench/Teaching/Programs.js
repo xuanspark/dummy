@@ -114,7 +114,7 @@ export function usePrograms(bench) {
       programs.value.splice(index, 1)
       focus(-1)
       await load(Math.min(index, programs.value.length - 1))
-    }, '已删除示教程序')
+    })
   }
 
   async function saveData() {
@@ -131,7 +131,7 @@ export function usePrograms(bench) {
 
   function saveProgram() {
     if (busy.value || !currentProgram.value) return
-    return bench.perform(saveData, '程序与点位已保存')
+    return bench.perform(saveData)
   }
 
   function markEdited() {
@@ -151,7 +151,7 @@ export function usePrograms(bench) {
       const saved = await request('/programs', 'POST', programData(value))
       programs.value.push(makeRow(saved))
       focus(programs.value.length - 1)
-    }, '已导入并保存程序，尚未执行')
+    })
   }
 
   function exportProgram() {

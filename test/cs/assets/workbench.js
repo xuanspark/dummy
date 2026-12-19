@@ -6219,14 +6219,12 @@
 			getTask: () => state.task
 		});
 		const refresh = updates.refresh;
-		async function perform(action, message) {
+		async function perform(action) {
 			if (state.busy) return;
 			state.busy = true;
 			try {
 				const result = await action();
 				if (result?.task_id) state.task = await request(`/tasks/${result.task_id}`);
-				const notice = message || result?.message;
-				if (notice) log(notice, result?.verified === false ? "warning" : "system");
 				await refresh();
 				return result;
 			} catch (error) {
@@ -7642,7 +7640,7 @@
 				programs.value.splice(index, 1);
 				focus(-1);
 				await load(Math.min(index, programs.value.length - 1));
-			}, "已删除示教程序");
+			});
 		}
 		async function saveData() {
 			const row = currentProgram.value;
@@ -7658,7 +7656,7 @@
 		}
 		function saveProgram() {
 			if (busy.value || !currentProgram.value) return;
-			return bench.perform(saveData, "程序与点位已保存");
+			return bench.perform(saveData);
 		}
 		function markEdited() {
 			if (currentProgram.value) currentProgram.value.dirty = true;
@@ -7674,7 +7672,7 @@
 				const saved = await request("/programs", "POST", programData(value));
 				programs.value.push(makeRow(saved));
 				focus(programs.value.length - 1);
-			}, "已导入并保存程序，尚未执行");
+			});
 		}
 		function exportProgram() {
 			if (!currentProgram.value || busy.value) return;
@@ -7888,7 +7886,7 @@
 				if (!canToggle.value) return;
 				if (teaching.value) {
 					if (!await confirm("退出示教", "退出后机械臂将保持当前姿态并使能，请确认已扶稳。", "退出示教")) return;
-					return bench.perform(() => changeMode(bench, "OFF"), "已退出示教");
+					return bench.perform(() => changeMode(bench, "OFF"));
 				}
 				if (!currentProgram.value) return;
 				if (!await confirm("进入示教", "请确认机械臂已回到 HOME。进入编辑示教后保持使能，可手动编辑点位。", "进入示教")) return;
@@ -7902,10 +7900,10 @@
 				if (!canSwitchMode.value || target === mode.value) return;
 				if (target === "DRAG") {
 					if (!await confirm("拖动示教", "请确认设备已到 HOME、手爪空载并扶稳机械臂。确认后六轴和手爪将失能，拖动停稳时自动采点。", "已扶稳，开始拖动")) return;
-					return bench.perform(() => changeMode(bench, "DRAG"), "已进入拖动示教，停稳后自动采点");
+					return bench.perform(() => changeMode(bench, "DRAG"));
 				}
 				if (!await confirm("编辑示教", "请先扶稳机械臂，切换后按当前姿态重新使能。", "进入编辑")) return;
-				return bench.perform(() => changeMode(bench, "EDIT"), "已切换至编辑示教");
+				return bench.perform(() => changeMode(bench, "EDIT"));
 			}
 			function insertPoint(point, index) {
 				points.value.splice(index, 0, point);
@@ -7956,7 +7954,7 @@
 						command: "!CLOSE",
 						confirmed: true
 					});
-				}, "已保存并提交休息指令，请核对 REST 与失能反馈");
+				});
 				if (result !== null && result !== void 0) bench.markCommandConfirmed();
 			}
 			async function runProgram(point) {
@@ -7972,7 +7970,7 @@
 					const saved = await prepareMotion(!point);
 					if (!point && Number.isInteger(options.start_index)) selectedPoint.value = options.start_index;
 					return point ? request("/motion", "POST", point) : request(`/programs/${saved.id}/run`, "POST", options);
-				}, "回放任务已提交");
+				});
 				if (result?.task_id) {
 					playbackTaskId.value = result.task_id;
 					playbackTaskMode.value = point ? "point" : "program";
@@ -7986,9 +7984,6 @@
 				state.task?.progress?.point_index
 			], () => {
 				handlePlaybackTask(state.task);
-			});
-			watch(() => state.task?.state, (value) => {
-				if (visible.value && taskNames[value]) bench.log(`任务状态：${taskNames[value]}`);
 			});
 			return {
 				...library,

@@ -14,7 +14,7 @@ fn main() {
         None => panic!("发布构建必须由desktop.package提供Python侧车，不能生成空壳"),
     }
     let attributes = tauri_build::Attributes::new().windows_attributes(
-        tauri_build::WindowsAttributes::new().app_icon("ui/icon.ico")
+        tauri_build::WindowsAttributes::new().window_icon_path("ui/icon.ico")
     );
     tauri_build::try_build(attributes).expect("Tauri资源生成失败");
 }

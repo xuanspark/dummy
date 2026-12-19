@@ -88,14 +88,12 @@ export function useWorkbench(edition) {
     getTask: () => state.task,
   })
   const refresh = updates.refresh
-  async function perform(action, message) {
+  async function perform(action) {
     if (state.busy) return
     state.busy = true
     try {
       const result = await action()
       if (result?.task_id) state.task = await request(`/tasks/${result.task_id}`)
-      const notice = message || result?.message
-      if (notice) log(notice, result?.verified === false ? 'warning' : 'system')
       await refresh()
       return result
     } catch (error) {
