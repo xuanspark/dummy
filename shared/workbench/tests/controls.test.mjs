@@ -14,7 +14,7 @@ test('急停优先于待核对和旧任务的暂停状态，控制按钮仍保�
   assert.equal(controls.paused, false)
   assert.equal(controls.canPause, true)
   assert.equal(controls.canResume, true)
-  assert.equal(controls.resumeLabel, '解除急停')
+  assert.equal(controls.resumeLabel, '恢复运行')
   assert.equal(controls.canStop, true)
 })
 
@@ -30,7 +30,7 @@ test('设备确认暂停后仍保持三枚控制按钮可触发', () => {
   const status = { ...normal, state: 'PAUSED' }
   assert.equal(robotStateName(status), '已暂停')
   assert.equal(controlState(status).canResume, true)
-  assert.equal(controlState(status).resumeLabel, '继续运行')
+  assert.equal(controlState(status).resumeLabel, '恢复运行')
   assert.equal(movementAllowed(status), false)
 })
 

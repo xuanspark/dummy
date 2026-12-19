@@ -12,7 +12,7 @@ export function controlState(status = {}, task = null) {
     canStop: true,
     canPause: true,
     canResume: true,
-    resumeLabel: emergency ? '解除急停' : '继续运行',
+    resumeLabel: '恢复运行',
     resumeTitle: emergency
       ? '核对现场及残留任务后解除急停，不自动重放程序'
       : pending ? '等待设备确认已暂停' : '继续已暂停的动作或任务',

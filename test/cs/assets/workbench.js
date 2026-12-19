@@ -1,5 +1,5 @@
 (function() {
-	// node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5048,7 +5048,7 @@
 			canStop: true,
 			canPause: true,
 			canResume: true,
-			resumeLabel: emergency ? "解除急停" : "继续运行",
+			resumeLabel: "恢复运行",
 			resumeTitle: emergency ? "核对现场及残留任务后解除急停，不自动重放程序" : pending ? "等待设备确认已暂停" : "继续已暂停的动作或任务"
 		};
 	}
@@ -6552,7 +6552,7 @@
 					class: "toolbar-button toolbar-button--resume",
 					title: _ctx.bench.controls.value.resumeTitle,
 					onClick: _cache[6] || (_cache[6] = ($event) => _ctx.bench.control("resume"))
-				}, [_cache[11] || (_cache[11] = createBaseVNode("span", { class: "toolbar-button-code" }, "!RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel || "继续运行"), 1)], 8, _hoisted_13$4)
+				}, [_cache[11] || (_cache[11] = createBaseVNode("span", { class: "toolbar-button-code" }, "!RESUME", -1)), createBaseVNode("span", null, toDisplayString(_ctx.bench.controls.value.resumeLabel || "恢复运行"), 1)], 8, _hoisted_13$4)
 			]),
 			createBaseVNode("div", _hoisted_14$4, [createBaseVNode("div", _hoisted_15$3, [_cache[12] || (_cache[12] = createBaseVNode("span", null, "连接状态", -1)), createBaseVNode("span", { class: normalizeClass(["toolbar-status-value", { "is-connected": _ctx.connected }]) }, toDisplayString(_ctx.connected ? "已连接" : "未连接"), 3)]), createBaseVNode("div", _hoisted_16$3, [_cache[13] || (_cache[13] = createBaseVNode("span", null, "机械臂状态", -1)), createBaseVNode("span", {
 				class: normalizeClass(["toolbar-status-value", {

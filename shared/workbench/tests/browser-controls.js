@@ -62,7 +62,7 @@ async () => {
     await waitFor(() => document.querySelector('[role="log"]').textContent.includes('设备状态已变化'), '状态变化未阻止旧恢复确认')
     if (controls.length) throw new Error('过期确认不应提交指令')
     await waitFor(() => !button('resume').disabled, '急停状态恢复按钮不可用')
-    if (!button('resume').textContent.includes('解除急停')) throw new Error('急停恢复按钮名称错误')
+    if (!button('resume').textContent.includes('恢复运行')) throw new Error('恢复运行按钮名称错误')
     button('resume').click()
     await waitFor(dialog, '解除急停缺少确认')
     const emergencyTitle = dialog().querySelector('h2').textContent
