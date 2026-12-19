@@ -501,6 +501,13 @@
   font-weight: 600;
 }
 
+.teaching-add-row button:has(+ span) {
+  width: auto;
+  padding: 0 14px;
+  margin-right: 12px;
+  border-right: 1px solid #829fb2;
+}
+
 .teaching-add-row button:enabled:hover {
   background: #cce0ea;
 }

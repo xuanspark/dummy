@@ -39,9 +39,9 @@
           </button>
         </div>
         <footer class="teaching-sidebar-footer">
-          <input ref="fileInput" name="teaching-import" type="file" hidden accept=".json,application/json" aria-label="导入示教程序" :disabled="!canOperate" @change="importProgram">
-          <button type="button" class="teaching-mini-button" :disabled="!canOperate" @click="$refs.fileInput.click()">导入</button>
-          <button type="button" class="teaching-mini-button" :disabled="!canOperate" @click="exportProgram">导出</button>
+          <input ref="fileInput" name="teaching-import" type="file" hidden accept=".json,application/json" aria-label="导入示教程序" :disabled="busy" @change="importProgram">
+          <button type="button" class="teaching-mini-button" :disabled="busy" @click="$refs.fileInput.click()">导入</button>
+          <button type="button" class="teaching-mini-button" :disabled="!canEdit" @click="exportProgram">导出</button>
         </footer>
       </aside>
 
@@ -51,7 +51,7 @@
             <span class="teaching-title-icon" aria-hidden="true">◆</span>
             <label class="teaching-program-name">
               <span>程序</span>
-              <input v-if="currentProgram" v-model="currentProgram.name" name="program-name" type="text" maxlength="100" aria-label="程序名称" :disabled="!canOperate" @input="markEdited">
+              <input v-if="currentProgram" v-model="currentProgram.name" name="program-name" type="text" maxlength="100" aria-label="程序名称" :disabled="!canEdit" @input="markEdited">
               <input v-else name="program-name" type="text" value="" aria-label="程序名称" disabled>
             </label>
           </div>
@@ -62,7 +62,7 @@
           <div class="teaching-mode-group" aria-label="示教模式">
             <button
               type="button"
-              :disabled="!canOperate"
+              :disabled="!canSwitchMode"
               :aria-pressed="mode === 'EDIT'"
               @click="setMode('EDIT')"
             >
@@ -70,7 +70,7 @@
             </button>
             <button
               type="button"
-              :disabled="!canOperate"
+              :disabled="!canSwitchMode"
               :aria-pressed="mode === 'DRAG'"
               @click="setMode('DRAG')"
             >
@@ -78,19 +78,19 @@
             </button>
           </div>
           <div class="teaching-save-group" aria-label="程序保存操作">
-            <button type="button" class="teaching-action" :disabled="!canOperate" @click="saveProgram">
+            <button type="button" class="teaching-action" :disabled="!canEdit" @click="saveProgram">
               <b>SAVE</b><span>保存程序</span>
             </button>
             <button
               type="button"
               class="teaching-action teaching-action--danger"
-              :disabled="!canOperate"
+              :disabled="!canRun"
               @click="finishTeaching"
             >
               <b>FINISH</b><span>结束并休息</span>
             </button>
           </div>
-          <button type="button" class="teaching-playback-button" :disabled="!canOperate || !points.length" @click="runProgram()">
+          <button type="button" class="teaching-playback-button" :disabled="!canRun || !points.length" @click="runProgram()">
             <b>PLAY</b><span>回放程序</span>
           </button>
         </section>
@@ -108,8 +108,8 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(point, index) in points" :key="index" :class="{ 'is-selected': selectedPoint === index }" @click="canOperate && (selectedPoint = index)">
-                  <td><button type="button" class="teaching-point-index" :disabled="!canOperate">{{ formatIndex(index) }}</button></td>
+                <tr v-for="(point, index) in points" :key="index" :class="{ 'is-selected': selectedPoint === index }" @click="canEdit && (selectedPoint = index)">
+                  <td><button type="button" class="teaching-point-index" :disabled="!canEdit">{{ formatIndex(index) }}</button></td>
                   <td v-for="axis in 6" :key="axis">
                     <input
                       v-model.number="point.joints_deg[axis - 1]"
@@ -131,15 +131,15 @@
                     <input v-model.number="point.dwell_ms" :name="`point-${index + 1}-dwell`" type="number" min="0" max="3600000" step="1" :disabled="!canEdit" :aria-label="`第${index + 1}点停留时间`">
                   </td>
                   <td class="teaching-point-actions">
-                    <button type="button" title="执行点位" :aria-label="`执行第${index + 1}点`" :disabled="!canOperate" @click.stop="runProgram(point)">▶</button>
+                    <button type="button" title="执行点位" :aria-label="`执行第${index + 1}点`" :disabled="!canRun" @click.stop="runProgram(point)">▶</button>
                     <button type="button" class="teaching-copy-point" title="复制点位" :aria-label="`复制第${index + 1}点`" :disabled="!canAdd" @click.stop="copyPoint(index)">⧉</button>
                     <button type="button" title="删除点位" :aria-label="`删除第${index + 1}点`" :disabled="!canEdit || points.length <= 1" @click.stop="removePoint(index)">×</button>
                   </td>
                 </tr>
                 <tr>
                   <td colspan="10" class="teaching-add-row">
+                    <button type="button" :disabled="!canAdd" @click="addPoint">＋ 新增点位</button>
                     <span v-if="mode === 'DRAG'">{{ captureHint }}</span>
-                    <button v-else type="button" :disabled="!canAdd" @click="addPoint">＋ 新增点位</button>
                   </td>
                 </tr>
               </tbody>
@@ -152,12 +152,12 @@
               <input v-if="currentPoint" v-model.number="currentPoint.speed" name="point-speed" type="number" min="0.1" max="100" step="0.1" :disabled="!canEdit" @input="markEdited">
               <input v-else name="point-speed" type="number" disabled>
             </label>
-            <label>备注<input v-model="currentProgram.note" name="program-note" type="text" maxlength="2000" placeholder="程序备注" :disabled="!canOperate" @input="markEdited"></label>
+            <label>备注<input v-model="currentProgram.note" name="program-note" type="text" maxlength="2000" placeholder="程序备注" :disabled="!canEdit" @input="markEdited"></label>
             <div class="teaching-playback-inline" aria-label="程序回放设置">
-              <label>循环<input v-model.number="playback.loops" name="playback-loops" type="number" min="1" max="999" :disabled="!canOperate"></label>
-              <label>倍率<input v-model.number="playback.speed_scale" name="playback-speed" type="number" min="0.1" max="3" step="0.1" :disabled="!canOperate"></label>
+              <label>循环<input v-model.number="playback.loops" name="playback-loops" type="number" min="1" max="999" :disabled="!canEdit"></label>
+              <label>倍率<input v-model.number="playback.speed_scale" name="playback-speed" type="number" min="0.1" max="3" step="0.1" :disabled="!canEdit"></label>
               <label>起点
-                <select v-model.number="playback.start_index" name="playback-start" :disabled="!canOperate || !points.length">
+                <select v-model.number="playback.start_index" name="playback-start" :disabled="!canEdit || !points.length">
                   <option v-for="(_, index) in points" :key="index" :value="index">{{ formatIndex(index) }}</option>
                 </select>
               </label>
@@ -167,7 +167,7 @@
         </section>
         <div v-else class="teaching-empty" role="status">
           <strong>{{ loading ? '正在读取程序' : '暂无示教程序' }}</strong>
-          <span v-if="!loading">点击左侧「新建」，进入示教后编辑</span>
+          <span v-if="!loading">点击左侧「新建」或「导入」开始编辑</span>
           <button v-if="teaching" type="button" class="teaching-action" :disabled="!canToggle" @click="toggleTeaching">退出示教</button>
         </div>
       </div>

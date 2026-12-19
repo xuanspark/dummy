@@ -78,13 +78,34 @@ def test_program_counts_and_deleting_last_program(client, point_data):
     assert client.delete(path).status_code == 404
 
 
-def test_delete_blocked_during_teaching_and_running(client, point_data):
+@pytest.mark.parametrize("mode", ["EDIT", "DRAG"])
+def test_delete_last_program_preserves_teach_mode(client, point_data, mode):
+    program = client.post("/api/programs", json={"name": "示教程序", "points": [point_data]}).json()
+    body = {"enabled": True, "mode": mode, "supported_by_operator": mode == "DRAG"}
+    assert client.post("/api/teach/mode", json=body).status_code == 200
+    assert client.delete(f"/api/programs/{program['id']}").status_code == 200
+    assert client.get("/api/programs").json() == []
+    status = client.get("/api/status").json()
+    assert status["teach_mode"] == mode
+    assert status["enabled"] == (mode == "EDIT")
+    assert client.post("/api/teach/mode", json={"enabled": False}).status_code == 200
+
+
+@pytest.mark.parametrize("pending", [{"active": True}, {"queue": 1}])
+def test_delete_blocked_by_device_motion_or_queue(client, point_data, pending, monkeypatch):
+    program = client.post("/api/programs", json={"name": "保护程序", "points": [point_data]}).json()
+    path = f"/api/programs/{program['id']}"
+    runtime = client.app.state.runtime
+    status = {**runtime.status(), **pending}
+    monkeypatch.setattr(runtime, "status", lambda: status)
+    assert client.delete(path).status_code == 422
+    assert client.get(path).json() == program
+
+
+def test_delete_blocked_during_task(client, point_data):
     point = {**point_data, "dwell_ms": 2000}
     program = client.post("/api/programs", json={"name": "保护程序", "points": [point]}).json()
     path = f"/api/programs/{program['id']}"
-    assert client.post("/api/teach/mode", json={"enabled": True}).status_code == 200
-    assert client.delete(path).status_code == 422
-    assert client.post("/api/teach/mode", json={"enabled": False}).status_code == 200
     task_id = client.post(f"{path}/run", json={}).json()["task_id"]
     assert client.delete(path).status_code == 422
     assert client.get(path).json() == program

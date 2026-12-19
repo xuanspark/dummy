@@ -37,8 +37,8 @@ def update_program(program_id: int, body: ProgramBody, request: Request):
 @router.delete("/programs/{program_id}")
 def delete_program(program_id: int, request: Request):
     status = request.app.state.runtime.status()
-    if status.get("active_task_id") or status.get("teaching"):
-        raise ValueError("程序执行或示教期间不能删除程序")
+    if status.get("active_task_id") or status.get("active") or status.get("queue"):
+        raise ValueError("任务执行、设备运动或队列未清空时不能删除程序")
     return request.app.state.store.delete_program(program_id)
 
 

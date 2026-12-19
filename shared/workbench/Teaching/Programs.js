@@ -5,7 +5,7 @@ function programData({ name, note, points }) {
   return { name: name.trim(), note: note || '', points }
 }
 
-export function usePrograms(bench, teaching) {
+export function usePrograms(bench) {
   const programs = ref([])
   const programList = ref(null)
   const activeProgram = ref(-1)
@@ -16,12 +16,14 @@ export function usePrograms(bench, teaching) {
   const points = computed(() => currentProgram.value?.points || [])
   const playback = computed(() => currentProgram.value?.playback)
   const currentPoint = computed(() => points.value[selectedPoint.value])
-  const locked = computed(() => currentProgram.value?.id != null &&
-    (teaching.value || bench.state.status.active_task_id))
+  const locked = computed(() => {
+    const status = bench.state.status
+    return currentProgram.value?.id != null && (status.active_task_id || status.active || status.queue)
+  })
   const canDelete = computed(() => Boolean(currentProgram.value && !busy.value && !locked.value))
   const deleteHint = computed(() => {
     if (!currentProgram.value) return '暂无可删除的程序'
-    if (locked.value) return '请先结束任务或退出示教，再删除已保存的程序'
+    if (locked.value) return '请先结束当前任务，再删除已保存的程序'
     return `删除当前程序：${currentProgram.value.name}`
   })
   let nextKey = 0
@@ -112,7 +114,7 @@ export function usePrograms(bench, teaching) {
   }
 
   function saveProgram() {
-    if (!teaching.value || busy.value || !currentProgram.value) return
+    if (busy.value || !currentProgram.value) return
     return bench.perform(saveData, '程序与点位已保存')
   }
 
@@ -123,11 +125,10 @@ export function usePrograms(bench, teaching) {
   async function importProgram(event) {
     const file = event.target.files?.[0]
     event.target.value = ''
-    if (!file || !teaching.value || busy.value) return
+    if (!file || busy.value) return
     await bench.perform(async () => {
       if (file.size > 2000000) throw new Error('程序文件不能超过 2 MB')
       const value = JSON.parse(await file.text())
-      if (!teaching.value) throw new Error('已退出示教，导入已取消')
       if (typeof value?.name !== 'string' || !Array.isArray(value.points)) {
         throw new Error('请选择工作台导出的 JSON 程序')
       }
@@ -138,7 +139,7 @@ export function usePrograms(bench, teaching) {
   }
 
   function exportProgram() {
-    if (!currentProgram.value || !teaching.value || busy.value) return
+    if (!currentProgram.value || busy.value) return
     const program = programData(currentProgram.value)
     const file = new Blob([JSON.stringify(program, null, 2)], { type: 'application/json;charset=utf-8' })
     const link = document.createElement('a')

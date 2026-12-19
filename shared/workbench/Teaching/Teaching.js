@@ -1,5 +1,6 @@
 import { computed, nextTick, onActivated, onDeactivated, ref, watch } from 'vue'
 import { jointLimits, newPoint, request, taskNames } from '../api.js'
+import { sameDevice } from '../commandPolicy.mjs'
 import { activeFault, movementAllowed } from '../diagnostics.mjs'
 import { usePrograms } from './Programs.js'
 import { useCapture } from './Capture.js'
@@ -16,7 +17,8 @@ function changeHand(point, value) {
   point.hand_percent = value === '' ? 0 : Number(value)
 }
 
-async function changeMode(mode) {
+async function changeMode(bench, mode) {
+  const before = bench.state.status
   const enabled = mode !== 'OFF'
   const result = await request('/teach/mode', 'POST', {
     enabled, mode, supported_by_operator: mode === 'DRAG',
@@ -24,6 +26,10 @@ async function changeMode(mode) {
   if (!result?.connected || result.teaching !== enabled ||
       result.teach_mode !== mode || result.enabled !== (mode !== 'DRAG')) {
     throw new Error('未收到匹配的示教状态，请核对设备反馈')
+  }
+  // 推送可能晚于退出回包，先回读再解锁，避免按旧的拖动状态重启采集。
+  if (before.teach_mode === 'DRAG' && mode !== 'DRAG' && bench.state.status.teach_mode === 'DRAG') {
+    await bench.refreshDeviceStatus()
   }
   return result
 }
@@ -37,7 +43,7 @@ export default {
     const sheet = ref(null)
     const teaching = computed(() => Boolean(state.status.connected && state.status.teaching))
     const mode = computed(() => teaching.value ? state.status.teach_mode : 'OFF')
-    const library = usePrograms(bench, teaching)
+    const library = usePrograms(bench)
     const { busy, points, currentProgram, selectedPoint, playback, markEdited, saveData } = library
     const deviceIdle = computed(() => visible.value && !state.serviceOffline && state.status.connected &&
       !state.status.active_task_id && !state.status.active && !state.status.queue && !activeFault(state.status) &&
@@ -45,8 +51,10 @@ export default {
       (teaching.value || state.status.enabled))
     const canToggle = computed(() => deviceIdle.value && !busy.value && !bench.controlBusy.value)
     const canToggleTeaching = computed(() => canToggle.value && (teaching.value || Boolean(currentProgram.value)))
-    const canOperate = computed(() => Boolean(teaching.value && canToggle.value && currentProgram.value))
-    const canEdit = computed(() => canOperate.value && mode.value === 'EDIT')
+    const canSwitchMode = computed(() => teaching.value && canToggle.value && Boolean(currentProgram.value))
+    const canRun = computed(() => canToggle.value && Boolean(currentProgram.value) &&
+      (teaching.value || movementAllowed(state.status)))
+    const canEdit = computed(() => canToggle.value && mode.value !== 'DRAG' && Boolean(currentProgram.value))
     const canAdd = computed(() => canEdit.value && points.value.length < 1000)
     const toggleHint = computed(() => teaching.value ? '退出示教，保持当前位置并使能' :
       '请先连接、使能并回到 HOME，再进入编辑示教')
@@ -82,7 +90,7 @@ export default {
       if (!canToggle.value) return
       if (teaching.value) {
         if (!await confirm('退出示教', '退出后机械臂将保持当前姿态并使能，请确认已扶稳。', '退出示教')) return
-        return bench.perform(() => changeMode('OFF'), '已退出示教')
+        return bench.perform(() => changeMode(bench, 'OFF'), '已退出示教')
       }
       if (!currentProgram.value) return
       if (!await confirm('进入示教', '请确认机械臂已回到 HOME。进入编辑示教后保持使能，可手动编辑点位。', '进入示教')) return
@@ -92,18 +100,18 @@ export default {
         if (!ready?.ready || !deviceIdle.value || teaching.value || session !== state.status.log_session_id) {
           throw new Error('设备状态已变化，请重新进入示教')
         }
-        return changeMode('EDIT')
+        return changeMode(bench, 'EDIT')
       }, '已进入编辑示教')
     }
 
     async function setMode(target) {
-      if (!canOperate.value || target === mode.value) return
+      if (!canSwitchMode.value || target === mode.value) return
       if (target === 'DRAG') {
         if (!await confirm('拖动示教', '请确认设备已到 HOME、手爪空载并扶稳机械臂。确认后六轴和手爪将失能，拖动停稳时自动采点。', '已扶稳，开始拖动')) return
-        return bench.perform(() => changeMode('DRAG'), '已进入拖动示教，停稳后自动采点')
+        return bench.perform(() => changeMode(bench, 'DRAG'), '已进入拖动示教，停稳后自动采点')
       }
       if (!await confirm('编辑示教', '请先扶稳机械臂，切换后按当前姿态重新使能。', '进入编辑')) return
-      return bench.perform(() => changeMode('EDIT'), '已切换至编辑示教')
+      return bench.perform(() => changeMode(bench, 'EDIT'), '已切换至编辑示教')
     }
 
     function insertPoint(point, index) {
@@ -114,7 +122,7 @@ export default {
         sheet.value?.querySelector('.is-selected')?.scrollIntoView({ block: 'nearest' })
       })
     }
-    const captureHint = useCapture(bench, library, mode, canOperate, insertPoint)
+    const captureHint = useCapture(bench, library, mode, canSwitchMode, insertPoint)
     function addPoint() {
       if (canAdd.value) insertPoint(newPoint(), points.value.length)
     }
@@ -134,45 +142,48 @@ export default {
       markEdited()
     }
 
-    // 退出示教会重新使能；保存期间如切页、急停或更换设备，必须中止后续动作。
-    async function leaveForMotion(save) {
-      const session = state.status.log_session_id
+    // 已退出时只回读，不重复退出或使能。保存期间切页、急停或更换设备均中止。
+    async function prepareMotion(save) {
+      const before = state.status
       const previous = mode.value
       const saved = save ? await saveData() : null
-      if (!deviceIdle.value || !teaching.value || mode.value !== previous || session !== state.status.log_session_id) {
+      if (!deviceIdle.value || mode.value !== previous || !sameDevice(before, state.status)) {
         throw new Error('设备或示教状态已变化，已取消后续操作')
       }
-      const status = await changeMode('OFF')
-      if (!deviceIdle.value || !movementAllowed(status) || session !== state.status.log_session_id) {
-        throw new Error('退出示教后状态不可运动，已取消后续操作')
+      const status = previous === 'OFF' ? await request('/status') : await changeMode(bench, 'OFF')
+      if (!movementAllowed(status) || !sameDevice(before, status) ||
+          !sameDevice(before, state.status) || (previous === 'OFF' && !movementAllowed(state.status))) {
+        throw new Error('设备状态不可运动，已取消后续操作')
       }
       return saved
     }
 
     async function finishTeaching() {
-      if (!canOperate.value) return
-      if (!await confirm('结束并休息', '保存程序并退出示教后，将回到 REST、闭合手爪并失能。请确认运动区域已清空。', '结束并休息')) return
+      if (!canRun.value) return
+      const action = teaching.value ? '保存程序并退出示教' : '保存程序'
+      if (!await confirm('结束并休息', action + '后，将回到 REST、闭合手爪并失能。请确认运动区域已清空。', '结束并休息')) return
       await bench.perform(async () => {
-        await leaveForMotion(true)
+        await prepareMotion(true)
         if (state.status.simulation && state.health.runtime !== 'offline_preview') {
-          throw new Error('已保存并退出示教，当前模拟后端不支持休息指令')
+          throw new Error('已保存程序，当前模拟后端不支持休息指令')
         }
         return request('/device/command', 'POST', { command: '!CLOSE', confirmed: true })
       }, '已保存并提交休息指令，请核对 REST 与失能反馈')
     }
 
     async function runProgram(point) {
-      if (!canOperate.value || !points.value.length) return
+      if (!canRun.value || !points.value.length) return
       const options = { ...playback.value }
       if (!point && (!Number.isInteger(options.loops) || options.loops < 1 || options.loops > 999 ||
         !Number.isFinite(options.speed_scale) || options.speed_scale < 0.1 || options.speed_scale > 3)) {
         bench.log('循环次数请输入 1～999 的整数，倍率请输入 0.1～3', 'error')
         return
       }
+      const action = teaching.value ? '将退出示教并使能后回放。' : ''
       if (!await confirm(point ? '单点回放' : '程序回放',
-        '将退出示教并使能后回放。请确认已松手，机械臂和手爪运动区域已清空。', '退出并回放')) return
+        action + '请确认已松手，机械臂和手爪运动区域已清空。', teaching.value ? '退出并回放' : '开始回放')) return
       await bench.perform(async () => {
-        const saved = await leaveForMotion(!point)
+        const saved = await prepareMotion(!point)
         return point ? request('/motion', 'POST', point)
           : request(`/programs/${saved.id}/run`, 'POST', options)
       }, '回放任务已提交')
@@ -182,7 +193,7 @@ export default {
       if (visible.value && taskNames[value]) bench.log(`任务状态：${taskNames[value]}`)
     })
     return {
-      ...library, sheet, teaching, mode, canToggle, canToggleTeaching, canOperate, canEdit, canAdd, toggleHint,
+      ...library, sheet, teaching, mode, canToggle, canToggleTeaching, canSwitchMode, canRun, canEdit, canAdd, toggleHint,
       statusMessage, captureHint, jointLimits, handValue, changeHand,
       formatIndex: index => String(index + 1).padStart(2, '0'),
       toggleTeaching, setMode, addPoint, copyPoint, removePoint, finishTeaching, runProgram,

@@ -327,7 +327,7 @@ export async function request(path, method = 'GET', body) {
     }
     if (method === 'DELETE') {
       if (!program) throw new Error('示教程序不存在')
-      if (status.teaching || status.active_task_id) throw new Error('程序执行或示教期间不能删除程序')
+      if (status.active_task_id || status.active || status.queue) throw new Error('程序执行期间不能删除程序')
       programs = programs.filter(item => item.id !== program.id)
       save()
       return { id: program.id, deleted: true }

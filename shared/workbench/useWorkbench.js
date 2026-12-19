@@ -211,5 +211,5 @@ export function useWorkbench(edition) {
     void loadCommands()
   })
   onUnmounted(() => { updates.stop(); finishConfirm(false) })
-  return { state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, clearLogs, refresh, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
+  return { state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove, robotName, statusChannelLabel, log, clearLogs, refresh, refreshDeviceStatus: updates.refreshDeviceStatus, perform, confirm, finishConfirm, scan, connect, command, control, exportLogs, exportFault }
 }

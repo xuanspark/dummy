@@ -1,5 +1,5 @@
 (function() {
-	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5705,7 +5705,7 @@
 			}
 			if (method === "DELETE") {
 				if (!program) throw new Error("示教程序不存在");
-				if (status.teaching || status.active_task_id) throw new Error("程序执行或示教期间不能删除程序");
+				if (status.active_task_id || status.active || status.queue) throw new Error("程序执行期间不能删除程序");
 				programs = programs.filter((item) => item.id !== program.id);
 				save();
 				return {
@@ -6333,6 +6333,7 @@
 			log,
 			clearLogs,
 			refresh,
+			refreshDeviceStatus: updates.refreshDeviceStatus,
 			perform,
 			confirm,
 			finishConfirm,
@@ -7486,7 +7487,7 @@
 			points
 		};
 	}
-	function usePrograms(bench, teaching) {
+	function usePrograms(bench) {
 		const programs = /* @__PURE__ */ ref([]);
 		const programList = /* @__PURE__ */ ref(null);
 		const activeProgram = /* @__PURE__ */ ref(-1);
@@ -7497,11 +7498,14 @@
 		const points = computed(() => currentProgram.value?.points || []);
 		const playback = computed(() => currentProgram.value?.playback);
 		const currentPoint = computed(() => points.value[selectedPoint.value]);
-		const locked = computed(() => currentProgram.value?.id != null && (teaching.value || bench.state.status.active_task_id));
+		const locked = computed(() => {
+			const status = bench.state.status;
+			return currentProgram.value?.id != null && (status.active_task_id || status.active || status.queue);
+		});
 		const canDelete = computed(() => Boolean(currentProgram.value && !busy.value && !locked.value));
 		const deleteHint = computed(() => {
 			if (!currentProgram.value) return "暂无可删除的程序";
-			if (locked.value) return "请先结束任务或退出示教，再删除已保存的程序";
+			if (locked.value) return "请先结束当前任务，再删除已保存的程序";
 			return `删除当前程序：${currentProgram.value.name}`;
 		});
 		let nextKey = 0;
@@ -7591,7 +7595,7 @@
 			return saved;
 		}
 		function saveProgram() {
-			if (!teaching.value || busy.value || !currentProgram.value) return;
+			if (busy.value || !currentProgram.value) return;
 			return bench.perform(saveData, "程序与点位已保存");
 		}
 		function markEdited() {
@@ -7600,11 +7604,10 @@
 		async function importProgram(event) {
 			const file = event.target.files?.[0];
 			event.target.value = "";
-			if (!file || !teaching.value || busy.value) return;
+			if (!file || busy.value) return;
 			await bench.perform(async () => {
 				if (file.size > 2e6) throw new Error("程序文件不能超过 2 MB");
 				const value = JSON.parse(await file.text());
-				if (!teaching.value) throw new Error("已退出示教，导入已取消");
 				if (typeof value?.name !== "string" || !Array.isArray(value.points)) throw new Error("请选择工作台导出的 JSON 程序");
 				const saved = await request("/programs", "POST", programData(value));
 				programs.value.push(makeRow(saved));
@@ -7612,7 +7615,7 @@
 			}, "已导入并保存程序，尚未执行");
 		}
 		function exportProgram() {
-			if (!currentProgram.value || !teaching.value || busy.value) return;
+			if (!currentProgram.value || busy.value) return;
 			const program = programData(currentProgram.value);
 			const file = new Blob([JSON.stringify(program, null, 2)], { type: "application/json;charset=utf-8" });
 			const link = document.createElement("a");
@@ -7724,7 +7727,8 @@
 		point.hand_action = value === "" ? "none" : "percent";
 		point.hand_percent = value === "" ? 0 : Number(value);
 	}
-	async function changeMode(mode) {
+	async function changeMode(bench, mode) {
+		const before = bench.state.status;
 		const enabled = mode !== "OFF";
 		const result = await request("/teach/mode", "POST", {
 			enabled,
@@ -7732,6 +7736,7 @@
 			supported_by_operator: mode === "DRAG"
 		});
 		if (!result?.connected || result.teaching !== enabled || result.teach_mode !== mode || result.enabled !== (mode !== "DRAG")) throw new Error("未收到匹配的示教状态，请核对设备反馈");
+		if (before.teach_mode === "DRAG" && mode !== "DRAG" && bench.state.status.teach_mode === "DRAG") await bench.refreshDeviceStatus();
 		return result;
 	}
 	var Teaching_js_vue_type_script_src_true_lang_default = {
@@ -7746,13 +7751,14 @@
 			const sheet = /* @__PURE__ */ ref(null);
 			const teaching = computed(() => Boolean(state.status.connected && state.status.teaching));
 			const mode = computed(() => teaching.value ? state.status.teach_mode : "OFF");
-			const library = usePrograms(bench, teaching);
+			const library = usePrograms(bench);
 			const { busy, points, currentProgram, selectedPoint, playback, markEdited, saveData } = library;
 			const deviceIdle = computed(() => visible.value && !state.serviceOffline && state.status.connected && !state.status.active_task_id && !state.status.active && !state.status.queue && !activeFault(state.status) && !bench.controls.value.paused && !bench.controls.value.pending && (teaching.value || state.status.enabled));
 			const canToggle = computed(() => deviceIdle.value && !busy.value && !bench.controlBusy.value);
 			const canToggleTeaching = computed(() => canToggle.value && (teaching.value || Boolean(currentProgram.value)));
-			const canOperate = computed(() => Boolean(teaching.value && canToggle.value && currentProgram.value));
-			const canEdit = computed(() => canOperate.value && mode.value === "EDIT");
+			const canSwitchMode = computed(() => teaching.value && canToggle.value && Boolean(currentProgram.value));
+			const canRun = computed(() => canToggle.value && Boolean(currentProgram.value) && (teaching.value || movementAllowed(state.status)));
+			const canEdit = computed(() => canToggle.value && mode.value !== "DRAG" && Boolean(currentProgram.value));
 			const canAdd = computed(() => canEdit.value && points.value.length < 1e3);
 			const toggleHint = computed(() => teaching.value ? "退出示教，保持当前位置并使能" : "请先连接、使能并回到 HOME，再进入编辑示教");
 			const statusMessage = computed(() => {
@@ -7784,24 +7790,24 @@
 				if (!canToggle.value) return;
 				if (teaching.value) {
 					if (!await confirm("退出示教", "退出后机械臂将保持当前姿态并使能，请确认已扶稳。", "退出示教")) return;
-					return bench.perform(() => changeMode("OFF"), "已退出示教");
+					return bench.perform(() => changeMode(bench, "OFF"), "已退出示教");
 				}
 				if (!currentProgram.value) return;
 				if (!await confirm("进入示教", "请确认机械臂已回到 HOME。进入编辑示教后保持使能，可手动编辑点位。", "进入示教")) return;
 				await bench.perform(async () => {
 					const session = state.status.log_session_id;
 					if (!(await request("/teach/prepare", "POST"))?.ready || !deviceIdle.value || teaching.value || session !== state.status.log_session_id) throw new Error("设备状态已变化，请重新进入示教");
-					return changeMode("EDIT");
+					return changeMode(bench, "EDIT");
 				}, "已进入编辑示教");
 			}
 			async function setMode(target) {
-				if (!canOperate.value || target === mode.value) return;
+				if (!canSwitchMode.value || target === mode.value) return;
 				if (target === "DRAG") {
 					if (!await confirm("拖动示教", "请确认设备已到 HOME、手爪空载并扶稳机械臂。确认后六轴和手爪将失能，拖动停稳时自动采点。", "已扶稳，开始拖动")) return;
-					return bench.perform(() => changeMode("DRAG"), "已进入拖动示教，停稳后自动采点");
+					return bench.perform(() => changeMode(bench, "DRAG"), "已进入拖动示教，停稳后自动采点");
 				}
 				if (!await confirm("编辑示教", "请先扶稳机械臂，切换后按当前姿态重新使能。", "进入编辑")) return;
-				return bench.perform(() => changeMode("EDIT"), "已切换至编辑示教");
+				return bench.perform(() => changeMode(bench, "EDIT"), "已切换至编辑示教");
 			}
 			function insertPoint(point, index) {
 				points.value.splice(index, 0, point);
@@ -7811,7 +7817,7 @@
 					sheet.value?.querySelector(".is-selected")?.scrollIntoView({ block: "nearest" });
 				});
 			}
-			const captureHint = useCapture(bench, library, mode, canOperate, insertPoint);
+			const captureHint = useCapture(bench, library, mode, canSwitchMode, insertPoint);
 			function addPoint() {
 				if (canAdd.value) insertPoint(newPoint(), points.value.length);
 			}
@@ -7833,21 +7839,21 @@
 				playback.value.start_index = Math.min(playback.value.start_index, points.value.length - 1);
 				markEdited();
 			}
-			async function leaveForMotion(save) {
-				const session = state.status.log_session_id;
+			async function prepareMotion(save) {
+				const before = state.status;
 				const previous = mode.value;
 				const saved = save ? await saveData() : null;
-				if (!deviceIdle.value || !teaching.value || mode.value !== previous || session !== state.status.log_session_id) throw new Error("设备或示教状态已变化，已取消后续操作");
-				const status = await changeMode("OFF");
-				if (!deviceIdle.value || !movementAllowed(status) || session !== state.status.log_session_id) throw new Error("退出示教后状态不可运动，已取消后续操作");
+				if (!deviceIdle.value || mode.value !== previous || !sameDevice(before, state.status)) throw new Error("设备或示教状态已变化，已取消后续操作");
+				const status = previous === "OFF" ? await request("/status") : await changeMode(bench, "OFF");
+				if (!movementAllowed(status) || !sameDevice(before, status) || !sameDevice(before, state.status) || previous === "OFF" && !movementAllowed(state.status)) throw new Error("设备状态不可运动，已取消后续操作");
 				return saved;
 			}
 			async function finishTeaching() {
-				if (!canOperate.value) return;
-				if (!await confirm("结束并休息", "保存程序并退出示教后，将回到 REST、闭合手爪并失能。请确认运动区域已清空。", "结束并休息")) return;
+				if (!canRun.value) return;
+				if (!await confirm("结束并休息", (teaching.value ? "保存程序并退出示教" : "保存程序") + "后，将回到 REST、闭合手爪并失能。请确认运动区域已清空。", "结束并休息")) return;
 				await bench.perform(async () => {
-					await leaveForMotion(true);
-					if (state.status.simulation && state.health.runtime !== "offline_preview") throw new Error("已保存并退出示教，当前模拟后端不支持休息指令");
+					await prepareMotion(true);
+					if (state.status.simulation && state.health.runtime !== "offline_preview") throw new Error("已保存程序，当前模拟后端不支持休息指令");
 					return request("/device/command", "POST", {
 						command: "!CLOSE",
 						confirmed: true
@@ -7855,15 +7861,16 @@
 				}, "已保存并提交休息指令，请核对 REST 与失能反馈");
 			}
 			async function runProgram(point) {
-				if (!canOperate.value || !points.value.length) return;
+				if (!canRun.value || !points.value.length) return;
 				const options = { ...playback.value };
 				if (!point && (!Number.isInteger(options.loops) || options.loops < 1 || options.loops > 999 || !Number.isFinite(options.speed_scale) || options.speed_scale < .1 || options.speed_scale > 3)) {
 					bench.log("循环次数请输入 1～999 的整数，倍率请输入 0.1～3", "error");
 					return;
 				}
-				if (!await confirm(point ? "单点回放" : "程序回放", "将退出示教并使能后回放。请确认已松手，机械臂和手爪运动区域已清空。", "退出并回放")) return;
+				const action = teaching.value ? "将退出示教并使能后回放。" : "";
+				if (!await confirm(point ? "单点回放" : "程序回放", action + "请确认已松手，机械臂和手爪运动区域已清空。", teaching.value ? "退出并回放" : "开始回放")) return;
 				await bench.perform(async () => {
-					const saved = await leaveForMotion(!point);
+					const saved = await prepareMotion(!point);
 					return point ? request("/motion", "POST", point) : request(`/programs/${saved.id}/run`, "POST", options);
 				}, "回放任务已提交");
 			}
@@ -7877,7 +7884,8 @@
 				mode,
 				canToggle,
 				canToggleTeaching,
-				canOperate,
+				canSwitchMode,
+				canRun,
 				canEdit,
 				canAdd,
 				toggleHint,
@@ -8008,8 +8016,8 @@
 		colspan: "10",
 		class: "teaching-add-row"
 	};
-	var _hoisted_42 = { key: 0 };
-	var _hoisted_43 = ["disabled"];
+	var _hoisted_42 = ["disabled"];
+	var _hoisted_43 = { key: 0 };
 	var _hoisted_44 = { class: "teaching-point-properties" };
 	var _hoisted_45 = ["disabled"];
 	var _hoisted_46 = {
@@ -8074,19 +8082,19 @@
 					hidden: "",
 					accept: ".json,application/json",
 					"aria-label": "导入示教程序",
-					disabled: !_ctx.canOperate,
+					disabled: _ctx.busy,
 					onChange: _cache[2] || (_cache[2] = (...args) => _ctx.importProgram && _ctx.importProgram(...args))
 				}, null, 40, _hoisted_13$2),
 				createBaseVNode("button", {
 					type: "button",
 					class: "teaching-mini-button",
-					disabled: !_ctx.canOperate,
+					disabled: _ctx.busy,
 					onClick: _cache[3] || (_cache[3] = ($event) => _ctx.$refs.fileInput.click())
 				}, "导入", 8, _hoisted_14$2),
 				createBaseVNode("button", {
 					type: "button",
 					class: "teaching-mini-button",
-					disabled: !_ctx.canOperate,
+					disabled: !_ctx.canEdit,
 					onClick: _cache[4] || (_cache[4] = (...args) => _ctx.exportProgram && _ctx.exportProgram(...args))
 				}, "导出", 8, _hoisted_15$1)
 			])
@@ -8101,7 +8109,7 @@
 				type: "text",
 				maxlength: "100",
 				"aria-label": "程序名称",
-				disabled: !_ctx.canOperate,
+				disabled: !_ctx.canEdit,
 				onInput: _cache[6] || (_cache[6] = (...args) => _ctx.markEdited && _ctx.markEdited(...args))
 			}, null, 40, _hoisted_20)), [[vModelText, _ctx.currentProgram.name]]) : (openBlock(), createElementBlock("input", _hoisted_21))])]),
 			createBaseVNode("button", {
@@ -8113,30 +8121,30 @@
 			}, [createBaseVNode("b", null, toDisplayString(_ctx.teaching ? "TEACH OFF" : "TEACH ON"), 1), createBaseVNode("span", null, toDisplayString(_ctx.teaching ? "退出示教" : "进入示教"), 1)], 8, _hoisted_22),
 			createBaseVNode("div", _hoisted_23, [createBaseVNode("button", {
 				type: "button",
-				disabled: !_ctx.canOperate,
+				disabled: !_ctx.canSwitchMode,
 				"aria-pressed": _ctx.mode === "EDIT",
 				onClick: _cache[8] || (_cache[8] = ($event) => _ctx.setMode("EDIT"))
 			}, [..._cache[26] || (_cache[26] = [createBaseVNode("b", null, "EDIT", -1), createBaseVNode("span", null, "编辑示教", -1)])], 8, _hoisted_24), createBaseVNode("button", {
 				type: "button",
-				disabled: !_ctx.canOperate,
+				disabled: !_ctx.canSwitchMode,
 				"aria-pressed": _ctx.mode === "DRAG",
 				onClick: _cache[9] || (_cache[9] = ($event) => _ctx.setMode("DRAG"))
 			}, [..._cache[27] || (_cache[27] = [createBaseVNode("b", null, "DRAG", -1), createBaseVNode("span", null, "拖动示教", -1)])], 8, _hoisted_25)]),
 			createBaseVNode("div", _hoisted_26, [createBaseVNode("button", {
 				type: "button",
 				class: "teaching-action",
-				disabled: !_ctx.canOperate,
+				disabled: !_ctx.canEdit,
 				onClick: _cache[10] || (_cache[10] = (...args) => _ctx.saveProgram && _ctx.saveProgram(...args))
 			}, [..._cache[28] || (_cache[28] = [createBaseVNode("b", null, "SAVE", -1), createBaseVNode("span", null, "保存程序", -1)])], 8, _hoisted_27), createBaseVNode("button", {
 				type: "button",
 				class: "teaching-action teaching-action--danger",
-				disabled: !_ctx.canOperate,
+				disabled: !_ctx.canRun,
 				onClick: _cache[11] || (_cache[11] = (...args) => _ctx.finishTeaching && _ctx.finishTeaching(...args))
 			}, [..._cache[29] || (_cache[29] = [createBaseVNode("b", null, "FINISH", -1), createBaseVNode("span", null, "结束并休息", -1)])], 8, _hoisted_28)]),
 			createBaseVNode("button", {
 				type: "button",
 				class: "teaching-playback-button",
-				disabled: !_ctx.canOperate || !_ctx.points.length,
+				disabled: !_ctx.canRun || !_ctx.points.length,
 				onClick: _cache[12] || (_cache[12] = ($event) => _ctx.runProgram())
 			}, [..._cache[30] || (_cache[30] = [createBaseVNode("b", null, "PLAY", -1), createBaseVNode("span", null, "回放程序", -1)])], 8, _hoisted_29)
 		]), _ctx.currentProgram ? (openBlock(), createElementBlock("section", _hoisted_30, [createBaseVNode("div", {
@@ -8155,12 +8163,12 @@
 			return openBlock(), createElementBlock("tr", {
 				key: index,
 				class: normalizeClass({ "is-selected": _ctx.selectedPoint === index }),
-				onClick: ($event) => _ctx.canOperate && (_ctx.selectedPoint = index)
+				onClick: ($event) => _ctx.canEdit && (_ctx.selectedPoint = index)
 			}, [
 				createBaseVNode("td", null, [createBaseVNode("button", {
 					type: "button",
 					class: "teaching-point-index",
-					disabled: !_ctx.canOperate
+					disabled: !_ctx.canEdit
 				}, toDisplayString(_ctx.formatIndex(index)), 9, _hoisted_33)]),
 				(openBlock(), createElementBlock(Fragment, null, renderList(6, (axis) => {
 					return createBaseVNode("td", { key: axis }, [withDirectives(createBaseVNode("input", {
@@ -8212,7 +8220,7 @@
 						type: "button",
 						title: "执行点位",
 						"aria-label": `执行第${index + 1}点`,
-						disabled: !_ctx.canOperate,
+						disabled: !_ctx.canRun,
 						onClick: withModifiers(($event) => _ctx.runProgram(point), ["stop"])
 					}, "▶", 8, _hoisted_38),
 					createBaseVNode("button", {
@@ -8232,12 +8240,11 @@
 					}, "×", 8, _hoisted_40)
 				])
 			], 10, _hoisted_32);
-		}), 128)), createBaseVNode("tr", null, [createBaseVNode("td", _hoisted_41, [_ctx.mode === "DRAG" ? (openBlock(), createElementBlock("span", _hoisted_42, toDisplayString(_ctx.captureHint), 1)) : (openBlock(), createElementBlock("button", {
-			key: 1,
+		}), 128)), createBaseVNode("tr", null, [createBaseVNode("td", _hoisted_41, [createBaseVNode("button", {
 			type: "button",
 			disabled: !_ctx.canAdd,
 			onClick: _cache[13] || (_cache[13] = (...args) => _ctx.addPoint && _ctx.addPoint(...args))
-		}, "＋ 新增点位", 8, _hoisted_43))])])])])], 544), createBaseVNode("div", _hoisted_44, [
+		}, "＋ 新增点位", 8, _hoisted_42), _ctx.mode === "DRAG" ? (openBlock(), createElementBlock("span", _hoisted_43, toDisplayString(_ctx.captureHint), 1)) : createCommentVNode("v-if", true)])])])])], 544), createBaseVNode("div", _hoisted_44, [
 			createBaseVNode("span", null, "当前点位 " + toDisplayString(_ctx.currentPoint ? _ctx.formatIndex(_ctx.selectedPoint) : "—"), 1),
 			createBaseVNode("label", null, [_cache[36] || (_cache[36] = createTextVNode(" 速度 ", -1)), _ctx.currentPoint ? withDirectives((openBlock(), createElementBlock("input", {
 				key: 0,
@@ -8261,7 +8268,7 @@
 				type: "text",
 				maxlength: "2000",
 				placeholder: "程序备注",
-				disabled: !_ctx.canOperate,
+				disabled: !_ctx.canEdit,
 				onInput: _cache[18] || (_cache[18] = (...args) => _ctx.markEdited && _ctx.markEdited(...args))
 			}, null, 40, _hoisted_47), [[vModelText, _ctx.currentProgram.note]])]),
 			createBaseVNode("div", _hoisted_48, [
@@ -8271,7 +8278,7 @@
 					type: "number",
 					min: "1",
 					max: "999",
-					disabled: !_ctx.canOperate
+					disabled: !_ctx.canEdit
 				}, null, 8, _hoisted_49), [[
 					vModelText,
 					_ctx.playback.loops,
@@ -8285,7 +8292,7 @@
 					min: "0.1",
 					max: "3",
 					step: "0.1",
-					disabled: !_ctx.canOperate
+					disabled: !_ctx.canEdit
 				}, null, 8, _hoisted_50), [[
 					vModelText,
 					_ctx.playback.speed_scale,
@@ -8295,7 +8302,7 @@
 				createBaseVNode("label", null, [_cache[40] || (_cache[40] = createTextVNode("起点 ", -1)), withDirectives(createBaseVNode("select", {
 					"onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => _ctx.playback.start_index = $event),
 					name: "playback-start",
-					disabled: !_ctx.canOperate || !_ctx.points.length
+					disabled: !_ctx.canEdit || !_ctx.points.length
 				}, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.points, (_, index) => {
 					return openBlock(), createElementBlock("option", {
 						key: index,
@@ -8311,7 +8318,7 @@
 			])
 		])])) : (openBlock(), createElementBlock("div", _hoisted_54, [
 			createBaseVNode("strong", null, toDisplayString(_ctx.loading ? "正在读取程序" : "暂无示教程序"), 1),
-			!_ctx.loading ? (openBlock(), createElementBlock("span", _hoisted_55, "点击左侧「新建」，进入示教后编辑")) : createCommentVNode("v-if", true),
+			!_ctx.loading ? (openBlock(), createElementBlock("span", _hoisted_55, "点击左侧「新建」或「导入」开始编辑")) : createCommentVNode("v-if", true),
 			_ctx.teaching ? (openBlock(), createElementBlock("button", {
 				key: 1,
 				type: "button",
@@ -8747,6 +8754,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.1.3" : "2.1.3"
+		version: edition === "ros2" ? "1.1.4" : "2.1.4"
 	}).mount("#app");
 })();
