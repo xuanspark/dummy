@@ -1,5 +1,9 @@
 import { terminalAlert } from './terminalCommands.mjs'
 
+function isHiddenSystemNotice(text) {
+  return text === '设备已确认指令完成' || text.startsWith('串口连接成功')
+}
+
 // 串口会话与序号识别事件；相同文本的不同事务仍是不同的真实记录。
 export function createTerminalLog({ getRows, setRows, now = Date.now, limit = 600 }) {
   let sequence = 0
@@ -25,7 +29,7 @@ export function createTerminalLog({ getRows, setRows, now = Date.now, limit = 60
   }
 
   function log(text, direction = 'system', at) {
-    if (direction === 'system' && text === '设备已确认指令完成') return
+    if (direction === 'system' && isHiddenSystemNotice(text)) return
     append([row(text, direction, at)])
   }
 

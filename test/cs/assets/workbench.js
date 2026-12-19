@@ -6078,6 +6078,9 @@
 		return [...entries.values()];
 	}
 	// ../../test/cs/source/terminalLog.mjs
+	function isHiddenSystemNotice(text) {
+		return text === "设备已确认指令完成" || text.startsWith("串口连接成功");
+	}
 	function createTerminalLog({ getRows, setRows, now = Date.now, limit = 600 }) {
 		let sequence = 0;
 		const positions = /* @__PURE__ */ new Map();
@@ -6101,7 +6104,7 @@
 			setRows([...getRows(), ...entries].sort((left, right) => left.timestamp - right.timestamp || left.order - right.order).slice(-limit));
 		}
 		function log(text, direction = "system", at) {
-			if (direction === "system" && text === "设备已确认指令完成") return;
+			if (direction === "system" && isHiddenSystemNotice(text)) return;
 			append([row(text, direction, at)]);
 		}
 		function receive(entries, { sessionId = "legacy" } = {}) {

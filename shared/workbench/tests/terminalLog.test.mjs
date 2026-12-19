@@ -96,6 +96,14 @@ test('清空显示后不重现旧记录，新会话从序号1重新显示', () =
   assert.deepEqual(h.rows().map(row => row.id), ['a:2', 'b:1'])
 })
 
+test('连接成功和指令完成提示不进入终端显示', () => {
+  const h = harness()
+  h.log('串口连接成功，已回读设备状态')
+  h.log('设备已确认指令完成')
+  h.log('设备状态已更新')
+  assert.deepEqual(h.rows().map(row => row.text), ['设备状态已更新'])
+})
+
 test('跨日记录按完整时间排序，达到显示上限后不回放早期记录', () => {
   const h = harness(2)
   h.receive([
