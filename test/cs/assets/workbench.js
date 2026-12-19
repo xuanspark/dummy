@@ -6066,8 +6066,12 @@
 		return [...entries.values()];
 	}
 	// ../../test/cs/source/terminalLog.mjs
-	function isHiddenSystemNotice(text) {
-		return text === "设备已确认指令完成" || text.startsWith("串口连接成功");
+	function stripNoticeEnvelope(text) {
+		return String(text ?? "").replace(/^(?:[TR]:\d+\s+)+/, "").trim();
+	}
+	function isSuppressedNotice(text) {
+		const value = stripNoticeEnvelope(text);
+		return value === "设备已确认指令完成" || value.startsWith("串口连接成功") || value === "回放任务已提交" || /^\u4efb\u52a1\u72b6\u6001\uff1a(?:\u7b49\u5f85\u6267\u884c|\u8fd0\u884c\u4e2d|\u70b9\u4f4d\u505c\u7559|\u5df2\u6682\u505c|\u6267\u884c\u5b8c\u6210|\u6267\u884c\u5931\u8d25|\u5df2\u505c\u6b62|\u5df2\u53d6\u6d88|\u4e2d\u65ad\u5f85\u6838\u5bf9)$/.test(value) || /^(?:\u5df2\u8fdb\u5165|\u5df2\u9000\u51fa|\u5df2\u5207\u6362\u81f3)\u793a\u6559/.test(value) || value === "程序与点位已保存" || value === "已删除示教程序" || value.startsWith("已导入并保存程序") || value.startsWith("已保存并提交休息指令");
 	}
 	function createTerminalLog({ getRows, setRows, now = Date.now, limit = 600 }) {
 		let sequence = 0;
@@ -6092,7 +6096,7 @@
 			setRows([...getRows(), ...entries].sort((left, right) => left.timestamp - right.timestamp || left.order - right.order).slice(-limit));
 		}
 		function log(text, direction = "system", at) {
-			if (direction === "system" && isHiddenSystemNotice(text)) return;
+			if (isSuppressedNotice(text)) return;
 			append([row(text, direction, at)]);
 		}
 		function receive(entries, { sessionId = "legacy" } = {}) {
@@ -6101,6 +6105,7 @@
 			for (const entry of [...entries].sort((left, right) => left.seq - right.seq)) {
 				if (!Number.isSafeInteger(entry.seq) || entry.seq <= position) continue;
 				position = entry.seq;
+				if (isSuppressedNotice(entry.text)) continue;
 				if (entry.source === "poll" && !terminalAlert(entry.direction, entry.text)) continue;
 				accepted.push(row(entry.text, entry.direction, entry.at, {
 					id: `${sessionId}:${entry.seq}`,
