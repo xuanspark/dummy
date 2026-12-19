@@ -616,7 +616,7 @@ body {
 
 .compact-context {
   display: grid;
-  grid-template-columns: 72px 104px 112px 78px minmax(0, 1.25fr) 78px 78px;
+  grid-template-columns: 64px 136px 112px 72px minmax(0, 1fr) 76px 76px;
   gap: 5px;
   align-items: center;
   padding: 0 8px;
@@ -660,10 +660,9 @@ body {
 }
 
 .compact-metric strong {
-  overflow: hidden;
+  min-width: 0;
   color: #27465b;
   font-size: 10px;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -708,9 +707,9 @@ body {
 
 .compact-section-title > span {
   min-width: 0;
-  overflow: hidden;
   color: #6b8498;
-  text-overflow: ellipsis;
+  line-height: 13px;
+  white-space: normal;
 }
 
 .compact-section-title button {
@@ -743,7 +742,7 @@ body {
   display: grid;
   min-width: 0;
   min-height: 0;
-  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-columns: 52px minmax(0, 1fr);
   gap: 4px;
   align-items: center;
   padding: 2px 4px;
@@ -860,7 +859,6 @@ body {
 }
 
 .compact-warning {
-  overflow: hidden;
   padding: 4px 7px;
   border: 1px solid #dec58b;
   border-radius: 4px;
@@ -868,8 +866,7 @@ body {
   background: #fff5d9;
   font-size: 10px;
   line-height: 15px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .compact-change-table {
@@ -930,11 +927,10 @@ body {
 .compact-recommendation-actions > span {
   min-width: 0;
   flex: 1;
-  overflow: hidden;
   color: #617d90;
   font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 13px;
+  white-space: normal;
 }
 
 .compact-primary {
@@ -963,12 +959,10 @@ body {
 .compact-saved-time,
 .compact-footer-note {
   margin: 4px 0 0;
-  overflow: hidden;
   color: #587387;
   font-size: 10px;
   line-height: 1.45;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .compact-footer-actions {
@@ -980,14 +974,13 @@ body {
 
 .compact-notice {
   margin-top: 8px;
-  overflow: hidden;
   padding: 5px 7px;
   border-radius: 4px;
   color: #245d7b;
   background: #dcecf8;
   font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 13px;
+  white-space: normal;
 }
 
 select {
