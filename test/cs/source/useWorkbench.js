@@ -103,10 +103,10 @@ export function useWorkbench(edition) {
       state.busy = false
     }
   }
-  function confirm(title, message, action = '确认执行', checkLabel = '我已核对现场条件，可以执行') {
+  function confirm(title, message, action = '确认执行', checkLabel = '我已核对现场条件，可以执行', requiresCheck = true) {
     if (dialog.value) return Promise.resolve(false)
-    confirmed.value = false
-    dialog.value = { title, message, action, checkLabel }
+    confirmed.value = !requiresCheck
+    dialog.value = { title, message, action, checkLabel, requiresCheck }
     return new Promise((resolve) => { confirmResolve = resolve })
   }
   function finishConfirm(accepted) {

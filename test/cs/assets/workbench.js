@@ -6239,14 +6239,15 @@
 				state.busy = false;
 			}
 		}
-		function confirm(title, message, action = "确认执行", checkLabel = "我已核对现场条件，可以执行") {
+		function confirm(title, message, action = "确认执行", checkLabel = "我已核对现场条件，可以执行", requiresCheck = true) {
 			if (dialog.value) return Promise.resolve(false);
-			confirmed.value = false;
+			confirmed.value = !requiresCheck;
 			dialog.value = {
 				title,
 				message,
 				action,
-				checkLabel
+				checkLabel,
+				requiresCheck
 			};
 			return new Promise((resolve) => {
 				confirmResolve = resolve;
@@ -6964,7 +6965,7 @@
 	var _hoisted_16$2 = ["disabled", "title"];
 	var _hoisted_17$2 = { class: "motion-command-field motion-command-field--parameter-query" };
 	var _hoisted_18$2 = ["disabled"];
-	var _hoisted_19$1 = { class: "motion-command-field motion-command-field--parameter-query" };
+	var _hoisted_19$2 = { class: "motion-command-field motion-command-field--parameter-query" };
 	var _hoisted_20$1 = ["disabled"];
 	var _hoisted_21$1 = {
 		class: "motion-command-group motion-command-group--parameter-write",
@@ -7157,7 +7158,7 @@
 						}, "CUR", -1)
 					])], 512), [[vModelSelect, _ctx.limitQuery.parameter]])
 				]),
-				createBaseVNode("div", _hoisted_19$1, [
+				createBaseVNode("div", _hoisted_19$2, [
 					createBaseVNode("button", {
 						class: "motion-command-button motion-command-button--accent",
 						type: "button",
@@ -7933,7 +7934,7 @@
 			async function removePoint(index) {
 				if (!canEdit.value || points.value.length <= 1) return;
 				const program = currentProgram.value;
-				if (!await bench.confirm("删除示教点位", `确认删除第 ${index + 1} 个点位？`, "删除", "我确认删除该示教点位")) return;
+				if (!await bench.confirm("删除示教点位", `确认删除第 ${index + 1} 个点位？`, "删除", "我确认删除该示教点位", false)) return;
 				if (!visible.value || !canEdit.value || currentProgram.value !== program) return;
 				points.value.splice(index, 1);
 				selectedPoint.value = Math.min(index, points.value.length - 1);
@@ -8056,7 +8057,7 @@
 		"aria-label": "程序标题、示教操作与示教模式"
 	};
 	var _hoisted_18$1 = { class: "teaching-title-group" };
-	var _hoisted_19 = { class: "teaching-program-name" };
+	var _hoisted_19$1 = { class: "teaching-program-name" };
 	var _hoisted_20 = ["disabled"];
 	var _hoisted_21 = {
 		key: 1,
@@ -8217,7 +8218,7 @@
 			createBaseVNode("div", _hoisted_18$1, [_cache[29] || (_cache[29] = createBaseVNode("span", {
 				class: "teaching-title-icon",
 				"aria-hidden": "true"
-			}, "◆", -1)), createBaseVNode("label", _hoisted_19, [_cache[28] || (_cache[28] = createBaseVNode("span", null, "程序", -1)), _ctx.currentProgram ? withDirectives((openBlock(), createElementBlock("input", {
+			}, "◆", -1)), createBaseVNode("label", _hoisted_19$1, [_cache[28] || (_cache[28] = createBaseVNode("span", null, "程序", -1)), _ctx.currentProgram ? withDirectives((openBlock(), createElementBlock("input", {
 				key: 0,
 				"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => _ctx.currentProgram.name = $event),
 				name: "program-name",
@@ -8768,8 +8769,9 @@
 		"aria-labelledby": "confirmation-title"
 	};
 	var _hoisted_16 = { id: "confirmation-title" };
-	var _hoisted_17 = { class: "dialog-actions" };
-	var _hoisted_18 = ["disabled"];
+	var _hoisted_17 = { key: 0 };
+	var _hoisted_18 = { class: "dialog-actions" };
+	var _hoisted_19 = ["disabled"];
 	function render(_ctx, _cache, $props, $setup, $data, $options) {
 		const _component_ConnectionToolbar = resolveComponent("ConnectionToolbar");
 		const _component_MotionCommandLayout = resolveComponent("MotionCommandLayout");
@@ -8857,12 +8859,12 @@
 		}, [createBaseVNode("section", _hoisted_15, [
 			createBaseVNode("h2", _hoisted_16, toDisplayString(_ctx.bench.dialog.value.title), 1),
 			createBaseVNode("p", null, toDisplayString(_ctx.bench.dialog.value.message), 1),
-			createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
+			_ctx.bench.dialog.value.requiresCheck ? (openBlock(), createElementBlock("label", _hoisted_17, [withDirectives(createBaseVNode("input", {
 				"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.bench.confirmed.value = $event),
 				name: "confirmation-check",
 				type: "checkbox"
-			}, null, 512), [[vModelCheckbox, _ctx.bench.confirmed.value]]), createTextVNode(" " + toDisplayString(_ctx.bench.dialog.value.checkLabel), 1)]),
-			createBaseVNode("div", _hoisted_17, [
+			}, null, 512), [[vModelCheckbox, _ctx.bench.confirmed.value]]), createTextVNode(" " + toDisplayString(_ctx.bench.dialog.value.checkLabel), 1)])) : createCommentVNode("v-if", true),
+			createBaseVNode("div", _hoisted_18, [
 				_ctx.bench.controls.value.canStop ? (openBlock(), createElementBlock("button", {
 					key: 0,
 					class: "stop",
@@ -8874,9 +8876,9 @@
 				}, "取消", 512),
 				createBaseVNode("button", {
 					class: "accept",
-					disabled: !_ctx.bench.confirmed.value,
+					disabled: _ctx.bench.dialog.value.requiresCheck && !_ctx.bench.confirmed.value,
 					onClick: _cache[3] || (_cache[3] = ($event) => _ctx.bench.finishConfirm(true))
-				}, toDisplayString(_ctx.bench.dialog.value.action), 9, _hoisted_18)
+				}, toDisplayString(_ctx.bench.dialog.value.action), 9, _hoisted_19)
 			])
 		])], 32)) : createCommentVNode("v-if", true)], 8, _hoisted_1);
 	}

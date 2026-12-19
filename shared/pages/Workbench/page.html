@@ -92,14 +92,14 @@
       <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmation-title">
         <h2 id="confirmation-title">{{ bench.dialog.value.title }}</h2>
         <p>{{ bench.dialog.value.message }}</p>
-        <label>
+        <label v-if="bench.dialog.value.requiresCheck">
           <input v-model="bench.confirmed.value" name="confirmation-check" type="checkbox" />
           {{ bench.dialog.value.checkLabel }}
         </label>
         <div class="dialog-actions">
           <button v-if="bench.controls.value.canStop" class="stop" @click="stop">急停</button>
           <button :ref="el => el && !bench.confirmed.value && el.focus()" @click="bench.finishConfirm(false)">取消</button>
-          <button class="accept" :disabled="!bench.confirmed.value" @click="bench.finishConfirm(true)">
+          <button class="accept" :disabled="bench.dialog.value.requiresCheck && !bench.confirmed.value" @click="bench.finishConfirm(true)">
             {{ bench.dialog.value.action }}
           </button>
         </div>
