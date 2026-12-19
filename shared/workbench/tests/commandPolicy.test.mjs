@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { commandIssue, commandPrompt, controlAction, isQuery, sameDevice } from '../commandPolicy.mjs'
+import { commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, sameDevice } from '../commandPolicy.mjs'
 
 const idle = {
   connected: true, enabled: false, active: false, queue: 0, log_session_id: 'first',
@@ -42,7 +42,21 @@ test('连接不代表已使能；启动、运动和示教入口服从不同前�
   assert.equal(commandIssue({ ...idle, teaching: true, state: 'TEACHING', teach_mode: 'DRAG' }, '!TEACH_OFF'), '')
 })
 
-test('只有完整查询名免确认，控制入口不接收额外参数，旧确认不能跨设备', () => {
+test('灯光和常规参数直接写入，运动及维护操作仍需确认', () => {
+  for (const value of ['!RGB_ON', '!RGB_OFF', '!RGB_MODE 11', '!RGB_CUSTOM 1 2 3',
+    '#CMDMODE 2', '!HD_I 0.5', '#SETLIMIT 1 SPEED 5', '#SETPID 7 KI 3']) {
+    assert.equal(needsCommandConfirmation(value), false, value)
+    assert.equal(isQuery(value), false, value)
+    assert.ok(commandIssue({ ...idle, enabled: true }, value), value)
+  }
+  for (const value of ['!START', '!HOME', '!CLOSE', '!RESET', '!HD_POS 10', '!HD_ZERO', '!CALIBRATION',
+    '#OFFSET_J all', '#REBOOT 0', '!TEACH_EDIT', '&0 0 90 0 0 0 2', '!RGB_ON_EXTRA']) {
+    assert.equal(needsCommandConfirmation(value), true, value)
+  }
+  assert.equal(needsCommandConfirmation('#ONLINE 7'), false)
+})
+
+test('只识别完整查询名，控制入口不接收额外参数，旧确认不能跨设备', () => {
   assert.equal(isQuery('#ONLINE 7'), true)
   assert.equal(isQuery('#GETDATA'), false)
   assert.ok(commandIssue(idle, '#STATUS\n!START'))

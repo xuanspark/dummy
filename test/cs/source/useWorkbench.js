@@ -2,7 +2,7 @@ import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { request } from './api.js'
 import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
 import { controlState, robotStateName } from './controls.mjs'
-import { commandIssue, commandPrompt, controlAction, isQuery, sameDevice } from './commandPolicy.mjs'
+import { commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, sameDevice } from './commandPolicy.mjs'
 import { channelNames } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
@@ -132,7 +132,7 @@ export function useWorkbench(edition) {
     if (issue) return log(value + '：' + issue, 'warning')
     if (!ready.value) return
     const query = isQuery(value)
-    if (!query) {
+    if (needsCommandConfirmation(value)) {
       if (!await confirm('确认' + label, commandPrompt(value))) return
       if (!ready.value || !sameDevice(before, state.status) || commandIssue(state.status, value)) {
         return log('设备状态已变化，已取消本次命令', 'warning')

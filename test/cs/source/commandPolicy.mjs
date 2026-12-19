@@ -4,14 +4,21 @@ const queries = new Set([
   '#STATUS', '#GETJPOS', '#GETLPOS', '#GETSPEED', '#GETCMDMODE',
   '#GETLIMIT', '#GETPID', '#ONLINE', '#TEACH_POINT',
 ])
-const maintenance = new Set([
-  '#CMDMODE', '#SETLIMIT', '#SETPID', '#OFFSET_J', '#REBOOT',
+const directSettings = new Set([
+  '#CMDMODE', '#SETLIMIT', '#SETPID',
   '!HD_I', '!RGB_ON', '!RGB_OFF', '!RGB_MODE', '!RGB_CUSTOM',
 ])
+const maintenance = new Set([...directSettings, '#OFFSET_J', '#REBOOT', '!HD_ZERO'])
 const controls = new Map([['!STOP', 'stop'], ['!PAUSE', 'pause'], ['!RESUME', 'resume']])
 
 export function isQuery(command) {
   return queries.has(command.split(/\s+/, 1)[0])
+}
+
+// 常规设置由点击或回车直接提交，仍按写入检查设备状态。
+export function needsCommandConfirmation(command) {
+  const name = command.split(/\s+/, 1)[0]
+  return !queries.has(name) && !directSettings.has(name)
 }
 
 export function controlAction(command) {
@@ -47,7 +54,7 @@ export function commandIssue(status, command) {
   } else if (status.state !== 'NORMAL' || status.fault !== 'none') {
     return '请先核对设备状态和故障'
   }
-  if (maintenance.has(name) || name === '!HD_ZERO') {
+  if (maintenance.has(name)) {
     if (status.teach_mode !== 'OFF') return '请核对示教模式'
     if (status.enabled !== false || status.hand_enabled === true) return '请先确认机械臂和手爪均已失能'
     if (!freshNodes(status.nodes)) return '请核对七个节点的在线状态和反馈时间'

@@ -1,6 +1,6 @@
 import NodeSelect from './NodeSelect.vue'
 import { request } from '../api.js'
-import { commandIssue, isQuery, sameDevice } from '../commandPolicy.mjs'
+import { commandIssue, isQuery, needsCommandConfirmation, sameDevice } from '../commandPolicy.mjs'
 
 const nodes = [1, 2, 3, 4, 5, 6, 7]
 
@@ -111,7 +111,7 @@ export default {
       const targets = selection === 'all' ? nodes : [Number(selection)]
       const query = isQuery(command)
       const before = bench.state.status
-      if (!query && !await bench.confirm('确认' + label,
+      if (needsCommandConfirmation(command) && !await bench.confirm('确认' + label,
         `节点：J${targets.join('、J')}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return
 
       // 后端仅支持逐节点写入。中途急停、断开或切换设备时不再继续。

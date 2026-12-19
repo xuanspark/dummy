@@ -4,8 +4,8 @@
 
 项目提供两套上位机，共用 750×700 像素的五块布局。
 
-- 普通版位于 `host-pc/`，前端 2.1.1、后端 1.10.0，使用本地 Python 后端，不依赖 ROS 2。
-- ROS 2 版位于 `teach-studio/`，前端 1.1.1、后端 0.11.0，包含 FastAPI 后端、ROS 2 工作空间和示教流程。
+- 普通版位于 `host-pc/`，前端 2.1.2、后端 1.10.0，使用本地 Python 后端，不依赖 ROS 2。
+- ROS 2 版位于 `teach-studio/`，前端 1.1.2、后端 0.11.0，包含 FastAPI 后端、ROS 2 工作空间和示教流程。
 - 两套正式前端由各自的 `LiveApp.vue` 加载 [共享工作台](shared/workbench/Workbench.vue)。模板和页面样式在 `shared/pages/`，组件逻辑和基础样式在 `shared/workbench/`。
 - 离线 HTML 预览位于 `test/cs/`，使用独立的 HTML 模板和演示接口。
 

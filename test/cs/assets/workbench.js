@@ -1,5 +1,5 @@
 (function() {
-	// ../../host-pc/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// ../../host-pc/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// ../../host-pc/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// ../../host-pc/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -5165,17 +5165,21 @@
 		"#ONLINE",
 		"#TEACH_POINT"
 	]);
-	var maintenance = /* @__PURE__ */ new Set([
+	var directSettings = /* @__PURE__ */ new Set([
 		"#CMDMODE",
 		"#SETLIMIT",
 		"#SETPID",
-		"#OFFSET_J",
-		"#REBOOT",
 		"!HD_I",
 		"!RGB_ON",
 		"!RGB_OFF",
 		"!RGB_MODE",
 		"!RGB_CUSTOM"
+	]);
+	var maintenance = /* @__PURE__ */ new Set([
+		...directSettings,
+		"#OFFSET_J",
+		"#REBOOT",
+		"!HD_ZERO"
 	]);
 	var controls = /* @__PURE__ */ new Map([
 		["!STOP", "stop"],
@@ -5184,6 +5188,10 @@
 	]);
 	function isQuery(command) {
 		return queries.has(command.split(/\s+/, 1)[0]);
+	}
+	function needsCommandConfirmation(command) {
+		const name = command.split(/\s+/, 1)[0];
+		return !queries.has(name) && !directSettings.has(name);
 	}
 	function controlAction(command) {
 		return controls.get(command);
@@ -5208,7 +5216,7 @@
 			if (name === "!TEACH_OFF" || name === "!TEACH_EDIT") return "";
 			if (!(name.startsWith("&") && status.teach_mode === "EDIT")) return "请先退出示教";
 		} else if (status.state !== "NORMAL" || status.fault !== "none") return "请先核对设备状态和故障";
-		if (maintenance.has(name) || name === "!HD_ZERO") {
+		if (maintenance.has(name)) {
 			if (status.teach_mode !== "OFF") return "请核对示教模式";
 			if (status.enabled !== false || status.hand_enabled === true) return "请先确认机械臂和手爪均已失能";
 			if (!freshNodes(status.nodes)) return "请核对七个节点的在线状态和反馈时间";
@@ -6228,7 +6236,7 @@
 			if (issue) return log(value + "：" + issue, "warning");
 			if (!ready.value) return;
 			const query = isQuery(value);
-			if (!query) {
+			if (needsCommandConfirmation(value)) {
 				if (!await confirm("确认" + label, commandPrompt(value))) return;
 				if (!ready.value || !sameDevice(before, state.status) || commandIssue(state.status, value)) return log("设备状态已变化，已取消本次命令", "warning");
 			}
@@ -6796,7 +6804,7 @@
 				const targets = selection === "all" ? nodes : [Number(selection)];
 				const query = isQuery(command);
 				const before = bench.state.status;
-				if (!query && !await bench.confirm("确认" + label, `节点：J${targets.join("、J")}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return;
+				if (needsCommandConfirmation(command) && !await bench.confirm("确认" + label, `节点：J${targets.join("、J")}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return;
 				return bench.perform(async () => {
 					let result;
 					for (const node of targets) {
@@ -8739,6 +8747,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "1.1.1" : "2.1.1"
+		version: edition === "ros2" ? "1.1.2" : "2.1.2"
 	}).mount("#app");
 })();
