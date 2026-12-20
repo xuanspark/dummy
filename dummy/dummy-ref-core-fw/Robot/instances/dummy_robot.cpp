@@ -1084,7 +1084,8 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
                 }
                 handReferenced = true;
                 const auto sendOpenHold = [&]() {
-                    constexpr uint8_t maxAttempts = 3;
+                    // 角度查询完成回调与发送令牌释放存在短暂时序差，保持电流允许覆盖约200 ms的重试窗口。
+                    constexpr uint8_t maxAttempts = 8;
                     for (uint8_t attempt = 0; attempt < maxAttempts; ++attempt) {
                         if (seenStop != stopEpoch || robotState == STATE_EMERGENCY_STOP) {
                             motionFault.reason = "hand_interrupted";
@@ -1097,7 +1098,7 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
                             motionFault.node = 7;
                             return false;
                         }
-                        if (attempt + 1 < maxAttempts) osDelay(5);
+                        if (attempt + 1 < maxAttempts) osDelay(10);
                     }
                     return false;
                 };

@@ -123,8 +123,9 @@ bool StartCanServer(CAN_TypeDef* hcan)
 // HAL 返回邮箱掩码，回调传入下标。旧急停回调到达时同一邮箱可能已装入新帧。
 static void ReleaseTxToken(CAN_context* ctx, uint8_t mailbox)
 {
-    if (ctx->txTokenMailbox != (1u << mailbox) ||
-        !(ctx->handle->Instance->TSR & (CAN_TSR_TME0 << mailbox))) return;
+    // 发送完成/中止回调已经证明该邮箱的状态发生变化，不再依赖回调时刻的 TSR 读数。
+    // 某些时序下 TSR 的 TME 位尚未同步，额外判断会遗留发送令牌，导致后续命令误报发送失败。
+    if (ctx->txTokenMailbox != (1u << mailbox)) return;
     ctx->txTokenMailbox = 0;
     osSemaphoreRelease(ctx->handle->Instance == CAN1 ? sem_can1_tx : sem_can2_tx);
 }
