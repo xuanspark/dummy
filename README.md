@@ -81,3 +81,20 @@ git diff --check
 
 浏览器内保存的调参记录只保存在当前浏览器的 `localStorage`。需要跨设备保存时，请使用页面的 JSON 导出功能。
 
+## Rust 后端启动
+
+当前 Windows 环境没有安装 MSVC 的 `link.exe`。项目提供了 GNU 工具链启动脚本，脚本会通过 ASCII junction 访问当前仓库，避免 MinGW 工具处理中文路径时失败。
+
+在项目根目录运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-backend.ps1
+```
+
+后端默认监听 `http://127.0.0.1:8190`，可以通过参数指定端口：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-backend.ps1 -Port 8190
+```
+
+需要发布构建时添加 `-Release` 参数。脚本依赖已安装的 GNU Rust 工具链和 `E:\mingw64\bin`，不需要安装 Visual Studio。
