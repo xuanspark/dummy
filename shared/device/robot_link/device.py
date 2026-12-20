@@ -98,7 +98,7 @@ def validate_command(command):
     elif name in {"!HD_POS", "!HD_I", "!RGB_MODE", "#CMDMODE"}:
         if len(arguments) != 1:
             raise ValueError("此命令需要一个参数")
-        low, high = {"!HD_POS": (0, 100), "!HD_I": (0.01, 2), "!RGB_MODE": (0, 11), "#CMDMODE": (1, 4)}[name]
+        low, high = {"!HD_POS": (0, 100), "!HD_I": (0.01, 1.2), "!RGB_MODE": (0, 11), "#CMDMODE": (1, 4)}[name]
         if name == "!HD_I":
             finite(arguments[0], low, high)
         else:
@@ -473,7 +473,7 @@ class SerialRobot:
         motion_fields = command[1:].split(",") if motion else []
         group = command.startswith("&")
         if motion:
-            check_group_ready(self.refresh(), require_hand=len(motion_fields) == 8)
+            check_group_ready(self.refresh(), require_hand=group and len(motion_fields) == 8)
         if name in {"#SETLIMIT", "#SETPID", "#OFFSET_J", "!CALIBRATION"}:
             targets_hand = ((name == "#OFFSET_J" and args in (["all"], ["7"]))
                             or (name in {"#SETLIMIT", "#SETPID"} and args[:1] == ["7"])
@@ -514,11 +514,9 @@ class SerialRobot:
             if name in RGB_COMMANDS:
                 result = {**result, **check_rgb_reply(command, state)}
             if motion:
-                check_group_ready(state, require_hand=len(motion_fields) == 8)
+                check_group_ready(state, require_hand=group and len(motion_fields) == 8)
                 if len(motion_fields) == 8 and group:
                     result = {**result, **group_result(command, result["lines"], state)}
-                elif len(motion_fields) == 8:
-                    result = {**result, **cartesian_result(command, result["lines"], state)}
                 else:
                     result = {**result, **motion_result(command, result["lines"], state)}
                 if result.get("hand_action_code") == 1 and result.get("hand_amount") is None:

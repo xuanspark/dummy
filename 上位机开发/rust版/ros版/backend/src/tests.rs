@@ -171,7 +171,6 @@ fn accepted_examples_and_limits_match_the_terminal() {
     for cmd in [
         "&0,0,90,0,0,0,10",
         "@100,200,300,0,0,0,10",
-        "@100,200,300,0,0,0,1:50,10",
         "#SETLIMIT 4 10 15 1.2",
         "#SETPID 1 5000 20 100 30",
         "#GETPID all",
@@ -188,6 +187,12 @@ fn accepted_examples_and_limits_match_the_terminal() {
     assert!(model::requires_hand("&0,0,90,0,0,0,1:50,10"));
     assert!(!model::requires_hand("&0,0,90,0,0,0,10"));
     assert!(!model::requires_hand("@100,200,300,0,0,0,10"));
+    assert!(model::Command {
+        command: "@100,200,300,0,0,0,1:50,10".into(),
+        confirmed: true,
+    }
+    .check()
+    .is_err());
 }
 
 #[tokio::test]

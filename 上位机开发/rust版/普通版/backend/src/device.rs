@@ -72,7 +72,7 @@ fn before(k: &str, s: &Value) -> Result<()> {
     }
     if k.starts_with('&') || k.starts_with('@') {
         let parts: Vec<_> = k[1..].split(',').collect();
-        let has_hand = parts.len() == 8;
+        let has_hand = k.starts_with('&') && parts.len() == 8;
         if s["enabled"] != true
             || s["homed"] != true
             || (has_hand && (s["group8"] != true || s["hand_online"] != true))
@@ -89,6 +89,19 @@ fn before(k: &str, s: &Value) -> Result<()> {
     if maintenance(k) {
         if s["enabled"] != false || s["hand_enabled"] == true {
             return Err("维护前请先确认机械臂和手爪已失能".into());
+        }
+        if s["hand_online"] == true
+            && !s["nodes"].as_array().is_some_and(|nodes| {
+                nodes
+                    .iter()
+                    .find(|node| node["id"] == 7)
+                    .is_some_and(|node| {
+                        node["online"] == true
+                            && node["age_ms"].as_u64().is_some_and(|age| age <= 250)
+                    })
+            })
+        {
+            return Err("请核对手爪节点在线状态和反馈时间".into());
         }
     } else if k != "!START" && s["enabled"] != true {
         return Err("请先启动机械臂".into());

@@ -34,11 +34,11 @@ inline bool Parse(const char* command, float (&joints)[6], float& speed,
     }
     if (*cursor == ',') {
         ++cursor;
-        // 仅 & 的八字段格式带动作码。旧七字段中的 1、2 仍然是速度。
+        // 仅 & 关节组的八字段格式带动作码；笛卡尔命令保持七字段。
         const char* field = cursor;
         if (!ReadNumber(cursor, speed)) return false;
         if (*cursor == ',' || *cursor == ':') {
-            if (!action || (*command != '&' && *command != '@') || cursor != field + 1 || *field < '0' || *field > '2')
+            if (!action || *command != '&' || cursor != field + 1 || *field < '0' || *field > '2')
                 return false;
             if (*cursor == ':') {
                 if (!amount || *field == '2') return false;

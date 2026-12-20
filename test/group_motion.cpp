@@ -120,14 +120,8 @@ int main()
         assert(MotionParser::Parse(row, joints, speed, &hand, &amount));
         assert(hand == code && amount == -1 && speed == 10);
     }
-    for (int code : {0, 1, 2}) {
-        char row[48];
-        std::snprintf(row, sizeof(row), "@0,0,90,0,0,0,%d,10", code);
-        assert(MotionParser::Parse(row, joints, speed, &hand, &amount));
-        assert(hand == code && amount == -1 && speed == 10);
-    }
-    assert(MotionParser::Parse("@0,0,90,0,0,0,1:50,10", joints, speed, &hand, &amount));
-    assert(hand == 1 && amount == 50 && speed == 10);
+    for (auto cmd : {"@0,0,90,0,0,0,1,10", "@0,0,90,0,0,0,1:50,10"})
+        assert(!MotionParser::Parse(cmd, joints, speed, &hand, &amount));
     assert(GroupAction::matches(2, 0) && GroupAction::matches(2, 2));
     assert(!GroupAction::matches(0, 2) && !GroupAction::matches(2, 1));
     assert(GroupAction::feedback(-70, 20, -174, true, true) == 2);

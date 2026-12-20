@@ -317,12 +317,14 @@ fn valid_arguments(name: &str, arguments: &[&str], full: &str) -> bool {
                 && parts[..6]
                     .iter()
                     .zip(LIMITS)
-                    .all(|(v, [lo, hi])| number(v, *lo, *hi))
+                    .all(|(v, [lo, hi])| number(v, lo, hi))
         };
-        if (parts.len() != 7 && parts.len() != 8)
-            || !number(parts[parts.len() - 1], 0.01, 100.)
-            || !valid_motion
-        {
+        let valid_field_count = if cartesian {
+            parts.len() == 7
+        } else {
+            parts.len() == 7 || parts.len() == 8
+        };
+        if !valid_field_count || !number(parts[parts.len() - 1], 0.01, 100.) || !valid_motion {
             return false;
         }
         if parts.len() == 7 {
@@ -340,7 +342,7 @@ fn valid_arguments(name: &str, arguments: &[&str], full: &str) -> bool {
         ("#GETPID", [node, key]) => unsigned(node, 1, 7) && PID.contains(key),
         ("#GETLIMIT", [node, key]) => unsigned(node, 1, 7) && LIMIT.contains(key),
         ("!HD_POS", [v]) => unsigned(v, 0, 100),
-        ("!HD_I", [v]) => number(v, 0.01, 2.),
+        ("!HD_I", [v]) => number(v, 0.01, 1.2),
         ("!RGB_MODE", [v]) => unsigned(v, 0, 11),
         ("!RGB_CUSTOM", [r, g, b]) => [r, g, b].iter().all(|v| unsigned(v, 0, 255)),
         ("#CMDMODE", [v]) => unsigned(v, 1, 4),
@@ -377,9 +379,5 @@ pub fn requires_hand(command: &str) -> bool {
     ) {
         return true;
     }
-    command
-        .chars()
-        .next()
-        .filter(|c| *c == '&' || *c == '@')
-        .is_some_and(|_| command[1..].split(',').count() == 8)
+    command.starts_with('&') && command[1..].split(',').count() == 8
 }

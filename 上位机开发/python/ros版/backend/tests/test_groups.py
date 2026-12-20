@@ -3,7 +3,7 @@
 import pytest
 
 from robot_link.device import SerialRobot, validate_command
-from robot_link.groups import group_command
+from robot_link.groups import cartesian_command, group_command
 from robot_link.teaching import parse_point
 
 
@@ -62,6 +62,12 @@ def test_bad_group(row):
 
 def test_seven_field_group_is_valid():
     assert group_command("0,0,90,0,0,0,10") == "&0,0,90,0,0,0,10"
+
+
+def test_cartesian_keeps_seven_fields_only():
+    assert cartesian_command("0,0,90,0,0,0,10") == "@0,0,90,0,0,0,10"
+    with pytest.raises(ValueError, match="笛卡尔命令只支持七字段"):
+        cartesian_command("0,0,90,0,0,0,1:50,10")
 
 
 def test_percent_command_identity():

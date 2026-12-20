@@ -33,8 +33,10 @@ def motion_command(row, prefix):
     elif text.startswith(("&", "@", ">")):
         raise ValueError("运动命令前缀不正确")
     parts = [v.strip() for v in text.split(",")]
-    if len(parts) not in (7, 8):
-        raise ValueError("请输入六个目标值和速度，可选手爪动作")
+    if prefix == "@" and len(parts) != 7:
+        raise ValueError("笛卡尔命令只支持七字段")
+    if prefix == "&" and len(parts) not in (7, 8):
+        raise ValueError("关节组命令需要七字段，或带手爪动作的八字段")
     if prefix == "&":
         for value, (low, high) in zip(parts[:6], JOINT_LIMITS):
             if not _numeric(value, low, high):

@@ -146,14 +146,19 @@ pub fn validate(command: &str) -> Result<String> {
                 && parts[..6]
                     .iter()
                     .zip(LIMITS)
-                    .all(|(v, (l, h))| number(v, (*l).into(), (*h).into()))
+                    .all(|(v, (l, h))| number(v, l.into(), h.into()))
         } else {
             parts.len() >= 6
                 && parts[..6]
                     .iter()
                     .all(|v| number(v, -1_000_000., 1_000_000.))
         };
-        if (parts.len() != 7 && parts.len() != 8)
+        let valid_field_count = if prefix == '&' {
+            parts.len() == 7 || parts.len() == 8
+        } else {
+            parts.len() == 7
+        };
+        if !valid_field_count
             || cmd.len() > 110
             || !number(parts[parts.len() - 1], 0.01, 100.)
             || !valid_motion
@@ -177,7 +182,7 @@ pub fn validate(command: &str) -> Result<String> {
         ["#REBOOT", n] => uint(n, 0, 7),
         ["#CMDMODE", n] => uint(n, 1, 4),
         ["!HD_POS", n] => uint(n, 0, 100),
-        ["!HD_I", n] => number(n, 0.01, 2.),
+        ["!HD_I", n] => number(n, 0.01, 1.2),
         ["!RGB_CUSTOM", r, g, b] => [r, g, b].iter().all(|x| uint(x, 0, 255)),
         ["!RGB_MODE", n] => uint(n, 0, 11),
         ["#SETPID" | "#SETLIMIT", axis, args @ ..] => parameter(t[0], axis, args),
@@ -247,6 +252,9 @@ pub fn decode(position: &Value, status: &Value) -> Result<Value> {
         "FAULT",
         "HAND_REF",
         "HAND_CAL",
+        "ENABLED",
+        "HOMED",
+        "ACTIVE",
         "QUEUE",
     ] {
         let prefix = format!("{key}:");
@@ -270,7 +278,7 @@ pub fn decode(position: &Value, status: &Value) -> Result<Value> {
         .ok_or("主控状态无效")?;
     let mode = tag("TEACH_MODE")
         .filter(|v| matches!(*v, "OFF" | "DRAG" | "EDIT"))
-        .unwrap_or("OFF");
+        .ok_or("示教模式缺失、重复或无效")?;
     let flag = |k: &str| matches!(tag(k), Some("1"));
     let queue = tag("QUEUE")
         .and_then(|s| s.parse::<u32>().ok())
@@ -798,7 +806,8 @@ pub fn check_cartesian(cmd: &str, reply: &Value, status: &Value) -> Result<()> {
         return Err("不是笛卡尔命令".into());
     }
     let parts: Vec<_> = cmd[1..].split(',').collect();
-    let last = lines(reply).last().ok_or("未返回笛卡尔运动结果")?;
+    let reply_lines = lines(reply);
+    let last = reply_lines.last().ok_or("未返回笛卡尔运动结果")?;
     if !last.starts_with("Move OK ") || tagged(last, "STATE") != status["state"].as_str() {
         return Err("笛卡尔运动回读与状态不符".into());
     }
@@ -851,11 +860,11 @@ mod tests {
             "#SETLIMIT 3 1 30 2",
             "&0,0,90,0,0,0,10",
             "@100,200,300,0,0,0,10",
-            "@100,200,300,0,0,0,1:50,10",
             "&0,0,90,0,0,0,1:50,10",
         ] {
             assert!(validate(s).is_ok(), "{s}")
         }
+        assert!(validate("@100,200,300,0,0,0,1:50,10").is_err());
     }
     #[test]
     fn compact_parameter_feedback_is_checked_by_node() {
