@@ -1104,18 +1104,19 @@ body {
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 18px;
+  padding: 14px;
   background: rgba(24, 48, 65, 0.42);
 }
 
 .ai-settings-panel {
   width: 100%;
-  max-width: 540px;
-  padding: 15px;
+  max-width: 620px;
+  max-height: calc(100% - 8px);
+  padding: 18px 20px 16px;
   border: 1px solid #8faebe;
-  border-radius: 8px;
+  border-radius: 12px;
   background: #f7fbfd;
-  box-shadow: 0 18px 42px rgba(29, 56, 72, 0.3);
+  box-shadow: 0 20px 48px rgba(29, 56, 72, 0.32);
 }
 
 .ai-settings-heading,
@@ -1127,7 +1128,7 @@ body {
 }
 
 .ai-settings-heading {
-  padding-bottom: 10px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #d4e1e8;
 }
 
@@ -1138,41 +1139,41 @@ body {
 
 .ai-settings-heading strong {
   color: #1f3a50;
-  font-size: 14px;
+  font-size: 18px;
 }
 
 .ai-settings-heading span,
 .ai-security-note,
 .ai-test-message {
   color: #668094;
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .ai-close-button,
 .ai-settings-actions button {
-  min-height: 25px;
-  padding: 3px 9px;
+  min-height: 34px;
+  padding: 6px 14px;
   border: 1px solid #9eb8c7;
-  border-radius: 4px;
+  border-radius: 6px;
   color: #315a73;
   background: #fff;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ai-settings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 11px;
+  gap: 12px 14px;
+  margin-top: 14px;
 }
 
 .ai-setting-field {
   display: grid;
   min-width: 0;
-  gap: 4px;
+  gap: 6px;
   color: #527188;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1184,31 +1185,31 @@ body {
 .ai-setting-field select {
   width: 100%;
   min-width: 0;
-  height: 26px;
-  padding: 3px 6px;
+  height: 36px;
+  padding: 6px 10px;
   border: 1px solid #b8ceda;
-  border-radius: 4px;
+  border-radius: 6px;
   color: #1e4057;
   background: #fff;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ai-model-picker {
   display: grid;
   min-width: 0;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 90px;
+  gap: 8px;
 }
 
 .ai-model-picker button {
-  min-width: 66px;
-  min-height: 26px;
-  padding: 3px 8px;
+  min-width: 90px;
+  min-height: 36px;
+  padding: 6px 10px;
   border: 1px solid #9eb8c7;
-  border-radius: 4px;
+  border-radius: 6px;
   color: #315a73;
   background: #fff;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ai-model-picker button:disabled,
@@ -1220,46 +1221,118 @@ body {
 .ai-model-message {
   display: block;
   color: #668094;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .ai-setting-switch {
   display: flex;
-  min-height: 46px;
+  min-height: 66px;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 8px;
+  padding: 10px 12px;
   border: 1px solid #b8ceda;
-  border-radius: 4px;
+  border-radius: 6px;
   background: #edf5f9;
 }
 
 .ai-setting-switch input {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .ai-security-note {
-  margin: 9px 0 0;
-  padding: 6px 8px;
-  border-radius: 4px;
+  margin: 14px 0 0;
+  padding: 9px 11px;
+  border-radius: 6px;
   color: #795e2b;
   background: #fff5d9;
 }
 
 .ai-test-message {
-  margin-top: 7px;
-  padding: 5px 7px;
-  border-radius: 4px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
   color: #245d7b;
   background: #e2f0f8;
 }
 
 .ai-settings-actions {
   justify-content: flex-end;
-  margin-top: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #d4e1e8;
+}
+
+@media (max-width: 460px) {
+  .ai-settings-panel {
+    padding: 14px 12px 12px;
+  }
+
+  .ai-settings-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .ai-setting-wide,
+  .ai-security-note {
+    grid-column: auto;
+  }
+
+  .ai-settings-heading strong {
+    font-size: 16px;
+  }
+
+  .ai-settings-heading {
+    padding-bottom: 8px;
+  }
+
+  .ai-settings-heading span,
+  .ai-security-note,
+  .ai-test-message {
+    font-size: 11px;
+  }
+
+  .ai-setting-field {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .ai-setting-field input,
+  .ai-setting-field select,
+  .ai-model-picker button {
+    height: 32px;
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .ai-setting-switch {
+    min-height: 54px;
+    padding: 8px 10px;
+  }
+
+  .ai-setting-switch input {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ai-security-note {
+    margin-top: 10px;
+    padding: 7px 9px;
+  }
+
+  .ai-test-message {
+    margin-top: 7px;
+    padding: 6px 8px;
+  }
+
+  .ai-settings-actions {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
 }
 
 .device-overlay {

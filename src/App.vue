@@ -1009,7 +1009,7 @@ onMounted(() => {
             <span>API 密钥</span>
             <input v-model="aiConfig.apiKey" type="password" autocomplete="off" placeholder="本地服务可留空" @input="clearAiModels" />
           </label>
-          <div class="ai-setting-field ai-setting-wide">
+          <div class="ai-setting-field">
             <span>模型名称</span>
             <div class="ai-model-picker">
               <select v-model="aiConfig.model" :disabled="aiModelsLoading" aria-label="选择模型">
