@@ -36,6 +36,7 @@ import {
   parseAiJsonText,
   requestAiChat,
   requestAiConnectionTest,
+  requestAiModels,
   requestAiRecommendation,
 } from './utils/aiClient'
 import {
@@ -69,6 +70,9 @@ const chatLoading = ref(false)
 const showAiSettings = ref(false)
 const aiTestLoading = ref(false)
 const aiTestMessage = ref('')
+const aiModelsLoading = ref(false)
+const aiModelsMessage = ref('')
+const aiModelOptions = ref([])
 const aiConfig = reactive({ ...DEFAULT_AI_CONFIG })
 const showDevicePanel = ref(false)
 const devicePorts = ref([])
@@ -565,6 +569,18 @@ function saveAiSettings() {
   notice.value = normalized.enabled ? 'AI 设置已保存，分析时会优先调用 AI' : 'AI 已关闭，将使用本地离线分析'
 }
 
+const availableAiModels = computed(() => {
+  if (aiConfig.model && !aiModelOptions.value.includes(aiConfig.model)) {
+    return [aiConfig.model, ...aiModelOptions.value]
+  }
+  return aiModelOptions.value
+})
+
+function clearAiModels() {
+  aiModelOptions.value = []
+  aiModelsMessage.value = ''
+}
+
 function loadAiSettings() {
   const raw = localStorage.getItem(AI_CONFIG_STORAGE_KEY)
   if (!raw) return
@@ -577,6 +593,11 @@ function loadAiSettings() {
 }
 
 async function testAiConnection() {
+  if (!aiConfig.model) {
+    aiTestMessage.value = '请先获取并选择模型'
+    return
+  }
+
   aiTestLoading.value = true
   aiTestMessage.value = '正在测试接口…'
   try {
@@ -590,6 +611,37 @@ async function testAiConnection() {
     aiTestMessage.value = error instanceof AiClientError ? error.message : '连接失败，请检查配置'
   } finally {
     aiTestLoading.value = false
+  }
+}
+
+async function fetchAiModels() {
+  aiModelsLoading.value = true
+  aiModelsMessage.value = '正在从接口获取模型列表…'
+  aiTestMessage.value = ''
+
+  try {
+    const models = await requestAiModels({
+      config: normalizeAiConfig(aiConfig),
+    })
+    aiModelOptions.value = models
+    if (models.length === 0) {
+      aiConfig.model = ''
+      aiModelsMessage.value = '没有发现可用模型，请检查接口地址、格式和权限'
+      return
+    }
+
+    if (!models.includes(aiConfig.model)) {
+      aiConfig.model = models[0]
+    }
+    aiModelsMessage.value = `已获取 ${models.length} 个模型，请选择后测试连接`
+  } catch (error) {
+    aiModelOptions.value = []
+    aiConfig.model = ''
+    aiModelsMessage.value = error instanceof AiClientError
+      ? error.message
+      : '获取模型失败，请检查接口配置'
+  } finally {
+    aiModelsLoading.value = false
   }
 }
 
@@ -943,22 +995,31 @@ onMounted(() => {
           </label>
           <label class="ai-setting-field">
             <span>接口格式</span>
-            <select v-model="aiConfig.format">
+            <select v-model="aiConfig.format" @change="clearAiModels">
               <option v-for="item in AI_FORMAT_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
             </select>
           </label>
           <label class="ai-setting-field ai-setting-wide">
             <span>接口地址</span>
-            <input v-model="aiConfig.baseUrl" type="url" placeholder="https://api.openai.com/v1 或完整接口地址" />
-          </label>
-          <label class="ai-setting-field">
-            <span>模型名称</span>
-            <input v-model="aiConfig.model" type="text" placeholder="例如 gpt-4o-mini" />
+            <input v-model="aiConfig.baseUrl" type="url" placeholder="https://api.openai.com/v1 或完整接口地址" @input="clearAiModels" />
           </label>
           <label class="ai-setting-field">
             <span>API 密钥</span>
             <input v-model="aiConfig.apiKey" type="password" autocomplete="off" placeholder="本地服务可留空" />
           </label>
+          <div class="ai-setting-field ai-setting-wide">
+            <span>模型名称</span>
+            <div class="ai-model-picker">
+              <select v-model="aiConfig.model" :disabled="aiModelsLoading" aria-label="选择模型">
+                <option value="" disabled>请先获取模型列表</option>
+                <option v-for="model in availableAiModels" :key="model" :value="model">{{ model }}</option>
+              </select>
+              <button type="button" :disabled="aiModelsLoading" @click="fetchAiModels">
+                {{ aiModelsLoading ? '获取中…' : '获取模型' }}
+              </button>
+            </div>
+            <small v-if="aiModelsMessage" class="ai-model-message" role="status">{{ aiModelsMessage }}</small>
+          </div>
           <label class="ai-setting-field">
             <span>温度</span>
             <input v-model.number="aiConfig.temperature" type="number" min="0" max="2" step="0.1" />
@@ -975,7 +1036,7 @@ onMounted(() => {
         <p class="ai-security-note">密钥只保存在当前浏览器的 localStorage。浏览器直连接口会让密钥暴露给当前页面，生产环境建议使用后端代理。</p>
         <div v-if="aiTestMessage" class="ai-test-message" role="status">{{ aiTestMessage }}</div>
         <div class="ai-settings-actions">
-          <button type="button" :disabled="aiTestLoading" @click="testAiConnection">{{ aiTestLoading ? '测试中…' : '测试连接' }}</button>
+          <button type="button" :disabled="aiTestLoading || aiModelsLoading || !aiConfig.model" @click="testAiConnection">{{ aiTestLoading ? '测试中…' : '测试连接' }}</button>
           <button type="button" class="compact-primary" @click="saveAiSettings">保存设置</button>
         </div>
       </section>

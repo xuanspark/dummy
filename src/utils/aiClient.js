@@ -73,6 +73,10 @@ function hasKnownEndpoint(value) {
   return /\/(chat\/completions|responses|api\/chat)$/.test(value)
 }
 
+function stripKnownChatEndpoint(value) {
+  return value.replace(/\/(chat\/completions|responses|api\/chat)$/, '')
+}
+
 export function resolveAiEndpoint(config) {
   const normalized = normalizeAiConfig(config)
   if (!normalized.baseUrl) {
@@ -88,6 +92,24 @@ export function resolveAiEndpoint(config) {
       ? '/api/chat'
       : '/chat/completions'
   return `${baseUrl}${path}`
+}
+
+export function resolveAiModelsEndpoint(config) {
+  const normalized = normalizeAiConfig(config)
+  if (!normalized.baseUrl) {
+    throw new AiClientError('请先填写 AI 接口地址', 'MISSING_BASE_URL')
+  }
+
+  const baseUrl = stripTrailingSlash(normalized.baseUrl)
+  if (normalized.format === 'ollama-chat') {
+    if (baseUrl.endsWith('/api/tags')) return baseUrl
+    const rootUrl = stripKnownChatEndpoint(baseUrl)
+    if (rootUrl.endsWith('/api')) return `${rootUrl}/tags`
+    return `${rootUrl}/api/tags`
+  }
+
+  if (baseUrl.endsWith('/models')) return baseUrl
+  return `${stripKnownChatEndpoint(baseUrl)}/models`
 }
 
 function toPrompt(context) {
@@ -227,6 +249,71 @@ async function readResponseBody(response) {
     return { output_text: text }
   }
 }
+
+export function extractAiModels(payload) {
+  const values = Array.isArray(payload?.data)
+    ? payload.data
+    : Array.isArray(payload?.models)
+      ? payload.models
+      : []
+
+  const models = values
+    .map((item) => {
+      if (typeof item === 'string') return item.trim()
+      if (!item || typeof item !== 'object') return ''
+      return String(item.id || item.name || item.model || '').trim()
+    })
+    .filter(Boolean)
+
+  return [...new Set(models)]
+}
+
+export async function requestAiModels({
+  config,
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  const normalized = normalizeAiConfig(config)
+  if (typeof fetchImpl !== 'function') {
+    throw new AiClientError('当前浏览器不支持网络请求', 'FETCH_UNAVAILABLE')
+  }
+
+  const endpoint = resolveAiModelsEndpoint(normalized)
+  const headers = {}
+  if (normalized.apiKey) headers.Authorization = `Bearer ${normalized.apiKey}`
+
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), normalized.timeoutMs)
+
+  try {
+    let response
+    try {
+      response = await fetchImpl(endpoint, {
+        method: 'GET',
+        headers,
+        signal: controller.signal,
+      })
+    } catch (error) {
+      if (error?.name === 'AbortError') {
+        throw new AiClientError('获取模型列表超时，请检查接口地址或网络', 'TIMEOUT')
+      }
+      throw new AiClientError('获取模型列表失败，可能是网络或跨域限制', 'NETWORK_ERROR')
+    }
+
+    if (!response?.ok) {
+      const detail = typeof response?.text === 'function'
+        ? await response.text().catch(() => '')
+        : ''
+      const suffix = detail ? `：${detail.slice(0, 120)}` : ''
+      throw new AiClientError(`获取模型列表接口返回 HTTP ${response?.status || '错误'}${suffix}`, 'HTTP_ERROR')
+    }
+
+    return extractAiModels(await readResponseBody(response))
+  } finally {
+    clearTimeout(timeoutId)
+  }
+}
+
+export const requestAiModelList = requestAiModels
 
 export async function requestAiRecommendation({
   config,

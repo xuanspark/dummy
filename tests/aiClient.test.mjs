@@ -3,14 +3,17 @@ import assert from 'node:assert/strict'
 
 import {
   AiClientError,
+  extractAiModels,
   extractAiReplyText,
   extractAiText,
   normalizeAiRecommendation,
   parseAiJsonText,
   requestAiChat,
   requestAiConnectionTest,
+  requestAiModels,
   requestAiRecommendation,
   resolveAiEndpoint,
+  resolveAiModelsEndpoint,
 } from '../src/utils/aiClient.js'
 import { getJointProfile } from '../src/utils/hardwareProfiles.js'
 
@@ -183,6 +186,76 @@ test('AI 测试连接会保留接口错误信息', async () => {
     (error) => error instanceof AiClientError
       && error.code === 'HTTP_ERROR'
       && error.message.includes('HTTP 503'),
+  )
+})
+
+test('AI 模型列表支持 OpenAI Chat、Responses 和 Ollama 接口', async () => {
+  const cases = [
+    {
+      format: 'openai-chat',
+      baseUrl: 'https://example.test/v1',
+      endpoint: 'https://example.test/v1/models',
+      payload: { data: [{ id: 'gpt-a' }, { id: 'gpt-b' }] },
+    },
+    {
+      format: 'openai-responses',
+      baseUrl: 'https://example.test/v1/responses',
+      endpoint: 'https://example.test/v1/models',
+      payload: { data: [{ id: 'response-a' }, { id: 'response-b' }] },
+    },
+    {
+      format: 'ollama-chat',
+      baseUrl: 'http://127.0.0.1:11434/api/chat',
+      endpoint: 'http://127.0.0.1:11434/api/tags',
+      payload: { models: [{ name: 'llama3' }, { name: 'qwen' }] },
+    },
+  ]
+
+  for (const item of cases) {
+    const models = await requestAiModels({
+      config: { ...config, format: item.format, baseUrl: item.baseUrl, apiKey: 'sk-test' },
+      fetchImpl: async (url, options) => {
+        assert.equal(url, item.endpoint)
+        assert.equal(options.method, 'GET')
+        assert.equal(options.body, undefined)
+        assert.equal(options.headers.Authorization, 'Bearer sk-test')
+        return response(item.payload)
+      },
+    })
+
+    assert.deepEqual(models, item.payload.data?.map((model) => model.id)
+      || item.payload.models.map((model) => model.name))
+  }
+})
+
+test('AI 模型列表会处理空列表、重复值和完整接口地址', async () => {
+  assert.equal(resolveAiModelsEndpoint({ ...config, baseUrl: 'https://example.test/v1' }), 'https://example.test/v1/models')
+  assert.equal(resolveAiModelsEndpoint({ ...config, baseUrl: 'https://example.test/v1/chat/completions' }), 'https://example.test/v1/models')
+  assert.equal(resolveAiModelsEndpoint({ ...config, format: 'openai-responses', baseUrl: 'https://example.test/v1/responses' }), 'https://example.test/v1/models')
+  assert.equal(resolveAiModelsEndpoint({ ...config, format: 'ollama-chat', baseUrl: 'http://127.0.0.1:11434' }), 'http://127.0.0.1:11434/api/tags')
+  assert.equal(resolveAiModelsEndpoint({ ...config, format: 'ollama-chat', baseUrl: 'http://127.0.0.1:11434/api' }), 'http://127.0.0.1:11434/api/tags')
+  assert.deepEqual(extractAiModels({ data: [{ id: 'gpt-a' }, { id: 'gpt-a' }, { id: '' }, 'gpt-b'] }), ['gpt-a', 'gpt-b'])
+
+  const models = await requestAiModels({
+    config: { ...config, apiKey: '' },
+    fetchImpl: async (_url, options) => {
+      assert.equal(options.headers.Authorization, undefined)
+      return response({ data: [] })
+    },
+  })
+  assert.deepEqual(models, [])
+})
+
+test('AI 模型列表请求会返回可识别的接口错误', async () => {
+  await assert.rejects(
+    requestAiModels({
+      config: { ...config, apiKey: 'sk-test' },
+      fetchImpl: async () => response({ error: 'invalid key' }, 401),
+    }),
+    (error) => error instanceof AiClientError
+      && error.code === 'HTTP_ERROR'
+      && error.message.includes('HTTP 401')
+      && error.message.includes('invalid key'),
   )
 })
 
