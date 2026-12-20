@@ -1149,13 +1149,12 @@ body {
 }
 
 .ai-chat-message p {
-  display: -webkit-box;
+  display: block;
   min-width: 0;
   margin: 0;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  text-overflow: ellipsis;
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .ai-chat-loading {
