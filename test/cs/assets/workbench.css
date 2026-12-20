@@ -754,7 +754,7 @@
 }
 .teaching-page {
   --teaching-header-height: 42px;
-  --teaching-footer-height: 38px;
+  --teaching-footer-height: 62px;
   --teaching-footer-border: 1px solid #829fb2;
   position: relative;
   min-width: 0;
@@ -1084,7 +1084,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  height: 58px;
+  height: 42px;
   padding: 4px 2px;
   color: #315269;
   background: #c9dce8;
@@ -1222,10 +1222,11 @@
 }
 .teaching-point-properties {
   display: grid;
-  grid-template-columns: max-content max-content max-content minmax(0, 1fr) max-content;
+  grid-template-columns: max-content max-content max-content minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 6px;
-  padding: 0 6px;
+  gap: 2px 8px;
+  padding: 2px 6px;
   border-top: var(--teaching-footer-border);
   color: #38566d;
   background: #e1ebf2;
@@ -1239,23 +1240,28 @@
 .teaching-point-properties > label input[type="number"] {
   width: 44px;
 }
+.teaching-point-properties > label input[name="point-dwell"] {
+  width: 64px;
+}
 .teaching-point-properties input[type="text"] {
   font-family: inherit;
   text-align: left;
 }
 .teaching-playback-inline {
   display: flex;
+  grid-column: 1 / -1;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
 }
 .teaching-playback-inline input {
   width: 35px;
 }
 .teaching-playback-inline select {
-  width: 48px;
+  width: 56px;
   text-align-last: center;
 }
 .teaching-playback-state {
+  margin-left: auto;
   min-width: 8em;
   text-align: right;
   white-space: nowrap;
