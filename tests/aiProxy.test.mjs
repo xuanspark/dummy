@@ -53,3 +53,42 @@ test('browser requests use the Rust proxy by default', async () => {
     globalThis.fetch = originalFetch
   }
 })
+
+test('Responses 格式经代理保留完整的 /v1/responses 地址和请求体', async () => {
+  const originalFetch = globalThis.fetch
+  const requests = []
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url, options })
+    return response({ output_text: '代理链路正常' })
+  }
+
+  try {
+    const reply = await requestAiChat({
+      config: {
+        ...config,
+        format: 'openai-responses',
+        baseUrl: 'https://example.test/v1/responses',
+      },
+      messages: [
+        { role: 'system', content: '请用中文回答。' },
+        { role: 'user', content: '请检查 Responses 链路。' },
+      ],
+    })
+
+    assert.equal(reply, '代理链路正常')
+    assert.equal(requests.length, 1)
+    assert.equal(requests[0].url, '/api/ai/chat')
+
+    const payload = JSON.parse(requests[0].options.body)
+    assert.equal(payload.endpoint, 'https://example.test/v1/responses')
+    assert.equal(payload.apiKey, 'proxy-key')
+    assert.equal(payload.body.model, 'proxy-model')
+    assert.deepEqual(payload.body.input, [
+      { role: 'system', content: '请用中文回答。' },
+      { role: 'user', content: '请检查 Responses 链路。' },
+    ])
+    assert.equal(payload.body.temperature, 0.2)
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
