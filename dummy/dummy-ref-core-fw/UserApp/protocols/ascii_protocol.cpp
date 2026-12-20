@@ -188,11 +188,18 @@ int LimitParameter(const char* text)
     if (!strcmp(key, "I_LIMIT")) return 2;
     return -1;
 }
-bool ValidLimit(int parameter, float value)
+bool ValidLimit(uint32_t node, int parameter, float value)
 {
     const float minimum[] = {1.0f / 51200.0f, 0, 0.001f};
-    const float maximum[] = {1000, 30, 3.3f};
-    return parameter >= 0 && parameter < 3 && value >= minimum[parameter] && value <= maximum[parameter];
+    const float maximum[] = {1000, 30, 0};
+    if (parameter < 0 || parameter >= 3) return false;
+    const float currentMaximum = node <= 3 ? 2.0f : 1.2f;
+    if (parameter == 2) return value >= minimum[parameter] && value <= currentMaximum;
+    return value >= minimum[parameter] && value <= maximum[parameter];
+}
+bool ValidPidValue(uint32_t value)
+{
+    return value <= 5000;
 }
 bool ReadLimits(CtrlStepMotor* const* motors, uint32_t first, uint32_t last, int parameter)
 {
@@ -202,14 +209,14 @@ bool ReadLimits(CtrlStepMotor* const* motors, uint32_t first, uint32_t last, int
         bool pending = false;
         bool complete = true;
         for (uint32_t n = first; n <= last; ++n) {
-            if (!motors[n]) continue;
-                for (int p = 0; p < 3; ++p) {
-                    if (parameter >= 0 && parameter != p) continue;
-                    // 每次读取都重新查询节点，禁止复用上一次限制参数。
-                    pending = true;
-                    complete = false;
-                    if (!motors[n]->QueryLimit(p)) osDelay(2);
-                }
+            if (!motors[n] || !motors[n]->isOnline) continue;
+            for (int p = 0; p < 3; ++p) {
+                if (parameter >= 0 && parameter != p) continue;
+                // 每次读取都重新查询节点，禁止复用上一次限制参数。
+                pending = true;
+                complete = false;
+                if (!motors[n]->QueryLimit(p)) osDelay(2);
+            }
         }
         if (complete) return true;
         if (!pending) return true;
@@ -217,7 +224,7 @@ bool ReadLimits(CtrlStepMotor* const* motors, uint32_t first, uint32_t last, int
         while (HAL_GetTick() < waitDeadline && HAL_GetTick() < deadline) {
             complete = true;
             for (uint32_t n = first; n <= last && complete; ++n) {
-                if (!motors[n]) continue;
+                if (!motors[n] || !motors[n]->isOnline) continue;
                 for (int p = 0; p < 3; ++p) {
                     if (parameter >= 0 && parameter != p) continue;
                     if (!(motors[n]->limitReceivedMask & (1u << p))) {
@@ -569,7 +576,7 @@ void Execute(const Message& message)
     }
     if (!strcmp(command, "!HD_I") && count == 2) {
         float current;
-        if (Number(arguments[1], current) && current > 0 && current <= 2) {
+        if (Number(arguments[1], current) && current > 0 && current <= 1.2f) {
             if (!ReadLimit(dummy.hand2, 2)) { Respond(output, "HD_I Error: read_failed"); return; }
             if (dummy.robotState != DummyRobot::STATE_NORMAL) { Respond(output, "HD_I Error: state=%s", dummy.StateName()); return; }
             dummy.hand2->current = fminf(current, dummy.hand2->limits[2]);
@@ -584,11 +591,11 @@ void Execute(const Message& message)
         int first = -1; float values[3] = {}; bool valid = node >= 1 && node <= 7;
         if (setLimit && count == 5) {
             for (int p = 0; p < 3; ++p)
-                valid = Number(arguments[p + 2], values[p]) && ValidLimit(p, values[p]) && valid;
+                valid = Number(arguments[p + 2], values[p]) && ValidLimit(node, p, values[p]) && valid;
         } else if ((setLimit && count == 4) || (legacyLimit >= 0 && count == 3)) {
             first = setLimit ? LimitParameter(arguments[2]) : legacyLimit;
             valid = first >= 0 && valid;
-            if (first >= 0) valid = Number(arguments[count - 1], values[first]) && ValidLimit(first, values[first]) && valid;
+            if (first >= 0) valid = Number(arguments[count - 1], values[first]) && ValidLimit(node, first, values[first]) && valid;
         } else valid = false;
         if (!valid) { Respond(output, "%s Error: bad_args", tag); return; }
         if (node == 7 && !dummy.motorJ[7]->isOnline) {
@@ -615,15 +622,16 @@ void Execute(const Message& message)
         uint32_t values[4] = {};
         bool valid = node >= 1 && node <= 7;
         if (setPid && count == 6) {
-            for (int p = 0; p < 4; ++p) if (!Unsigned(arguments[p + 2], values[p])) valid = false;
+            for (int p = 0; p < 4; ++p)
+                if (!Unsigned(arguments[p + 2], values[p]) || !ValidPidValue(values[p])) valid = false;
         } else if (setPid && count == 4) {
             first = Parameter(arguments[2]);
             valid = valid && first >= 0;
-            if (first >= 0 && !Unsigned(arguments[3], values[first])) valid = false;
+            if (first >= 0 && (!Unsigned(arguments[3], values[first]) || !ValidPidValue(values[first]))) valid = false;
         } else if (legacyPid && count == 3) {
             first = Parameter(command + 9);
             valid = valid && first >= 0;
-            if (first >= 0 && !Unsigned(arguments[2], values[first])) valid = false;
+            if (first >= 0 && (!Unsigned(arguments[2], values[first]) || !ValidPidValue(values[first]))) valid = false;
         } else valid = false;
         if (!valid) { Respond(output, "%s Error: bad_args", tag); return; }
         if (node == 7 && !dummy.motorJ[7]->isOnline) {

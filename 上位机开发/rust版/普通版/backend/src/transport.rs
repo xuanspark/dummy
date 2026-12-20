@@ -74,7 +74,7 @@ fn reply_tag(command: &str) -> &str {
         "!TEACH_DRAG" => "TeachDrag",
         "!TEACH_OFF" => "TeachOff",
         k if k.starts_with("!HD_") || k.starts_with("!RGB_") => &k[1..],
-        k if k.starts_with('&') => "Move",
+        k if k.starts_with('&') || k.starts_with('@') => "Move",
         _ => "",
     }
 }

@@ -53,11 +53,15 @@ def test_old_controller_and_drag_block_before_motion(device):
 
 
 @pytest.mark.parametrize("row", [
-    "0,0,90,0,0,0,10", "171,0,90,0,0,0,0,10", "0,0,90,0,0,0,-1,10",
+    "171,0,90,0,0,0,0,10", "0,0,90,0,0,0,-1,10",
     "0,0,90,0,0,0,0,0", "0,0,90,0,0,0,0,nan", "0,0,90,0,0,0,0,10\n!START"])
 def test_bad_group(row):
     with pytest.raises(ValueError):
         group_command(row)
+
+
+def test_seven_field_group_is_valid():
+    assert group_command("0,0,90,0,0,0,10") == "&0,0,90,0,0,0,10"
 
 
 def test_percent_command_identity():

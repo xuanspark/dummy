@@ -206,6 +206,18 @@ pub async fn run(
     Json(v): Json<Value>,
 ) -> Submitted {
     let program = app.store.program(id)?;
+    if program["points"].as_array().is_some_and(|points| {
+        points.iter().any(|point| {
+            point["hand_action"]
+                .as_str()
+                .is_some_and(|action| action != "none")
+        })
+    }) {
+        let status = app.ros.status().await;
+        if status.get("hand_online").is_some_and(|v| v == false) {
+            return Err(invalid("手爪节点离线，已禁用手爪功能"));
+        }
+    }
     let mut options: Run = parse(v)?;
     options.check(&program)?;
     submit(app, json!({"program":program,"options":options})).await
@@ -214,6 +226,12 @@ pub async fn run(
 pub async fn motion(State(app): State<Shared>, Json(v): Json<Value>) -> Submitted {
     let mut point: Point = parse(v)?;
     point.check()?;
+    if point.hand_action != "none" {
+        let status = app.ros.status().await;
+        if status.get("hand_online").is_some_and(|v| v == false) {
+            return Err(invalid("手爪节点离线，已禁用手爪功能"));
+        }
+    }
     let limit = app.store.settings(None)?["edit_speed_limit"]
         .as_f64()
         .ok_or_else(|| invalid("编辑限速无效"))?;

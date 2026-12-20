@@ -30,7 +30,7 @@ class FakeLink:
             lines = [f"GetJPos OK 0 0 90 0 0 0 {field}"]
         elif command == "#STATUS":
             online = "OL" if self.hand_online else "NL"
-            lines = ["Status OK STATE:NORMAL HAND_CAL:1 CLOSED:0 OPENED:-200", f"FW:1.10.1 HAND_PAIR:{self.pair}", "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0", f"HD[7] {online} age=2ms angle={self.hand_raw}", "Status End"]
+            lines = ["Status OK STATE:NORMAL HAND_CAL:1 CLOSED:0 OPENED:-200", f"FW:1.10.1 HAND_PAIR:{self.pair}", "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0", *(f"J[{node}] OL age=2ms angle=0" for node in range(1, 7)), f"HD[7] {online} age=2ms angle={self.hand_raw}", "Status End"]
         else:
             lines = ["Command OK"]
         return {"lines": lines}
@@ -157,7 +157,7 @@ def test_ambiguous_old_feedback_rejected(robot):
         robot.refresh()
 
 
-@pytest.mark.parametrize("field", ["H:1:101.00", "H:0:nan", "H:2:50", "H:1", "H:0", "", "H:-1", "H:0:NA", "H:1:NA"])
+@pytest.mark.parametrize("field", ["H:1:101.00", "H:0:nan", "H:2:50", "H:1", "H:0", "H:-1", "H:0:NA", "H:1:NA"])
 def test_invalid_joint_hand_feedback(robot, field):
     robot.link.hand_field = field
     with pytest.raises(ValueError):
@@ -370,13 +370,13 @@ def test_failed_control_retains_error_and_requires_review(robot):
     assert not robot.pending_operations
 
 
-def test_replay_rejects_offline_hand_before_sending_motion(robot):
+def test_replay_allows_six_axis_motion_with_offline_hand(robot, monkeypatch):
     robot.link.hand_online = False
-    point = SimpleNamespace(hand_action="none")
-    before = robot.link.commands.count("&0,0,90,0,0,0,5")
-    with pytest.raises(ValueError, match="设备未就绪"):
-        robot.execute(point, 1, None)
-    assert robot.link.commands.count("&0,0,90,0,0,0,5") == before
+    point = SimpleNamespace(joints_deg=[0, 0, 90, 0, 0, 0], speed=5, hand_action="none")
+    commands = []
+    monkeypatch.setattr(robot, "_motion", lambda command, control: commands.append(command))
+    robot.execute(point, 1, None)
+    assert commands == ["&0.00,0.00,90.00,0.00,0.00,0.00,5.00"]
 
 
 @pytest.mark.parametrize("command,waits_for_poll", [("!RESUME", True), ("!PAUSE", False), ("!STOP", False)])

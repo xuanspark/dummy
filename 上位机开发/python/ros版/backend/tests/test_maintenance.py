@@ -84,14 +84,13 @@ def test_online_all_uses_firmware_no_argument_query(device):
 
 
 @pytest.mark.parametrize("command,lines", [
-    ("#GETPID 7", ["J7  NL:", "KP:1", "KI:0", "GetPid OK STATE:NORMAL"]),
-    ("#GETPID 7", ["J7  OL:", "KP:1", "KI:0", "KD:9", "GetPid OK STATE:NORMAL"]),
-    ("#GETPID 7 KV", ["J6  OL:", "KV:1", "GetPid OK STATE:NORMAL"]),
-    ("#GETPID 7 KP", ["J7  OL:", "KP:1", "KP:1", "GetPid OK STATE:NORMAL"]),
-    ("#GETPID 7 KP", ["J7  OL:", "KP:1", "Other OK"]),
-    ("#GETLIMIT 1 ACC", ["GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 ACC:3.0", "GetLimit End"]),
-    ("#GETLIMIT 1", ["GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 SPEED:1 APPLIED:1", "GetLimit End"]),
-    ("#GETLIMIT 1 ACC", ["GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 ACC:3 APPLIED:nan", "GetLimit End"]),
+    ("#GETPID 7", ["J7 OL KP:1 KI:0 KD:9", "GetPid OK STATE:NORMAL"]),
+    ("#GETPID 7 KV", ["J7 OL KP:1", "GetPid OK STATE:NORMAL"]),
+    ("#GETPID 7 KP", ["J7 OL KP:1 KP:2", "GetPid OK STATE:NORMAL"]),
+    ("#GETPID 7 KP", ["J7 OL KP:1", "Other OK"]),
+    ("#GETLIMIT 1 ACC", ["GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 ACC:3.00", "GetLimit End"]),
+    ("#GETLIMIT 1", ["GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 SPEED:1.00/1.00 CURRENT:1.00/1.00", "GetLimit End"]),
+    ("#GETLIMIT 1 ACC", ["GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 ACC:nan/1.00", "GetLimit End"]),
 ])
 def test_partial_reply_never_reports_success_and_keeps_raw_lines(device, command, lines):
     device.link.replies[command] = lines
@@ -102,17 +101,16 @@ def test_partial_reply_never_reports_success_and_keeps_raw_lines(device, command
 
 
 def test_complete_parameter_and_applied_values(device):
-    all_pid = [line for node in range(1, 8)
-               for line in (f"J{node}  OL:", "KP:61", "KI:0", "KD:1", "KV:3")]
+    all_pid = [f"J{node} OL KP:61 KI:0 KD:1 KV:3" for node in range(1, 8)]
     device.link.replies["#GETPID all"] = [*all_pid, "GetPid OK STATE:NORMAL"]
-    device.link.replies["#GETPID 7 KP"] = ["J7  OL:", "KP:61", "GetPid OK STATE:NORMAL"]
+    device.link.replies["#GETPID 7 KP"] = ["J7 OL KP:61", "GetPid OK STATE:NORMAL"]
     # 旧配置即使高于新的写入上限，也应原样展示。
-    device.link.replies["#GETPID 4 KV"] = ["J4  OL:", "KV:6800", "GetPid OK STATE:NORMAL"]
+    device.link.replies["#GETPID 4 KV"] = ["J4 OL KP:1 KI:2 KD:3 KV:6800", "GetPid OK STATE:NORMAL"]
     device.link.replies["#GETLIMIT 7 CURRENT"] = [
-        "GetLimit Begin STATE:NORMAL", "LIMIT NODE:7 CURRENT:2.000000 APPLIED:2.000000", "GetLimit End",
+        "GetLimit Begin STATE:NORMAL", "LIMIT NODE:7 CURRENT:2.00/2.00", "GetLimit End",
     ]
     device.link.replies["#GETLIMIT 1 ACC"] = [
-        "GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 ACC:4.000000 APPLIED:1.000000", "GetLimit End",
+        "GetLimit Begin STATE:NORMAL", "LIMIT NODE:1 ACC:4.00/1.00", "GetLimit End",
     ]
     for command, lines in device.link.replies.items():
         assert device.command(command)["lines"] == lines
@@ -122,7 +120,7 @@ def test_complete_parameter_and_applied_values(device):
     ("#REBOOT", "ENABLED:0", "ENABLED:1"), ("#SETLIMIT 2 SPEED 3", "ACTIVE:0", "ACTIVE:1"),
     ("#SETPID 1 KI 2", "QUEUE:0", "QUEUE:1"), ("#CMDMODE 1", "FAULT:none", "FAULT:drive"),
     ("!HD_I 0.3", "TEACH_MODE:OFF", "TEACH_MODE:DRAG"), ("#OFFSET_J 1", "STATE:NORMAL", "STATE:TEACHING"),
-    ("!RGB_OFF", "HD[7] OL", "HD[7] NL"), ("!RGB_MODE 0", "age=4ms", "age=251ms"),
+    ("!RGB_OFF", "J[1] OL", "J[1] NL"), ("!RGB_MODE 0", "age=4ms", "age=251ms"),
 ])
 def test_maintenance_rechecks_feedback_before_any_write(device, command, field, changed):
     device.link.status = [line.replace(field, changed) for line in device.link.status]

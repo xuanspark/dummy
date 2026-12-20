@@ -21,19 +21,21 @@ def check_maintenance_ready(state):
             or state["state"] != "NORMAL" or state["fault"] != "none" or state["teaching"]
             or state["teach_mode"] != "OFF" or state.get("active_task_id") or state["active"] or state["queue"]):
         raise ValueError("维护操作需要设备已失能、未示教、无故障且任务和队列均为空")
-    nodes = state["nodes"]
-    if ([node["id"] for node in nodes] != list(range(1, 8))
+    nodes = [node for node in state["nodes"] if node["id"] <= 6]
+    if ([node["id"] for node in nodes] != list(range(1, 7))
             or any(not node["online"] or node["age_ms"] is None or node["age_ms"] > 250 for node in nodes)):
-        raise ValueError("维护操作需要七节点均在线且反馈年龄不超过 250 毫秒")
+        raise ValueError("维护操作需要六轴节点在线且反馈年龄不超过 250 毫秒")
 
 
 def check_parameter_reply(command, lines):
-    """固件即使丢失部分 PID 也会以 OK 结尾，按请求核对节点、字段和终止行。"""
+    """Validate the compact one-line PID and motion-limit responses."""
     name, *args = command.split()
     nodes = range(1, 8) if not args or args[0] == "all" else (int(args[0]),)
     fields = PID_FIELDS if name == "#GETPID" else LIMIT_BOUNDS
     expected = {(n, field) for n in nodes for field in (args[1:] or fields)}
     seen = set()
+    seen_nodes = set()
+    offline_nodes = set()
 
     def fail(reason):
         raise ValueError(f"{command} {reason}；原始回执：" + "；".join(lines))
@@ -41,36 +43,60 @@ def check_parameter_reply(command, lines):
     if name == "#GETPID":
         if not lines or not re.fullmatch(r"GetPid OK STATE:\S+", lines[-1]):
             fail("缺少有效的 PID 终止行")
-        node = None
-        headers = set()
         for line in lines[:-1]:
-            header = re.fullmatch(r"J([1-7])\s+(OL|NL):", line)
-            if header:
-                node = int(header[1])
-                if header[2] != "OL" or node not in nodes or node in headers:
-                    fail(f"节点 J{node} 离线、重复或与请求不符")
-                headers.add(node)
+            header = re.fullmatch(r"J([1-7])\s+(OL|NL)(?:\s+(.*))?", line)
+            if not header:
+                fail("PID 节点行格式错误")
+            node, status, payload = int(header[1]), header[2], header[3] or ""
+            if node not in nodes or node in seen_nodes:
+                fail(f"节点 J{node} 重复或与请求不符")
+            seen_nodes.add(node)
+            if status == "NL":
+                if payload:
+                    fail(f"离线节点 J{node} 不应包含 PID 参数")
+                offline_nodes.add(node)
                 continue
-            item = re.fullmatch(r"(KP|KI|KD|KV):(-?[0-9]+)", line)
-            if not item or (node, item[1]) in seen:
-                fail("PID 数据异常或重复")
-            seen.add((node, item[1]))
+            tokens = payload.split()
+            if not tokens or len(tokens) != len(set(tokens)):
+                fail(f"节点 J{node} PID 参数为空或重复")
+            for token in tokens:
+                item = re.fullmatch(r"(KP|KI|KD|KV):(-?[0-9]+)", token)
+                if not item or (node, item[1]) in seen or item[1] not in fields:
+                    fail("PID 数据异常或重复")
+                seen.add((node, item[1]))
     else:
         if (len(lines) < 2 or not re.fullmatch(r"GetLimit Begin STATE:\S+", lines[0])
                 or lines[-1] != "GetLimit End"):
             fail("缺少有效的运动限制起止行")
         for line in lines[1:-1]:
-            item = re.fullmatch(r"LIMIT NODE:([1-7]) (ACC|SPEED|CURRENT):(\S+) APPLIED:(\S+)", line)
-            if not item or (int(item[1]), item[2]) in seen:
-                fail("运动限制数据异常或重复")
-            try:
-                valid = all(math.isfinite(float(value)) for value in (item[3], item[4]))
-            except ValueError:
-                valid = False
-            if not valid:
-                fail("运动限制配置值或生效值无效")
-            seen.add((int(item[1]), item[2]))
-    if seen != expected:
+            item = re.fullmatch(r"LIMIT NODE:([1-7])\s+(.+)", line)
+            if not item:
+                fail("运动限制节点行格式错误")
+            node, payload = int(item[1]), item[2]
+            if node not in nodes or node in seen_nodes:
+                fail(f"节点 J{node} 重复或与请求不符")
+            seen_nodes.add(node)
+            if payload == "NL":
+                offline_nodes.add(node)
+                continue
+            tokens = payload.split()
+            if not tokens or len(tokens) != len(set(tokens)):
+                fail(f"节点 J{node} 运动限制参数为空或重复")
+            for token in tokens:
+                value = re.fullmatch(r"(ACC|SPEED|CURRENT):([^/]+)/([^/]+)", token)
+                if not value or (node, value[1]) in seen or value[1] not in fields:
+                    fail("运动限制数据异常或重复")
+                try:
+                    valid = all(math.isfinite(float(part)) for part in (value[2], value[3]))
+                except ValueError:
+                    valid = False
+                if not valid:
+                    fail("运动限制配置值或生效值无效")
+                seen.add((node, value[1]))
+    if seen_nodes != set(nodes):
+        fail("返回的节点不完整，或与请求不符")
+    missing = expected - seen
+    if missing and not all(node in offline_nodes for node, _ in missing):
         fail("返回的节点或参数不完整，或与请求不符")
 
 

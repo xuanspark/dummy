@@ -297,6 +297,7 @@ pub fn decode(position: &Value, status: &Value) -> Result<Value> {
         let Some(id) = label
             .strip_prefix("J[")
             .or_else(|| label.strip_prefix("HD["))
+            .or_else(|| label.strip_prefix("HAND["))
             .and_then(|s| s.parse::<u8>().ok())
         else {
             continue;
