@@ -699,10 +699,10 @@ body {
 
 .compact-context {
   display: grid;
-  grid-template-columns: 68px 158px 112px 88px 154px 94px 86px;
-  gap: 4px;
+  grid-template-columns: 66px 174px 108px 84px 142px 90px 76px;
+  gap: 8px;
   align-items: center;
-  padding: 0 8px;
+  padding: 0 5px;
   background: #d5e4ed;
 }
 
@@ -748,8 +748,12 @@ body {
 }
 
 .compact-context select {
+  min-width: 0;
+  overflow: hidden;
   padding-inline: 2px;
-  font-size: 10px;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .compact-metric strong {
