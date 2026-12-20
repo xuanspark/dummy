@@ -1,0 +1,36 @@
+{
+  "started": "2026-12-20 06:09:31 UTC",
+  "ended": "2026-12-20 06:18:27 UTC",
+  "scope": "浏览器MCP键鼠实机只读验收；未执行运动，等待现场运动范围确认",
+  "device": "/dev/ttyACM0 · REF 1.1 CDC Interface",
+  "connected_versions": [
+    "Python ROS",
+    "Rust ROS"
+  ],
+  "offline_versions": [
+    "Python普通版（Windows未识别主控）",
+    "Rust普通版（Windows未识别主控）"
+  ],
+  "status": "STATE:NORMAL; FAULT:none; ENABLED:0; HOMED:0; ACTIVE:0; QUEUE:0; 7/7在线; CAN_DROP:0; TEC:0; REC:0; WARN:0; PASSIVE:0; OFFLINE:0",
+  "queries": [
+    "#STATUS",
+    "#GETJPOS",
+    "#GETLPOS",
+    "#GETSPEED",
+    "#GETCMDMODE",
+    "#ONLINE",
+    "#GETLIMIT",
+    "#GETPID",
+    "#ONLINE 7",
+    "#GETLIMIT 7 CURRENT",
+    "#GETPID 7 KV",
+    "终端输入 #GETCMDMODE"
+  ],
+  "speed": "45.00",
+  "mode": "2 · 可中断点位",
+  "limits": "J1 ACC10 SPD30 CUR2; J2 ACC10 SPD30 CUR1; J3 ACC10 SPD30 CUR1; J4 ACC20 SPD30 CUR1; J5 ACC20 SPD30 CUR1; J6 ACC10 SPD30 CUR1; J7 ACC100 SPD30 CUR1",
+  "filtered": "J7在线；J7电流1.000000；J7 KV80",
+  "terminal": "GetCmdMode OK MODE:2 NAME:可中断点位 RATIO:1.00 STATE:NORMAL",
+  "light": "RGB_ON OK then RGB_OFF OK; final RGB_ENABLED:0 RGB_MODE:8",
+  "anomaly": "连接后短暂出现一次“设备反馈已过期”提示；随后#STATUS实时回读正常，待后续观察"
+}
