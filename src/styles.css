@@ -483,7 +483,7 @@ code {
   }
 }
 
-/* 复用五块布局的 750 × 700 页面尺寸和居中方式。 */
+/* 五块布局使用 800 × 800 页面尺寸并保持居中。 */
 html,
 body,
 #app {
@@ -498,7 +498,7 @@ html {
 }
 
 body {
-  min-width: 750px;
+  min-width: 320px;
   min-height: 100vh;
   overflow: hidden;
   background: #d7e2ea;
@@ -507,9 +507,8 @@ body {
 #app {
   display: grid;
   height: 100vh;
-  min-width: 750px;
+  min-width: 320px;
   min-height: 0;
-  padding-block: clamp(0px, (100vh - 700px) / 2, 28px);
   place-items: center;
   background: #d7e2ea;
   box-sizing: border-box;
@@ -518,8 +517,8 @@ body {
 .app-shell {
   display: grid;
   position: relative;
-  width: min(750px, calc(100vw - 24px));
-  height: min(700px, calc(100vh - 20px));
+  width: min(800px, 100vw);
+  height: min(800px, 100vh);
   grid-template-rows: 30px 50px 180px minmax(0, 1fr) 250px;
   max-width: none;
   min-width: 0;
