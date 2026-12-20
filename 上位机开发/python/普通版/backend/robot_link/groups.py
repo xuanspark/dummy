@@ -126,23 +126,3 @@ def motion_result(command, lines, state):
     if not match or match[1] != state["state"]:
         raise ValueError("七字段运动完成回执与设备状态不符")
     return {"motion_type": "joint" if command.startswith("&") else "cartesian"}
-
-
-def cartesian_result(command, lines, state):
-    fields = command[1:].split(",")
-    if len(fields) != 8:
-        return motion_result(command, lines, state)
-    action, amount, opening = hand_field(fields[6])
-    match = re.fullmatch(r"Move OK STATE:(NORMAL|TEACHING) ACTION:(\S+) (\S+)", lines[-1] if lines else "")
-    if not match or match[1] != state["state"] or match[2] != fields[6]:
-        raise ValueError("笛卡尔联动完成回执与请求不符")
-    actual, measured = hand_feedback(match[3])
-    if opening is not None:
-        percent = state["hand_percent"]
-        if (actual != action or measured is None or abs(measured - opening) > 2
-                or percent is None or not math.isfinite(percent) or abs(percent - opening) > 2):
-            raise ValueError("手爪开度回读与目标不符")
-    elif actual != action and (action, actual) != (2, 0):
-        raise ValueError("手爪未达到动作要求")
-    return {"motion_type": "cartesian", "hand_action_code": action, "hand_amount": amount,
-            "target_opening": opening, "hand_state": actual, "empty_grip": action == 2 and actual == 0}

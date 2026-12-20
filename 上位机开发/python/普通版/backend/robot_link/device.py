@@ -15,7 +15,7 @@ from .transport import SerialLink
 from .teaching import check_start, parse_point, require_home, target_mode
 from .interfaces import DeviceTransport
 from .groups import (
-    JOINT_LIMITS, cartesian_command, cartesian_result, check_group_ready, check_hand_ready,
+    JOINT_LIMITS, cartesian_command, check_group_ready, check_hand_ready,
     group_command, group_result, hand_feedback, motion_result,
 )
 from .maintenance import (
