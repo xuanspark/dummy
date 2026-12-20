@@ -1,25 +1,33 @@
 use crate::device::{list_usb_ports, DeviceSession, PortInfo, DEFAULT_BAUDRATE};
 use crate::protocol::DeviceStatus;
 use axum::{
+    body::Body,
     extract::State,
     http::{header, HeaderValue, Method, StatusCode},
-    response::IntoResponse,
+    response::{IntoResponse, Response},
     routing::{get, post},
     Json, Router,
 };
+use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 use tower_http::cors::{AllowOrigin, CorsLayer};
 
 pub struct AppState {
     pub session: Mutex<Option<Arc<DeviceSession>>>,
+    pub http_client: Client,
 }
 
 impl AppState {
     pub fn new() -> Self {
         Self {
             session: Mutex::new(None),
+            http_client: Client::builder()
+                .timeout(Duration::from_secs(120))
+                .build()
+                .expect("failed to build AI HTTP client"),
         }
     }
 }
@@ -57,6 +65,15 @@ struct ErrorResponse {
     fallback: bool,
 }
 
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AiProxyRequest {
+    endpoint: String,
+    #[serde(rename = "apiKey", default)]
+    api_key: String,
+    body: Option<Value>,
+}
+
 pub fn build_router(state: Arc<AppState>) -> Router {
     let cors = CorsLayer::new()
         .allow_origin(AllowOrigin::list([
@@ -72,6 +89,8 @@ pub fn build_router(state: Arc<AppState>) -> Router {
         .route("/api/device/disconnect", post(disconnect))
         .route("/api/device/status", get(status))
         .route("/api/device/parameters", get(parameters))
+        .route("/api/ai/models", post(ai_models))
+        .route("/api/ai/chat", post(ai_chat))
         .with_state(state)
         .layer(cors)
 }
@@ -83,6 +102,76 @@ async fn health() -> Json<Value> {
         "version": env!("CARGO_PKG_VERSION"),
         "readOnly": true,
     }))
+}
+
+fn parse_ai_endpoint(value: &str) -> Result<reqwest::Url, ApiError> {
+    let endpoint = reqwest::Url::parse(value.trim())
+        .map_err(|_| ApiError::bad_request("AI 接口地址无效"))?;
+    if !matches!(endpoint.scheme(), "http" | "https") {
+        return Err(ApiError::bad_request("AI 接口地址必须使用 HTTP 或 HTTPS"));
+    }
+    Ok(endpoint)
+}
+
+fn add_ai_authorization(request: reqwest::RequestBuilder, api_key: &str) -> reqwest::RequestBuilder {
+    if api_key.trim().is_empty() {
+        request
+    } else {
+        request.bearer_auth(api_key.trim())
+    }
+}
+
+async fn forward_ai_response(response: reqwest::Response) -> Response {
+    let status = StatusCode::from_u16(response.status().as_u16())
+        .unwrap_or(StatusCode::BAD_GATEWAY);
+    let content_type = response
+        .headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("application/json");
+    let body = response.text().await.unwrap_or_default();
+
+    Response::builder()
+        .status(status)
+        .header(header::CONTENT_TYPE, content_type)
+        .body(Body::from(body))
+        .unwrap_or_else(|_| Response::new(Body::from("AI 上游响应无法返回")))
+}
+
+async fn ai_models(
+    State(state): State<Arc<AppState>>,
+    Json(payload): Json<AiProxyRequest>,
+) -> Result<Response, ApiError> {
+    let endpoint = parse_ai_endpoint(&payload.endpoint)?;
+    let request = add_ai_authorization(state.http_client.get(endpoint), &payload.api_key);
+    let response = request
+        .send()
+        .await
+        .map_err(|error| ApiError::bad_gateway(format!("AI 模型列表请求失败：{error}")))?;
+    Ok(forward_ai_response(response).await)
+}
+
+async fn ai_chat(
+    State(state): State<Arc<AppState>>,
+    Json(payload): Json<AiProxyRequest>,
+) -> Result<Response, ApiError> {
+    let endpoint = parse_ai_endpoint(&payload.endpoint)?;
+    let body = payload
+        .body
+        .ok_or_else(|| ApiError::bad_request("AI 请求内容不能为空"))?;
+    let request = add_ai_authorization(
+        state
+            .http_client
+            .post(endpoint)
+            .header(header::CONTENT_TYPE, "application/json")
+            .json(&body),
+        &payload.api_key,
+    );
+    let response = request
+        .send()
+        .await
+        .map_err(|error| ApiError::bad_gateway(format!("AI 请求失败：{error}")))?;
+    Ok(forward_ai_response(response).await)
 }
 
 async fn ports() -> Result<Json<PortsResponse>, ApiError> {
