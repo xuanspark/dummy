@@ -710,10 +710,11 @@ body {
 .compact-metric {
   display: grid;
   min-width: 0;
-  height: 30px;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px;
-  align-items: center;
+  height: 42px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 12px 24px;
+  gap: 1px;
+  align-content: center;
   padding: 2px 4px;
   border: 1px solid #aec4d1;
   border-radius: 4px;
@@ -724,6 +725,10 @@ body {
 .compact-field > span,
 .compact-metric > span {
   color: #4b6272;
+  overflow: hidden;
+  font-size: 9px;
+  line-height: 12px;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 

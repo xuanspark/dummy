@@ -106,6 +106,8 @@ const profile = computed(() => getJointProfile(selectedJoint.value))
 const currentErrors = computed(() => validateTuningForm(tuningForm, profile.value))
 const profileForAnalysis = computed(() => ({
   ...profile.value,
+  motor: selectedMotor.value,
+  reducer: selectedReducer.value,
   ratio: Number(tuningForm.reducerRatio),
 }))
 const jointNumber = computed(() => Number(selectedJoint.value.replace('J', '')))
@@ -159,34 +161,19 @@ function applyProfileDefaults() {
 
 function handleJointChange(nextJoint) {
   selectedJoint.value = nextJoint
-  applyProfileDefaults()
+  Object.assign(tuningForm, getJointProfile(nextJoint).defaults)
+  analysisResult.value = null
+  previousSnapshot.value = null
   resetChat()
   runAnalysis()
 }
 
 function handleHardwareChange(field, value) {
-  const current = {
-    motor: field === 'motor' ? value : selectedMotor.value,
-    reducer: field === 'reducer' ? value : selectedReducer.value,
-    ratio: field === 'ratio' ? Number(value) : Number(tuningForm.reducerRatio),
-  }
-  const candidates = HARDWARE_PRESETS.filter((preset) => {
-    if (field === 'motor') return preset.motor === current.motor
-    if (field === 'reducer') return preset.reducer === current.reducer
-    return preset.ratio === current.ratio
-  })
-  const nextPreset = candidates.find((preset) => (
-    preset.motor === current.motor
-    && preset.reducer === current.reducer
-    && preset.ratio === current.ratio
-  ))
-    || candidates.find((preset) => preset.motor === current.motor)
-    || candidates.find((preset) => preset.reducer === current.reducer)
-    || candidates.find((preset) => preset.ratio === current.ratio)
-    || candidates[0]
-
-  if (!nextPreset) return
-  applyHardwarePreset(nextPreset, false)
+  if (field === 'motor') selectedMotor.value = value
+  if (field === 'reducer') selectedReducer.value = value
+  if (field === 'ratio') tuningForm.reducerRatio = Number(value)
+  analysisResult.value = null
+  previousSnapshot.value = null
   resetChat()
   runAnalysis()
 }
@@ -707,13 +694,18 @@ function loadPlan() {
   try {
     const record = JSON.parse(raw)
     selectedJoint.value = record.joint || 'J1'
-    applyProfileDefaults()
+    const fallbackPreset = getHardwarePresetForJoint(selectedJoint.value)
+    const savedHardware = record.hardware || {}
+    selectedMotor.value = savedHardware.motor || fallbackPreset.motor
+    selectedReducer.value = savedHardware.reducer || fallbackPreset.reducer
     symptom.value = record.symptom || 'jitter'
     severity.value = record.severity || 'moderate'
     motionState.value = record.motionState || 'stationary'
     const savedParameters = { ...(record.currentParameters || {}) }
-    delete savedParameters.reducerRatio
-    Object.assign(tuningForm, savedParameters)
+    Object.assign(tuningForm, {
+      ...savedParameters,
+      reducerRatio: Number(savedHardware.ratio ?? savedParameters.reducerRatio ?? fallbackPreset.ratio),
+    })
     savedAt.value = record.savedAt || ''
     analysisResult.value = record.recommendation || null
     analysisSource.value = record.recommendation?.source || '本地分析'
