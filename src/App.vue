@@ -579,6 +579,7 @@ const availableAiModels = computed(() => {
 function clearAiModels() {
   aiModelOptions.value = []
   aiModelsMessage.value = ''
+  aiConfig.model = ''
 }
 
 function loadAiSettings() {
@@ -1005,7 +1006,7 @@ onMounted(() => {
           </label>
           <label class="ai-setting-field">
             <span>API 密钥</span>
-            <input v-model="aiConfig.apiKey" type="password" autocomplete="off" placeholder="本地服务可留空" />
+            <input v-model="aiConfig.apiKey" type="password" autocomplete="off" placeholder="本地服务可留空" @input="clearAiModels" />
           </label>
           <div class="ai-setting-field ai-setting-wide">
             <span>模型名称</span>
