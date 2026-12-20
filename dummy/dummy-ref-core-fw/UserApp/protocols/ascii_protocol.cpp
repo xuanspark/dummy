@@ -450,11 +450,14 @@ void Execute(const Message& message)
                 const uint32_t received = motor->lastResponseTick;
                 const uint32_t age = HAL_GetTick() - received;
                 char angle[24];
+                const bool expectedHandStall = n == 7 && dummy.IsExpectedHandStall();
                 if (n == 7 && !std::isfinite(measured)) strcpy(angle, "NA");
                 else FormatFixed(angle, sizeof(angle), n == 7 ? measured : motor->angle, 2);
-                Respond(output, "%s[%d] %s age=%lums angle=%s finished=%u stalled=%u", n == 7 ? "HD" : "J", n,
+                Respond(output, "%s[%d] %s age=%lums angle=%s finished=%u stalled=%u%s", n == 7 ? "HD" : "J", n,
                     motor->isOnline ? "OL" : "NL", motor->isOnline ? static_cast<unsigned long>(age) : 0xfffffffful,
-                    angle, motor->state == CtrlStepMotor::FINISH, motor->isStalled);
+                    angle, motor->state == CtrlStepMotor::FINISH,
+                    expectedHandStall ? 0u : unsigned(motor->isStalled),
+                    expectedHandStall ? " expected_stall=1" : "");
             }
             Respond(output, "Status End");
         } else if (!strcmp(command, "#GETJPOS") || !strcmp(command, "#GETLPOS")) {

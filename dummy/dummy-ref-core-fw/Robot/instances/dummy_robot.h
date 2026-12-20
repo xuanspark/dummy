@@ -350,6 +350,8 @@ public:
     bool EditInterrupted() const { return (teachMode == TEACH_EDIT || groupActive) && editEpoch != stopEpoch; }
     int HandFeedback() const;
     const char* ReadHandFeedback(char (&out)[16], float* opening = nullptr, float* raw = nullptr) const;
+    // 保留驱动原始堵转位，同时标记已确认的末端或夹持堵转。
+    bool IsExpectedHandStall() const;
     void RecordedAction(char* text, size_t capacity, float percent, int actual) const;
     bool GroupReady(int action, int amount);
     bool RunGroupHand(int action, int amount);

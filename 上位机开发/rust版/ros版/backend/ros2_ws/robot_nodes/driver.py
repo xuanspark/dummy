@@ -188,7 +188,7 @@ class DriverNode(Node):
             if not 0 <= node <= 7:
                 raise ValueError("节点必须为 0～7，0 表示全部节点")
             # 独立模拟节点不依赖串口包。全节点写入先按最严格的节点校验，避免只写入前三轴。
-            limits = {"ACC": (1 / 51200, 100), "SPEED": (0, 30),
+            limits = {"ACC": (1 / 51200, 1000), "SPEED": (0, 30),
                       "CURRENT": (0.001, 2 if 1 <= node <= 3 else 1.2)}
             if name in limits:
                 value = finite_number(request.value, name, *limits[name])

@@ -38,14 +38,14 @@ export function parameterIssue(name, node, args) {
     return values.every(value => /^\d+$/.test(value) && Number(value) <= pidMax)
       ? '' : `PID 参数必须为 0～${pidMax} 的整数`
   }
-  const bounds = { ACC: [1 / 51200, 100], SPEED: [0, 30], CURRENT: [0.001, currentLimit(node)] }
+  const bounds = { ACC: [1 / 51200, 1000], SPEED: [0, 30], CURRENT: [0.001, currentLimit(node)] }
   for (const [index, field] of keys.entries()) {
     const [min, max] = bounds[field]
     const value = Number(values[index])
     if (!Number.isFinite(value) || value < min || value > max) {
       if (field === 'SPEED') return 'SPD 电机限速为 0～30 转/秒'
       if (field === 'CURRENT') return `CUR 电流限制为 0.001～${max} A`
-      return 'ACC 电机加速度限制为 0.00001953125～100；1000 仅为固件协议边界'
+      return 'ACC 电机加速度限制为 0.00001953125～1000；物理安全上限需通过实机测试确认'
     }
   }
   return ''

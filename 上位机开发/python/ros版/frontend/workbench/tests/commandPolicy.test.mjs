@@ -36,7 +36,8 @@ test('批量写入先检查最小限流；单节点、整组和终端都遵守�
     assert.match(commandIssue(idle, `#SETLIMIT ${node} CURRENT ${max + 0.001}`), /CUR/)
   }
   assert.match(commandIssue(idle, '#SETLIMIT 1 SPEED 50'), /SPD/)
-  assert.match(commandIssue(idle, '#SETLIMIT 1 101 30 2'), /ACC/)
+  assert.equal(commandIssue(idle, '#SETLIMIT 1 100 30 2'), '')
+  assert.match(commandIssue(idle, '#SETLIMIT 1 1001 30 2'), /ACC/)
   assert.equal(commandIssue(idle, '#SETPID 1 5000 5000 5000 5000'), '')
   assert.match(commandIssue(idle, '#SETPID 1 0 0 0 5001'), /5000/)
   assert.match(commandIssue(idle, '#SETPID 1 KP 1.2'), /整数/)

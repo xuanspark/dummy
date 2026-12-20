@@ -551,7 +551,7 @@ bool DummyRobot::Startup()
     for (uint8_t n = 1; n <= 6; ++n)
         if (!CheckNodeOnline(n)) armOnline = false;
     if (!armOnline) return false;
-    const bool handOnline = CheckNodeOnline(7);
+    bool handOnline = CheckNodeOnline(7);
     while (robotState != STATE_NORMAL) osDelay(5);
     // 先发送失能清除子板 CAN 安全停机锁存，再重新使能进入运动状态。
     disableAuthorized = true;
@@ -564,6 +564,9 @@ bool DummyRobot::Startup()
     if (!handOnline) hand2->enabledFlag = false;
     isHomed = false;
     if (!Resting()) return false;
+    // 启动初次探测可能早于 J7 子板恢复响应，回零后再探测一次并补足手爪使能。
+    if (!handOnline || !motorJ[7]->isOnline) handOnline = CheckNodeOnline(7);
+    if (handOnline && !hand2->isEnabled() && !SetHandEnable(true)) return false;
     // 只有显式 START 才建立缺失的手爪多圈参考；查询和上电初始化不驱动手爪。
     if (handOnline && !HasHandReference()) {
         if (!handCalibrationValid) {
@@ -840,6 +843,24 @@ int DummyRobot::HandFeedback() const
     return GroupAction::feedback(hand2->angle, hand2->ClosedAngle, hand2->OpenedAngle,
                                  hand2->isEnabled() && hand2->isStalled,
                                  hand2->GetState() == StepHand::HS_GRIPPED);
+}
+
+bool DummyRobot::IsExpectedHandStall() const
+{
+    if (!motorJ[7]->isOnline || !hand2->isStalled || hand2->state != CtrlStepMotor::FINISH)
+        return false;
+    switch (hand2->confirmedHold) {
+        case HandRelease::Hold::CurrentClosed:
+        case HandRelease::Hold::CurrentOpen:
+            // 电流夹持的堵转就是动作完成条件，底层仍保留原始 stalled 位。
+            return true;
+        case HandRelease::Hold::PositionClosed:
+            return HandPosition::withinEndpoint(0, hand2->angle - hand2->ClosedAngle);
+        case HandRelease::Hold::PositionOpen:
+            return HandPosition::withinEndpoint(100, hand2->angle - hand2->OpenedAngle);
+        default:
+            return false;
+    }
 }
 
 const char* DummyRobot::ReadHandFeedback(char (&out)[16], float* opening, float* raw) const
