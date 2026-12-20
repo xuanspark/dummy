@@ -16,7 +16,7 @@ pub struct Bridge {
 
 impl Bridge {
     pub fn new() -> Self {
-        let url = std::env::var("T3_ROS_URL").unwrap_or_else(|_| "http://127.0.0.1:8018".into());
+        let url = std::env::var("T3_ROS_URL").unwrap_or_else(|_| "http://127.0.0.1:18018".into());
         Self {
             address: endpoint(&url),
         }
