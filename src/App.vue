@@ -146,6 +146,33 @@ const parameterFields = [
   { field: 'kv', label: 'KV', unit: '', step: '1' },
 ]
 
+const PIDV_FIELDS = Object.freeze(['kp', 'ki', 'kd', 'kv'])
+
+const recommendationRows = computed(() => {
+  if (!analysisResult.value) return []
+
+  const changedRows = analysisResult.value.changes || []
+  const changedByField = new Map(changedRows.map((change) => [change.field, change]))
+  const pidvRows = PIDV_FIELDS.map((field) => {
+    const changed = changedByField.get(field)
+    if (changed) return changed
+
+    const before = tuningForm[field]
+    const after = analysisResult.value.next?.[field] ?? before
+    return {
+      field,
+      label: parameterLabel(field),
+      unit: '',
+      before,
+      after,
+      delta: 0,
+      direction: '保持',
+    }
+  })
+  const otherRows = changedRows.filter((change) => !PIDV_FIELDS.includes(change.field))
+  return [...pidvRows, ...otherRows]
+})
+
 function applyHardwarePreset(preset, resetParameters = true) {
   const nextJoint = preset.joints.includes(selectedJoint.value) ? selectedJoint.value : preset.joints[0]
   selectedJoint.value = nextJoint
@@ -912,9 +939,10 @@ onMounted(() => {
       </div>
       <div v-if="analysisResult" class="compact-recommendation-body">
         <div class="compact-warning" :title="analysisResult.warning">{{ analysisResult.warning }}</div>
+        <div class="compact-recommendation-caption">PIDV 参数建议，未变化项显示“保持”</div>
         <div class="compact-change-table">
           <div class="compact-change-row compact-change-header"><span>参数</span><span>原值</span><span>建议值</span><span>方向</span></div>
-          <div v-for="change in analysisResult.changes" :key="change.field" class="compact-change-row">
+          <div v-for="change in recommendationRows" :key="change.field" class="compact-change-row">
             <span>{{ change.label }}</span>
             <b>{{ change.before }}</b>
             <b class="compact-after-value">{{ change.after }}</b>
