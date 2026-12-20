@@ -394,7 +394,6 @@ void Execute(const Message& message)
             char feedback[16];
             float measured;
             const char* reason = dummy.ReadHandFeedback(feedback, nullptr, &measured);
-            const bool handValid = reason == nullptr;
             bool abnormal = !armOnline || dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP ||
                 strcmp(fault.reason, "none") != 0 || dummy.canDroppedFrames != 0;
             for (int n = 1; n <= 6; ++n)
@@ -406,9 +405,9 @@ void Execute(const Message& message)
                 can1Ctx.tx_error_cnt || (currentEsr & (CAN_ESR_TEC | CAN_ESR_REC | CAN_ESR_EWGF |
                 CAN_ESR_EPVF | CAN_ESR_BOFF)) != 0;
 #endif
-            Respond(output, "Status OK STATE:%s ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu HAND_VALID:%u HAND_CAL:%u HAND_REF:%u HAND_REASON:%s CLOSED:%.2f OPENED:%.2f",
+            Respond(output, "Status OK STATE:%s ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu HAND_CAL:%u HAND_REF:%u HAND_REASON:%s CLOSED:%.2f OPENED:%.2f",
                     dummy.StateName(), dummy.IsEnabled(), dummy.IsHomed(), active,
-                    active && pending ? pending - 1 : pending, handValid,
+                    active && pending ? pending - 1 : pending,
                     dummy.IsHandCalibrationValid(), unsigned(dummy.HasHandReference()),
                     reason ? reason : "none", dummy.hand2->ClosedAngle, dummy.hand2->OpenedAngle);
             Respond(output, "FW:%s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1 HAND_PAIR:2",
