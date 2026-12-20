@@ -49,11 +49,11 @@ def test_program_speed_is_separate_from_point_speed(client, point_data):
     task_id = client.post(f"/api/programs/{program['id']}/run", json={}).json()["task_id"]
     assert wait_task(client, task_id, {"succeeded"})["state"] == "succeeded"
     commands = client.app.state.runtime.device.commands
-    assert [command.rsplit(",", 1)[-1] for command in commands] == ["12.0000", "12.0000"]
+    assert [command.rsplit(",", 1)[-1] for command in commands] == ["12.00", "12.00"]
     client.put("/api/settings", json={"edit_speed_limit": 100})
     single_id = client.post("/api/motion", json={**first, "speed": 2}).json()["task_id"]
     assert wait_task(client, single_id, {"succeeded"})["state"] == "succeeded"
-    assert client.app.state.runtime.device.commands[-1].rsplit(",", 1)[-1] == "2.0000"
+    assert client.app.state.runtime.device.commands[-1].rsplit(",", 1)[-1] == "2.00"
 
 
 def test_disabled_device_cannot_create_a_task(client, point_data):
