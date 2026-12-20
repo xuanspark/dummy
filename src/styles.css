@@ -577,7 +577,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: 6px;
   padding: 0 8px;
   background: #e1ecf4;
   line-height: 1;
@@ -590,11 +590,21 @@ body {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 7px;
+  gap: 4px;
+}
+
+.compact-brand {
+  flex: 0 0 auto;
 }
 
 .compact-header-actions {
-  margin-left: 8px;
+  flex: 0 0 auto;
+  margin-left: 2px;
+}
+
+.compact-header-status {
+  flex: 0 0 auto;
+  font-size: 9px;
 }
 
 .compact-window-status {
@@ -609,8 +619,9 @@ body {
 .compact-window-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-left: auto;
+  flex: 0 0 auto;
+  gap: 3px;
+  margin-left: 2px;
 }
 
 .compact-brand-mark {
@@ -626,13 +637,13 @@ body {
 
 .compact-brand strong {
   color: #385469;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .compact-brand small,
 .compact-header-status {
   color: #4f6677;
-  font-size: 10px;
+  font-size: 9px;
 }
 
 .compact-header-status b {
@@ -649,12 +660,12 @@ body {
 .compact-recommendation-actions button,
 .compact-command-row button {
   min-height: 22px;
-  padding: 2px 8px;
+  padding: 2px 5px;
   border: 1px solid #9eb8c7;
   border-radius: 4px;
   color: #315a73;
   background: #f7fbfe;
-  font-size: 10px;
+  font-size: 9px;
 }
 
 .compact-header-actions button:hover,
