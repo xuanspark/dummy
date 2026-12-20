@@ -6,8 +6,8 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$junctionRoot = 'D:\pcalc'
-$targetRoot = 'D:\pcalc-target-gnu'
+$junctionRoot = Join-Path $env:SystemDrive 'parameter-calculator-source'
+$targetRoot = Join-Path $env:SystemDrive 'parameter-calculator-target-gnu'
 $toolchain = 'stable-x86_64-pc-windows-gnu'
 
 if (-not (Test-Path $junctionRoot)) {
