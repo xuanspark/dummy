@@ -1083,14 +1083,32 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
                     return false;
                 }
                 handReferenced = true;
+                const auto sendOpenHold = [&]() {
+                    constexpr uint8_t maxAttempts = 3;
+                    for (uint8_t attempt = 0; attempt < maxAttempts; ++attempt) {
+                        if (seenStop != stopEpoch || robotState == STATE_EMERGENCY_STOP) {
+                            motionFault.reason = "hand_interrupted";
+                            motionFault.node = 7;
+                            return false;
+                        }
+                        if (hand2->HoldWithCurrent(false)) {
+                            if (seenStop == stopEpoch && robotState == STATE_NORMAL) return true;
+                            motionFault.reason = "hand_interrupted";
+                            motionFault.node = 7;
+                            return false;
+                        }
+                        if (attempt + 1 < maxAttempts) osDelay(5);
+                    }
+                    return false;
+                };
                 if (handCalibrationActive || !handCalibrationValid) {
-                    if (hand2->HoldWithCurrent(false)) return true;
+                    if (sendOpenHold()) return true;
                 } else {
                     // 保持接触时不切换位置环，避免切换时卸力回弹。仍按实际角度确认。
                     const float contact = hand2->angle;
                     if (HasHandReference() &&
                         HandPosition::inHoldRange(contact - hand2->OpenedAngle) &&
-                        hand2->HoldWithCurrent(false)) {
+                        sendOpenHold()) {
                         openHold = true;
                         nearEndMs = 0;
                         settlingTime = 0;
