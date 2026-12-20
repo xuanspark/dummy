@@ -104,11 +104,23 @@ const tuningForm = reactive({
 
 const profile = computed(() => getJointProfile(selectedJoint.value))
 const currentErrors = computed(() => validateTuningForm(tuningForm, profile.value))
+
+function getSelectedHardwareNote(baseProfile) {
+  const ratio = Number(tuningForm.reducerRatio)
+  const matchesJointDefault = baseProfile.motor === selectedMotor.value
+    && baseProfile.reducer === selectedReducer.value
+    && baseProfile.ratio === ratio
+
+  if (matchesJointDefault) return baseProfile.note
+  return `当前选择为 ${selectedMotor.value}、${selectedReducer.value}、${ratio}:1。请以当前下拉配置、实机负载和温升结果复核调参效果。`
+}
+
 const profileForAnalysis = computed(() => ({
   ...profile.value,
   motor: selectedMotor.value,
   reducer: selectedReducer.value,
   ratio: Number(tuningForm.reducerRatio),
+  note: getSelectedHardwareNote(profile.value),
 }))
 const jointNumber = computed(() => Number(selectedJoint.value.replace('J', '')))
 const accelerationState = computed(() => calculateAcceleration({
@@ -398,7 +410,7 @@ function createWelcomeMessage() {
     id: `assistant-${Date.now()}`,
     role: 'assistant',
     source: '本地分析',
-    content: `你好，我可以根据 ${selectedJoint.value} 的硬件、现象和当前参数给出调参建议。当前为 ${profile.value.motor}，${profile.value.reducer}，你可以直接问我“应该先调整哪个参数？”`,
+    content: `你好，我可以根据 ${selectedJoint.value} 的硬件、现象和当前参数给出调参建议。当前为 ${profileForAnalysis.value.motor}，${profileForAnalysis.value.reducer}，减速比 ${profileForAnalysis.value.ratio}:1。你可以直接问我“应该先调整哪个参数？”`,
   }
 }
 
