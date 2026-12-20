@@ -493,7 +493,7 @@ body,
 }
 
 html {
-  background: #d7e2ea;
+  background: #eef3f7;
   overflow: hidden;
 }
 
@@ -501,17 +501,20 @@ body {
   min-width: 320px;
   min-height: 100vh;
   overflow: hidden;
-  background: #d7e2ea;
+  background: #eef3f7;
 }
 
 #app {
-  display: grid;
+  display: flex;
+  width: 100vw;
   height: 100vh;
   min-width: 320px;
   min-height: 0;
-  place-items: center;
-  background: #d7e2ea;
+  align-items: center;
+  justify-content: center;
+  background: #eef3f7;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .app-shell {
@@ -519,11 +522,12 @@ body {
   position: relative;
   width: min(800px, 100vw);
   height: min(800px, 100vh);
-  grid-template-rows: 30px 50px 180px minmax(0, 1fr) 250px;
+  grid-template-rows: 30px 50px 180px 220px 320px;
   max-width: none;
   min-width: 0;
   min-height: 0;
-  margin: 0;
+  flex: 0 0 auto;
+  margin: auto;
   padding: 0;
   outline: 1px solid #aabfcd;
   overflow: hidden;
@@ -882,7 +886,8 @@ body {
   display: grid;
   min-width: 0;
   min-height: 0;
-  grid-template-rows: 24px minmax(0, 1fr) 28px;
+  grid-template-rows: auto auto auto;
+  align-content: start;
   gap: 4px;
 }
 
@@ -900,6 +905,7 @@ body {
 .compact-change-table {
   min-width: 0;
   min-height: 0;
+  align-self: start;
   overflow: hidden;
   border: 1px solid #aec4d1;
   border-radius: 4px;
@@ -1027,7 +1033,7 @@ body {
   display: grid;
   min-width: 0;
   min-height: 0;
-  align-content: end;
+  align-content: start;
   gap: 3px;
   overflow: hidden;
 }
