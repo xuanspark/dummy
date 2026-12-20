@@ -13,13 +13,14 @@ export default defineComponent({
       1200, 2400, 4800, 9600, 19200, 38400,
       57600, 115200, 230400, 460800, 921600,
     ]
-    const port = computed(() => bench.connection.ports[0])
+    const emptyLabel = computed(() => bench.portIssue.value?.label)
+    const port = computed(() => bench.portIssue.value ? null : bench.connection.ports[0])
     const portLabel = computed(() => port.value?.device
       .replace(/^\/dev\/tty(?=(?:ACM|USB)\d+$)/i, '')
       .replace(/^\/dev\//, ''))
     const portTitle = computed(() => {
       const item = port.value
-      if (!item) return '未识别'
+      if (!item) return bench.portIssue.value?.title
       return item.description && item.description !== 'n/a'
         ? item.device + ' · ' + item.description : item.device
     })
@@ -37,6 +38,6 @@ export default defineComponent({
       if (status.enabled === true) return '使能'
       return status.enabled === false ? '失能' : '待机'
     })
-    return { baudRates, port, portLabel, portTitle, policy: bench.connectionControls, connected, robotState }
+    return { baudRates, port, portLabel, portTitle, emptyLabel, policy: bench.connectionControls, connected, robotState }
   },
 })

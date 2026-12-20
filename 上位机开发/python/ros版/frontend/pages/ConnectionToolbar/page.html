@@ -10,7 +10,7 @@
       :disabled="!policy.canEdit"
     >
       <option v-if="port" :value="port.device">{{ portLabel }}</option>
-      <option v-else value="" disabled>未识别</option>
+      <option v-else :value="bench.connection.port" disabled>{{ emptyLabel }}</option>
     </select>
     <button
       type="button"

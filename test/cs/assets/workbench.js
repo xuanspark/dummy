@@ -5885,7 +5885,7 @@
 	function connectionPolicy(status, connection, busy = false) {
 		const attached = !status.simulation && Boolean(status.connected || status.port_open);
 		const pending = Boolean(connection.phase);
-		const selectedPort = connection.ports.some((item) => item.device === connection.port && item.available !== false);
+		const selectedPort = status.bridge_online !== false && !connection.scanFailed && connection.ports.some((item) => item.device === connection.port && item.available !== false);
 		return {
 			attached,
 			canEdit: !busy && !pending && !attached,
@@ -5925,18 +5925,53 @@
 		return candidates.sort((a, b) => portPriority(a) - portPriority(b) || Number(b.device === previous) - Number(a.device === previous) || a.device.localeCompare(b.device, "en", { numeric: true }))[0];
 	}
 	function createDeviceConnection({ connection, getStatus, isBusy, request, perform, applyStatus, refreshStatus, confirm, resetLogs }) {
+		let revision = 0;
+		let checking = false;
+		function invalidatePorts() {
+			revision++;
+			connection.detectedPorts = [];
+			connection.scanned = false;
+			connection.scanFailed = false;
+			setTarget(connection, null);
+		}
+		function applyPorts(result) {
+			const candidates = Array.isArray(result.ports) ? result.ports.filter(isIdentifiedPort) : [];
+			const target = selectPort(candidates, getStatus(), connection.port);
+			connection.detectedPorts = candidates;
+			setTarget(connection, target);
+			connection.scanned = true;
+			connection.scanFailed = false;
+			return { message: target ? "识别到 1 个端口" : "未识别到端口" };
+		}
+		function idle() {
+			const status = getStatus();
+			return !isBusy() && !connection.phase && !connection.scanning && !status.simulation && status.bridge_online !== false && (!connection.scanned || !status.connected && !status.port_open);
+		}
+		async function checkPorts() {
+			if (checking || !idle()) return;
+			const current = revision;
+			checking = true;
+			try {
+				const result = await request("/device/ports");
+				if (current === revision && idle()) applyPorts(result);
+			} catch {
+				if (current === revision && idle()) connection.scanFailed = true;
+			} finally {
+				checking = false;
+			}
+		}
 		async function scan() {
 			if (isBusy() || connection.phase || connection.scanning) return;
+			const current = ++revision;
 			return perform(async () => {
 				connection.scanning = true;
 				try {
 					const result = await request("/device/ports");
-					const candidates = Array.isArray(result.ports) ? result.ports.filter(isIdentifiedPort) : [];
-					const target = selectPort(candidates, getStatus(), connection.port);
-					connection.detectedPorts = candidates;
-					setTarget(connection, target);
-					connection.scanned = true;
-					return { message: target ? "识别到 1 个端口" : "未识别到端口" };
+					if (current === revision) return applyPorts(result);
+				} catch (error) {
+					if (current !== revision) return;
+					connection.scanFailed = true;
+					throw error;
 				} finally {
 					connection.scanning = false;
 				}
@@ -5944,6 +5979,7 @@
 		}
 		async function toggle() {
 			if (isBusy() || connection.phase) return;
+			revision++;
 			let status = getStatus();
 			let disconnecting = connectionPolicy(status, connection).attached;
 			if (disconnecting && !status.connected) {
@@ -5990,7 +6026,9 @@
 		}
 		return {
 			scan,
-			toggle
+			toggle,
+			checkPorts,
+			invalidatePorts
 		};
 	}
 	// ../../test/cs/source/terminalCommands.mjs
@@ -6208,9 +6246,33 @@
 			ports: [],
 			phase: "",
 			scanning: false,
-			scanned: false
+			scanned: false,
+			scanFailed: false
 		});
-		const connectionControls = computed(() => connectionPolicy(state.status, connection, state.busy));
+		const connectionControls = computed(() => connectionPolicy(state.status, connection, state.busy || state.serviceOffline));
+		const portIssue = computed(() => {
+			if (state.serviceOffline) return {
+				label: "服务离线",
+				title: "后端服务未连接"
+			};
+			if (state.status.bridge_online === false) return {
+				label: "桥离线",
+				title: state.status.last_error || "ROS 2 适配节点未连接"
+			};
+			if (connection.scanFailed) return {
+				label: "扫描失败",
+				title: "端口扫描失败，请刷新端口"
+			};
+			if (!connection.scanned) return {
+				label: "识别中",
+				title: "正在识别设备端口"
+			};
+			if (connection.ports.length) return null;
+			return {
+				label: "未识别",
+				title: edition === "ros2" ? "ROS 未识别到主控，请检查 USB 是否已连接到虚拟机" : "本机未识别到主控，请检查 USB 连接"
+			};
+		});
 		const dialog = /* @__PURE__ */ ref(null);
 		const confirmed = /* @__PURE__ */ ref(false);
 		const controlBusy = /* @__PURE__ */ ref(false);
@@ -6232,7 +6294,6 @@
 		const clearLogs = terminalLog.clear;
 		let loadingCommands = false;
 		let commandError = false;
-		let rescanPorts = null;
 		let readyNoticeLogged = false;
 		async function loadCommands() {
 			if (loadingCommands || state.commands.length) return;
@@ -6256,7 +6317,10 @@
 				finishConfirm(false);
 				log("设备连接已变化，已取消本次确认", "warning");
 			}
+			const bridgeWasOffline = state.status.bridge_online === false;
 			state.status = status;
+			if (!bridgeWasOffline && status.bridge_online === false) deviceConnection.invalidatePorts();
+			if (bridgeWasOffline && status.bridge_online === true) checkVisiblePorts();
 			syncConnectionStatus(connection, status);
 			const fault = activeFault(status);
 			if (fault && fault.key !== lastFaultKey) {
@@ -6284,16 +6348,17 @@
 			},
 			onLogs: terminalLog.receive,
 			onError: (message) => {
-				if (!state.serviceOffline) log(message, "error");
+				if (!state.serviceOffline) {
+					log(message, "error");
+					deviceConnection.invalidatePorts();
+				}
 				state.serviceOffline = true;
 			},
 			onRecovered: () => {
 				const wasOffline = state.serviceOffline;
 				if (wasOffline) log("后端服务连接已恢复");
 				state.serviceOffline = false;
-				if (wasOffline && rescanPorts) setTimeout(() => {
-					if (!state.busy && !state.status.simulation) rescanPorts();
-				}, 0);
+				if (wasOffline) checkVisiblePorts();
 			},
 			onChannel: (value) => {
 				state.statusChannel = value;
@@ -6358,7 +6423,11 @@
 		});
 		const scan = deviceConnection.scan;
 		const connect = deviceConnection.toggle;
-		rescanPorts = scan;
+		let portTimer;
+		function checkVisiblePorts() {
+			if (document.hidden || state.serviceOffline || controlBusy.value || dialog.value || state.health.runtime === "offline_preview") return;
+			deviceConnection.checkPorts();
+		}
 		async function command(value, label = "设备操作") {
 			const action = controlAction(value);
 			if (action) return control(action);
@@ -6443,8 +6512,12 @@
 			updates.start();
 			scan();
 			loadCommands();
+			document.addEventListener("visibilitychange", checkVisiblePorts);
+			portTimer = setInterval(checkVisiblePorts, 5e3);
 		});
 		onUnmounted(() => {
+			clearInterval(portTimer);
+			document.removeEventListener("visibilitychange", checkVisiblePorts);
 			updates.stop();
 			finishConfirm(false);
 		});
@@ -6452,6 +6525,7 @@
 			state,
 			connection,
 			connectionControls,
+			portIssue,
 			dialog,
 			confirmed,
 			controlBusy,
@@ -6499,11 +6573,12 @@
 				460800,
 				921600
 			];
-			const port = computed(() => bench.connection.ports[0]);
+			const emptyLabel = computed(() => bench.portIssue.value?.label);
+			const port = computed(() => bench.portIssue.value ? null : bench.connection.ports[0]);
 			const portLabel = computed(() => port.value?.device.replace(/^\/dev\/tty(?=(?:ACM|USB)\d+$)/i, "").replace(/^\/dev\//, ""));
 			const portTitle = computed(() => {
 				const item = port.value;
-				if (!item) return "未识别";
+				if (!item) return bench.portIssue.value?.title;
 				return item.description && item.description !== "n/a" ? item.device + " · " + item.description : item.device;
 			});
 			const connected = computed(() => bench.state.status.connected === true);
@@ -6524,6 +6599,7 @@
 				port,
 				portLabel,
 				portTitle,
+				emptyLabel,
 				policy: bench.connectionControls,
 				connected,
 				robotState
@@ -6539,11 +6615,7 @@
 	var _hoisted_2$6 = { class: "toolbar-port-group" };
 	var _hoisted_3$5 = ["title", "disabled"];
 	var _hoisted_4$5 = ["value"];
-	var _hoisted_5$5 = {
-		key: 1,
-		value: "",
-		disabled: ""
-	};
+	var _hoisted_5$5 = ["value"];
 	var _hoisted_6$5 = ["disabled"];
 	var _hoisted_7$5 = { class: "toolbar-baud-group" };
 	var _hoisted_8$4 = ["disabled"];
@@ -6584,7 +6656,11 @@
 				}, [_ctx.port ? (openBlock(), createElementBlock("option", {
 					key: 0,
 					value: _ctx.port.device
-				}, toDisplayString(_ctx.portLabel), 9, _hoisted_4$5)) : (openBlock(), createElementBlock("option", _hoisted_5$5, "未识别"))], 8, _hoisted_3$5), [[vModelSelect, _ctx.bench.connection.port]]),
+				}, toDisplayString(_ctx.portLabel), 9, _hoisted_4$5)) : (openBlock(), createElementBlock("option", {
+					key: 1,
+					value: _ctx.bench.connection.port,
+					disabled: ""
+				}, toDisplayString(_ctx.emptyLabel), 9, _hoisted_5$5))], 8, _hoisted_3$5), [[vModelSelect, _ctx.bench.connection.port]]),
 				createBaseVNode("button", {
 					type: "button",
 					class: normalizeClass(["toolbar-refresh-button", { "is-refreshing": _ctx.bench.connection.scanning }]),
@@ -9038,6 +9114,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "2.0.3" : "3.0.3"
+		version: edition === "ros2" ? "2.0.4" : "3.0.4"
 	}).mount("#app");
 })();

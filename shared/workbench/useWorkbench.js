@@ -15,8 +15,21 @@ export function useWorkbench(edition, backendName = '') {
     status: {}, health: {}, task: null, busy: false, serviceOffline: false,
     logs: [], faultSnapshot: null, statusChannel: 'connecting', commands: [],
   })
-  const connection = reactive({ port: '', baudrate: 115200, ports: [], phase: '', scanning: false, scanned: false })
-  const connectionControls = computed(() => connectionPolicy(state.status, connection, state.busy))
+  const connection = reactive({
+    port: '', baudrate: 115200, ports: [], phase: '', scanning: false, scanned: false, scanFailed: false,
+  })
+  const connectionControls = computed(() => connectionPolicy(state.status, connection, state.busy || state.serviceOffline))
+  const portIssue = computed(() => {
+    if (state.serviceOffline) return { label: '服务离线', title: '后端服务未连接' }
+    if (state.status.bridge_online === false) {
+      return { label: '桥离线', title: state.status.last_error || 'ROS 2 适配节点未连接' }
+    }
+    if (connection.scanFailed) return { label: '扫描失败', title: '端口扫描失败，请刷新端口' }
+    if (!connection.scanned) return { label: '识别中', title: '正在识别设备端口' }
+    if (connection.ports.length) return null
+    const title = edition === 'ros2' ? 'ROS 未识别到主控，请检查 USB 是否已连接到虚拟机' : '本机未识别到主控，请检查 USB 连接'
+    return { label: '未识别', title }
+  })
   const dialog = ref(null)
   const confirmed = ref(false)
   const controlBusy = ref(false)
@@ -34,7 +47,6 @@ export function useWorkbench(edition, backendName = '') {
   const clearLogs = terminalLog.clear
   let loadingCommands = false
   let commandError = false
-  let rescanPorts = null
   let readyNoticeLogged = false
   async function loadCommands() {
     if (loadingCommands || state.commands.length) return
@@ -60,7 +72,10 @@ export function useWorkbench(edition, backendName = '') {
       finishConfirm(false)
       log('设备连接已变化，已取消本次确认', 'warning')
     }
+    const bridgeWasOffline = state.status.bridge_online === false
     state.status = status
+    if (!bridgeWasOffline && status.bridge_online === false) deviceConnection.invalidatePorts()
+    if (bridgeWasOffline && status.bridge_online === true) checkVisiblePorts()
     syncConnectionStatus(connection, status)
     const fault = activeFault(status)
     if (fault && fault.key !== lastFaultKey) {
@@ -87,18 +102,17 @@ export function useWorkbench(edition, backendName = '') {
     },
     onLogs: terminalLog.receive,
     onError: (message) => {
-      if (!state.serviceOffline) log(message, 'error')
+      if (!state.serviceOffline) {
+        log(message, 'error')
+        deviceConnection.invalidatePorts()
+      }
       state.serviceOffline = true
     },
     onRecovered: () => {
       const wasOffline = state.serviceOffline
       if (wasOffline) log('后端服务连接已恢复')
       state.serviceOffline = false
-      if (wasOffline && rescanPorts) {
-        setTimeout(() => {
-          if (!state.busy && !state.status.simulation) void rescanPorts()
-        }, 0)
-      }
+      if (wasOffline) checkVisiblePorts()
     },
     onChannel: (value) => { state.statusChannel = value },
     getTask: () => state.task,
@@ -153,7 +167,12 @@ export function useWorkbench(edition, backendName = '') {
   })
   const scan = deviceConnection.scan
   const connect = deviceConnection.toggle
-  rescanPorts = scan
+  let portTimer
+  function checkVisiblePorts() {
+    if (document.hidden || state.serviceOffline || controlBusy.value || dialog.value ||
+        state.health.runtime === 'offline_preview') return
+    void deviceConnection.checkPorts()
+  }
   async function command(value, label = '设备操作') {
     const action = controlAction(value)
     if (action) return control(action)
@@ -237,10 +256,17 @@ export function useWorkbench(edition, backendName = '') {
     updates.start()
     scan()
     void loadCommands()
+    document.addEventListener('visibilitychange', checkVisiblePorts)
+    portTimer = setInterval(checkVisiblePorts, 5000)
   })
-  onUnmounted(() => { updates.stop(); finishConfirm(false) })
+  onUnmounted(() => {
+    clearInterval(portTimer)
+    document.removeEventListener('visibilitychange', checkVisiblePorts)
+    updates.stop()
+    finishConfirm(false)
+  })
   return {
-    state, connection, connectionControls, dialog, confirmed, controlBusy, controls, ready, canMove,
+    state, connection, connectionControls, portIssue, dialog, confirmed, controlBusy, controls, ready, canMove,
     robotName, statusChannelLabel, log, clearLogs, refresh,
     refreshDeviceStatus: updates.refreshDeviceStatus, perform, confirm, confirmCommand,
     markCommandConfirmed, touchCommandConfirmation, finishConfirm, scan, connect, command, control,

@@ -19,7 +19,8 @@ export function syncConnectionStatus(connection, status) {
 export function connectionPolicy(status, connection, busy = false) {
   const attached = !status.simulation && Boolean(status.connected || status.port_open)
   const pending = Boolean(connection.phase)
-  const selectedPort = connection.ports.some(item => item.device === connection.port && item.available !== false)
+  const selectedPort = status.bridge_online !== false && !connection.scanFailed &&
+    connection.ports.some(item => item.device === connection.port && item.available !== false)
   return {
     attached,
     canEdit: !busy && !pending && !attached,
@@ -66,18 +67,61 @@ function selectPort(candidates, status, previous) {
 }
 
 export function createDeviceConnection({ connection, getStatus, isBusy, request, perform, applyStatus, refreshStatus, confirm, resetLogs }) {
+  let revision = 0
+  let checking = false
+
+  function invalidatePorts() {
+    revision++
+    connection.detectedPorts = []
+    connection.scanned = false
+    connection.scanFailed = false
+    setTarget(connection, null)
+  }
+
+  function applyPorts(result) {
+    const candidates = Array.isArray(result.ports) ? result.ports.filter(isIdentifiedPort) : []
+    const target = selectPort(candidates, getStatus(), connection.port)
+    connection.detectedPorts = candidates
+    setTarget(connection, target)
+    connection.scanned = true
+    connection.scanFailed = false
+    return { message: target ? '识别到 1 个端口' : '未识别到端口' }
+  }
+
+  function idle() {
+    const status = getStatus()
+    return !isBusy() && !connection.phase && !connection.scanning &&
+      !status.simulation && status.bridge_online !== false &&
+      (!connection.scanned || (!status.connected && !status.port_open))
+  }
+
+  // 仅枚举端口，不占用操作按钮；手动刷新或连接后丢弃迟到的扫描结果。
+  async function checkPorts() {
+    if (checking || !idle()) return
+    const current = revision
+    checking = true
+    try {
+      const result = await request('/device/ports')
+      if (current === revision && idle()) applyPorts(result)
+    } catch {
+      if (current === revision && idle()) connection.scanFailed = true
+    } finally {
+      checking = false
+    }
+  }
+
   async function scan() {
     if (isBusy() || connection.phase || connection.scanning) return
+    const current = ++revision
     return perform(async () => {
       connection.scanning = true
       try {
         const result = await request('/device/ports')
-        const candidates = Array.isArray(result.ports) ? result.ports.filter(isIdentifiedPort) : []
-        const target = selectPort(candidates, getStatus(), connection.port)
-        connection.detectedPorts = candidates
-        setTarget(connection, target)
-        connection.scanned = true
-        return { message: target ? '识别到 1 个端口' : '未识别到端口' }
+        if (current === revision) return applyPorts(result)
+      } catch (error) {
+        if (current !== revision) return
+        connection.scanFailed = true
+        throw error
       } finally {
         connection.scanning = false
       }
@@ -86,6 +130,7 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
 
   async function toggle() {
     if (isBusy() || connection.phase) return
+    revision++
     let status = getStatus()
     let disconnecting = connectionPolicy(status, connection).attached
     if (disconnecting && !status.connected) {
@@ -131,5 +176,5 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
     })
   }
 
-  return { scan, toggle }
+  return { scan, toggle, checkPorts, invalidatePorts }
 }

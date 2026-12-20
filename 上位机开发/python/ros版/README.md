@@ -122,14 +122,14 @@ ros2 launch robot_nodes fastapi_bridge.launch.py base_url:=http://127.0.0.1:8016
 
 ## 前端开发与热更新
 
-ROS 2 版 Vite 使用 `5176` 端口，默认将 `/api` 和 `/ws` 转发至 `127.0.0.1:8016`。普通版使用 `5177 → 8136`。若后端位于虚拟机，请在启动 Vite 前将 `T3_BACKEND_URL` 设为可访问的后端地址。
+Python ROS 版 Vite 使用 `5177`，默认将 `/api` 和 `/ws` 转发至 `127.0.0.1:8016`。Python 普通版使用 `5176 → 8136`。后端位于虚拟机时，先核对当前工程对应的转发端口。可以在启动前设置 `T3_BACKEND_URL`，也可以在 `frontend/.env.development.local` 中保存本机开发配置，例如 `T3_BACKEND_URL=http://127.0.0.1:8026`。进程环境变量优先，本机文件不提交，也不改变桌面程序的默认网关。
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Windows PowerShell 使用 `npm.cmd run dev`。浏览器访问 `http://127.0.0.1:5176/`，保存页面文件后热更新。
+Windows PowerShell 使用 `npm.cmd run dev`。浏览器访问 `http://127.0.0.1:5177/`，保存页面文件后热更新。
 
 本版前端独立构建，离线演示界面和其他版本不参与运行。
 
