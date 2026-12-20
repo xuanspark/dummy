@@ -67,6 +67,8 @@ const notice = ref('')
 const savedAt = ref('')
 const analysisSource = ref('本地分析')
 const analysisLoading = ref(false)
+let analysisContextVersion = 0
+let analysisRerunPending = false
 const chatMessages = ref([])
 const chatDraft = ref('')
 const chatLoading = ref(false)
@@ -190,14 +192,27 @@ function applyHardwarePreset(preset, resetParameters = true) {
     Object.assign(tuningForm, defaults, { reducerRatio: preset.ratio })
   } else {
     tuningForm.reducerRatio = preset.ratio
-    const currentLimitMax = getJointProfile(nextJoint).currentLimitMax
+    const currentLimitMax = getHardwareCombinationProfile(
+      getJointProfile(nextJoint),
+      preset.motor,
+      preset.reducer,
+      preset.ratio,
+    ).currentLimitMax
     if (Number(tuningForm.currentLimit) > currentLimitMax) {
       tuningForm.currentLimit = currentLimitMax
     }
   }
 
+  const currentLimitMax = profileForAnalysis.value.currentLimitMax
+  if (Number(tuningForm.currentLimit) > currentLimitMax) {
+    tuningForm.currentLimit = currentLimitMax
+  }
+
   analysisResult.value = null
   previousSnapshot.value = null
+  resetChat()
+  analysisContextVersion += 1
+  runAnalysis()
 }
 
 function applyProfileDefaults() {
@@ -210,6 +225,7 @@ function handleJointChange(nextJoint) {
   analysisResult.value = null
   previousSnapshot.value = null
   resetChat()
+  analysisContextVersion += 1
   runAnalysis()
 }
 
@@ -217,17 +233,14 @@ function handleHardwareChange(field, value) {
   if (field === 'motor') selectedMotor.value = value
   if (field === 'reducer') selectedReducer.value = value
   if (field === 'ratio') tuningForm.reducerRatio = Number(value)
-  const hardware = getHardwareCharacteristics({
-    motor: selectedMotor.value,
-    reducer: selectedReducer.value,
-    ratio: Number(tuningForm.reducerRatio),
-  })
-  if (Number(tuningForm.currentLimit) > hardware.currentLimitMax) {
-    tuningForm.currentLimit = hardware.currentLimitMax
+  const currentLimitMax = profileForAnalysis.value.currentLimitMax
+  if (Number(tuningForm.currentLimit) > currentLimitMax) {
+    tuningForm.currentLimit = currentLimitMax
   }
   analysisResult.value = null
   previousSnapshot.value = null
   resetChat()
+  analysisContextVersion += 1
   runAnalysis()
 }
 
@@ -570,7 +583,10 @@ function buildLocalAnalysis(context) {
 }
 
 async function runAnalysis() {
-  if (analysisLoading.value) return
+  if (analysisLoading.value) {
+    analysisRerunPending = true
+    return
+  }
   if (Object.keys(currentErrors.value).length > 0) {
     analysisResult.value = null
     notice.value = '请先修正当前参数'
@@ -578,6 +594,7 @@ async function runAnalysis() {
   }
 
   analysisLoading.value = true
+  const requestVersion = analysisContextVersion
   const context = getAnalysisContext()
 
   try {
@@ -587,29 +604,37 @@ async function runAnalysis() {
           config: aiConfig,
           context: buildAiContext(context),
         })
-        analysisResult.value = normalizeAiRecommendation({
-          recommendation,
-          ...context,
-        })
-        analysisSource.value = 'AI 分析'
-        notice.value = '已生成 AI 调参建议'
+        if (requestVersion === analysisContextVersion) {
+          analysisResult.value = normalizeAiRecommendation({
+            recommendation,
+            ...context,
+          })
+          analysisSource.value = 'AI 分析'
+          notice.value = '已生成 AI 调参建议'
+        }
         return
       } catch (error) {
         const message = error instanceof AiClientError ? error.message : 'AI 暂时不可用'
-        analysisResult.value = buildLocalAnalysis(context)
-        analysisSource.value = '本地分析'
-        analysisResult.value.source = '本地分析'
-        notice.value = `AI 不可用，已切换本地分析：${message}`
+        if (requestVersion === analysisContextVersion) {
+          analysisResult.value = buildLocalAnalysis(context)
+          analysisSource.value = '本地分析'
+          analysisResult.value.source = '本地分析'
+          notice.value = `AI 不可用，已切换本地分析：${message}`
+        }
         return
       }
     }
-
-    analysisResult.value = buildLocalAnalysis(context)
-    analysisSource.value = '本地分析'
-    analysisResult.value.source = '本地分析'
-    notice.value = '已生成离线调参建议'
+    if (requestVersion === analysisContextVersion) {
+      analysisResult.value = buildLocalAnalysis(context)
+      analysisSource.value = '本地分析'
+      analysisResult.value.source = '本地分析'
+      notice.value = '已生成离线调参建议'
+    }
   } finally {
+    const shouldRerun = analysisRerunPending || requestVersion !== analysisContextVersion
+    analysisRerunPending = false
     analysisLoading.value = false
+    if (shouldRerun) void runAnalysis()
   }
 }
 

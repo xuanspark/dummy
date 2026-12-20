@@ -3,9 +3,12 @@ import assert from 'node:assert/strict'
 
 import {
   getHardwarePresetForJoint,
+  getHardwareCombinationProfile,
   getJointProfile,
   HARDWARE_PRESETS,
   HARDWARE_PROFILES,
+  MOTOR_OPTIONS,
+  REDUCER_OPTIONS,
 } from '../src/utils/hardwareProfiles.js'
 import {
   ACCELERATION_MAX,
@@ -216,4 +219,40 @@ test('建议结果应生成 J1～J7 对应的加速度、电流和 PIDV 命令',
     '#SETLIMIT 5 CURRENT 1.111',
   ])
   assert.equal(result.commands.pid, '#SETPID 5 KP 321 KI 654 KD 987 KV 123')
+})
+
+test('手动选择不同硬件组合后建议值会使用组合调整系数', () => {
+  const baseProfile = getHardwareCombinationProfile(
+    getJointProfile('J1'),
+    MOTOR_OPTIONS[0],
+    REDUCER_OPTIONS[0],
+    50,
+  )
+  const directProfile = getHardwareCombinationProfile(
+    getJointProfile('J1'),
+    MOTOR_OPTIONS[1],
+    REDUCER_OPTIONS[2],
+    1,
+  )
+  const params = { ...baseParams, kp: 400, kv: 120 }
+  const base = buildTuningRecommendation({
+    joint: 'J1',
+    profile: baseProfile,
+    symptom: 'jitter',
+    severity: 'moderate',
+    motionState: 'moving',
+    params,
+  })
+  const direct = buildTuningRecommendation({
+    joint: 'J1',
+    profile: directProfile,
+    symptom: 'jitter',
+    severity: 'moderate',
+    motionState: 'moving',
+    params,
+  })
+
+  assert.notEqual(direct.next.kp, base.next.kp)
+  assert.notEqual(direct.next.kv, base.next.kv)
+  assert.equal(direct.profile.currentLimitMax, 1.2)
 })

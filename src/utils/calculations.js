@@ -121,7 +121,7 @@ export function calculatePidv(form) {
   }, {})
   const hardware = getHardwareCharacteristics(form.profile || form.hardware)
   const hardwareValues = ['kp', 'ki', 'kd', 'kv'].reduce((result, field) => {
-    result[`hardware${field.toUpperCase()}`] = Math.round(values[field] * hardware.pidFactor)
+    result[`hardware${field.toUpperCase()}`] = Math.min(PID_MAX, Math.round(values[field] * hardware.pidFactor))
     return result
   }, {})
 
