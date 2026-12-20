@@ -35,6 +35,7 @@ import {
   normalizeAiRecommendation,
   parseAiJsonText,
   requestAiChat,
+  requestAiConnectionTest,
   requestAiRecommendation,
 } from './utils/aiClient'
 import {
@@ -579,18 +580,12 @@ async function testAiConnection() {
   aiTestLoading.value = true
   aiTestMessage.value = '正在测试接口…'
   try {
-    await requestAiRecommendation({
+    const reply = await requestAiConnectionTest({
       config: normalizeAiConfig(aiConfig),
-      context: buildAiContext({
-        joint: selectedJoint.value,
-        profile: profileForAnalysis.value,
-        symptom: symptom.value,
-        severity: severity.value,
-        motionState: motionState.value,
-        params: { ...tuningForm },
-      }),
     })
-    aiTestMessage.value = '连接成功，接口已返回可解析的 JSON'
+    aiTestMessage.value = reply
+      ? '连接成功，接口已返回可读文本'
+      : '连接失败，接口返回了空内容'
   } catch (error) {
     aiTestMessage.value = error instanceof AiClientError ? error.message : '连接失败，请检查配置'
   } finally {

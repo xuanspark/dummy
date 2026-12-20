@@ -376,6 +376,26 @@ export async function requestAiChat({
   }
 }
 
+export async function requestAiConnectionTest({
+  config,
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  return requestAiChat({
+    config,
+    messages: [
+      {
+        role: 'system',
+        content: '你正在执行接口连通性测试。请返回简短的纯文本，不要返回调参 JSON。',
+      },
+      {
+        role: 'user',
+        content: '请回复“连接成功”。',
+      },
+    ],
+    fetchImpl,
+  })
+}
+
 function roundParameter(value, field) {
   const digits = getParameterMeta(field)?.digits ?? 4
   const factor = 10 ** digits

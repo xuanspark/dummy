@@ -54,7 +54,7 @@ npm.cmd run dev -- --host 127.0.0.1 --port 5180
 
 ## AI 设置
 
-页面右上角的“AI 设置”可以配置常用接口格式。OpenAI 兼容接口填写服务地址，例如 `https://api.openai.com/v1`，也可以直接填写完整的 `/chat/completions`、`/responses` 或 `/api/chat` 地址。配置模型名称后，可以使用“测试连接”检查接口是否能够返回 JSON。
+页面右上角的“AI 设置”可以配置常用接口格式。OpenAI 兼容接口填写服务地址，例如 `https://api.openai.com/v1`，也可以直接填写完整的 `/chat/completions`、`/responses` 或 `/api/chat` 地址。配置模型名称后，可以使用“测试连接”检查接口是否能够返回可读文本。调参分析仍要求 AI 返回包含 `next` 或 `changes` 的 JSON。
 
 API 密钥只保存在当前浏览器的 `localStorage`，浏览器直连会使密钥暴露给当前页面。生产环境建议使用后端代理，并在代理侧保存密钥。AI 关闭时完全离线运行，AI 不可用时仍会保留本地调参功能。
 

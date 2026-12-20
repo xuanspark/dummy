@@ -8,6 +8,7 @@ import {
   normalizeAiRecommendation,
   parseAiJsonText,
   requestAiChat,
+  requestAiConnectionTest,
   requestAiRecommendation,
   resolveAiEndpoint,
 } from '../src/utils/aiClient.js'
@@ -131,6 +132,57 @@ test('AI 对话拒绝空消息并保留文本提取能力', async () => {
       fetchImpl: async () => response({ error: 'bad' }, 503),
     }),
     (error) => error instanceof AiClientError && error.code === 'HTTP_ERROR',
+  )
+})
+
+test('AI 测试连接支持三种接口格式的普通文本', async () => {
+  const cases = [
+    {
+      format: 'openai-chat',
+      baseUrl: 'https://example.test/v1',
+      endpoint: 'https://example.test/v1/chat/completions',
+      payload: { choices: [{ message: { content: '连接成功：Chat' } }] },
+    },
+    {
+      format: 'openai-responses',
+      baseUrl: 'https://example.test/v1',
+      endpoint: 'https://example.test/v1/responses',
+      payload: { output_text: '连接成功：Responses' },
+    },
+    {
+      format: 'ollama-chat',
+      baseUrl: 'http://127.0.0.1:11434',
+      endpoint: 'http://127.0.0.1:11434/api/chat',
+      payload: { message: { content: '连接成功：Ollama' } },
+    },
+  ]
+
+  for (const item of cases) {
+    const reply = await requestAiConnectionTest({
+      config: { ...config, format: item.format, baseUrl: item.baseUrl },
+      fetchImpl: async (url, options) => {
+        assert.equal(url, item.endpoint)
+        const requestBody = JSON.parse(options.body)
+        assert.equal(requestBody.model, 'test-model')
+        return response(item.payload)
+      },
+    })
+
+    assert.equal(reply, item.payload.choices?.[0]?.message?.content
+      || item.payload.output_text
+      || item.payload.message?.content)
+  }
+})
+
+test('AI 测试连接会保留接口错误信息', async () => {
+  await assert.rejects(
+    requestAiConnectionTest({
+      config,
+      fetchImpl: async () => response({ error: 'bad' }, 503),
+    }),
+    (error) => error instanceof AiClientError
+      && error.code === 'HTTP_ERROR'
+      && error.message.includes('HTTP 503'),
   )
 })
 
