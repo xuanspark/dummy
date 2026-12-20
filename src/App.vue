@@ -958,17 +958,7 @@ onMounted(() => {
       <div v-else class="compact-empty">选择现象和当前参数后点击“分析”。</div>
     </section>
 
-    <section class="compact-block compact-footer-block" aria-label="保存和调参边界">
-      <div class="compact-footer-column">
-        <div class="compact-section-title compact-section-title-small"><strong>本机记录</strong><span>只保存在当前浏览器</span></div>
-        <p v-if="savedAt" class="compact-saved-time">最近保存：{{ formatSavedAt(savedAt) }}</p>
-        <p class="compact-footer-note">每次只修改一组参数，记录负载、温升和是否堵转。</p>
-        <div class="compact-footer-actions">
-          <button class="compact-primary" type="button" @click="savePlan">保存到本机</button>
-          <button type="button" @click="loadPlan">载入记录</button>
-          <button type="button" @click="exportPlan">导出 JSON</button>
-        </div>
-      </div>
+    <section class="compact-block compact-footer-block" aria-label="AI 对话">
       <div class="compact-footer-column compact-boundary-column ai-chat-panel">
         <div class="compact-section-title compact-section-title-small">
           <strong>AI 对话</strong>
