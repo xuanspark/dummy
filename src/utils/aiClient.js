@@ -250,6 +250,43 @@ async function readResponseBody(response) {
   }
 }
 
+function resolveAiFetch(fetchImpl) {
+  const useProxy = fetchImpl === undefined || fetchImpl === globalThis.fetch
+  const requestFetch = useProxy ? globalThis.fetch : fetchImpl
+  if (typeof requestFetch !== 'function') {
+    throw new AiClientError('当前浏览器不支持网络请求', 'FETCH_UNAVAILABLE')
+  }
+  return { requestFetch, useProxy }
+}
+
+function createAiRequest({ useProxy, proxyPath, endpoint, apiKey, body, signal }) {
+  if (useProxy) {
+    const proxyBody = { endpoint, apiKey }
+    if (body !== undefined) proxyBody.body = body
+    return {
+      url: proxyPath,
+      options: {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(proxyBody),
+        signal,
+      },
+    }
+  }
+
+  const options = {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: {},
+    signal,
+  }
+  if (body !== undefined) {
+    options.headers['Content-Type'] = 'application/json'
+    options.body = JSON.stringify(body)
+  }
+  if (apiKey) options.headers.Authorization = `Bearer ${apiKey}`
+  return { url: endpoint, options }
+}
+
 export function extractAiModels(payload) {
   const values = Array.isArray(payload?.data)
     ? payload.data
@@ -270,14 +307,15 @@ export function extractAiModels(payload) {
 
 export async function requestAiModels({
   config,
-  fetchImpl = globalThis.fetch,
+  fetchImpl,
 } = {}) {
   const normalized = normalizeAiConfig(config)
-  if (typeof fetchImpl !== 'function') {
+  if (fetchImpl !== undefined && typeof fetchImpl !== 'function') {
     throw new AiClientError('当前浏览器不支持网络请求', 'FETCH_UNAVAILABLE')
   }
 
   const endpoint = resolveAiModelsEndpoint(normalized)
+  const { requestFetch, useProxy } = resolveAiFetch(fetchImpl)
   const headers = {}
   if (normalized.apiKey) headers.Authorization = `Bearer ${normalized.apiKey}`
 
@@ -287,11 +325,15 @@ export async function requestAiModels({
   try {
     let response
     try {
-      response = await fetchImpl(endpoint, {
-        method: 'GET',
-        headers,
+      const request = createAiRequest({
+        useProxy,
+        proxyPath: '/api/ai/models',
+        endpoint,
+        apiKey: normalized.apiKey,
         signal: controller.signal,
       })
+      if (!useProxy) request.options.headers = { ...request.options.headers, ...headers }
+      response = await requestFetch(request.url, request.options)
     } catch (error) {
       if (error?.name === 'AbortError') {
         throw new AiClientError('获取模型列表超时，请检查接口地址或网络', 'TIMEOUT')
@@ -318,18 +360,19 @@ export const requestAiModelList = requestAiModels
 export async function requestAiRecommendation({
   config,
   context,
-  fetchImpl = globalThis.fetch,
+  fetchImpl,
 } = {}) {
   const normalized = normalizeAiConfig(config)
   if (!normalized.model) {
     throw new AiClientError('请先填写 AI 模型名称', 'MISSING_MODEL')
   }
-  if (typeof fetchImpl !== 'function') {
+  if (fetchImpl !== undefined && typeof fetchImpl !== 'function') {
     throw new AiClientError('当前浏览器不支持网络请求', 'FETCH_UNAVAILABLE')
   }
 
   const endpoint = resolveAiEndpoint(normalized)
   const request = buildRequest(normalized, context)
+  const { requestFetch, useProxy } = resolveAiFetch(fetchImpl)
   const headers = {
     'Content-Type': 'application/json',
     ...request.headers,
@@ -342,12 +385,16 @@ export async function requestAiRecommendation({
   try {
     let response
     try {
-      response = await fetchImpl(endpoint, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(request.body),
+      const target = createAiRequest({
+        useProxy,
+        proxyPath: '/api/ai/chat',
+        endpoint,
+        apiKey: normalized.apiKey,
+        body: request.body,
         signal: controller.signal,
       })
+      if (!useProxy) target.options.headers = { ...target.options.headers, ...headers }
+      response = await requestFetch(target.url, target.options)
     } catch (error) {
       if (error?.name === 'AbortError') {
         throw new AiClientError('AI 请求超时，请检查接口地址或网络', 'TIMEOUT')
@@ -408,7 +455,7 @@ function buildChatRequest(config, messages) {
 export async function requestAiChat({
   config,
   messages = [],
-  fetchImpl = globalThis.fetch,
+  fetchImpl,
 } = {}) {
   const normalized = normalizeAiConfig(config)
   if (!normalized.model) {
@@ -417,12 +464,13 @@ export async function requestAiChat({
   if (!Array.isArray(messages) || messages.length === 0) {
     throw new AiClientError('AI 对话内容不能为空', 'EMPTY_MESSAGES')
   }
-  if (typeof fetchImpl !== 'function') {
+  if (fetchImpl !== undefined && typeof fetchImpl !== 'function') {
     throw new AiClientError('当前浏览器不支持网络请求', 'FETCH_UNAVAILABLE')
   }
 
   const endpoint = resolveAiEndpoint(normalized)
   const request = buildChatRequest(normalized, messages)
+  const { requestFetch, useProxy } = resolveAiFetch(fetchImpl)
   const headers = {
     'Content-Type': 'application/json',
     ...request.headers,
@@ -435,12 +483,16 @@ export async function requestAiChat({
   try {
     let response
     try {
-      response = await fetchImpl(endpoint, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(request.body),
+      const target = createAiRequest({
+        useProxy,
+        proxyPath: '/api/ai/chat',
+        endpoint,
+        apiKey: normalized.apiKey,
+        body: request.body,
         signal: controller.signal,
       })
+      if (!useProxy) target.options.headers = { ...target.options.headers, ...headers }
+      response = await requestFetch(target.url, target.options)
     } catch (error) {
       if (error?.name === 'AbortError') {
         throw new AiClientError('AI 请求超时，请检查接口地址或网络', 'TIMEOUT')
@@ -465,7 +517,7 @@ export async function requestAiChat({
 
 export async function requestAiConnectionTest({
   config,
-  fetchImpl = globalThis.fetch,
+  fetchImpl,
 } = {}) {
   return requestAiChat({
     config,

@@ -1035,7 +1035,7 @@ onMounted(() => {
             <input v-model="aiConfig.systemPrompt" type="text" placeholder="留空使用内置调参提示词" />
           </label>
         </div>
-        <p class="ai-security-note">密钥只保存在当前浏览器的 localStorage。浏览器直连接口会让密钥暴露给当前页面，生产环境建议使用后端代理。</p>
+        <p class="ai-security-note">密钥只保存在当前浏览器的 localStorage。请求默认通过本地 Rust 后端代理转发到配置的接口地址，AI 不可用时仍可使用离线分析。</p>
         <div v-if="aiTestMessage" class="ai-test-message" role="status">{{ aiTestMessage }}</div>
         <div class="ai-settings-actions">
           <button type="button" :disabled="aiTestLoading || aiModelsLoading || !aiConfig.model" @click="testAiConnection">{{ aiTestLoading ? '测试中…' : '测试连接' }}</button>

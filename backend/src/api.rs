@@ -105,15 +105,18 @@ async fn health() -> Json<Value> {
 }
 
 fn parse_ai_endpoint(value: &str) -> Result<reqwest::Url, ApiError> {
-    let endpoint = reqwest::Url::parse(value.trim())
-        .map_err(|_| ApiError::bad_request("AI 接口地址无效"))?;
+    let endpoint =
+        reqwest::Url::parse(value.trim()).map_err(|_| ApiError::bad_request("AI 接口地址无效"))?;
     if !matches!(endpoint.scheme(), "http" | "https") {
         return Err(ApiError::bad_request("AI 接口地址必须使用 HTTP 或 HTTPS"));
     }
     Ok(endpoint)
 }
 
-fn add_ai_authorization(request: reqwest::RequestBuilder, api_key: &str) -> reqwest::RequestBuilder {
+fn add_ai_authorization(
+    request: reqwest::RequestBuilder,
+    api_key: &str,
+) -> reqwest::RequestBuilder {
     if api_key.trim().is_empty() {
         request
     } else {
@@ -122,13 +125,14 @@ fn add_ai_authorization(request: reqwest::RequestBuilder, api_key: &str) -> reqw
 }
 
 async fn forward_ai_response(response: reqwest::Response) -> Response {
-    let status = StatusCode::from_u16(response.status().as_u16())
-        .unwrap_or(StatusCode::BAD_GATEWAY);
+    let status =
+        StatusCode::from_u16(response.status().as_u16()).unwrap_or(StatusCode::BAD_GATEWAY);
     let content_type = response
         .headers()
         .get(reqwest::header::CONTENT_TYPE)
         .and_then(|value| value.to_str().ok())
-        .unwrap_or("application/json");
+        .map(str::to_owned)
+        .unwrap_or_else(|| "application/json".to_owned());
     let body = response.text().await.unwrap_or_default();
 
     Response::builder()
@@ -308,6 +312,12 @@ impl ApiError {
     fn conflict(message: impl Into<String>) -> Self {
         Self {
             status: StatusCode::CONFLICT,
+            message: message.into(),
+        }
+    }
+    fn bad_gateway(message: impl Into<String>) -> Self {
+        Self {
+            status: StatusCode::BAD_GATEWAY,
             message: message.into(),
         }
     }
