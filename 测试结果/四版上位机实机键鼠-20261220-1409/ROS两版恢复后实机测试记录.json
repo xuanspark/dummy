@@ -1,0 +1,28 @@
+{
+  "time": "2026-12-20",
+  "method": "浏览器MCP键鼠操作；未调用业务API、未用页面脚本模拟点击",
+  "versions": {
+    "python_ros": {
+      "connect": "/dev/ttyACM0；7/7在线",
+      "start": "Started OK STATE:NORMAL",
+      "home": "Home OK STATE:NORMAL",
+      "positive": "&2.0000,0.0000,90.0000,0.0000,0.0000,0.0000,2,5.0000 -> Move OK STATE:NORMAL ACTION:2 H:0:100.00",
+      "return": "&0.0000,0.0000,90.0000,0.0000,0.0000,0.0000,2,5.0000 -> Move OK STATE:NORMAL ACTION:2 H:0:100.00",
+      "close": "Close OK STATE:NORMAL",
+      "final": "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0 FAULT:none CAN_DROP:0 TEC:0 REC:0 WARN:0 PASSIVE:0 OFFLINE:0；J7 stalled=0",
+      "disconnect": "成功"
+    },
+    "rust_ros": {
+      "connect": "/dev/ttyACM0；7/7在线",
+      "start": "Started OK STATE:NORMAL",
+      "home": "Home OK STATE:NORMAL",
+      "positive": "&2.0000,0.0000,90.0000,0.0000,0.0000,0.0000,2,5.0000 -> Move OK STATE:NORMAL ACTION:2 H:0:100.00",
+      "return": "&0.0000,0.0000,90.0000,0.0000,0.0000,0.0000,2,5.0000 -> Move OK STATE:NORMAL ACTION:2 H:0:100.00",
+      "close": "Close OK STATE:NORMAL",
+      "final": "ENABLED:0 HOMED:0 ACTIVE:0 QUEUE:0 FAULT:none CAN_DROP:0 TEC:0 REC:0 WARN:0 PASSIVE:0 OFFLINE:0；J7 stalled=0",
+      "disconnect": "成功"
+    }
+  },
+  "incident": "第一轮 Python ROS 使用MCP点击滑块时触发了极限目标，已急停；现场处理后重连并恢复运行成功。后续改为终端键盘精确输入八字段示教组，未再次复现。",
+  "conclusion": "两版ROS低速运动与收尾通过；本轮未测试普通版，USB仍归VMware ROS。"
+}
