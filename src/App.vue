@@ -946,7 +946,7 @@ onMounted(() => {
             <span>{{ change.label }}</span>
             <b>{{ change.before }}</b>
             <b class="compact-after-value">{{ change.after }}</b>
-            <span>{{ change.direction }}{{ Math.abs(Number(change.delta)) }}</span>
+            <span>{{ change.direction }}<template v-if="change.direction !== '保持'">{{ Math.abs(Number(change.delta)) }}</template></span>
           </div>
         </div>
         <div class="compact-recommendation-actions">
