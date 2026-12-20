@@ -33,6 +33,8 @@ import {
   buildAiContext,
   normalizeAiConfig,
   normalizeAiRecommendation,
+  parseAiJsonText,
+  requestAiChat,
   requestAiRecommendation,
 } from './utils/aiClient'
 import {
@@ -60,6 +62,9 @@ const notice = ref('')
 const savedAt = ref('')
 const analysisSource = ref('本地分析')
 const analysisLoading = ref(false)
+const chatMessages = ref([])
+const chatDraft = ref('')
+const chatLoading = ref(false)
 const showAiSettings = ref(false)
 const aiTestLoading = ref(false)
 const aiTestMessage = ref('')
@@ -147,6 +152,7 @@ function applyProfileDefaults() {
 function handleJointChange(nextJoint) {
   selectedJoint.value = nextJoint
   applyProfileDefaults()
+  resetChat()
   runAnalysis()
 }
 
@@ -173,6 +179,7 @@ function handleHardwareChange(field, value) {
 
   if (!nextPreset) return
   applyHardwarePreset(nextPreset, false)
+  resetChat()
   runAnalysis()
 }
 
@@ -391,6 +398,115 @@ function getAnalysisContext() {
   }
 }
 
+function createWelcomeMessage() {
+  return {
+    id: `assistant-${Date.now()}`,
+    role: 'assistant',
+    source: '本地分析',
+    content: `你好，我可以根据 ${selectedJoint.value} 的硬件、现象和当前参数给出调参建议。当前为 ${profile.value.motor}，${profile.value.reducer}，你可以直接问我“应该先调整哪个参数？”`,
+  }
+}
+
+function resetChat() {
+  chatMessages.value = [createWelcomeMessage()]
+  chatDraft.value = ''
+}
+
+function trimChatMessages() {
+  const maximumMessages = 4
+  if (chatMessages.value.length > maximumMessages) {
+    chatMessages.value = chatMessages.value.slice(-maximumMessages)
+  }
+}
+
+function getChatMessages() {
+  const context = buildAiContext(getAnalysisContext())
+  const systemMessage = [
+    aiConfig.systemPrompt || '你是机械臂参数调试助手。请用中文简洁回答，结合当前硬件和参数给出安全、可回退的建议。不要直接下发硬件控制命令。',
+    `当前调参上下文：${JSON.stringify(context)}`,
+  ].join('\n')
+  const history = chatMessages.value.slice(-6).map((message) => ({
+    role: message.role,
+    content: message.content,
+  }))
+  return [{ role: 'system', content: systemMessage }, ...history]
+}
+
+function buildLocalChatReply(question, context) {
+  const recommendation = buildLocalAnalysis(context)
+  const changes = recommendation.changes
+    .map((change) => `${change.label} ${change.before}→${change.after}`)
+    .join('、')
+  return [
+    `离线分析：针对“${question}”，当前是 ${context.joint}，${context.profile.motor}，${context.profile.reducer}。`,
+    `${recommendation.title}。${recommendation.reason}`,
+    `建议先调整 ${changes}。${recommendation.steps.slice(0, 2).join('；')}`,
+    context.profile.note,
+  ].join(' ')
+}
+
+function formatChatReply(text, context) {
+  const cleaned = String(text || '').trim()
+  if (!cleaned) return 'AI 没有返回可显示的内容，请换一种问法。'
+
+  try {
+    const recommendation = normalizeAiRecommendation({
+      recommendation: parseAiJsonText(cleaned),
+      ...context,
+    })
+    analysisResult.value = recommendation
+    analysisSource.value = 'AI 分析'
+    return `${recommendation.title}。${recommendation.summary} ${recommendation.steps.slice(0, 2).join('；')}`
+  } catch {
+    return cleaned
+  }
+}
+
+async function sendChatMessage() {
+  const question = chatDraft.value.trim()
+  if (!question || chatLoading.value) return
+
+  const context = getAnalysisContext()
+  chatDraft.value = ''
+  chatMessages.value.push({
+    id: `user-${Date.now()}`,
+    role: 'user',
+    source: '用户',
+    content: question,
+  })
+  trimChatMessages()
+  chatLoading.value = true
+
+  let reply = ''
+  let source = '本地分析'
+  try {
+    if (aiConfig.enabled) {
+      reply = formatChatReply(await requestAiChat({
+        config: aiConfig,
+        messages: getChatMessages(),
+      }), context)
+      source = 'AI 分析'
+      notice.value = 'AI 对话已生成回复'
+    } else {
+      reply = buildLocalChatReply(question, context)
+      notice.value = 'AI 未启用，已使用本地离线回复'
+    }
+  } catch (error) {
+    const message = error instanceof AiClientError ? error.message : 'AI 暂时不可用'
+    reply = `${buildLocalChatReply(question, context)}（${message}）`
+    notice.value = `AI 不可用，已切换本地对话：${message}`
+  } finally {
+    chatMessages.value.push({
+      id: `assistant-${Date.now()}`,
+      role: 'assistant',
+      source,
+      content: reply,
+    })
+    trimChatMessages()
+    chatLoading.value = false
+  }
+}
+
 function buildLocalAnalysis(context) {
   return buildTuningRecommendation(context)
 }
@@ -539,6 +655,7 @@ function loadPlan() {
     savedAt.value = record.savedAt || ''
     analysisResult.value = record.recommendation || null
     analysisSource.value = record.recommendation?.source || '本地分析'
+    resetChat()
     notice.value = '已载入本机保存的调参记录'
   } catch {
     notice.value = '保存记录无法读取，请重新建立记录'
@@ -602,6 +719,7 @@ onMounted(() => {
   const raw = localStorage.getItem(STORAGE_KEY)
   if (raw) loadPlan()
   else runAnalysis()
+  resetChat()
 })
 </script>
 
@@ -749,11 +867,23 @@ onMounted(() => {
           <button type="button" @click="exportPlan">导出 JSON</button>
         </div>
       </div>
-      <div class="compact-footer-column compact-boundary-column">
-        <div class="compact-section-title compact-section-title-small"><strong>硬件提示</strong><span>{{ selectedJoint }} · {{ profile.motor }} · {{ profile.reducer }}</span></div>
-        <p class="compact-footer-note">{{ profile.note }}</p>
-        <p class="compact-footer-note">建议值是可回退的调节起点，仍需结合实际电流反馈、温升和机械阻力复测。</p>
-        <div v-if="notice" class="compact-notice" role="status">{{ notice }}</div>
+      <div class="compact-footer-column compact-boundary-column ai-chat-panel">
+        <div class="compact-section-title compact-section-title-small">
+          <strong>AI 对话</strong>
+          <span>{{ selectedJoint }} · {{ aiConfig.enabled ? 'AI 优先' : '本地回退' }}</span>
+          <button type="button" @click="resetChat">清空</button>
+        </div>
+        <div class="ai-chat-messages" aria-live="polite">
+          <div v-for="message in chatMessages" :key="message.id" :class="['ai-chat-message', `ai-chat-message-${message.role}`]" :title="message.content">
+            <span>{{ message.source }}</span>
+            <p>{{ message.content }}</p>
+          </div>
+          <div v-if="chatLoading" class="ai-chat-loading">正在思考…</div>
+        </div>
+        <form class="ai-chat-form" @submit.prevent="sendChatMessage">
+          <input v-model="chatDraft" type="text" aria-label="输入问题" placeholder="输入问题，例如：抖动时先调哪个参数？" :disabled="chatLoading" />
+          <button class="compact-primary" type="submit" :disabled="chatLoading || !chatDraft.trim()">发送</button>
+        </form>
       </div>
     </section>
 

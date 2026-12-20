@@ -3,9 +3,11 @@ import assert from 'node:assert/strict'
 
 import {
   AiClientError,
+  extractAiReplyText,
   extractAiText,
   normalizeAiRecommendation,
   parseAiJsonText,
+  requestAiChat,
   requestAiRecommendation,
   resolveAiEndpoint,
 } from '../src/utils/aiClient.js'
@@ -62,7 +64,6 @@ test('AI 客户端支持 OpenAI Chat Completions 标准响应和 Markdown JSON',
   assert.equal(requestBody.stream, false)
   assert.deepEqual(result, { next: { kp: 190 } })
 })
-
 test('AI 客户端支持 Responses 和 Ollama Chat 响应格式', async () => {
   const responsesResult = await requestAiRecommendation({
     config: { ...config, format: 'openai-responses', baseUrl: 'https://example.test/v1' },
@@ -82,6 +83,55 @@ test('AI 客户端支持 Responses 和 Ollama Chat 响应格式', async () => {
     },
   })
   assert.deepEqual(ollamaResult, { next: { speed: 18 } })
+})
+
+test('AI 对话支持 Chat、Responses 和 Ollama 文本响应', async () => {
+  const messages = [
+    { role: 'system', content: '请用中文回答。' },
+    { role: 'user', content: '抖动时先调整哪个参数？' },
+  ]
+
+  const chatResult = await requestAiChat({
+    config,
+    messages,
+    fetchImpl: async (url, options) => {
+      assert.equal(url, 'https://example.test/v1/chat/completions')
+      const body = JSON.parse(options.body)
+      assert.deepEqual(body.messages, messages)
+      return response({ choices: [{ message: { content: '建议先小幅降低 KP。' } }] })
+    },
+  })
+  assert.equal(chatResult, '建议先小幅降低 KP。')
+
+  const responsesResult = await requestAiChat({
+    config: { ...config, format: 'openai-responses' },
+    messages,
+    fetchImpl: async () => response({ output_text: '先观察位置环抖动。' }),
+  })
+  assert.equal(responsesResult, '先观察位置环抖动。')
+
+  const ollamaResult = await requestAiChat({
+    config: { ...config, format: 'ollama-chat', baseUrl: 'http://127.0.0.1:11434' },
+    messages,
+    fetchImpl: async () => response({ message: { content: '请先固定运动轨迹再测试。' } }),
+  })
+  assert.equal(ollamaResult, '请先固定运动轨迹再测试。')
+})
+
+test('AI 对话拒绝空消息并保留文本提取能力', async () => {
+  assert.equal(extractAiReplyText({ choices: [{ message: { content: '可以先降低 ACC。' } }] }), '可以先降低 ACC。')
+  await assert.rejects(
+    requestAiChat({ config, messages: [], fetchImpl: async () => response({}) }),
+    (error) => error instanceof AiClientError && error.code === 'EMPTY_MESSAGES',
+  )
+  await assert.rejects(
+    requestAiChat({
+      config,
+      messages: [{ role: 'user', content: '请分析' }],
+      fetchImpl: async () => response({ error: 'bad' }, 503),
+    }),
+    (error) => error instanceof AiClientError && error.code === 'HTTP_ERROR',
+  )
 })
 
 test('AI 客户端可以解析接口返回的纯文本 JSON', async () => {

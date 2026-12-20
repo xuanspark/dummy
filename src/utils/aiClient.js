@@ -185,6 +185,10 @@ export function extractAiText(payload) {
   throw new AiClientError('AI 响应中没有可读取的文本', 'INVALID_RESPONSE')
 }
 
+export function extractAiReplyText(payload) {
+  return extractAiText(payload)
+}
+
 export function parseAiJsonText(text) {
   const cleaned = String(text || '')
     .trim()
@@ -274,6 +278,99 @@ export async function requestAiRecommendation({
 
     const payload = await readResponseBody(response)
     return parseAiJsonText(extractAiText(payload))
+  } finally {
+    clearTimeout(timeoutId)
+  }
+}
+
+function buildChatRequest(config, messages) {
+  if (config.format === 'openai-responses') {
+    return {
+      body: {
+        model: config.model,
+        input: messages,
+        temperature: config.temperature,
+      },
+      headers: {},
+    }
+  }
+
+  if (config.format === 'ollama-chat') {
+    return {
+      body: {
+        model: config.model,
+        messages,
+        stream: false,
+        options: { temperature: config.temperature },
+      },
+      headers: {},
+    }
+  }
+
+  return {
+    body: {
+      model: config.model,
+      messages,
+      temperature: config.temperature,
+      stream: false,
+    },
+    headers: {},
+  }
+}
+
+export async function requestAiChat({
+  config,
+  messages = [],
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  const normalized = normalizeAiConfig(config)
+  if (!normalized.model) {
+    throw new AiClientError('请先填写 AI 模型名称', 'MISSING_MODEL')
+  }
+  if (!Array.isArray(messages) || messages.length === 0) {
+    throw new AiClientError('AI 对话内容不能为空', 'EMPTY_MESSAGES')
+  }
+  if (typeof fetchImpl !== 'function') {
+    throw new AiClientError('当前浏览器不支持网络请求', 'FETCH_UNAVAILABLE')
+  }
+
+  const endpoint = resolveAiEndpoint(normalized)
+  const request = buildChatRequest(normalized, messages)
+  const headers = {
+    'Content-Type': 'application/json',
+    ...request.headers,
+  }
+  if (normalized.apiKey) headers.Authorization = `Bearer ${normalized.apiKey}`
+
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), normalized.timeoutMs)
+
+  try {
+    let response
+    try {
+      response = await fetchImpl(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(request.body),
+        signal: controller.signal,
+      })
+    } catch (error) {
+      if (error?.name === 'AbortError') {
+        throw new AiClientError('AI 请求超时，请检查接口地址或网络', 'TIMEOUT')
+      }
+      throw new AiClientError('AI 请求失败，可能是网络或跨域限制', 'NETWORK_ERROR')
+    }
+
+    if (!response?.ok) {
+      const detail = typeof response?.text === 'function'
+        ? await response.text().catch(() => '')
+        : ''
+      const suffix = detail ? `：${detail.slice(0, 120)}` : ''
+      throw new AiClientError(`AI 接口返回 HTTP ${response?.status || '错误'}${suffix}`, 'HTTP_ERROR')
+    }
+
+    const payload = await readResponseBody(response)
+    return extractAiReplyText(payload)
   } finally {
     clearTimeout(timeoutId)
   }
