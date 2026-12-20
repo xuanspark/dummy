@@ -44,7 +44,8 @@ def parse_diagnostics(lines):
                       "age_ms": int(age[1]) if age and int(age[1]) < 0xffffffff else None,
                       "angle_deg": float(angle[1]) if angle else None,
                       "finished": bool(re.search(r"\bfinished=1\b", detail)),
-                      "stalled": bool(re.search(r"\bstalled=1\b", detail))})
+                      "stalled": bool(re.search(r"\bstalled=1\b", detail)),
+                      "expected_stall": bool(re.search(r"\bexpected_stall=1\b", detail))})
     fault_line = next((line for line in lines if line.startswith("FAULT:")), "")
     fault = {}
     for key, value in re.findall(r"(\w+):([^\s]+)", fault_line):

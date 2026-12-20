@@ -7384,7 +7384,7 @@
 				}, null, 8, ["modelValue", "nodes"]),
 				createBaseVNode("label", {
 					class: normalizeClass(["motion-command-parameter", { "motion-command-parameter--long": _ctx.longAcceleration }]),
-					title: "ACC 电机加速度限制：0.00001953125～100 转/秒²；1000 是固件协议边界，不是应用上限"
+					title: "ACC 电机加速度限制：0.00001953125～1000 转/秒²；物理安全上限需通过实机测试确认"
 				}, [
 					_cache[44] || (_cache[44] = createBaseVNode("span", null, "ACC", -1)),
 					withDirectives(createBaseVNode("input", {

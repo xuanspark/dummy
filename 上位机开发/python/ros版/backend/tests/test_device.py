@@ -315,10 +315,18 @@ def test_diagnostics_preserve_offline_node_and_fault_fields():
     assert result["nodes"][0]["online"]
     assert result["nodes"][1] == {
         "id": 7, "online": False, "age_ms": None, "angle_deg": -194.22,
-        "finished": True, "stalled": True,
+        "finished": True, "stalled": True, "expected_stall": False,
     }
     assert result["fault_detail"]["node"] == "7"
     assert result["fault_detail"]["age_ms"] == "10343"
+
+
+def test_diagnostics_marks_expected_hand_stall_without_masking_faults():
+    result = parse_diagnostics([
+        "HD[7] OL age=12ms angle=-194.22 finished=1 stalled=0 expected_stall=1",
+    ])
+    assert result["nodes"][0]["stalled"] is False
+    assert result["nodes"][0]["expected_stall"] is True
 
 
 def test_waiting_operation_visible_during_blocking_command(robot):

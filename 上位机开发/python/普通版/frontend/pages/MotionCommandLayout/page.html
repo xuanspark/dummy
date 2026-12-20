@@ -90,7 +90,7 @@
           <span class="motion-command-label">设置限制</span>
         </button>
         <NodeSelect v-model="limitNode" :nodes="nodes" name="limit-node" aria-label="运动限制写入节点" />
-        <label class="motion-command-parameter" title="ACC 电机加速度限制：0.00001953125～100 转/秒²；1000 是固件协议边界，不是应用上限"
+        <label class="motion-command-parameter" title="ACC 电机加速度限制：0.00001953125～1000 转/秒²；物理安全上限需通过实机测试确认"
           :class="{ 'motion-command-parameter--long': longAcceleration }">
           <span>ACC</span>
           <input v-model.number="limitValues.acc" name="limit-acceleration" type="number"

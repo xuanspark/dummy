@@ -322,7 +322,8 @@ pub fn decode(position: &Value, status: &Value) -> Result<Value> {
             "age_ms": age,
             "angle_deg": attr("angle").and_then(|v| finite(v).ok()),
             "finished": attr("finished") == Some("1"),
-            "stalled": attr("stalled") == Some("1")
+            "stalled": attr("stalled") == Some("1"),
+            "expected_stall": attr("expected_stall") == Some("1")
         }));
     }
     nodes.sort_by_key(|v| v["id"].as_u64());
@@ -711,6 +712,24 @@ mod tests {
         assert_eq!(decoded["hand_feedback_reason"], "offline");
         assert_eq!(decoded["group8"], false);
         assert_eq!(decoded["joints_deg"][2], 90.0);
+    }
+    #[test]
+    fn expected_hand_stall_is_preserved_separately_from_stalled() {
+        let status = json!({"lines":[
+            "Status OK STATE:NORMAL ENABLED:0 HOMED:1 ACTIVE:0 QUEUE:0",
+            "FW:1.11.5 HAND_PAIR:2 TEACH_MODE:OFF HAND_REF:1",
+            "FAULT:none",
+            "HD[7] OL age=2ms angle=-194.22 finished=1 stalled=0 expected_stall=1",
+            "Status End"
+        ]});
+        let position = json!({"lines":["GetJPos OK 0 0 90 0 0 0 H:0:0.00"]});
+        let decoded = decode(&position, &status).unwrap();
+        let hand = decoded["nodes"]
+            .as_array()
+            .and_then(|nodes| nodes.iter().find(|node| node["id"] == 7))
+            .expect("hand node");
+        assert_eq!(hand["stalled"], false);
+        assert_eq!(hand["expected_stall"], true);
     }
     #[test]
     fn status_rejects_ambiguous_control_flags_but_keeps_measured_joint_angles() {
