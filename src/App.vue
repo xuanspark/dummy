@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
+import packageInfo from '../package.json'
 import {
   HARDWARE_PRESETS,
   JOINT_OPTIONS,
@@ -776,8 +777,8 @@ onMounted(() => {
     <header class="compact-block compact-header">
       <div class="compact-brand">
         <span class="compact-brand-mark">◆</span>
-        <strong>机械臂参数调优</strong>
-        <small>离线计算器</small>
+        <strong>机械臂参数计算器</strong>
+        <small>离线计算器 · v{{ packageInfo.version }}</small>
       </div>
       <div class="compact-header-status">
         <span class="status-dot"></span>
