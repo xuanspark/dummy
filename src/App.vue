@@ -778,7 +778,7 @@ onMounted(() => {
       <div class="compact-brand">
         <span class="compact-brand-mark">◆</span>
         <strong>机械臂参数计算器</strong>
-        <small>离线计算器 · v{{ packageInfo.version }}</small>
+        <small>v{{ packageInfo.version }}</small>
       </div>
       <div class="compact-header-status">
         <span class="status-dot"></span>
