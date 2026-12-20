@@ -322,7 +322,7 @@ fn parse_pid(lines: &[String]) -> Result<ParsedPid, String> {
             let number = number
                 .parse::<u8>()
                 .map_err(|_| format!("PID 节点编号异常：{line}"))?;
-            if !(1..=7).contains(&number) || state != "OL:" {
+            if !(1..=7).contains(&number) || state.trim() != "OL:" {
                 return Err(format!("PID 节点离线或格式异常：{line}"));
             }
             node = Some(number);
@@ -632,6 +632,22 @@ mod tests {
             115200,
         )
         .is_err());
+    }
+
+    #[test]
+    fn accepts_pid_node_header_with_multiple_spaces() {
+        let mut lines = pid_lines();
+        lines[0] = "J1  OL:".into();
+        let snapshot = parse_parameters(
+            &limit_lines(),
+            &lines,
+            "now".into(),
+            "session".into(),
+            "COM3".into(),
+            115200,
+        )
+        .expect("PID node header with multiple spaces should parse");
+        assert_eq!(snapshot.joints["J1"].kp.value, 200);
     }
 
     #[test]
