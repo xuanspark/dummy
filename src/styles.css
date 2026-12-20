@@ -31,6 +31,11 @@ button {
   padding: 44px 0 64px;
 }
 
+.app-shell:has(.compact-window-actions button[aria-label="还原"]) {
+  height: 30px;
+  grid-template-rows: 30px;
+}
+
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -571,7 +576,7 @@ body {
 .compact-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   padding: 0 8px;
   background: #e1ecf4;
@@ -586,6 +591,26 @@ body {
   min-width: 0;
   align-items: center;
   gap: 7px;
+}
+
+.compact-header-actions {
+  margin-left: 8px;
+}
+
+.compact-window-status {
+  margin-left: 8px;
+  overflow: hidden;
+  color: #6b5661;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
 }
 
 .compact-brand-mark {
@@ -633,12 +658,31 @@ body {
 }
 
 .compact-header-actions button:hover,
+.compact-window-actions button:hover,
 .compact-section-title button:hover,
 .compact-footer-actions button:hover,
 .compact-recommendation-actions button:hover,
 .compact-command-row button:hover {
   border-color: #5d8eaa;
   background: #d8eaf2;
+}
+
+.compact-window-actions button {
+  width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border: 1px solid #9eb8c7;
+  border-radius: 4px;
+  color: #315a73;
+  background: #f7fbfe;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.compact-window-actions button:last-child:hover {
+  border-color: #b24f4f;
+  color: #fff;
+  background: #c75b5b;
 }
 
 .compact-context {

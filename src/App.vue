@@ -69,6 +69,8 @@ const chatMessages = ref([])
 const chatDraft = ref('')
 const chatLoading = ref(false)
 const showAiSettings = ref(false)
+const isMinimized = ref(false)
+const windowStatus = ref('')
 const aiTestLoading = ref(false)
 const aiTestMessage = ref('')
 const aiModelsLoading = ref(false)
@@ -416,6 +418,16 @@ function createWelcomeMessage() {
 function resetChat() {
   chatMessages.value = [createWelcomeMessage()]
   chatDraft.value = ''
+}
+
+function toggleMinimize() {
+  isMinimized.value = !isMinimized.value
+  windowStatus.value = isMinimized.value ? '计算器已最小化' : ''
+}
+
+function closeApp() {
+  window.close()
+  windowStatus.value = '当前浏览器不允许页面自动关闭，请手动关闭标签页'
 }
 
 function trimChatMessages() {
@@ -793,8 +805,16 @@ onMounted(() => {
         <button type="button" @click="loadPlan">载入</button>
         <button type="button" @click="exportPlan">导出</button>
       </div>
+      <span v-if="windowStatus" class="compact-window-status" role="status">{{ windowStatus }}</span>
+      <div class="compact-window-actions" aria-label="窗口操作">
+        <button type="button" :aria-label="isMinimized ? '还原' : '最小化'" :title="isMinimized ? '还原' : '最小化'" @click="toggleMinimize">
+          {{ isMinimized ? '□' : '−' }}
+        </button>
+        <button type="button" aria-label="关闭" title="关闭" @click="closeApp">×</button>
+      </div>
     </header>
 
+    <template v-if="!isMinimized">
     <section class="compact-block compact-context" aria-label="硬件和现象设置">
       <label class="compact-field">
         <span>节点</span>
@@ -936,6 +956,7 @@ onMounted(() => {
         </form>
       </div>
     </section>
+    </template>
 
     <div v-if="showDevicePanel" class="device-overlay" role="presentation">
       <section class="device-panel" role="dialog" aria-modal="true" aria-labelledby="device-panel-title">
