@@ -67,7 +67,7 @@ def test_valid_decimal_and_unsigned_fields(command):
 
 
 @pytest.mark.parametrize("command", [
-    "#SETLIMIT 1 ACC 101", "#SETLIMIT 2 10 30.1 1", "#SETLIMIT 3 CURRENT 2.001",
+    "#SETLIMIT 1 ACC 1001", "#SETLIMIT 2 10 30.1 1", "#SETLIMIT 3 CURRENT 2.001",
     "#SETLIMIT 4 10 30 1.201", "#SETLIMIT 7 CURRENT 2", "#SETPID 2 1 2 3 5001", "!HD_I 1.21",
     "#SETPID 1 KP 5001", "#SETPID 2 KI 5001", "#SETPID 3 KD 5001", "#SETPID 7 KV 5001",
 ])
