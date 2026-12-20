@@ -102,7 +102,13 @@ pub fn parse_status(lines: &[String]) -> Result<DeviceStatus, String> {
         let node = fields[0]
             .strip_prefix("J[")
             .and_then(|value| value.strip_suffix(']'))
-            .or_else(|| fields[0].strip_prefix('J'));
+            .or_else(|| fields[0].strip_prefix('J'))
+            .or_else(|| {
+                fields[0]
+                    .strip_prefix("HD[")
+                    .and_then(|value| value.strip_suffix(']'))
+            })
+            .or_else(|| fields[0].strip_prefix("HD"));
         if let Some(node) = node {
             if fields[1].trim_end_matches(':') == "OL" {
                 if let Ok(number) = node.parse::<u8>() {
@@ -596,6 +602,19 @@ mod tests {
         lines.push("Status End".into());
         let status = parse_status(&lines).expect("complete status should parse");
         assert!(status.connected);
+        assert_eq!(status.nodes_online, 7);
+        assert!(status.ensure_safe_for_read().is_ok());
+    }
+
+    #[test]
+    fn accepts_hand_node_status_snapshot() {
+        let mut lines = vec!["Status OK STATE:NORMAL FAULT:none ENABLED:0 ACTIVE:0 QUEUE:0".into()];
+        for node in 1..=6 {
+            lines.push(format!("J[{node}] OL age=1ms"));
+        }
+        lines.push("HD[7] OL age=1ms".into());
+        lines.push("Status End".into());
+        let status = parse_status(&lines).expect("hand node status should parse");
         assert_eq!(status.nodes_online, 7);
         assert!(status.ensure_safe_for_read().is_ok());
     }
