@@ -474,6 +474,9 @@ pub fn check_parameters(command: &str, reply: &Value) -> Result<()> {
             {
                 return Err(invalid());
             }
+            if fields.len() == 3 && fields[2] == "NL" {
+                continue;
+            }
             for field in &fields[2..] {
                 let (key, values) = field.split_once(':').ok_or_else(invalid)?;
                 if !BOUNDS.contains(&key) {
@@ -605,29 +608,13 @@ pub fn check_cartesian(cmd: &str, reply: &Value, status: &Value) -> Result<()> {
         return Err("不是笛卡尔命令".into());
     }
     let parts: Vec<_> = cmd[1..].split(',').collect();
+    if parts.len() != 7 {
+        return Err("笛卡尔命令只支持七字段".into());
+    }
     let reply_lines = lines(reply);
     let last = reply_lines.last().ok_or("未返回笛卡尔运动结果")?;
     if !last.starts_with("Move OK ") || tagged(last, "STATE") != status["state"].as_str() {
         return Err("笛卡尔运动回读与状态不符".into());
-    }
-    if parts.len() == 7 {
-        return Ok(());
-    }
-    if parts.len() != 8 || tagged(last, "ACTION") != Some(parts[6]) {
-        return Err("笛卡尔动作回读与请求不符".into());
-    }
-    let (code, _, target) = hand(parts[6])?;
-    let (actual, measured) = feedback(last.split_whitespace().last().unwrap())?;
-    if let Some(n) = target {
-        if code != actual
-            || [measured, status["hand_percent"].as_f64()]
-                .iter()
-                .any(|v| v.is_none_or(|p| (p - n as f64).abs() > 2.))
-        {
-            return Err("笛卡尔手爪回读与目标不符".into());
-        }
-    } else if code != actual && (code, actual) != (2, 0) {
-        return Err("笛卡尔手爪动作与请求不符".into());
     }
     Ok(())
 }
@@ -690,6 +677,12 @@ mod tests {
             "GetLimit End"
         ]});
         assert!(check_parameters("#GETLIMIT 1 SPEED", &speed).is_ok());
+        let offline = json!({"lines":[
+            "GetLimit Begin STATE:NORMAL",
+            "LIMIT NODE:7 NL",
+            "GetLimit End"
+        ]});
+        assert!(check_parameters("#GETLIMIT 7", &offline).is_ok());
     }
     #[test]
     fn capture_preserves_hand_polarity() {

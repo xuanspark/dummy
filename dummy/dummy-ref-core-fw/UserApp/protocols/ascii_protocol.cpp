@@ -400,23 +400,25 @@ void Execute(const Message& message)
             for (int n = 1; n <= 6; ++n)
                 abnormal = abnormal || !dummy.motorJ[n]->isOnline || dummy.motorJ[n]->isStalled;
 #if defined(STM32F4)
+            const uint32_t currentEsr = CAN1->ESR;
             abnormal = abnormal || can1Ctx.errorCaptured || can1Ctx.tx_semaphore_timeout_cnt ||
                 can1Ctx.tx_add_fail_cnt || can1Ctx.tx_policy_reject_cnt || can1Ctx.tx_abort_cnt ||
-                can1Ctx.tx_error_cnt || (CAN1->ESR & CAN_ESR_BOFF) != 0;
+                can1Ctx.tx_error_cnt || (currentEsr & (CAN_ESR_TEC | CAN_ESR_REC | CAN_ESR_EWGF |
+                CAN_ESR_EPVF | CAN_ESR_BOFF)) != 0;
 #endif
-            Respond(output, "Status OK STATE:%s ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu HAND_VALID:%u HAND_CAL:%u CLOSED:%.2f OPENED:%.2f",
+            Respond(output, "Status OK STATE:%s ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu HAND_VALID:%u HAND_CAL:%u HAND_REF:%u HAND_REASON:%s CLOSED:%.2f OPENED:%.2f",
                     dummy.StateName(), dummy.IsEnabled(), dummy.IsHomed(), active,
                     active && pending ? pending - 1 : pending, handValid,
-                    dummy.IsHandCalibrationValid(), dummy.hand2->ClosedAngle, dummy.hand2->OpenedAngle);
+                    dummy.IsHandCalibrationValid(), unsigned(dummy.HasHandReference()),
+                    reason ? reason : "none", dummy.hand2->ClosedAngle, dummy.hand2->OpenedAngle);
             Respond(output, "FW:%s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1 HAND_PAIR:2",
                     CONFIG_FW_VERSION_TEXT, dummy.TeachModeName(),
                     static_cast<unsigned>(dummy.GetRGBEnabled()), dummy.GetRGBMode());
-            if (!abnormal) Respond(output, "FAULT:none");
-            if (abnormal) {
             char faultError[24];
             FormatFixed(faultError, sizeof(faultError), fault.error, 2);
             Respond(output, "FAULT:%s NODE:%lu AGE_MS:%lu ERROR_DEG:%s FINISHED:%lu STALLED:%lu",
                     fault.reason, fault.node, fault.feedbackAge, faultError, fault.finished, fault.stalled);
+            if (abnormal) {
 #if defined(STM32F4)
             Respond(output, "CAN_TX TRY:%lu SENT:%lu TIMEOUT:%lu ADD_FAIL:%lu POLICY:%lu COMPLETE:%lu ABORT:%lu ERROR:%lu LAST_ERR:%lu LAST_NODE:%u LAST_CMD:%u",
                     can1Ctx.tx_attempt_cnt, can1Ctx.tx_msg_cnt, can1Ctx.tx_semaphore_timeout_cnt,
@@ -444,8 +446,6 @@ void Execute(const Message& message)
                         tick, errorEsr, tsr, tir[0], tir[1], tir[2]);
 #endif
             }
-            Respond(output, "HAND %s HAND_REF:%u HAND_REASON:%s", feedback, unsigned(dummy.HasHandReference()),
-                    reason ? reason : "none");
             for (int n = 1; n <= 7; ++n) {
                 auto* motor = dummy.motorJ[n];
                 const uint32_t received = motor->lastResponseTick;
