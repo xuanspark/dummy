@@ -41,6 +41,7 @@ fn idle(url: &str) -> bool {
 
 #[derive(Debug)]
 enum Action {
+    Drag,
     Minimize,
     Close,
     Checked(bool),
@@ -62,8 +63,9 @@ pub fn open(url: String, data: PathBuf) -> Result<(), Box<dyn std::error::Error>
         .with_url(&local)
         .with_navigation_handler(move |dest| dest == local)
         .with_new_window_req_handler(|_, _| wry::NewWindowResponse::Deny)
-        .with_initialization_script("window.t3Window = action => window.ipc.postMessage(action)")
+        .with_initialization_script(r#"window.t3Window = action => window.ipc.postMessage(action); document.addEventListener('pointerdown', event => { const target = event.target; if (event.button === 0 && target instanceof Element && target.closest('.pywebview-drag-region')) window.t3Window('drag'); }, true);"#)
         .with_ipc_handler(move |message| match message.body().as_str() {
+            "drag" => { let _ = buttons.send_event(Action::Drag); }
             "minimize" => { let _ = buttons.send_event(Action::Minimize); }
             "close" => { let _ = buttons.send_event(Action::Close); }
             _ => {}
@@ -73,6 +75,7 @@ pub fn open(url: String, data: PathBuf) -> Result<(), Box<dyn std::error::Error>
     events.run(move |event, _, flow| {
         *flow = ControlFlow::Wait;
         match event {
+            Event::UserEvent(Action::Drag) => { let _ = window.drag_window(); }
             Event::UserEvent(Action::Minimize) => window.set_minimized(true),
             Event::WindowEvent { event: WindowEvent::CloseRequested, .. }
             | Event::UserEvent(Action::Close) if !checking => {
