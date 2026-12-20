@@ -561,13 +561,14 @@ async function runAnalysis() {
   }
 }
 
-function saveAiSettings() {
+async function saveAiSettings() {
   const normalized = normalizeAiConfig(aiConfig)
   Object.assign(aiConfig, normalized)
   localStorage.setItem(AI_CONFIG_STORAGE_KEY, JSON.stringify(normalized))
   showAiSettings.value = false
   aiTestMessage.value = ''
   notice.value = normalized.enabled ? 'AI 设置已保存，分析时会优先调用 AI' : 'AI 已关闭，将使用本地离线分析'
+  await runAnalysis()
 }
 
 const availableAiModels = computed(() => {
