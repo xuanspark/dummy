@@ -36,11 +36,21 @@
 }
 
 .test-block-one {
+  app-region: drag;
+  -webkit-app-region: drag;
   justify-content: space-between;
   padding: 0 4px 0 8px;
   background: #e1ecf4;
   line-height: 16px;
   white-space: nowrap;
+}
+
+.test-block-one button,
+.test-block-one input,
+.test-block-one select,
+.test-block-one [role="button"] {
+  app-region: no-drag;
+  -webkit-app-region: no-drag;
 }
 
 .test-brand,

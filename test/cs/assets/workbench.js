@@ -1,5 +1,5 @@
 (function() {
-	// ../../上位机开发/python/普通版/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
+	// 上位机开发/python/普通版/frontend/node_modules/@vue/shared/dist/shared.esm-bundler.js
 	/**
 	* @vue/shared v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -223,7 +223,7 @@
 		var _a;
 		return isSymbol(v) ? `Symbol(${(_a = v.description) != null ? _a : i})` : v;
 	};
-	// ../../上位机开发/python/普通版/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
+	// 上位机开发/python/普通版/frontend/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 	/**
 	* @vue/reactivity v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -1555,7 +1555,7 @@
 		}
 		return value;
 	}
-	// ../../上位机开发/python/普通版/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+	// 上位机开发/python/普通版/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 	/**
 	* @vue/runtime-core v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4458,7 +4458,7 @@
 		return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 	};
 	var version = "3.5.46";
-	// ../../上位机开发/python/普通版/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
+	// 上位机开发/python/普通版/frontend/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 	/**
 	* @vue/runtime-dom v3.5.46
 	* (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -4995,7 +4995,7 @@
 		if (isString(container)) return document.querySelector(container);
 		return container;
 	}
-	// ../../test/cs/source/api.js
+	// test/cs/source/api.js
 	var jointLimits = [
 		[-170, 170],
 		[-75, 90],
@@ -5035,7 +5035,7 @@
 			note: ""
 		};
 	}
-	// ../../test/cs/source/controls.mjs
+	// test/cs/source/controls.mjs
 	function controlState(status = {}, task = null) {
 		const taskActive = Boolean(status.active_task_id);
 		const taskState = task?.id === status.active_task_id ? task?.state : null;
@@ -5064,7 +5064,7 @@
 		if (status.active_task_id || status.active) return task?.state === "dwelling" ? "点位停留" : "运行中";
 		return status.enabled ? "已使能 · 就绪" : "已失能 · 待机";
 	}
-	// ../../test/cs/source/diagnostics.mjs
+	// test/cs/source/diagnostics.mjs
 	var faultNames = {
 		node_safety_latched: "CAN通信安全锁存",
 		hand_feedback_timeout: "手爪反馈超时",
@@ -5141,7 +5141,7 @@
 			logs: JSON.parse(JSON.stringify(logs.slice(-120)))
 		};
 	}
-	// ../../test/cs/source/commandPolicy.mjs
+	// test/cs/source/commandPolicy.mjs
 	var queries = /* @__PURE__ */ new Set([
 		"#STATUS",
 		"#GETJPOS",
@@ -5284,7 +5284,7 @@
 			default: return prefix + (maintenance.has(name) ? "请核对失能状态、节点和参数。" : "请核对设备和参数，确认运动区域已清空。");
 		}
 	}
-	// ../../test/cs/runtime/api.js
+	// test/cs/runtime/api.js
 	var clone = (value) => JSON.parse(JSON.stringify(value));
 	var storageKey = "t3-offline-programs-v1";
 	var status = {
@@ -5778,7 +5778,7 @@
 		}
 		throw new Error(`离线预览尚未实现此接口：${path}`);
 	}
-	// ../../test/cs/source/commandConfirmation.mjs
+	// test/cs/source/commandConfirmation.mjs
 	var COMMAND_CONFIRMATION_WINDOW_MS = 3e5;
 	function deviceKey(status = {}) {
 		return [
@@ -5816,7 +5816,7 @@
 			clear
 		};
 	}
-	// ../../test/cs/source/statusChannel.mjs
+	// test/cs/source/statusChannel.mjs
 	var channelNames = {
 		connecting: "WebSocket连接中",
 		live: "WebSocket已连接",
@@ -5827,7 +5827,7 @@
 	function channelLabel(value) {
 		return channelNames[value] || "状态通道未知";
 	}
-	// ../../test/cs/runtime/statusUpdates.js
+	// test/cs/runtime/statusUpdates.js
 	function createStatusUpdates(options) {
 		let timer;
 		let cursor = 0;
@@ -5866,7 +5866,7 @@
 			}
 		};
 	}
-	// ../../test/cs/source/deviceConnection.mjs
+	// test/cs/source/deviceConnection.mjs
 	function setTarget(connection, target) {
 		connection.ports = target ? [target] : [];
 		connection.port = target?.device ?? "";
@@ -6031,7 +6031,7 @@
 			invalidatePorts
 		};
 	}
-	// ../../test/cs/source/terminalCommands.mjs
+	// test/cs/source/terminalCommands.mjs
 	function completeCommand(value, commands) {
 		const prefix = value.trimStart().toUpperCase();
 		if (!prefix || /\s/.test(prefix)) return {
@@ -6158,7 +6158,7 @@
 		}
 		return [...entries.values()];
 	}
-	// ../../test/cs/source/terminalLog.mjs
+	// test/cs/source/terminalLog.mjs
 	function stripNoticeEnvelope(text) {
 		return String(text ?? "").replace(/^(?:[TR]:\d+\s+)+/, "").trim();
 	}
@@ -6218,7 +6218,7 @@
 			clear: () => setRows([])
 		};
 	}
-	// ../../test/cs/source/workbenchIdentity.mjs
+	// test/cs/source/workbenchIdentity.mjs
 	function workbenchName(edition, backendName = "") {
 		return backendName ? `${backendName}${edition === "ros2" ? "ROS版" : "普通版"}` : `${edition === "ros2" ? "ROS 2 版" : "普通版"}`;
 	}
@@ -6227,7 +6227,7 @@
 		if (!runtime) return "";
 		return `${workbenchName(edition, backendName)}工作台已就绪，请连接设备`;
 	}
-	// ../../test/cs/source/useWorkbench.js
+	// test/cs/source/useWorkbench.js
 	function useWorkbench(edition, backendName = "") {
 		const state = /* @__PURE__ */ reactive({
 			status: {},
@@ -6552,7 +6552,7 @@
 			exportFault
 		};
 	}
-	// ../../test/cs/source/ConnectionToolbar/ConnectionToolbar.js?vue&type=script&src=true&lang.js
+	// test/cs/source/ConnectionToolbar/ConnectionToolbar.js?vue&type=script&src=true&lang.js
 	var ConnectionToolbar_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "ConnectionToolbar",
 		props: { bench: {
@@ -6606,7 +6606,7 @@
 			};
 		}
 	});
-	// ../../test/cs/pages/ConnectionToolbar/page.html?vue&type=template&src=true&lang.js
+	// test/cs/pages/ConnectionToolbar/page.html?vue&type=template&src=true&lang.js
 	var _hoisted_1$6 = {
 		class: "connection-toolbar",
 		role: "group",
@@ -6732,9 +6732,14 @@
 		for (const [key, val] of props) target[key] = val;
 		return target;
 	};
-	// ../../test/cs/source/ConnectionToolbar/ConnectionToolbar.vue
-	var ConnectionToolbar_default = /*#__PURE__*/ _plugin_vue_export_helper_default(ConnectionToolbar_js_vue_type_script_src_true_lang_default, [["render", render$5], ["__file", "D:/Desktop/t3/test/cs/source/ConnectionToolbar/ConnectionToolbar.vue"]]);
-	// ../../test/cs/source/MotionCommandLayout/NodeSelect.vue
+	// test/cs/source/ConnectionToolbar/ConnectionToolbar.vue
+	var ConnectionToolbar_default = /*#__PURE__*/ _plugin_vue_export_helper_default(ConnectionToolbar_js_vue_type_script_src_true_lang_default, [["render", render$5]]);
+	// test/cs/source/MotionCommandLayout/NodeSelect.vue
+	var _hoisted_1$5 = {
+		key: 0,
+		value: "0"
+	};
+	var _hoisted_2$5 = ["value"];
 	var _sfc_main = {
 		__name: "NodeSelect",
 		props: /*@__PURE__*/ mergeModels({
@@ -6751,38 +6756,26 @@
 			"modelModifiers": {}
 		}),
 		emits: ["update:modelValue"],
-		setup(__props, { expose: __expose }) {
-			__expose();
-			const __returned__ = { selection: useModel(__props, "modelValue") };
-			Object.defineProperty(__returned__, "__isScriptSetup", {
-				enumerable: false,
-				value: true
-			});
-			return __returned__;
+		setup(__props) {
+			const selection = useModel(__props, "modelValue");
+			return (_ctx, _cache) => {
+				return withDirectives((openBlock(), createElementBlock("select", {
+					"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => selection.value = $event),
+					class: "motion-command-select"
+				}, [
+					_cache[1] || (_cache[1] = createBaseVNode("option", { value: "all" }, "ALL", -1)),
+					__props.includeReference ? (openBlock(), createElementBlock("option", _hoisted_1$5, "REF")) : createCommentVNode("v-if", true),
+					(openBlock(true), createElementBlock(Fragment, null, renderList(__props.nodes, (node) => {
+						return openBlock(), createElementBlock("option", {
+							key: node,
+							value: String(node)
+						}, "J" + toDisplayString(node), 9, _hoisted_2$5);
+					}), 128))
+				], 512)), [[vModelSelect, selection.value]]);
+			};
 		}
 	};
-	var _hoisted_1$5 = {
-		key: 0,
-		value: "0"
-	};
-	var _hoisted_2$5 = ["value"];
-	function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-		return withDirectives((openBlock(), createElementBlock("select", {
-			"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.selection = $event),
-			class: "motion-command-select"
-		}, [
-			_cache[1] || (_cache[1] = createBaseVNode("option", { value: "all" }, "ALL", -1)),
-			$props.includeReference ? (openBlock(), createElementBlock("option", _hoisted_1$5, "REF")) : createCommentVNode("v-if", true),
-			(openBlock(true), createElementBlock(Fragment, null, renderList($props.nodes, (node) => {
-				return openBlock(), createElementBlock("option", {
-					key: node,
-					value: String(node)
-				}, "J" + toDisplayString(node), 9, _hoisted_2$5);
-			}), 128))
-		], 512)), [[vModelSelect, $setup.selection]]);
-	}
-	var NodeSelect_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render], ["__file", "D:/Desktop/t3/test/cs/source/MotionCommandLayout/NodeSelect.vue"]]);
-	// ../../test/cs/source/MotionCommandLayout/MotionCommandLayout.js?vue&type=script&src=true&lang.js
+	// test/cs/source/MotionCommandLayout/MotionCommandLayout.js?vue&type=script&src=true&lang.js
 	var nodes = [
 		1,
 		2,
@@ -6794,7 +6787,7 @@
 	];
 	var MotionCommandLayout_js_vue_type_script_src_true_lang_default = {
 		name: "MotionCommandLayout",
-		components: { NodeSelect: NodeSelect_default },
+		components: { NodeSelect: _sfc_main },
 		props: { bench: {
 			type: Object,
 			required: true
@@ -7097,7 +7090,7 @@
 			}
 		}
 	};
-	// ../../test/cs/pages/MotionCommandLayout/page.html?vue&type=template&src=true&lang.js
+	// test/cs/pages/MotionCommandLayout/page.html?vue&type=template&src=true&lang.js
 	var _hoisted_1$4 = {
 		class: "motion-command-layout",
 		role: "group",
@@ -7578,9 +7571,9 @@
 			}), 128))])
 		]);
 	}
-	// ../../test/cs/source/MotionCommandLayout/MotionCommandLayout.vue
-	var MotionCommandLayout_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionCommandLayout_js_vue_type_script_src_true_lang_default, [["render", render$4], ["__file", "D:/Desktop/t3/test/cs/source/MotionCommandLayout/MotionCommandLayout.vue"]]);
-	// ../../test/cs/source/JointSliderPanel/JointSliderPanel.js?vue&type=script&src=true&lang.js
+	// test/cs/source/MotionCommandLayout/MotionCommandLayout.vue
+	var MotionCommandLayout_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MotionCommandLayout_js_vue_type_script_src_true_lang_default, [["render", render$4]]);
+	// test/cs/source/JointSliderPanel/JointSliderPanel.js?vue&type=script&src=true&lang.js
 	var ranges = [...jointLimits, [0, 100]];
 	function validPose(status) {
 		return status.joints_deg?.length === 6 && status.joints_deg.every(Number.isFinite);
@@ -7675,7 +7668,7 @@
 			}
 		}
 	};
-	// ../../test/cs/pages/JointSliderPanel/page.html?vue&type=template&src=true&lang.js
+	// test/cs/pages/JointSliderPanel/page.html?vue&type=template&src=true&lang.js
 	var _hoisted_1$3 = {
 		class: "joint-slider-panel",
 		"aria-label": "第四块关节滑动控制"
@@ -7726,9 +7719,9 @@
 			]);
 		}), 128))])]);
 	}
-	// ../../test/cs/source/JointSliderPanel/JointSliderPanel.vue
-	var JointSliderPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(JointSliderPanel_js_vue_type_script_src_true_lang_default, [["render", render$3], ["__file", "D:/Desktop/t3/test/cs/source/JointSliderPanel/JointSliderPanel.vue"]]);
-	// ../../test/cs/source/Teaching/Programs.js
+	// test/cs/source/JointSliderPanel/JointSliderPanel.vue
+	var JointSliderPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(JointSliderPanel_js_vue_type_script_src_true_lang_default, [["render", render$3]]);
+	// test/cs/source/Teaching/Programs.js
 	function programData({ name, note, points, playback, program_speed }) {
 		return {
 			name: name.trim(),
@@ -7904,7 +7897,7 @@
 			exportProgram
 		};
 	}
-	// ../../test/cs/source/Teaching/Capture.js
+	// test/cs/source/Teaching/Capture.js
 	function checkSample(sample, previous) {
 		if (!(Array.isArray(sample?.joints_deg) && sample.joints_deg.length === 6 && sample.joints_deg.every((value, index) => Number.isFinite(value) && value >= jointLimits[index][0] && value <= jointLimits[index][1])) || sample.teach_mode !== "DRAG" || sample.hand_valid !== true || !Number.isFinite(sample.hand_percent) || sample.hand_percent < 0 || sample.hand_percent > 100) throw new Error("拖动示教反馈无效，请检查关节和手爪");
 		if (!Number.isSafeInteger(sample.sample_seq) || !Number.isSafeInteger(sample.sample_ms) || sample.sample_seq < 0 || sample.sample_ms < 0 || previous && (sample.sample_seq <= previous.sample_seq || sample.sample_ms <= previous.sample_ms)) throw new Error("示教反馈未更新");
@@ -7973,7 +7966,7 @@
 		});
 		return hint;
 	}
-	// ../../test/cs/source/Teaching/Teaching.js?vue&type=script&src=true&lang.js
+	// test/cs/source/Teaching/Teaching.js?vue&type=script&src=true&lang.js
 	var terminalTaskStates = /* @__PURE__ */ new Set([
 		"succeeded",
 		"failed",
@@ -8210,7 +8203,7 @@
 			};
 		}
 	};
-	// ../../test/cs/pages/Teaching/page.html?vue&type=template&src=true&lang.js
+	// test/cs/pages/Teaching/page.html?vue&type=template&src=true&lang.js
 	var _hoisted_1$2 = {
 		class: "teaching-page",
 		"aria-label": "示教控制布局区域"
@@ -8663,9 +8656,9 @@
 			}, "退出示教", 8, _hoisted_60)) : createCommentVNode("v-if", true)
 		]))])])]);
 	}
-	// ../../test/cs/source/Teaching/Teaching.vue
-	var Teaching_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teaching_js_vue_type_script_src_true_lang_default, [["render", render$2], ["__file", "D:/Desktop/t3/test/cs/source/Teaching/Teaching.vue"]]);
-	// ../../test/cs/source/TerminalPanel/TerminalPanel.js?vue&type=script&src=true&lang.js
+	// test/cs/source/Teaching/Teaching.vue
+	var Teaching_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Teaching_js_vue_type_script_src_true_lang_default, [["render", render$2]]);
+	// test/cs/source/TerminalPanel/TerminalPanel.js?vue&type=script&src=true&lang.js
 	var TerminalPanel_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		name: "TerminalPanel",
 		props: { bench: {
@@ -8741,7 +8734,7 @@
 			};
 		}
 	});
-	// ../../test/cs/pages/TerminalPanel/page.html?vue&type=template&src=true&lang.js
+	// test/cs/pages/TerminalPanel/page.html?vue&type=template&src=true&lang.js
 	var _hoisted_1$1 = {
 		class: "terminal-panel",
 		"aria-label": "设备终端"
@@ -8875,14 +8868,14 @@
 			}), 128))], 544)
 		]);
 	}
-	// ../../test/cs/source/Workbench.js?vue&type=script&src=true&lang.js
+	// test/cs/source/Workbench.js?vue&type=script&src=true&lang.js
 	var Workbench_js_vue_type_script_src_true_lang_default = /* @__PURE__ */ defineComponent({
 		components: {
 			ConnectionToolbar: ConnectionToolbar_default,
 			MotionCommandLayout: MotionCommandLayout_default,
 			JointSliderPanel: JointSliderPanel_default,
 			Teaching: Teaching_default,
-			TerminalPanel: /* @__PURE__ */ _plugin_vue_export_helper_default(TerminalPanel_js_vue_type_script_src_true_lang_default, [["render", render$1], ["__file", "D:/Desktop/t3/test/cs/source/TerminalPanel/TerminalPanel.vue"]])
+			TerminalPanel: /* @__PURE__ */ _plugin_vue_export_helper_default(TerminalPanel_js_vue_type_script_src_true_lang_default, [["render", render$1]])
 		},
 		props: {
 			edition: {
@@ -8946,11 +8939,11 @@
 			};
 		}
 	});
-	// ../../test/cs/pages/Workbench/page.html?vue&type=template&src=true&lang.js
+	// test/cs/pages/Workbench/page.html?vue&type=template&src=true&lang.js
 	var _hoisted_1 = ["data-edition"];
 	var _hoisted_2 = ["inert"];
 	var _hoisted_3 = {
-		class: "test-block test-block-one",
+		class: "test-block test-block-one pywebview-drag-region",
 		"aria-label": "品牌、导航与节点状态"
 	};
 	var _hoisted_4 = { class: "test-brand" };
@@ -9108,12 +9101,12 @@
 			])
 		])], 32)) : createCommentVNode("v-if", true)], 8, _hoisted_1);
 	}
-	// ../../test/cs/source/Workbench.vue
-	var Workbench_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Workbench_js_vue_type_script_src_true_lang_default, [["render", render], ["__file", "D:/Desktop/t3/test/cs/source/Workbench.vue"]]);
-	// ../../test/cs/runtime/main.js
+	// test/cs/source/Workbench.vue
+	var Workbench_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Workbench_js_vue_type_script_src_true_lang_default, [["render", render]]);
+	// test/cs/runtime/main.js
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "2.0.5" : "3.0.5"
+		version: edition === "ros2" ? "2.0.6" : "3.0.6"
 	}).mount("#app");
 })();

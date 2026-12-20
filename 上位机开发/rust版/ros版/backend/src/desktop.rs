@@ -51,6 +51,7 @@ pub fn open(url: String, data: PathBuf) -> Result<(), Box<dyn std::error::Error>
     let handle = events.create_proxy();
     let buttons = handle.clone();
     let window = WindowBuilder::new()
+        .with_decorations(false)
         .with_title(TITLE)
         .with_inner_size(LogicalSize::new(750, 700))
         .with_min_inner_size(LogicalSize::new(750, 700))
