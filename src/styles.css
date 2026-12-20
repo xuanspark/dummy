@@ -527,7 +527,7 @@ body {
   position: relative;
   width: min(800px, 100vw);
   height: min(800px, 100vh);
-  grid-template-rows: 30px 50px 180px 220px 320px;
+  grid-template-rows: 30px 50px 250px 220px 250px;
   max-width: none;
   min-width: 0;
   min-height: 0;
@@ -843,10 +843,10 @@ body {
   min-width: 0;
   min-height: 0;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 13px 24px auto;
-  gap: 2px;
+  grid-template-rows: 12px 24px 9px;
+  gap: 1px;
   align-items: center;
-  padding: 3px 5px;
+  padding: 2px 5px;
   border: 1px solid #aec4d1;
   border-radius: 4px;
   background: #f7fbfd;
@@ -873,6 +873,7 @@ body {
   color: #b14e52;
   font-size: 9px;
   font-style: normal;
+  line-height: 9px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
