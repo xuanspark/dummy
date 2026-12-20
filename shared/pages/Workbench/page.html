@@ -1,7 +1,7 @@
   <div class="prototype-stage" :data-edition="edition">
     <main class="workbench-shell" aria-label="机械臂工作台" :inert="Boolean(bench.dialog.value)">
-      <section class="test-block test-block-one pywebview-drag-region" aria-label="品牌、导航与节点状态">
-        <div class="test-brand">
+      <section class="test-block test-block-one" aria-label="品牌、导航与节点状态">
+        <div class="test-brand pywebview-drag-region">
           <svg
             class="test-brand-mark"
             viewBox="0 0 24 24"
@@ -33,7 +33,7 @@
           </button>
         </nav>
 
-        <div class="test-node-status" role="group" aria-label="节点状态" :title="bench.statusChannelLabel.value">
+        <div class="test-node-status pywebview-drag-region" role="group" aria-label="节点状态" :title="bench.statusChannelLabel.value">
           <span class="test-node-label">节点状态</span>
           <span class="test-node-collection" :class="{ alert: fault || state.serviceOffline }">{{ nodeLabel }}</span>
           <ul class="test-node-list">

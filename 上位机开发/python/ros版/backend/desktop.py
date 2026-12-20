@@ -51,7 +51,7 @@ def show_window(origin, directory, guard, loop):
 
     webview.settings["ALLOW_FILE_URLS"] = False
     webview.settings["ALLOW_DOWNLOADS"] = True
-    webview.settings["DRAG_REGION_DIRECT_TARGET_ONLY"] = True
+    webview.settings["DRAG_REGION_DIRECT_TARGET_ONLY"] = False
     window = webview.create_window(
         TITLE, origin, width=750, height=700, resizable=False,
         frameless=True, easy_drag=False, text_select=True, background_color="#E4EDF4",

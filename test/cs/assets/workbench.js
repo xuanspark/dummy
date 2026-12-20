@@ -8943,10 +8943,10 @@
 	var _hoisted_1 = ["data-edition"];
 	var _hoisted_2 = ["inert"];
 	var _hoisted_3 = {
-		class: "test-block test-block-one pywebview-drag-region",
+		class: "test-block test-block-one",
 		"aria-label": "品牌、导航与节点状态"
 	};
-	var _hoisted_4 = { class: "test-brand" };
+	var _hoisted_4 = { class: "test-brand pywebview-drag-region" };
 	var _hoisted_5 = ["title"];
 	var _hoisted_6 = {
 		class: "test-navigation",
@@ -9022,7 +9022,7 @@
 					}, toDisplayString(label), 9, _hoisted_7);
 				}), 128))]),
 				createBaseVNode("div", {
-					class: "test-node-status",
+					class: "test-node-status pywebview-drag-region",
 					role: "group",
 					"aria-label": "节点状态",
 					title: _ctx.bench.statusChannelLabel.value
