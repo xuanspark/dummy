@@ -140,6 +140,20 @@ function formatValue(value, field) {
   return roundValue(value, parameterMeta[field].digits)
 }
 
+function getHardwareAdjustmentFactor(profile, field) {
+  const factors = profile?.tuningFactors || {}
+  if (field === 'acceleration') return Number(factors.accelerationFactor) || 1
+  if (field === 'speed') return Number(factors.speedFactor) || 1
+  if (['kp', 'ki', 'kd', 'kv'].includes(field)) return Number(factors.pidvFactor) || 1
+  return 1
+}
+
+function getEffectiveAdjustment(basePercent, direction, profile, field) {
+  const hardwareFactor = getHardwareAdjustmentFactor(profile, field)
+  if (direction === '减小') return basePercent / hardwareFactor
+  return basePercent * hardwareFactor
+}
+
 function buildCommand(jointNumber, params) {
   const limitParts = [
     `#SETLIMIT ${jointNumber} ACC ${formatValue(params.acceleration, 'acceleration')}`,
@@ -207,7 +221,7 @@ export function buildTuningRecommendation({ joint, profile, symptom, severity, m
   const changes = []
 
   for (const [field, direction, basePercent] of rule.changes) {
-    const amount = basePercent * scale
+    const amount = getEffectiveAdjustment(basePercent * scale, direction, profile, field)
     const current = Number(params[field])
     const factor = direction === '增大' ? 1 + amount : 1 - amount
     let nextValue = current * factor

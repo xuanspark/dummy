@@ -8,6 +8,8 @@ import {
   REDUCER_OPTIONS,
   REDUCER_RATIO_OPTIONS,
   getHardwarePresetForJoint,
+  getHardwareCombinationProfile,
+  getHardwareCharacteristics,
   getJointProfile,
 } from './utils/hardwareProfiles'
 import {
@@ -103,7 +105,7 @@ const tuningForm = reactive({
 })
 
 const profile = computed(() => getJointProfile(selectedJoint.value))
-const currentErrors = computed(() => validateTuningForm(tuningForm, profile.value))
+const currentErrors = computed(() => validateTuningForm(tuningForm, profileForAnalysis.value))
 
 function getSelectedHardwareNote(baseProfile) {
   const ratio = Number(tuningForm.reducerRatio)
@@ -116,10 +118,12 @@ function getSelectedHardwareNote(baseProfile) {
 }
 
 const profileForAnalysis = computed(() => ({
-  ...profile.value,
-  motor: selectedMotor.value,
-  reducer: selectedReducer.value,
-  ratio: Number(tuningForm.reducerRatio),
+  ...getHardwareCombinationProfile(
+    profile.value,
+    selectedMotor.value,
+    selectedReducer.value,
+    Number(tuningForm.reducerRatio),
+  ),
   note: getSelectedHardwareNote(profile.value),
 }))
 const jointNumber = computed(() => Number(selectedJoint.value.replace('J', '')))
@@ -127,6 +131,7 @@ const accelerationState = computed(() => calculateAcceleration({
   node: jointNumber.value,
   acceleration: Number(tuningForm.acceleration),
   targetSpeed: Number(tuningForm.speed),
+  profile: profileForAnalysis.value,
 }))
 const pidvState = computed(() => calculatePidv({
   node: jointNumber.value,
@@ -134,6 +139,7 @@ const pidvState = computed(() => calculatePidv({
   ki: Number(tuningForm.ki),
   kd: Number(tuningForm.kd),
   kv: Number(tuningForm.kv),
+  profile: profileForAnalysis.value,
 }))
 
 const parameterFields = [
@@ -211,6 +217,14 @@ function handleHardwareChange(field, value) {
   if (field === 'motor') selectedMotor.value = value
   if (field === 'reducer') selectedReducer.value = value
   if (field === 'ratio') tuningForm.reducerRatio = Number(value)
+  const hardware = getHardwareCharacteristics({
+    motor: selectedMotor.value,
+    reducer: selectedReducer.value,
+    ratio: Number(tuningForm.reducerRatio),
+  })
+  if (Number(tuningForm.currentLimit) > hardware.currentLimitMax) {
+    tuningForm.currentLimit = hardware.currentLimitMax
+  }
   analysisResult.value = null
   previousSnapshot.value = null
   resetChat()
@@ -396,7 +410,7 @@ function loadHardwareParameters() {
       skipped.push('SPEED')
       continue
     }
-    if (field === 'currentLimit' && (value < 0.001 || value > profile.value.currentLimitMax)) {
+    if (field === 'currentLimit' && (value < 0.001 || value > profileForAnalysis.value.currentLimitMax)) {
       skipped.push('CURRENT')
       continue
     }
@@ -797,7 +811,7 @@ function parameterMin(field) {
 function parameterMax(field) {
   if (field === 'acceleration') return ACCELERATION_MAX
   if (field === 'speed') return SPEED_MAX
-  if (field === 'currentLimit') return profile.value.currentLimitMax
+  if (field === 'currentLimit') return profileForAnalysis.value.currentLimitMax
   if (['kp', 'ki', 'kd', 'kv'].includes(field)) return PID_MAX
   return undefined
 }
@@ -915,13 +929,18 @@ onMounted(() => {
           </div>
           <div v-if="accelerationState.result && pidvState.result" class="compact-result-grid">
             <div><span>固件加速度</span><b>{{ formatNumber(accelerationState.result.accelerationSubsteps, 1) }}</b></div>
-            <div><span>目标速度</span><b>{{ formatNumber(accelerationState.result.targetSpeedSubsteps, 1) }}</b></div>
-            <div><span>达到目标</span><b>{{ formatNumber(accelerationState.result.rampTime, 3) }} 秒</b></div>
-            <div><span>加速距离</span><b>{{ formatNumber(accelerationState.result.distance, 3) }} 圈</b></div>
+            <div><span>机械端加速度</span><b>{{ formatNumber(accelerationState.result.hardwareAccelerationSubsteps, 1) }}</b></div>
+            <div><span>固件目标速度</span><b>{{ formatNumber(accelerationState.result.targetSpeedSubsteps, 1) }}</b></div>
+            <div><span>机械端目标速度</span><b>{{ formatNumber(accelerationState.result.hardwareTargetSpeedSubsteps, 1) }}</b></div>
+            <div><span>固件达到目标</span><b>{{ formatNumber(accelerationState.result.rampTime, 3) }} 秒</b></div>
+            <div><span>机械端达到目标</span><b>{{ formatNumber(accelerationState.result.hardwareRampTime, 3) }} 秒</b></div>
+            <div><span>固件加速距离</span><b>{{ formatNumber(accelerationState.result.distance, 3) }} 圈</b></div>
+            <div><span>机械端加速距离</span><b>{{ formatNumber(accelerationState.result.hardwareDistance, 3) }} 圈</b></div>
           </div>
           <div v-if="accelerationState.result && pidvState.result" class="compact-command-list">
             <div class="compact-command-row"><code>{{ accelerationState.result.command }}</code><button type="button" @click="copyText(accelerationState.result.command)">复制</button></div>
             <div class="compact-command-row"><code>{{ pidvState.result.command }}</code><button type="button" @click="copyText(pidvState.result.command)">复制</button></div>
+            <div class="compact-hardware-reference">硬件参考 PIDV：KP {{ pidvState.result.hardwareKP }} · KI {{ pidvState.result.hardwareKI }} · KD {{ pidvState.result.hardwareKD }} · KV {{ pidvState.result.hardwareKV }}</div>
           </div>
           <span v-else class="compact-empty">请输入合法参数</span>
         </div>

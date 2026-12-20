@@ -1,3 +1,5 @@
+import { getHardwareCharacteristics } from './hardwareProfiles.js'
+
 export const STEPS_PER_REVOLUTION = 51200
 export const PID_MAX = 5000
 export const ACCELERATION_MIN = 1 / STEPS_PER_REVOLUTION
@@ -61,8 +63,13 @@ export function calculateAcceleration(form) {
 
   const acceleration = Number(form.acceleration)
   const targetSpeed = Number(form.targetSpeed)
+  const hardware = getHardwareCharacteristics(form.profile || form.hardware)
+  const hardwareAcceleration = acceleration * hardware.accelerationFactor * hardware.outputSpeedFactor
+  const hardwareTargetSpeed = targetSpeed * hardware.outputSpeedFactor
   const rampTime = targetSpeed === 0 ? 0 : targetSpeed / acceleration
+  const hardwareRampTime = hardwareTargetSpeed === 0 ? 0 : hardwareTargetSpeed / hardwareAcceleration
   const distance = 0.5 * acceleration * rampTime ** 2
+  const hardwareDistance = 0.5 * hardwareAcceleration * hardwareRampTime ** 2
 
   return {
     errors: {},
@@ -74,6 +81,13 @@ export function calculateAcceleration(form) {
       targetSpeedSubsteps: targetSpeed * STEPS_PER_REVOLUTION,
       rampTime,
       distance,
+      hardwareAccelerationRps2: hardwareAcceleration,
+      hardwareAccelerationSubsteps: hardwareAcceleration * STEPS_PER_REVOLUTION,
+      hardwareTargetSpeedRps: hardwareTargetSpeed,
+      hardwareTargetSpeedSubsteps: hardwareTargetSpeed * STEPS_PER_REVOLUTION,
+      hardwareRampTime,
+      hardwareDistance,
+      hardware,
       command: `#SETLIMIT ${Number(form.node)} ACC ${acceleration}`,
     },
   }
@@ -105,12 +119,20 @@ export function calculatePidv(form) {
     result[`${field}Percent`] = (result[field] / PID_MAX) * 100
     return result
   }, {})
+  const hardware = getHardwareCharacteristics(form.profile || form.hardware)
+  const hardwareValues = ['kp', 'ki', 'kd', 'kv'].reduce((result, field) => {
+    result[`hardware${field.toUpperCase()}`] = Math.round(values[field] * hardware.pidFactor)
+    return result
+  }, {})
 
   return {
     errors: {},
     result: {
       node: Number(form.node),
       ...values,
+      ...hardwareValues,
+      hardwarePidFactor: hardware.pidFactor,
+      hardware,
       command: `#SETPID ${Number(form.node)} KP ${values.kp} KI ${values.ki} KD ${values.kd} KV ${values.kv}`,
     },
   }

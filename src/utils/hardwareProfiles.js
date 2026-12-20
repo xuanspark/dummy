@@ -13,6 +13,77 @@ export const REDUCER_OPTIONS = Object.freeze([
 
 export const REDUCER_RATIO_OPTIONS = Object.freeze([1, 50])
 
+const MOTOR_CHARACTERISTICS = Object.freeze({
+  [MOTOR_OPTIONS[0]]: Object.freeze({
+    accelerationFactor: 1.15,
+    pidFactor: 1,
+    currentLimitMax: 2,
+  }),
+  [MOTOR_OPTIONS[1]]: Object.freeze({
+    accelerationFactor: 0.85,
+    pidFactor: 0.92,
+    currentLimitMax: 1.2,
+  }),
+})
+
+const REDUCER_CHARACTERISTICS = Object.freeze({
+  [REDUCER_OPTIONS[0]]: Object.freeze({
+    efficiency: 0.96,
+    pidFactor: 1,
+  }),
+  [REDUCER_OPTIONS[1]]: Object.freeze({
+    efficiency: 0.92,
+    pidFactor: 0.96,
+  }),
+  [REDUCER_OPTIONS[2]]: Object.freeze({
+    efficiency: 1,
+    pidFactor: 1.08,
+  }),
+})
+
+export function getHardwareCharacteristics({ motor, reducer, ratio = 1 } = {}) {
+  const motorCharacteristics = MOTOR_CHARACTERISTICS[motor] || MOTOR_CHARACTERISTICS[MOTOR_OPTIONS[1]]
+  const reducerCharacteristics = REDUCER_CHARACTERISTICS[reducer] || REDUCER_CHARACTERISTICS[REDUCER_OPTIONS[2]]
+  const numericRatio = Number(ratio)
+  const safeRatio = Number.isFinite(numericRatio) && numericRatio > 0 ? numericRatio : 1
+  const ratioPidFactor = safeRatio === 50 ? 1 : 1.2
+
+  return {
+    motorAccelerationFactor: motorCharacteristics.accelerationFactor,
+    reducerEfficiency: reducerCharacteristics.efficiency,
+    accelerationFactor: motorCharacteristics.accelerationFactor * reducerCharacteristics.efficiency,
+    pidFactor: motorCharacteristics.pidFactor * reducerCharacteristics.pidFactor * ratioPidFactor,
+    currentLimitMax: motorCharacteristics.currentLimitMax,
+    ratio: safeRatio,
+    outputSpeedFactor: 1 / safeRatio,
+  }
+}
+
+function getSpeedCapabilityFactor(hardware) {
+  const directDriveFactor = hardware.ratio === 1 ? 0.6 : 1
+  return hardware.accelerationFactor * directDriveFactor
+}
+
+export function getHardwareCombinationProfile(baseProfile, motor, reducer, ratio) {
+  const hardware = getHardwareCharacteristics({ motor, reducer, ratio })
+  const referenceHardware = baseProfile.hardware || getHardwareCharacteristics(baseProfile)
+  const referenceSpeedFactor = getSpeedCapabilityFactor(referenceHardware)
+
+  return {
+    ...baseProfile,
+    motor,
+    reducer,
+    ratio: hardware.ratio,
+    currentLimitMax: hardware.currentLimitMax,
+    hardware,
+    tuningFactors: {
+      accelerationFactor: hardware.accelerationFactor / referenceHardware.accelerationFactor,
+      speedFactor: getSpeedCapabilityFactor(hardware) / referenceSpeedFactor,
+      pidvFactor: hardware.pidFactor / referenceHardware.pidFactor,
+    },
+  }
+}
+
 export const HARDWARE_PRESETS = Object.freeze([
   Object.freeze({
     id: '42-mini11-50',
@@ -65,12 +136,19 @@ const common35Defaults = {
 }
 
 function createProfile(joint, motor, reducer, ratio, defaults, note) {
+  const hardware = getHardwareCharacteristics({ motor, reducer, ratio })
   return Object.freeze({
     joint,
     motor,
     reducer,
     ratio,
-    currentLimitMax: defaults.currentLimit,
+    currentLimitMax: hardware.currentLimitMax,
+    hardware,
+    tuningFactors: Object.freeze({
+      accelerationFactor: 1,
+      speedFactor: 1,
+      pidvFactor: 1,
+    }),
     defaults: Object.freeze({ ...defaults }),
     note,
   })
