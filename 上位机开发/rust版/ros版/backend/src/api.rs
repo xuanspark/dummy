@@ -120,6 +120,12 @@ pub async fn disconnect(State(app): State<Shared>) -> Output {
 pub async fn command(State(app): State<Shared>, Json(v): Json<Value>) -> Output {
     let mut command: Command = parse(v)?;
     command.check()?;
+    if model::requires_hand(&command.command) {
+        let status = app.ros.status().await;
+        if status.get("hand_online").is_some_and(|v| v == false) {
+            return Err(invalid("手爪节点离线，已禁用手爪功能"));
+        }
+    }
     Ok(Json(app.ros.rpc("command", json!(command)).await?))
 }
 

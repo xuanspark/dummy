@@ -14,7 +14,10 @@ from serial.tools import list_ports
 from .transport import SerialLink
 from .teaching import check_start, parse_point, require_home, target_mode
 from .interfaces import DeviceTransport
-from .groups import JOINT_LIMITS, check_group_ready, group_command, group_result, hand_feedback
+from .groups import (
+    JOINT_LIMITS, cartesian_command, cartesian_result, check_group_ready, check_hand_ready,
+    group_command, group_result, hand_feedback, motion_result,
+)
 from .maintenance import (
     LIMIT_BOUNDS, MAINTENANCE, PID_FIELDS, RGB_COMMANDS,
     check_maintenance_ready, check_parameter_reply, check_rgb_reply, write_bounds,
@@ -74,6 +77,8 @@ def validate_command(command):
         raise ValueError("命令必须是单行 ASCII 字符，长度不超过 127")
     if command.startswith("&"):
         return group_command(command)
+    if command.startswith("@"):
+        return cartesian_command(command)
     tokens = command.split()
     name, arguments = tokens[0], tokens[1:]
     if name in NO_ARGS:
@@ -328,7 +333,8 @@ class SerialRobot:
         closed, opened = float(tag("CLOSED", "0")), float(tag("OPENED", "0"))
         raw = float(hand[2]) if hand else None
         hand_online = bool(hand and hand[1] == "OL")
-        if tag("HAND_PAIR") != "2":
+        hand_pair = tag("HAND_PAIR")
+        if hand_pair and hand_pair != "2":
             raise ValueError("主控未支持开度关度互补协议，请更新 REF 固件")
         feedback = fields[6] if len(fields) >= 7 else ""
         reason = tag("HAND_REASON", "none")
@@ -337,13 +343,13 @@ class SerialRobot:
             if extra and not re.fullmatch(r"HAND_REASON:[a-z_]+(?: J7_RAW:-?\d+(?:\.\d+)?)?", extra):
                 raise ValueError("手爪诊断字段错误")
             reason = fields[7].split(":")[1] if extra else "invalid"
-        elif len(fields) != 7:
+        elif len(fields) not in (6, 7):
             raise ValueError("手爪反馈字段错误")
         percent = None
         if feedback == "H:2":
             if raw is not None and hand_online and calibration and abs(opened - closed) > 1:
                 percent = max(0.0, min(100.0, (raw - closed) / (opened - closed) * 100))
-        elif feedback != "HAND_VALID:0":
+        elif feedback not in {"", "HAND_VALID:0"}:
             _, measured = hand_feedback(feedback)
             if hand_online and calibration:
                 percent = measured
@@ -353,7 +359,9 @@ class SerialRobot:
             percent = None
         with self.lock:
             if reference in ("0", "1"):
-                self.reference = reference == "1" and percent is not None
+                self.reference = reference == "1" and percent is not None and hand_online
+            elif not hand_online or reason != "none":
+                self.reference = False
             self.current["hand_feedback_reason"] = reason
             self.current.update(connected=True, joints_deg=joints, enabled=flags[1] == "1", homed=flags[2] == "1", active=flags[3] == "1", queue=int(flags[4]), teaching=tag("STATE") == "TEACHING", state=tag("STATE"), fault=tag("FAULT", "unknown"), firmware=tag("FW"), hand_percent=percent, hand_raw_deg=raw, hand_online=bool(hand and hand[1] == "OL"), hand_calibrated=calibration, hand_closed_deg=closed, hand_opened_deg=opened)
             self.current.update(parse_diagnostics(status["lines"]))
@@ -455,19 +463,32 @@ class SerialRobot:
             return {**result, "message": "设备已恢复正常，请重新核对姿态"}
         if self.review_required and name not in QUERIES | {"!STOP", "!CLOSE"}:
             raise ValueError("上次运动结果待核对，请先核对设备状态并重新连接")
+        preflight_state = None
+        if name.startswith("!HD_"):
+            preflight_state = self.refresh()
+            check_hand_ready(preflight_state)
         if name == "!HD_POS" and not self.reference:
             raise ValueError("J7 开度参考未就绪，启动时会自动建立，请核对设备反馈")
+        motion = command.startswith(("&", "@"))
+        motion_fields = command[1:].split(",") if motion else []
         group = command.startswith("&")
-        if group:
-            check_group_ready(self.refresh())
+        if motion:
+            check_group_ready(self.refresh(), require_hand=len(motion_fields) == 8)
+        if name in {"#SETLIMIT", "#SETPID", "#OFFSET_J", "!CALIBRATION"}:
+            targets_hand = ((name == "#OFFSET_J" and args in (["all"], ["7"]))
+                            or (name in {"#SETLIMIT", "#SETPID"} and args[:1] == ["7"])
+                            or name == "!CALIBRATION")
+            if targets_hand:
+                preflight_state = preflight_state or self.refresh()
+                check_hand_ready(preflight_state)
         if name in MAINTENANCE:
-            check_maintenance_ready(self.refresh())
+            check_maintenance_ready(preflight_state or self.refresh())
         operation = self._begin_operation(command) if name not in QUERIES else None
         succeeded = False
         verified = True
         failure = None
         try:
-            result = self.link.request(command, timeout=90 if group or name in LONG_COMMANDS else 8)
+            result = self.link.request(command, timeout=90 if motion or name in LONG_COMMANDS else 8)
             if name in {"#GETPID", "#GETLIMIT"}:
                 check_parameter_reply(command, result["lines"])
             if name == "!HD_O":
@@ -492,10 +513,15 @@ class SerialRobot:
             state = self.refresh()
             if name in RGB_COMMANDS:
                 result = {**result, **check_rgb_reply(command, state)}
-            if group:
-                check_group_ready(state)
-                result = {**result, **group_result(command, result["lines"], state)}
-                if result["hand_action_code"] == 1 and result["hand_amount"] is None:
+            if motion:
+                check_group_ready(state, require_hand=len(motion_fields) == 8)
+                if len(motion_fields) == 8 and group:
+                    result = {**result, **group_result(command, result["lines"], state)}
+                elif len(motion_fields) == 8:
+                    result = {**result, **cartesian_result(command, result["lines"], state)}
+                else:
+                    result = {**result, **motion_result(command, result["lines"], state)}
+                if result.get("hand_action_code") == 1 and result.get("hand_amount") is None:
                     self.reference = True
             if name == "!CLOSE" and (state["enabled"] or state["active"] or state["queue"] or state["fault"] != "none" or max(abs(a - b) for a, b in zip(state["joints_deg"], (0, -75, 180, 0, 0, 0))) > 0.5):
                 self.review_required = True
@@ -524,8 +550,15 @@ class SerialRobot:
             raise ValueError("已有设备操作正在执行")
         try:
             state = self.refresh()
-            if self.review_required or state["teaching"] or not state["enabled"] or state["fault"] != "none" or state["state"] != "NORMAL" or state["active"] or state["queue"] or any(not node["online"] for node in state.get("nodes", [])):
+            arm_nodes = [node for node in state.get("nodes", []) if node["id"] <= 6]
+            if (self.review_required or state["teaching"] or not state["enabled"]
+                    or state["fault"] != "none" or state["state"] != "NORMAL"
+                    or state["active"] or state["queue"]
+                    or [node["id"] for node in arm_nodes] != list(range(1, 7))
+                    or any(not node["online"] for node in arm_nodes)):
                 raise ValueError("设备未就绪，请检查使能、示教、队列和故障状态")
+            if point.hand_action != "none":
+                check_hand_ready(state)
             if point.hand_action == "percent" and not self.reference:
                 raise ValueError("J7 开度参考未就绪，启动时会自动建立，请核对设备反馈")
             speed = finite(point.speed * speed_scale, 0.01, 100)

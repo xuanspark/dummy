@@ -22,13 +22,12 @@ pub fn ready(s: &Value) -> Result<()> {
     {
         return Err("设备未连接、结果待核对、存在故障或仍在执行任务".into());
     }
-    if !s["nodes"].as_array().is_some_and(|a| {
-        a.len() == 7
-            && a.iter().enumerate().all(|(i, n)| {
-                n["id"] == i + 1
-                    && n["online"] == true
-                    && n["age_ms"].as_u64().is_some_and(|age| age <= 250)
+    if !s["nodes"].as_array().is_some_and(|nodes| {
+        (1..=6).all(|id| {
+            nodes.iter().find(|n| n["id"] == id).is_some_and(|n| {
+                n["online"] == true && n["age_ms"].as_u64().is_some_and(|age| age <= 250)
             })
+        })
     }) {
         return Err("请核对七个节点的在线状态和反馈时间".into());
     }
@@ -64,10 +63,19 @@ fn before(k: &str, s: &Value) -> Result<()> {
         }
         return Ok(());
     }
-    if k.starts_with('&') {
+    if matches!(
+        k,
+        "!HD_O" | "!HD_C" | "!HD_EN" | "!HD_DIS" | "!HD_POS" | "!HD_ZERO" | "!HD_I"
+    ) && s["hand_online"] != true
+    {
+        return Err("手爪节点离线，已禁用手爪功能".into());
+    }
+    if k.starts_with('&') || k.starts_with('@') {
+        let parts: Vec<_> = k[1..].split(',').collect();
+        let has_hand = parts.len() == 8;
         if s["enabled"] != true
             || s["homed"] != true
-            || s["group8"] != true
+            || (has_hand && (s["group8"] != true || s["hand_online"] != true))
             || !((s["state"] == "NORMAL" && s["teach_mode"] == "OFF")
                 || (s["state"] == "TEACHING" && s["teach_mode"] == "EDIT"))
         {
@@ -477,6 +485,10 @@ impl Session {
                 before(k, &s)?;
                 check_group(cmd, &reply, &s)?
             }
+            if k.starts_with('@') {
+                before(k, &s)?;
+                check_cartesian(cmd, &reply, &s)?
+            }
             if k.starts_with("!RGB_") {
                 reply["rgb_enabled"] = s["rgb_enabled"].clone();
                 reply["rgb_mode"] = s["rgb_mode"].clone();
@@ -616,5 +628,28 @@ mod tests {
         s["enabled"] = json!(false);
         s["nodes"][6]["age_ms"] = json!(251);
         assert!(before("#SETLIMIT", &s).is_err());
+    }
+    #[test]
+    fn offline_hand_allows_six_axis_motion_only() {
+        let mut s = json!({
+            "connected": true,
+            "requires_review": false,
+            "active": false,
+            "queue": 0,
+            "fault": "none",
+            "nodes": (1..=6).map(|id| json!({"id":id,"online":true,"age_ms":1})).collect::<Vec<_>>(),
+            "enabled": true,
+            "homed": true,
+            "state": "NORMAL",
+            "teach_mode": "OFF",
+            "hand_online": false,
+            "group8": false,
+            "hand_enabled": false,
+            "hand_reference": false
+        });
+        assert!(before("&0,0,90,0,0,0,10", &s).is_ok());
+        assert!(before("@1,2,3,4,5,6,10", &s).is_ok());
+        assert!(before("&0,0,90,0,0,0,1:50,10", &s).is_err());
+        assert!(before("!HD_O", &s).is_err());
     }
 }

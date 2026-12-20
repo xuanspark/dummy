@@ -477,6 +477,7 @@ bool DummyRobot::SetHandEnable(bool enabled)
         __set_PRIMASK(mask);
         return false;
     };
+    if (!motorJ[7]->isOnline) return reject("hand_offline");
     if (robotState != STATE_NORMAL || armMotionActive) return reject("hand_busy");
     if (!IsEnabled()) return reject("not_enabled");
     if (enabled) {
@@ -546,7 +547,11 @@ bool DummyRobot::SetHandEnable(bool enabled)
 bool DummyRobot::Startup()
 {
     while (robotState != STATE_NORMAL) osDelay(5);
-    if (!CheckAllNodesOnline()) return false;
+    bool armOnline = true;
+    for (uint8_t n = 1; n <= 6; ++n)
+        if (!CheckNodeOnline(n)) armOnline = false;
+    if (!armOnline) return false;
+    const bool handOnline = CheckNodeOnline(7);
     while (robotState != STATE_NORMAL) osDelay(5);
     // 先发送失能清除子板 CAN 安全停机锁存，再重新使能进入运动状态。
     disableAuthorized = true;
@@ -556,10 +561,11 @@ bool DummyRobot::Startup()
     bool enabled = SetEnable(true);
     while (robotState != STATE_NORMAL) osDelay(5);
     if (!enabled && !SetEnable(true)) return false;
+    if (!handOnline) hand2->enabledFlag = false;
     isHomed = false;
     if (!Resting()) return false;
     // 只有显式 START 才建立缺失的手爪多圈参考；查询和上电初始化不驱动手爪。
-    if (!HasHandReference()) {
+    if (handOnline && !HasHandReference()) {
         if (!handCalibrationValid) {
             motionFault.reason = "hand_calibration_required";
             motionFault.node = 7;
@@ -586,8 +592,10 @@ bool DummyRobot::Shutdown()
         if (!Resting()) return false;
         while (robotState != STATE_NORMAL) osDelay(5);
         // 回零完成后再闭合手爪；手爪失能时先恢复使能，确保 CLOSE 的安全收拢动作可执行。
-        if (!hand2->isEnabled() && !SetHandEnable(true)) return false;
-        if (!RunHand("!HD_C", false)) {
+        if (motorJ[7]->isOnline) {
+            if (!hand2->isEnabled() && !SetHandEnable(true)) return false;
+        }
+        if (motorJ[7]->isOnline && !RunHand("!HD_C", false)) {
             // 手爪故障本身触发的急停不能重试，否则每次恢复后都会再次失败，CLOSE 永远无法结束。
             if (strcmp(motionFault.reason, "none") != 0) return false;
             if (epoch != stopEpoch || robotState != STATE_NORMAL) continue;
@@ -839,6 +847,7 @@ const char* DummyRobot::ReadHandFeedback(char (&out)[16], float* opening, float*
     // 在申请角度前取序号，避免漏掉快速应答；合并在途请求也必须等到新角度帧。
     std::strcpy(out, "HAND_VALID:0");
     if (raw) *raw = NAN;
+    if (!motorJ[7]->isOnline) return "offline";
     const auto before = hand2->angleSequence;
     if (!hand2->RequestAngle()) return "send_failed";
     const auto start = HAL_GetTick();
@@ -886,6 +895,11 @@ void DummyRobot::RecordedAction(char* text, size_t capacity, float percent, int 
 
 bool DummyRobot::GroupReady(int action, int amount)
 {
+    if (!motorJ[7]->isOnline) {
+        motionFault.reason = "hand_offline";
+        motionFault.node = 7;
+        return false;
+    }
     const auto previous = hand2->angleSequence;
     hand2->UpdateAngle();
     for (int i = 0; i < 10 && previous == hand2->angleSequence; ++i) osDelay(2);
@@ -933,7 +947,7 @@ bool DummyRobot::RunGroupHand(int action, int amount)
 bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosing)
 {
     lastGroupAction = -1;
-    if ((ensureHomed && !EnsureHomed()) || !MotionReady() || !hand2->isEnabled()) return false;
+    if (!motorJ[7]->isOnline || (ensureHomed && !EnsureHomed()) || !MotionReady() || !hand2->isEnabled()) return false;
     float percent = 0;
     const bool opening = strcmp(command, "!HD_O") == 0;
     const bool closing = strcmp(command, "!HD_C") == 0;
@@ -1109,8 +1123,10 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     float values[6] = {};
     float speed = context->GetJointSpeed();
     int action = -1, amount = -1;
-    const bool hasJointTarget = command[0] == '&' && MotionParser::Parse(command, values, speed, &action, &amount);
-    if (command[0] == '&' && !hasJointTarget) return 0xfb;
+    const bool isMotion = command[0] == '&' || command[0] == '@' || command[0] == '>';
+    const bool parsedMotion = isMotion && MotionParser::Parse(command, values, speed, &action, &amount);
+    const bool hasJointTarget = command[0] == '&' && parsedMotion;
+    if (isMotion && !parsedMotion) return 0xfb;
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
     const bool exclusive = switching || context->IsTeaching() || action >= 0;
@@ -1485,6 +1501,11 @@ bool DummyRobot::CalibrateHomeOffset()
 }
 bool DummyRobot::CalibrateHand()
 {
+    if (!motorJ[7]->isOnline) {
+        motionFault.reason = "hand_offline";
+        motionFault.node = 7;
+        return false;
+    }
     // 标定结束要写 REF Flash：只能在整机失能时执行，标定期间只使能手爪，写入前再失能手爪，
     // 保证擦写 Flash 时所有子板都处于停止状态，CAN 暂停不会触发看门狗。
     if (isEnabled) {

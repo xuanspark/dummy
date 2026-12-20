@@ -346,26 +346,70 @@ void Execute(const Message& message)
             bool complete = ReadLimits(dummy.motorJ, first, last, parameter);
             for (uint32_t n = first; n <= last; ++n) {
                 auto* motor = dummy.motorJ[n];
-                for (int p = 0; p < 3; ++p) if (parameter < 0 || parameter == p) {
-                    if (motor && (motor->limitReceivedMask & (1u << p)))
-                    {
-                        char limit[32];
-                        char applied[32];
-                        FormatFixed(limit, sizeof(limit), motor->limits[p], 6);
-                        FormatFixed(applied, sizeof(applied), motor->appliedLimits[p], 6);
-                        Respond(output, "LIMIT NODE:%lu %s:%s APPLIED:%s", n, limitNames[p], limit, applied);
-                    }
-                    else { complete = false; Respond(output, "LIMIT NODE:%lu %s:NL", n, limitNames[p]); }
+                char line[192] = {};
+                size_t used = static_cast<size_t>(snprintf(line, sizeof(line), "LIMIT NODE:%lu", n));
+                if (!motor || !motor->isOnline) {
+                    complete = false;
+                    Respond(output, "LIMIT NODE:%lu NL", n);
+                    continue;
                 }
+                for (int p = 0; p < 3; ++p) if (parameter < 0 || parameter == p) {
+                    char configured[24] = {};
+                    char applied[24] = {};
+                    const bool received = motor && (motor->limitReceivedMask & (1u << p));
+                    if (received) {
+                        FormatFixed(configured, sizeof(configured), motor->limits[p], 2);
+                        FormatFixed(applied, sizeof(applied), motor->appliedLimits[p], 2);
+                    } else {
+                        complete = false;
+                        strcpy(configured, "NL");
+                        strcpy(applied, "NL");
+                    }
+                    used += static_cast<size_t>(snprintf(line + used, sizeof(line) - used,
+                        " %s:%s/%s", limitNames[p], configured, applied));
+                }
+                Respond(output, "%s", line);
             }
             if (complete) Respond(output, "GetLimit End");
             else Respond(output, "GetLimit Error: read_failed state=%s", dummy.StateName());
         } else if (!strcmp(command, "#STATUS")) {
             // 状态查询必须先主动探测全部节点，避免把上次探测结果当作实时在线状态。
-            dummy.CheckAllNodesOnline();
-            Respond(output, "Status OK STATE:%s CAN_RX:%lu CAN_DROP:%lu HAND_CAL:%u CLOSED:%.2f OPENED:%.2f",
-                    dummy.StateName(), dummy.canRxTotal, dummy.canDroppedFrames,
+            bool armOnline = true;
+            for (uint8_t n = 1; n <= 6; ++n)
+                if (!dummy.CheckNodeOnline(n)) armOnline = false;
+            dummy.CheckNodeOnline(7);
+            const auto fault = dummy.motionFault;
+            const auto statusMask = __get_PRIMASK();
+            __disable_irq();
+            const bool active = dummy.TaskActive();
+            const uint32_t pending = dummy.scheduledActions;
+            __set_PRIMASK(statusMask);
+            char feedback[16];
+            float measured;
+            const char* reason = dummy.ReadHandFeedback(feedback, nullptr, &measured);
+            const bool handValid = reason == nullptr;
+            bool abnormal = !armOnline || dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP ||
+                strcmp(fault.reason, "none") != 0 || dummy.canDroppedFrames != 0;
+            for (int n = 1; n <= 6; ++n)
+                abnormal = abnormal || !dummy.motorJ[n]->isOnline || dummy.motorJ[n]->isStalled;
+#if defined(STM32F4)
+            abnormal = abnormal || can1Ctx.errorCaptured || can1Ctx.tx_semaphore_timeout_cnt ||
+                can1Ctx.tx_add_fail_cnt || can1Ctx.tx_policy_reject_cnt || can1Ctx.tx_abort_cnt ||
+                can1Ctx.tx_error_cnt || (CAN1->ESR & CAN_ESR_BOFF) != 0;
+#endif
+            Respond(output, "Status OK STATE:%s ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu HAND_VALID:%u HAND_CAL:%u CLOSED:%.2f OPENED:%.2f",
+                    dummy.StateName(), dummy.IsEnabled(), dummy.IsHomed(), active,
+                    active && pending ? pending - 1 : pending, handValid,
                     dummy.IsHandCalibrationValid(), dummy.hand2->ClosedAngle, dummy.hand2->OpenedAngle);
+            Respond(output, "FW:%s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1 HAND_PAIR:2",
+                    CONFIG_FW_VERSION_TEXT, dummy.TeachModeName(),
+                    static_cast<unsigned>(dummy.GetRGBEnabled()), dummy.GetRGBMode());
+            if (!abnormal) Respond(output, "FAULT:none");
+            if (abnormal) {
+            char faultError[24];
+            FormatFixed(faultError, sizeof(faultError), fault.error, 2);
+            Respond(output, "FAULT:%s NODE:%lu AGE_MS:%lu ERROR_DEG:%s FINISHED:%lu STALLED:%lu",
+                    fault.reason, fault.node, fault.feedbackAge, faultError, fault.finished, fault.stalled);
 #if defined(STM32F4)
             Respond(output, "CAN_TX TRY:%lu SENT:%lu TIMEOUT:%lu ADD_FAIL:%lu POLICY:%lu COMPLETE:%lu ABORT:%lu ERROR:%lu LAST_ERR:%lu LAST_NODE:%u LAST_CMD:%u",
                     can1Ctx.tx_attempt_cnt, can1Ctx.tx_msg_cnt, can1Ctx.tx_semaphore_timeout_cnt,
@@ -373,21 +417,6 @@ void Execute(const Message& message)
                     can1Ctx.tx_abort_cnt, can1Ctx.tx_error_cnt, can1Ctx.tx_last_error_code,
                     can1Ctx.tx_last_node_id, can1Ctx.tx_last_command);
 #endif
-            Respond(output, "FW:%s BUILD:%s %s TEACH_MODE:%s RGB_ENABLED:%u RGB_MODE:%lu GROUP8:1 HAND_PAIR:2",
-                    CONFIG_FW_VERSION_TEXT, __DATE__, __TIME__, dummy.TeachModeName(),
-                    static_cast<unsigned>(dummy.GetRGBEnabled()), dummy.GetRGBMode());
-            const auto fault = dummy.motionFault;
-            char faultError[24];
-            FormatFixed(faultError, sizeof(faultError), fault.error, 2);
-            Respond(output, "FAULT:%s NODE:%lu AGE_MS:%lu ERROR_DEG:%s FINISHED:%lu STALLED:%lu",
-                    fault.reason, fault.node, fault.feedbackAge, faultError, fault.finished, fault.stalled);
-            const auto mask = __get_PRIMASK();
-            __disable_irq();
-            const bool active = dummy.TaskActive();
-            const uint32_t pending = dummy.scheduledActions;
-            __set_PRIMASK(mask);
-            Respond(output, "ENABLED:%u HOMED:%u ACTIVE:%u QUEUE:%lu", dummy.IsEnabled(), dummy.IsHomed(),
-                    active, active && pending ? pending - 1 : pending);
 #if defined(STM32F4)
             // LAST_ERR 是历史值。一次读取当前总线状态，回调计数用于跨查询比较。
             const auto irqMask = __get_PRIMASK();
@@ -407,11 +436,8 @@ void Execute(const Message& message)
                 Respond(output, "CAN_EVENT MS:%lu ESR:%08lX TSR:%08lX TIR:%08lX,%08lX,%08lX",
                         tick, errorEsr, tsr, tir[0], tir[1], tir[2]);
 #endif
-            char feedback[16];
-            float measured;
-            const char* reason = dummy.ReadHandFeedback(feedback, nullptr, &measured);
-            Respond(output, "GRIP %s", feedback);
-            Respond(output, "HAND_REF:%u HAND_REASON:%s", unsigned(dummy.HasHandReference()),
+            }
+            Respond(output, "HAND %s HAND_REF:%u HAND_REASON:%s", feedback, unsigned(dummy.HasHandReference()),
                     reason ? reason : "none");
             for (int n = 1; n <= 7; ++n) {
                 auto* motor = dummy.motorJ[n];
@@ -480,11 +506,18 @@ void Execute(const Message& message)
                 auto* motor = dummy.motorJ[n];
                 uint8_t received = ReadParameters(motor, parameter);
                 uint8_t expected = parameter < 0 ? 15 : parameterMasks[parameter];
-                Respond(output, "J%lu  %s:", n, received == expected ? "OL" : "NL");
-                for (int p = 0; p < 4; ++p) {
-                    if ((parameter < 0 || parameter == p) && (received & parameterMasks[p]))
-                        Respond(output, "%s:%ld", parameterNames[p], static_cast<long>(Value(motor, p)));
+                char line[160] = {};
+                size_t used = static_cast<size_t>(snprintf(line, sizeof(line), "J%lu %s", n,
+                    received == expected ? "OL" : "NL"));
+                if (received == expected) {
+                    for (int p = 0; p < 4; ++p) {
+                        if (parameter < 0 || parameter == p) {
+                            used += static_cast<size_t>(snprintf(line + used, sizeof(line) - used,
+                                " %s:%ld", parameterNames[p], static_cast<long>(Value(motor, p))));
+                        }
+                    }
                 }
+                Respond(output, "%s", line);
             }
             Respond(output, "%s OK STATE:%s", tag, dummy.StateName());
         }
@@ -558,6 +591,10 @@ void Execute(const Message& message)
             if (first >= 0) valid = Number(arguments[count - 1], values[first]) && ValidLimit(first, values[first]) && valid;
         } else valid = false;
         if (!valid) { Respond(output, "%s Error: bad_args", tag); return; }
+        if (node == 7 && !dummy.motorJ[7]->isOnline) {
+            Respond(output, "%s Error: hand_offline", tag);
+            return;
+        }
         auto* motor = dummy.motorJ[node];
         for (int p = 0; p < 3; ++p) if (first < 0 || first == p) {
             if (dummy.robotState != DummyRobot::STATE_NORMAL) { Respond(output, "%s Error: state=%s", tag, dummy.StateName()); return; }
@@ -589,6 +626,10 @@ void Execute(const Message& message)
             if (first >= 0 && !Unsigned(arguments[2], values[first])) valid = false;
         } else valid = false;
         if (!valid) { Respond(output, "%s Error: bad_args", tag); return; }
+        if (node == 7 && !dummy.motorJ[7]->isOnline) {
+            Respond(output, "%s Error: hand_offline", tag);
+            return;
+        }
         auto* motor = dummy.motorJ[node];
         for (int p = 0; p < 4; ++p) if (first < 0 || p == first) {
             if (dummy.robotState != DummyRobot::STATE_NORMAL) break;
@@ -607,6 +648,10 @@ void Execute(const Message& message)
     if (!strcmp(command, "#OFFSET_J") && count == 2) {
         bool all = !strcmp(arguments[1], "all") || !strcmp(arguments[1], "ALL");
         if (!all && (node < 1 || node > 7)) { Respond(output, "OffsetJ Error: bad_args"); return; }
+        if ((all || node == 7) && !dummy.motorJ[7]->isOnline) {
+            Respond(output, "OffsetJ Error: hand_offline");
+            return;
+        }
         dummy.InvalidateHome();
         if (all || node == 7) dummy.InvalidateHandCalibration();
         for (uint32_t n = all ? 1 : node; n <= (all ? 7 : node); ++n) {

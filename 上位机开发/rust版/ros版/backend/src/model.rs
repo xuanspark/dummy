@@ -151,12 +151,11 @@ pub fn ready(s: &Value) -> Result<()> {
         return Ok(());
     }
     let fresh = s["nodes"].as_array().is_some_and(|nodes| {
-        nodes.len() == 7
-            && nodes.iter().enumerate().all(|(index, n)| {
-                n["id"] == index + 1
-                    && n["online"] == true
-                    && n["age_ms"].as_u64().is_some_and(|v| v <= 250)
+        (1..=6).all(|id| {
+            nodes.iter().find(|n| n["id"] == id).is_some_and(|n| {
+                n["online"] == true && n["age_ms"].as_u64().is_some_and(|v| v <= 250)
             })
+        })
     });
     if s["queue"] != 0 || s["fault"] != "none" || s["state"] != "NORMAL" || !fresh {
         return Err(invalid("队列、故障、节点在线状态或反馈时间未满足运动条件"));
@@ -210,7 +209,11 @@ const SIMPLE: &[&str] = &[
     "!CALIBRATION",
 ];
 const PARAMETERS: &[(&str, &str, &str)] = &[
-    ("&", "&0.00,0.00,90.00,0.00,0.00,0.00,1:50,10.00", "六轴关节角、手爪和速度"),
+    (
+        "&",
+        "&0.00,0.00,90.00,0.00,0.00,0.00,1:50,10.00",
+        "六轴关节角、手爪和速度",
+    ),
     ("!START", "!START", "启动并建立手爪参考"),
     ("!HD_POS", "!HD_POS 50", "手爪开度 0～100%"),
     ("!HD_I", "!HD_I 0.5", "手爪电流，单位 A"),
@@ -269,6 +272,7 @@ impl Command {
         if !query
             && !SIMPLE.contains(&name)
             && !name.starts_with('&')
+            && !name.starts_with('@')
             && !PARAMETERS.iter().any(|t| t.0 == name)
         {
             return Err(invalid("该指令未开放"));
@@ -300,16 +304,29 @@ fn number(token: &str, minimum: f64, maximum: f64) -> bool {
 fn valid_arguments(name: &str, arguments: &[&str], full: &str) -> bool {
     const PID: &[&str] = &["KP", "KI", "KD", "KV"];
     const LIMIT: &[&str] = &["ACC", "SPEED", "CURRENT"];
-    if let Some(group) = full.strip_prefix('&') {
+    if let Some(group) = full.strip_prefix('&').or_else(|| full.strip_prefix('@')) {
         let parts = group.split(',').map(str::trim).collect::<Vec<_>>();
-        if parts.len() != 8
-            || !number(parts[7], 0.01, 100.)
-            || !parts[..6]
-                .iter()
-                .zip(LIMITS)
-                .all(|(v, [lo, hi])| number(v, lo, hi))
+        let cartesian = full.starts_with('@');
+        let valid_motion = if cartesian {
+            parts.len() >= 6
+                && parts[..6]
+                    .iter()
+                    .all(|v| number(v, -1_000_000., 1_000_000.))
+        } else {
+            parts.len() >= 6
+                && parts[..6]
+                    .iter()
+                    .zip(LIMITS)
+                    .all(|(v, [lo, hi])| number(v, *lo, *hi))
+        };
+        if (parts.len() != 7 && parts.len() != 8)
+            || !number(parts[parts.len() - 1], 0.01, 100.)
+            || !valid_motion
         {
             return false;
+        }
+        if parts.len() == 7 {
+            return true;
         }
         return matches!(parts[6], "0" | "1" | "2")
             || parts[6].split_once(':').is_some_and(|(kind, amount)| {
@@ -351,4 +368,18 @@ fn valid_arguments(name: &str, arguments: &[&str], full: &str) -> bool {
         }
         _ => false,
     }
+}
+
+pub fn requires_hand(command: &str) -> bool {
+    if matches!(
+        command.split_whitespace().next().unwrap_or(""),
+        "!HD_O" | "!HD_C" | "!HD_EN" | "!HD_DIS" | "!HD_POS" | "!HD_ZERO" | "!HD_I"
+    ) {
+        return true;
+    }
+    command
+        .chars()
+        .next()
+        .filter(|c| *c == '&' || *c == '@')
+        .is_some_and(|_| command[1..].split(',').count() == 8)
 }

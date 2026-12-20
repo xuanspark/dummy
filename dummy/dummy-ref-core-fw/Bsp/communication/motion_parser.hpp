@@ -38,7 +38,7 @@ inline bool Parse(const char* command, float (&joints)[6], float& speed,
         const char* field = cursor;
         if (!ReadNumber(cursor, speed)) return false;
         if (*cursor == ',' || *cursor == ':') {
-            if (!action || *command != '&' || cursor != field + 1 || *field < '0' || *field > '2')
+            if (!action || (*command != '&' && *command != '@') || cursor != field + 1 || *field < '0' || *field > '2')
                 return false;
             if (*cursor == ':') {
                 if (!amount || *field == '2') return false;

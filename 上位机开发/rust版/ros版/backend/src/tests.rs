@@ -169,6 +169,9 @@ fn accepted_examples_and_limits_match_the_terminal() {
         request.check().unwrap();
     }
     for cmd in [
+        "&0,0,90,0,0,0,10",
+        "@100,200,300,0,0,0,10",
+        "@100,200,300,0,0,0,1:50,10",
         "#SETLIMIT 4 10 15 1.2",
         "#SETPID 1 5000 20 100 30",
         "#GETPID all",
@@ -181,6 +184,10 @@ fn accepted_examples_and_limits_match_the_terminal() {
         .check()
         .unwrap();
     }
+    assert!(model::requires_hand("!HD_O"));
+    assert!(model::requires_hand("&0,0,90,0,0,0,1:50,10"));
+    assert!(!model::requires_hand("&0,0,90,0,0,0,10"));
+    assert!(!model::requires_hand("@100,200,300,0,0,0,10"));
 }
 
 #[tokio::test]
