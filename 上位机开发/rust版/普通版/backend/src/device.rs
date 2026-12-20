@@ -503,7 +503,7 @@ impl Session {
             .joints_deg
             .iter()
             .chain([&p.speed])
-            .map(|v| format!("{v:.4}"))
+            .map(|v| format!("{v:.2}"))
             .collect::<Vec<_>>()
             .join(",");
         let cmd = format!("&{args}");

@@ -86,7 +86,7 @@ class SimulatedRobot:
                     target = 100 if point.hand_action == "open" else 0 if point.hand_action == "close" else round(point.hand_percent)
                     # 与真实设备一致，按整数百分比比较最新反馈，不修改已保存点位。
                     if self.hand_percent is None or round(self.hand_percent) != target:
-                        command = {"open": "!HD_O", "close": "!HD_C", "percent": f"!HD_POS {target:.4f}"}[point.hand_action]
+                        command = {"open": "!HD_O", "close": "!HD_C", "percent": f"!HD_POS {target:.0f}"}[point.hand_action]
                         self.commands.append(command)
                         self.hand_percent = float(target)
         finally:

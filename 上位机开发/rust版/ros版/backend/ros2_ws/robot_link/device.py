@@ -532,7 +532,7 @@ class SerialRobot:
             joints = [finite(v, *bounds) for v, bounds in zip(point.joints_deg, JOINT_LIMITS)]
             if len(joints) != 6:
                 raise ValueError("必须提供完整六轴点位")
-            command = "&" + ",".join(f"{v:.4f}" for v in (*joints, speed))
+            command = "&" + ",".join(f"{v:.2f}" for v in (*joints, speed))
             self._motion(command, control)
             if point.hand_action != "none":
                 # 保留各点原始目标，以最新反馈决定是否需要动作，不能只比较相邻目标。

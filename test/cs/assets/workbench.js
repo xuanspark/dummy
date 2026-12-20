@@ -5569,13 +5569,13 @@
 				"!HD_ZERO"
 			].includes(name)) throw new Error("离线演示不执行重启、零偏或标定");
 			else if (command === "#GETCMDMODE") detail = "命令模式：" + commandMode;
-			else if (command === "#GETJPOS") detail = "关节位置：" + status.joints_deg.join(" ");
+			else if (command === "#GETJPOS") detail = "关节位置：" + status.joints_deg.map((value) => Number(value).toFixed(2)).join(" ");
 			else if (command === "#GETLPOS") detail = "未计算笛卡尔位姿";
 			else if (command === "#GETSPEED") detail = "当前速度：" + (status.active ? "未采集" : "0");
 			else if (command === "#STATUS") detail = `状态：${status.state}，${status.enabled ? "已使能" : "已失能"}，灯光：${status.rgb_enabled ? "开启" : "关闭"}，模式：${status.rgb_mode}`;
 			else if (command === "#TEACH_POINT") {
 				const sample = await request("/teach/point");
-				detail = `>${[...sample.joints_deg, sample.hand_percent].map((value) => String(Number(value))).join(",")}`;
+				detail = `>${[...sample.joints_deg, sample.hand_percent].map((value) => Number(value).toFixed(2)).join(",")}`;
 			} else if (command === "!TEACH_OFF" || command === "!TEACH_EDIT") await request("/teach/mode", "POST", {
 				enabled: command === "!TEACH_EDIT",
 				mode: command.slice(7)
@@ -6102,8 +6102,8 @@
 	function formatTeachPoint(text) {
 		const match = /^TeachPoint OK ((?:[+-]?(?:\d+(?:\.\d+)?|\.\d+)\s+){6})HAND:([+-]?(?:\d+(?:\.\d+)?|\.\d+))\b/.exec(text);
 		if (!match) return text;
-		const joints = match[1].trim().split(/\s+/).map((value) => String(Number(value)));
-		const hand = String(Number(match[2]));
+		const joints = match[1].trim().split(/\s+/).map((value) => Number(value).toFixed(2));
+		const hand = Number(match[2]).toFixed(2);
 		return `>${[...joints, hand].join(",")}`;
 	}
 	function terminalDisplay(row) {
@@ -7636,7 +7636,7 @@
 		methods: {
 			formatValue({ index, value }) {
 				if (!Number.isFinite(value)) return "—";
-				return index === 7 ? value.toFixed(0) + "%" : value.toFixed(1) + "°";
+				return index === 7 ? value.toFixed(0) + "%" : value.toFixed(2) + "°";
 			},
 			async move(joint, value) {
 				const { bench } = this;

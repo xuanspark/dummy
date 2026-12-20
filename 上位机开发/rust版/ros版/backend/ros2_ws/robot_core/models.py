@@ -72,4 +72,4 @@ def validate_program(points, loops=1, speed_scale=1.0, start_index=0, program_sp
 def motion_command(point, speed_scale=1.0):
     finite_number(speed_scale, "速度倍率", 0.1, 3.0)
     values = (*point.joints_deg, min(100.0, point.speed * speed_scale))
-    return "&" + ",".join(f"{value:.4f}" for value in values)
+    return "&" + ",".join(f"{value:.2f}" for value in values)

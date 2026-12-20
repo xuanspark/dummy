@@ -53,7 +53,7 @@ export default {
   methods: {
     formatValue({ index, value }) {
       if (!Number.isFinite(value)) return '—'
-      return index === 7 ? value.toFixed(0) + '%' : value.toFixed(1) + '°'
+      return index === 7 ? value.toFixed(0) + '%' : value.toFixed(2) + '°'
     },
     async move(joint, value) {
       const { bench } = this

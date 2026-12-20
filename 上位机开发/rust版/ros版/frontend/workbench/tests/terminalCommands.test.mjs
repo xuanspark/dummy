@@ -71,6 +71,6 @@ test('终端区分接收明细、完成回执和异常，方向与等级互不�
 test('示教回包按七通道关节坐标显示，原始回包仍保留', () => {
   const raw = 'R:12 TeachPoint OK -0.000 0.000 90.000 0.000 0.000 0.000 HAND:10.00 HAND_VALID:1 SEQ:1 MS:90 TEACH_MODE:DRAG'
   const display = terminalDisplay({ direction: 'rx', text: raw, transactionId: 12 })
-  assert.equal(display.displayText, '>0,0,90,0,0,0,10')
+  assert.equal(display.displayText, '>0.00,0.00,90.00,0.00,0.00,0.00,10.00')
   assert.equal(display.text, raw)
 })

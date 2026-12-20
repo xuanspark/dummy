@@ -66,8 +66,8 @@ function terminalLevel(direction, text) {
 function formatTeachPoint(text) {
   const match = /^TeachPoint OK ((?:[+-]?(?:\d+(?:\.\d+)?|\.\d+)\s+){6})HAND:([+-]?(?:\d+(?:\.\d+)?|\.\d+))\b/.exec(text)
   if (!match) return text
-  const joints = match[1].trim().split(/\s+/).map(value => String(Number(value)))
-  const hand = String(Number(match[2]))
+  const joints = match[1].trim().split(/\s+/).map(value => Number(value).toFixed(2))
+  const hand = Number(match[2]).toFixed(2)
   return `>${[...joints, hand].join(',')}`
 }
 

@@ -50,7 +50,7 @@ def test_mixed_capture_keeps_zero_as_valid_target_and_skips_other_hand_actions(c
     run = client.post(f'/api/programs/{program["id"]}/run', json={'loops': 2}).json()
     wait_task(client, run['task_id'], {'succeeded'})
     hand_commands = [command for command in device.commands[before:] if command.startswith('!HD')]
-    assert hand_commands == ['!HD_POS 0.0000']
+    assert hand_commands == ['!HD_POS 0']
     assert device.hand_percent == 0
 
 
@@ -71,11 +71,11 @@ def test_default_capture_keeps_repeated_targets_and_replay_skips_unchanged_hand(
     before = len(device.commands)
     run = client.post(f'/api/programs/{program["id"]}/run', json={'loops': 2}).json()
     wait_task(client, run['task_id'], {'succeeded'})
-    assert [command for command in device.commands[before:] if command.startswith('!HD')] == ['!HD_POS 37.0000']
+    assert [command for command in device.commands[before:] if command.startswith('!HD')] == ['!HD_POS 37']
     # 同一程序再次回放前反馈被改变，应重新执行，而非依赖上次目标缓存。
     device.hand_percent = 45
     before = len(device.commands)
     run = client.post(f'/api/programs/{program["id"]}/run', json={'loops': 2}).json()
     wait_task(client, run['task_id'], {'succeeded'})
-    assert [command for command in device.commands[before:] if command.startswith('!HD')] == ['!HD_POS 37.0000']
+    assert [command for command in device.commands[before:] if command.startswith('!HD')] == ['!HD_POS 37']
     assert client.get(f'/api/programs/{program["id"]}').json()['points'] == points

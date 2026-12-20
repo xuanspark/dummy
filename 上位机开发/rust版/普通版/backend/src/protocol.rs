@@ -77,7 +77,7 @@ pub fn catalog() -> Value {
         ("#SETLIMIT", " 1 SPEED 5", "写入节点运动限制"),
         ("#OFFSET_J", " 1", "写入节点零偏"),
         ("#REBOOT", " 1", "重启指定节点"),
-        ("&", "0,0,90,0,0,0,1:50,10", "六轴、手爪、速度"),
+        ("&", "0.00,0.00,90.00,0.00,0.00,0.00,1:50,10.00", "六轴关节角、手爪、速度"),
     ] {
         commands.push(json!({"name":name,"readonly":false,"example":format!("{name}{args}"),"description":hint}));
     }

@@ -36,7 +36,7 @@ def test_reject_invalid_point_fields(fields):
 
 def test_program_validation_and_speed_clamp():
     point = Point(HOME_JOINTS, speed=60)
-    assert motion_command(point, 3).endswith(",100.0000")
+    assert motion_command(point, 3).endswith(",100.00")
     for options in ({"loops": 0}, {"speed_scale": 0}, {"start_index": 1}):
         with pytest.raises(ValueError):
             validate_program([point], **options)
@@ -64,7 +64,7 @@ def test_program_speed_overrides_each_point_without_mutating_point_speed():
         robot, points, RunControl(), lambda event: None, program_speed=12, speed_scale=0.5,
     )
     assert (state, completed) == ("succeeded", 2)
-    assert [command.rsplit(',', 1)[-1] for command in robot.commands] == ["6.0000", "6.0000"]
+    assert [command.rsplit(',', 1)[-1] for command in robot.commands] == ["6.00", "6.00"]
     assert [point.speed for point in points] == [2, 9]
 
 
