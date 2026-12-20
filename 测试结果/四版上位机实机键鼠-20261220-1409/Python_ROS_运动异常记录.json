@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-20 06:23:44-06:24:35 UTC",
+  "version": "Python ROS",
+  "authorized_scope": "低速 START、HOME、J1 约2°往返、CLOSE",
+  "completed": [
+    "连接实机",
+    "START：Started Accepted Q:1；Started OK STATE:NORMAL",
+    "HOME：Home Accepted Q:1；Home OK STATE:NORMAL"
+  ],
+  "incident": "通过浏览器MCP点击J1滑块后，实际生成运动命令 &-170.0000,0.0000,90.0000,0.0000,0.0000,0.0000,5.0000；随后J1回读从0度运动至约-110.68度，未达到预期的2度小幅动作。",
+  "response": "立即点击!STOP 软件急停；回执 Stop OK STATE:EMERGENCY_STOP；随后#STATUS仍为 STATE:EMERGENCY_STOP、FAULT:none、CAN_DROP:0、TEC:0、REC:0、WARN:0、PASSIVE:0、OFFLINE:0，J1约-110.68度，未继续恢复或运动。",
+  "screenshot_time": "2026-12-20 06:25:01 UTC",
+  "pending": "等待现场决定保持急停或按流程恢复/收尾",
+  "note": "本记录不代表页面滑块的正常鼠标拖动行为；本次MCP点击滑块的动作本身触发了目标值，后续键盘调整未形成预期的2度目标。"
+}
