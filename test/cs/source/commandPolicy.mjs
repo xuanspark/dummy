@@ -17,6 +17,15 @@ export function currentLimit(node) {
   return [1, 2, 3].includes(Number(node)) ? 2 : 1.2
 }
 
+export function parameterCommands(name, node, values) {
+  const fields = name === '#SETPID' ? ['KP', 'KI', 'KD', 'KV'] : ['ACC', 'SPEED', 'CURRENT']
+  const filled = fields
+    .map((field, index) => ({ field, value: values[index] }))
+    .filter(({ value }) => value !== '' && value !== null && value !== undefined)
+  if (filled.length === fields.length) return [`${name} ${node} ${values.join(' ')}`]
+  return filled.map(({ field, value }) => `${name} ${node} ${field} ${value}`)
+}
+
 // ALL 在拆成七次写入前，按所有目标中最小的电流上限校验。
 export function parameterIssue(name, node, args) {
   const pid = name === '#SETPID'

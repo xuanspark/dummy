@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { commandButtonEnabled, commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, parameterIssue, sameDevice } from '../commandPolicy.mjs'
+import { commandButtonEnabled, commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, parameterCommands, parameterIssue, sameDevice } from '../commandPolicy.mjs'
 
 const idle = {
   connected: true, enabled: false, active: false, queue: 0, log_session_id: 'first',
@@ -41,6 +41,19 @@ test('批量写入先检查最小限流；单节点、整组和终端都遵守�
   assert.match(commandIssue(idle, '#SETPID 1 0 0 0 5001'), /5000/)
   assert.match(commandIssue(idle, '#SETPID 1 KP 1.2'), /整数/)
   assert.equal(commandIssue({ ...idle, enabled: true }, '&0,0,90,0,0,0,2,100'), '')
+})
+
+test('限制和 PID 参数默认可空，部分填写按单参数发送，全部填写发送整组命令', () => {
+  assert.deepEqual(parameterCommands('#SETLIMIT', 'all', ['', 5, 0.5]), [
+    '#SETLIMIT all SPEED 5', '#SETLIMIT all CURRENT 0.5',
+  ])
+  assert.deepEqual(parameterCommands('#SETPID', '2', [30, '', 20, 0]), [
+    '#SETPID 2 KP 30', '#SETPID 2 KD 20', '#SETPID 2 KV 0',
+  ])
+  assert.deepEqual(parameterCommands('#SETLIMIT', '4', [10, 5, 1.2]), [
+    '#SETLIMIT 4 10 5 1.2',
+  ])
+  assert.deepEqual(parameterCommands('#SETPID', 'all', ['', '', '', '']), [])
 })
 
 test('连接不代表已使能；启动、运动和示教入口服从不同前置条件', () => {

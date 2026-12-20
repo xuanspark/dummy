@@ -5182,6 +5182,24 @@
 			3
 		].includes(Number(node)) ? 2 : 1.2;
 	}
+	function parameterCommands(name, node, values) {
+		const fields = name === "#SETPID" ? [
+			"KP",
+			"KI",
+			"KD",
+			"KV"
+		] : [
+			"ACC",
+			"SPEED",
+			"CURRENT"
+		];
+		const filled = fields.map((field, index) => ({
+			field,
+			value: values[index]
+		})).filter(({ value }) => value !== "" && value !== null && value !== void 0);
+		if (filled.length === fields.length) return [`${name} ${node} ${values.join(" ")}`];
+		return filled.map(({ field, value }) => `${name} ${node} ${field} ${value}`);
+	}
 	function parameterIssue(name, node, args) {
 		const pid = name === "#SETPID";
 		const fields = pid ? [
@@ -6916,16 +6934,16 @@
 				pidNode: "all",
 				pidMax,
 				limitValues: {
-					acc: 10,
-					speed: 5,
-					current: .5
+					acc: "",
+					speed: "",
+					current: ""
 				},
 				longAcceleration: false,
 				pidValues: {
-					kp: 30,
-					ki: 0,
-					kd: 20,
-					kv: 0
+					kp: "",
+					ki: "",
+					kd: "",
+					kv: ""
 				},
 				limitQuery: {
 					node: "all",
@@ -7047,15 +7065,25 @@
 				if (target.type !== "number") return;
 				if (target.validity.rangeOverflow || target.valueAsNumber < 0 || target.step === "1" && target.validity.stepMismatch) target.value = "";
 			},
+			async setParameterGroup(name, selection, values, label) {
+				const commands = parameterCommands(name, selection, values);
+				if (!commands.length) {
+					this.reject(name, "请至少填写一个参数");
+					return;
+				}
+				for (const command of commands) {
+					const [, , ...parameters] = command.split(/\s+/);
+					const result = await this.runForNodes(name, selection, parameters.join(" "), label);
+					if (result === null || result === void 0) return result;
+				}
+			},
 			setLimits() {
 				const values = [
 					this.limitValues.acc,
 					this.limitValues.speed,
 					this.limitValues.current
 				];
-				const issue = parameterIssue("#SETLIMIT", this.limitNode, values);
-				if (issue) return this.reject("#SETLIMIT", issue);
-				this.runForNodes("#SETLIMIT", this.limitNode, values.join(" "), "运动限制写入");
+				return this.setParameterGroup("#SETLIMIT", this.limitNode, values, "运动限制写入");
 			},
 			setPid() {
 				const values = [
@@ -7064,9 +7092,7 @@
 					this.pidValues.kd,
 					this.pidValues.kv
 				];
-				const issue = parameterIssue("#SETPID", this.pidNode, values);
-				if (issue) return this.reject("#SETPID", issue);
-				this.runForNodes("#SETPID", this.pidNode, values.join(" "), "PID 参数写入");
+				return this.setParameterGroup("#SETPID", this.pidNode, values, "PID 参数写入");
 			},
 			queryParameter(command, values) {
 				const label = command === "#GETLIMIT" ? "查询运动限制" : "查询 PID";
@@ -7365,7 +7391,6 @@
 						"onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => _ctx.limitValues.acc = $event),
 						name: "limit-acceleration",
 						type: "number",
-						required: "",
 						onInput: _cache[18] || (_cache[18] = ($event) => _ctx.longAcceleration = $event.target.value.length > 5),
 						min: 1 / 51200,
 						max: "100",
@@ -7387,7 +7412,6 @@
 						"onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => _ctx.limitValues.speed = $event),
 						name: "limit-speed",
 						type: "number",
-						required: "",
 						min: "0",
 						max: "30",
 						step: "0.1",
@@ -7411,7 +7435,6 @@
 						"onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => _ctx.limitValues.current = $event),
 						name: "limit-current",
 						type: "number",
-						required: "",
 						min: "0.001",
 						max: _ctx.currentMax,
 						step: "0.001",
@@ -7457,7 +7480,6 @@
 						"onUpdate:modelValue": ($event) => _ctx.pidValues[key] = $event,
 						name: `pid-${key}`,
 						type: "number",
-						required: "",
 						min: "0",
 						max: _ctx.pidMax,
 						step: "1",
@@ -9107,6 +9129,6 @@
 	var edition = document.documentElement.dataset.edition === "ros2" ? "ros2" : "local";
 	createApp(Workbench_default, {
 		edition,
-		version: edition === "ros2" ? "2.0.6" : "3.0.6"
+		version: edition === "ros2" ? "2.0.7" : "3.0.7"
 	}).mount("#app");
 })();

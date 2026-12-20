@@ -1,7 +1,7 @@
 import NodeSelect from './NodeSelect.vue'
 import { request } from '../api.js'
 import {
-  commandButtonEnabled, commandIssue, currentLimit, isQuery, needsCommandConfirmation, parameterIssue, pidMax, sameDevice,
+  commandButtonEnabled, commandIssue, currentLimit, isQuery, needsCommandConfirmation, parameterCommands, pidMax, sameDevice,
 } from '../commandPolicy.mjs'
 
 const nodes = [1, 2, 3, 4, 5, 6, 7]
@@ -81,9 +81,9 @@ export default {
       limitNode: 'all',
       pidNode: 'all',
       pidMax,
-      limitValues: { acc: 10, speed: 5, current: 0.5 },
+      limitValues: { acc: '', speed: '', current: '' },
       longAcceleration: false,
-      pidValues: { kp: 30, ki: 0, kd: 20, kv: 0 },
+      pidValues: { kp: '', ki: '', kd: '', kv: '' },
       limitQuery: { node: 'all', parameter: '' },
       pidQuery: { node: 'all', parameter: '' },
       onlineNode: 'all',
@@ -167,17 +167,25 @@ export default {
         target.value = ''
       }
     },
+    async setParameterGroup(name, selection, values, label) {
+      const commands = parameterCommands(name, selection, values)
+      if (!commands.length) {
+        this.reject(name, '请至少填写一个参数')
+        return
+      }
+      for (const command of commands) {
+        const [, , ...parameters] = command.split(/\s+/)
+        const result = await this.runForNodes(name, selection, parameters.join(' '), label)
+        if (result === null || result === undefined) return result
+      }
+    },
     setLimits() {
       const values = [this.limitValues.acc, this.limitValues.speed, this.limitValues.current]
-      const issue = parameterIssue('#SETLIMIT', this.limitNode, values)
-      if (issue) return this.reject('#SETLIMIT', issue)
-      this.runForNodes('#SETLIMIT', this.limitNode, values.join(' '), '运动限制写入')
+      return this.setParameterGroup('#SETLIMIT', this.limitNode, values, '运动限制写入')
     },
     setPid() {
       const values = [this.pidValues.kp, this.pidValues.ki, this.pidValues.kd, this.pidValues.kv]
-      const issue = parameterIssue('#SETPID', this.pidNode, values)
-      if (issue) return this.reject('#SETPID', issue)
-      this.runForNodes('#SETPID', this.pidNode, values.join(' '), 'PID 参数写入')
+      return this.setParameterGroup('#SETPID', this.pidNode, values, 'PID 参数写入')
     },
     queryParameter(command, values) {
       const label = command === '#GETLIMIT' ? '查询运动限制' : '查询 PID'

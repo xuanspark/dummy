@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-20T08:27:35.472Z",
+  "updatedAt": "2026-12-20T08:47:55.124Z",
   "files": {
     "shared/workbench/ConnectionToolbar/ConnectionToolbar.js": "391da934e80594376ccc6485dfc459161ff9b9019d1fe8e8883bcf346e69bb6f",
     "shared/workbench/ConnectionToolbar/ConnectionToolbar.vue": "cdd7a64ab1f77c42453515278b52ffe0206978d96cefed999bd30e390247c1d5",
     "shared/workbench/JointSliderPanel/JointSliderPanel.js": "7f679ff09f169c956a75be7fd64420dcc2dcd6154dda81793a92138525bf9b95",
     "shared/workbench/JointSliderPanel/JointSliderPanel.vue": "6f4e67af1abcd8f1460753ad03051592cd8c1d9944ecf2047106c3865ca893c1",
-    "shared/workbench/MotionCommandLayout/MotionCommandLayout.js": "a2dae46a94841601ad78c9c6cd620101c7ce0a34b571ba81a00f4e57b505f010",
+    "shared/workbench/MotionCommandLayout/MotionCommandLayout.js": "32fa04d421c69cbb88cbe5f2a209c60314328f19c4a2f8a3e3828d92e29a4e1b",
     "shared/workbench/MotionCommandLayout/MotionCommandLayout.vue": "fe93f0d58c6ee1a073948e99eaa43d45e633754064a69ea242f76449ca0f2546",
     "shared/workbench/MotionCommandLayout/NodeSelect.vue": "dc52367c5c514678ed4eb572820982f1d8616e64bbb0804a0514e89a081e96cb",
     "shared/workbench/Teaching/Capture.js": "f49e1b2d9758882d8faa4f4fe6242b4ca4ded7b2e26babdc4d238e23d496b93f",
@@ -19,7 +19,7 @@
     "shared/workbench/Workbench.vue": "4207ff8842dcfd414007a7a07979201839b4b9e124e4eb933bdc32c989f8e282",
     "shared/workbench/api.js": "a8383cc2aef10fb93fa198fda8c04ca1039c0dc913077137da1bec3ada7fde2c",
     "shared/workbench/commandConfirmation.mjs": "835e282b15f80d6b718548eec534fa93256b039ee0fb32a728b1c363ee0bc8bd",
-    "shared/workbench/commandPolicy.mjs": "b0835abf305fbf256a316a5bfc9019b76fff11192e7bd821765c59b1d60af23e",
+    "shared/workbench/commandPolicy.mjs": "5dc8833e5052b69c7277f4aeefbdb21d8911b2d06edef130884f5b3c587764a8",
     "shared/workbench/controls.mjs": "8c364b351f932311afdaa7aba501decb2cfe0504324519b3ac79df96a5710bf5",
     "shared/workbench/deviceConnection.mjs": "9ae0205f7ed90189982b8ae78995299895860975d23c4e604c098fcb87916025",
     "shared/workbench/diagnostics.mjs": "767406fdd6a15a11fa8be149bcf8582ea6aa1a0bb520830e7cd01d7a88b74f58",
@@ -34,7 +34,7 @@
     "shared/pages/JointSliderPanel/page.css": "97a004b4d494bf79083bc4cf98106b92a45709f01c2e1d5005408c6049db48ff",
     "shared/pages/JointSliderPanel/page.html": "529dcb94c72b6f69f15c3bef69ecef27c49479ba83820b58387fd48af2d9bb64",
     "shared/pages/MotionCommandLayout/page.css": "95030254b02471b6f58a51f88dd3e118343255469f959ff333eb0997949f7736",
-    "shared/pages/MotionCommandLayout/page.html": "9ed9641e1989e2a0de0ad79c6a72b2272dba5841cd78e82853155e0e8427879d",
+    "shared/pages/MotionCommandLayout/page.html": "b3ae162e7ef1b811ad9a2c901ce000b351561717d5563ab2129d8f8f419358d0",
     "shared/pages/Teaching/page.css": "f515cfcfecf34efe8d5681d3e305b8f7e7c465c856b46eb2f96b4b95434ceb65",
     "shared/pages/Teaching/page.html": "fc795cbf2b001062e8eac4d3822798cc583f68629630d6f503a35813dfb6529a",
     "shared/pages/TerminalPanel/page.css": "73bbd21eabec78d9e3fef159c3c76d28c84a84a63b8654ecc11d18c58011da1d",
@@ -44,8 +44,13 @@
   },
   "lastChanges": [
     {
-      "frontend": "shared/pages/Workbench/page.html",
-      "html": "test/cs/pages/Workbench/page.html",
+      "frontend": "shared/workbench/MotionCommandLayout/MotionCommandLayout.js",
+      "html": "test/cs/source/MotionCommandLayout/MotionCommandLayout.js",
+      "direction": "frontend-to-html"
+    },
+    {
+      "frontend": "shared/pages/MotionCommandLayout/page.html",
+      "html": "test/cs/pages/MotionCommandLayout/page.html",
       "direction": "frontend-to-html"
     }
   ]
