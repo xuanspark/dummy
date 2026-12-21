@@ -765,12 +765,8 @@ void Execute(const Message& message)
         }
         dummy.UpdateJointAnglesCallback();
 
-        // 重启条件：必须在零点姿态且未使能
-        // 上电开机默认在零点姿态，所以只需检查未使能状态
-        if (!dummy.AtRestPose(1000)) {
-            Respond(output, "Reboot Error: not_in_rest_pose");
-            return;
-        }
+        // 重启条件：未使能状态下可直接重启（宽松模式）
+        // 因为未使能时机械臂处于自由状态，可手动调整到任意位置
         if (dummy.IsEnabled()) {
             Respond(output, "Reboot Error: must_be_disabled");
             return;
