@@ -1637,9 +1637,11 @@ bool DummyRobot::WaitNodesSafetyLatchClear(uint8_t first, uint8_t last,
 }
 bool DummyRobot::PrepareArmForCalibration()
 {
-    // 先广播失能清除六个子板的安全锁存，再广播使能；每一步都等状态回包确认。
+    // 逐节点失能，避免广播帧丢失时留下单个节点的安全锁存。
     disableAuthorized = true;
-    const bool disabled = SetEnable(false);
+    bool disabled = true;
+    for (uint8_t n = 1; n <= 6; ++n)
+        disabled = motorJ[n]->CtrlStepMotor::SetEnable(false) && disabled;
     disableAuthorized = false;
     if (!disabled) {
         motionFault.reason = "disable_failed";
@@ -1657,26 +1659,36 @@ bool DummyRobot::PrepareArmForCalibration()
         }
         return false;
     }
-    if (!SetEnable(true)) {
-        motionFault.reason = "enable_failed";
-        motionFault.node = 0;
-        return false;
-    }
-    if (!WaitNodesSafetyLatchClear(1, 6, 500, true)) {
-        motionFault.reason = "safety_latch_after_enable";
-        motionFault.node = 0;
-        for (uint8_t n = 1; n <= 6; ++n) {
-            if (motorJ[n]->safetyLatched) {
-                motionFault.node = n;
-                break;
-            }
+
+    // 标定准备阶段保持整机未使能，防止安全监视线程在逐节点确认期间抢先急停。
+    enableTransitionActive = true;
+    for (uint8_t n = 1; n <= 6; ++n) {
+        auto* motor = motorJ[n];
+        if (!motor->CtrlStepMotor::SetEnable(true)) {
+            motionFault.reason = "enable_failed";
+            motionFault.node = n;
+            disabled = false;
+            break;
         }
+        MarkNodesEnabled(n, n);
+        // 使能后立即发送有效控制帧，避免子板安全看门狗在首个查询前锁存。
+        if (!motor->SetCurrentSetPoint(0.0f) || !WaitNodeSafetyLatchClear(n, 500, true)) {
+            motionFault.reason = "safety_latch_after_enable";
+            motionFault.node = n;
+            disabled = false;
+            break;
+        }
+    }
+    enableTransitionActive = false;
+    if (!disabled) {
         disableAuthorized = true;
-        SetEnable(false);
+        for (uint8_t n = 1; n <= 6; ++n)
+            motorJ[n]->CtrlStepMotor::SetEnable(false);
         disableAuthorized = false;
         isEnabled = false;
         return false;
     }
+    isEnabled = true;
     return true;
 }
 bool DummyRobot::PrepareHandForCalibration()
@@ -1705,7 +1717,8 @@ bool DummyRobot::PrepareHandForCalibration()
         return false;
     }
     MarkNodesEnabled(7, 7);
-    if (!WaitNodeSafetyLatchClear(7, 500, true)) {
+    // 手爪使能后立即发送有效控制帧，避免安全看门狗在首个查询前锁存。
+    if (!hand2->SetCurrentSetPoint(0.0f) || !WaitNodeSafetyLatchClear(7, 500, true)) {
         handDisableAuthorized = true;
         hand2->CtrlStepMotor::SetEnable(false);
         handDisableAuthorized = false;
