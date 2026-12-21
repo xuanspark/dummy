@@ -1577,11 +1577,30 @@ bool DummyRobot::SaveNodeOffset(uint8_t node)
 }
 bool DummyRobot::CalibrateHomeOffset()
 {
-    // 允许从失能状态开始；标定期间临时使能，结束后必须恢复失能。
-    if (!IsEnabled() && !SetEnable(true)) {
-        motionFault.reason = "enable_failed";
-        motionFault.node = 0;
-        return false;
+    // 允许从失能状态开始；先用失能广播清除子板安全停机锁存，再临时使能，结束后必须恢复失能。
+    // 该顺序与 !START 保持一致，否则子板可能接受使能回包但拒绝后续位置指令。
+    if (!IsEnabled()) {
+        for (uint8_t n = 1; n <= 6; ++n) {
+            if (!CheckNodeOnline(n)) {
+                motionFault.reason = "arm_offline";
+                motionFault.node = n;
+                return false;
+            }
+        }
+        disableAuthorized = true;
+        const bool safetyLatchCleared = SetEnable(false);
+        disableAuthorized = false;
+        if (!safetyLatchCleared) {
+            motionFault.reason = "disable_failed";
+            motionFault.node = 0;
+            return false;
+        }
+        osDelay(20);
+        if (!SetEnable(true)) {
+            motionFault.reason = "enable_failed";
+            motionFault.node = 0;
+            return false;
+        }
     }
     const auto fail = [&]() {
         if (robotState == STATE_NORMAL && IsEnabled()) DisableForMaintenance();
