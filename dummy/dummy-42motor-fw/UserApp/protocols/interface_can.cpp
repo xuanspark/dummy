@@ -414,7 +414,14 @@ void CanSafetyWatchdogTick(void)
     }
     if (motor.controller->modeRunning == Motor::MODE_STOP)
         return;
-    if (!canValidFrameSeen || now - lastValidFrameTick > kCanSafetyTimeoutMs) {
+    // 修复：去掉 !canValidFrameSeen 单独触发条件。
+    // 原条件存在竞争窗口：Enable(true) 重置 canValidFrameSeen=false 后，
+    // 20kHz 中断把 modeRunning 切换为非 STOP，下一次主循环执行到此处时
+    // !canValidFrameSeen 立即为 true，不等 500ms 就锁存，导致主控无法在
+    // 有效时间内发来 0x03 控制帧。改用纯超时判断：Enable(true) 和
+    // !canWatchdogStarted 分支均已更新 canLastValidFrameTick，500ms 窗口
+    // 从使能时刻起计，给主控充足时间发送首个控制帧。
+    if (now - lastValidFrameTick > kCanSafetyTimeoutMs) {
         canSafetyStopLatched = true;
         motor.controller->requestMode = Motor::MODE_STOP;
     }
