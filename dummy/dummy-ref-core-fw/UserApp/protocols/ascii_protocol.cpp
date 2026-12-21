@@ -737,17 +737,19 @@ void Execute(const Message& message)
         dummy.SetCommandMode(node); Respond(output, "CmdMode OK mode=%lu", node); return;
     }
     if (!strcmp(command, "#REBOOT") && (count == 1 || (count == 2 && Unsigned(arguments[1], node) && node <= 7))) {
-        if (dummy.IsEnabled()) {
-            Respond(output, "Reboot Error: disable_required");
-            return;
-        }
         const bool rebootAllNodes = count == 1;
         const bool rebootRefOnly = count == 2 && node == 0;
+
+        // 检查所有轴是否在线
         for (uint32_t n = 1; n <= 6; ++n) {
             if (!dummy.motorJ[n]->isOnline) {
                 Respond(output, "Reboot Error: offline node=%lu", n);
                 return;
             }
+        }
+
+        // 获取最新角度状态
+        for (uint32_t n = 1; n <= 6; ++n) {
             const uint32_t before = dummy.motorJ[n]->angleSequence;
             if (!dummy.motorJ[n]->RequestAngle()) {
                 Respond(output, "Reboot Error: status_send_failed node=%lu", n);
@@ -762,8 +764,15 @@ void Execute(const Message& message)
             }
         }
         dummy.UpdateJointAnglesCallback();
+
+        // 重启条件：必须在零点姿态且未使能
+        // 上电开机默认在零点姿态，所以只需检查未使能状态
         if (!dummy.AtRestPose(1000)) {
-            Respond(output, "Reboot Error: rest_required");
+            Respond(output, "Reboot Error: not_in_rest_pose");
+            return;
+        }
+        if (dummy.IsEnabled()) {
+            Respond(output, "Reboot Error: must_be_disabled");
             return;
         }
         if (rebootRefOnly) {
