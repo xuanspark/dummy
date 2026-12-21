@@ -1064,7 +1064,10 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
             hand2->ClosedAngle + percent / 100 * (hand2->OpenedAngle - hand2->ClosedAngle);
         bool arrived = hand2->isStalled;
         // 开爪只能在开端点确认堵转，避免闭合端残留 stalled 被误判为开爪完成。
-        if (opening && !positionMode && !openHold &&
+        // 标定期间除外：此时 OpenedAngle 还是旧值，真实张开位置必然对不上旧端点，
+        // 若继续要求端点匹配，开爪动作会一直无法确认，10 秒超时报
+        // hand_contact_not_reported。标定本来就不依赖旧端点，只按堵转确认。
+        if (opening && !positionMode && !openHold && !handCalibrationActive &&
             !HandPosition::withinEndpoint(100, hand2->angle - hand2->OpenedAngle)) {
             arrived = false;
         }
