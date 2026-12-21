@@ -151,7 +151,7 @@ def test_rgb_ack_does_not_replace_readback(device, command):
     assert device.link.commands.count(command) == 1
 
 
-@pytest.mark.parametrize("command", ["#REBOOT", "#REBOOT 0", "#OFFSET_J all"])
+@pytest.mark.parametrize("command", ["#REBOOT", "#REBOOT 0"])
 def test_controller_reboot_preserves_reply_and_requires_new_session(device, command):
     ack = "OffsetJ OK all rebooting" if command.startswith("#OFFSET_J") else "Reboot OK"
     device.link.replies[command] = [ack]
@@ -169,6 +169,14 @@ def test_controller_reboot_preserves_reply_and_requires_new_session(device, comm
     device.connect("memory")
     assert not device.snapshot()["requires_review"] and device.snapshot()["connected"]
     assert device.link.commands == ["#GETJPOS", "#STATUS"]
+
+
+def test_offset_all_writes_without_rebooting_session(device):
+    device.link.replies["#OFFSET_J all"] = ["OffsetJ OK all saved"]
+    result = device.command("#OFFSET_J all")
+    assert result["lines"] == ["OffsetJ OK all saved"]
+    assert "requires_reconnect" not in result
+    assert device.snapshot()["connected"]
 
 
 def test_node_reboot_is_acknowledged_not_verified(device):
