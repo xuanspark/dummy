@@ -46,6 +46,12 @@ def message(detail):
     ctypes.windll.user32.MessageBoxW(None, detail, TITLE, 0x30)
 
 
+def request_server_shutdown(guard):
+    server = getattr(guard.app.state, "server", None)
+    if server is not None:
+        server.should_exit = True
+
+
 def show_window(origin, directory, guard, loop):
     import webview
 
@@ -74,6 +80,7 @@ def show_window(origin, directory, guard, loop):
             result = asyncio.run_coroutine_threadsafe(guard.reserve_exit(), loop)
             try:
                 if result.result(timeout=4):
+                    request_server_shutdown(guard)
                     return True
             except TimeoutError:
                 result.cancel()
@@ -83,16 +90,19 @@ def show_window(origin, directory, guard, loop):
         return False
 
     def minimize():
-        if (window.get_current_url() or "").startswith(origin + "/"):
+        current = window.get_current_url() or ""
+        if current == origin or current.startswith(origin + "/"):
             window.minimize()
 
     def close():
-        if (window.get_current_url() or "").startswith(origin + "/"):
+        current = window.get_current_url() or ""
+        if current == origin or current.startswith(origin + "/"):
             window.destroy()
 
     window.expose(minimize, close)
     window.events.before_show += fit_client
     window.events.closing += closing
+    window.events.closed += lambda: request_server_shutdown(guard)
     webview.start(gui="edgechromium", private_mode=False, storage_path=str(directory / "profile"))
 
 

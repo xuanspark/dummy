@@ -86,7 +86,10 @@ pub fn open(url: String, data: PathBuf) -> Result<(), Box<dyn std::error::Error>
                     let _ = handle.send_event(Action::Checked(idle(&url)));
                 });
             }
-            Event::UserEvent(Action::Checked(true)) => *flow = ControlFlow::Exit,
+            Event::UserEvent(Action::Checked(true)) => {
+                window.set_visible(false);
+                *flow = ControlFlow::Exit;
+            }
             Event::UserEvent(Action::Checked(false)) => {
                 checking = false;
                 let _ = view.evaluate_script("alert('请先核对设备状态、结束任务并失能或断开连接，再退出工作台。')");
