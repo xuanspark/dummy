@@ -418,6 +418,9 @@ void Execute(const Message& message)
             Respond(output, "FAULT:%s NODE:%lu AGE_MS:%lu ERROR_DEG:%s FINISHED:%lu STALLED:%lu",
                     fault.reason, fault.node, fault.feedbackAge, faultError, fault.finished, fault.stalled);
             if (abnormal) {
+            Respond(output, "HAND_TX ATTEMPTS:%lu STATE:%lu EPOCH:%lu RESULT:%ld",
+                    dummy.handHoldAttempts, dummy.handHoldLastState,
+                    dummy.handHoldLastEpoch, dummy.handHoldLastResult);
 #if defined(STM32F4)
             Respond(output, "CAN_TX TRY:%lu SENT:%lu TIMEOUT:%lu ADD_FAIL:%lu POLICY:%lu COMPLETE:%lu ABORT:%lu ERROR:%lu INVALID:%lu RECOVER:%lu FAIL_STAGE:%lu FAIL_NODE:%u FAIL_CMD:%u LAST_ERR:%lu LAST_NODE:%u LAST_CMD:%u",
                     can1Ctx.tx_attempt_cnt, can1Ctx.tx_msg_cnt, can1Ctx.tx_semaphore_timeout_cnt,

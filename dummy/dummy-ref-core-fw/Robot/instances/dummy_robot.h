@@ -372,6 +372,10 @@ public:
         uint32_t finished = 0;
         uint32_t stalled = 0;
     } motionFault;
+    volatile uint32_t handHoldAttempts = 0;
+    volatile uint32_t handHoldLastState = 0;
+    volatile uint32_t handHoldLastEpoch = 0;
+    volatile int32_t handHoldLastResult = 0;
     bool TryMotionFault(const char* reason, uint8_t node, float error, uint32_t epoch);
     void PollJointAngle();
     // 空闲保持监视：使能且空闲时，关节持续不报 finished 说明子板已停机，触发急停并记录故障。
