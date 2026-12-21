@@ -6,7 +6,7 @@ const queries = new Set([
 ])
 const directSettings = new Set([
   '#CMDMODE', '#SETLIMIT', '#SETPID',
-  '!HD_I', '!RGB_ON', '!RGB_OFF', '!RGB_MODE', '!RGB_CUSTOM',
+  '!HD_I', '!RGB_ON', '!RGB_OFF', '!RGB_MODE', '!RGB_CUSTOM', '!DISABLE',
 ])
 const maintenance = new Set([...directSettings, '#OFFSET_J', '#REBOOT', '!HD_ZERO'])
 const controls = new Map([['!STOP', 'stop'], ['!PAUSE', 'pause'], ['!RESUME', 'resume']])
@@ -60,6 +60,10 @@ export function commandButtonEnabled(status, command) {
   if (!status.connected) return false
   const name = command.split(/\s+/, 1)[0]
   if (queries.has(name)) return true
+  if (name === '!DISABLE') {
+    return !activeFault(status) && !status.teaching && !status.active && !status.active_task_id &&
+      !status.queue && status.operation?.state !== 'waiting' && status.state === 'NORMAL' && status.enabled === true
+  }
   if (name === '!START' || maintenance.has(name)) {
     return !activeFault(status) && !status.teaching && !status.active && !status.active_task_id &&
       !status.queue && status.operation?.state !== 'waiting' && status.state === 'NORMAL'
@@ -106,6 +110,7 @@ export function commandIssue(status, command) {
   } else if (status.state !== 'NORMAL' || status.fault !== 'none') {
     return '请先核对设备状态和故障'
   }
+  if (name === '!DISABLE') return ''
   if (maintenance.has(name)) {
     if (status.teach_mode !== 'OFF') return '请核对示教模式'
     if (status.enabled !== false || status.hand_enabled === true) return '请先确认机械臂和手爪均已失能'

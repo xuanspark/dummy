@@ -1198,7 +1198,8 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
          !context->AllowsTeachCommand(command)) || context->pauseRequested) return 0xfe;
     const bool handZero = strcmp(command, "!HD_ZERO") == 0;
     const bool calibration = strcmp(command, "!CALIBRATION") == 0;
-    if (strcmp(command, "!START") != 0 && !context->IsTeaching() && !handZero && !calibration && !context->IsEnabled()) return 0xfd;
+    const bool disable = strcmp(command, "!DISABLE") == 0;
+    if (strcmp(command, "!START") != 0 && !context->IsTeaching() && !handZero && !calibration && !disable && !context->IsEnabled()) return 0xfd;
     const size_t length = strnlen(command, sizeof(CommandMessage::text));
     if (length == 0 || length >= sizeof(CommandMessage::text)) return 0xfb;
     CommandMessage message{};
@@ -1340,6 +1341,7 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     else if (strcmp(command, "!HOME") == 0) { tag = "Home"; ok = context->Homing(); }
     else if (strcmp(command, "!RESET") == 0) { tag = "Reset"; ok = context->Resting(); }
     else if (strcmp(command, "!CLOSE") == 0) { tag = "Close"; ok = context->Shutdown(); }
+    else if (strcmp(command, "!DISABLE") == 0) { tag = "Disable"; ok = context->DisableForMaintenance(); }
     else if (strcmp(command, "!CALIBRATION") == 0) {
         tag = "Calibration";
         const bool armOk = context->CalibrateHomeOffset();
