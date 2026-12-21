@@ -342,7 +342,7 @@ public:
     bool Disable();
     // 维护命令在当前位置结束时使用，允许不移动到 REST 直接恢复失能。
     bool DisableForMaintenance();
-    bool AtRestPose() const;
+    bool AtRestPose(uint32_t maxAgeMs = 250) const;
     bool EnterTeach(bool edit = false);
     bool ExitTeach(bool edit = false);
     bool SyncDragPose(uint32_t epoch);

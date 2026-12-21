@@ -743,20 +743,7 @@ void Execute(const Message& message)
         }
         const bool rebootAllNodes = count == 1;
         const bool rebootRefOnly = count == 2 && node == 0;
-        if (rebootRefOnly) {
-            dummy.UpdateJointAnglesCallback();
-            if (!dummy.AtRestPose()) {
-                Respond(output, "Reboot Error: rest_required");
-                return;
-            }
-            Respond(output, "Reboot OK");
-            osDelay(150);
-            if (dummy.robotState == DummyRobot::STATE_NORMAL) dummy.RebootRef();
-            return;
-        }
-        const uint32_t firstNode = rebootAllNodes ? 1 : node;
-        const uint32_t lastNode = rebootAllNodes ? 7 : node;
-        for (uint32_t n = firstNode; n <= lastNode; ++n) {
+        for (uint32_t n = 1; n <= 6; ++n) {
             if (!dummy.motorJ[n]->isOnline) {
                 Respond(output, "Reboot Error: offline node=%lu", n);
                 return;
@@ -775,9 +762,23 @@ void Execute(const Message& message)
             }
         }
         dummy.UpdateJointAnglesCallback();
-        if (!dummy.AtRestPose()) {
+        if (!dummy.AtRestPose(1000)) {
             Respond(output, "Reboot Error: rest_required");
             return;
+        }
+        if (rebootRefOnly) {
+            Respond(output, "Reboot OK");
+            osDelay(150);
+            if (dummy.robotState == DummyRobot::STATE_NORMAL) dummy.RebootRef();
+            return;
+        }
+        const uint32_t firstNode = rebootAllNodes ? 1 : node;
+        const uint32_t lastNode = rebootAllNodes ? 7 : node;
+        for (uint32_t n = firstNode; n <= lastNode; ++n) {
+            if (!dummy.motorJ[n]->isOnline) {
+                Respond(output, "Reboot Error: offline node=%lu", n);
+                return;
+            }
         }
         Respond(output, "Reboot OK");
         osDelay(150);
