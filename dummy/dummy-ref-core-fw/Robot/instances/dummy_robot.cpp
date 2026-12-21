@@ -969,6 +969,10 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
 {
     lastGroupAction = -1;
     if (!motorJ[7]->isOnline || (ensureHomed && !EnsureHomed()) || !MotionReady() || !hand2->isEnabled()) return false;
+    handHoldAttempts = 0;
+    handHoldLastState = static_cast<uint32_t>(robotState);
+    handHoldLastEpoch = stopEpoch;
+    handHoldLastResult = 0;
     float percent = 0;
     const bool opening = strcmp(command, "!HD_O") == 0;
     const bool closing = strcmp(command, "!HD_C") == 0;
@@ -1038,6 +1042,11 @@ bool DummyRobot::RunHand(const char* command, bool ensureHomed, bool reportClosi
         const float target = openHold ? hand2->OpenedAngle :
             hand2->ClosedAngle + percent / 100 * (hand2->OpenedAngle - hand2->ClosedAngle);
         bool arrived = hand2->isStalled;
+        // 开爪只能在开端点确认堵转，避免闭合端残留 stalled 被误判为开爪完成。
+        if (opening && !positionMode && !openHold &&
+            !HandPosition::withinEndpoint(100, hand2->angle - hand2->OpenedAngle)) {
+            arrived = false;
+        }
         if (positionMode || openHold) {
             const float error = hand2->angle - target;
             const bool endpoint = openHold || !HandPosition::interior(percent);
