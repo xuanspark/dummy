@@ -419,10 +419,13 @@ void Execute(const Message& message)
                     fault.reason, fault.node, fault.feedbackAge, faultError, fault.finished, fault.stalled);
             if (abnormal) {
 #if defined(STM32F4)
-            Respond(output, "CAN_TX TRY:%lu SENT:%lu TIMEOUT:%lu ADD_FAIL:%lu POLICY:%lu COMPLETE:%lu ABORT:%lu ERROR:%lu LAST_ERR:%lu LAST_NODE:%u LAST_CMD:%u",
+            Respond(output, "CAN_TX TRY:%lu SENT:%lu TIMEOUT:%lu ADD_FAIL:%lu POLICY:%lu COMPLETE:%lu ABORT:%lu ERROR:%lu INVALID:%lu RECOVER:%lu FAIL_STAGE:%lu FAIL_NODE:%u FAIL_CMD:%u LAST_ERR:%lu LAST_NODE:%u LAST_CMD:%u",
                     can1Ctx.tx_attempt_cnt, can1Ctx.tx_msg_cnt, can1Ctx.tx_semaphore_timeout_cnt,
                     can1Ctx.tx_add_fail_cnt, can1Ctx.tx_policy_reject_cnt, can1Ctx.tx_complete_cnt,
-                    can1Ctx.tx_abort_cnt, can1Ctx.tx_error_cnt, can1Ctx.tx_last_error_code,
+                    can1Ctx.tx_abort_cnt, can1Ctx.tx_error_cnt, can1Ctx.tx_invalid_context_cnt,
+                    can1Ctx.tx_token_recover_cnt, can1Ctx.tx_last_fail_stage,
+                    can1Ctx.tx_last_fail_node_id, can1Ctx.tx_last_fail_command,
+                    can1Ctx.tx_last_error_code,
                     can1Ctx.tx_last_node_id, can1Ctx.tx_last_command);
 #endif
 #if defined(STM32F4)

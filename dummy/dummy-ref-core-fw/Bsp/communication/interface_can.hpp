@@ -33,6 +33,11 @@ struct CAN_context
     volatile uint32_t tx_last_error_code = 0;
     volatile uint8_t tx_last_node_id = 0;
     volatile uint8_t tx_last_command = 0;
+    volatile uint32_t tx_invalid_context_cnt = 0;
+    volatile uint32_t tx_token_recover_cnt = 0;
+    volatile uint32_t tx_last_fail_stage = 0;
+    volatile uint8_t tx_last_fail_node_id = 0;
+    volatile uint8_t tx_last_fail_command = 0;
     CAN_HandleTypeDef* handle = nullptr;     // HAL CAN 句柄（CAN1 或 CAN2）
     uint8_t node_id = 0;                     // 本机在该总线上的节点 ID（0 = 广播）
     uint64_t serial_number = 0;              // 用于动态分配 node_id 的板序列号

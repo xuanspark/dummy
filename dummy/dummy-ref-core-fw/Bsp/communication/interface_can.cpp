@@ -31,12 +31,48 @@
 namespace {
 constexpr uint32_t CAN_TX_WAIT_MS = 20;
 
+enum TxFailureStage : uint32_t {
+    TX_FAILURE_NONE = 0,
+    TX_FAILURE_INVALID_CONTEXT = 1,
+    TX_FAILURE_INVALID_BUS = 2,
+    TX_FAILURE_POLICY_BEFORE_WAIT = 3,
+    TX_FAILURE_POLICY_AFTER_WAIT = 4,
+    TX_FAILURE_SEMAPHORE_TIMEOUT = 5,
+    TX_FAILURE_ADD_TX = 6,
+    TX_FAILURE_EMERGENCY_POLICY = 7,
+};
+
 uint32_t CanTxWaitTicks()
 {
     const uint32_t tickFrequency = osKernelGetTickFreq();
     if (tickFrequency == 0) return 1;
     const uint64_t ticks = (static_cast<uint64_t>(CAN_TX_WAIT_MS) * tickFrequency + 999) / 1000;
     return ticks == 0 ? 1 : static_cast<uint32_t>(ticks);
+}
+
+void RecordTxFailure(CAN_context* ctx, TxFailureStage stage,
+                     uint8_t node, uint8_t command)
+{
+    if (!ctx) return;
+    ctx->tx_last_fail_stage = static_cast<uint32_t>(stage);
+    ctx->tx_last_fail_node_id = node;
+    ctx->tx_last_fail_command = command;
+}
+
+bool RecoverIdleTxToken(CAN_context* ctx)
+{
+    if (!ctx || !ctx->handle || ctx->txTokenMailbox == 0) return false;
+    if (HAL_CAN_GetTxMailboxesFreeLevel(ctx->handle) != 3) return false;
+    const uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    const bool idle = ctx->txTokenMailbox != 0 &&
+        HAL_CAN_GetTxMailboxesFreeLevel(ctx->handle) == 3;
+    if (idle) ctx->txTokenMailbox = 0;
+    __set_PRIMASK(mask);
+    if (!idle) return false;
+    ++ctx->tx_token_recover_cnt;
+    osSemaphoreRelease(ctx->handle->Instance == CAN1 ? sem_can1_tx : sem_can2_tx);
+    return true;
 }
 }
 
@@ -240,16 +276,28 @@ bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* t
                     bool emergencyHold)
 {
     extern DummyRobot dummy;
-    if (!canCtx || !canCtx->handle || !txHeader || !txData) return false;
+    const uint8_t node = txHeader ? static_cast<uint8_t>(txHeader->StdId >> 7) : 0;
+    const uint8_t command = txHeader ? static_cast<uint8_t>(txHeader->StdId & 0x7f) : 0;
+    if (!canCtx || !canCtx->handle || !txHeader || !txData) {
+        if (canCtx) {
+            ++canCtx->tx_invalid_context_cnt;
+            RecordTxFailure(canCtx, TX_FAILURE_INVALID_CONTEXT, node, command);
+        }
+        return false;
+    }
     const bool isCan1 = canCtx->handle->Instance == CAN1;
-    if (!isCan1 && canCtx->handle->Instance != CAN2) return false;
+    if (!isCan1 && canCtx->handle->Instance != CAN2) {
+        ++canCtx->tx_invalid_context_cnt;
+        RecordTxFailure(canCtx, TX_FAILURE_INVALID_BUS, node, command);
+        return false;
+    }
     const uint32_t epoch = dummy.stopEpoch;
-    const uint8_t command = txHeader->StdId & 0x7f;
     canCtx->tx_attempt_cnt++;
     canCtx->tx_last_node_id = static_cast<uint8_t>(txHeader->StdId >> 7);
     canCtx->tx_last_command = command;
     if (isCan1 && !dummy.CanTransmit(command, txData, emergencyHold)) {
         canCtx->tx_policy_reject_cnt++;
+        RecordTxFailure(canCtx, TX_FAILURE_POLICY_BEFORE_WAIT, node, command);
         return false;
     }
     if (isCan1 && dummy.robotState == DummyRobot::STATE_EMERGENCY_STOP &&
@@ -260,6 +308,7 @@ bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* t
         if (epoch != dummy.stopEpoch || dummy.robotState != DummyRobot::STATE_EMERGENCY_STOP ||
             !dummy.CanTransmit(command, txData, emergencyHold)) {
             canCtx->tx_policy_reject_cnt++;
+            RecordTxFailure(canCtx, TX_FAILURE_EMERGENCY_POLICY, node, command);
             __set_PRIMASK(mask);
             return false;
         }
@@ -287,8 +336,10 @@ bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* t
     }
     // 发送等待有明确的毫秒上限；超时放弃本次发送，由在线查询层负责有限重试。
     const auto token = isCan1 ? sem_can1_tx : sem_can2_tx;
-    if (osSemaphoreAcquire(token, CanTxWaitTicks()) != osOK) {
+    if (osSemaphoreAcquire(token, CanTxWaitTicks()) != osOK &&
+        (!RecoverIdleTxToken(canCtx) || osSemaphoreAcquire(token, 1) != osOK)) {
         canCtx->tx_semaphore_timeout_cnt++;
+        RecordTxFailure(canCtx, TX_FAILURE_SEMAPHORE_TIMEOUT, node, command);
         return false;
     }
     const uint32_t mask = __get_PRIMASK();
@@ -298,11 +349,11 @@ bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* t
     if (isCan1 && ((!query && epoch != dummy.stopEpoch) ||
                    !dummy.CanTransmit(command, txData, emergencyHold))) {
         canCtx->tx_policy_reject_cnt++;
+        RecordTxFailure(canCtx, TX_FAILURE_POLICY_AFTER_WAIT, node, command);
         __set_PRIMASK(mask);
         osSemaphoreRelease(token);
         return false;
     }
-    const uint8_t node = txHeader->StdId >> 7;
     const bool standard = isCan1 && txHeader->IDE == CAN_ID_STD && txHeader->DLC == 8;
     const bool angle = standard && command == 0x23 && txHeader->RTR == CAN_RTR_REMOTE;
     // 运动指令也会产生 0x23 回包，但只能合并纯查询，不能跳过运动指令。
@@ -322,6 +373,7 @@ bool CanSendMessage(CAN_context* canCtx, uint8_t* txData, CAN_TxHeaderTypeDef* t
     } else {
         canCtx->tx_add_fail_cnt++;
         canCtx->tx_last_error_code = canCtx->handle->ErrorCode;
+        RecordTxFailure(canCtx, TX_FAILURE_ADD_TX, node, command);
     }
     __set_PRIMASK(mask);
     if (result != HAL_OK) osSemaphoreRelease(token);
