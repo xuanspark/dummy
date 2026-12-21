@@ -8,7 +8,7 @@ const directSettings = new Set([
   '#CMDMODE', '#SETLIMIT', '#SETPID',
   '!HD_I', '!RGB_ON', '!RGB_OFF', '!RGB_MODE', '!RGB_CUSTOM', '!DISABLE',
 ])
-const maintenance = new Set([...directSettings, '#OFFSET_J', '#REBOOT', '!HD_ZERO'])
+const maintenance = new Set([...directSettings, '#OFFSET_J', '#REBOOT', '!HD_ZERO', '!CALIBRATION'])
 const controls = new Map([['!STOP', 'stop'], ['!PAUSE', 'pause'], ['!RESUME', 'resume']])
 
 export const pidMax = 5000
@@ -86,9 +86,15 @@ export function sameDevice(before, after) {
     before.simulation === after.simulation && before.connected === after.connected
 }
 
-function freshNodes(nodes) {
-  return nodes?.length === 7 && nodes.every((node, index) => node.id === index + 1 &&
+function freshNodes(nodes, lastId = 7) {
+  return nodes?.length >= lastId && nodes.slice(0, lastId).every((node, index) => node.id === index + 1 &&
     node.online === true && Number.isFinite(node.age_ms) && node.age_ms >= 0 && node.age_ms <= 250)
+}
+
+function requiresHand(command) {
+  const [name, node] = command.trim().split(/\s+/)
+  return name === '!HD_ZERO' || (name === '#OFFSET_J' && node === '7') ||
+    ((name === '#SETLIMIT' || name === '#SETPID') && node === '7')
 }
 
 // 按钮和终端共用同一套设备前置条件。急停、暂停与恢复走单独的控制入口。
@@ -114,7 +120,11 @@ export function commandIssue(status, command) {
   if (maintenance.has(name)) {
     if (status.teach_mode !== 'OFF') return '请核对示教模式'
     if (status.enabled !== false || status.hand_enabled === true) return '请先确认机械臂和手爪均已失能'
-    if (!freshNodes(status.nodes)) return '请核对七个节点的在线状态和反馈时间'
+    if (!freshNodes(status.nodes, requiresHand(command) ? 7 : 6)) return '请核对六轴节点的在线状态和反馈时间'
+    if (name === '#REBOOT' && !status.joints_deg?.every((value, index) => {
+      const rest = [0, -75, 180, 0, 0, 0][index]
+      return Number.isFinite(value) && Math.abs(value - rest) <= 0.5
+    })) return '重启前必须回到 REST 姿态'
     if (name === '#SETLIMIT' || name === '#SETPID') {
       const [, node, ...args] = command.trim().split(/\s+/)
       if (node) return parameterIssue(name, node, args)
@@ -137,7 +147,7 @@ export function commandPrompt(command) {
     case '!START':
       return '启动将回到 REST。若缺少 J7 开度参考，手爪将自动张开再闭合。请确认手爪空载、运动区域已清空。'
     case '!CALIBRATION':
-      return '将按当前位置重写六轴零偏并运动至 REST。请确认已人工对齐 HOME，运动区域已清空。'
+      return '将执行 J1～J6 零点标定；J7 在线时同时执行手爪标定，J7 离线将返回离线。结束后恢复失能。请确认工作区净空、手爪空载且急停可用。'
     case '!HD_ZERO':
       return '手爪将自动开合并改写原标定。请确认机械臂失能，手爪空载且没有遮挡。'
     case '#OFFSET_J':

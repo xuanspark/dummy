@@ -21,7 +21,8 @@ export function activeFault(status = {}) {
   if (status.state === 'EMERGENCY_STOP') {
     return { key: 'emergency_stop', title: '设备处于急停状态', detail: '先核对设备与任务状态，再由现场决定恢复。' }
   }
-  const offline = (status.nodes || []).filter(node => !node.online)
+  // J7 是可选手爪：离线时保留节点状态提示，但不阻断 J1～J6 的普通运动。
+  const offline = (status.nodes || []).filter(node => !node.online && Number(node.id) !== 7)
   if (status.connected && offline.length) {
     return {
       key: `offline:${offline.map(node => node.id).join(',')}`,

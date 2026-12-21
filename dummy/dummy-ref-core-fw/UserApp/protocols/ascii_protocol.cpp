@@ -669,8 +669,8 @@ void Execute(const Message& message)
             return;
         }
         dummy.InvalidateHome();
-        const bool handPending = all && !dummy.motorJ[7]->isOnline;
-        const bool handCalibrate = (all || node == 7) && !handPending;
+        const bool handOnline = dummy.motorJ[7]->isOnline;
+        const bool handCalibrate = all || node == 7;
 
         // 单节点 J1-J6：直接发 CAN 写零点，不需要整机使能。
         // 子板 0x15 命令是配置类，失能状态照常处理。
@@ -711,13 +711,19 @@ void Execute(const Message& message)
         }
         for (uint32_t n = all ? 1 : node; n <= (all ? 7 : node); ++n) {
             if (dummy.robotState != DummyRobot::STATE_NORMAL) { Respond(output, "OffsetJ Error: state=%s", dummy.StateName()); return; }
-            if (n == 7 && (handPending || handCalibrate)) continue;
+            // all 模式下 J7 由完整手爪标定处理，不直接写单节点零点。
+            if (n == 7 && handCalibrate) continue;
             if (!dummy.motorJ[n]->isOnline) { fail("offline", n); return; }
             if (!dummy.motorJ[n]->ApplyPositionAsHome()) { fail("send_failed", n); return; }
             if (!Saved(dummy.motorJ[n])) { fail("save_failed", n); return; }
         }
         if (autoEnabled && !dummy.DisableForMaintenance()) {
             Respond(output, "OffsetJ Error: disable_failed state=%s", dummy.StateName());
+            return;
+        }
+        // 六轴零点写完并已失能；手爪离线时六轴结果保留，但明确返回离线。
+        if (all && !handOnline) {
+            Respond(output, "OffsetJ Error: hand_offline ARM:1 state=%s", dummy.StateName());
             return;
         }
         // 六轴零点写完并已失能，手爪在线时接着执行完整手爪标定。
@@ -729,8 +735,7 @@ void Execute(const Message& message)
             Respond(output, "OffsetJ OK %s HAND:calibrated", all ? "all saved" : "saved");
             return;
         }
-        Respond(output, "OffsetJ OK %s%s", all ? "all saved" : "saved",
-                handPending ? " HAND:pending" : "");
+        Respond(output, "OffsetJ OK %s", all ? "all saved" : "saved");
         return;
     }
     if (!strcmp(command, "#CMDMODE") && count == 2 && node >= 1 && node <= 4) {

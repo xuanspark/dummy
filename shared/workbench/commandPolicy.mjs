@@ -147,7 +147,7 @@ export function commandPrompt(command) {
     case '!START':
       return '启动将回到 REST。若缺少 J7 开度参考，手爪将自动张开再闭合。请确认手爪空载、运动区域已清空。'
     case '!CALIBRATION':
-      return '将执行 J1～J6 零点标定并同时标定 J7 手爪，结束后恢复失能。请确认工作区净空、手爪空载且急停可用。'
+      return '将执行 J1～J6 零点标定；J7 在线时同时执行手爪标定，J7 离线将返回离线。结束后恢复失能。请确认工作区净空、手爪空载且急停可用。'
     case '!HD_ZERO':
       return '手爪将自动开合并改写原标定。请确认机械臂失能，手爪空载且没有遮挡。'
     case '#OFFSET_J':

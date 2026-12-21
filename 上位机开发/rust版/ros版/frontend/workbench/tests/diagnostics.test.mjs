@@ -7,13 +7,18 @@ const normal = {
   nodes: Array.from({ length: 7 }, (_, index) => ({ id: index + 1, online: true, age_ms: 10 })),
 }
 
-test('主控尚未报告故障时，节点离线也显示告警并禁止回放', () => {
+test('J1～J6 离线阻止回放，J7 离线保留状态但允许六轴运动', () => {
   const status = structuredClone(normal)
-  status.nodes[6].online = false
+  status.nodes[5].online = false
   status.active = true
-  assert.equal(activeFault(status).title, '节点7离线')
+  assert.equal(activeFault(status).title, '节点6离线')
   assert.equal(movementAllowed(status), false)
-  assert.equal(nodeStates(status)[6].state, 'offline')
+  assert.equal(nodeStates(status)[5].state, 'offline')
+  const handOffline = structuredClone(normal)
+  handOffline.nodes[6].online = false
+  assert.equal(activeFault(handOffline), null)
+  assert.equal(movementAllowed(handOffline), true)
+  assert.equal(nodeStates(handOffline)[6].state, 'offline')
 })
 
 test('锁存故障优先显示原因与节点，不被普通忙碌状态遮盖', () => {

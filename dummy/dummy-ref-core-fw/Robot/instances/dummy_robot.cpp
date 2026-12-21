@@ -122,9 +122,15 @@ void DummyRobot::ApplyEmergencyBrake()
 {
     if (robotState != STATE_EMERGENCY_STOP) return;
     if (restoreEnablePending && motorJ[ALL]->SetEnable(true)) {
-        MarkNodesEnabled(1, 7);
+        MarkNodesEnabled(1, 6);
         isEnabled = true;
-        hand2->enabledFlag = true;
+        if (motorJ[7]->isOnline) {
+            motorJ[7]->enableTick = HAL_GetTick();
+            hand2->enabledFlag = true;
+        } else {
+            hand2->enabledFlag = false;
+        }
+        hand2->ClearClosingContact();
         restoreEnablePending = false;
     }
     // 未启动或已正常关闭时不切换电机模式，避免零速度报文把失能电机重新唤醒。
@@ -274,9 +280,17 @@ bool DummyRobot::SetEnable(bool enabled)
         (robotState == STATE_TEACHING && (enabled || disableAuthorized));
     bool accepted = sent && epoch == stopEpoch && stateStillAllowsEnable;
     if (accepted) {
-        if (enabled) MarkNodesEnabled(1, 7);
+        if (enabled) {
+            MarkNodesEnabled(1, 6);
+            if (motorJ[7]->isOnline) {
+                motorJ[7]->enableTick = HAL_GetTick();
+                hand2->enabledFlag = true;
+            } else {
+                // J7 离线时只更新六轴使能状态，不能让离线手爪阻塞六轴运动。
+                hand2->enabledFlag = false;
+            }
+        }
         isEnabled = enabled;
-        hand2->enabledFlag = enabled;
         hand2->ClearClosingContact();
         if (!enabled) {
             isHomed = false;
@@ -1331,7 +1345,6 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     TransactionSink executionOutput(Output(activeChannel), activeRequest);
     Respond(executionOutput, "Task Executing");
     bool ok = false;
-    bool handPending = false;
     const char* tag = "Move";
     if (strcmp(command, "!START") == 0) { tag = "Started"; ok = context->Startup(); }
     else if (strcmp(command, "!TEACH_ON") == 0) { tag = "TeachOn"; ok = context->EnterTeach(); }
@@ -1345,8 +1358,8 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     else if (strcmp(command, "!CALIBRATION") == 0) {
         tag = "Calibration";
         const bool armOk = context->CalibrateHomeOffset();
-        if (armOk && context->motorJ[7]->isOnline) ok = context->CalibrateHand();
-        else if (armOk) { handPending = true; ok = true; }
+        // 六轴零点标定始终执行；手爪在线才执行原有手爪标定，离线明确返回 hand_offline。
+        if (armOk) ok = context->CalibrateHand();
     }
     else if (strcmp(command, "!HD_ZERO") == 0) {
         tag = "HD_ZERO";
@@ -1392,8 +1405,7 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     else context->NotifyWorkDone();
     TransactionSink output(Output(activeChannel), activeRequest);
     if (ok && strcmp(command, "!CALIBRATION") == 0) {
-        Respond(output, "Calibration OK ARM:1 HAND:%s HAND_CAL:%lu HAND_REF:%lu STATE:%s",
-                handPending ? "pending" : "1",
+        Respond(output, "Calibration OK ARM:1 HAND:1 HAND_CAL:%lu HAND_REF:%lu STATE:%s",
                 context->IsHandCalibrationValid() ? 1ul : 0ul,
                 context->HasHandReference() ? 1ul : 0ul,
                 context->StateName());

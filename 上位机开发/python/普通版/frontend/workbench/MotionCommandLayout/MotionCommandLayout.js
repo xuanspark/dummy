@@ -69,10 +69,10 @@ export default {
       ],
       armCommands: [
         { command: '!START', label: '启动', action: '启动机械臂', tone: 'success' },
-        { command: '!DISABLE', label: '失能', action: '立即失能', tone: 'danger' },
         { command: '!CLOSE', label: '休息', action: '休息并失能', tone: 'danger' },
         { command: '!HOME', label: '工作姿态' },
         { command: '!RESET', label: '回零姿态' },
+        { command: '!DISABLE', label: '失能', action: '立即失能', tone: 'danger' },
         { command: '!HD_EN', label: '手爪使能', action: '使能手爪' },
         { command: '!HD_DIS', label: '手爪失能', action: '失能手爪' },
       ],

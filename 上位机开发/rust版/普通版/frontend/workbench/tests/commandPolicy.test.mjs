@@ -5,6 +5,7 @@ import { commandButtonEnabled, commandIssue, commandPrompt, controlAction, isQue
 const idle = {
   connected: true, enabled: false, active: false, queue: 0, log_session_id: 'first',
   state: 'NORMAL', fault: 'none', teach_mode: 'OFF', teaching: false,
+  hand_enabled: false, joints_deg: [0, -75, 180, 0, 0, 0],
   nodes: Array.from({ length: 7 }, (_, i) => ({ id: i + 1, online: true, age_ms: 250 })),
 }
 
@@ -18,7 +19,7 @@ test('维护命令要求已失能且七节点有效，查询仍可用于定位�
     for (const change of [
       { enabled: true }, { hand_enabled: true }, { active_task_id: 'task' }, { active: true }, { queue: 1 },
       { requires_review: true }, { state: 'EMERGENCY_STOP' }, { teach_mode: 'DRAG' },
-      { nodes: idle.nodes.slice(0, 6) }, { nodes: idle.nodes.with(6, { id: 7, online: true, age_ms: 251 }) },
+      { nodes: idle.nodes.with(5, { id: 6, online: true, age_ms: 251 }) },
     ]) {
       const state = { ...idle, ...change }
       assert.ok(commandIssue(state, command), command)
@@ -58,9 +59,9 @@ test('限制和 PID 参数默认可空，部分填写按单参数发送，全部
 })
 
 test('连接不代表已使能；启动、运动和示教入口服从不同前置条件', () => {
-  const enabled = { ...idle, enabled: true }
+  const enabled = { ...idle, enabled: true, hand_enabled: true }
   assert.equal(commandIssue(idle, '!START'), '')
-  for (const value of ['!HOME', '!CLOSE', '!RESET', '!HD_EN', '!HD_DIS', '!CALIBRATION']) {
+  for (const value of ['!HOME', '!CLOSE', '!RESET', '!HD_EN', '!HD_DIS']) {
     assert.ok(commandIssue(idle, value))
     assert.equal(commandIssue(enabled, value), '')
   }
@@ -80,7 +81,7 @@ test('连接开放普通按钮，启动回包后开放运动，失能及异常�
     assert.equal(commandButtonEnabled(started, command), true)
   }
   assert.ok(commandIssue(started, '#SETLIMIT 1 10 5 1'))
-  for (const command of ['!HOME', '!RESET', '!CLOSE', '!HD_EN', '!HD_DIS', '!CALIBRATION']) {
+  for (const command of ['!HOME', '!RESET', '!CLOSE', '!HD_EN', '!HD_DIS']) {
     assert.equal(commandButtonEnabled(idle, command), false)
     assert.equal(commandButtonEnabled(started, command), true)
     for (const change of [{ enabled: false }, { connected: false }, { state: 'EMERGENCY_STOP' },
@@ -122,5 +123,5 @@ test('零偏与重启区分主控和节点，标定列出实际运动', () => {
   assert.match(commandPrompt('#REBOOT 0'), /主控.*重新连接/)
   assert.match(commandPrompt('#REBOOT 7'), /J7.*查询节点/)
   assert.match(commandPrompt('!HD_ZERO'), /自动开合/)
-  assert.match(commandPrompt('!CALIBRATION'), /REST.*HOME/)
+  assert.match(commandPrompt('!CALIBRATION'), /J1～J6.*J7.*离线.*失能/)
 })
