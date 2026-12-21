@@ -398,6 +398,8 @@ public:
     volatile bool pauseRequested = false;
     volatile uint32_t scheduledActions = 0;
     volatile bool maintenanceActive = false;
+    // 联合标定期间由标定流程独占安全锁存处理，避免后台监视器抢先升级为急停。
+    volatile bool calibrationActive = false;
     // 手爪动作的 RGB 联动 hook。open=true → 工作状态(绿)，false → 完成状态(青，5s回待机)。
     void OnHandActionRGBHook(bool _open);
     bool IsMoving();
