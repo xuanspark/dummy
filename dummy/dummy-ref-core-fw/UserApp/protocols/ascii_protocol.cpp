@@ -741,8 +741,21 @@ void Execute(const Message& message)
             Respond(output, "Reboot Error: disable_required");
             return;
         }
-        const uint32_t firstNode = count == 1 || node == 0 ? 1 : node;
-        const uint32_t lastNode = count == 1 || node == 0 ? 6 : node;
+        const bool rebootAllNodes = count == 1;
+        const bool rebootRefOnly = count == 2 && node == 0;
+        if (rebootRefOnly) {
+            dummy.UpdateJointAnglesCallback();
+            if (!dummy.AtRestPose()) {
+                Respond(output, "Reboot Error: rest_required");
+                return;
+            }
+            Respond(output, "Reboot OK");
+            osDelay(150);
+            if (dummy.robotState == DummyRobot::STATE_NORMAL) dummy.RebootRef();
+            return;
+        }
+        const uint32_t firstNode = rebootAllNodes ? 1 : node;
+        const uint32_t lastNode = rebootAllNodes ? 7 : node;
         for (uint32_t n = firstNode; n <= lastNode; ++n) {
             if (!dummy.motorJ[n]->isOnline) {
                 Respond(output, "Reboot Error: offline node=%lu", n);
@@ -769,9 +782,9 @@ void Execute(const Message& message)
         Respond(output, "Reboot OK");
         osDelay(150);
         if (dummy.robotState != DummyRobot::STATE_NORMAL) return;
-        const bool sent = count == 1 || !node ? dummy.motorJ[ALL]->Reboot() : dummy.motorJ[node]->Reboot();
+        const bool sent = rebootAllNodes ? dummy.motorJ[ALL]->Reboot() : dummy.motorJ[node]->Reboot();
         if (!sent) return;
-        if (count == 1 || !node) { osDelay(200); if (dummy.robotState == DummyRobot::STATE_NORMAL) HAL_NVIC_SystemReset(); }
+        if (rebootAllNodes) { osDelay(200); if (dummy.robotState == DummyRobot::STATE_NORMAL) HAL_NVIC_SystemReset(); }
         return;
     }
     if (count == 3 && node >= 1 && node <= 7) {

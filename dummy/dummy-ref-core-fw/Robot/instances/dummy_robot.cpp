@@ -1552,6 +1552,7 @@ void DummyRobot::UpdateJointPose6D()
 bool DummyRobot::IsMoving() { return armMotionActive; }
 bool DummyRobot::IsEnabled() { return isEnabled; }
 void DummyRobot::Reboot() { if (robotState == STATE_NORMAL && !taskActive) { motorJ[ALL]->Reboot(); osDelay(500); HAL_NVIC_SystemReset(); } }
+void DummyRobot::RebootRef() { if (robotState == STATE_NORMAL && !taskActive) { osDelay(200); HAL_NVIC_SystemReset(); } }
 bool DummyRobot::MotionReady()
 {
     const bool armEnabled = WaitReady();

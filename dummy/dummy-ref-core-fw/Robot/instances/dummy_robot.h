@@ -312,6 +312,7 @@ public:
     void UpdateJointAnglesCallback();
     void UpdateJointPose6D();
     void Reboot();
+    void RebootRef();
     bool SetEnable(bool _enable);
     RgbMemory::Result SetRGBEnable(bool enabled);
     bool GetRGBEnabled();
