@@ -48,6 +48,8 @@ HAL_StatusTypeDef MX_CAN_Init(void);
 /* USER CODE BEGIN Prototypes */
 HAL_StatusTypeDef CAN_Send(CAN_TxHeaderTypeDef* pHeader, uint8_t* data);
 void CAN_Service(void);
+void CanSafetyWatchdogSuspend(void);
+void CanSafetyWatchdogResume(void);
 
 /* USER CODE END Prototypes */
 

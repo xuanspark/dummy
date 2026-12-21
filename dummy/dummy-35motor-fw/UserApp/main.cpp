@@ -142,6 +142,9 @@ void Main()
 
         if (boardConfig.configStatus == CONFIG_COMMIT)
         {
+            // EEPROM 擦写前挂起看门狗：Flash 编程约 1～2 秒，期间 CAN 中断被阻塞，
+            // 若看门狗继续计时会误判超时锁存。写完后重新开窗。
+            CanSafetyWatchdogSuspend();
             // 提交：将编辑后的配置制入 EEPROM
             auto savedConfig = boardConfig;
             savedConfig.configStatus = CONFIG_OK;
@@ -154,6 +157,7 @@ void Main()
             if (!std::memcmp(&currentConfig, &savedConfig, sizeof(savedConfig)))
                 boardConfig.configStatus = persisted ? CONFIG_OK : CONFIG_SAVE_FAILED;
             __set_PRIMASK(mask);
+            CanSafetyWatchdogResume();
         } else if (boardConfig.configStatus == CONFIG_RESTORE)
         {
             // 恢复：写回 EEPROM 后立即重启令配置生效

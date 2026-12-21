@@ -22,6 +22,7 @@ volatile uint32_t canLastValidFrameTick = 0;
 volatile bool canValidFrameSeen = false;
 volatile bool canSafetyStopLatched = false;
 bool canWatchdogStarted = false;
+volatile bool canWatchdogSuspended = false;
 
 // 0x23 类应答第 8 字节：高 4 位固定 0xA 作为有效标记（旧固件此字节为请求残留数据），
 // bit0 = CAN 安全看门狗已锁存停机。第 6、7 字节置 0，不再残留请求数据。
@@ -397,12 +398,23 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
 
 }
 
+void CanSafetyWatchdogSuspend(void)
+{
+    canWatchdogSuspended = true;
+}
+void CanSafetyWatchdogResume(void)
+{
+    canLastValidFrameTick = HAL_GetTick();
+    canWatchdogStarted = false;
+    canWatchdogSuspended = false;
+}
 void CanSafetyWatchdogTick(void)
 {
     // 必须先取最近有效帧时刻再取当前时刻：顺序相反时，两次读取之间到来的 CAN 接收中断
     // 会让帧时刻晚于 now，无符号相减下溢成超大值，被误判为通信超时并锁存停机。
     const uint32_t lastValidFrameTick = canLastValidFrameTick;
     const uint32_t now = HAL_GetTick();
+    if (canWatchdogSuspended) return;
     if (!canWatchdogStarted) {
         canLastValidFrameTick = now;
         canWatchdogStarted = true;
