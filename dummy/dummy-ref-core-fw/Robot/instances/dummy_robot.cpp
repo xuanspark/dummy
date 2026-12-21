@@ -1759,7 +1759,9 @@ bool DummyRobot::CalibrateHomeOffset()
         return disabled && !IsEnabled();
     };
     const auto fail = [&]() {
-        if (!disableForCalibration()) {
+        // 保留已经记录的原始故障原因（如子板安全锁存触发的急停），
+        // 只在尚无故障信息时才用 disable_failed 占位，避免掩盖真实原因。
+        if (!disableForCalibration() && strcmp(motionFault.reason, "none") == 0) {
             motionFault.reason = "disable_failed";
             motionFault.node = 0;
         }
@@ -1767,7 +1769,15 @@ bool DummyRobot::CalibrateHomeOffset()
     };
     isHomed = false;
     for (int n = 1; n <= 6; ++n) if (!SaveNodeOffset(n)) {
-        if (robotState == STATE_NORMAL) return fail();
+        // 节点零点写入失败：正常状态下记录具体节点便于定位；
+        // 已进入急停说明子板已报告故障，保留其原始原因不再覆盖。
+        if (robotState == STATE_NORMAL) {
+            if (strcmp(motionFault.reason, "none") == 0) {
+                motionFault.reason = "node_offset_save_failed";
+                motionFault.node = n;
+            }
+            return fail();
+        }
         commandHandler.EmergencyStop();
         return false;
     }
@@ -1784,8 +1794,11 @@ bool DummyRobot::CalibrateHomeOffset()
     UpdateJointAngles();
     osDelay(30);
     if (!disableForCalibration()) {
-        motionFault.reason = "disable_failed";
-        motionFault.node = 0;
+        // 同样保留已有的原始故障原因
+        if (strcmp(motionFault.reason, "none") == 0) {
+            motionFault.reason = "disable_failed";
+            motionFault.node = 0;
+        }
         return false;
     }
     return true;
