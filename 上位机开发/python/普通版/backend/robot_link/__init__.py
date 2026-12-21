@@ -1,4 +1,4 @@
-"""普通版独立串口适配。"""
+"""普通版与 ROS 2 版共用的真实串口适配。"""
 
 from .device import SerialRobot
 

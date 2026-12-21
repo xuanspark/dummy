@@ -7,7 +7,7 @@ import re
 LIMIT_BOUNDS = {"ACC": (1 / 51200, 1000), "SPEED": (0, 30), "CURRENT": (0.001, 2)}
 PID_FIELDS = ("KP", "KI", "KD", "KV")
 RGB_COMMANDS = {"!RGB_ON", "!RGB_OFF", "!RGB_MODE", "!RGB_CUSTOM"}
-MAINTENANCE = RGB_COMMANDS | {"#CMDMODE", "!HD_I", "#SETLIMIT", "#SETPID", "#OFFSET_J", "#REBOOT"}
+MAINTENANCE = RGB_COMMANDS | {"#CMDMODE", "!HD_I", "#SETLIMIT", "#SETPID", "#OFFSET_J", "#REBOOT", "!CALIBRATION"}
 
 
 def write_bounds(node, field):

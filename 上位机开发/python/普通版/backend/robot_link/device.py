@@ -475,10 +475,10 @@ class SerialRobot:
         group = command.startswith("&")
         if motion:
             check_group_ready(self.refresh(), require_hand=group and len(motion_fields) == 8)
-        if name in {"#SETLIMIT", "#SETPID", "#OFFSET_J", "!CALIBRATION"}:
-            targets_hand = ((name == "#OFFSET_J" and args in (["all"], ["7"]))
+        if name in {"#SETLIMIT", "#SETPID", "#OFFSET_J"}:
+            targets_hand = ((name == "#OFFSET_J" and args == ["7"])
                             or (name in {"#SETLIMIT", "#SETPID"} and args[:1] == ["7"])
-                            or name == "!CALIBRATION")
+                            )
             if targets_hand:
                 preflight_state = preflight_state or self.refresh()
                 check_hand_ready(preflight_state)
@@ -496,11 +496,17 @@ class SerialRobot:
                 self.reference = True
             if name in {"!HD_ZERO", "#REBOOT", "#OFFSET_J", "!CALIBRATION"}:
                 self.reference = False
-            if name == "#REBOOT" or (name == "#OFFSET_J" and args == ["all"]):
+            if name == "!CALIBRATION":
+                state = self.refresh()
+                line = next((item for item in result["lines"] if item.startswith("Calibration OK ARM:1 HAND:")), "")
+                if not line or state["enabled"]:
+                    raise ValueError("联合标定回执或最终失能状态未通过核验")
+                result = {**result, "calibration": line}
+            if name == "#REBOOT":
                 # 固件先确认请求，再延时重启。此时的在线快照仍可能来自重启前。
                 if name == "#REBOOT" and result["lines"] != ["Reboot OK"]:
                     raise ValueError("重启应答不符合预期，请核对设备状态")
-                reconnect = name == "#OFFSET_J" or not args or int(args[0]) == 0
+                reconnect = not args or int(args[0]) == 0
                 if reconnect:
                     with self.lock:
                         self.reconnect_required = self.review_required = True
