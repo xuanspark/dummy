@@ -82,7 +82,7 @@ void CtrlStepMotor::SetDceKv(int32_t v) { Send(0x18, &v, 1); }
 void CtrlStepMotor::SetDceKi(int32_t v) { Send(0x19, &v, 1); }
 void CtrlStepMotor::SetDceKd(int32_t v) { Send(0x1a, &v, 1); }
 void CtrlStepMotor::SetEnableStallProtect(bool enabled) { uint32_t v = enabled; Send(0x1b, &v, 1); }
-void CtrlStepMotor::Reboot() { Send(0x7f); }
+bool CtrlStepMotor::Reboot() { return Send(0x7f); }
 uint32_t CtrlStepMotor::GetTemp() { Send(0x25); return temperature; }
 void CtrlStepMotor::EraseConfigs() { Send(0x7e); }
 

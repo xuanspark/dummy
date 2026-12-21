@@ -99,8 +99,14 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
             const bool enable = (*(uint32_t*) (RxData) == 1);
             if (!enable) {
                 canSafetyStopLatched = false;
+                canValidFrameSeen = false;
+                canWatchdogStarted = false;
+                canLastValidFrameTick = HAL_GetTick();
                 motor.controller->requestMode = Motor::MODE_STOP;
             } else if (!canSafetyStopLatched) {
+                canValidFrameSeen = false;
+                canWatchdogStarted = false;
+                canLastValidFrameTick = HAL_GetTick();
                 motor.controller->requestMode = Motor::MODE_COMMAND_VELOCITY;
             }
             break;
@@ -422,6 +428,10 @@ void OnCanCmd(uint8_t _cmd, uint8_t* _data, uint32_t _len)
             boardConfig.configStatus = CONFIG_RESTORE;
             break;
         case 0x7f:  // 重启
+            canSafetyStopLatched = false;
+            canValidFrameSeen = false;
+            canWatchdogStarted = false;
+            motor.controller->requestMode = Motor::MODE_STOP;
             HAL_NVIC_SystemReset();
             break;
         default:

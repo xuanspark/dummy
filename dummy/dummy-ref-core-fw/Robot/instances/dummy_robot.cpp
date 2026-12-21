@@ -1575,33 +1575,102 @@ bool DummyRobot::SaveNodeOffset(uint8_t node)
     }
     return false;
 }
+bool DummyRobot::WaitNodeSafetyLatchClear(uint8_t node, uint32_t timeoutMs)
+{
+    if (node < 1 || node > 7 || !motorJ[node] || !motorJ[node]->isOnline)
+        return false;
+    auto* motor = motorJ[node];
+    const uint32_t start = HAL_GetTick();
+    while (HAL_GetTick() - start < timeoutMs) {
+        const uint32_t before = motor->angleSequence;
+        if (!motor->RequestAngle()) return false;
+        const uint32_t requestTick = HAL_GetTick();
+        while (motor->angleSequence == before && HAL_GetTick() - requestTick < 45)
+            osDelay(1);
+        if (motor->angleSequence != before && !motor->safetyLatched)
+            return true;
+        osDelay(5);
+    }
+    return false;
+}
+bool DummyRobot::PrepareArmForCalibration()
+{
+    // 先广播失能清除六个子板的安全锁存，再广播使能；每一步都等状态回包确认。
+    disableAuthorized = true;
+    const bool disabled = SetEnable(false);
+    disableAuthorized = false;
+    if (!disabled) {
+        motionFault.reason = "disable_failed";
+        motionFault.node = 0;
+        return false;
+    }
+    for (uint8_t n = 1; n <= 6; ++n) {
+        if (!WaitNodeSafetyLatchClear(n)) {
+            motionFault.reason = "safety_latch_not_cleared";
+            motionFault.node = n;
+            return false;
+        }
+    }
+    if (!SetEnable(true)) {
+        motionFault.reason = "enable_failed";
+        motionFault.node = 0;
+        return false;
+    }
+    for (uint8_t n = 1; n <= 6; ++n) {
+        if (!WaitNodeSafetyLatchClear(n)) {
+            motionFault.reason = "safety_latch_after_enable";
+            motionFault.node = n;
+            return false;
+        }
+    }
+    return true;
+}
+bool DummyRobot::PrepareHandForCalibration()
+{
+    if (!motorJ[7]->isOnline) {
+        motionFault.reason = "hand_offline";
+        motionFault.node = 7;
+        return false;
+    }
+    // 手爪安全锁存只能由失能命令清除，不能直接依赖再次使能。
+    handDisableAuthorized = true;
+    const bool disabled = hand2->CtrlStepMotor::SetEnable(false);
+    handDisableAuthorized = false;
+    if (!disabled || !WaitNodeSafetyLatchClear(7)) {
+        motionFault.reason = disabled ? "hand_safety_latch_not_cleared" : "hand_disable_send_failed";
+        motionFault.node = 7;
+        return false;
+    }
+    if (!hand2->SetEnable(true) || !WaitNodeSafetyLatchClear(7)) {
+        handDisableAuthorized = true;
+        hand2->CtrlStepMotor::SetEnable(false);
+        handDisableAuthorized = false;
+        hand2->enabledFlag = false;
+        motionFault.reason = "hand_enable_failed";
+        motionFault.node = 7;
+        return false;
+    }
+    hand2->enabledFlag = true;
+    MarkNodesEnabled(7, 7);
+    return true;
+}
 bool DummyRobot::CalibrateHomeOffset()
 {
     // 允许从失能状态开始；先用失能广播清除子板安全停机锁存，再临时使能，结束后必须恢复失能。
     // 该顺序与 !START 保持一致，否则子板可能接受使能回包但拒绝后续位置指令。
-    if (!IsEnabled()) {
-        for (uint8_t n = 1; n <= 6; ++n) {
-            if (!CheckNodeOnline(n)) {
-                motionFault.reason = "arm_offline";
-                motionFault.node = n;
-                return false;
-            }
-        }
-        disableAuthorized = true;
-        const bool safetyLatchCleared = SetEnable(false);
-        disableAuthorized = false;
-        if (!safetyLatchCleared) {
-            motionFault.reason = "disable_failed";
-            motionFault.node = 0;
-            return false;
-        }
-        osDelay(20);
-        if (!SetEnable(true)) {
-            motionFault.reason = "enable_failed";
-            motionFault.node = 0;
+    if (IsEnabled()) {
+        motionFault.reason = "disable_first";
+        motionFault.node = 0;
+        return false;
+    }
+    for (uint8_t n = 1; n <= 6; ++n) {
+        if (!CheckNodeOnline(n)) {
+            motionFault.reason = "arm_offline";
+            motionFault.node = n;
             return false;
         }
     }
+    if (!PrepareArmForCalibration()) return false;
     const auto fail = [&]() {
         if (robotState == STATE_NORMAL && IsEnabled()) DisableForMaintenance();
         return false;
@@ -1649,11 +1718,7 @@ bool DummyRobot::CalibrateHand()
     handReferenced = false;
     // 子板看门狗锁存只能由失能指令清除，REF 重启也不会清除；锁存时使能指令会被忽略，
     // 所以先发失能再使能（与 !START 相同）。
-    handDisableAuthorized = true;
-    hand2->CtrlStepMotor::SetEnable(false);
-    handDisableAuthorized = false;
-    if (!hand2->SetEnable(true)) return false;
-    MarkNodesEnabled(7, 7);
+    if (!PrepareHandForCalibration()) return false;
     handCalibrationActive = true;
     // 用可抢占的电流动作确认两端限位；在闭合限位处把子板零点设为 0。
     bool ok = RunHand("!HD_O", false) && RunHand("!HD_C", false) && SaveNodeOffset(7);

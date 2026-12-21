@@ -706,16 +706,40 @@ void Execute(const Message& message)
         dummy.SetCommandMode(node); Respond(output, "CmdMode OK mode=%lu", node); return;
     }
     if (!strcmp(command, "#REBOOT") && (count == 1 || (count == 2 && Unsigned(arguments[1], node) && node <= 7))) {
-        if (dummy.IsEnabled() || !dummy.AtRestPose()) {
-            Respond(output, "Reboot Error: rest_disabled_required");
+        if (dummy.IsEnabled()) {
+            Respond(output, "Reboot Error: disable_required");
+            return;
+        }
+        const uint32_t firstNode = count == 1 || node == 0 ? 1 : node;
+        const uint32_t lastNode = count == 1 || node == 0 ? 6 : node;
+        for (uint32_t n = firstNode; n <= lastNode; ++n) {
+            if (!dummy.motorJ[n]->isOnline) {
+                Respond(output, "Reboot Error: offline node=%lu", n);
+                return;
+            }
+            const uint32_t before = dummy.motorJ[n]->angleSequence;
+            if (!dummy.motorJ[n]->RequestAngle()) {
+                Respond(output, "Reboot Error: status_send_failed node=%lu", n);
+                return;
+            }
+            const uint32_t start = HAL_GetTick();
+            while (dummy.motorJ[n]->angleSequence == before && HAL_GetTick() - start < 45)
+                osDelay(1);
+            if (dummy.motorJ[n]->angleSequence == before) {
+                Respond(output, "Reboot Error: status_timeout node=%lu", n);
+                return;
+            }
+        }
+        if (!dummy.AtRestPose()) {
+            Respond(output, "Reboot Error: rest_required");
             return;
         }
         Respond(output, "Reboot OK");
-        osDelay(100);
+        osDelay(150);
         if (dummy.robotState != DummyRobot::STATE_NORMAL) return;
-        if (count == 1) dummy.motorJ[ALL]->Reboot();
-        else if (node) dummy.motorJ[node]->Reboot();
-        if (count == 1 || !node) { osDelay(100); if (dummy.robotState == DummyRobot::STATE_NORMAL) HAL_NVIC_SystemReset(); }
+        const bool sent = count == 1 || !node ? dummy.motorJ[ALL]->Reboot() : dummy.motorJ[node]->Reboot();
+        if (!sent) return;
+        if (count == 1 || !node) { osDelay(200); if (dummy.robotState == DummyRobot::STATE_NORMAL) HAL_NVIC_SystemReset(); }
         return;
     }
     if (count == 3 && node >= 1 && node <= 7) {

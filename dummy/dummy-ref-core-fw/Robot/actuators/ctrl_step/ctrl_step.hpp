@@ -107,7 +107,7 @@ public:
     bool ApplyPositionAsHome();
     void SetEnableOnBoot(bool _enable);
     void SetEnableStallProtect(bool _enable);
-    void Reboot();
+    bool Reboot();
     uint32_t GetTemp();
     void EraseConfigs();
 

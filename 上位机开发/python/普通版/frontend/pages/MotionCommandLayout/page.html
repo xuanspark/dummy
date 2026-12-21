@@ -23,7 +23,7 @@
     </section>
 
     <section class="motion-command-group motion-command-group--maintenance" role="group" aria-label="零点标定与设备维护">
-      <button class="motion-command-button motion-command-button--success" type="button" :disabled="!canRun('!CALIBRATION')" title="使能后人工对齐 HOME，标定会重写零偏并运动" @click="run('!CALIBRATION', '零点标定')">
+      <button class="motion-command-button motion-command-button--success" type="button" :disabled="!canRun('!CALIBRATION')" title="失能后开始，标定 J1～J6 并同时标定 J7；确认工作区净空、手爪空载且急停可用" @click="run('!CALIBRATION', '零点标定')">
         <span class="motion-command-code">!CALIB</span>
         <span class="motion-command-label">零点标定</span>
       </button>

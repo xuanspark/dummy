@@ -495,6 +495,9 @@ private:
     void MarkNodesEnabled(uint8_t first, uint8_t last);
     bool StoreHandCalibration();
     bool ReReferenceHandAtOpenLimit();
+    bool WaitNodeSafetyLatchClear(uint8_t node, uint32_t timeoutMs = 250);
+    bool PrepareArmForCalibration();
+    bool PrepareHandForCalibration();
     // 手爪标定期间整机失能、只使能手爪；动作判定改为检查手爪使能。
     volatile bool handCalibrationActive = false;
     // 本次 REF 上电后手爪已在张开限位定位过；HD_POS 需要该条件。
