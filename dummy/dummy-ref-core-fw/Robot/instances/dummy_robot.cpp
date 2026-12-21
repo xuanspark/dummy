@@ -1577,20 +1577,60 @@ bool DummyRobot::SaveNodeOffset(uint8_t node)
     }
     return false;
 }
-bool DummyRobot::WaitNodeSafetyLatchClear(uint8_t node, uint32_t timeoutMs)
+bool DummyRobot::WaitNodeSafetyLatchClear(uint8_t node, uint32_t timeoutMs,
+                                          bool requirePostEnableSamples)
 {
     if (node < 1 || node > 7 || !motorJ[node] || !motorJ[node]->isOnline)
         return false;
     auto* motor = motorJ[node];
     const uint32_t start = HAL_GetTick();
+    uint8_t cleanSamples = 0;
     while (HAL_GetTick() - start < timeoutMs) {
         const uint32_t before = motor->angleSequence;
         if (!motor->RequestAngle()) return false;
         const uint32_t requestTick = HAL_GetTick();
         while (motor->angleSequence == before && HAL_GetTick() - requestTick < 45)
             osDelay(1);
-        if (motor->angleSequence != before && !motor->safetyLatched)
-            return true;
+        const bool fresh = motor->angleSequence != before;
+        const bool afterEnable = !requirePostEnableSamples ||
+            static_cast<int32_t>(motor->lastAngleTick - motor->enableTick) >= 50;
+        if (fresh && afterEnable && !motor->safetyLatched) {
+            if (++cleanSamples >= 2) return true;
+        } else {
+            cleanSamples = 0;
+        }
+        osDelay(5);
+    }
+    return false;
+}
+bool DummyRobot::WaitNodesSafetyLatchClear(uint8_t first, uint8_t last,
+                                           uint32_t timeoutMs,
+                                           bool requirePostEnableSamples)
+{
+    if (first < 1 || last > 7 || first > last) return false;
+    uint8_t cleanSamples[8] = {};
+    const uint32_t start = HAL_GetTick();
+    while (HAL_GetTick() - start < timeoutMs) {
+        bool allClear = true;
+        for (uint8_t node = first; node <= last; ++node) {
+            auto* motor = motorJ[node];
+            if (!motor || !motor->isOnline) return false;
+            const uint32_t before = motor->angleSequence;
+            if (!motor->RequestAngle()) return false;
+            const uint32_t requestTick = HAL_GetTick();
+            while (motor->angleSequence == before && HAL_GetTick() - requestTick < 45)
+                osDelay(1);
+            const bool fresh = motor->angleSequence != before;
+            const bool afterEnable = !requirePostEnableSamples ||
+                static_cast<int32_t>(motor->lastAngleTick - motor->enableTick) >= 50;
+            if (fresh && afterEnable && !motor->safetyLatched) {
+                if (cleanSamples[node] < 2) ++cleanSamples[node];
+            } else {
+                cleanSamples[node] = 0;
+            }
+            if (cleanSamples[node] < 2) allClear = false;
+        }
+        if (allClear) return true;
         osDelay(5);
     }
     return false;
@@ -1606,24 +1646,36 @@ bool DummyRobot::PrepareArmForCalibration()
         motionFault.node = 0;
         return false;
     }
-    for (uint8_t n = 1; n <= 6; ++n) {
-        if (!WaitNodeSafetyLatchClear(n)) {
-            motionFault.reason = "safety_latch_not_cleared";
-            motionFault.node = n;
-            return false;
+    if (!WaitNodesSafetyLatchClear(1, 6, 500, false)) {
+        motionFault.reason = "safety_latch_not_cleared";
+        motionFault.node = 0;
+        for (uint8_t n = 1; n <= 6; ++n) {
+            if (motorJ[n]->safetyLatched) {
+                motionFault.node = n;
+                break;
+            }
         }
+        return false;
     }
     if (!SetEnable(true)) {
         motionFault.reason = "enable_failed";
         motionFault.node = 0;
         return false;
     }
-    for (uint8_t n = 1; n <= 6; ++n) {
-        if (!WaitNodeSafetyLatchClear(n)) {
-            motionFault.reason = "safety_latch_after_enable";
-            motionFault.node = n;
-            return false;
+    if (!WaitNodesSafetyLatchClear(1, 6, 500, true)) {
+        motionFault.reason = "safety_latch_after_enable";
+        motionFault.node = 0;
+        for (uint8_t n = 1; n <= 6; ++n) {
+            if (motorJ[n]->safetyLatched) {
+                motionFault.node = n;
+                break;
+            }
         }
+        disableAuthorized = true;
+        SetEnable(false);
+        disableAuthorized = false;
+        isEnabled = false;
+        return false;
     }
     return true;
 }
@@ -1638,12 +1690,22 @@ bool DummyRobot::PrepareHandForCalibration()
     handDisableAuthorized = true;
     const bool disabled = hand2->CtrlStepMotor::SetEnable(false);
     handDisableAuthorized = false;
-    if (!disabled || !WaitNodeSafetyLatchClear(7)) {
+    if (!disabled || !WaitNodeSafetyLatchClear(7, 250, false)) {
         motionFault.reason = disabled ? "hand_safety_latch_not_cleared" : "hand_disable_send_failed";
         motionFault.node = 7;
         return false;
     }
-    if (!hand2->SetEnable(true) || !WaitNodeSafetyLatchClear(7)) {
+    if (!hand2->SetEnable(true)) {
+        handDisableAuthorized = true;
+        hand2->CtrlStepMotor::SetEnable(false);
+        handDisableAuthorized = false;
+        hand2->enabledFlag = false;
+        motionFault.reason = "hand_enable_failed";
+        motionFault.node = 7;
+        return false;
+    }
+    MarkNodesEnabled(7, 7);
+    if (!WaitNodeSafetyLatchClear(7, 500, true)) {
         handDisableAuthorized = true;
         hand2->CtrlStepMotor::SetEnable(false);
         handDisableAuthorized = false;
@@ -1653,7 +1715,6 @@ bool DummyRobot::PrepareHandForCalibration()
         return false;
     }
     hand2->enabledFlag = true;
-    MarkNodesEnabled(7, 7);
     return true;
 }
 bool DummyRobot::CalibrateHomeOffset()

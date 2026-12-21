@@ -497,7 +497,10 @@ private:
     void MarkNodesEnabled(uint8_t first, uint8_t last);
     bool StoreHandCalibration();
     bool ReReferenceHandAtOpenLimit();
-    bool WaitNodeSafetyLatchClear(uint8_t node, uint32_t timeoutMs = 250);
+    bool WaitNodeSafetyLatchClear(uint8_t node, uint32_t timeoutMs = 250,
+                                  bool requirePostEnableSamples = false);
+    bool WaitNodesSafetyLatchClear(uint8_t first, uint8_t last, uint32_t timeoutMs,
+                                   bool requirePostEnableSamples);
     bool PrepareArmForCalibration();
     bool PrepareHandForCalibration();
     // 手爪标定期间整机失能、只使能手爪；动作判定改为检查手爪使能。
