@@ -316,7 +316,9 @@ bool DummyRobot::AtRestPose() const
     for (int n = 1; n <= 6; ++n) {
         const auto* motor = motorJ[n];
         if (!motor || !std::isfinite(motor->angle) ||
-            std::fabs(motor->angle - REST_POSE.a[n - 1]) > 0.5f ||
+            motor->angleSequence == 0 || HAL_GetTick() - motor->lastAngleTick > 250 ||
+            !std::isfinite(currentJoints.a[n - 1]) ||
+            std::fabs(currentJoints.a[n - 1] - REST_POSE.a[n - 1]) > 0.5f ||
             motor->state != CtrlStepMotor::FINISH)
             return false;
     }
@@ -1671,8 +1673,19 @@ bool DummyRobot::CalibrateHomeOffset()
         }
     }
     if (!PrepareArmForCalibration()) return false;
+    const auto disableForCalibration = [&]() {
+        if (!IsEnabled()) return true;
+        if (robotState != STATE_NORMAL) return false;
+        disableAuthorized = true;
+        const bool disabled = SetEnable(false);
+        disableAuthorized = false;
+        return disabled && !IsEnabled();
+    };
     const auto fail = [&]() {
-        if (robotState == STATE_NORMAL && IsEnabled()) DisableForMaintenance();
+        if (!disableForCalibration()) {
+            motionFault.reason = "disable_failed";
+            motionFault.node = 0;
+        }
         return false;
     };
     isHomed = false;
@@ -1693,7 +1706,7 @@ bool DummyRobot::CalibrateHomeOffset()
     initPose = REST_POSE;
     UpdateJointAngles();
     osDelay(30);
-    if (!DisableForMaintenance()) {
+    if (!disableForCalibration()) {
         motionFault.reason = "disable_failed";
         motionFault.node = 0;
         return false;
