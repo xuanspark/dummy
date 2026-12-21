@@ -670,7 +670,11 @@ void Execute(const Message& message)
         }
         dummy.InvalidateHome();
         const bool handPending = all && !dummy.motorJ[7]->isOnline;
-        if ((all || node == 7) && dummy.motorJ[7]->isOnline) dummy.InvalidateHandCalibration();
+        // 手爪在线时不再仅作废标定记录后写零点：那会留下 handCalibrationValid=false，
+        // 后续 !START 必然报 hand_calibration_required。改为执行完整手爪端点标定
+        // （内部自行作废旧记录、闭合限位写零点、写入并回读端点记录），
+        // 使 all / 单独 J7 一条命令即可同时完成六轴零点与手爪标定。
+        const bool handCalibrate = (all || node == 7) && !handPending;
         bool autoEnabled = false;
         if (!dummy.IsEnabled()) {
             if (!dummy.SetEnable(true)) {
@@ -687,7 +691,7 @@ void Execute(const Message& message)
         };
         for (uint32_t n = all ? 1 : node; n <= (all ? 7 : node); ++n) {
             if (dummy.robotState != DummyRobot::STATE_NORMAL) { Respond(output, "OffsetJ Error: state=%s", dummy.StateName()); return; }
-            if (n == 7 && handPending) continue;
+            if (n == 7 && (handPending || handCalibrate)) continue;
             if (!dummy.motorJ[n]->isOnline) { fail("offline", n); return; }
             if (!dummy.motorJ[n]->ApplyPositionAsHome()) {
                 fail("send_failed", n); return;
@@ -696,6 +700,15 @@ void Execute(const Message& message)
         }
         if (autoEnabled && !dummy.DisableForMaintenance()) {
             Respond(output, "OffsetJ Error: disable_failed state=%s", dummy.StateName());
+            return;
+        }
+        // 六轴零点写完并已失能，手爪在线时接着执行完整手爪标定（含子板零点与端点记录落盘）。
+        if (handCalibrate) {
+            if (!dummy.CalibrateHand()) {
+                Respond(output, "OffsetJ Error: hand_calibration_failed node=7 state=%s", dummy.StateName());
+                return;
+            }
+            Respond(output, "OffsetJ OK %s HAND:calibrated", all ? "all saved" : "saved");
             return;
         }
         Respond(output, "OffsetJ OK %s%s", all ? "all saved" : "saved",
