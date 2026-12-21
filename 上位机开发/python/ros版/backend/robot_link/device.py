@@ -500,15 +500,16 @@ class SerialRobot:
                 # 固件先确认请求，再延时重启。此时的在线快照仍可能来自重启前。
                 if name == "#REBOOT" and result["lines"] != ["Reboot OK"]:
                     raise ValueError("重启应答不符合预期，请核对设备状态")
-                reconnect = name == "#OFFSET_J" or not args or int(args[0]) == 0
+                reconnect = name == "#OFFSET_J" and args == ["all"] or not args or int(args[0]) == 0
                 if reconnect:
                     with self.lock:
                         self.reconnect_required = self.review_required = True
                         self.last_update = 0
                 verified = False
-                message = ("主控重启请求已应答，请断开并重新连接后核验状态" if reconnect
+                message = ("主控重启请求已应答，正在自动刷新端口并重连" if reconnect
                            else f"节点 J{int(args[0])} 重启请求已应答，请等待并查询节点状态")
-                return {**result, "message": message, "requires_reconnect": reconnect, "verified": False}
+                return {**result, "message": message, "requires_reconnect": reconnect,
+                        "auto_reconnect": reconnect, "verified": False}
             if name == "!STOP":
                 self.review_required = True
             state = self.refresh()

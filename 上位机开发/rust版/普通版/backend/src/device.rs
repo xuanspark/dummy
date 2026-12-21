@@ -436,8 +436,9 @@ impl Session {
                 },
             )?;
             if reboot {
-                let reconnect =
-                    k == "#OFFSET_J" || tokens.len() == 1 || tokens[1].parse::<u8>() == Ok(0);
+                let reconnect = (k == "#OFFSET_J" && tokens.get(1) == Some(&"all"))
+                    || tokens.len() == 1
+                    || tokens[1].parse::<u8>() == Ok(0);
                 if reconnect {
                     self.reconnect.store(true, Ordering::Release);
                     self.review.lock().unwrap().raise();
@@ -446,6 +447,7 @@ impl Session {
                     return Err("重启应答错误".into());
                 }
                 reply["requires_reconnect"] = json!(reconnect);
+                reply["auto_reconnect"] = json!(reconnect);
                 reply["verified"] = json!(false);
                 return Ok(reply);
             }

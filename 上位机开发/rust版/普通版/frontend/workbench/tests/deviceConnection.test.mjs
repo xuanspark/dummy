@@ -265,3 +265,22 @@ test('非法波特率不会提交连接请求，仍可修改后重试', async ()
   await h.toggle()
   assert.equal(h.result.status.connected, true)
 })
+
+test('主控重启和整机零偏会自动断开、重扫端口、重连并回读状态', async () => {
+  const target = { device: 'COM3', description: 'REF 1.1 CDC Interface', identified: true, available: true }
+  const h = harness('COM3', {
+    request: path => path === '/device/ports' ? { ports: [target] } : undefined,
+  })
+  h.applyStatus({ ...h.result.status, connected: false, port_open: true, requires_reconnect: true, port: 'COM3' })
+  const result = await h.autoReconnect()
+  assert.equal(result.message, '串口连接成功')
+  assert.deepEqual(h.calls.map(row => row.path), [
+    '/device/disconnect', '/device/ports', '/device/connect', '/status',
+  ])
+  assert.deepEqual(h.calls.find(row => row.path === '/device/connect').body, {
+    port: 'COM3', baudrate: 57600,
+  })
+  assert.equal(h.result.status.connected, true)
+  assert.equal(h.result.status.port_open, true)
+  assert.equal(h.connection.phase, '')
+})

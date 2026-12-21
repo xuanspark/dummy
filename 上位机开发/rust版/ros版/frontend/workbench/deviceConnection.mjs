@@ -128,6 +128,61 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
     })
   }
 
+  async function autoReconnect() {
+    if (isBusy() || connection.phase) return
+    const status = getStatus()
+    const previousPort = typeof status.port === 'string' && status.port.trim()
+      ? status.port
+      : connection.port
+    const previousBaudrate = Number(status.baudrate || connection.baudrate)
+    const current = ++revision
+    return perform(async () => {
+      connection.phase = 'reconnecting'
+      try {
+        await request('/device/disconnect', 'POST')
+        applyStatus({
+          ...getStatus(),
+          connected: false,
+          port_open: false,
+          hand_reference: false,
+          status_age_ms: null,
+        })
+        setTarget(connection, null)
+        let target = null
+        for (let attempt = 0; attempt < 12; attempt += 1) {
+          const result = await request('/device/ports')
+          const candidates = Array.isArray(result.ports)
+            ? result.ports.filter(isIdentifiedPort)
+            : []
+          connection.detectedPorts = candidates
+          connection.scanned = true
+          connection.scanFailed = false
+          target = candidates.find(item => item.device === previousPort) ||
+            selectPort(candidates, getStatus(), previousPort)
+          if (target) {
+            setTarget(connection, target)
+            break
+          }
+          if (attempt < 11) await new Promise(resolve => setTimeout(resolve, 500))
+        }
+        if (current !== revision) throw new Error('自动重连已取消')
+        if (!target) throw new Error('自动重连未识别到设备端口')
+        const baudrate = Number.isSafeInteger(previousBaudrate) && previousBaudrate > 0
+          ? previousBaudrate
+          : 115200
+        const result = await request('/device/connect', 'POST', {
+          port: target.device,
+          baudrate,
+        })
+        if (result.status) applyStatus({ ...getStatus(), ...result.status })
+        await refreshStatus()
+        return result
+      } finally {
+        connection.phase = ''
+      }
+    })
+  }
+
   async function toggle() {
     if (isBusy() || connection.phase) return
     revision++
@@ -176,5 +231,5 @@ export function createDeviceConnection({ connection, getStatus, isBusy, request,
     })
   }
 
-  return { scan, toggle, checkPorts, invalidatePorts }
+  return { scan, toggle, autoReconnect, checkPorts, invalidatePorts }
 }

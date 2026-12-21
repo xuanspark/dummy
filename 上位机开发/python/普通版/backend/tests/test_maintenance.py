@@ -156,7 +156,7 @@ def test_controller_reboot_preserves_reply_and_requires_new_session(device, comm
     ack = "Reboot OK"
     device.link.replies[command] = [ack]
     result = device.command(command)
-    assert result["lines"] == [ack] and result["requires_reconnect"] and not result["verified"]
+    assert result["lines"] == [ack] and result["requires_reconnect"] and result["auto_reconnect"] and not result["verified"]
     status = device.snapshot()
     assert status["port_open"] and not status["connected"] and status["requires_review"]
     assert status["operation"]["state"] == "unverified"
@@ -171,17 +171,19 @@ def test_controller_reboot_preserves_reply_and_requires_new_session(device, comm
     assert device.link.commands == ["#GETJPOS", "#STATUS"]
 
 
-def test_offset_all_keeps_session_when_firmware_does_not_reboot(device):
+def test_offset_all_requires_automatic_reconnect(device):
     device.link.replies["#OFFSET_J all"] = ["OffsetJ OK all saved"]
     result = device.command("#OFFSET_J all")
     assert result["lines"] == ["OffsetJ OK all saved"]
-    assert not result.get("requires_reconnect", False)
-    assert result.get("verified", True)
+    assert result["requires_reconnect"] and result["auto_reconnect"]
+    assert not result["verified"]
+    status = device.snapshot()
+    assert status["port_open"] and not status["connected"] and status["requires_review"]
 
 
 def test_node_reboot_is_acknowledged_not_verified(device):
     device.link.replies["#REBOOT 7"] = ["Reboot OK"]
     result = device.command("#REBOOT 7")
-    assert not result["requires_reconnect"] and not result["verified"]
+    assert not result["requires_reconnect"] and not result["auto_reconnect"] and not result["verified"]
     assert device.link.commands[-1] == "#REBOOT 7"
     assert device.refresh()["connected"]

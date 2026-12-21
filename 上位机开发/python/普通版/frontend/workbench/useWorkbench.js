@@ -167,6 +167,7 @@ export function useWorkbench(edition, backendName = '') {
   })
   const scan = deviceConnection.scan
   const connect = deviceConnection.toggle
+  const autoReconnect = deviceConnection.autoReconnect
   let portTimer
   function checkVisiblePorts() {
     if (document.hidden || state.serviceOffline || controlBusy.value || dialog.value ||
@@ -192,6 +193,7 @@ export function useWorkbench(edition, backendName = '') {
     if (result !== null && result !== undefined) {
       if (confirmationNeeded) markCommandConfirmed()
       else if (!query) touchCommandConfirmation()
+      if (result.auto_reconnect) await autoReconnect()
     }
     return result
   }
