@@ -761,6 +761,7 @@ void Execute(const Message& message)
                 return;
             }
         }
+        dummy.UpdateJointAnglesCallback();
         if (!dummy.AtRestPose()) {
             Respond(output, "Reboot Error: rest_required");
             return;

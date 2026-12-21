@@ -315,11 +315,13 @@ bool DummyRobot::AtRestPose() const
 {
     for (int n = 1; n <= 6; ++n) {
         const auto* motor = motorJ[n];
+        const bool disabledStop = robotState == STATE_NORMAL && !isEnabled && !taskActive && !armMotionActive &&
+            motor && motor->state == CtrlStepMotor::STOP;
         if (!motor || !std::isfinite(motor->angle) ||
             motor->angleSequence == 0 || HAL_GetTick() - motor->lastAngleTick > 250 ||
             !std::isfinite(currentJoints.a[n - 1]) ||
             std::fabs(currentJoints.a[n - 1] - REST_POSE.a[n - 1]) > 0.5f ||
-            motor->state != CtrlStepMotor::FINISH)
+            (motor->state != CtrlStepMotor::FINISH && !disabledStop))
             return false;
     }
     return true;
