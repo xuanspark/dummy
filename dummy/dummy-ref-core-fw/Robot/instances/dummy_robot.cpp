@@ -1754,8 +1754,9 @@ bool DummyRobot::PrepareHandForCalibration()
 }
 bool DummyRobot::CalibrateHomeOffset()
 {
-    // 允许从失能状态开始；先用失能广播清除子板安全停机锁存，再临时使能，结束后必须恢复失能。
-    // 该顺序与 !START 保持一致，否则子板可能接受使能回包但拒绝后续位置指令。
+    // 允许从失能状态开始；先确认当前姿态，再临时使能并在结束时恢复失能。
+    // 标准零点姿态是 REST_POSE，处于该姿态时直接写入六轴零点，不再强制移动。
+    // 仍兼容旧的 L 姿态流程，避免已有现场标定规程失效。
     if (IsEnabled()) {
         motionFault.reason = "disable_first";
         motionFault.node = 0;
@@ -1768,6 +1769,42 @@ bool DummyRobot::CalibrateHomeOffset()
             return false;
         }
     }
+
+    // 标定前刷新六轴反馈，禁止使用过期角度判断标定姿态。
+    for (uint8_t n = 1; n <= 6; ++n) {
+        auto* motor = motorJ[n];
+        const uint32_t before = motor->angleSequence;
+        if (!motor->RequestAngle()) {
+            motionFault.reason = "calibration_feedback_send_failed";
+            motionFault.node = n;
+            return false;
+        }
+        const uint32_t start = HAL_GetTick();
+        while (motor->angleSequence == before && HAL_GetTick() - start < 45)
+            osDelay(1);
+        if (motor->angleSequence == before || HAL_GetTick() - motor->lastAngleTick > 250) {
+            motionFault.reason = "calibration_feedback_timeout";
+            motionFault.node = n;
+            return false;
+        }
+    }
+    UpdateJointAnglesCallback();
+
+    constexpr float calibrationPoseTolerance = 2.0f;
+    bool atRestPose = true;
+    bool atTeachPose = true;
+    for (int i = 0; i < 6; ++i) {
+        atRestPose = atRestPose &&
+            std::fabs(currentJoints.a[i] - REST_POSE.a[i]) <= calibrationPoseTolerance;
+        atTeachPose = atTeachPose &&
+            std::fabs(currentJoints.a[i] - teachHome.a[i]) <= calibrationPoseTolerance;
+    }
+    if (!atRestPose && !atTeachPose) {
+        motionFault.reason = "calibration_pose_required";
+        motionFault.node = 0;
+        return false;
+    }
+
     if (!PrepareArmForCalibration()) return false;
     const auto disableForCalibration = [&]() {
         if (!IsEnabled()) return true;
@@ -1786,6 +1823,27 @@ bool DummyRobot::CalibrateHomeOffset()
         }
         return false;
     };
+
+    // 当前已在标准零点/REST 姿态：零点写入后保持该姿态，不再执行旧的二次大幅运动。
+    if (atRestPose) {
+        for (int n = 1; n <= 6; ++n) if (!SaveNodeOffset(n)) {
+            if (robotState == STATE_NORMAL) {
+                if (strcmp(motionFault.reason, "none") == 0) {
+                    motionFault.reason = "node_offset_save_failed";
+                    motionFault.node = static_cast<uint32_t>(n);
+                }
+                return fail();
+            }
+            commandHandler.EmergencyStop();
+            return false;
+        }
+        initPose = REST_POSE;
+        UpdateJointAnglesCallback();
+        isHomed = false;
+        return disableForCalibration();
+    }
+
+    // 旧兼容流程：现场位于 L 姿态时，先写入第一次零点，再低速移动到 REST 后再次写入。
     isHomed = false;
     for (int n = 1; n <= 6; ++n) if (!SaveNodeOffset(n)) {
         // 节点零点写入失败：正常状态下记录具体节点便于定位；
