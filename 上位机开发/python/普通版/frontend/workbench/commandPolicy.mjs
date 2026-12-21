@@ -60,6 +60,7 @@ export function commandButtonEnabled(status, command) {
   if (!status.connected) return false
   const name = command.split(/\s+/, 1)[0]
   if (queries.has(name)) return true
+  if ((requiresHand(command) || handLinkedMotion(command)) && !handOnline(status)) return false
   if (name === '!DISABLE') {
     return !activeFault(status) && !status.teaching && !status.active && !status.active_task_id &&
       !status.queue && status.operation?.state !== 'waiting' && status.state === 'NORMAL' && status.enabled === true
@@ -93,8 +94,20 @@ function freshNodes(nodes, lastId = 7) {
 
 function requiresHand(command) {
   const [name, node] = command.trim().split(/\s+/)
-  return name === '!HD_ZERO' || (name === '#OFFSET_J' && node === '7') ||
+  return ['!HD_O', '!HD_C', '!HD_POS', '!HD_EN', '!HD_DIS', '!HD_I', '!HD_ZERO'].includes(name) ||
+    (name === '#OFFSET_J' && node === '7') ||
     ((name === '#SETLIMIT' || name === '#SETPID') && node === '7')
+}
+
+function handOnline(status) {
+  const node = status.nodes?.find(item => Number(item.id) === 7)
+  return node?.online === true && Number.isFinite(node.age_ms) && node.age_ms >= 0 && node.age_ms <= 250
+}
+
+function handLinkedMotion(command) {
+  const text = command.trim()
+  if (!text.startsWith('&')) return false
+  return text.slice(1).split(/[,\s]+/).filter(Boolean).length >= 8
 }
 
 // 按钮和终端共用同一套设备前置条件。急停、暂停与恢复走单独的控制入口。
@@ -103,6 +116,7 @@ export function commandIssue(status, command) {
   if (!status.connected) return '请先连接设备'
   if (isQuery(command)) return ''
   const name = command.split(/\s+/, 1)[0]
+  if ((requiresHand(command) || handLinkedMotion(command)) && !handOnline(status)) return 'J7 手爪离线'
   if (name === '!TEACH_DRAG' || name === '!TEACH_ON') return '请在示教控制页核验 HOME 并确认扶稳，再进入拖动示教'
   if (name === '!TEACH_OFF' && !status.teaching) return '当前未处于示教状态'
   const fault = activeFault(status)

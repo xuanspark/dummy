@@ -293,6 +293,8 @@ bool DummyRobot::SetEnable(bool enabled)
         isEnabled = enabled;
         hand2->ClearClosingContact();
         if (!enabled) {
+            // 失能广播成功后同步清除 REF 内部的手爪使能标志，避免状态回读仍显示已使能。
+            hand2->enabledFlag = false;
             isHomed = false;
             lastGroupAction = -1;
         }
