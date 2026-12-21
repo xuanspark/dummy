@@ -664,34 +664,52 @@ void Execute(const Message& message)
     if (!strcmp(command, "#OFFSET_J") && count == 2) {
         bool all = !strcmp(arguments[1], "all") || !strcmp(arguments[1], "ALL");
         if (!all && (node < 1 || node > 7)) { Respond(output, "OffsetJ Error: bad_args"); return; }
-        if ((all || node == 7) && !dummy.motorJ[7]->isOnline) {
+        if (!all && node == 7 && !dummy.motorJ[7]->isOnline) {
             Respond(output, "OffsetJ Error: hand_offline");
             return;
         }
         dummy.InvalidateHome();
-        if (all || node == 7) dummy.InvalidateHandCalibration();
+        const bool handPending = all && !dummy.motorJ[7]->isOnline;
+        if ((all || node == 7) && dummy.motorJ[7]->isOnline) dummy.InvalidateHandCalibration();
+        bool autoEnabled = false;
+        if (!dummy.IsEnabled()) {
+            if (!dummy.SetEnable(true)) {
+                Respond(output, "OffsetJ Error: enable_failed state=%s", dummy.StateName());
+                return;
+            }
+            autoEnabled = true;
+        }
+        const auto fail = [&](const char* reason, uint32_t failedNode = 0) {
+            if (autoEnabled && dummy.robotState == DummyRobot::STATE_NORMAL)
+                dummy.DisableForMaintenance();
+            if (failedNode) Respond(output, "OffsetJ Error: %s node=%lu state=%s", reason, failedNode, dummy.StateName());
+            else Respond(output, "OffsetJ Error: %s state=%s", reason, dummy.StateName());
+        };
         for (uint32_t n = all ? 1 : node; n <= (all ? 7 : node); ++n) {
             if (dummy.robotState != DummyRobot::STATE_NORMAL) { Respond(output, "OffsetJ Error: state=%s", dummy.StateName()); return; }
+            if (n == 7 && handPending) continue;
+            if (!dummy.motorJ[n]->isOnline) { fail("offline", n); return; }
             if (!dummy.motorJ[n]->ApplyPositionAsHome()) {
-                Respond(output, "OffsetJ Error: send_failed node=%lu state=%s", n, dummy.StateName()); return;
+                fail("send_failed", n); return;
             }
-            if (!Saved(dummy.motorJ[n])) { Respond(output, "OffsetJ Error: save_failed node=%lu state=%s", n, dummy.StateName()); return; }
+            if (!Saved(dummy.motorJ[n])) { fail("save_failed", n); return; }
         }
-        if (dummy.robotState != DummyRobot::STATE_NORMAL) { Respond(output, "OffsetJ Error: state=%s", dummy.StateName()); return; }
-        Respond(output, "OffsetJ OK %s", all ? "all rebooting" : "saved");
-        if (all) {
-            osDelay(100);
-            if (dummy.robotState != DummyRobot::STATE_NORMAL) return;
-            dummy.motorJ[ALL]->Reboot();
-            osDelay(100);
-            if (dummy.robotState == DummyRobot::STATE_NORMAL) HAL_NVIC_SystemReset();
+        if (autoEnabled && !dummy.DisableForMaintenance()) {
+            Respond(output, "OffsetJ Error: disable_failed state=%s", dummy.StateName());
+            return;
         }
+        Respond(output, "OffsetJ OK %s%s", all ? "all saved" : "saved",
+                handPending ? " HAND:pending" : "");
         return;
     }
     if (!strcmp(command, "#CMDMODE") && count == 2 && node >= 1 && node <= 4) {
         dummy.SetCommandMode(node); Respond(output, "CmdMode OK mode=%lu", node); return;
     }
     if (!strcmp(command, "#REBOOT") && (count == 1 || (count == 2 && Unsigned(arguments[1], node) && node <= 7))) {
+        if (dummy.IsEnabled() || !dummy.AtRestPose()) {
+            Respond(output, "Reboot Error: rest_disabled_required");
+            return;
+        }
         Respond(output, "Reboot OK");
         osDelay(100);
         if (dummy.robotState != DummyRobot::STATE_NORMAL) return;

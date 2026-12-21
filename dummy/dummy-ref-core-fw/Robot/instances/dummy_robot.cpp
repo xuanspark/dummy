@@ -303,6 +303,25 @@ bool DummyRobot::Disable()
     disableAuthorized = false;
     return disabled && !isEnabled;
 }
+bool DummyRobot::DisableForMaintenance()
+{
+    if (robotState != STATE_NORMAL || armMotionActive || taskActive) return false;
+    disableAuthorized = true;
+    const bool disabled = SetEnable(false);
+    disableAuthorized = false;
+    return disabled && !isEnabled;
+}
+bool DummyRobot::AtRestPose() const
+{
+    for (int n = 1; n <= 6; ++n) {
+        const auto* motor = motorJ[n];
+        if (!motor || !std::isfinite(motor->angle) ||
+            std::fabs(motor->angle - REST_POSE.a[n - 1]) > 0.5f ||
+            motor->state != CtrlStepMotor::FINISH)
+            return false;
+    }
+    return true;
+}
 
 static const DOF6Kinematic::Joint6D_t teachHome(0, 0, 90, 0, 0, 0);
 
@@ -1171,7 +1190,8 @@ uint32_t DummyRobot::CommandHandler::Push(const char* command, uint8_t channel, 
     if ((context->robotState != STATE_NORMAL &&
          !context->AllowsTeachCommand(command)) || context->pauseRequested) return 0xfe;
     const bool handZero = strcmp(command, "!HD_ZERO") == 0;
-    if (strcmp(command, "!START") != 0 && !context->IsTeaching() && !handZero && !context->IsEnabled()) return 0xfd;
+    const bool calibration = strcmp(command, "!CALIBRATION") == 0;
+    if (strcmp(command, "!START") != 0 && !context->IsTeaching() && !handZero && !calibration && !context->IsEnabled()) return 0xfd;
     const size_t length = strnlen(command, sizeof(CommandMessage::text));
     if (length == 0 || length >= sizeof(CommandMessage::text)) return 0xfb;
     CommandMessage message{};
@@ -1303,6 +1323,7 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     TransactionSink executionOutput(Output(activeChannel), activeRequest);
     Respond(executionOutput, "Task Executing");
     bool ok = false;
+    bool handPending = false;
     const char* tag = "Move";
     if (strcmp(command, "!START") == 0) { tag = "Started"; ok = context->Startup(); }
     else if (strcmp(command, "!TEACH_ON") == 0) { tag = "TeachOn"; ok = context->EnterTeach(); }
@@ -1312,7 +1333,12 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     else if (strcmp(command, "!HOME") == 0) { tag = "Home"; ok = context->Homing(); }
     else if (strcmp(command, "!RESET") == 0) { tag = "Reset"; ok = context->Resting(); }
     else if (strcmp(command, "!CLOSE") == 0) { tag = "Close"; ok = context->Shutdown(); }
-    else if (strcmp(command, "!CALIBRATION") == 0) { tag = "Calibration"; ok = context->CalibrateHomeOffset(); }
+    else if (strcmp(command, "!CALIBRATION") == 0) {
+        tag = "Calibration";
+        const bool armOk = context->CalibrateHomeOffset();
+        if (armOk && context->motorJ[7]->isOnline) ok = context->CalibrateHand();
+        else if (armOk) { handPending = true; ok = true; }
+    }
     else if (strcmp(command, "!HD_ZERO") == 0) {
         tag = "HD_ZERO";
         ok = context->CalibrateHand();
@@ -1356,7 +1382,14 @@ uint32_t DummyRobot::CommandHandler::ParseCommand(const char* command)
     if (pauseAfterAction) context->SetRGBAutoSubState(RGB::AUTO_PAUSED);
     else context->NotifyWorkDone();
     TransactionSink output(Output(activeChannel), activeRequest);
-    if (ok && strcmp(command, "!HD_ZERO") == 0) {
+    if (ok && strcmp(command, "!CALIBRATION") == 0) {
+        Respond(output, "Calibration OK ARM:1 HAND:%s HAND_CAL:%lu HAND_REF:%lu STATE:%s",
+                handPending ? "pending" : "1",
+                context->IsHandCalibrationValid() ? 1ul : 0ul,
+                context->HasHandReference() ? 1ul : 0ul,
+                context->StateName());
+    }
+    else if (ok && strcmp(command, "!HD_ZERO") == 0) {
         char closed[24];
         char opened[24];
         FormatFixed(closed, sizeof(closed), context->hand2->ClosedAngle, 2);
@@ -1544,18 +1577,39 @@ bool DummyRobot::SaveNodeOffset(uint8_t node)
 }
 bool DummyRobot::CalibrateHomeOffset()
 {
-    // 沿用人工对齐到 HOME 姿态后启动标定的流程；所有运动均进入可恢复状态机。
-    if (!IsEnabled()) return false;
+    // 允许从失能状态开始；标定期间临时使能，结束后必须恢复失能。
+    if (!IsEnabled() && !SetEnable(true)) {
+        motionFault.reason = "enable_failed";
+        motionFault.node = 0;
+        return false;
+    }
+    const auto fail = [&]() {
+        if (robotState == STATE_NORMAL && IsEnabled()) DisableForMaintenance();
+        return false;
+    };
     isHomed = false;
-    for (int n = 1; n <= 6; ++n) if (!SaveNodeOffset(n)) { commandHandler.EmergencyStop(); return false; }
+    for (int n = 1; n <= 6; ++n) if (!SaveNodeOffset(n)) {
+        if (robotState == STATE_NORMAL) return fail();
+        commandHandler.EmergencyStop();
+        return false;
+    }
     initPose = DOF6Kinematic::Joint6D_t(0, 0, 90, 0, 0, 0);
     UpdateJointAngles();
     osDelay(30);
-    if (!Resting()) return false;
-    for (int n = 1; n <= 6; ++n) if (!SaveNodeOffset(n)) { commandHandler.EmergencyStop(); return false; }
+    if (!Resting()) return fail();
+    for (int n = 1; n <= 6; ++n) if (!SaveNodeOffset(n)) {
+        if (robotState == STATE_NORMAL) return fail();
+        commandHandler.EmergencyStop();
+        return false;
+    }
     initPose = REST_POSE;
     UpdateJointAngles();
     osDelay(30);
+    if (!DisableForMaintenance()) {
+        motionFault.reason = "disable_failed";
+        motionFault.node = 0;
+        return false;
+    }
     return true;
 }
 bool DummyRobot::CalibrateHand()

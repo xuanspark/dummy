@@ -339,6 +339,9 @@ public:
     // !CLOSE：先回零点姿态 → 闭合手爪 → 然后失能机械臂+手爪。会重置 isHomed=false。
     bool Shutdown();
     bool Disable();
+    // 维护命令在当前位置结束时使用，允许不移动到 REST 直接恢复失能。
+    bool DisableForMaintenance();
+    bool AtRestPose() const;
     bool EnterTeach(bool edit = false);
     bool ExitTeach(bool edit = false);
     bool SyncDragPose(uint32_t epoch);
