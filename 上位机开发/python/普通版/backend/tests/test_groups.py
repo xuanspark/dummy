@@ -12,6 +12,7 @@ class GroupLink:
     raw = 20
     supported = True
     mode = "EDIT"
+    homed = True
 
     def __init__(self, *args):
         self.sent = []
@@ -26,7 +27,7 @@ class GroupLink:
             return {"lines": [
                 "Status OK STATE:TEACHING HAND_CAL:1 CLOSED:20 OPENED:-174",
                 f"FW:1.10.2 HAND_PAIR:2 TEACH_MODE:{self.mode} GROUP8:{int(self.supported)}",
-                "FAULT:none", "ENABLED:1 HOMED:1 ACTIVE:0 QUEUE:0",
+                f"FAULT:none", f"ENABLED:1 HOMED:{int(self.homed)} ACTIVE:0 QUEUE:0",
                 *(f"J[{i}] OL age=4ms angle=0" for i in range(1, 7)),
                 "CAN_BUS CALLBACKS:2 TEC:0 REC:0 WARN:0 PASSIVE:0 OFFLINE:0",
                 f"HD[7] OL age=5ms angle={self.raw}", "Status End"]}
@@ -62,6 +63,13 @@ def test_bad_group(row):
 
 def test_seven_field_group_is_valid():
     assert group_command("0,0,90,0,0,0,10") == "&0,0,90,0,0,0,10"
+
+
+def test_group_motion_remains_allowed_at_rest_without_home_flag(device):
+    device.link.homed = False
+    device.link.reply = lambda cmd: ["Move OK STATE:TEACHING ACTION:0 H:0:100.00"]
+    result = device.execute_group("0,0,90,0,0,0,0,10")
+    assert result["hand_action_code"] == 0
 
 
 def test_cartesian_keeps_seven_fields_only():

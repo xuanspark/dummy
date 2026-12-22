@@ -72,12 +72,12 @@ def check_group_ready(state, require_hand=False):
     nodes = state["nodes"]
     required = [node for node in nodes if node["id"] <= 6]
     hand = next((node for node in nodes if node["id"] == 7), None)
-    if (not state["connected"] or not state["enabled"] or not state["homed"]
+    if (not state["connected"] or not state["enabled"]
             or state["active"] or state["queue"] or state["fault"] != "none"
             or (state["state"], state["teach_mode"]) not in {("NORMAL", "OFF"), ("TEACHING", "EDIT")}
             or [n["id"] for n in required] != list(range(1, 7))
             or any(not n["online"] or n["age_ms"] is None or n["age_ms"] > 250 for n in required)):
-        raise ValueError("请确认六轴节点在线、已回 HOME，且处于空闲普通或编辑模式")
+        raise ValueError("请确认六轴节点在线、已使能，且处于空闲普通或编辑模式")
     if require_hand and (not state.get("group8") or not hand or not hand["online"]
                          or hand["age_ms"] is None or hand["age_ms"] > 250
                          or state.get("hand_feedback_reason") == "offline"):

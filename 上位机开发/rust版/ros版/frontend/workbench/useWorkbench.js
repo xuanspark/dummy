@@ -47,15 +47,15 @@ export function useWorkbench(edition, backendName = '') {
   const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
   const log = terminalLog.log
   const clearLogs = terminalLog.clear
-  let toastTimer
-  const startupTimers = new Set()
-  function deferStartup(task, delay) {
-    const timer = setTimeout(() => {
-      startupTimers.delete(timer)
-      task()
-    }, delay)
-    startupTimers.add(timer)
+  function hasCommandTx(value) {
+    const command = String(value ?? '').trim()
+    return state.logs.some(entry => entry.direction === 'tx' &&
+      String(entry.text).replace(/^T:\d+\s+/, '').trim() === command)
   }
+  function recordCommandAttempt(value) {
+    if (!hasCommandTx(value)) log(String(value).trim(), 'tx')
+  }
+  let toastTimer
   function showToast(message) {
     toast.value = message
     clearTimeout(toastTimer)
@@ -188,8 +188,16 @@ export function useWorkbench(edition, backendName = '') {
     if (action) return control(action)
     const before = state.status
     const issue = commandIssue(before, value)
-    if (issue) return log(value + '：' + issue, 'warning')
-    if (!ready.value) return
+    if (issue) {
+      recordCommandAttempt(value)
+      log(issue, 'warning')
+      return
+    }
+    if (!ready.value) {
+      recordCommandAttempt(value)
+      log('设备当前不可发送命令', 'warning')
+      return
+    }
     const query = isQuery(value)
     const confirmationNeeded = needsCommandConfirmation(value)
     if (confirmationNeeded) {
@@ -206,6 +214,8 @@ export function useWorkbench(edition, backendName = '') {
       if (confirmationNeeded) markCommandConfirmed()
       else if (!query) touchCommandConfirmation()
       if (result.auto_reconnect) await autoReconnect()
+    } else {
+      recordCommandAttempt(value)
     }
     return result
   }
@@ -226,10 +236,10 @@ export function useWorkbench(edition, backendName = '') {
     if (controlBusy.value) return
     controlBusy.value = true
     try {
-      const identifier = state.status.active_task_id || null
+      const emergency = controls.value.emergency
+      const identifier = emergency ? null : (state.status.active_task_id || null)
       if (value === 'resume') {
         const before = state.status
-        const emergency = controls.value.emergency
         if (!await confirm(emergency ? '解除急停' : '继续已暂停动作', emergency
           ? '请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。'
           : '将继续当前暂停的动作或任务，请确认已松手且运动区域安全。')) return
@@ -284,15 +294,12 @@ export function useWorkbench(edition, backendName = '') {
   }
   onMounted(() => {
     updates.start()
-    // 首屏先完成渲染，串口扫描和命令目录在空闲时加载，避免阻塞窗口打开。
-    deferStartup(() => { void scan() }, 600)
-    deferStartup(() => { void loadCommands() }, 1000)
+    scan()
+    void loadCommands()
     document.addEventListener('visibilitychange', checkVisiblePorts)
     portTimer = setInterval(checkVisiblePorts, 5000)
   })
   onUnmounted(() => {
-    for (const timer of startupTimers) clearTimeout(timer)
-    startupTimers.clear()
     clearInterval(portTimer)
     clearTimeout(toastTimer)
     document.removeEventListener('visibilitychange', checkVisiblePorts)
@@ -303,7 +310,8 @@ export function useWorkbench(edition, backendName = '') {
     state, connection, connectionControls, portIssue, dialog, toast, confirmed, controlBusy, controls, ready, canMove,
     robotName, statusChannelLabel, log, clearLogs, refresh,
     refreshDeviceStatus: updates.refreshDeviceStatus, perform, confirm, confirmCommand,
-    markCommandConfirmed, touchCommandConfirmation, finishConfirm, scan, connect, command, control,
+    markCommandConfirmed, touchCommandConfirmation, finishConfirm, recordCommandAttempt,
+    scan, connect, command, control,
     exportLogs, exportFault,
   }
 }

@@ -74,12 +74,11 @@ fn before(k: &str, s: &Value) -> Result<()> {
         let parts: Vec<_> = k[1..].split(',').collect();
         let has_hand = k.starts_with('&') && parts.len() == 8;
         if s["enabled"] != true
-            || s["homed"] != true
             || (has_hand && (s["group8"] != true || s["hand_online"] != true))
             || !((s["state"] == "NORMAL" && s["teach_mode"] == "OFF")
                 || (s["state"] == "TEACHING" && s["teach_mode"] == "EDIT"))
         {
-            return Err("请先完成回 HOME，确认主控支持八字段，且处于正常或编辑示教模式".into());
+            return Err("请确认机械臂已使能、主控支持八字段，且处于正常或编辑示教模式".into());
         }
         return Ok(());
     }
@@ -667,6 +666,8 @@ mod tests {
         });
         assert!(before("&0,0,90,0,0,0,10", &s).is_ok());
         assert!(before("@1,2,3,4,5,6,10", &s).is_ok());
+        s["homed"] = json!(false);
+        assert!(before("&0,0,90,0,0,0,10", &s).is_ok());
         assert!(before("&0,0,90,0,0,0,1:50,10", &s).is_err());
         assert!(before("!HD_O", &s).is_err());
     }

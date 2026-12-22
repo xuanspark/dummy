@@ -1,5 +1,5 @@
 import { home, jointLimits, newPoint, request } from '../api.js'
-import { movementAllowed } from '../diagnostics.mjs'
+import { jogAllowed } from '../diagnostics.mjs'
 
 const ranges = [...jointLimits, [0, 100]]
 
@@ -28,7 +28,7 @@ export default {
       },
     },
     canMove() {
-      return this.bench.canMove.value && !this.bench.controlBusy.value
+      return jogAllowed(this.bench.state.status) && !this.bench.controlBusy.value
     },
     caption() {
       const { status } = this.bench.state
@@ -83,20 +83,25 @@ export default {
         const result = await bench.perform(async () => {
           const status = await request('/status')
           const current = bench.state.status
-          if (!movementAllowed(status) || !movementAllowed(current) || bench.controlBusy.value ||
+          if (!jogAllowed(status) || !jogAllowed(current) || bench.controlBusy.value ||
             status.log_session_id !== session || current.log_session_id !== session) {
             throw new Error('设备状态已变化，本次运动已取消')
           }
           if (hand) {
             if (!validHand(status) || !Number.isInteger(value)) throw new Error('J7 开度或反馈无效，本次调节已取消')
-            return request('/device/command', 'POST', { command: '!HD_POS ' + value, confirmed: true })
+            const point = newPoint()
+            point.joints_deg = [...status.joints_deg]
+            point.hand_action = 'percent'
+            point.hand_percent = value
+            point.speed = this.motionSpeed
+            return request('/motion/jog', 'POST', point)
           }
           if (!validPose(status)) throw new Error('关节位置回读不完整，本次运动已取消')
           const point = newPoint()
           point.joints_deg = [...status.joints_deg]
           point.joints_deg[index - 1] = value
           point.speed = this.motionSpeed
-          return request('/motion', 'POST', point)
+          return request('/motion/jog', 'POST', point)
         })
         if (result !== null && result !== undefined) bench.markCommandConfirmed()
       } finally {

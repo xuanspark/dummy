@@ -47,6 +47,14 @@ export function useWorkbench(edition, backendName = '') {
   const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
   const log = terminalLog.log
   const clearLogs = terminalLog.clear
+  function hasCommandTx(value) {
+    const command = String(value ?? '').trim()
+    return state.logs.some(entry => entry.direction === 'tx' &&
+      String(entry.text).replace(/^T:\d+\s+/, '').trim() === command)
+  }
+  function recordCommandAttempt(value) {
+    if (!hasCommandTx(value)) log(String(value).trim(), 'tx')
+  }
   let toastTimer
   function showToast(message) {
     toast.value = message
@@ -180,8 +188,16 @@ export function useWorkbench(edition, backendName = '') {
     if (action) return control(action)
     const before = state.status
     const issue = commandIssue(before, value)
-    if (issue) return log(value + '：' + issue, 'warning')
-    if (!ready.value) return
+    if (issue) {
+      recordCommandAttempt(value)
+      log(issue, 'warning')
+      return
+    }
+    if (!ready.value) {
+      recordCommandAttempt(value)
+      log('设备当前不可发送命令', 'warning')
+      return
+    }
     const query = isQuery(value)
     const confirmationNeeded = needsCommandConfirmation(value)
     if (confirmationNeeded) {
@@ -198,6 +214,8 @@ export function useWorkbench(edition, backendName = '') {
       if (confirmationNeeded) markCommandConfirmed()
       else if (!query) touchCommandConfirmation()
       if (result.auto_reconnect) await autoReconnect()
+    } else {
+      recordCommandAttempt(value)
     }
     return result
   }
@@ -292,7 +310,8 @@ export function useWorkbench(edition, backendName = '') {
     state, connection, connectionControls, portIssue, dialog, toast, confirmed, controlBusy, controls, ready, canMove,
     robotName, statusChannelLabel, log, clearLogs, refresh,
     refreshDeviceStatus: updates.refreshDeviceStatus, perform, confirm, confirmCommand,
-    markCommandConfirmed, touchCommandConfirmation, finishConfirm, scan, connect, command, control,
+    markCommandConfirmed, touchCommandConfirmation, finishConfirm, recordCommandAttempt,
+    scan, connect, command, control,
     exportLogs, exportFault,
   }
 }

@@ -46,6 +46,14 @@ export function movementAllowed(status = {}, busy = false) {
     !status.active && !status.active_task_id && !status.queue && !control.pending && !control.paused && !activeFault(status))
 }
 
+export function jogAllowed(status = {}, busy = false) {
+  const control = controlState(status)
+  const armOffline = (status.nodes || []).some(node => Number(node.id) <= 6 && !node.online)
+  return Boolean(status.connected && status.enabled === true && !busy && !status.teaching &&
+    status.state === 'NORMAL' && status.operation?.state !== 'waiting' &&
+    !armOffline && !control.pending && !control.paused && !activeFault(status))
+}
+
 export function nodeStates(status = {}) {
   return Array.from({ length: 7 }, (_, index) => {
     const id = index + 1

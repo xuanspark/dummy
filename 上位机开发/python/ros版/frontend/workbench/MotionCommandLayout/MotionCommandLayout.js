@@ -123,6 +123,7 @@ export default {
       const query = isQuery(command)
       const before = bench.state.status
       const confirmationNeeded = needsCommandConfirmation(command)
+      const attemptedCommands = []
       if (confirmationNeeded && !await bench.confirmCommand('确认' + label,
         `节点：J${targets.join('、J')}。参数：${parameters}。若中途失败，将停止后续写入，已成功写入的节点保留结果。`)) return
 
@@ -137,8 +138,10 @@ export default {
             bench.controlBusy.value) {
             throw new Error(`设备状态已变化，已停止从 J${node} 开始的后续操作`)
           }
+          const deviceCommand = `${command} ${node} ${parameters}`
+          attemptedCommands.push(deviceCommand)
           result = await request('/device/command', 'POST', {
-            command: `${command} ${node} ${parameters}`, confirmed: !query,
+            command: deviceCommand, confirmed: !query,
           })
           if (result.verified === false) throw new Error('J' + node + ' 写入结果未核实，已停止后续操作')
         }
@@ -148,6 +151,7 @@ export default {
         if (confirmationNeeded) bench.markCommandConfirmed()
         else if (!query) bench.touchCommandConfirmation()
       }
+      else attemptedCommands.forEach(value => bench.recordCommandAttempt(value))
       return result
     },
     setCommandMode() {
