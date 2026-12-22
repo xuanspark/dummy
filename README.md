@@ -1,15 +1,30 @@
 # T3 机械臂控制与上位机项目
 
-本项目包含机械臂控制固件、Windows 上位机、ROS 2 示教工作台、设备通信库、离线 HTML 预览工具和测试资料。
+本仓库包含机械臂控制固件、四个独立的 Windows 上位机、Linux ROS 2 工作台、HTML 离线预览、设备通信代码和测试资料。
 
-项目提供两套上位机，共用 750×700 像素的五块布局。
+## 旧项目与当前项目的区别
 
-- 普通版位于 `host-pc/`，前端 2.1.3、后端 1.10.0，使用本地 Python 后端，不依赖 ROS 2。
-- ROS 2 版位于 `teach-studio/`，前端 1.1.3、后端 0.11.0，包含 FastAPI 后端、ROS 2 工作空间和示教流程。
-- 两套正式前端由各自的 `LiveApp.vue` 加载 [共享工作台](shared/workbench/Workbench.vue)。模板和页面样式在 `shared/pages/`，组件逻辑和基础样式在 `shared/workbench/`。
-- 离线 HTML 预览位于 `test/cs/`，使用独立的 HTML 模板和演示接口。
+| 项目 | 旧说明中的路径 | 当前路径 | 当前运行方式 |
+| --- | --- | --- | --- |
+| Python 普通版 | `host-pc/` | `上位机开发/python/普通版/` | Windows 本地 Python 后端，直接使用串口设备 |
+| Python ROS 版 | `teach-studio/` | `上位机开发/python/ros版/` | Linux ROS 2 Humble 网关；Windows 桌面程序通过 HTTP/WebSocket 连接网关 |
+| Rust 普通版 | 旧说明未提供 | `上位机开发/rust版/普通版/` | Windows 原生 Rust 后端，直接使用串口设备 |
+| Rust ROS 版 | 旧说明未提供 | `上位机开发/rust版/ros版/` | Windows 原生 Rust 桌面桥接程序，通过 `T3_ROS_URL` 连接 ROS 2 适配节点 |
 
-## 项目目录
+旧目录 `host-pc/` 和 `teach-studio/` 已不是当前启动入口。旧文档、旧测试脚本中出现的这两个名称只用于历史记录或兼容性参考，开发、构建和测试应使用 `上位机开发/` 下的四个版本目录。
+
+当前四个版本的前端和后端分别放在各自目录中，运行时数据目录也按版本隔离，不共用数据库、日志或配置：
+
+| 版本 | 当前版本 | 默认数据目录 |
+| --- | --- | --- |
+| Python 普通版 | `v3.1.7` | `%LOCALAPPDATA%\\T3\\python-local\\v3.1.7` |
+| Python ROS 版 | `v2.1.7` | `%LOCALAPPDATA%\\T3\\python-ros\\v2.1.7` |
+| Rust 普通版 | `v1.1.7` | `%LOCALAPPDATA%\\T3\\rust-local\\v1.1.7` |
+| Rust ROS 版 | `v1.1.7` | `%LOCALAPPDATA%\\T3\\rust-ros\\v1.1.7` |
+
+可以用环境变量 `T3_DATA_DIR` 为单次运行指定其他数据目录。不同版本不要设置为同一个目录，否则无法独立对比旧版和新版数据。
+
+## 当前目录
 
 ```text
 t3/
@@ -18,199 +33,173 @@ t3/
 │   ├── dummy-35motor-fw/   35 子板固件
 │   ├── dummy-42motor-fw/   42 子板固件
 │   └── esp32-iot/          ESP32 网络桥工程
-├── host-pc/                普通版上位机
-│   ├── backend/             Python 后端
-│   └── frontend/            Vue 前端
-├── teach-studio/            ROS 2 示教工作台
-│   ├── backend/             FastAPI 后端
-│   ├── frontend/            Vue 前端
-│   └── ros2_ws/             ROS 2 工作空间
-├── shared/                  共用设备通信和前端工作台代码
-│   ├── device/              t3-device-link Python 包
-│   ├── pages/               正式页面模板
-│   └── workbench/            共用页面逻辑和组件
-├── test/cs/                 离线 HTML 预览
-├── UI开发/                  按布局分类的独立上位机原型
-├── devtools/                数据阅读、HTML 同步和证据图工具
-├── recovered/               旧版 DummyTOOL 上位机恢复资料
-├── out/                     固件归档目录
-├── 开发清单/                开发任务和验收文档
-├── 测试数据/                测试记录和原始证据
-├── 编译指南.md              固件编译说明
-└── 修改日志.md              项目修改记录
+├── 上位机开发/
+│   ├── python/
+│   │   ├── 普通版/          Python 本地串口版
+│   │   └── ros版/           Python ROS 2 版
+│   ├── rust版/
+│   │   ├── 普通版/          Rust 本地串口版
+│   │   └── ros版/           Rust ROS 2 桥接版
+│   └── logo/                页面 Logo 和 EXE 图标
+├── shared/                  HTML 预览同步使用的页面资源
+├── test/cs/                 离线 HTML 预览入口
+├── UI开发/                  页面原型和布局参考
+├── devtools/                HTML 同步和测试工具
+├── recovered/               旧版 DummyTOOL 恢复资料
+├── out/                     固件归档目录，只包含 35、42、ref
+├── 开发清单/                开发任务、问题定位和验收文档
+├── 编译指南.md              固件编译与烧录说明
+├── 修改日志.md              按倒序记录的修改历史
+└── AGENTS.md                项目开发规则
 ```
 
-## 上位机开发
+## 四个上位机
 
-两版功能、38 条命令、实机验证边界和现场复测步骤见[双版上位机开发清单](开发清单/双版上位机开发清单-20261219.md)。
+四个版本都包含独立的 `frontend/` 和 `backend/`，页面功能保持一致，后端运行时按版本使用不同实现。
 
-运动控制页从上到下依次是导航与 J1～J7 节点状态、连接与设备控制、运动命令、关节滑条、终端，高度分别为 30、50、180、190、250 像素。切到示教控制时，中间两块合为程序列表和点位编辑区，顶栏、连接栏与终端保持原位。
+| 版本 | 前端开发端口 | 后端端口 | 说明 |
+| --- | ---: | ---: | --- |
+| Python 普通版 | `5176` | `8136` | 本地 Python 串口驱动 |
+| Python ROS 版 | `5177` | `8016` | Linux ROS 2 网关 |
+| Rust 普通版 | `5178` | `8137` | Windows 原生 Rust 串口驱动 |
+| Rust ROS 版 | `5179` | `8138` | Windows Rust 网关，连接 ROS 2 适配节点 |
 
-| 开发入口 | 本机地址 | 默认接口代理 |
-| --- | --- | --- |
-| [普通版前端](host-pc/frontend/README.md) | <http://127.0.0.1:5177/> | `/api` 和 `/ws` → `127.0.0.1:8136` |
-| [ROS 2 版前端](teach-studio/README.md) | <http://127.0.0.1:5176/> | `/api` 和 `/ws` → `127.0.0.1:8016` |
-| [五块布局原型](UI开发/五块布局/) | <http://127.0.0.1:5178/> | 独立本地交互，无后端代理 |
+### Python 普通版
 
-### 独立测试版
-
-测试页面按界面特征放在 [UI开发](UI开发/) 中。以下命令都从项目根目录执行。
-
-| 目录 | 页面与启动方式 |
-| --- | --- |
-| [3D预览版](UI开发/3D预览版/测试说明.md) | 两栏、三栏共用的 Vue 源码、三维模型与构建工具。`python UI开发/3D预览版/serve.py` 启动本地静态服务。 |
-| [两栏布局](UI开发/两栏布局/index.html) | 默认打开运动控制，地址为 <http://127.0.0.1:8129/>；同目录有[参考整合版](UI开发/两栏布局/参考整合版.html)和[优化稿](UI开发/两栏布局/参考整合版-优化.html)。 |
-| [三栏布局](UI开发/三栏布局/index.html) | 基础控制、三维预览、运动控制并排。可访问 <http://127.0.0.1:8129/board2/>，或用 `--board2` 单独启动在 8130。 |
-| [三块布局](UI开发/三块布局/index.html) | 历史静态稿 `6d32ec81`，高度 30、385、385 像素，可直接打开。 |
-| [四块布局](UI开发/四块布局/index.html) | 历史静态稿 `a3515628`，高度 50、250、300、200 像素，可直接打开。 |
-| [五块布局](UI开发/五块布局/) | 当前 750 × 700 的运动控制和示教控制原型。`npm.cmd --prefix UI开发/五块布局 run dev` 启动热更新，地址为 <http://127.0.0.1:5178/>。 |
-
-首次使用五块布局时先运行 `npm.cmd --prefix UI开发/五块布局 ci`。测试版通过 `test/cs/source` 和 `test/cs/pages` 加载同步界面，与普通版和 ROS 版一起热更新；使用 `test/cs/runtime` 演示数据，不连接设备。旧原型 `UI开发/五块布局/src/views` 已保留，不再是当前页面入口。
-
-### 普通版后端
-
-在项目根目录执行以下命令。
+目录：`上位机开发/python/普通版/`
 
 ```powershell
-Set-Location host-pc/backend
+Set-Location '上位机开发/python/普通版/backend'
 python -m pip install -r requirements-dev.txt
-$env:PYTHONPATH = "../../shared/device"
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8136
 ```
 
-以上命令将普通版后端启动在 `http://127.0.0.1:8136/`，与前端默认代理一致。
-
-### 普通版前端
+前端：
 
 ```powershell
-Set-Location host-pc/frontend
-npm.cmd install
+Set-Location '上位机开发/python/普通版/frontend'
+npm.cmd ci
 npm.cmd run dev
 ```
 
-普通版 Vite 开发服务使用 `5177` 端口。若后端另选端口，在启动 Vite 前将 `T3_BACKEND_URL` 设为对应的后端地址。
+正式桌面版使用 `build.ps1` 构建，必须指定新的 `out` 版本目录，不能覆盖已有 EXE：
 
-### ROS 2 后端
+```powershell
+Set-Location '上位机开发/python/普通版'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\build.ps1 `
+  -SkipInstall -OutputDir 'D:\\Desktop\\t3\\上位机开发\\python\\普通版\\out\\v3.1.7-日期'
+```
 
-ROS 2 后端需要 Ubuntu 22.04、ROS 2 Humble、Python 3.10 和已经构建的 ROS 2 工作空间。
+### Python ROS 版
+
+目录：`上位机开发/python/ros版/`
+
+Python ROS 版的 ROS 2 节点运行在 Linux/Ubuntu 22.04 + ROS 2 Humble 环境。Windows EXE 只提供桌面界面和转发入口，不会把 ROS 2 运行库静默替换成本地串口或模拟器。
+
+Linux 网关启动：
 
 ```bash
-cd teach-studio
+cd 上位机开发/python/ros版
 bash scripts/build.sh
 bash scripts/verify.sh
-TEACH_HOST=127.0.0.1 bash scripts/run.sh
+bash scripts/run.sh
 ```
 
-ROS 2 后端默认使用 `8016` 端口。正式运行前需要加载 ROS 2 和工作空间环境。
+Windows 桌面入口默认连接 `http://127.0.0.1:8016`，可用 `T3_BACKEND_URL` 指定端口转发地址。前端开发端口为 `5177`。
 
-### ROS 2 前端
+### Rust 普通版
+
+目录：`上位机开发/rust版/普通版/`
+
+Rust 普通版不依赖 Python、Linux 或 ROS 2，后端直接使用 Windows 串口驱动。构建脚本默认从 `E:\\VSS` 查找 MSVC 和 Windows SDK：
 
 ```powershell
-Set-Location teach-studio/frontend
-npm.cmd install
-npm.cmd run dev
+Set-Location '上位机开发/rust版/普通版'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\build.ps1 `
+  -OutputDir 'D:\\Desktop\\t3\\上位机开发\\rust版\\普通版\\out\\v1.1.7-日期'
 ```
 
-ROS 2 前端默认使用 `5176` 端口。前端开发服务会把 `/api` 和 `/ws` 请求转发到 ROS 2 后端。
+### Rust ROS 版
+
+目录：`上位机开发/rust版/ros版/`
+
+Rust ROS 版是 Windows 原生桌面桥接程序，不在 EXE 内打包 Linux ROS 2。它通过 `T3_ROS_URL` 访问 ROS 2 适配节点，默认地址为 `http://127.0.0.1:18018`。没有适配节点时，页面显示离线并拒绝运动请求，不会自动降级为普通版串口驱动。
+
+```powershell
+Set-Location '上位机开发/rust版/ros版'
+$env:T3_ROS_URL = 'http://127.0.0.1:18018'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\build.ps1 `
+  -OutputDir 'D:\\Desktop\\t3\\上位机开发\\rust版\\ros版\\out\\v1.1.7-日期'
+```
+
+## EXE 输出规则
+
+每次上位机功能、页面或 Bug 修改后都要重新编译，并使用新的版本号或批次号保存。当前版本的交付位置为：
+
+```text
+上位机开发/python/普通版/out/v3.1.7-日期/T3普通版.exe
+上位机开发/python/ros版/out/v2.1.7-日期/T3ROS版.exe
+上位机开发/rust版/普通版/out/v1.1.7-日期/t3-serial.exe
+上位机开发/rust版/ros版/out/v1.1.7-日期/t3-ros.exe
+```
+
+`out/` 目录只用于本地编译产物，不提交 Git。源码、配置、测试和说明仍提交到仓库。
 
 ## HTML 离线预览
 
-离线入口位于 `test/cs/`。
+当前 HTML 预览目录为 `test/cs/`，入口包括：
 
-- `index.html` 是默认入口。
-- `普通版.html` 是普通版预览。
-- `ROS版.html` 是 ROS 2 版预览。
+- `test/cs/index.html`
+- `test/cs/普通版.html`
+- `test/cs/ROS版.html`
 
-离线预览只用于界面布局和交互检查，不连接真实设备、业务数据库或真实网络指令。
-
-正式前端与 HTML 预览使用两份独立源码。
-
-| 内容 | 正式前端 | HTML 预览 |
-| --- | --- | --- |
-| 页面模板和页面样式 | `shared/pages/` | `test/cs/pages/` |
-| 组件、逻辑和基础样式 | `shared/workbench/` | `test/cs/source/` |
-| 演示接口 | 不使用 | `test/cs/runtime/` |
-
-两份源码不跨目录引用。`devtools/html_preview/sync.mjs` 按原始字节双向同步以上两组源码，演示接口不参与同步。任一正式前端启动开发服务后会监听两侧变更，生产构建前也会同步。同一文件两侧改动不同，或已跟踪的文件缺失时，先停止同步并人工核对，不覆盖或自动删除文件。
-
-在任一正式前端目录使用以下命令。修改后先检查差异，没有开发服务时手动同步，再复核另一侧内容。按下文流程构建两版后检查离线资源。
-
-```powershell
-npm.cmd run html:status
-npm.cmd run html:sync
-```
-
-仅构建 HTML 版时，先停止两套正式前端的开发服务，再运行 `npm.cmd run html:build`。不要直接修改 `test/cs/assets/workbench.js`、`workbench.css`、同步基线 `sync-state.json` 和构建记录 `同步记录.json`。
-
-## 设备通信
-
-`shared/device/` 提供 `t3-device-link` Python 包，负责串口传输、设备状态、关节反馈、手爪控制、示教和事件处理。
-
-安装共用通信包可以使用可编辑安装。
-
-```powershell
-python -m pip install -e shared/device
-```
-
-正式设备通信需要明确使用串口模式，并经过连接、状态查询和安全检查后再执行运动指令。离线模拟器只用于软件流程和界面验证，不能代表真实机械臂的速度、误差或通信性能。
+离线预览只用于布局和交互检查，不连接真实设备、真实数据库或真实网络指令。页面源码与正式前端保持独立文件，通过 `devtools/html_preview/sync.mjs` 同步并检查，不手工修改生成的 `assets/workbench.js` 和 `assets/workbench.css`。
 
 ## 固件工程
 
-固件工程位于 `dummy/`。详细工具链、编译命令、烧录方式和输出文件要求见 [编译指南](编译指南.md)。
-
-固件归档目录遵循以下结构。
+固件工程位于 `dummy/`，详细工具链、编译命令、烧录方式和输出要求见 [编译指南](编译指南.md)。固件 Release 归档只放在根目录 `out/`：
 
 ```text
 out/
-├── 35/       35 子板固件
-├── 42/       42 子板固件
-└── ref/      REF 主控固件
+├── 35/
+├── 42/
+└── ref/
 ```
 
-每批 Release 固件需要同时保留 `.bin`、`.hex`、`.elf` 和 `.map` 文件，并核对文件哈希。临时编译文件放在各工程自己的 `build/` 目录中。
+每个批次保留同名的 `.bin`、`.hex`、`.elf`、`.map` 四个文件，不生成哈希文件；临时构建写入对应工程的 `build/`。
 
-## 测试与检查
+## 测试
 
-普通版后端测试。
+测试前先阅读 [AGENTS.md](AGENTS.md)，确认项目服务、端口和测试数据目录。离线页面测试不能替代 EXE 测试，软件接口返回成功也不能单独代替实机动作验收。
+
+Python 后端测试：
 
 ```powershell
-Set-Location host-pc/backend
+Set-Location '上位机开发/python/普通版/backend'
+python -m pytest tests -q
+
+Set-Location '../../ros版/backend'
 python -m pytest tests -q
 ```
 
-ROS 2 后端测试。
-
-```bash
-cd teach-studio
-python -m pytest backend/tests -q
-cd ros2_ws
-colcon test --packages-select robot_tests --event-handlers console_direct+
-colcon test-result --verbose
-```
-
-前端生产构建与离线校验。在项目根目录执行：
+Rust 后端和前端测试：
 
 ```powershell
-Set-Location host-pc/frontend
-npm.cmd run build
-Set-Location ../../teach-studio/frontend
-npm.cmd run build
-npm.cmd run html:check
+Set-Location '上位机开发/rust版/普通版/frontend'
+npm.cmd ci
+npm.cmd test
+Set-Location '../backend'
+cargo test --locked
 ```
 
-实机测试需要保留串口原始日志、事务记录、设备状态和故障注入信息。软件接口返回成功不能单独作为机械臂动作和视觉结果的验收依据。
-
-## 旧版上位机恢复资料
-
-`recovered/` 保存从旧版 DummyTOOL 程序恢复的源码、字节码、资源和离线校验结果。它用于历史行为对照和兼容性分析。恢复资料不能替代当前 `host-pc/` 或 `teach-studio/` 的正式运行入口。
+ROS 版使用对应的 `上位机开发/rust版/ros版/` 或 `上位机开发/python/ros版/` 目录执行同类检查；Python ROS 2 集成测试必须在已加载 ROS 2 工作空间的 Linux 环境运行。
 
 ## 相关文档
 
+- [项目规则](AGENTS.md)
 - [编译指南](编译指南.md)
 - [修改日志](修改日志.md)
+- [开发清单](开发清单/)
 - [HTML 预览说明](test/cs/使用说明.md)
-- [普通版后端说明](host-pc/backend/README.md)
-- [ROS 2 示教工作台说明](teach-studio/README.md)
-- [开发任务清单](开发清单/)
-
-项目中的本地构建产物、运行数据库、缓存和临时测试输出按照根目录 `.gitignore` 管理。修改代码、页面、固件或测试流程前，请先阅读 [AGENTS.md](AGENTS.md)。
+- [Python ROS 版说明](上位机开发/python/ros版/README.md)
+- [普通版后端说明](上位机开发/python/普通版/backend/README.md)

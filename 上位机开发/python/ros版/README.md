@@ -1,6 +1,6 @@
 # ROS 2 机械臂示教工作台
 
-版本：2.0.0。论文范围：ROS 2 通信与调度。
+版本：2.1.7。论文范围：ROS 2 通信与调度。
 
 本目录为 Python ROS 2 版。前端、后端、设备协议及 ROS 2 节点均由本目录独立提供。
 
@@ -29,9 +29,9 @@ python -m pip install -r backend/requirements-desktop.txt
 python backend/desktop.py
 ```
 
-默认桌面数据目录为 `%LOCALAPPDATA%\T3\python-ros2`，可通过 `T3_DATA_DIR` 指定。ROS 程序库由虚拟机上的网关独立保存。桌面窗口关闭前检查设备和任务状态，关闭窗口不停止 ROS 网关。
+默认桌面数据目录为 `%LOCALAPPDATA%\T3\python-ros\v2.1.7`，可通过 `T3_DATA_DIR` 指定。ROS 程序库由虚拟机上的网关独立保存。桌面窗口关闭前检查设备和任务状态，关闭窗口不停止 ROS 网关。
 
-从本版根目录执行 `.\build.ps1 -PythonExe 解释器路径`，生成 `artifacts/时间戳/T3ROS版.exe`。使用 `-Check` 只预检；已安装依赖、已构建前端时可分别传入 `-SkipInstall`、`-SkipFrontend`。使用 `-OutputDir` 指定输出目录，已有同名程序不会覆盖。
+从本版根目录执行 `.\build.ps1 -PythonExe 解释器路径`，生成 `out/v2.1.7-日期/T3ROS版.exe`。使用 `-Check` 只预检；已安装依赖、已构建前端时可分别传入 `-SkipInstall`、`-SkipFrontend`。使用 `-OutputDir` 指定新的输出目录，已有同名程序不会覆盖。
 
 自动化验收可指定 `--headless --port 0`，端口由系统分配，数据目录下的 `ready.json` 提供本次进程号、地址和退出凭据。写入操作应带本机页面的 `Origin`。退出使用 `POST /__desktop/shutdown`，请求头 `x-desktop-token` 取该会话凭据；忙碌时返回 409。
 
