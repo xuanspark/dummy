@@ -221,7 +221,7 @@ test('建议结果应生成 J1～J7 对应的加速度、电流和 PIDV 命令',
   assert.equal(result.commands.pid, '#SETPID 5 KP 321 KI 654 KD 987 KV 123')
 })
 
-test('手动选择不同硬件组合后建议值会使用组合调整系数', () => {
+test('手动选择不同硬件组合后 PIDV 建议保持保守幅度一致', () => {
   const baseProfile = getHardwareCombinationProfile(
     getJointProfile('J1'),
     MOTOR_OPTIONS[0],
@@ -252,7 +252,7 @@ test('手动选择不同硬件组合后建议值会使用组合调整系数', ()
     params,
   })
 
-  assert.notEqual(direct.next.kp, base.next.kp)
-  assert.notEqual(direct.next.kv, base.next.kv)
+  assert.equal(direct.next.kp, base.next.kp)
+  assert.equal(direct.next.kv, base.next.kv)
   assert.equal(direct.profile.currentLimitMax, 1.2)
 })

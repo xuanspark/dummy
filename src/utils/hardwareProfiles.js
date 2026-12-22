@@ -46,13 +46,12 @@ export function getHardwareCharacteristics({ motor, reducer, ratio = 1 } = {}) {
   const reducerCharacteristics = REDUCER_CHARACTERISTICS[reducer] || REDUCER_CHARACTERISTICS[REDUCER_OPTIONS[2]]
   const numericRatio = Number(ratio)
   const safeRatio = Number.isFinite(numericRatio) && numericRatio > 0 ? numericRatio : 1
-  const ratioPidFactor = safeRatio === 50 ? 1 : 1.2
-
   return {
     motorAccelerationFactor: motorCharacteristics.accelerationFactor,
     reducerEfficiency: reducerCharacteristics.efficiency,
     accelerationFactor: motorCharacteristics.accelerationFactor * reducerCharacteristics.efficiency,
-    pidFactor: motorCharacteristics.pidFactor * reducerCharacteristics.pidFactor * ratioPidFactor,
+    // PIDV 不根据硬件型号自动换算，安全值必须由实机逐轴验证。
+    pidFactor: 1,
     currentLimitMax: motorCharacteristics.currentLimitMax,
     ratio: safeRatio,
     outputSpeedFactor: 1 / safeRatio,
@@ -135,13 +134,15 @@ const common35Defaults = {
   kv: 80,
 }
 
-function createProfile(joint, motor, reducer, ratio, defaults, note) {
+function createProfile(joint, motor, reducer, ratio, defaults, note, firmwareReductionRatio = ratio, mappingWarning = '') {
   const hardware = getHardwareCharacteristics({ motor, reducer, ratio })
   return Object.freeze({
     joint,
     motor,
     reducer,
     ratio,
+    firmwareReductionRatio,
+    mappingWarning,
     currentLimitMax: hardware.currentLimitMax,
     hardware,
     tuningFactors: Object.freeze({
@@ -161,7 +162,16 @@ export const HARDWARE_PROFILES = Object.freeze({
   J4: createProfile('J4', '35 电机（28mm 型）', 'mini11-50', 50, common35Defaults, '小电机配 50:1 减速机，卡顿时先降低加速度和速度。'),
   J5: createProfile('J5', '35 电机（28mm 型）', 'mini8-50', 50, common35Defaults, '小电机配 50:1 减速机，卡顿时先降低加速度和速度。'),
   J6: createProfile('J6', '35 电机（28mm 型）', 'mini8-50', 50, common35Defaults, '小电机配 50:1 减速机，卡顿时先降低加速度和速度。'),
-  J7: createProfile('J7', '35 电机（28mm 型）', '无减速机', 1, common35Defaults, '直连关节没有减速机，速度和加速度变化更容易直接表现为抖动或噪声。'),
+  J7: createProfile(
+    'J7',
+    '35 电机（28mm 型）',
+    '无减速机',
+    1,
+    common35Defaults,
+    '直连关节没有减速机，速度和加速度变化更容易直接表现为抖动或噪声。',
+    8,
+    '机械描述为 1:1，但 REF StepHand 当前构造参数是 8，固件映射需要现场核对。',
+  ),
 })
 
 export function getJointProfile(joint) {

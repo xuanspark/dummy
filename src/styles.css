@@ -960,7 +960,7 @@ body {
 }
 
 .compact-hardware-reference {
-  overflow: hidden;
+  overflow: visible;
   padding: 3px 5px;
   border: 1px solid #bfd3df;
   border-radius: 4px;
@@ -968,8 +968,28 @@ body {
   background: #edf5f8;
   font-size: 9px;
   line-height: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.compact-formula-note,
+.compact-mapping-warning {
+  overflow: visible;
+  padding: 3px 5px;
+  border: 1px solid #bfd3df;
+  border-radius: 4px;
+  color: #4b6272;
+  background: #f4f9fb;
+  font-size: 9px;
+  line-height: 12px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.compact-mapping-warning {
+  border-color: #e0b98c;
+  color: #84562a;
+  background: #fff7ea;
 }
 
 .compact-empty {
@@ -1028,7 +1048,7 @@ body {
   display: grid;
   min-width: 0;
   min-height: 20px;
-  grid-template-columns: 1.2fr 0.8fr 0.8fr 0.8fr;
+  grid-template-columns: 0.9fr 0.8fr 0.8fr 0.8fr 0.8fr;
   gap: 6px;
   align-items: center;
   padding: 2px 7px;
@@ -1586,6 +1606,13 @@ body {
   border-radius: 4px;
   color: #245d7b;
   background: #e2f0f8;
+}
+
+.device-cache-message {
+  margin-top: 8px;
+  padding: 6px 8px;
+  color: #315a73;
+  background: #edf5f9;
 }
 
 .device-warning {

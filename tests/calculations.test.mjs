@@ -24,6 +24,34 @@ test('加速度计算会转换为固件子步单位并计算加速过程', () =>
   assert.equal(result.command, '#SETLIMIT 1 ACC 100')
 })
 
+test('ACC 按减速比换算为关节角速度和角加速度', () => {
+  const profile = getHardwareCombinationProfile(
+    getJointProfile('J1'),
+    MOTOR_OPTIONS[0],
+    REDUCER_OPTIONS[0],
+    50,
+  )
+  const { result } = calculateAcceleration({ node: 1, acceleration: 10, targetSpeed: 30, profile })
+
+  assert.equal(result.accelerationSubsteps, 512000)
+  assert.equal(result.jointAccelerationRps2, 0.2)
+  assert.equal(result.jointAccelerationDegPerSecondSquared, 72)
+  assert.equal(result.jointTargetSpeedRps, 0.6)
+  assert.equal(result.jointTargetSpeedDegPerSecond, 216)
+  assert.equal(result.jointDistance, 0.9)
+  assert.equal(result.jointDistanceDegrees, 324)
+})
+
+test('J7 机械直连按 1:1 计算，并保留固件映射提示', () => {
+  const profile = getJointProfile('J7')
+  const result = calculateAcceleration({ node: 7, acceleration: 10, targetSpeed: 30, profile }).result
+
+  assert.equal(result.reductionRatio, 1)
+  assert.equal(result.jointAccelerationDegPerSecondSquared, 3600)
+  assert.equal(result.jointTargetSpeedDegPerSecond, 10800)
+  assert.match(profile.mappingWarning, /StepHand/)
+})
+
 test('PIDV 参数会生成固件命令并提供范围占比', () => {
   const { errors, result } = calculatePidv({ node: 2, kp: 200, ki: 300, kd: 250, kv: 80 })
 
@@ -57,7 +85,35 @@ test('加速度计算会随电机、减速器和减速比换算机械端结果',
   assert.equal(j7.result.hardwareTargetSpeedRps, 30)
 })
 
-test('PIDV 参考值会随硬件组合变化但固件命令保留原始参数', () => {
+test('J1、J6、J7 使用减速比换算关节物理单位', () => {
+  const j1 = calculateAcceleration({
+    node: 1,
+    acceleration: 10,
+    targetSpeed: 20,
+    profile: getJointProfile('J1'),
+  })
+  const j6 = calculateAcceleration({
+    node: 6,
+    acceleration: 10,
+    targetSpeed: 20,
+    profile: getJointProfile('J6'),
+  })
+  const j7 = calculateAcceleration({
+    node: 7,
+    acceleration: 10,
+    targetSpeed: 20,
+    profile: getJointProfile('J7'),
+  })
+
+  assert.equal(j1.result.jointAccelerationDegPerSecondSquared, 72)
+  assert.equal(j6.result.jointAccelerationDegPerSecondSquared, 72)
+  assert.equal(j7.result.jointAccelerationDegPerSecondSquared, 3600)
+  assert.equal(j1.result.jointTargetSpeedDegPerSecond, 144)
+  assert.equal(j7.result.jointTargetSpeedDegPerSecond, 7200)
+  assert.match(getJointProfile('J7').mappingWarning, /REF StepHand/)
+})
+
+test('PIDV 不伪造硬件安全换算并保留固定点诊断', () => {
   const baseProfile = getHardwareCombinationProfile(
     getJointProfile('J1'),
     MOTOR_OPTIONS[0],
@@ -73,7 +129,10 @@ test('PIDV 参考值会随硬件组合变化但固件命令保留原始参数', 
   const base = calculatePidv({ node: 1, kp: 200, ki: 300, kd: 250, kv: 80, profile: baseProfile })
   const direct = calculatePidv({ node: 1, kp: 200, ki: 300, kd: 250, kv: 80, profile: directProfile })
 
-  assert.notEqual(base.result.hardwareKP, direct.result.hardwareKP)
+  assert.equal(base.result.hardwareKP, undefined)
+  assert.equal(direct.result.hardwareKP, undefined)
+  assert.match(base.result.pidSafetyNote, /不能仅凭电机和减速机型号计算/)
+  assert.match(base.result.fixedPointFormula.output, /KP/)
   assert.equal(base.result.command, '#SETPID 1 KP 200 KI 300 KD 250 KV 80')
   assert.equal(direct.result.command, base.result.command)
 })

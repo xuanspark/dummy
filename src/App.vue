@@ -273,6 +273,7 @@ function handleHardwareChange(field, value) {
   if (field === 'motor') selectedMotor.value = value
   if (field === 'reducer') selectedReducer.value = value
   if (field === 'ratio') tuningForm.reducerRatio = Number(value)
+  parameterSource.value = '手动编辑'
   const currentLimitMax = profileForAnalysis.value.currentLimitMax
   if (Number(tuningForm.currentLimit) > currentLimitMax) {
     tuningForm.currentLimit = currentLimitMax
@@ -282,6 +283,10 @@ function handleHardwareChange(field, value) {
   resetChat()
   analysisContextVersion += 1
   runAnalysis()
+}
+
+function markManualEdit() {
+  parameterSource.value = '手动编辑'
 }
 
 function normalizePort(port) {
@@ -374,8 +379,9 @@ async function disconnectHardware() {
     const payload = await disconnectDevice()
     applyDeviceStatus(payload)
     deviceStatus.connected = false
-    deviceSnapshot.value = null
-    deviceMessage.value = '实机已断开，当前使用离线参数'
+    deviceMessage.value = Object.keys(deviceParameterMemory.value.joints || {}).length
+      ? '实机已断开，仍保留本次回读缓存，可继续离线分析'
+      : '实机已断开，当前使用离线参数'
   } catch (error) {
     deviceMessage.value = error instanceof DeviceClientError
       ? error.message
@@ -788,6 +794,7 @@ function applyRecommendation() {
   if (!analysisResult.value) return
   previousSnapshot.value = { ...tuningForm }
   Object.assign(tuningForm, analysisResult.value.next)
+  parameterSource.value = '已应用建议'
   notice.value = '已应用建议值，原始参数仍可回退'
 }
 
@@ -797,6 +804,7 @@ function rollbackRecommendation() {
     return
   }
   Object.assign(tuningForm, previousSnapshot.value)
+  parameterSource.value = '回退参数'
   previousSnapshot.value = null
   notice.value = '已回退到应用建议前的参数'
 }
@@ -846,6 +854,7 @@ function loadPlan() {
     savedAt.value = record.savedAt || ''
     analysisResult.value = record.recommendation || null
     analysisSource.value = record.recommendation?.source || '本地分析'
+    parameterSource.value = '已载入记录'
     resetChat()
     notice.value = '已载入本机保存的调参记录'
   } catch {
@@ -989,7 +998,7 @@ onMounted(() => {
     <section class="compact-block compact-input-block" aria-label="当前参数和基础计算">
       <div class="compact-section-title">
         <strong>当前参数</strong>
-        <span>ACC、SPEED、CURRENT、PIDV</span>
+        <span>ACC、SPEED、CURRENT、PIDV · {{ parameterSource }} · {{ deviceCacheLabel }}</span>
         <button type="button" @click="applyProfileDefaults">恢复默认</button>
       </div>
       <div class="compact-input-layout">
@@ -997,7 +1006,7 @@ onMounted(() => {
           <label v-for="item in parameterFields" :key="item.field" class="compact-parameter-field">
             <span>{{ parameterLabel(item.field) }}</span>
             <div class="compact-input-unit">
-              <input :id="`parameter-${item.field}`" :name="item.field" v-model.number="tuningForm[item.field]" type="number" :min="parameterMin(item.field)" :max="parameterMax(item.field)" :step="item.step" />
+              <input :id="`parameter-${item.field}`" :name="item.field" v-model.number="tuningForm[item.field]" type="number" :min="parameterMin(item.field)" :max="parameterMax(item.field)" :step="item.step" @input="markManualEdit" />
               <b v-if="parameterUnit(item.field)">{{ parameterUnit(item.field) }}</b>
             </div>
             <em v-if="errorFor(item.field)">{{ errorFor(item.field) }}</em>
@@ -1009,19 +1018,21 @@ onMounted(() => {
             <span>实时更新</span>
           </div>
           <div v-if="accelerationState.result && pidvState.result" class="compact-result-grid">
-            <div><span>固件加速度</span><b>{{ formatNumber(accelerationState.result.accelerationSubsteps, 1) }}</b></div>
-            <div><span>机械端加速度</span><b>{{ formatNumber(accelerationState.result.hardwareAccelerationSubsteps, 1) }}</b></div>
-            <div><span>固件目标速度</span><b>{{ formatNumber(accelerationState.result.targetSpeedSubsteps, 1) }}</b></div>
-            <div><span>机械端目标速度</span><b>{{ formatNumber(accelerationState.result.hardwareTargetSpeedSubsteps, 1) }}</b></div>
+            <div><span>固件 ACC 子步/s²</span><b>{{ formatNumber(accelerationState.result.accelerationSubsteps, 1) }}</b></div>
+            <div><span>关节 ACC °/s²</span><b>{{ formatNumber(accelerationState.result.jointAccelerationDegPerSecondSquared, 3) }}</b></div>
+            <div><span>固件 SPEED 子步/s</span><b>{{ formatNumber(accelerationState.result.targetSpeedSubsteps, 1) }}</b></div>
+            <div><span>关节目标速度 °/s</span><b>{{ formatNumber(accelerationState.result.jointTargetSpeedDegPerSecond, 3) }}</b></div>
             <div><span>固件达到目标</span><b>{{ formatNumber(accelerationState.result.rampTime, 3) }} 秒</b></div>
-            <div><span>机械端达到目标</span><b>{{ formatNumber(accelerationState.result.hardwareRampTime, 3) }} 秒</b></div>
-            <div><span>固件加速距离</span><b>{{ formatNumber(accelerationState.result.distance, 3) }} 圈</b></div>
-            <div><span>机械端加速距离</span><b>{{ formatNumber(accelerationState.result.hardwareDistance, 3) }} 圈</b></div>
+            <div><span>减速比</span><b>{{ accelerationState.result.reductionRatio }}:1</b></div>
+            <div><span>电机加速距离</span><b>{{ formatNumber(accelerationState.result.distance, 3) }} 圈</b></div>
+            <div><span>关节加速距离</span><b>{{ formatNumber(accelerationState.result.jointDistanceDegrees, 3) }} °</b></div>
           </div>
           <div v-if="accelerationState.result && pidvState.result" class="compact-command-list">
             <div class="compact-command-row"><code>{{ accelerationState.result.command }}</code><button type="button" @click="copyText(accelerationState.result.command)">复制</button></div>
             <div class="compact-command-row"><code>{{ pidvState.result.command }}</code><button type="button" @click="copyText(pidvState.result.command)">复制</button></div>
-            <div class="compact-hardware-reference">硬件参考 PIDV：KP {{ pidvState.result.hardwareKP }} · KI {{ pidvState.result.hardwareKI }} · KD {{ pidvState.result.hardwareKD }} · KV {{ pidvState.result.hardwareKV }}</div>
+            <div class="compact-hardware-reference">{{ pidvState.result.pidSafetyNote }}</div>
+            <div class="compact-formula-note">固件定点公式：eP=clamp(goal-actual,±3200)，eV=clamp((goalVel-actualVel)&gt;&gt;7,±4000)，KV 参与积分累计，输出再限制在 ±CURRENT。</div>
+            <div v-if="profileForAnalysis.mappingWarning" class="compact-mapping-warning">{{ profileForAnalysis.mappingWarning }}</div>
           </div>
           <span v-else class="compact-empty">请输入合法参数</span>
         </div>
@@ -1039,14 +1050,15 @@ onMounted(() => {
       </div>
       <div v-if="analysisResult" class="compact-recommendation-body">
         <div class="compact-warning" :title="analysisResult.warning">{{ analysisResult.warning }}</div>
-        <div class="compact-recommendation-caption">PIDV 参数建议，未变化项显示“保持”</div>
+        <div class="compact-recommendation-caption">{{ analysisSource }} 已自动填入建议值。实机缓存用于对比，建议不会自动写入控制板。</div>
         <div class="compact-change-table">
-          <div class="compact-change-row compact-change-header"><span>参数</span><span>原值</span><span>建议值</span><span>方向</span></div>
+          <div class="compact-change-row compact-change-header"><span>参数</span><span>实机值</span><span>当前值</span><span>建议值</span><span>建议差异</span></div>
           <div v-for="change in recommendationRows" :key="change.field" class="compact-change-row">
             <span>{{ change.label }}</span>
+            <b>{{ change.actual === undefined ? '未读取' : change.actual }}</b>
             <b>{{ change.before }}</b>
             <b class="compact-after-value">{{ change.after }}</b>
-            <span>{{ change.direction }}<template v-if="change.direction !== '保持'">{{ Math.abs(Number(change.delta)) }}</template></span>
+            <span>{{ change.actualDelta === null ? '—' : (change.actualDelta > 0 ? '+' : '') + change.actualDelta }}</span>
           </div>
         </div>
         <div class="compact-recommendation-actions">
@@ -1118,6 +1130,7 @@ onMounted(() => {
           <button type="button" :disabled="deviceLoading || !deviceSnapshot" @click="loadHardwareParameters">载入当前节点</button>
         </div>
         <div v-if="deviceMessage" class="device-message" role="status">{{ deviceMessage }}</div>
+        <div class="device-cache-message" role="status">{{ deviceCacheLabel }}。切换节点会直接读取对应缓存，点击“读取参数”才会刷新全部节点。</div>
         <div v-if="deviceSnapshot?.warnings?.length" class="device-warning">
           {{ deviceSnapshot.warnings.slice(0, 2).join('；') }}
         </div>
