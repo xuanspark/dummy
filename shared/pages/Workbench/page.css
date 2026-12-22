@@ -36,6 +36,7 @@
 }
 
 .test-block-one {
+  position: relative;
   display: grid;
   grid-template-columns: max-content max-content minmax(0, 1fr) max-content;
   column-gap: 3.33px;
@@ -45,6 +46,17 @@
   background: #eaf1f8;
   line-height: 16px;
   white-space: nowrap;
+}
+
+.test-window-drag-handle {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.test-block-one > :not(.test-window-drag-handle) {
+  position: relative;
+  z-index: 1;
 }
 
 .test-block-one button,
@@ -92,11 +104,13 @@
 }
 
 .test-brand-mark {
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
+  display: block;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
   border-radius: 7px;
   object-fit: contain;
+  object-position: center;
 }
 
 .test-project-name {

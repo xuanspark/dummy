@@ -1,6 +1,7 @@
   <div class="prototype-stage" :data-edition="edition">
     <main class="workbench-shell" aria-label="机械臂工作台" :inert="Boolean(bench.dialog.value)">
       <section class="test-block test-block-one" aria-label="品牌、导航与节点状态">
+        <div class="test-window-drag-handle pywebview-drag-region" aria-hidden="true"></div>
         <div class="test-brand pywebview-drag-region">
           <img class="test-brand-mark" :src="'/assets/robot-arm.svg'" alt="多轴机械臂" />
           <div class="test-brand-copy">
