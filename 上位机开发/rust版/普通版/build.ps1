@@ -26,7 +26,7 @@ function Start-DevBackend {
     cargo.exe build --locked --no-default-features --bin $binary --manifest-path "$api\Cargo.toml" -j $Jobs
     if ($LASTEXITCODE) { throw '开发后端构建失败' }
     if (-not $env:T3_DATA_DIR) {
-        $env:T3_DATA_DIR = Join-Path $env:LOCALAPPDATA "T3\$binary"
+        $env:T3_DATA_DIR = Join-Path $env:LOCALAPPDATA "T3\rust-local\v$version"
     }
     $exe = Join-Path $env:CARGO_TARGET_DIR "debug\$binary.exe"
     $service = Start-Process -FilePath $exe -ArgumentList '--headless', '--port', "$port" -WorkingDirectory $api -WindowStyle Hidden -PassThru

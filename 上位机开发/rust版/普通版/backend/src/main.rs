@@ -11,6 +11,19 @@ use axum::{
 };
 use std::{env, path::PathBuf};
 
+const DATA_NAMESPACE: &str = "rust-local";
+
+fn default_data_directory() -> Result<PathBuf, Box<dyn std::error::Error>> {
+    let root = env::var_os("LOCALAPPDATA")
+        .map(PathBuf::from)
+        .or_else(|| env::var_os("HOME").map(PathBuf::from))
+        .ok_or("无法确定本机数据目录")?;
+    Ok(root
+        .join("T3")
+        .join(DATA_NAMESPACE)
+        .join(format!("v{}", env!("CARGO_PKG_VERSION"))))
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let graphical = cfg!(feature = "desktop") && !env::args().any(|arg| arg == "--headless");
     let port = match env::args().skip_while(|arg| arg != "--port").nth(1) {
@@ -18,11 +31,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         None if graphical => 0,
         None => API_PORT,
     };
-    let data = match env::var_os("T3_DATA_DIR") {
-        Some(dir) => PathBuf::from(dir),
-        None if cfg!(feature = "desktop") => PathBuf::from(env::var("LOCALAPPDATA")?)
-            .join("T3").join(env!("CARGO_PKG_NAME")),
-        None => PathBuf::from("data"),
+    let data = if graphical {
+        default_data_directory()?
+    } else {
+        env::var_os("T3_DATA_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from("data"))
     };
     std::fs::create_dir_all(&data)?;
     let data = data.canonicalize()?;
@@ -62,6 +76,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("{url}");
     runtime.block_on(service)??;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::default_data_directory;
+
+    #[test]
+    fn default_directory_contains_product_and_version() {
+        let path = default_data_directory().expect("本机应有可用数据目录");
+        assert!(path.ends_with(std::path::Path::new("T3/rust-local/v1.0.14")));
+    }
 }
 
 use t3_serial as backend;

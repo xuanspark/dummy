@@ -5,6 +5,8 @@ from app.main import create_app
 
 
 EDITION = "local"
+APP_VERSION = "3.0.14"
+DATA_NAMESPACE = "python-local"
 TITLE = "T3 机械臂控制台 · 普通版"
 
 

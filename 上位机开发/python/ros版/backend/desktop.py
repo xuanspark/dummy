@@ -15,13 +15,19 @@ import time
 
 import uvicorn
 
-from desktop_backend import EDITION, TITLE
+from desktop_backend import APP_VERSION, DATA_NAMESPACE, EDITION, TITLE
 from desktop_service import create_service
 
 
-def data_directory():
-    fallback = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "T3" / f"python-{EDITION}"
-    return Path(os.environ.get("T3_DATA_DIR") or fallback).expanduser().resolve()
+def data_directory(headless=False):
+    fallback = (
+        Path(os.environ.get("LOCALAPPDATA") or Path.home())
+        / "T3"
+        / DATA_NAMESPACE
+        / f"v{APP_VERSION}"
+    )
+    override = os.environ.get("T3_DATA_DIR") if headless else None
+    return Path(override or fallback).expanduser().resolve()
 
 
 @contextmanager
@@ -156,7 +162,7 @@ def main():
     parser.add_argument("--port", type=int, default=0, help="本机端口，默认由系统分配")
     options = parser.parse_args()
     try:
-        directory = data_directory()
+        directory = data_directory(options.headless)
         directory.mkdir(parents=True, exist_ok=True)
         logging.basicConfig(filename=directory / "desktop.log", encoding="utf-8", level=logging.WARNING)
         if not 0 <= options.port <= 65535:
