@@ -37,7 +37,7 @@
 
 .test-block-one {
   display: grid;
-  grid-template-columns: minmax(170px, 184px) 120px minmax(0, 1fr) 64px;
+  grid-template-columns: minmax(170px, 184px) 160px minmax(0, 1fr) 64px;
   column-gap: 6px;
   app-region: drag;
   -webkit-app-region: drag;
@@ -105,6 +105,8 @@
 }
 
 .test-navigation {
+  width: 152px;
+  min-width: 152px;
   margin: 0 auto;
   height: 24px;
   border-radius: 5px;
@@ -113,8 +115,9 @@
 }
 
 .test-navigation-item {
+  flex: 0 0 76px;
   height: 100%;
-  width: 72px;
+  width: 76px;
   padding: 0;
   border: 0;
   border-radius: 5px;
