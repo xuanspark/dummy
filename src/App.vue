@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import packageInfo from '../package.json'
+import multiAxisRobotLogo from '../logo/多轴机械臂.svg'
 import {
   HARDWARE_PRESETS,
   JOINT_OPTIONS,
@@ -75,6 +76,7 @@ const chatLoading = ref(false)
 const showAiSettings = ref(false)
 const isMinimized = ref(false)
 const windowStatus = ref('')
+const activeHeaderTab = ref('motion')
 const aiTestLoading = ref(false)
 const aiTestMessage = ref('')
 const aiModelsLoading = ref(false)
@@ -94,6 +96,15 @@ const deviceStatus = reactive({
   baudrate: 115200,
   sampledAt: '',
 })
+
+const nodeStatusItems = computed(() => JOINT_OPTIONS.map((joint) => ({
+  joint,
+  state: joint === selectedJoint.value
+    ? 'active'
+    : deviceStatus.connected
+      ? 'ready'
+      : 'idle',
+})))
 
 const tuningForm = reactive({
   reducerRatio: 50,
@@ -859,14 +870,44 @@ onMounted(() => {
   <main class="app-shell">
     <header class="compact-block compact-header">
       <div class="compact-brand">
-        <span class="compact-brand-mark">◆</span>
-        <strong>机械臂参数计算器</strong>
-        <small>v{{ packageInfo.version }}</small>
+        <img class="compact-brand-mark" :src="multiAxisRobotLogo" alt="机械臂" />
+        <span class="compact-brand-copy">
+          <strong>机械臂工作台</strong>
+          <small>参数计算器 · v{{ packageInfo.version }}</small>
+        </span>
       </div>
-      <div class="compact-header-status">
-        <span class="status-dot"></span>
-        <span>{{ analysisSource }}</span>
-        <b>{{ selectedJoint }}</b>
+      <nav class="compact-header-tabs" aria-label="工作台功能">
+        <button
+          type="button"
+          class="compact-header-tab"
+          :class="{ active: activeHeaderTab === 'motion' }"
+          :aria-current="activeHeaderTab === 'motion' ? 'page' : undefined"
+          @click="activeHeaderTab = 'motion'"
+        >运动控制</button>
+        <button
+          type="button"
+          class="compact-header-tab"
+          :class="{ active: activeHeaderTab === 'teaching' }"
+          :aria-current="activeHeaderTab === 'teaching' ? 'page' : undefined"
+          @click="activeHeaderTab = 'teaching'"
+        >示教控制</button>
+      </nav>
+      <div class="compact-header-node-status" aria-label="节点状态">
+        <span class="compact-node-status-title">节点状态</span>
+        <span
+          v-for="item in nodeStatusItems"
+          :key="item.joint"
+          class="compact-node-status-item"
+          :class="item.state"
+          :title="`${item.joint} ${item.state === 'active' ? '当前节点' : item.state === 'ready' ? '已连接' : '待机'}`"
+        >
+          <i aria-hidden="true"></i>
+          <b>{{ item.joint }}</b>
+        </span>
+        <span class="compact-header-status" :title="analysisSource">
+          <span class="status-dot"></span>
+          <span>{{ analysisSource }}</span>
+        </span>
       </div>
       <div class="compact-header-actions">
         <button type="button" @click="openDevicePanel">实机读取</button>
