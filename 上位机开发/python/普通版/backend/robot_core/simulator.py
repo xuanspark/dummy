@@ -63,6 +63,17 @@ class SimulatedRobot:
             self.teaching = enabled
             self.enabled = target != "DRAG"
 
+    def jog(self, point):
+        point.validate()
+        with self.lock:
+            if self.teaching or not self.enabled:
+                raise ValueError("设备未就绪，不能执行滑动条运动")
+            self.joints = list(point.joints_deg)
+            if point.hand_action != "none":
+                self.hand_percent = float(100 if point.hand_action == "open" else 0 if point.hand_action == "close" else point.hand_percent)
+            self.commands.append(motion_command(point, 1.0))
+        return {"accepted": True, "message": "滑动条运动命令已发送，可继续调整"}
+
     def execute(self, point, speed_scale, control):
         with self.lock:
             if self.active or self.teaching or not self.enabled:

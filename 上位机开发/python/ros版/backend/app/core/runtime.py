@@ -24,6 +24,12 @@ class LocalRuntime:
         with self.lock:
             return {**self.device.snapshot(), "runtime": self.mode, "active_task_id": self.active_id}
 
+    def jog(self, snapshot):
+        point = Point(**snapshot)
+        point.validate()
+        with self.lock:
+            return self.device.jog(point)
+
     def device_operation(self, operation, payload):
         if operation == "teach_point" and self.mode == "local_simulation":
             return self.device.teach_point()

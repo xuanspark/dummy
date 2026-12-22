@@ -91,7 +91,7 @@ class SerialLink:
                 self.pending.pop(identifier, None)
             raise ConnectionError(f"串口发送失败：{exc}") from exc
 
-    def finish(self, item, timeout: float = 8):
+    def finish(self, item, timeout: float = 8, *, allow_replaced=False):
         try:
             if not item["done"].wait(timeout):
                 self.record("error", f"事务 {item['id']} 超时；结果待核对，未自动重发",
@@ -108,8 +108,14 @@ class SerialLink:
             with self.lock:
                 self.pending.pop(item["id"], None)
 
-    def request(self, command, timeout: float = 8, *, source="operation"):
-        return self.finish(self.begin(command, source=source), timeout)
+    def request(self, command, timeout: float = 8, *, source="operation", allow_replaced=False):
+        return self.finish(self.begin(command, source=source), timeout, allow_replaced=allow_replaced)
+
+    def cancel(self, item, reason="replaced"):
+        with self.lock:
+            if item["id"] in self.pending:
+                item["error"] = reason
+                item["done"].set()
 
     def discard(self, item):
         with self.lock:

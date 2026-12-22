@@ -8,6 +8,11 @@ from app.schemas.teach import PointBody
 router = APIRouter(prefix="/api")
 
 
+@router.post("/motion/jog", status_code=202)
+def jog(body: PointBody, request: Request):
+    return request.app.state.runtime.jog(body.model_dump())
+
+
 @router.post("/motion", status_code=202)
 def move(body: PointBody, request: Request):
     point = body.model_dump()

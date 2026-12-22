@@ -145,6 +145,8 @@ class SerialRobot:
         self.link: DeviceTransport | None = None
         self.lock = threading.RLock()
         self.operation_lock = threading.Lock()
+        self.jog_lock = threading.Lock()
+        self.jog_item = None
         self.refresh_lock = threading.RLock()
         self.stop_event = threading.Event()
         self.reference = False
@@ -544,6 +546,49 @@ class SerialRobot:
         if (state["teaching"] != enabled or state["teach_mode"] != target or
                 state["enabled"] != (target != "DRAG") or state["state"] != ("TEACHING" if enabled else "NORMAL")):
             raise ValueError("示教状态与请求不一致，请核对设备")
+
+    def jog(self, point):
+        point.validate()
+        state = self.refresh()
+        arm_nodes = [node for node in state.get("nodes", []) if node["id"] <= 6]
+        if (self.review_required or state["teaching"] or not state["enabled"] or
+                state["fault"] != "none" or state["state"] != "NORMAL" or
+                [node["id"] for node in arm_nodes] != list(range(1, 7)) or
+                any(not node["online"] for node in arm_nodes)):
+            raise ValueError("设备未就绪，不能执行滑动条运动")
+        if point.hand_action != "none":
+            check_hand_ready(state)
+            if point.hand_action == "percent" and not self.reference:
+                raise ValueError("J7 开度参考未就绪")
+        joints = [finite(value, *bounds) for value, bounds in zip(point.joints_deg, JOINT_LIMITS)]
+        speed = finite(point.speed, 0.01, 100)
+        values = [*(f"{value:.2f}" for value in joints)]
+        if point.hand_action == "percent":
+            values.append(f"1:{round(point.hand_percent)}")
+        elif point.hand_action == "open":
+            values.append("1")
+        elif point.hand_action == "close":
+            values.append("0")
+        values.append(f"{speed:.2f}")
+        command = "&" + ",".join(values)
+        with self.jog_lock:
+            if self.jog_item is not None:
+                self.link.cancel(self.jog_item, "replaced")
+            self.jog_item = self.link.begin(command, source="jog")
+            item = self.jog_item
+            threading.Thread(target=self._collect_jog, args=(item,), daemon=True).start()
+        return {"accepted": True, "message": "滑动条运动命令已发送，可继续调整", "command": command}
+
+    def _collect_jog(self, item):
+        try:
+            self.link.finish(item, timeout=90, allow_replaced=True)
+        except (ConnectionError, TimeoutError, ValueError) as error:
+            if str(error) != "replaced":
+                self.review_required = True
+        finally:
+            with self.jog_lock:
+                if self.jog_item is item:
+                    self.jog_item = None
 
     def execute(self, point, speed_scale, control):
         if not self.operation_lock.acquire(blocking=False):

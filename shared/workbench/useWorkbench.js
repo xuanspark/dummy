@@ -218,10 +218,10 @@ export function useWorkbench(edition, backendName = '') {
     if (controlBusy.value) return
     controlBusy.value = true
     try {
-      const identifier = state.status.active_task_id || null
+      const emergency = controls.value.emergency
+      const identifier = emergency ? null : (state.status.active_task_id || null)
       if (value === 'resume') {
         const before = state.status
-        const emergency = controls.value.emergency
         if (!await confirm(emergency ? '解除急停' : '继续已暂停动作', emergency
           ? '请核对故障已处理、手已离开运动区且没有残留动作或队列。解除急停不等于重新开始程序；程序不会自动重放。'
           : '将继续当前暂停的动作或任务，请确认已松手且运动区域安全。')) return
