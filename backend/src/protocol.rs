@@ -254,41 +254,58 @@ fn parse_limits(lines: &[String]) -> Result<ParsedLimits, String> {
     let mut values = BTreeMap::new();
     for line in &lines[1..lines.len() - 1] {
         let fields: Vec<_> = line.split_whitespace().collect();
-        if fields.len() != 4 || fields[0] != "LIMIT" {
+        if fields.len() < 3 || fields[0] != "LIMIT" {
             return Err(format!("运动限制回执格式异常：{line}"));
         }
         let node = tagged(fields[1], "NODE")
             .ok_or_else(|| format!("运动限制节点字段异常：{line}"))?
             .parse::<u8>()
             .map_err(|_| format!("运动限制节点编号异常：{line}"))?;
-        if !(1..=7).contains(&node)
-            || !fields[2].contains(':')
-            || !fields[3].starts_with("APPLIED:")
-        {
+        if !(1..=7).contains(&node) {
             return Err(format!("运动限制节点或字段异常：{line}"));
         }
-        let (field, configured) = fields[2]
-            .split_once(':')
-            .ok_or_else(|| format!("运动限制数值字段异常：{line}"))?;
-        if !LIMIT_FIELDS.contains(&field) {
-            return Err(format!("运动限制字段不受支持：{line}"));
-        }
-        let configured =
-            finite_number(configured).ok_or_else(|| format!("运动限制配置值无效：{line}"))?;
-        let applied = finite_number(fields[3].trim_start_matches("APPLIED:"))
-            .ok_or_else(|| format!("运动限制生效值无效：{line}"))?;
-        let key = (node, field.to_string());
-        if values
-            .insert(
-                key,
-                LimitValue {
-                    configured,
-                    applied,
-                },
-            )
-            .is_some()
-        {
-            return Err(format!("运动限制字段重复：{line}"));
+        let mut index = 2;
+        while index < fields.len() {
+            let (field, raw_value) = fields[index]
+                .split_once(':')
+                .ok_or_else(|| format!("运动限制数值字段异常：{line}"))?;
+            if !LIMIT_FIELDS.contains(&field) {
+                return Err(format!("运动限制字段不受支持：{line}"));
+            }
+
+            let (configured_text, applied_text, consumed) =
+                if let Some((configured, applied)) = raw_value.split_once('/') {
+                    (configured, applied, 1)
+                } else if fields
+                    .get(index + 1)
+                    .is_some_and(|value| value.starts_with("APPLIED:"))
+                {
+                    (
+                        raw_value,
+                        fields[index + 1].trim_start_matches("APPLIED:"),
+                        2,
+                    )
+                } else {
+                    return Err(format!("运动限制字段缺少生效值：{line}"));
+                };
+            let configured = finite_number(configured_text)
+                .ok_or_else(|| format!("运动限制配置值无效：{line}"))?;
+            let applied =
+                finite_number(applied_text).ok_or_else(|| format!("运动限制生效值无效：{line}"))?;
+            let key = (node, field.to_string());
+            if values
+                .insert(
+                    key,
+                    LimitValue {
+                        configured,
+                        applied,
+                    },
+                )
+                .is_some()
+            {
+                return Err(format!("运动限制字段重复：{line}"));
+            }
+            index += consumed;
         }
     }
     let expected = (1..=7)
@@ -315,35 +332,30 @@ fn parse_pid(lines: &[String]) -> Result<ParsedPid, String> {
     let mut values = BTreeMap::new();
     let mut node = None;
     for line in &lines[..lines.len() - 1] {
-        if let Some(header) = line.strip_prefix('J') {
-            let (number, state) = header
-                .split_once(' ')
-                .ok_or_else(|| format!("PID 节点头格式异常：{line}"))?;
-            let number = number
-                .parse::<u8>()
-                .map_err(|_| format!("PID 节点编号异常：{line}"))?;
-            if !(1..=7).contains(&number) || state.trim() != "OL:" {
+        let fields: Vec<_> = line.split_whitespace().collect();
+        if fields.first().is_some_and(|value| value.starts_with('J')) {
+            if fields.len() < 2 {
+                return Err(format!("PID 节点头格式异常：{line}"));
+            }
+            let number = fields[0]
+                .strip_prefix('J')
+                .and_then(|value| value.parse::<u8>().ok())
+                .ok_or_else(|| format!("PID 节点编号异常：{line}"))?;
+            if !(1..=7).contains(&number) || fields[1].trim_end_matches(':') != "OL" {
                 return Err(format!("PID 节点离线或格式异常：{line}"));
             }
             node = Some(number);
+            for field in &fields[2..] {
+                insert_pid_value(&mut values, number, field, line)?;
+            }
             continue;
         }
-        let (field, value) = line
-            .split_once(':')
-            .ok_or_else(|| format!("PID 参数格式异常：{line}"))?;
-        if !PID_FIELDS.contains(&field) {
-            return Err(format!("PID 字段不受支持：{line}"));
-        }
+
         let node_number = node.ok_or_else(|| format!("PID 参数缺少节点头：{line}"))?;
-        let value = value
-            .parse::<i64>()
-            .map_err(|_| format!("PID 数值无效：{line}"))?;
-        if values
-            .insert((node_number, field.to_string()), value)
-            .is_some()
-        {
-            return Err(format!("PID 字段重复：{line}"));
+        if fields.len() != 1 {
+            return Err(format!("PID 参数格式异常：{line}"));
         }
+        insert_pid_value(&mut values, node_number, fields[0], line)?;
     }
     let expected = (1..=7)
         .flat_map(|number| {
@@ -356,6 +368,27 @@ fn parse_pid(lines: &[String]) -> Result<ParsedPid, String> {
         return Err("PID 回执缺少节点或参数字段".into());
     }
     Ok(ParsedPid { values })
+}
+
+fn insert_pid_value(
+    values: &mut BTreeMap<(u8, String), i64>,
+    node: u8,
+    token: &str,
+    line: &str,
+) -> Result<(), String> {
+    let (field, value) = token
+        .split_once(':')
+        .ok_or_else(|| format!("PID 参数格式异常：{line}"))?;
+    if !PID_FIELDS.contains(&field) {
+        return Err(format!("PID 字段不受支持：{line}"));
+    }
+    let value = value
+        .parse::<i64>()
+        .map_err(|_| format!("PID 数值无效：{line}"))?;
+    if values.insert((node, field.to_string()), value).is_some() {
+        return Err(format!("PID 字段重复：{line}"));
+    }
+    Ok(())
 }
 
 fn numeric_parameter(value: &LimitValue, minimum: f64, maximum: f64) -> NumericParameter {
@@ -452,6 +485,26 @@ mod tests {
         lines
     }
 
+    fn compact_limit_lines() -> Vec<String> {
+        let mut lines = vec!["GetLimit Begin STATE:NORMAL".into()];
+        for node in 1..=7 {
+            lines.push(format!(
+                "LIMIT NODE:{node} ACC:10.00/10.00 SPEED:30.00/0.01 CURRENT:2.00/2.00"
+            ));
+        }
+        lines.push("GetLimit End".into());
+        lines
+    }
+
+    fn compact_pid_lines() -> Vec<String> {
+        let mut lines = Vec::new();
+        for node in 1..=7 {
+            lines.push(format!("J{node} OL KP:1200 KI:250 KD:300 KV:105"));
+        }
+        lines.push("GetPid OK STATE:NORMAL".into());
+        lines
+    }
+
     #[test]
     fn parses_complete_parameter_snapshot_and_prefers_applied_values() {
         let snapshot = parse_parameters(
@@ -466,6 +519,29 @@ mod tests {
         assert_eq!(snapshot.joints["J1"].acceleration.value, 95.0);
         assert_eq!(snapshot.joints["J7"].kp.value, 200);
         assert!(snapshot.warnings.is_empty());
+    }
+
+    #[test]
+    fn parses_compact_hardware_parameter_snapshot() {
+        let snapshot = parse_parameters(
+            &compact_limit_lines(),
+            &compact_pid_lines(),
+            "now".into(),
+            "session".into(),
+            "COM3".into(),
+            115200,
+        )
+        .expect("compact hardware response should parse");
+        assert_eq!(snapshot.joints["J1"].acceleration.configured, 10.0);
+        assert_eq!(snapshot.joints["J1"].acceleration.value, 10.0);
+        assert_eq!(snapshot.joints["J1"].speed.value, 0.01);
+        assert_eq!(snapshot.joints["J7"].current_limit.applied, 2.0);
+        assert_eq!(snapshot.joints["J1"].kp.value, 1200);
+        assert_eq!(snapshot.joints["J7"].kv.value, 105);
+        assert!(snapshot
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("J4 CURRENT")));
     }
 
     #[test]

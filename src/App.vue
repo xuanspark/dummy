@@ -363,6 +363,27 @@ function getDeviceJointParameters(snapshot) {
     || null
 }
 
+const deviceParameterRows = computed(() => {
+  const joints = deviceSnapshot.value?.joints || deviceSnapshot.value?.parameters?.joints || {}
+  return Object.entries(joints)
+    .map(([joint, parameters]) => ({ joint, ...parameters }))
+    .sort((left, right) => left.joint.localeCompare(right.joint, undefined, { numeric: true }))
+})
+
+function formatDeviceParameter(value) {
+  if (value && typeof value === 'object') {
+    const configured = value.configured
+    const applied = value.applied
+    if (configured !== undefined && applied !== undefined) {
+      const configuredText = formatNumber(configured)
+      const appliedText = formatNumber(applied)
+      return `${configuredText}/${appliedText}`
+    }
+    if (value.value !== undefined) return formatNumber(value.value)
+  }
+  return value === undefined || value === null ? '—' : formatNumber(value)
+}
+
 async function readHardwareParameters() {
   if (!deviceStatus.connected) {
     deviceMessage.value = '请先连接实机，再读取参数'
@@ -1062,6 +1083,29 @@ onMounted(() => {
         <div v-if="deviceMessage" class="device-message" role="status">{{ deviceMessage }}</div>
         <div v-if="deviceSnapshot?.warnings?.length" class="device-warning">
           {{ deviceSnapshot.warnings.slice(0, 2).join('；') }}
+        </div>
+        <div v-if="deviceParameterRows.length" class="device-readout">
+          <strong>完整回读（配置值/生效值）</strong>
+          <div class="device-readout-grid" role="table" aria-label="实机参数回读结果">
+            <span class="device-readout-head">节点</span>
+            <span class="device-readout-head">ACC</span>
+            <span class="device-readout-head">SPEED</span>
+            <span class="device-readout-head">CURRENT</span>
+            <span class="device-readout-head">KP</span>
+            <span class="device-readout-head">KI</span>
+            <span class="device-readout-head">KD</span>
+            <span class="device-readout-head">KV</span>
+            <template v-for="row in deviceParameterRows" :key="row.joint">
+              <span>{{ row.joint }}</span>
+              <span>{{ formatDeviceParameter(row.acceleration) }}</span>
+              <span>{{ formatDeviceParameter(row.speed) }}</span>
+              <span>{{ formatDeviceParameter(row.currentLimit) }}</span>
+              <span>{{ formatDeviceParameter(row.kp) }}</span>
+              <span>{{ formatDeviceParameter(row.ki) }}</span>
+              <span>{{ formatDeviceParameter(row.kd) }}</span>
+              <span>{{ formatDeviceParameter(row.kv) }}</span>
+            </template>
+          </div>
         </div>
         <p class="device-safety-note">读取结果会保留配置值和生效值。发现缺失、重复或越界字段时，只展示并提示，不会直接沿用异常值。</p>
       </section>

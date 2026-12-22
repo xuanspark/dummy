@@ -1593,6 +1593,45 @@ body {
   background: #fff5d9;
 }
 
+.device-readout {
+  margin-top: 8px;
+  padding: 7px 8px;
+  border: 1px solid #c7dbe5;
+  border-radius: 4px;
+  color: #315a73;
+  background: #fff;
+  font-size: 9px;
+}
+
+.device-readout > strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+}
+
+.device-readout-grid {
+  display: grid;
+  grid-template-columns: 34px repeat(7, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.device-readout-grid > span {
+  min-width: 0;
+  padding: 3px 2px;
+  border-top: 1px solid #e3edf2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-readout-grid > .device-readout-head {
+  border-top: 0;
+  color: #527188;
+  font-weight: 700;
+}
+
 .device-safety-note {
   margin: 9px 0 0;
   padding: 6px 8px;
