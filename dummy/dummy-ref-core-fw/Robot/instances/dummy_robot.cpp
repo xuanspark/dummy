@@ -321,11 +321,31 @@ bool DummyRobot::Disable()
 }
 bool DummyRobot::DisableForMaintenance()
 {
-    if (robotState != STATE_NORMAL || armMotionActive || taskActive) return false;
+    // 当前 !DISABLE 命令本身会占用一个 taskActive 和 scheduledActions 槽位，不能把它当成并发任务拒绝。
+    if (robotState != STATE_NORMAL) {
+        motionFault.reason = "disable_state";
+        motionFault.node = 0;
+        return false;
+    }
+    if (armMotionActive) {
+        motionFault.reason = "disable_motion_active";
+        motionFault.node = 0;
+        return false;
+    }
+    if (scheduledActions > 1) {
+        motionFault.reason = "disable_queue_not_empty";
+        motionFault.node = 0;
+        return false;
+    }
     disableAuthorized = true;
     const bool disabled = SetEnable(false);
     disableAuthorized = false;
-    return disabled && !isEnabled;
+    if (!disabled || isEnabled) {
+        motionFault.reason = "disable_send_failed";
+        motionFault.node = 0;
+        return false;
+    }
+    return true;
 }
 bool DummyRobot::AtRestPose(uint32_t maxAgeMs) const
 {
