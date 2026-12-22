@@ -25,7 +25,7 @@ from .maintenance import (
 
 
 LONG_COMMANDS = {"!START", "!HOME", "!RESET", "!CLOSE", "!HD_O", "!HD_C", "!HD_POS", "!TEACH_OFF", "!CALIBRATION"}
-NO_ARGS = {"!START", "!HOME", "!RESET", "!CLOSE", "!STOP", "!PAUSE", "!RESUME", "!TEACH_ON", "!TEACH_OFF", "!HD_O", "!HD_C", "!HD_EN", "!HD_DIS", "!RGB_ON", "!RGB_OFF", "!HD_ZERO", "!CALIBRATION"}
+NO_ARGS = {"!START", "!HOME", "!RESET", "!CLOSE", "!STOP", "!PAUSE", "!RESUME", "!TEACH_ON", "!TEACH_OFF", "!HD_O", "!HD_C", "!HD_EN", "!HD_DIS", "!DISABLE", "!RGB_ON", "!RGB_OFF", "!HD_ZERO", "!CALIBRATION"}
 NO_ARGS.update({"!TEACH_DRAG", "!TEACH_EDIT"})
 QUERIES = {"#STATUS", "#TEACH_POINT", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE", "#ONLINE", "#GETLIMIT", "#GETPID"}
 

@@ -25,6 +25,7 @@ const DIRECT: &[&str] = &[
     "!HOME",
     "!RESET",
     "!CLOSE",
+    "!DISABLE",
     "!HD_O",
     "!HD_C",
     "!HD_DIS",

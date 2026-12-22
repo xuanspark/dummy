@@ -86,6 +86,9 @@ fn before(k: &str, s: &Value) -> Result<()> {
     if s["state"] != "NORMAL" || s["teach_mode"] != "OFF" {
         return Err("请退出示教并检查主控状态".into());
     }
+    if k == "!DISABLE" {
+        return Ok(());
+    }
     if maintenance(k) {
         if s["enabled"] != false || s["hand_enabled"] == true {
             return Err("维护前请先确认机械臂和手爪已失能".into());

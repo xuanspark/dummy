@@ -63,7 +63,7 @@ export function commandButtonEnabled(status, command) {
   if ((requiresHand(command) || handLinkedMotion(command)) && !handOnline(status)) return false
   if (name === '!DISABLE') {
     return !activeFault(status) && !status.teaching && !status.active && !status.active_task_id &&
-      !status.queue && status.operation?.state !== 'waiting' && status.state === 'NORMAL' && status.enabled === true
+      !status.queue && status.operation?.state !== 'waiting' && status.state === 'NORMAL'
   }
   if (name === '!START' || maintenance.has(name)) {
     return !activeFault(status) && !status.teaching && !status.active && !status.active_task_id &&

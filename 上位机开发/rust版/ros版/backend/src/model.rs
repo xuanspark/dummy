@@ -194,6 +194,7 @@ const SIMPLE: &[&str] = &[
     "!HOME",
     "!RESET",
     "!CLOSE",
+    "!DISABLE",
     "!STOP",
     "!PAUSE",
     "!RESUME",
