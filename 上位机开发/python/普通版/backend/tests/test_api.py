@@ -31,6 +31,12 @@ def test_program_run_history_and_settings(client, point_data):
     assert len(client.get("/api/settings/limits").json()["joints"]) == 6
 
 
+def test_jog_endpoint_returns_json_and_accepts_a_valid_point(client, point_data):
+    response = client.post("/api/motion/jog", json=point_data)
+    assert response.status_code == 202
+    assert response.json()["accepted"] is True
+
+
 def test_program_speed_is_separate_from_point_speed(client, point_data):
     first = {**point_data, "speed": 2}
     second = {**point_data, "joints_deg": [10, 0, 90, 0, 0, 0], "speed": 8}

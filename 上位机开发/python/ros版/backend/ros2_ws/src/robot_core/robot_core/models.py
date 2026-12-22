@@ -54,6 +54,11 @@ class Point:
         if not isinstance(self.note, str) or len(self.note) > 1000:
             raise ValueError("点位备注不能超过 1000 字")
 
+    def validate(self):
+        """重新执行点位校验，供运行时接收 Point 实例后调用。"""
+        self.__post_init__()
+        return self
+
     def to_dict(self):
         return asdict(self)
 
