@@ -1,6 +1,11 @@
 use std::{env, fs, path::PathBuf};
 
 fn main() {
+    if cfg!(target_os = "windows") {
+        let mut resource = winresource::WindowsResource::new();
+        resource.set_icon("../../../logo/机械臂点击.ico");
+        resource.compile().expect("Windows 图标资源编译失败");
+    }
     if env::var_os("CARGO_FEATURE_DESKTOP").is_none() {
         return;
     }

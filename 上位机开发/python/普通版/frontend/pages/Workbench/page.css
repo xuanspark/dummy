@@ -1,6 +1,6 @@
 .prototype-stage {
   display: grid;
-  min-width: 750px;
+  min-width: 1280px;
   min-height: 100vh;
   place-items: center;
   padding-block: clamp(0px, (100vh - 700px) / 2, 28px);
@@ -9,10 +9,10 @@
 
 .workbench-shell {
   display: grid;
-  width: 750px;
+  width: 1280px;
   height: 700px;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 30px 50px 180px minmax(0, 1fr) 250px;
+  grid-template-rows: 74px 50px 180px minmax(0, 1fr) 250px;
   font-size: 12px;
   overflow: hidden;
   outline: 1px solid #aabfcd;
@@ -37,11 +37,11 @@
 
 .test-block-one {
   display: grid;
-  grid-template-columns: 170px 140px minmax(0, 1fr) 64px;
-  column-gap: 6px;
+  grid-template-columns: 230px repeat(3, 140px) minmax(0, 1fr) 52px 52px;
+  column-gap: 0;
   app-region: drag;
   -webkit-app-region: drag;
-  padding: 0 4px 0 8px;
+  padding: 0;
   background: #e1ecf4;
   line-height: 16px;
   white-space: nowrap;
@@ -66,12 +66,25 @@
 
 .test-brand,
 .test-node-status {
-  gap: 6px;
+  gap: 10px;
   min-width: 0;
 }
 
 .test-brand {
   overflow: hidden;
+  grid-column: 1;
+  justify-content: flex-start;
+  height: 74px;
+  background: #f5f9fb;
+}
+
+.test-brand-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
 }
 
 .test-project-name {
@@ -81,15 +94,19 @@
 }
 
 .test-brand-mark {
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  color: #fff;
-  background: #175978;
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  padding: 18px;
+  background: #1d607d;
+  object-fit: contain;
 }
 
 .test-project-name {
   color: #385469;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .test-project-version {
@@ -105,25 +122,26 @@
 }
 
 .test-navigation {
-  width: 152px;
-  min-width: 152px;
-  margin: 0 auto;
-  height: 24px;
-  border-radius: 5px;
-  background: #f7fbfe;
-  box-shadow: inset 0 0 0 1px #9fb7ca;
+  grid-column: 2 / 5;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  gap: 8px;
+  padding: 16px 12px;
+  background: #f5f9fb;
 }
 
 .test-navigation-item {
-  flex: 0 0 76px;
-  height: 100%;
-  width: 76px;
-  padding: 0;
-  border: 0;
-  border-radius: 5px;
+  flex: 1 1 0;
+  height: 42px;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid #b8cbd8;
+  border-radius: 9px;
   color: #334f64;
-  background: transparent;
-  font-weight: 700;
+  background: #fff;
+  font-size: 18px;
+  font-weight: 600;
   cursor: pointer;
   transition: color 120ms ease, background-color 120ms ease;
 }
@@ -139,8 +157,16 @@
 }
 
 .test-node-status {
+  grid-column: 5 / 6;
   min-width: 0;
+  width: 100%;
+  height: 74px;
   overflow: hidden;
+}
+
+.test-node-label,
+.test-node-collection {
+  display: none;
 }
 
 .test-node-label,
@@ -169,11 +195,11 @@
 
 .test-node-list {
   display: grid;
-  flex: 1 1 222px;
-  min-width: 222px;
+  width: 100%;
+  min-width: 0;
   grid-template-columns: repeat(7, minmax(30px, 1fr));
-  gap: 2px;
-  height: 22px;
+  gap: 0;
+  height: 74px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -182,20 +208,22 @@
 
 .test-node-item {
   --node-dot: #71879a;
-  min-width: 30px;
+  min-width: 0;
   justify-content: center;
   gap: 3px;
   border: 0;
-  border-radius: 4px;
+  border-left: 1px dashed #a7bdcc;
+  border-radius: 0;
   color: #435b70;
   background: #f4f8fb;
+  font-size: 18px;
   font-weight: 700;
 }
 
 .test-node-indicator {
   flex: none;
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--node-dot);
 }
@@ -219,16 +247,19 @@
 }
 
 .test-window-actions {
-  width: 64px;
-  min-width: 64px;
+  grid-column: 6 / 8;
+  width: 100%;
+  min-width: 0;
+  height: 74px;
   justify-content: flex-end;
   margin-left: 0;
+  background: #f5f9fb;
 }
 
 .test-window-action {
   display: grid;
-  width: 32px;
-  height: 30px;
+  width: 52px;
+  height: 74px;
   place-items: center;
   padding: 0;
   border: 0;
@@ -239,8 +270,8 @@
 }
 
 .test-window-action svg {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   stroke: currentColor;
   stroke-width: 1.5;
 }

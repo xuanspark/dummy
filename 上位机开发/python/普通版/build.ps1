@@ -16,6 +16,7 @@ $Root = $PSScriptRoot
 $FrontDir = Join-Path $Root "frontend"
 $BackDir = Join-Path $Root "backend"
 $Assets = Join-Path $FrontDir "dist"
+$Icon = Join-Path $Root "..\..\logo\机械臂点击.ico"
 $BuildDir = Join-Path $Root ("artifacts\" + (Get-Date -Format "yyyyMMdd-HHmmss-fff"))
 if (-not $OutputDir) { $OutputDir = $BuildDir }
 $OutputDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDir)
@@ -56,6 +57,7 @@ try {
         "--onefile", "--noconsole", "--noupx", "--name", $ProductName,
         "--distpath", $OutputDir, "--workpath", (Join-Path $BuildDir "work"),
         "--specpath", $BuildDir, "--paths", $BackDir,
+        "--icon", $Icon,
         "--add-data", "$Assets;frontend"
     )
     foreach ($Package in @("PyQt5","PyQt6","PySide2","PySide6","tkinter","numpy","scipy","matplotlib","pandas","IPython","pytest")) {

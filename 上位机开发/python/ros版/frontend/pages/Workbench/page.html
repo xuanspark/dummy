@@ -2,23 +2,11 @@
     <main class="workbench-shell" aria-label="机械臂工作台" :inert="Boolean(bench.dialog.value)">
       <section class="test-block test-block-one" aria-label="品牌、导航与节点状态">
         <div class="test-brand pywebview-drag-region">
-          <svg
-            class="test-brand-mark"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 20h10M6 20v-2a3 3 0 0 1 6 0v2M9 15 6 9M8 6l7 2" />
-            <circle cx="6" cy="6.5" r="2.5" />
-            <circle cx="17" cy="8.5" r="2" />
-            <path d="M17 10.5V13m-2 4-1-2 3-2 3 2-1 2" />
-          </svg>
-          <span class="test-project-name" :title="'v' + version">机械臂工作台</span>
-          <span class="test-project-version">v{{ version }}</span>
+          <img class="test-brand-mark" src="/assets/robot-arm.svg" alt="多轴机械臂" />
+          <div class="test-brand-copy">
+            <span class="test-project-name" :title="'v' + version">机械臂工作台</span>
+            <span class="test-project-version">v{{ version }}</span>
+          </div>
         </div>
 
         <nav class="test-navigation" aria-label="工作模块">
@@ -32,11 +20,12 @@
           >
             {{ label }}
           </button>
+          <button type="button" class="test-navigation-item" @click="bench.refresh()">
+            节点状态
+          </button>
         </nav>
 
         <div class="test-node-status pywebview-drag-region" role="group" aria-label="节点状态" :title="bench.statusChannelLabel.value">
-          <span class="test-node-label">节点状态</span>
-          <span class="test-node-collection" :class="{ alert: fault || state.serviceOffline }">{{ nodeLabel }}</span>
           <ul class="test-node-list">
             <li
               v-for="node in nodes"

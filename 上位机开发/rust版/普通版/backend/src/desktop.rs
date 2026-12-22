@@ -8,7 +8,7 @@ use tao::{
     dpi::LogicalSize,
     event::{Event, WindowEvent},
     event_loop::{ControlFlow, EventLoopBuilder},
-    window::WindowBuilder,
+    window::{Icon, WindowBuilder},
 };
 use wry::{WebContext, WebViewBuilder};
 
@@ -51,9 +51,11 @@ pub fn open(url: String, data: PathBuf) -> Result<(), Box<dyn std::error::Error>
     let events = EventLoopBuilder::<Action>::with_user_event().build();
     let handle = events.create_proxy();
     let buttons = handle.clone();
+    let icon = Icon::from_rgba(include_bytes!("../icon_rgba.bin").to_vec(), 256, 256).ok();
     let window = WindowBuilder::new()
         .with_decorations(false)
         .with_title(TITLE)
+        .with_window_icon(icon)
         .with_inner_size(LogicalSize::new(750, 700))
         .with_min_inner_size(LogicalSize::new(750, 700))
         .build(&events)?;

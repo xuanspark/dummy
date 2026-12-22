@@ -1,6 +1,6 @@
 [package]
 name = "t3-serial"
-version = "1.0.15"
+version = "1.0.18"
 edition = "2021"
 
 [dependencies]
@@ -14,6 +14,9 @@ tao = { version = "0.38", optional = true }
 wry = { version = "0.58", optional = true }
 ureq = { version = "2.12", default-features = false, features = ["json"], optional = true }
 serialport = { version = "4", default-features = false }
+
+[build-dependencies]
+winresource = "0.1"
 
 [[bin]]
 name = "t3-serial"
