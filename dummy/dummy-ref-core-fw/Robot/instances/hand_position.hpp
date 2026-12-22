@@ -2,6 +2,12 @@
 #include <cmath>
 
 namespace HandPosition {
+// 闭合端允许少量机械接触误差；张开端保持原有端点边界。
+constexpr float kClosedEndpointToleranceDeg = 1.10f;
+constexpr float kOpenEndpointToleranceDeg = 1.0f;
+// 张开后降电流保持允许机械回弹，单独使用与现场误差匹配的边界。
+constexpr float kOpenHoldToleranceDeg = 1.10f;
+
 // 端点与中间位置使用同一精度，端点另设有界的稳定确认窗口。
 inline bool interior(float percent) { return percent > 0 && percent < 100; }
 
@@ -12,8 +18,7 @@ inline bool within(float percent, float error)
 
 inline float endpointTolerance(float percent)
 {
-    // 闭合端允许少量机械接触误差，张开端保持原有容差。
-    return percent == 0 ? 1.10f : 1.0f;
+    return percent == 0 ? kClosedEndpointToleranceDeg : kOpenEndpointToleranceDeg;
 }
 
 inline bool withinEndpoint(float percent, float error)
@@ -34,7 +39,7 @@ inline bool openOffset(float error, float turn, bool referenced, float& offset)
 // 降电流后的机械回弹与位置模式的目标误差分开。须持续接触且读数稳定。
 inline bool inHoldRange(float error)
 {
-    return error >= -0.2f && error <= 1.0f;
+    return error >= -kOpenHoldToleranceDeg && error <= kOpenHoldToleranceDeg;
 }
 
 struct Confirmation {
