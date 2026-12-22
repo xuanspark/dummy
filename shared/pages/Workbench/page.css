@@ -1,6 +1,6 @@
 .prototype-stage {
   display: grid;
-  min-width: 1280px;
+  min-width: 750px;
   min-height: 100vh;
   place-items: center;
   padding-block: clamp(0px, (100vh - 700px) / 2, 28px);
@@ -9,10 +9,10 @@
 
 .workbench-shell {
   display: grid;
-  width: 1280px;
+  width: 750px;
   height: 700px;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 74px 50px 180px minmax(0, 1fr) 250px;
+  grid-template-rows: 46px 50px 180px minmax(0, 1fr) 250px;
   font-size: 12px;
   overflow: hidden;
   outline: 1px solid #aabfcd;
@@ -37,11 +37,11 @@
 
 .test-block-one {
   display: grid;
-  grid-template-columns: 230px repeat(3, 140px) minmax(0, 1fr) 52px 52px;
-  column-gap: 0;
+  grid-template-columns: minmax(170px, 184px) 160px minmax(0, 1fr) 64px;
+  column-gap: 6px;
   app-region: drag;
   -webkit-app-region: drag;
-  padding: 0;
+  padding: 0 4px 0 8px;
   background: #e1ecf4;
   line-height: 16px;
   white-space: nowrap;
@@ -66,16 +66,12 @@
 
 .test-brand,
 .test-node-status {
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
 .test-brand {
   overflow: hidden;
-  grid-column: 1;
-  justify-content: flex-start;
-  height: 74px;
-  background: #f5f9fb;
 }
 
 .test-brand-copy {
@@ -84,7 +80,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .test-project-name {
@@ -94,54 +90,51 @@
 }
 
 .test-brand-mark {
-  width: 74px;
-  height: 74px;
-  flex: 0 0 74px;
-  padding: 18px;
-  background: #1d607d;
-  object-fit: contain;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 6px;
+  color: #fff;
+  background: #175978;
 }
 
 .test-project-name {
   color: #385469;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 18px;
 }
 
 .test-project-version {
-  padding: 2px 5px;
+  padding: 2px 6px;
   border: 1px solid #b5cbd8;
   border-radius: 4px;
   color: #536d7d;
   background: #edf5f9;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 12px;
   white-space: nowrap;
 }
 
 .test-navigation {
-  grid-column: 2 / 5;
-  width: 100%;
-  min-width: 0;
   height: 100%;
-  gap: 8px;
-  padding: 16px 12px;
-  background: #f5f9fb;
+  margin: 0;
+  align-items: stretch;
+  border-radius: 5px;
+  background: #f7fbfe;
+  box-shadow: inset 0 0 0 1px #9fb7ca;
 }
 
 .test-navigation-item {
-  flex: 1 1 0;
-  height: 42px;
-  min-width: 0;
-  padding: 0 10px;
-  border: 1px solid #b8cbd8;
-  border-radius: 9px;
+  height: 100%;
+  width: 72px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
   color: #334f64;
-  background: #fff;
-  font-size: 18px;
-  font-weight: 600;
+  background: transparent;
+  font-weight: 700;
   cursor: pointer;
   transition: color 120ms ease, background-color 120ms ease;
 }
@@ -157,16 +150,12 @@
 }
 
 .test-node-status {
-  grid-column: 5 / 6;
   min-width: 0;
-  width: 100%;
-  height: 74px;
   overflow: hidden;
-}
-
-.test-node-label,
-.test-node-collection {
-  display: none;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: #f7fbfe;
 }
 
 .test-node-label,
@@ -175,7 +164,13 @@
 }
 
 .test-node-label {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  padding: 0 8px;
+  border-right: 1px solid #9fb7ca;
   color: #304b60;
+  white-space: nowrap;
 }
 
 .test-node-collection {
@@ -195,11 +190,11 @@
 
 .test-node-list {
   display: grid;
-  width: 100%;
+  flex: 1 1 auto;
   min-width: 0;
-  grid-template-columns: repeat(7, minmax(30px, 1fr));
+  grid-template-columns: repeat(7, minmax(26px, 1fr));
   gap: 0;
-  height: 74px;
+  height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -208,22 +203,25 @@
 
 .test-node-item {
   --node-dot: #71879a;
-  min-width: 0;
+  height: 100%;
   justify-content: center;
   gap: 3px;
   border: 0;
-  border-left: 1px dashed #a7bdcc;
+  border-left: 1px solid #c3d2dc;
   border-radius: 0;
   color: #435b70;
   background: #f4f8fb;
-  font-size: 18px;
   font-weight: 700;
+}
+
+.test-node-item:first-child {
+  border-left: 0;
 }
 
 .test-node-indicator {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: var(--node-dot);
 }
@@ -247,19 +245,16 @@
 }
 
 .test-window-actions {
-  grid-column: 6 / 8;
-  width: 100%;
-  min-width: 0;
-  height: 74px;
+  width: 64px;
+  min-width: 64px;
   justify-content: flex-end;
   margin-left: 0;
-  background: #f5f9fb;
 }
 
 .test-window-action {
   display: grid;
-  width: 52px;
-  height: 74px;
+  width: 32px;
+  height: 30px;
   place-items: center;
   padding: 0;
   border: 0;
@@ -270,8 +265,8 @@
 }
 
 .test-window-action svg {
-  width: 24px;
-  height: 24px;
+  width: 16px;
+  height: 16px;
   stroke: currentColor;
   stroke-width: 1.5;
 }

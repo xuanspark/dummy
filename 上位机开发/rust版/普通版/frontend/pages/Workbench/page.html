@@ -20,12 +20,10 @@
           >
             {{ label }}
           </button>
-          <button type="button" class="test-navigation-item" @click="bench.refresh()">
-            节点状态
-          </button>
         </nav>
 
         <div class="test-node-status pywebview-drag-region" role="group" aria-label="节点状态" :title="bench.statusChannelLabel.value">
+          <span class="test-node-label">节点状态</span>
           <ul class="test-node-list">
             <li
               v-for="node in nodes"
