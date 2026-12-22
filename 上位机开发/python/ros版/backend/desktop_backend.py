@@ -15,7 +15,7 @@ from websockets.exceptions import WebSocketException
 
 
 EDITION = "ros2"
-APP_VERSION = "2.1.3"
+APP_VERSION = "2.1.5"
 DATA_NAMESPACE = "python-ros"
 TITLE = "T3 机械臂控制台 · ROS 版"
 

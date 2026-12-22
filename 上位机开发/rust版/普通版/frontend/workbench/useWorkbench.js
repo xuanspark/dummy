@@ -191,6 +191,9 @@ export function useWorkbench(edition, backendName = '') {
     }
     const result = await perform(() => request('/device/command', 'POST', { command: value, confirmed: !query }))
     if (result !== null && result !== undefined) {
+      // 主控重启或整机零偏会立即切换串口会话，旧会话日志无法再补取；先保留发送记录。
+      if (result.auto_reconnect && !state.logs.some(row => row.direction === 'tx' &&
+        String(row.text).replace(/^T:\d+\s+/, '') === value)) log(value, 'tx')
       if (confirmationNeeded) markCommandConfirmed()
       else if (!query) touchCommandConfirmation()
       if (result.auto_reconnect) await autoReconnect()

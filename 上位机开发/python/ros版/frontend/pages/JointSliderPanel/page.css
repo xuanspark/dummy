@@ -26,6 +26,47 @@
   font-weight: 400;
 }
 
+.joint-slider-heading-tools {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.joint-slider-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #36546a;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.joint-slider-speed input {
+  width: 52px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid #a9c1ce;
+  border-radius: 4px;
+  color: #1f3a50;
+  background: #f8fcfe;
+  font: inherit;
+  text-align: right;
+}
+
+.joint-slider-speed input:disabled {
+  color: #6d7e8b;
+  background: #e7eef2;
+}
+
+.joint-slider-speed small {
+  color: #577286;
+  font-size: 11px;
+  font-weight: 400;
+}
+
 .joint-slider-list {
   display: grid;
   min-width: 0;

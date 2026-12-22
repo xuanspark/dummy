@@ -219,11 +219,14 @@ export default {
 
     async function runProgram(point) {
       if (!canRun.value || !points.value.length) return
-      const options = { ...playback.value }
-      if (!point && (!Number.isInteger(options.loops) || options.loops < 1 || options.loops > 999 ||
-        !Number.isFinite(options.speed_scale) || options.speed_scale < 0.1 || options.speed_scale > 3 ||
-        !Number.isFinite(options.program_speed) || options.program_speed < 0.1 || options.program_speed > 100)) {
-        bench.log('循环次数请输入 1～999 的整数，倍率请输入 0.1～3，程序速度请输入 0.1～100', 'error')
+      const options = {
+        loops: playback.value.loops,
+        start_index: playback.value.start_index,
+        program_speed: playback.value.program_speed,
+      }
+      if ((!point && (!Number.isInteger(options.loops) || options.loops < 1 || options.loops > 999)) ||
+        !Number.isFinite(options.program_speed) || options.program_speed < 0.1 || options.program_speed > 100) {
+        bench.log('循环次数请输入 1～999 的整数，程序运行速度请输入 0.1～100', 'error')
         return
       }
       const action = teaching.value ? '将退出示教并使能后回放。' : ''
@@ -232,7 +235,12 @@ export default {
       const result = await bench.perform(async () => {
         const saved = await prepareMotion(!point)
         if (!point && Number.isInteger(options.start_index)) selectedPoint.value = options.start_index
-        return point ? request('/motion', 'POST', point)
+        const runPoint = point ? {
+          ...point,
+          speed: options.program_speed,
+          dwell_ms: 0,
+        } : null
+        return point ? request('/motion', 'POST', runPoint)
           : request(`/programs/${saved.id}/run`, 'POST', options)
       })
       if (result?.task_id) {

@@ -550,7 +550,7 @@
 
 .teaching-point-properties {
   display: grid;
-  grid-template-columns: max-content max-content max-content minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   grid-template-rows: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 2px 8px;
@@ -569,10 +569,6 @@
 
 .teaching-point-properties > label input[type="number"] {
   width: 44px;
-}
-
-.teaching-point-properties > label input[name="point-dwell"] {
-  width: 64px;
 }
 
 .teaching-point-properties input[type="text"] {

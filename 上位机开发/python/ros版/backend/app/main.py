@@ -42,7 +42,7 @@ def create_app(settings=None, *, log_export_directory=None):
         finally:
             await asyncio.to_thread(runtime.close)
 
-    application = FastAPI(title="机械臂示教工作台", version="2.1.3", lifespan=lifespan)
+    application = FastAPI(title="机械臂示教工作台", version="2.1.5", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
     application.include_router(motion_router)
