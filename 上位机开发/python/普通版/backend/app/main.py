@@ -4,7 +4,7 @@ import asyncio
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi import Body, FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -42,7 +42,7 @@ def create_app(settings=None, *, serve_frontend=True):
         finally:
             await asyncio.to_thread(runtime.close)
 
-    application = FastAPI(title="机械臂普通版工作台", version="3.1.0", lifespan=lifespan)
+    application = FastAPI(title="机械臂普通版工作台", version="3.1.1", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
     application.include_router(motion_router)
@@ -71,6 +71,26 @@ def create_app(settings=None, *, serve_frontend=True):
     @application.get("/api/status")
     def status(request: Request):
         return request.app.state.runtime.status()
+
+    @application.post("/api/logs/export")
+    def export_logs(payload: dict = Body(...)):
+        filename = Path(str(payload.get("filename", ""))).name
+        content = payload.get("content")
+        if not filename.endswith(".txt") or not filename or not isinstance(content, str):
+            raise ValueError("日志文件名或内容无效")
+        directory = settings.database_path.parent / "logs"
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / filename
+        if path.exists():
+            stem = path.stem
+            suffix = path.suffix
+            index = 2
+            while path.exists():
+                path = directory / f"{stem}-{index}{suffix}"
+                index += 1
+        data = f"\ufeff{content}\n"
+        path.write_text(data, encoding="utf-8")
+        return {"path": str(path), "filename": path.name, "bytes": len(data.encode("utf-8"))}
 
     @application.websocket("/ws/status")
     async def status_stream(socket: WebSocket):

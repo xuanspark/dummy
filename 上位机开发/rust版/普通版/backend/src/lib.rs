@@ -18,7 +18,7 @@ use axum::{
 use runtime::Runtime;
 use serde_json::{json, Value};
 use serialport::SerialPortType;
-use std::{collections::HashMap, path::PathBuf, sync::Arc};
+use std::{collections::HashMap, fs, path::{Path as FsPath, PathBuf}, sync::Arc};
 
 const LIMITS: [(i32, i32); 6] = [
     (-170, 170),
@@ -97,6 +97,34 @@ async fn save(app: App, id: Option<i64>, body: Value) -> Reply {
     )
     .await
 }
+
+fn export_logs(root: PathBuf, body: Value) -> Result<Value, String> {
+    let filename = body["filename"].as_str().unwrap_or("");
+    let content = body["content"].as_str().ok_or("日志文件名或内容无效")?;
+    let safe_name = FsPath::new(filename)
+        .file_name()
+        .and_then(|value| value.to_str())
+        .filter(|value| !value.is_empty() && value.ends_with(".txt"))
+        .ok_or("日志文件名或内容无效")?;
+    let directory = root.join("logs");
+    fs::create_dir_all(&directory).map_err(|error| format!("无法创建日志目录：{error}"))?;
+    let mut path = directory.join(safe_name);
+    if path.exists() {
+        let stem = FsPath::new(safe_name).file_stem().and_then(|value| value.to_str()).unwrap_or("日志");
+        let mut index = 2;
+        loop {
+            let candidate = directory.join(format!("{stem}-{index}.txt"));
+            if !candidate.exists() {
+                path = candidate;
+                break;
+            }
+            index += 1;
+        }
+    }
+    let data = format!("\u{feff}{content}\n");
+    fs::write(&path, data.as_bytes()).map_err(|error| format!("无法保存日志：{error}"))?;
+    Ok(json!({"path":path.to_string_lossy(),"filename":path.file_name().and_then(|value|value.to_str()).unwrap_or(safe_name),"bytes":data.len()}))
+}
 async fn ws(ws: WebSocketUpgrade, State(app): State<App>) -> impl IntoResponse {
     ws.on_upgrade(move|mut socket| async move{
         let mut ticker=tokio::time::interval(std::time::Duration::from_millis(200));
@@ -126,6 +154,7 @@ pub fn router() -> Router {
     let folder = std::env::var_os("T3_DATA_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("data"));
+    let data_folder = folder.clone();
     let app = Runtime::new(folder).expect("无法打开普通版工作目录");
     Router::new()
         .route("/api/health", get(|| async {
@@ -136,6 +165,10 @@ pub fn router() -> Router {
         }))
         .route("/ws/status",get(ws))
         .route("/api/status",get(|State(a): State<App>|async move{Json(a.status())}))
+        .route("/api/logs/export",post(move |Json(body): Json<Value>| {
+            let root = data_folder.clone();
+            async move { respond(StatusCode::OK, export_logs(root, body)) }
+        }))
         .route("/api/device/commands",get(||async{Json(protocol::catalog())}))
         .route("/api/device/ports",get(||async{work(StatusCode::OK,ports).await}))
         .route("/api/device/logs",get(|State(a): State<App>,Query(q):Query<HashMap<String,u64>>|async move{

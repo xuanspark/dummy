@@ -4,9 +4,10 @@ import asyncio
 from contextlib import asynccontextmanager, suppress
 import json
 import os
+from pathlib import Path
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi import Body, FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse, Response
 import httpx
 from websockets.asyncio.client import connect
@@ -14,7 +15,7 @@ from websockets.exceptions import WebSocketException
 
 
 EDITION = "ros2"
-APP_VERSION = "2.1.0"
+APP_VERSION = "2.1.1"
 DATA_NAMESPACE = "python-ros"
 TITLE = "T3 机械臂控制台 · ROS 版"
 
@@ -61,6 +62,26 @@ def create_backend(data_dir, origin):
             yield
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+
+    @app.post("/api/logs/export")
+    async def export_logs(payload: dict = Body(...)):
+        filename = Path(str(payload.get("filename", ""))).name
+        content = payload.get("content")
+        if not filename.endswith(".txt") or not filename or not isinstance(content, str):
+            return JSONResponse({"detail": "日志文件名或内容无效"}, status_code=422)
+        directory = data_dir / "logs"
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / filename
+        if path.exists():
+            stem = path.stem
+            suffix = path.suffix
+            index = 2
+            while path.exists():
+                path = directory / f"{stem}-{index}{suffix}"
+                index += 1
+        data = f"\ufeff{content}\n"
+        path.write_text(data, encoding="utf-8")
+        return {"path": str(path), "filename": path.name, "bytes": len(data.encode("utf-8"))}
 
     @app.api_route("/api/{path:path}", methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
     async def proxy(path: str, request: Request):

@@ -357,7 +357,7 @@
   top: 42px;
   z-index: 120;
   min-width: 112px;
-  max-width: min(280px, calc(100vw - 28px));
+  max-width: min(680px, calc(100vw - 28px));
   padding: 10px 18px;
   border: 1px solid #8fe8ff;
   border-radius: 8px;
@@ -367,7 +367,9 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
-  text-align: center;
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
   pointer-events: none;
 }
 

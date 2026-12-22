@@ -236,18 +236,29 @@ export function useWorkbench(edition, backendName = '') {
     } catch (error) { log(error.message, 'error') }
     finally { controlBusy.value = false }
   }
-  function exportLogs() {
+  async function exportLogs() {
     const content = terminalExportText(state.logs)
     if (!content) return
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+    const filename = `机械臂日志-${edition === 'ros2' ? 'ROS2版' : '普通版'}-${stamp}.txt`
+    if (state.health.runtime !== 'offline_preview') {
+      try {
+        const result = await request('/logs/export', 'POST', { filename, content })
+        showToast(`日志已导出\n路径：${result.path}`)
+        return
+      } catch (error) {
+        log(`日志保存失败：${error.message}`, 'error')
+        return
+      }
+    }
     const blob = new Blob([`\uFEFF${content}\n`], { type: 'text/plain;charset=utf-8' })
     const link = document.createElement('a')
     const url = URL.createObjectURL(blob)
-    const stamp = new Date().toISOString().replace(/[:.]/g, '-')
     link.href = url
-    link.download = `机械臂日志-${edition === 'ros2' ? 'ROS2版' : '普通版'}-${stamp}.txt`
+    link.download = filename
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    showToast('日志已导出')
+    showToast(`日志已导出\n浏览器下载：${filename}`)
   }
   function exportFault() {
     if (!state.faultSnapshot) return
