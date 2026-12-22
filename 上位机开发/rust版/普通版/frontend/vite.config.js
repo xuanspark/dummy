@@ -3,6 +3,8 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath } from 'node:url'
 import { desktopMetadata, developmentServer } from './developmentServer.mjs'
 
+const frontendOutput = process.env.T3_FRONTEND_DIST || 'dist'
+
 export default defineConfig({
   plugins: [vue(), desktopMetadata('local')],
   resolve: {
@@ -10,7 +12,8 @@ export default defineConfig({
   },
   build: {
     // 保留已有构建文件，避免重建时自动删除本地文件。
-    emptyOutDir: false,
+    outDir: frontendOutput,
+    emptyOutDir: true,
   },
   server: {
     ...developmentServer('local', 5178, 'http://127.0.0.1:8137'),

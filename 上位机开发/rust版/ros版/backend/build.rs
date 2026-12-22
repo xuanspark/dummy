@@ -23,7 +23,9 @@ fn main() {
     if env::var_os("CARGO_FEATURE_DESKTOP").is_none() {
         return;
     }
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../frontend/dist");
+    let dir = env::var_os("T3_FRONTEND_DIST")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../frontend/dist"));
     println!("cargo:rerun-if-changed={}", dir.display());
     let mut paths = vec!["/index.html".to_owned(), "/favicon.svg".to_owned()];
     collect_assets(&dir.join("assets"), &dir.join("assets"), &mut paths);

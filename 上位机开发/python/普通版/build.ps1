@@ -15,7 +15,8 @@ $ProductName = "T3普通版"
 $Root = $PSScriptRoot
 $FrontDir = Join-Path $Root "frontend"
 $BackDir = Join-Path $Root "backend"
-$Assets = Join-Path $FrontDir "dist"
+$FrontendBuildDir = Join-Path $Root ("artifacts\frontend-" + (Get-Date -Format "yyyyMMdd-HHmmss-fff"))
+$Assets = if ($SkipFrontend) { Join-Path $FrontDir "dist" } else { $FrontendBuildDir }
 $Icon = Join-Path $Root "..\..\logo\机械臂点击-透明.ico"
 $BuildDir = Join-Path $Root ("artifacts\" + (Get-Date -Format "yyyyMMdd-HHmmss-fff"))
 if (-not $OutputDir) { $OutputDir = $BuildDir }
@@ -29,6 +30,9 @@ if (-not $SkipInstall -and -not $Check) {
 }
 
 if (-not $SkipFrontend -and -not $Check) {
+    $PreviousFrontendDist = $env:T3_FRONTEND_DIST
+    $env:T3_FRONTEND_DIST = $FrontendBuildDir
+    $null = New-Item -ItemType Directory -Path $FrontendBuildDir -Force
     Push-Location -LiteralPath $FrontDir
     try {
         if (-not $SkipInstall) {
@@ -38,7 +42,11 @@ if (-not $SkipFrontend -and -not $Check) {
         npm.cmd run build
         if ($LASTEXITCODE -ne 0) { throw "前端构建失败" }
     }
-    finally { Pop-Location }
+    finally {
+        Pop-Location
+        if ($null -eq $PreviousFrontendDist) { Remove-Item Env:T3_FRONTEND_DIST -ErrorAction SilentlyContinue }
+        else { $env:T3_FRONTEND_DIST = $PreviousFrontendDist }
+    }
 }
 if (-not (Test-Path -LiteralPath (Join-Path $Assets "index.html") -PathType Leaf)) {
     throw "前端资源不存在，请先构建本版前端。"

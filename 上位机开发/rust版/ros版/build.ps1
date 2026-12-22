@@ -11,6 +11,7 @@ $api = Join-Path $PSScriptRoot 'backend'
 $ui = Join-Path $PSScriptRoot 'frontend'
 $meta = Get-Content -Encoding UTF8 (Join-Path $ui 'package.json') -Raw | ConvertFrom-Json
 $version = $meta.version
+$frontendBuildDir = Join-Path $PSScriptRoot ("artifacts\frontend-" + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 if (-not $OutputDir) { $OutputDir = Join-Path $PSScriptRoot "artifacts\$version" }
 if (-not $TargetDir) { $TargetDir = Join-Path $api 'target' }
 $binary = if ($meta.name -eq 't3-rust-ros') { 't3-ros' } else { 't3-serial' }
@@ -67,10 +68,13 @@ try {
         return
     }
     if (-not $SkipFrontend) {
+        $env:T3_FRONTEND_DIST = $frontendBuildDir
+        New-Item -ItemType Directory -Force -Path $frontendBuildDir | Out-Null
         npm.cmd --prefix $ui run build
         if ($LASTEXITCODE) { throw '前端构建失败' }
     }
-    if (-not (Test-Path -LiteralPath "$ui\dist\index.html")) { throw '缺少已构建的前端页面' }
+    $assets = if ($SkipFrontend) { Join-Path $ui 'dist' } else { $frontendBuildDir }
+    if (-not (Test-Path -LiteralPath "$assets\index.html")) { throw '缺少已构建的前端页面' }
     cargo.exe build --locked --release --features desktop --manifest-path "$api\Cargo.toml" -j $Jobs
     if ($LASTEXITCODE) { throw '桌面程序构建失败' }
     New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
