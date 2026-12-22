@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from robot_link.device import SerialRobot, parse_diagnostics, validate_command
+from robot_link.device import SerialRobot, failure_requires_review, parse_diagnostics, validate_command
 
 
 class FakeLink:
@@ -71,6 +71,34 @@ def test_invalid_commands_rejected_before_send(robot, command):
     with pytest.raises(ValueError):
         robot.command(command)
     assert robot.link.commands == before
+
+
+@pytest.mark.parametrize("error", ["Command Error: bad_args", "Command Error: rest_required", "Command Error: hand_calibration_required"])
+def test_explicit_command_rejection_does_not_lock_following_commands(error):
+    assert not failure_requires_review(error)
+
+
+@pytest.mark.parametrize("error", [
+    "Started Accepted Q:1；Task Executing；Started Error: task_failed",
+    "设备应答超时，结果待核对；未自动重发",
+])
+def test_accepted_or_uncertain_failure_still_requires_review(error):
+    assert failure_requires_review(error)
+
+
+def test_rejected_device_command_leaves_session_available(robot, monkeypatch):
+    original = robot.link.request
+
+    def request(command, **options):
+        if command == "!DISABLE":
+            raise ValueError("Command Error: bad_args")
+        return original(command, **options)
+
+    monkeypatch.setattr(robot.link, "request", request)
+    with pytest.raises(ValueError, match="Command Error: bad_args"):
+        robot.command("!DISABLE")
+    assert not robot.snapshot()["requires_review"]
+    robot.command("#STATUS")
 
 
 @pytest.mark.parametrize("field, expected", [

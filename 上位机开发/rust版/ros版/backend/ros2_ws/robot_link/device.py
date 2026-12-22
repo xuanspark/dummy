@@ -30,6 +30,14 @@ NO_ARGS.update({"!TEACH_DRAG", "!TEACH_EDIT"})
 QUERIES = {"#STATUS", "#TEACH_POINT", "#GETJPOS", "#GETLPOS", "#GETSPEED", "#GETCMDMODE", "#ONLINE", "#GETLIMIT", "#GETPID"}
 
 
+def failure_requires_review(error):
+    """设备明确拒绝且未接受的命令不会留下运动结果，不应锁住后续命令。"""
+    text = str(error)
+    if "Command Error:" in text and "Accepted" not in text and "Task Executing" not in text:
+        return False
+    return True
+
+
 def parse_diagnostics(lines):
     """保留节点在线信息和主控故障原文；离线哨兵值不作为有效反馈年龄。"""
     nodes = []
@@ -530,7 +538,7 @@ class SerialRobot:
             return {"message": "设备已确认指令完成", **result}
         except (TimeoutError, ConnectionError, ValueError) as error:
             failure = str(error)
-            if operation is not None:
+            if operation is not None and failure_requires_review(error):
                 self.review_required = True
             raise
         finally:

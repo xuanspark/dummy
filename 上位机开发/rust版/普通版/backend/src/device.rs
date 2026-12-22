@@ -159,6 +159,14 @@ fn can_resume(s: &Value) -> Result<bool> {
     }
     Ok(stopped)
 }
+
+fn failure_requires_review(error: &str) -> bool {
+    // 设备明确返回 Command Error 时，命令没有被接受，不会留下未知运动结果。
+    !(error.contains("Command Error:")
+        && !error.contains("Accepted")
+        && !error.contains("Task Executing"))
+}
+
 fn resumed(s: &Value, stopped: bool) -> Result<()> {
     if s["state"] != "NORMAL"
         || s["fault"] != "none"
@@ -323,8 +331,10 @@ impl Session {
         self.state.lock().unwrap().operation = json!({"state":"waiting","command":cmd,"started_at":chrono::Utc::now().to_rfc3339(),"elapsed_s":0});
         let result = operation();
         let status = match &result {
-            Err(_) => {
-                self.review.lock().unwrap().raise();
+            Err(error) => {
+                if failure_requires_review(error) {
+                    self.review.lock().unwrap().raise();
+                }
                 "failed"
             }
             Ok(r) if r["verified"] == false => "unverified",
@@ -622,6 +632,13 @@ mod tests {
         assert!(!can_resume(&s).unwrap());
         s["state"] = json!("NORMAL");
         assert!(resumed(&s, false).is_ok());
+    }
+    #[test]
+    fn explicit_command_rejection_does_not_lock_following_commands() {
+        assert!(!failure_requires_review("Command Error: bad_args"));
+        assert!(!failure_requires_review("Command Error: rest_required"));
+        assert!(failure_requires_review("Started Accepted Q:1；Task Executing；Started Error: task_failed"));
+        assert!(failure_requires_review("设备应答超时，结果待核对；未自动重发"));
     }
     #[test]
     fn maintenance_requires_fresh_disabled_nodes() {
