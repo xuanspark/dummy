@@ -11,7 +11,7 @@
               type="button"
               class="teaching-program-delete"
               :disabled="!canDelete"
-              :title="deleteHint"
+
               @click="removeProgram"
             >
               删除
@@ -55,7 +55,7 @@
               <input v-else name="program-name" type="text" value="" aria-label="程序名称" disabled>
             </label>
           </div>
-          <button type="button" class="teaching-action teaching-action--warning" :disabled="!canToggleTeaching" :title="toggleHint" @click="toggleTeaching">
+          <button type="button" class="teaching-action teaching-action--warning" :disabled="!canToggleTeaching" @click="toggleTeaching">
             <b>{{ teaching ? 'TEACH OFF' : 'TEACH ON' }}</b>
             <span>{{ teaching ? '退出示教' : '进入示教' }}</span>
           </button>
@@ -106,7 +106,7 @@
                       <span>J{{ axis }}</span>
                       <small>°</small>
                     </div>
-                    <div class="teaching-axis-limits" :title="`${jointLimits[axis - 1][0]}~${jointLimits[axis - 1][1]}°`">
+                    <div class="teaching-axis-limits">
                       <span>{{ jointLimits[axis - 1][0] }}~{{ jointLimits[axis - 1][1] }}</span>
                     </div>
                   </th>
@@ -115,7 +115,7 @@
                       <span>手爪</span>
                       <small>%</small>
                     </div>
-                    <div class="teaching-axis-limits" title="0~100%">
+                    <div class="teaching-axis-limits">
                       <span>0~100</span>
                     </div>
                   </th>
@@ -139,7 +139,7 @@
                     <input
                       :value="handValue(point)" :name="`point-${index + 1}-hand`"
                       type="number" min="0" max="100" step="0.1"
-                      :disabled="!canEdit" placeholder="—" title="留空不动作，0 为闭合"
+                      :disabled="!canEdit" placeholder="—"
                       :aria-label="`第${index + 1}点手爪开度`" @input="changeHand(point, $event.target.value)"
                     >
                   </td>
@@ -147,9 +147,9 @@
                     <input v-model.number="playback.program_speed" :name="`point-${index + 1}-program-speed`" type="number" min="0.1" max="100" step="0.1" :disabled="!canEdit" aria-label="程序回放速度" @input="markEdited">
                   </td>
                   <td class="teaching-point-actions">
-                    <button type="button" title="执行点位" :aria-label="`执行第${index + 1}点`" :disabled="!canRun" @click.stop="runProgram(point)">▶</button>
-                    <button type="button" class="teaching-copy-point" title="复制点位" :aria-label="`复制第${index + 1}点`" :disabled="!canAdd" @click.stop="copyPoint(index)">⧉</button>
-                    <button type="button" title="删除点位" :aria-label="`删除第${index + 1}点`" :disabled="!canEdit || points.length <= 1" @click.stop="removePoint(index)">×</button>
+                    <button type="button" :aria-label="`执行第${index + 1}点`" :disabled="!canRun" @click.stop="runProgram(point)">▶</button>
+                    <button type="button" class="teaching-copy-point" :aria-label="`复制第${index + 1}点`" :disabled="!canAdd" @click.stop="copyPoint(index)">⧉</button>
+                    <button type="button" :aria-label="`删除第${index + 1}点`" :disabled="!canEdit || points.length <= 1" @click.stop="removePoint(index)">×</button>
                   </td>
                 </tr>
                 <tr>

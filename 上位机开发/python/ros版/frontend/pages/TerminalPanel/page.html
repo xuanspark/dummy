@@ -49,7 +49,7 @@
         v-for="item in suggestions"
         :key="item.name"
         type="button"
-        :title="item.description"
+
         @click="choose(item)"
       >
         {{ item.name }}
@@ -73,7 +73,7 @@
       :key="row.id"
       class="terminal-entry"
       :data-level="row.level"
-      :title="row.text"
+
       :data-transaction="row.transactionId"
     >
       <time class="terminal-entry-time">[{{ row.at }}]</time>

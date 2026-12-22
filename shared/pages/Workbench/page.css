@@ -351,6 +351,23 @@
   background: rgb(17 39 53 / 45%);
 }
 
+.workbench-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  max-width: min(260px, calc(100vw - 40px));
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 6px;
+  color: #f4fbff;
+  background: rgb(24 61 79 / 94%);
+  box-shadow: 0 5px 18px rgb(18 44 57 / 22%);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
 .confirm-dialog {
   width: min(420px, 95vw);
   padding: 20px;

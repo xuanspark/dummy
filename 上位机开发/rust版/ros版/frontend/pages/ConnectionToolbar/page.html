@@ -5,7 +5,7 @@
       id="formal-device-port"
       v-model="bench.connection.port"
       class="toolbar-port-select"
-      :title="portTitle"
+
       aria-label="设备端口"
       :disabled="!policy.canEdit"
     >
@@ -68,7 +68,7 @@
     <button
       type="button"
       class="toolbar-button toolbar-button--resume"
-      :title="bench.controls.value.resumeTitle"
+
       @click="bench.control('resume')"
     >
       <span class="toolbar-button-code">!RESUME</span>
@@ -87,7 +87,7 @@
       <span>机械臂状态</span>
       <span
         class="toolbar-status-value"
-        :title="bench.robotName.value"
+
         :class="{
           'is-arm-stopped': ['急停', '故障', '待核对'].includes(robotState),
           'is-arm-paused': ['暂停', '暂停中'].includes(robotState),

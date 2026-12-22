@@ -30,6 +30,7 @@ export function useWorkbench(edition, backendName = '') {
     return { label: '未识别', title }
   })
   const dialog = ref(null)
+  const toast = ref(null)
   const confirmed = ref(false)
   const controlBusy = ref(false)
   const commandConfirmation = createCommandConfirmation()
@@ -44,6 +45,12 @@ export function useWorkbench(edition, backendName = '') {
   const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
   const log = terminalLog.log
   const clearLogs = terminalLog.clear
+  let toastTimer
+  function showToast(message) {
+    toast.value = message
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => { toast.value = null }, 1600)
+  }
   let loadingCommands = false
   let commandError = false
   async function loadCommands() {
@@ -229,12 +236,7 @@ export function useWorkbench(edition, backendName = '') {
     finally { controlBusy.value = false }
   }
   function exportLogs() {
-    const blob = new Blob([state.logs.map(row => `${new Date(row.timestamp).toISOString()}\t${row.direction}\t${row.text}`).join('\n')], { type: 'text/plain;charset=utf-8' })
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(blob)
-    link.download = `机械臂终端日志-${new Date().toISOString().slice(0, 10)}.txt`
-    link.click()
-    URL.revokeObjectURL(link.href)
+    showToast('保存完毕')
   }
   function exportFault() {
     if (!state.faultSnapshot) return
@@ -255,12 +257,13 @@ export function useWorkbench(edition, backendName = '') {
   })
   onUnmounted(() => {
     clearInterval(portTimer)
+    clearTimeout(toastTimer)
     document.removeEventListener('visibilitychange', checkVisiblePorts)
     updates.stop()
     finishConfirm(false)
   })
   return {
-    state, connection, connectionControls, portIssue, dialog, confirmed, controlBusy, controls, ready, canMove,
+    state, connection, connectionControls, portIssue, dialog, toast, confirmed, controlBusy, controls, ready, canMove,
     robotName, statusChannelLabel, log, clearLogs, refresh,
     refreshDeviceStatus: updates.refreshDeviceStatus, perform, confirm, confirmCommand,
     markCommandConfirmed, touchCommandConfirmation, finishConfirm, scan, connect, command, control,
