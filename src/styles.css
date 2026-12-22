@@ -575,7 +575,7 @@ body {
 
 .compact-header {
   display: grid;
-  grid-template-columns: 174px 122px minmax(0, 1fr) auto 76px;
+  grid-template-columns: 174px minmax(0, 1fr) auto 76px;
   align-items: center;
   justify-content: stretch;
   gap: 6px;
@@ -586,7 +586,6 @@ body {
 }
 
 .compact-brand,
-.compact-header-tabs,
 .compact-header-actions {
   display: flex;
   min-width: 0;
@@ -606,37 +605,6 @@ body {
   overflow: hidden;
 }
 
-.compact-header-tabs {
-  align-self: stretch;
-  gap: 2px;
-}
-
-.compact-header-tab {
-  min-width: 58px;
-  height: 28px;
-  margin-top: 8px;
-  padding: 2px 7px;
-  border: 1px solid transparent;
-  border-radius: 4px 4px 0 0;
-  color: #557084;
-  background: transparent;
-  font-size: 10px;
-  line-height: 1;
-}
-
-.compact-header-tab:hover {
-  color: #245d7b;
-  background: #d7e8f1;
-}
-
-.compact-header-tab.active {
-  border-color: #8fb1c2;
-  border-bottom-color: #f7fbfd;
-  color: #fff;
-  background: #2f6f9f;
-  font-weight: 700;
-}
-
 .compact-window-status {
   margin-left: 8px;
   overflow: hidden;
@@ -652,7 +620,7 @@ body {
   flex: 0 0 auto;
   gap: 6px;
   margin-left: 6px;
-  grid-column: 5;
+  grid-column: 4;
   justify-self: end;
 }
 

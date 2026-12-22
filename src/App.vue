@@ -76,7 +76,6 @@ const chatLoading = ref(false)
 const showAiSettings = ref(false)
 const isMinimized = ref(false)
 const windowStatus = ref('')
-const activeHeaderTab = ref('motion')
 const aiTestLoading = ref(false)
 const aiTestMessage = ref('')
 const aiModelsLoading = ref(false)
@@ -867,22 +866,6 @@ onMounted(() => {
           <small>参数计算器 · v{{ packageInfo.version }}</small>
         </span>
       </div>
-      <nav class="compact-header-tabs" aria-label="工作台功能">
-        <button
-          type="button"
-          class="compact-header-tab"
-          :class="{ active: activeHeaderTab === 'motion' }"
-          :aria-current="activeHeaderTab === 'motion' ? 'page' : undefined"
-          @click="activeHeaderTab = 'motion'"
-        >运动控制</button>
-        <button
-          type="button"
-          class="compact-header-tab"
-          :class="{ active: activeHeaderTab === 'teaching' }"
-          :aria-current="activeHeaderTab === 'teaching' ? 'page' : undefined"
-          @click="activeHeaderTab = 'teaching'"
-        >示教控制</button>
-      </nav>
       <div class="compact-header-actions">
         <button type="button" @click="openDevicePanel">实机读取</button>
         <button type="button" @click="showAiSettings = true">AI 设置</button>
