@@ -97,15 +97,6 @@ const deviceStatus = reactive({
   sampledAt: '',
 })
 
-const nodeStatusItems = computed(() => JOINT_OPTIONS.map((joint) => ({
-  joint,
-  state: joint === selectedJoint.value
-    ? 'active'
-    : deviceStatus.connected
-      ? 'ready'
-      : 'idle',
-})))
-
 const tuningForm = reactive({
   reducerRatio: 50,
   acceleration: 100,
@@ -892,23 +883,6 @@ onMounted(() => {
           @click="activeHeaderTab = 'teaching'"
         >示教控制</button>
       </nav>
-      <div class="compact-header-node-status" aria-label="节点状态">
-        <span class="compact-node-status-title">节点状态</span>
-        <span
-          v-for="item in nodeStatusItems"
-          :key="item.joint"
-          class="compact-node-status-item"
-          :class="item.state"
-          :title="`${item.joint} ${item.state === 'active' ? '当前节点' : item.state === 'ready' ? '已连接' : '待机'}`"
-        >
-          <i aria-hidden="true"></i>
-          <b>{{ item.joint }}</b>
-        </span>
-        <span class="compact-header-status" :title="analysisSource">
-          <span class="status-dot"></span>
-          <span>{{ analysisSource }}</span>
-        </span>
-      </div>
       <div class="compact-header-actions">
         <button type="button" @click="openDevicePanel">实机读取</button>
         <button type="button" @click="showAiSettings = true">AI 设置</button>

@@ -575,7 +575,7 @@ body {
 
 .compact-header {
   display: grid;
-  grid-template-columns: 174px 122px minmax(0, 1fr) auto minmax(0, 1fr) 40px;
+  grid-template-columns: 174px 122px minmax(0, 1fr) auto 76px;
   align-items: center;
   justify-content: stretch;
   gap: 6px;
@@ -587,8 +587,6 @@ body {
 
 .compact-brand,
 .compact-header-tabs,
-.compact-header-node-status,
-.compact-header-status,
 .compact-header-actions {
   display: flex;
   min-width: 0;
@@ -603,7 +601,9 @@ body {
 
 .compact-header-actions {
   flex: 0 0 auto;
-  margin-left: 2px;
+  justify-content: flex-end;
+  margin-left: 4px;
+  overflow: hidden;
 }
 
 .compact-header-tabs {
@@ -637,67 +637,7 @@ body {
   font-weight: 700;
 }
 
-.compact-header-node-status {
-  min-width: 0;
-  gap: 3px;
-  overflow: hidden;
-}
-
-.compact-node-status-title {
-  flex: 0 0 auto;
-  margin-right: 2px;
-  color: #385469;
-  font-size: 9px;
-  font-weight: 700;
-}
-
-.compact-node-status-item {
-  display: inline-flex;
-  min-width: 22px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 2px 2px;
-  border-radius: 3px;
-  color: #587082;
-  font-size: 8px;
-}
-
-.compact-node-status-item i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #a9b8c2;
-}
-
-.compact-node-status-item.ready i {
-  background: #4eae82;
-}
-
-.compact-node-status-item.active {
-  color: #245d7b;
-  background: #d7edf7;
-}
-
-.compact-node-status-item.active i {
-  background: #2f89bf;
-  box-shadow: 0 0 0 2px rgba(47, 137, 191, 0.16);
-}
-
-.compact-header-status {
-  flex: 0 1 auto;
-  margin-left: 3px;
-  font-size: 9px;
-}
-
-.compact-header-status span:not(.status-dot) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .compact-window-status {
-  grid-column: 5;
   margin-left: 8px;
   overflow: hidden;
   color: #6b5661;
@@ -710,23 +650,24 @@ body {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  gap: 3px;
-  margin-left: 2px;
-  grid-column: 6;
+  gap: 6px;
+  margin-left: 6px;
+  grid-column: 5;
   justify-self: end;
 }
 
 .compact-brand-mark {
   display: grid;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
   place-items: center;
-  border: 1px solid #8db0c1;
+  padding: 4px;
+  border: 1px solid #b9d2df;
   border-radius: 50%;
-  color: #fff;
-  background: #175978;
+  background: #f8fcfe;
   object-fit: cover;
+  box-shadow: 0 1px 3px rgba(46, 88, 111, 0.16);
 }
 
 .compact-brand-copy {
@@ -784,15 +725,15 @@ body {
 }
 
 .compact-window-actions button {
-  width: 16px;
-  height: 16px;
-  min-height: 16px;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
   padding: 0;
-  border: 1px solid #9eb8c7;
-  border-radius: 3px;
+  border: 1px solid #8faebe;
+  border-radius: 4px;
   color: #315a73;
   background: #f7fbfe;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1;
 }
 
