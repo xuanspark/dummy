@@ -185,7 +185,7 @@
   min-width: 30px;
   justify-content: center;
   gap: 3px;
-  border: 1px solid #a8bdcd;
+  border: 0;
   border-radius: 4px;
   color: #435b70;
   background: #f4f8fb;
@@ -202,21 +202,18 @@
 
 .test-node-item[data-status="online"] {
   --node-dot: #08764b;
-  border-color: #7fbda4;
   color: #0b593b;
   background: #e1f6eb;
 }
 
 .test-node-item[data-status="offline"] {
   --node-dot: #c3253b;
-  border-color: #db7c85;
   color: #932131;
   background: #ffe6e8;
 }
 
 .test-node-item[data-status="simulation"] {
   --node-dot: #764cb8;
-  border-color: #ac97d3;
   color: #593988;
   background: #f0eafd;
 }
