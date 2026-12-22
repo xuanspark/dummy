@@ -48,6 +48,14 @@ export function useWorkbench(edition, backendName = '') {
   const log = terminalLog.log
   const clearLogs = terminalLog.clear
   let toastTimer
+  const startupTimers = new Set()
+  function deferStartup(task, delay) {
+    const timer = setTimeout(() => {
+      startupTimers.delete(timer)
+      task()
+    }, delay)
+    startupTimers.add(timer)
+  }
   function showToast(message) {
     toast.value = message
     clearTimeout(toastTimer)
@@ -276,12 +284,15 @@ export function useWorkbench(edition, backendName = '') {
   }
   onMounted(() => {
     updates.start()
-    scan()
-    void loadCommands()
+    // 首屏先完成渲染，串口扫描和命令目录在空闲时加载，避免阻塞窗口打开。
+    deferStartup(() => { void scan() }, 600)
+    deferStartup(() => { void loadCommands() }, 1000)
     document.addEventListener('visibilitychange', checkVisiblePorts)
     portTimer = setInterval(checkVisiblePorts, 5000)
   })
   onUnmounted(() => {
+    for (const timer of startupTimers) clearTimeout(timer)
+    startupTimers.clear()
     clearInterval(portTimer)
     clearTimeout(toastTimer)
     document.removeEventListener('visibilitychange', checkVisiblePorts)
