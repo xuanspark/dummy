@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import packageInfo from '../package.json'
 import multiAxisRobotLogo from '../logo/多轴机械臂.svg'
 import {
@@ -96,6 +96,7 @@ const deviceMessage = ref('')
 const deviceSnapshot = ref(null)
 const deviceParameterMemory = ref({ sampledAt: '', source: '', sessionId: '', joints: {} })
 const parameterSource = ref('本地默认')
+const restoringSavedPlan = ref(false)
 const deviceStatus = reactive({
   connected: false,
   port: '',
@@ -288,6 +289,15 @@ function handleHardwareChange(field, value) {
 function markManualEdit() {
   parameterSource.value = '手动编辑'
 }
+
+watch([symptom, severity, motionState], () => {
+  if (restoringSavedPlan.value) return
+  analysisResult.value = null
+  previousSnapshot.value = null
+  resetChat()
+  analysisContextVersion += 1
+  void runAnalysis()
+})
 
 function normalizePort(port) {
   if (typeof port === 'string') return { device: port, label: port }
@@ -836,6 +846,7 @@ function loadPlan() {
     return
   }
 
+  restoringSavedPlan.value = true
   try {
     const record = JSON.parse(raw)
     selectedJoint.value = record.joint || 'J1'
@@ -859,6 +870,8 @@ function loadPlan() {
     notice.value = '已载入本机保存的调参记录'
   } catch {
     notice.value = '保存记录无法读取，请重新建立记录'
+  } finally {
+    restoringSavedPlan.value = false
   }
 }
 
@@ -1050,7 +1063,7 @@ onMounted(() => {
       </div>
       <div v-if="analysisResult" class="compact-recommendation-body">
         <div class="compact-warning" :title="analysisResult.warning">{{ analysisResult.warning }}</div>
-        <div class="compact-recommendation-caption">{{ analysisSource }} 已自动填入建议值。实机缓存用于对比，建议不会自动写入控制板。</div>
+        <div class="compact-recommendation-caption">{{ analysisSource }} 已自动填入建议值。ACC、SPEED 和 CURRENT 仅作限制或保护，控制建议优先使用 PIDV。实机缓存用于对比，建议不会自动写入控制板。</div>
         <div class="compact-change-table">
           <div class="compact-change-row compact-change-header"><span>参数</span><span>实机值</span><span>当前值</span><span>建议值</span><span>建议差异</span></div>
           <div v-for="change in recommendationRows" :key="change.field" class="compact-change-row">

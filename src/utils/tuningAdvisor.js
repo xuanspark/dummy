@@ -24,26 +24,28 @@ export const MOTION_STATE_OPTIONS = Object.freeze([
   { value: 'stopping', label: '减速停止' },
 ])
 
+export const CONTROL_PARAMETER_FIELDS = Object.freeze(['kp', 'ki', 'kd', 'kv'])
+
 const severityScale = { mild: 0.5, moderate: 1, severe: 1.35 }
 
 const symptomRules = {
   jitter: {
-    title: '先降低闭环激进程度',
-    reason: '抖动通常与位置环或速度环增益偏高有关。先调整 KP，再观察 KV，避免同时大幅改动积分项。',
+    title: '先降低 PIDV 闭环激进程度',
+    reason: '抖动通常与位置环或速度环增益偏高有关。ACC 只是运动限制，先调整 KP，再观察 KV，避免同时大幅改动积分项。',
     changes: [
       ['kp', '减小', 0.05],
       ['kv', '减小', 0.05],
     ],
-    steps: ['保持当前运动轨迹不变，先只应用 KP 调整。', '仍然抖动时再应用 KV 调整。', '如果只在启动或停止时抖动，再降低 ACC。'],
+    steps: ['保持当前运动轨迹不变，先只应用 KP 调整。', '仍然抖动时再应用 KV 调整。', 'ACC 和 SPEED 保持不变，只有确认启动冲击来自运动限制时才单独检查。'],
   },
   stutter: {
-    title: '先降低运动规划压力',
-    reason: '卡顿或爬行优先检查加速度和目标速度，避免小电机或减速机在启动阶段被过快拉升。',
+    title: '先调整 PIDV 闭环控制',
+    reason: '卡顿或爬行优先检查 PIDV 控制回路。ACC 和 SPEED 只是运动限制，不作为本次自动控制参数建议。',
     changes: [
-      ['acceleration', '减小', 0.15],
-      ['speed', '减小', 0.1],
+      ['kp', '增大', 0.03],
+      ['kv', '增大', 0.03],
     ],
-    steps: ['先降低 ACC，重复同一段运动。', '仍然卡顿时再降低 SPEED。', '检查机械阻力、编码器零点和电流反馈。'],
+    steps: ['先小幅增加 KP，重复同一段运动。', '跟随误差仍大时再小幅增加 KV。', '检查机械阻力、编码器零点和电流反馈，ACC 和 SPEED 保持不变。'],
   },
   overshoot: {
     title: '增加阻尼并降低位置环目标',
@@ -64,13 +66,10 @@ const symptomRules = {
     steps: ['先增加 KP 并测试定位误差。', '误差仍大时再增加 KV。', '出现抖动后退回上一个稳定值。'],
   },
   torque: {
-    title: '优先降低负载变化速度',
-    reason: '疑似失步或力矩不足时，不建议直接提高电流。先降低 ACC 和 SPEED，再检查机械阻力、供电、电流和温升。',
-    changes: [
-      ['acceleration', '减小', 0.2],
-      ['speed', '减小', 0.15],
-    ],
-    steps: ['停止连续运行，确认机械运动区域安全。', '先降低 ACC 后做单次往返测试。', '仍异常时降低 SPEED，并检查电流和温度。'],
+    title: '先停止并检查力矩链路',
+    reason: '疑似失步或力矩不足时，不能仅靠 PIDV 冒险增加输出。先检查机械阻力、供电、编码器和 CURRENT 是否限幅，本次不自动修改 ACC、SPEED 或 PIDV。',
+    changes: [],
+    steps: ['停止连续运行，确认机械运动区域安全。', '检查机械阻力、供电、编码器和 CURRENT 限幅。', '完成检查后再逐轴低速决定是否小幅调整 KP 或 KI。'],
   },
   noise: {
     title: '降低高频增益变化',
@@ -82,13 +81,13 @@ const symptomRules = {
     steps: ['先降低 KV，确认噪声是否变化。', '仍有啸叫时再降低 KD。', '检查编码器线缆、接地和机械共振。'],
   },
   heat: {
-    title: '先降低持续负载和速度',
-    reason: '发热时应先停止长时间测试，降低速度并检查电流、堵转和机械摩擦，不自动提高电流上限。',
+    title: '先降低 PIDV 持续输出',
+    reason: '发热时应先停止长时间测试。ACC 和 SPEED 只是运动限制，优先小幅降低 KI 和 KP，避免积分或位置误差持续产生输出。',
     changes: [
-      ['speed', '减小', 0.2],
-      ['currentLimit', '减小', 0.1],
+      ['ki', '减小', 0.08],
+      ['kp', '减小', 0.03],
     ],
-    steps: ['停止运行并等待电机降温。', '检查是否存在机械卡滞和持续位置误差。', '恢复测试时只改一项并记录温度变化。'],
+    steps: ['停止运行并等待电机降温，先降低 KI。', '温度仍升高时再降低 KP。', '检查机械卡滞、持续位置误差和电流反馈，ACC 和 SPEED 保持不变。'],
   },
 }
 
@@ -261,6 +260,7 @@ export function buildTuningRecommendation({ joint, profile, symptom, severity, m
     title: rule.title,
     reason: rule.reason,
     warning,
+    limitAdvice: 'ACC、SPEED 和 CURRENT 是运动或安全限制参数，本次自动建议优先调整 PIDV，不自动修改 ACC 和 SPEED。',
     changes,
     next,
     steps: rule.steps,

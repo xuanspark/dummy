@@ -299,7 +299,7 @@ test('AI 请求超时会返回可识别错误，AI 参数越界会被拒绝', as
   )
 
   assert.throws(() => normalizeAiRecommendation({
-    recommendation: { next: { currentLimit: 5 } },
+    recommendation: { next: { kp: 5001 } },
     joint: 'J1',
     profile: getJointProfile('J1'),
     symptom: 'jitter',
@@ -332,11 +332,23 @@ test('合法 AI 参数会保留本地字段并重新生成安全命令', () => {
   assert.match(result.commands.pid, /KP 190 KI 300 KD 250 KV 76/)
 })
 
+test('AI 不得自动修改 ACC、SPEED 或 CURRENT 限制参数', () => {
+  assert.throws(() => normalizeAiRecommendation({
+    recommendation: { next: { acceleration: 10, kp: 190 } },
+    joint: 'J1',
+    profile: getJointProfile('J1'),
+    symptom: 'stutter',
+    severity: 'moderate',
+    motionState: 'moving',
+    params: context.params,
+  }), (error) => error instanceof AiClientError && error.code === 'CONTROL_PARAMETER_ONLY')
+})
+
 test('AI 只返回 changes 时可以组装 next 参数', () => {
   const result = normalizeAiRecommendation({
     recommendation: {
       changes: [
-        { field: 'speed', before: 999, after: 18 },
+        { field: 'speed', before: 999, after: 20 },
         { field: 'kv', before: 0, after: 76 },
       ],
     },
@@ -348,7 +360,7 @@ test('AI 只返回 changes 时可以组装 next 参数', () => {
     params: context.params,
   })
 
-  assert.equal(result.next.speed, 18)
+  assert.equal(result.next.speed, 20)
   assert.equal(result.next.kv, 76)
-  assert.equal(result.changes.find((item) => item.field === 'speed').before, 20)
+  assert.equal(result.changes.find((item) => item.field === 'speed'), undefined)
 })

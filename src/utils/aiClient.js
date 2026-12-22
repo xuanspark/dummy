@@ -6,6 +6,7 @@ import {
 } from './calculations.js'
 import {
   buildTuningRecommendationFromNext,
+  CONTROL_PARAMETER_FIELDS,
   getParameterMeta,
 } from './tuningAdvisor.js'
 
@@ -26,7 +27,7 @@ export const AI_FORMAT_OPTIONS = Object.freeze([
   { value: 'ollama-chat', label: 'Ollama Chat' },
 ])
 
-const DEFAULT_SYSTEM_PROMPT = '你是机械臂参数调试助手。只根据给出的硬件和现象提出保守建议，不要生成硬件控制命令。请只返回 JSON。'
+const DEFAULT_SYSTEM_PROMPT = '你是机械臂参数调试助手。只根据给出的硬件和现象提出保守建议，不要生成硬件控制命令。ACC、SPEED、CURRENT 是运动或安全限制参数，控制问题优先只建议 KP、KI、KD、KV。请只返回 JSON。'
 const PARAMETER_FIELDS = ['acceleration', 'speed', 'currentLimit', 'kp', 'ki', 'kd', 'kv']
 
 export class AiClientError extends Error {
@@ -115,7 +116,7 @@ export function resolveAiModelsEndpoint(config) {
 function toPrompt(context) {
   return [
     '请分析以下机械臂调参场景，并只返回一个 JSON 对象。',
-    'next 至少包含一个需要调整的参数，参数只能使用 acceleration、speed、currentLimit、kp、ki、kd、kv。',
+    'next 至少包含一个需要调整的控制参数，参数只能使用 kp、ki、kd、kv。ACC、SPEED、CURRENT 只能作为上下文中的限制值，不能自动修改。',
     '不要返回控制命令，不要修改 reducerRatio。',
     JSON.stringify(context, null, 2),
     'JSON 格式示例：{"title":"建议标题","summary":"简短总结","warning":"安全提示","changes":[{"field":"kp","before":200,"after":190,"direction":"减小","delta":-10}],"steps":["先测试第一项"],"next":{"kp":190}}',
@@ -587,9 +588,21 @@ export function normalizeAiRecommendation({
     throw new AiClientError('AI 返回缺少 next 参数对象', 'INVALID_RECOMMENDATION')
   }
 
+  const limitFields = ['acceleration', 'speed', 'currentLimit']
+  const changedLimitField = limitFields.find((field) => (
+    Object.prototype.hasOwnProperty.call(patch, field)
+    && Number(patch[field]) !== Number(params[field])
+  ))
+  if (changedLimitField) {
+    throw new AiClientError(
+      `AI 不得自动修改 ${getParameterMeta(changedLimitField)?.label || changedLimitField} 限制参数`,
+      'CONTROL_PARAMETER_ONLY',
+    )
+  }
+
   const next = { ...params }
   let changed = 0
-  for (const field of PARAMETER_FIELDS) {
+  for (const field of CONTROL_PARAMETER_FIELDS) {
     if (!Object.prototype.hasOwnProperty.call(patch, field)) continue
     const value = Number(patch[field])
     const error = validateParameter(field, value, profile)

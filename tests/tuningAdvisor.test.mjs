@@ -135,12 +135,12 @@ test('调参表单应接受合法边界并拒绝越界或非整数 PIDV', () => 
 test('七类现象应生成对应的保守调参字段', () => {
   const expectedFields = {
     jitter: ['kp', 'kv'],
-    stutter: ['acceleration', 'speed'],
+    stutter: ['kp', 'kv'],
     overshoot: ['kp', 'kd'],
     slow: ['kp', 'kv'],
-    torque: ['acceleration', 'speed'],
+    torque: [],
     noise: ['kv', 'kd'],
-    heat: ['speed', 'currentLimit'],
+    heat: ['ki', 'kp'],
   }
 
   for (const [symptom, fields] of Object.entries(expectedFields)) {
@@ -148,6 +148,7 @@ test('七类现象应生成对应的保守调参字段', () => {
     assert.equal(result.symptom, symptom)
     assert.deepEqual(result.changes.map((change) => change.field), fields)
     assert.equal(result.changes.length, fields.length)
+    assert.equal(result.changes.some((change) => ['acceleration', 'speed'].includes(change.field)), false)
     assert.equal(result.commands.limitParts.length, 3)
     assert.match(result.warning, /建议|必须/)
   }
@@ -186,16 +187,16 @@ test('严重程度应按轻微、明显、严重逐步放大调整幅度', () =>
   assert.ok(getKp(moderate) < getKp(mild))
 })
 
-test('CURRENT 建议值不能超过当前关节的电流上限', () => {
+test('发热建议优先调整 PIDV，不自动降低 CURRENT 限制', () => {
   const result = createRecommendation('heat', {
     joint: 'J4',
-    params: { currentLimit: 2 },
+    params: { currentLimit: 1.2 },
   })
   const currentChange = result.changes.find((change) => change.field === 'currentLimit')
 
-  assert.equal(currentChange.before, 2)
-  assert.equal(currentChange.after, 1.2)
+  assert.equal(currentChange, undefined)
   assert.equal(result.next.currentLimit, 1.2)
+  assert.deepEqual(result.changes.map((change) => change.field), ['ki', 'kp'])
   assert.equal(result.commands.limitParts[2], '#SETLIMIT 4 CURRENT 1.2')
 })
 
@@ -214,11 +215,11 @@ test('建议结果应生成 J1～J7 对应的加速度、电流和 PIDV 命令',
   })
 
   assert.deepEqual(result.commands.limitParts, [
-    '#SETLIMIT 5 ACC 10.4938',
-    '#SETLIMIT 5 SPEED 3.1111',
+    '#SETLIMIT 5 ACC 12.3457',
+    '#SETLIMIT 5 SPEED 3.4568',
     '#SETLIMIT 5 CURRENT 1.111',
   ])
-  assert.equal(result.commands.pid, '#SETPID 5 KP 321 KI 654 KD 987 KV 123')
+  assert.equal(result.commands.pid, '#SETPID 5 KP 331 KI 654 KD 987 KV 127')
 })
 
 test('手动选择不同硬件组合后 PIDV 建议保持保守幅度一致', () => {
