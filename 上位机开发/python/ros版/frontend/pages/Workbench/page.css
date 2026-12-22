@@ -214,16 +214,11 @@
   justify-content: center;
   gap: 3px;
   border: 0;
-  border-left: 1px solid #c3d2dc;
   border-radius: 0;
   color: #1f3a52;
   font-size: 11px;
   background: transparent;
   font-weight: 700;
-}
-
-.test-node-item:first-child {
-  border-left: 0;
 }
 
 .test-node-indicator {
@@ -235,21 +230,41 @@
 }
 
 .test-node-item[data-status="online"] {
-  --node-dot: #08764b;
-  color: #0b593b;
-  background: #e1f6eb;
+  --node-dot: #10b981;
+  color: #1f3a52;
+  background: transparent;
 }
 
 .test-node-item[data-status="offline"] {
-  --node-dot: #c3253b;
-  color: #932131;
-  background: #ffe6e8;
+  --node-dot: #ef4444;
+  color: #1f3a52;
+  background: transparent;
 }
 
 .test-node-item[data-status="simulation"] {
   --node-dot: #764cb8;
-  color: #593988;
-  background: #f0eafd;
+  color: #1f3a52;
+  background: transparent;
+}
+
+.test-node-item[data-status="fault"],
+.test-node-item[data-status="unknown"] {
+  --node-dot: #f59e0b;
+  color: #1f3a52;
+  background: transparent;
+}
+
+.test-node-item[data-status="online"] .test-node-indicator {
+  box-shadow: 0 0 0 2px rgb(16 185 129 / 18%);
+}
+
+.test-node-item[data-status="fault"] .test-node-indicator,
+.test-node-item[data-status="unknown"] .test-node-indicator {
+  box-shadow: 0 0 0 2px rgb(245 158 11 / 22%);
+}
+
+.test-node-item[data-status="offline"] .test-node-indicator {
+  box-shadow: 0 0 0 2px rgb(239 68 68 / 18%);
 }
 
 .test-window-actions {
