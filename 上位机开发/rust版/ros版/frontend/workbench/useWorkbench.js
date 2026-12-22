@@ -7,6 +7,7 @@ import { commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfir
 import { channelLabel } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
+import { terminalExportText } from './terminalCommands.mjs'
 import { createTerminalLog } from './terminalLog.mjs'
 
 export function useWorkbench(edition, backendName = '') {
@@ -236,7 +237,17 @@ export function useWorkbench(edition, backendName = '') {
     finally { controlBusy.value = false }
   }
   function exportLogs() {
-    showToast('保存完毕')
+    const content = terminalExportText(state.logs)
+    if (!content) return
+    const blob = new Blob([`\uFEFF${content}\n`], { type: 'text/plain;charset=utf-8' })
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(blob)
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+    link.href = url
+    link.download = `机械臂日志-${edition === 'ros2' ? 'ROS2版' : '普通版'}-${stamp}.txt`
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    showToast('日志已导出')
   }
   function exportFault() {
     if (!state.faultSnapshot) return

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { completeCommand, createCommandHistory, terminalDisplay } from '../terminalCommands.mjs'
+import { completeCommand, createCommandHistory, terminalDisplay, terminalExportText } from '../terminalCommands.mjs'
 
 const commands = ['#STATUS', '#GETJPOS', '#GETSPEED', '!HD_C', '!HD_POS'].map(name => ({ name, example: name }))
 
@@ -73,4 +73,12 @@ test('示教回包按七通道关节坐标显示，原始回包仍保留', () =>
   const display = terminalDisplay({ direction: 'rx', text: raw, transactionId: 12 })
   assert.equal(display.displayText, '>0.00,0.00,90.00,0.00,0.00,0.00,10.00')
   assert.equal(display.text, raw)
+})
+
+test('导出日志按最新记录倒序并保留终端格式', () => {
+  const rows = [
+    { id: 'old', text: '#OLD', direction: 'tx', at: '12:00:00.000', timestamp: 1, order: 1 },
+    { id: 'new', text: 'Status OK', direction: 'rx', at: '12:00:01.000', timestamp: 2, order: 2 },
+  ]
+  assert.equal(terminalExportText(rows), '[12:00:01.000]<<< Status OK\n[12:00:00.000]>>> #OLD')
 })

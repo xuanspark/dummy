@@ -115,3 +115,9 @@ export function terminalEntries(rows) {
   }
   return [...entries.values()]
 }
+
+export function terminalExportText(rows) {
+  return terminalEntries(rows)
+    .flatMap(entry => entry.lines.map(line => `[${line.at}]${line.marker} ${line.displayText}`))
+    .join('\n')
+}
