@@ -14,6 +14,7 @@ export function useWorkbench(edition, backendName = '') {
   const state = reactive({
     status: {}, health: {}, task: null, busy: false, serviceOffline: false,
     logs: [], faultSnapshot: null, statusChannel: 'connecting', commands: [],
+    motion_speed: 5,
   })
   const connection = reactive({
     port: '', baudrate: 115200, ports: [], phase: '', scanning: false, scanned: false, scanFailed: false,

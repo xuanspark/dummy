@@ -16,9 +16,17 @@ export default {
   name: 'JointSliderPanel',
   props: { bench: { type: Object, required: true } },
   data() {
-    return { draft: null, speed: 5 }
+    return { draft: null }
   },
   computed: {
+    motionSpeed: {
+      get() {
+        return this.bench.state.motion_speed
+      },
+      set(value) {
+        this.bench.state.motion_speed = value
+      },
+    },
     canMove() {
       return this.bench.canMove.value && !this.bench.controlBusy.value
     },
@@ -62,12 +70,12 @@ export default {
       const hand = index === 7
       try {
         if (!joint.available || !Number.isFinite(value) || value < min || value > max) return
-        if (!Number.isFinite(this.speed) || this.speed < 0.1 || this.speed > 30) {
-          bench.log('关节运动速度请输入 0.1～30 r/s', 'warning')
+        if (!Number.isFinite(this.motionSpeed) || this.motionSpeed < 0.1 || this.motionSpeed > 100) {
+          bench.log('运动速度请输入 0.1～100%', 'warning')
           return
         }
         const target = this.formatValue({ index, value })
-        const detail = hand ? '仅调节手爪开度' : `其余五轴保持最新回读位置，速度为 ${this.speed} r/s`
+        const detail = hand ? '仅调节手爪开度' : `其余五轴保持最新回读位置，运动速度为 ${this.motionSpeed}%`
         if (!await bench.confirmCommand('确认关节运动',
           `将 J${index} 调至 ${target}，${detail}。请确认路径与运动区域安全。`)) return
 
@@ -87,7 +95,7 @@ export default {
           const point = newPoint()
           point.joints_deg = [...status.joints_deg]
           point.joints_deg[index - 1] = value
-          point.speed = this.speed
+          point.speed = this.motionSpeed
           return request('/motion', 'POST', point)
         })
         if (result !== null && result !== undefined) bench.markCommandConfirmed()
