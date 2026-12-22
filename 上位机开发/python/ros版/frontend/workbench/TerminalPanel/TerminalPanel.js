@@ -40,6 +40,7 @@ export default defineComponent({
       const selected = window.getSelection()?.toString() || ''
       if (!selected.trim()) return
       try {
+        if (!navigator.clipboard?.writeText) throw new Error('clipboard_unavailable')
         await navigator.clipboard.writeText(selected)
       } catch {
         const helper = document.createElement('textarea')
@@ -58,7 +59,20 @@ export default defineComponent({
       const start = input?.selectionStart ?? command.value.length
       const end = input?.selectionEnd ?? start
       let value = ''
-      try { value = await navigator.clipboard.readText() } catch { return }
+      try {
+        if (navigator.clipboard?.readText) value = await navigator.clipboard.readText()
+      } catch {
+        value = ''
+      }
+      if (!value && input) {
+        input.focus()
+        try {
+          if (document.execCommand('paste')) value = input.value.slice(start, input.value.length - command.value.length + end)
+        } catch {
+          value = ''
+        }
+      }
+      if (!value) return
       command.value = command.value.slice(0, start) + value + command.value.slice(end)
       suggestions.value = []
       requestAnimationFrame(() => {

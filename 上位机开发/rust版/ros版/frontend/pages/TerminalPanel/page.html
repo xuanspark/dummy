@@ -26,7 +26,7 @@
       placeholder="输入命令，如 #STATUS；↑ ↓ 历史，Tab 补全"
       aria-label="终端命令"
       @input="suggestions = []"
-      @contextmenu.prevent="pasteIntoCommand"
+      @contextmenu.prevent.stop="pasteIntoCommand"
       @keydown.up.prevent="moveHistory(-1)"
       @keydown.down.prevent="moveHistory(1)"
       @keydown.tab="complete"
@@ -61,7 +61,7 @@
     class="terminal-panel-output"
     role="log"
     aria-live="off"
-    @contextmenu.prevent="copySelectedText"
+    @contextmenu.prevent.stop="copySelectedText"
     @scroll="following = $event.target.scrollTop < 10"
   >
     <p v-if="!displayLogs.length" class="terminal-panel-empty">
