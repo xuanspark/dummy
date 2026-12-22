@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 
 import {
   AiClientError,
+  buildAiContext,
   extractAiModels,
   extractAiReplyText,
   extractAiText,
@@ -67,6 +68,26 @@ test('AI 客户端支持 OpenAI Chat Completions 标准响应和 Markdown JSON',
   assert.equal(requestBody.model, 'test-model')
   assert.equal(requestBody.stream, false)
   assert.deepEqual(result, { next: { kp: 190 } })
+})
+
+test('AI 上下文包含全部节点最近一次实机参数，并保留当前节点参数', () => {
+  const allNodeParams = {
+    J1: { acceleration: 10, kp: 200, ki: 300, kd: 250, kv: 80 },
+    J2: { acceleration: 11, kp: 201, ki: 301, kd: 251, kv: 81 },
+    J3: null,
+  }
+  const result = buildAiContext({
+    ...context,
+    actualParams: allNodeParams.J1,
+    allNodeParams,
+    parameterSource: '实机缓存',
+    profile: getJointProfile('J1'),
+  })
+
+  assert.deepEqual(result.actualParams, allNodeParams.J1)
+  assert.deepEqual(result.allNodeParams, allNodeParams)
+  assert.equal(result.joint, 'J1')
+  assert.equal(result.parameterSource, '实机缓存')
 })
 test('AI 客户端支持 Responses 和 Ollama Chat 响应格式', async () => {
   const responsesResult = await requestAiRecommendation({

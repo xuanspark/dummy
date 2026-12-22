@@ -117,6 +117,7 @@ function toPrompt(context) {
   return [
     '请分析以下机械臂调参场景，并只返回一个 JSON 对象。',
     'next 至少包含一个需要调整的控制参数，参数只能使用 kp、ki、kd、kv。ACC、SPEED、CURRENT 只能作为上下文中的限制值，不能自动修改。',
+    'allNodeParams 包含 J1～J7 最近一次实机回读参数。请先比较全部节点，再结合 joint 指定的当前节点给出建议。缺少缓存的节点值为 null，不要猜测缺失数据。',
     '不要返回控制命令，不要修改 reducerRatio。',
     JSON.stringify(context, null, 2),
     'JSON 格式示例：{"title":"建议标题","summary":"简短总结","warning":"安全提示","changes":[{"field":"kp","before":200,"after":190,"direction":"减小","delta":-10}],"steps":["先测试第一项"],"next":{"kp":190}}',
@@ -648,7 +649,17 @@ export function normalizeAiRecommendation({
   }
 }
 
-export function buildAiContext({ joint, profile, symptom, severity, motionState, params, actualParams, parameterSource }) {
+export function buildAiContext({
+  joint,
+  profile,
+  symptom,
+  severity,
+  motionState,
+  params,
+  actualParams,
+  allNodeParams,
+  parameterSource,
+}) {
   return {
     joint,
     hardware: {
@@ -664,6 +675,8 @@ export function buildAiContext({ joint, profile, symptom, severity, motionState,
     motionState,
     params,
     actualParams: actualParams || {},
+    // 保留全部节点最近一次实机回读值，当前节点仍由 joint/actualParams 标识。
+    allNodeParams: allNodeParams && typeof allNodeParams === 'object' ? allNodeParams : {},
     parameterSource: parameterSource || '本地默认',
   }
 }

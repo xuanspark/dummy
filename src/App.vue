@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import packageInfo from '../package.json'
 import multiAxisRobotLogo from '../logo/多轴机械臂.svg'
 import {
@@ -78,6 +78,7 @@ let analysisRerunPending = false
 const chatMessages = ref([])
 const chatDraft = ref('')
 const chatLoading = ref(false)
+const chatMessagesElement = ref(null)
 const showAiSettings = ref(false)
 const isMinimized = ref(false)
 const windowStatus = ref('')
@@ -157,6 +158,13 @@ const deviceParameterValues = computed(() => extractDeviceParameterValues(
   getMemoryJointParameters(deviceParameterMemory.value, selectedJoint.value),
 ))
 
+const allNodeParameterValues = computed(() => Object.fromEntries(
+  JOINT_OPTIONS.map((joint) => {
+    const parameters = getMemoryJointParameters(deviceParameterMemory.value, joint)
+    return [joint, parameters ? extractDeviceParameterValues(parameters) : null]
+  }),
+))
+
 const deviceCacheLabel = computed(() => {
   if (!Object.keys(deviceParameterMemory.value.joints || {}).length) return '未读取实机'
   const sampledAt = deviceParameterMemory.value.sampledAt
@@ -164,6 +172,8 @@ const deviceCacheLabel = computed(() => {
     : '时间未知'
   return `实机缓存 ${sampledAt}`
 })
+
+const cachedJointCount = computed(() => Object.keys(deviceParameterMemory.value.joints || {}).length)
 
 const parameterFields = [
   { field: 'acceleration', label: 'ACC', unit: '转/秒²', step: 'any' },
@@ -530,6 +540,7 @@ function getAnalysisContext() {
     motionState: motionState.value,
     params: { ...tuningForm },
     actualParams: { ...deviceParameterValues.value },
+    allNodeParams: allNodeParameterValues.value,
     parameterSource: parameterSource.value,
   }
 }
@@ -547,6 +558,14 @@ function resetChat() {
   chatMessages.value = [createWelcomeMessage()]
   chatDraft.value = ''
 }
+
+async function scrollChatToBottom() {
+  await nextTick()
+  const element = chatMessagesElement.value
+  if (element) element.scrollTop = element.scrollHeight
+}
+
+watch(chatMessages, scrollChatToBottom, { deep: true })
 
 function toggleMinimize() {
   isMinimized.value = !isMinimized.value
@@ -1087,10 +1106,10 @@ onMounted(() => {
       <div class="compact-footer-column compact-boundary-column ai-chat-panel">
         <div class="compact-section-title compact-section-title-small">
           <strong>AI 对话</strong>
-          <span>{{ selectedJoint }} · {{ aiConfig.enabled ? 'AI 优先' : '本地回退' }}</span>
+          <span>{{ selectedJoint }} · {{ aiConfig.enabled ? 'AI 优先' : '本地回退' }} · 全节点 {{ cachedJointCount }}/7</span>
           <button type="button" @click="resetChat">清空</button>
         </div>
-        <div class="ai-chat-messages" aria-live="polite">
+        <div ref="chatMessagesElement" class="ai-chat-messages" aria-live="polite">
           <div v-for="message in chatMessages" :key="message.id" :class="['ai-chat-message', `ai-chat-message-${message.role}`]" :title="message.content">
             <span>{{ message.source }}</span>
             <p>{{ message.content }}</p>
