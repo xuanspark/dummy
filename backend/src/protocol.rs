@@ -432,6 +432,7 @@ fn tagged(text: &str, key: &str) -> Option<String> {
 }
 
 pub fn is_complete(command: &str, body: &str) -> bool {
+    let body = body.trim();
     match command {
         "#STATUS" => body == "Status End",
         "#GETLIMIT all" => body == "GetLimit End",
@@ -454,7 +455,7 @@ pub fn parse_response_line(line: &str) -> Result<(u32, String), String> {
     if body.trim().is_empty() {
         return Err("串口回执内容为空".into());
     }
-    Ok((id, body.to_string()))
+    Ok((id, body.trim().to_string()))
 }
 
 #[cfg(test)]
@@ -600,6 +601,8 @@ mod tests {
             parse_response_line("R:42 GetLimit End\r\n").unwrap(),
             (42, "GetLimit End".to_string())
         );
+        assert!(is_complete("#GETLIMIT all", "GetLimit End   "));
+        assert!(is_complete("#GETPID all", "GetPid OK STATE:NORMAL   "));
     }
 
     #[test]
