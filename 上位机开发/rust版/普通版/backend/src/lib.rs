@@ -106,7 +106,9 @@ fn export_logs(root: PathBuf, body: Value) -> Result<Value, String> {
         .and_then(|value| value.to_str())
         .filter(|value| !value.is_empty() && value.ends_with(".txt"))
         .ok_or("日志文件名或内容无效")?;
-    let directory = root.join("logs");
+    let directory = std::env::var_os("T3_LOG_EXPORT_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join("logs"));
     fs::create_dir_all(&directory).map_err(|error| format!("无法创建日志目录：{error}"))?;
     let mut path = directory.join(safe_name);
     if path.exists() {

@@ -11,6 +11,14 @@ use axum::{
 };
 use std::{env, path::PathBuf};
 
+fn download_directory() -> Result<PathBuf, Box<dyn std::error::Error>> {
+    let root = env::var_os("USERPROFILE")
+        .map(PathBuf::from)
+        .or_else(|| env::var_os("HOME").map(PathBuf::from))
+        .ok_or("无法确定用户下载目录")?;
+    Ok(env::var_os("T3_DOWNLOADS_DIR").map(PathBuf::from).unwrap_or_else(|| root.join("Downloads")))
+}
+
 const DATA_NAMESPACE: &str = "rust-local";
 
 fn default_data_directory() -> Result<PathBuf, Box<dyn std::error::Error>> {
@@ -41,6 +49,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     std::fs::create_dir_all(&data)?;
     let data = data.canonicalize()?;
     env::set_var("T3_DATA_DIR", &data);
+    if graphical {
+        env::set_var("T3_LOG_EXPORT_DIR", download_directory()?);
+    }
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(3)
         .enable_all()
@@ -85,7 +96,7 @@ mod tests {
     #[test]
     fn default_directory_contains_product_and_version() {
         let path = default_data_directory().expect("本机应有可用数据目录");
-        assert!(path.ends_with(std::path::Path::new("T3/rust-local/v1.1.1")));
+        assert!(path.ends_with(std::path::Path::new("T3/rust-local/v1.1.2")));
     }
 }
 

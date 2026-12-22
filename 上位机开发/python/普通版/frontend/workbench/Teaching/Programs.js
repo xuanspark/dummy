@@ -160,7 +160,8 @@ export function usePrograms(bench) {
     const file = new Blob([JSON.stringify(program, null, 2)], { type: 'application/json;charset=utf-8' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(file)
-    link.download = `${program.name || '示教程序'}.json`
+    const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '')
+    link.download = `示教-${stamp}.json`
     link.click()
     URL.revokeObjectURL(link.href)
   }

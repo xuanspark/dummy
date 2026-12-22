@@ -18,7 +18,7 @@ from robot_link.api import router as device_router
 from robot_link.events import DeviceLogStream
 
 
-def create_app(settings=None, *, serve_frontend=True):
+def create_app(settings=None, *, serve_frontend=True, log_export_directory=None):
     settings = settings or Settings.from_environment()
 
     @asynccontextmanager
@@ -42,7 +42,7 @@ def create_app(settings=None, *, serve_frontend=True):
         finally:
             await asyncio.to_thread(runtime.close)
 
-    application = FastAPI(title="机械臂普通版工作台", version="3.1.1", lifespan=lifespan)
+    application = FastAPI(title="机械臂普通版工作台", version="3.1.2", lifespan=lifespan)
     application.include_router(teach_router)
     application.include_router(settings_router)
     application.include_router(motion_router)
@@ -78,7 +78,7 @@ def create_app(settings=None, *, serve_frontend=True):
         content = payload.get("content")
         if not filename.endswith(".txt") or not filename or not isinstance(content, str):
             raise ValueError("日志文件名或内容无效")
-        directory = settings.database_path.parent / "logs"
+        directory = log_export_directory or settings.database_path.parent / "logs"
         directory.mkdir(parents=True, exist_ok=True)
         path = directory / filename
         if path.exists():

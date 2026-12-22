@@ -15,7 +15,7 @@ from websockets.exceptions import WebSocketException
 
 
 EDITION = "ros2"
-APP_VERSION = "2.1.1"
+APP_VERSION = "2.1.2"
 DATA_NAMESPACE = "python-ros"
 TITLE = "T3 机械臂控制台 · ROS 版"
 
@@ -51,8 +51,15 @@ async def status_for_exit(app):
         return None
 
 
-def create_backend(data_dir, origin):
+def download_directory():
+    root = Path(os.environ.get("USERPROFILE") or Path.home())
+    return Path(os.environ.get("T3_DOWNLOADS_DIR") or (root / "Downloads"))
+
+
+def create_backend(data_dir, origin, export_directory=None):
     target = backend_url(origin)
+    export_directory = export_directory or (data_dir / "logs")
+    export_directory.mkdir(parents=True, exist_ok=True)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -69,7 +76,7 @@ def create_backend(data_dir, origin):
         content = payload.get("content")
         if not filename.endswith(".txt") or not filename or not isinstance(content, str):
             return JSONResponse({"detail": "日志文件名或内容无效"}, status_code=422)
-        directory = data_dir / "logs"
+        directory = export_directory
         directory.mkdir(parents=True, exist_ok=True)
         path = directory / filename
         if path.exists():

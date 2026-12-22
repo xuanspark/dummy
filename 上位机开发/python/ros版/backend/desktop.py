@@ -15,7 +15,7 @@ import time
 
 import uvicorn
 
-from desktop_backend import APP_VERSION, DATA_NAMESPACE, EDITION, TITLE
+from desktop_backend import APP_VERSION, DATA_NAMESPACE, EDITION, TITLE, download_directory
 from desktop_service import create_service
 
 
@@ -118,7 +118,7 @@ def run(directory, port, headless):
         listener.listen(128)
         origin = f"http://127.0.0.1:{listener.getsockname()[1]}"
         token = secrets.token_urlsafe(32)
-        guard = create_service(directory, origin, token, headless=headless)
+        guard = create_service(directory, origin, token, headless=headless, export_directory=download_directory())
         server = uvicorn.Server(uvicorn.Config(
             guard, loop="asyncio", http="h11", ws="websockets-sansio", lifespan="on",
             interface="asgi3", proxy_headers=False, access_log=False, log_config=None,

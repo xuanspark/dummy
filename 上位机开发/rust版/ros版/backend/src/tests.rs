@@ -6,7 +6,7 @@ use http_body_util::{BodyExt, Full};
 use hyper::client::conn::http1;
 use hyper_util::rt::TokioIo;
 use std::net::SocketAddr;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::time::{sleep, Duration};
 
@@ -40,7 +40,7 @@ fn application(addr: SocketAddr) -> Router {
     app(Arc::new(App {
         store: store::Store::open(Path::new(":memory:")).unwrap(),
         ros: bridge::Bridge::test(addr),
-    }))
+    }), PathBuf::from("data"))
 }
 
 #[tokio::test]

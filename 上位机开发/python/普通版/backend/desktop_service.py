@@ -79,13 +79,13 @@ class DesktopGuard:
             self.pending -= 1
 
 
-def create_service(data_dir, origin, token, *, headless):
+def create_service(data_dir, origin, token, *, headless, export_directory=None):
     assets = (Path(sys._MEIPASS) / "frontend" if getattr(sys, "frozen", False)
               else Path(__file__).resolve().parents[1] / "frontend" / "dist")
     if not (assets / "index.html").is_file():
         raise FileNotFoundError("未找到工作台页面，请先构建本版前端。")
 
-    app = create_backend(data_dir, origin)
+    app = create_backend(data_dir, origin, export_directory=export_directory)
     guard = DesktopGuard(app, origin)
     if headless:
         @app.post("/__desktop/shutdown", include_in_schema=False)
