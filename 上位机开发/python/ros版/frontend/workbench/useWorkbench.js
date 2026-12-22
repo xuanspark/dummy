@@ -8,7 +8,6 @@ import { channelLabel } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
 import { createTerminalLog } from './terminalLog.mjs'
-import { readyNotice } from './workbenchIdentity.mjs'
 
 export function useWorkbench(edition, backendName = '') {
   const state = reactive({
@@ -47,7 +46,6 @@ export function useWorkbench(edition, backendName = '') {
   const clearLogs = terminalLog.clear
   let loadingCommands = false
   let commandError = false
-  let readyNoticeLogged = false
   async function loadCommands() {
     if (loadingCommands || state.commands.length) return
     loadingCommands = true
@@ -90,13 +88,6 @@ export function useWorkbench(edition, backendName = '') {
     onTask: (task) => { state.task = task },
     onHealth: (health) => {
       state.health = health
-      if (!readyNoticeLogged) {
-        const notice = readyNotice(edition, backendName, health.runtime)
-        if (notice) {
-          log(notice)
-          readyNoticeLogged = true
-        }
-      }
       // 首次打开页面时服务可能还在启动，随健康检查重试只读目录。
       if (commandError) void loadCommands()
     },

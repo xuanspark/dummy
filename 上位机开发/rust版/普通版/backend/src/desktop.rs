@@ -51,7 +51,7 @@ pub fn open(url: String, data: PathBuf) -> Result<(), Box<dyn std::error::Error>
     let events = EventLoopBuilder::<Action>::with_user_event().build();
     let handle = events.create_proxy();
     let buttons = handle.clone();
-    let icon = Icon::from_rgba(include_bytes!("../icon_rgba.bin").to_vec(), 256, 256).ok();
+    let icon = Icon::from_rgba(include_bytes!("../icon_rgba_transparent.bin").to_vec(), 256, 256).ok();
     let window = WindowBuilder::new()
         .with_decorations(false)
         .with_title(TITLE)

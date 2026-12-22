@@ -1,6 +1,6 @@
 [package]
 name = "t3-serial"
-version = "1.0.22"
+version = "1.0.23"
 edition = "2021"
 
 [dependencies]
@@ -27,3 +27,5 @@ desktop = ["dep:tao", "dep:wry", "dep:ureq"]
 
 [profile.release]
 strip = true
+
+# 资源遍历使用标准库，不引入额外依赖
