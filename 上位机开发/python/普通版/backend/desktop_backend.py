@@ -8,7 +8,7 @@ from app.main import create_app
 
 
 EDITION = "local"
-APP_VERSION = "3.1.7"
+APP_VERSION = "3.1.8"
 DATA_NAMESPACE = "python-local"
 TITLE = "T3 机械臂控制台 · 普通版"
 
