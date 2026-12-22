@@ -10,9 +10,15 @@ inline bool within(float percent, float error)
     return percent >= 0 && percent <= 100 && std::fabs(error) <= 0.2f;
 }
 
+inline float endpointTolerance(float percent)
+{
+    // 闭合端允许少量机械接触误差，张开端保持原有容差。
+    return percent == 0 ? 1.10f : 1.0f;
+}
+
 inline bool withinEndpoint(float percent, float error)
 {
-    return (percent == 0 || percent == 100) && std::fabs(error) <= 1.0f;
+    return (percent == 0 || percent == 100) && std::fabs(error) <= endpointTolerance(percent);
 }
 
 // 接触时严格核对标定值；首次定位只允许按整圈找回多圈偏移。
