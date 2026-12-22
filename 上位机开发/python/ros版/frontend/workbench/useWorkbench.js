@@ -238,12 +238,12 @@ export function useWorkbench(edition, backendName = '') {
   }
   async function exportLogs() {
     const content = terminalExportText(state.logs)
-    if (!content) return
+    const exportContent = content || '暂无日志'
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '')
     const filename = `日志-${stamp}.txt`
     if (state.health.runtime !== 'offline_preview') {
       try {
-        const result = await request('/logs/export', 'POST', { filename, content })
+        const result = await request('/logs/export', 'POST', { filename, content: exportContent })
         showToast(`日志已导出\n${result.filename}`)
         return
       } catch (error) {
