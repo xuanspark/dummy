@@ -64,12 +64,12 @@ export function calculateAcceleration(form) {
   const acceleration = Number(form.acceleration)
   const targetSpeed = Number(form.targetSpeed)
   const hardware = getHardwareCharacteristics(form.profile || form.hardware)
-  const hardwareAcceleration = acceleration * hardware.accelerationFactor * hardware.outputSpeedFactor
-  const hardwareTargetSpeed = targetSpeed * hardware.outputSpeedFactor
+  const ratio = hardware.ratio || 1
+  const jointAcceleration = acceleration / ratio
+  const jointTargetSpeed = targetSpeed / ratio
   const rampTime = targetSpeed === 0 ? 0 : targetSpeed / acceleration
-  const hardwareRampTime = hardwareTargetSpeed === 0 ? 0 : hardwareTargetSpeed / hardwareAcceleration
   const distance = 0.5 * acceleration * rampTime ** 2
-  const hardwareDistance = 0.5 * hardwareAcceleration * hardwareRampTime ** 2
+  const jointDistance = distance / ratio
 
   return {
     errors: {},
@@ -81,12 +81,20 @@ export function calculateAcceleration(form) {
       targetSpeedSubsteps: targetSpeed * STEPS_PER_REVOLUTION,
       rampTime,
       distance,
-      hardwareAccelerationRps2: hardwareAcceleration,
-      hardwareAccelerationSubsteps: hardwareAcceleration * STEPS_PER_REVOLUTION,
-      hardwareTargetSpeedRps: hardwareTargetSpeed,
-      hardwareTargetSpeedSubsteps: hardwareTargetSpeed * STEPS_PER_REVOLUTION,
-      hardwareRampTime,
-      hardwareDistance,
+      reductionRatio: ratio,
+      jointAccelerationRps2: jointAcceleration,
+      jointAccelerationDegPerSecondSquared: jointAcceleration * 360,
+      jointTargetSpeedRps: jointTargetSpeed,
+      jointTargetSpeedDegPerSecond: jointTargetSpeed * 360,
+      jointDistance,
+      jointDistanceDegrees: jointDistance * 360,
+      // 保留旧字段，避免外部调用方升级时中断。新页面使用明确的 joint* 字段。
+      hardwareAccelerationRps2: jointAcceleration,
+      hardwareAccelerationSubsteps: jointAcceleration * STEPS_PER_REVOLUTION,
+      hardwareTargetSpeedRps: jointTargetSpeed,
+      hardwareTargetSpeedSubsteps: jointTargetSpeed * STEPS_PER_REVOLUTION,
+      hardwareRampTime: rampTime,
+      hardwareDistance: jointDistance,
       hardware,
       command: `#SETLIMIT ${Number(form.node)} ACC ${acceleration}`,
     },
@@ -120,19 +128,20 @@ export function calculatePidv(form) {
     return result
   }, {})
   const hardware = getHardwareCharacteristics(form.profile || form.hardware)
-  const hardwareValues = ['kp', 'ki', 'kd', 'kv'].reduce((result, field) => {
-    result[`hardware${field.toUpperCase()}`] = Math.min(PID_MAX, Math.round(values[field] * hardware.pidFactor))
-    return result
-  }, {})
 
   return {
     errors: {},
     result: {
       node: Number(form.node),
       ...values,
-      ...hardwareValues,
-      hardwarePidFactor: hardware.pidFactor,
       hardware,
+      pidSafetyNote: 'PIDV 安全值不能仅凭电机和减速机型号计算，必须逐轴低速实测。',
+      fixedPointFormula: {
+        positionError: 'eP=clamp(goal-actual, -3200, 3200)',
+        velocityError: 'eV=clamp((goalVelocity-actualVelocity)>>7, -4000, 4000)',
+        integral: '积分累计 += KI×eP + KV×eV，I=积分累计>>7',
+        output: '输出=(KP×eP + I + KD×eV)>>10，再限制在±CURRENT',
+      },
       command: `#SETPID ${Number(form.node)} KP ${values.kp} KI ${values.ki} KD ${values.kd} KV ${values.kv}`,
     },
   }

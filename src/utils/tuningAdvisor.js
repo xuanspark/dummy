@@ -144,7 +144,9 @@ function getHardwareAdjustmentFactor(profile, field) {
   const factors = profile?.tuningFactors || {}
   if (field === 'acceleration') return Number(factors.accelerationFactor) || 1
   if (field === 'speed') return Number(factors.speedFactor) || 1
-  if (['kp', 'ki', 'kd', 'kv'].includes(field)) return Number(factors.pidvFactor) || 1
+  // PIDV 的安全值不能由电机或减速机型号直接换算。这里保留症状规则的
+  // 保守调整幅度，不再用硬件系数伪造 PIDV 变化量。
+  if (['kp', 'ki', 'kd', 'kv'].includes(field)) return 1
   return 1
 }
 

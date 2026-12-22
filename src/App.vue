@@ -52,6 +52,11 @@ import {
   getDeviceStatus,
   listDevicePorts,
 } from './utils/deviceClient'
+import {
+  buildDeviceParameterMemory,
+  extractDeviceParameterValues,
+  getMemoryJointParameters,
+} from './utils/deviceMemory'
 
 const STORAGE_KEY = 't3-parameter-calculator-tuning-plan'
 const AI_CONFIG_STORAGE_KEY = 't3-parameter-calculator-ai-config'
@@ -89,6 +94,8 @@ const deviceBaudrate = ref(115200)
 const deviceLoading = ref(false)
 const deviceMessage = ref('')
 const deviceSnapshot = ref(null)
+const deviceParameterMemory = ref({ sampledAt: '', source: '', sessionId: '', joints: {} })
+const parameterSource = ref('本地默认')
 const deviceStatus = reactive({
   connected: false,
   port: '',
@@ -145,6 +152,18 @@ const pidvState = computed(() => calculatePidv({
   profile: profileForAnalysis.value,
 }))
 
+const deviceParameterValues = computed(() => extractDeviceParameterValues(
+  getMemoryJointParameters(deviceParameterMemory.value, selectedJoint.value),
+))
+
+const deviceCacheLabel = computed(() => {
+  if (!Object.keys(deviceParameterMemory.value.joints || {}).length) return '未读取实机'
+  const sampledAt = deviceParameterMemory.value.sampledAt
+    ? new Date(deviceParameterMemory.value.sampledAt).toLocaleString('zh-CN', { hour12: false })
+    : '时间未知'
+  return `实机缓存 ${sampledAt}`
+})
+
 const parameterFields = [
   { field: 'acceleration', label: 'ACC', unit: '转/秒²', step: 'any' },
   { field: 'speed', label: 'SPEED', unit: '转/秒', step: 'any' },
@@ -164,21 +183,32 @@ const recommendationRows = computed(() => {
   const changedByField = new Map(changedRows.map((change) => [change.field, change]))
   const pidvRows = PIDV_FIELDS.map((field) => {
     const changed = changedByField.get(field)
-    if (changed) return changed
-
-    const before = tuningForm[field]
-    const after = analysisResult.value.next?.[field] ?? before
+    const before = changed?.before ?? tuningForm[field]
+    const after = changed?.after ?? analysisResult.value.next?.[field] ?? before
     return {
+      ...(changed || {}),
       field,
       label: parameterLabel(field),
       unit: '',
       before,
       after,
-      delta: 0,
-      direction: '保持',
+      actual: deviceParameterValues.value[field],
+      actualDelta: deviceParameterValues.value[field] === undefined
+        ? null
+        : Number(after) - Number(deviceParameterValues.value[field]),
+      delta: changed?.delta ?? 0,
+      direction: changed?.direction ?? '保持',
     }
   })
-  const otherRows = changedRows.filter((change) => !PIDV_FIELDS.includes(change.field))
+  const otherRows = changedRows
+    .filter((change) => !PIDV_FIELDS.includes(change.field))
+    .map((change) => ({
+      ...change,
+      actual: deviceParameterValues.value[change.field],
+      actualDelta: deviceParameterValues.value[change.field] === undefined
+        ? null
+        : Number(change.after) - Number(deviceParameterValues.value[change.field]),
+    }))
   return [...pidvRows, ...otherRows]
 })
 
@@ -191,6 +221,7 @@ function applyHardwarePreset(preset, resetParameters = true) {
   if (resetParameters) {
     const defaults = getJointProfile(nextJoint).defaults
     Object.assign(tuningForm, defaults, { reducerRatio: preset.ratio })
+    parameterSource.value = '本地默认'
   } else {
     tuningForm.reducerRatio = preset.ratio
     const currentLimitMax = getHardwareCombinationProfile(
@@ -222,7 +253,15 @@ function applyProfileDefaults() {
 
 function handleJointChange(nextJoint) {
   selectedJoint.value = nextJoint
-  Object.assign(tuningForm, getJointProfile(nextJoint).defaults)
+  const preset = getHardwarePresetForJoint(nextJoint)
+  selectedMotor.value = preset.motor
+  selectedReducer.value = preset.reducer
+  Object.assign(tuningForm, getJointProfile(nextJoint).defaults, { reducerRatio: preset.ratio })
+  parameterSource.value = '本地默认'
+  const cachedParameters = getMemoryJointParameters(deviceParameterMemory.value, nextJoint)
+  if (cachedParameters) {
+    applyDeviceParametersToForm(cachedParameters, '实机缓存', false, false)
+  }
   analysisResult.value = null
   previousSnapshot.value = null
   resetChat()
@@ -354,17 +393,13 @@ function unwrapParameter(value) {
 }
 
 function getDeviceJointParameters(snapshot) {
-  const joints = snapshot?.joints || snapshot?.parameters?.joints || {}
-  const jointNumberValue = selectedJoint.value.replace('J', '')
-  return joints[selectedJoint.value]
-    || joints[jointNumberValue]
-    || joints[Number(jointNumberValue)]
-    || snapshot?.[selectedJoint.value]
+  return getMemoryJointParameters(deviceParameterMemory.value, selectedJoint.value)
+    || getMemoryJointParameters(buildDeviceParameterMemory(snapshot), selectedJoint.value)
     || null
 }
 
 const deviceParameterRows = computed(() => {
-  const joints = deviceSnapshot.value?.joints || deviceSnapshot.value?.parameters?.joints || {}
+  const joints = deviceParameterMemory.value.joints || {}
   return Object.entries(joints)
     .map(([joint, parameters]) => ({ joint, ...parameters }))
     .sort((left, right) => left.joint.localeCompare(right.joint, undefined, { numeric: true }))
@@ -395,11 +430,12 @@ async function readHardwareParameters() {
   try {
     const payload = await getDeviceParameters()
     deviceSnapshot.value = payload
+    deviceParameterMemory.value = buildDeviceParameterMemory(payload)
     applyDeviceStatus(payload)
     const warningCount = Array.isArray(payload?.warnings) ? payload.warnings.length : 0
     deviceMessage.value = warningCount > 0
       ? `参数读取完成，有 ${warningCount} 条校验提示`
-      : '参数读取完成，请确认后载入当前节点'
+      : `参数读取完成，已缓存 ${Object.keys(deviceParameterMemory.value.joints).length} 个节点`
   } catch (error) {
     deviceMessage.value = error instanceof DeviceClientError
       ? error.message
@@ -409,29 +445,20 @@ async function readHardwareParameters() {
   }
 }
 
-function loadHardwareParameters() {
-  const params = getDeviceJointParameters(deviceSnapshot.value)
+function applyDeviceParametersToForm(params, sourceLabel = '实机缓存', announce = true, shouldAnalyze = true) {
   if (!params) {
-    deviceMessage.value = '没有当前节点的实机参数，请先读取完整参数'
-    return
+    if (announce) deviceMessage.value = '没有当前节点的实机参数，请先读取完整参数'
+    return false
   }
 
-  const next = {}
-  const fieldMap = {
-    acceleration: ['acceleration', 'acc', 'ACC'],
-    speed: ['speed', 'SPEED'],
-    currentLimit: ['currentLimit', 'current', 'CURRENT'],
-    kp: ['kp', 'KP'],
-    ki: ['ki', 'KI'],
-    kd: ['kd', 'KD'],
-    kv: ['kv', 'KV'],
-  }
-
+  const values = extractDeviceParameterValues(params)
   const skipped = []
-  for (const [field, names] of Object.entries(fieldMap)) {
-    const key = names.find((name) => params[name] !== undefined)
-    const rawParameter = key ? params[key] : null
-    const value = key ? Number(unwrapParameter(rawParameter)) : NaN
+  const next = {}
+  for (const [field, value] of Object.entries(values)) {
+    const rawParameter = params[field]
+      || params[field.toUpperCase()]
+      || (field === 'currentLimit' ? params.current : null)
+      || (field === 'acceleration' ? params.acc : null)
     if (!Number.isFinite(value)) continue
     if (rawParameter?.outOfRange === true) {
       skipped.push(field.toUpperCase())
@@ -457,17 +484,25 @@ function loadHardwareParameters() {
   }
 
   if (Object.keys(next).length === 0) {
-    deviceMessage.value = '当前节点的实机回执缺少可用参数'
-    return
+    if (announce) deviceMessage.value = '当前节点的实机回执缺少可用参数'
+    return false
   }
 
   Object.assign(tuningForm, next)
+  parameterSource.value = sourceLabel
   analysisResult.value = null
-  analysisSource.value = '实机参数'
-  deviceMessage.value = skipped.length > 0
-    ? `${selectedJoint.value} 实机参数已载入，已跳过越界字段：${skipped.join('、')}`
-    : `${selectedJoint.value} 实机参数已载入，可继续进行本地或 AI 分析`
-  runAnalysis()
+  analysisSource.value = sourceLabel
+  if (announce) {
+    deviceMessage.value = skipped.length > 0
+      ? `${selectedJoint.value} ${sourceLabel}已载入，已跳过越界字段：${skipped.join('、')}`
+      : `${selectedJoint.value} ${sourceLabel}已载入，可继续进行本地或 AI 分析`
+  }
+  if (shouldAnalyze) runAnalysis()
+  return true
+}
+
+function loadHardwareParameters() {
+  applyDeviceParametersToForm(getDeviceJointParameters(deviceSnapshot.value), '实机缓存')
 }
 
 function getAnalysisContext() {
@@ -478,6 +513,8 @@ function getAnalysisContext() {
     severity: severity.value,
     motionState: motionState.value,
     params: { ...tuningForm },
+    actualParams: { ...deviceParameterValues.value },
+    parameterSource: parameterSource.value,
   }
 }
 
