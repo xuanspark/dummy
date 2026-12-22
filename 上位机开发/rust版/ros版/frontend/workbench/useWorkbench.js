@@ -4,7 +4,7 @@ import { createCommandConfirmation } from './commandConfirmation.mjs'
 import { activeFault, makeFaultSnapshot, movementAllowed } from './diagnostics.mjs'
 import { controlState, robotStateName } from './controls.mjs'
 import { commandIssue, commandPrompt, controlAction, isQuery, needsCommandConfirmation, sameDevice } from './commandPolicy.mjs'
-import { channelNames } from './statusChannel.mjs'
+import { channelLabel } from './statusChannel.mjs'
 import { createStatusUpdates } from './statusUpdates.mjs'
 import { connectionPolicy, createDeviceConnection, syncConnectionStatus } from './deviceConnection.mjs'
 import { createTerminalLog } from './terminalLog.mjs'
@@ -41,7 +41,7 @@ export function useWorkbench(edition, backendName = '') {
   const controls = computed(() => controlState(state.status, state.task))
   const robotName = computed(() => robotStateName(state.status, state.task))
   const statusChannelLabel = computed(() => state.health.runtime === 'offline_preview'
-    ? '本地模拟' : channelNames[state.statusChannel] || '状态通道未知')
+    ? '本地模拟' : channelLabel(state.statusChannel))
   const terminalLog = createTerminalLog({ getRows: () => state.logs, setRows: rows => { state.logs = rows } })
   const log = terminalLog.log
   const clearLogs = terminalLog.clear
@@ -133,7 +133,8 @@ export function useWorkbench(edition, backendName = '') {
       state.busy = false
     }
   }
-  function confirm(title, message, action = '确认执行', checkLabel = '我已核对现场条件，可以执行', requiresCheck = true) {
+  function confirm(title, message, action = '确认执行', checkLabel = '我已核对现场条件，可以执行', requiresCheck = true, { showDialog = false } = {}) {
+    if (!showDialog) return Promise.resolve(true)
     if (dialog.value) return Promise.resolve(false)
     confirmed.value = !requiresCheck
     dialog.value = { title, message, action, checkLabel, requiresCheck }

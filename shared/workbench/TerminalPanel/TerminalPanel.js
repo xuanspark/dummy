@@ -36,6 +36,37 @@ export default defineComponent({
       commandInput.value?.focus()
       bench.command(value)
     }
+    async function copySelectedText() {
+      const selected = window.getSelection()?.toString() || ''
+      if (!selected.trim()) return
+      try {
+        await navigator.clipboard.writeText(selected)
+      } catch {
+        const helper = document.createElement('textarea')
+        helper.value = selected
+        helper.setAttribute('readonly', '')
+        helper.style.position = 'fixed'
+        helper.style.opacity = '0'
+        document.body.appendChild(helper)
+        helper.select()
+        document.execCommand('copy')
+        helper.remove()
+      }
+    }
+    async function pasteIntoCommand() {
+      const input = commandInput.value
+      const start = input?.selectionStart ?? command.value.length
+      const end = input?.selectionEnd ?? start
+      let value = ''
+      try { value = await navigator.clipboard.readText() } catch { return }
+      command.value = command.value.slice(0, start) + value + command.value.slice(end)
+      suggestions.value = []
+      requestAnimationFrame(() => {
+        commandInput.value?.focus()
+        const cursor = start + value.length
+        commandInput.value?.setSelectionRange(cursor, cursor)
+      })
+    }
     function moveHistory(step) {
       command.value = history.recall(step, command.value)
       suggestions.value = []
@@ -63,6 +94,7 @@ export default defineComponent({
     return {
       state, filter, command, commandInput, output, following, suggestions,
       canSend, displayLogs, submitCommand, moveHistory, complete, choose, follow,
+      copySelectedText, pasteIntoCommand,
     }
   },
 })

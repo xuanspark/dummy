@@ -119,9 +119,10 @@ export default {
       const session = state.status.log_session_id
       pendingConfirm = true
       try {
+        const showDialog = title === '拖动示教'
         const accepted = command
           ? await bench.confirmCommand(title, message, action)
-          : await bench.confirm(title, message, action)
+          : await bench.confirm(title, message, action, undefined, true, { showDialog })
         return accepted &&
           canToggle.value && previous === mode.value && program === currentProgram.value &&
           session === state.status.log_session_id
