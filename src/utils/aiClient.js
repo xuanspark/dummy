@@ -635,7 +635,7 @@ export function normalizeAiRecommendation({
   }
 }
 
-export function buildAiContext({ joint, profile, symptom, severity, motionState, params }) {
+export function buildAiContext({ joint, profile, symptom, severity, motionState, params, actualParams, parameterSource }) {
   return {
     joint,
     hardware: {
@@ -652,5 +652,7 @@ export function buildAiContext({ joint, profile, symptom, severity, motionState,
     severity,
     motionState,
     params,
+    actualParams: actualParams || {},
+    parameterSource: parameterSource || '本地默认',
   }
 }
