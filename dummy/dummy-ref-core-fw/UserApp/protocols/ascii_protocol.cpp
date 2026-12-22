@@ -40,7 +40,7 @@ const char* Tag(const char* command)
         {"!TEACH_DRAG", "TeachDrag"}, {"!TEACH_EDIT", "TeachEdit"}, {"#TEACH_POINT", "TeachPoint"},
         {"!HOME", "Home"}, {"!RESET", "Reset"}, {"!CLOSE", "Close"},
         {"!HD_O", "HD_O"}, {"!HD_C", "HD_C"}, {"!HD_POS", "HD_POS"}, {"!HD_ZERO", "HD_ZERO"},
-        {"!HD_EN", "HD_EN"}, {"!HD_DIS", "HD_DIS"}, {"!HD_I", "HD_I"},
+        {"!HD_EN", "HD_EN"}, {"!HD_DIS", "HD_DIS"}, {"!DISABLE", "Disable"}, {"!HD_I", "HD_I"},
         {"!RGB_ON", "RGB_ON"}, {"!RGB_OFF", "RGB_OFF"}, {"!RGB_MODE", "RGB_MODE"}, {"!RGB_CUSTOM", "RGB_CUSTOM"},
         {"#GETJPOS", "GetJPos"}, {"#GETLPOS", "GetLPos"}, {"#GETSPEED", "GetSpeed"},
         {"#STATUS", "Status"}, {"#ONLINE", "Online"}, {"#GET_DCE", "GetDce"},
@@ -66,7 +66,7 @@ bool Action(const char* command)
         Is(command, "!TEACH_DRAG") || Is(command, "!TEACH_EDIT") ||
         Is(command, "!RESET") || Is(command, "!CLOSE") || Is(command, "!HD_O") ||
         Is(command, "!HD_C") || Is(command, "!HD_POS") || Is(command, "!HD_ZERO") ||
-        Is(command, "!HD_EN") || Is(command, "!HD_DIS") || Is(command, "!CALIBRATION");
+        Is(command, "!HD_EN") || Is(command, "!HD_DIS") || Is(command, "!DISABLE") || Is(command, "!CALIBRATION");
 }
 bool Unsigned(const char* token, uint32_t& value)
 {

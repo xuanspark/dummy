@@ -5,6 +5,6 @@ def test_desktop_data_directory_is_versioned(monkeypatch, tmp_path):
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
     monkeypatch.setenv("T3_DATA_DIR", str(tmp_path / "shared-override"))
 
-    expected = tmp_path / "T3" / "python-ros" / "v2.0.14"
+    expected = tmp_path / "T3" / "python-ros" / "v2.0.15"
     assert data_directory(False) == expected
     assert data_directory(True) == tmp_path / "shared-override"
