@@ -354,17 +354,20 @@
 .workbench-toast {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  top: 42px;
   z-index: 120;
-  max-width: min(260px, calc(100vw - 40px));
-  padding: 8px 14px;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 6px;
+  min-width: 112px;
+  max-width: min(280px, calc(100vw - 28px));
+  padding: 10px 18px;
+  border: 1px solid #8fe8ff;
+  border-radius: 8px;
   color: #f4fbff;
-  background: rgb(24 61 79 / 94%);
-  box-shadow: 0 5px 18px rgb(18 44 57 / 22%);
-  font-size: 13px;
+  background: #176b8f;
+  box-shadow: 0 6px 20px rgb(18 44 57 / 34%);
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.4;
+  text-align: center;
   pointer-events: none;
 }
 
