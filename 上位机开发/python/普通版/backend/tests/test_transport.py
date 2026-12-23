@@ -169,7 +169,9 @@ def test_embedded_stored_result_completes_original_transaction(link):
     assert link.finish(motion, 1)["lines"] == ["Move OK STATE:NORMAL"]
     assert not poll["done"].is_set()
     link.connection.feed(f"R:{poll['id']} Status End\n")
-    assert link.finish(poll, 1)["lines"][-1] == "Status End"
+    poll_result = link.finish(poll, 1)
+    assert poll_result["lines"][-1] == "Status End"
+    assert all("STR:" not in line for line in poll_result["lines"])
     entries = link.logs()["entries"]
     recovered = [row for row in entries if row["transaction_id"] == motion["id"]]
     assert any(row["text"] == f"R:{motion['id']} Move OK STATE:NORMAL" for row in recovered)
