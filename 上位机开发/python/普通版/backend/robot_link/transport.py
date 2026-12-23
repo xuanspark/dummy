@@ -65,6 +65,45 @@ class SerialLink:
         ending = {"#STATUS": "Status End", "#ONLINE": "Online End", "#GETLIMIT": "GetLimit End"}.get(command.split()[0])
         return line.startswith(ending) if ending else bool(re.search(r"\bOK\b", line))
 
+    def _append_response(self, identifier, payload):
+        """把一条设备回包交给对应事务；允许回包来自轮询中的 STR 标记。"""
+        with self.lock:
+            item = self.pending.get(identifier)
+            if not item:
+                return
+            item["lines"].append(payload)
+            if self.terminal(item["command"], payload):
+                item["done"].set()
+
+    def _dispatch_wire_line(self, line):
+        """解析正常 R 回包及嵌入在其他回包中的 STR:<事务号> 回包。"""
+        tokens = list(re.finditer(r"(?:^|(?<=\s))(R|STR):(\d+)\s+", line))
+        if not tokens:
+            self.record("rx", line, source="device", transaction_id=None)
+            return
+
+        first = tokens[0]
+        first_kind = first[1]
+        first_id = int(first[2])
+        with self.lock:
+            first_source = self.transaction_sources.get(first_id, "device") if first_kind == "R" else "device"
+        self.record("rx", line, source=first_source, transaction_id=first_id if first_kind == "R" else None)
+
+        for index, token in enumerate(tokens):
+            kind = token[1]
+            identifier = int(token[2])
+            payload_start = token.end()
+            payload_end = tokens[index + 1].start() if index + 1 < len(tokens) else len(line)
+            payload = line[payload_start:payload_end].strip()
+            if not payload:
+                continue
+            self._append_response(identifier, payload)
+            if kind == "STR":
+                with self.lock:
+                    source = self.transaction_sources.get(identifier, "device")
+                # 保留一条带原事务号的合成回包，使终端和导出日志能显示真正完成结果。
+                self.record("rx", f"R:{identifier} {payload}", source=source, transaction_id=identifier)
+
     def begin(self, command, *, source="operation"):
         if not isinstance(command, str) or not command or len(command) > 240 or any(ord(c) < 32 or ord(c) > 126 for c in command):
             raise ValueError("命令必须是单行 ASCII 字符，长度不超过 240")
@@ -132,18 +171,7 @@ class SerialLink:
                     continue
                 raw, _, buffer = buffer.partition(b"\n")
                 line = raw.decode("utf-8", errors="replace").rstrip("\r")
-                match = re.match(r"R:(\d+) (.*)", line)
-                identifier = int(match[1]) if match else None
-                with self.lock:
-                    source = self.transaction_sources.get(identifier, "device")
-                self.record("rx", line, source=source, transaction_id=identifier)
-                if match:
-                    with self.lock:
-                        item = self.pending.get(int(match[1]))
-                        if item:
-                            item["lines"].append(match[2])
-                            if self.terminal(item["command"], match[2]):
-                                item["done"].set()
+                self._dispatch_wire_line(line)
         except Exception as exc:
             # 主动关闭会唤醒正在阻塞的 read；此时仍需结束未决事务，但不是拔线故障。
             if self.running:

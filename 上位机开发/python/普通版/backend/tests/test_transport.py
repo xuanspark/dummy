@@ -159,6 +159,23 @@ def test_poll_source_and_raw_events_are_preserved_after_completion(link):
     assert not link.logs(after=batch["cursor"])["entries"]
 
 
+def test_embedded_stored_result_completes_original_transaction(link):
+    motion = link.begin("&0,0,90,0,0,0,5", source="jog")
+    poll = link.begin("#STATUS", source="poll")
+    link.connection.feed(
+        f"R:{poll['id']} FAULT:none NODE:0 AGE_MS:0 ERROR_DEG:0.00 FINISHED:0 "
+        f"STR:{motion['id']} Move OK STATE:NORMAL\n"
+    )
+    assert link.finish(motion, 1)["lines"] == ["Move OK STATE:NORMAL"]
+    assert not poll["done"].is_set()
+    link.connection.feed(f"R:{poll['id']} Status End\n")
+    assert link.finish(poll, 1)["lines"][-1] == "Status End"
+    entries = link.logs()["entries"]
+    recovered = [row for row in entries if row["transaction_id"] == motion["id"]]
+    assert any(row["text"] == f"R:{motion['id']} Move OK STATE:NORMAL" for row in recovered)
+    assert all(row["source"] == "jog" for row in recovered)
+
+
 def test_failed_poll_records_error_without_retry(link):
     item = link.begin("#STATUS", source="poll")
     with pytest.raises(TimeoutError):
