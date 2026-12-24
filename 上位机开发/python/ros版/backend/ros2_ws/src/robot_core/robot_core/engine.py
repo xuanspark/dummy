@@ -84,7 +84,8 @@ def run_program(device, points, control, emit, loops=1, speed_scale=1.0, start_i
             for current_index in range(start_index, len(points)):
                 control.wait(on_pause=lambda: report("paused", "已在动作边界暂停"))
                 report("running", "正在执行点位")
-                point = replace(points[current_index], speed=program_speed) if program_speed is not None else points[current_index]
+                point = replace(points[current_index], speed=program_speed) \
+                    if program_speed is not None and program_speed > 0 else points[current_index]
                 device.execute(point, speed_scale, control)
                 report("dwelling", "正在执行点位停留")
                 control.wait(

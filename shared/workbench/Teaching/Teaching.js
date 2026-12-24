@@ -222,11 +222,11 @@ export default {
       const options = {
         loops: playback.value.loops,
         start_index: playback.value.start_index,
-        program_speed: playback.value.program_speed,
+        program_speed: Number(playback.value.program_speed ?? 0),
       }
       if ((!point && (!Number.isInteger(options.loops) || options.loops < 1 || options.loops > 999)) ||
-        !Number.isFinite(options.program_speed) || options.program_speed < 0.1 || options.program_speed > 100) {
-        bench.log('循环次数请输入 1～999 的整数，程序运行速度请输入 0.1～100', 'error')
+        !Number.isFinite(options.program_speed) || options.program_speed < 0 || options.program_speed > 100) {
+        bench.log('循环次数请输入 1～999 的整数，整体程序速度请输入 0～100', 'error')
         return
       }
       const action = teaching.value ? '将退出示教并使能后回放。' : ''
@@ -237,7 +237,7 @@ export default {
         if (!point && Number.isInteger(options.start_index)) selectedPoint.value = options.start_index
         const runPoint = point ? {
           ...point,
-          speed: options.program_speed,
+          speed: options.program_speed > 0 ? options.program_speed : point.speed,
           dwell_ms: 0,
         } : null
         return point ? request('/motion', 'POST', runPoint)

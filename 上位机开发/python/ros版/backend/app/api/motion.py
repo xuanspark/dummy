@@ -16,7 +16,6 @@ def jog(body: PointBody, request: Request):
 @router.post("/motion", status_code=202)
 def move(body: PointBody, request: Request):
     point = body.model_dump()
-    point["speed"] = min(point["speed"], request.app.state.store.get_settings()["edit_speed_limit"])
     task_id = request.app.state.runtime.submit({
         "program": {"name": "单点运动", "points": [point]},
         "options": {"loops": 1, "speed_scale": 1.0, "start_index": 0},

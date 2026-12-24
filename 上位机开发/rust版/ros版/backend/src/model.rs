@@ -18,6 +18,9 @@ pub fn parse<T: DeserializeOwned>(input: Value) -> Result<T> {
 fn five() -> f64 {
     5.0
 }
+fn zero() -> f64 {
+    0.0
+}
 fn one() -> u32 {
     1
 }
@@ -82,7 +85,7 @@ pub struct Program {
     pub name: String,
     #[serde(default)]
     pub note: String,
-    #[serde(default = "five")]
+    #[serde(default = "zero")]
     pub program_speed: f64,
     #[serde(default)]
     pub points: Vec<Point>,
@@ -97,7 +100,7 @@ impl Program {
             || self.name.chars().count() > 100
             || self.note.chars().count() > 2000
             || self.points.len() > 1000
-            || !(0.1..=100.0).contains(&self.program_speed)
+            || !(0.0..=100.0).contains(&self.program_speed)
         {
             return Err(invalid("程序名称、备注、点位数量或程序速度不符合要求"));
         }
@@ -122,12 +125,12 @@ impl Run {
     pub fn check(&mut self, program: &Value) -> Result<()> {
         let count = program["points"].as_array().map_or(0, Vec::len);
         self.program_speed = self.program_speed.or(program["program_speed"].as_f64());
-        let speed = self.program_speed.ok_or_else(|| invalid("程序速度缺失"))?;
+        let speed = self.program_speed.unwrap_or(0.0);
         if self.start_index >= count
             || !(1..=999).contains(&self.loops)
             || !(0.1..=3.).contains(&self.speed_scale)
-            || !(0.1..=100.).contains(&speed)
-            || !(0.01..=100.).contains(&(speed * self.speed_scale))
+            || !(0.0..=100.).contains(&speed)
+            || (speed > 0.0 && !(0.01..=100.).contains(&(speed * self.speed_scale)))
         {
             return Err(invalid("起始点、循环数或有效程序速度超出限制"));
         }

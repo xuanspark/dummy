@@ -232,11 +232,7 @@ pub async fn motion(State(app): State<Shared>, Json(v): Json<Value>) -> Submitte
             return Err(invalid("手爪节点离线，已禁用手爪功能"));
         }
     }
-    let limit = app.store.settings(None)?["edit_speed_limit"]
-        .as_f64()
-        .ok_or_else(|| invalid("编辑限速无效"))?;
-    point.speed = point.speed.min(limit);
-    // ROS 动作的程序速度必须显式带上本次单点速度，否则调度器会回退为 5。
+    // 单点运动直接使用点位速度，不再被本地默认编辑限速静默截断。
     let snapshot = json!({"program":{"name":"单点运动","points":[point]},
         "options":{"loops":1,"start_index":0,"speed_scale":1.0,"program_speed":point.speed}});
     submit(app, snapshot).await

@@ -51,10 +51,15 @@ def test_program_speed_is_separate_from_point_speed(client, point_data):
     assert wait_task(client, task_id, {"succeeded"})["state"] == "succeeded"
     commands = client.app.state.runtime.device.commands
     assert [command.rsplit(",", 1)[-1] for command in commands] == ["12.00", "12.00"]
-    client.put("/api/settings", json={"edit_speed_limit": 100})
-    single_id = client.post("/api/motion", json={**first, "speed": 2}).json()["task_id"]
+    point_speed_task = client.post(
+        f"/api/programs/{program['id']}/run", json={"program_speed": 0},
+    ).json()["task_id"]
+    assert wait_task(client, point_speed_task, {"succeeded"})["state"] == "succeeded"
+    assert [command.rsplit(",", 1)[-1] for command in commands[-2:]] == ["2.00", "8.00"]
+    client.put("/api/settings", json={"edit_speed_limit": 2})
+    single_id = client.post("/api/motion", json={**first, "speed": 20}).json()["task_id"]
     assert wait_task(client, single_id, {"succeeded"})["state"] == "succeeded"
-    assert client.app.state.runtime.device.commands[-1].rsplit(",", 1)[-1] == "2.00"
+    assert client.app.state.runtime.device.commands[-1].rsplit(",", 1)[-1] == "20.00"
 
 
 def test_stale_feedback_blocks_both_task_entries_without_creating_history(client, point_data, monkeypatch):
@@ -144,12 +149,12 @@ def test_concurrent_submission_and_cancel(client, point_data):
     assert wait_task(client, first, {"canceled"})["progress"]["completed_points"] == 0
 
 
-def test_pause_resume_and_edit_limit(client, point_data):
+def test_pause_resume_does_not_silently_apply_edit_limit(client, point_data):
     client.put("/api/settings", json={"edit_speed_limit": 2})
     task_id = client.post("/api/motion", json={**point_data, "speed": 20, "dwell_ms": 300}).json()["task_id"]
     client.post(f"/api/tasks/{task_id}/control", json={"command": "pause"})
     paused = wait_task(client, task_id, {"paused"})
-    assert paused["snapshot"]["program"]["points"][0]["speed"] == 2
+    assert paused["snapshot"]["program"]["points"][0]["speed"] == 20
     client.post(f"/api/tasks/{task_id}/control", json={"command": "resume"})
     assert wait_task(client, task_id, {"succeeded"})["state"] == "succeeded"
 

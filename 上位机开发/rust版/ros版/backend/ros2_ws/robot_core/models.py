@@ -67,7 +67,7 @@ def validate_program(points, loops=1, speed_scale=1.0, start_index=0, program_sp
 
 
     if program_speed is not None:
-        finite_number(program_speed, "程序速度", 0.1, 100.0)
+        finite_number(program_speed, "程序速度", 0.0, 100.0)
 
 def motion_command(point, speed_scale=1.0):
     finite_number(speed_scale, "速度倍率", 0.1, 3.0)

@@ -238,7 +238,7 @@ async fn single_step_and_program_do_not_swap_speeds_and_results() {
     assert_eq!(request(addr, "POST", "/api/programs", body).await.0, 201);
     for (path, request_body, expected) in [
         ("/api/programs/1/run", json!({}), 3.),
-        ("/api/motion", point, 5.),
+        ("/api/motion", point, 9.),
     ] {
         let (code, task) = request(addr, "POST", path, request_body).await;
         assert_eq!(code, 202);

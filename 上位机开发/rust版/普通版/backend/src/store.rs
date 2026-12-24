@@ -11,6 +11,9 @@ type Result<T> = std::result::Result<T, String>;
 fn speed() -> f64 {
     5.0
 }
+fn program_speed() -> f64 {
+    0.0
+}
 fn manual() -> String {
     "manual".into()
 }
@@ -68,7 +71,7 @@ pub struct Program {
     name: String,
     #[serde(default)]
     note: String,
-    #[serde(default = "speed")]
+    #[serde(default = "program_speed")]
     program_speed: f64,
     #[serde(default)]
     points: Vec<Point>,
@@ -156,7 +159,7 @@ impl Store {
             || p.name.chars().count() > 100
             || p.note.chars().count() > 2000
             || p.points.len() > 1000
-            || !(0.1..=100.0).contains(&p.program_speed)
+            || !(0.0..=100.0).contains(&p.program_speed)
         {
             return Err("程序名称、备注、点位数量或程序速度超出限制".into());
         }
@@ -208,7 +211,7 @@ impl Store {
         {
             Some(data) => parse(data)?,
             None => {
-                json!({"record_interval_ms":200,"still_threshold_deg":0.5,"edit_speed_limit":5.0})
+                json!({"record_interval_ms":200,"still_threshold_deg":0.5,"edit_speed_limit":100.0})
             }
         };
         if let Some(changes) = changes {

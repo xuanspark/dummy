@@ -144,7 +144,7 @@ impl Store {
             .transpose()?
             .unwrap_or_else(|| {
                 json!({
-                    "record_interval_ms":200,"still_threshold_deg":0.5,"edit_speed_limit":5.
+                    "record_interval_ms":200,"still_threshold_deg":0.5,"edit_speed_limit":100.
                 })
             });
         if let Some(changes) = changes {

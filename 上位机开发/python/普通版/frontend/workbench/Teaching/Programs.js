@@ -2,14 +2,14 @@ import { computed, nextTick, onMounted, ref } from 'vue'
 import { newPoint, request } from '../api.js'
 
 function programData({ name, note, points, playback, program_speed }) {
-  const speed = Number(playback?.program_speed ?? program_speed ?? 5)
+  const speed = Number(playback?.program_speed ?? program_speed ?? 0)
   return {
     name: name.trim(),
     note: note || '',
     program_speed: speed,
     points: points.map(point => ({
       ...point,
-      speed,
+      speed: Number(point.speed ?? 5),
       dwell_ms: 0,
     })),
   }
@@ -43,7 +43,7 @@ export function usePrograms(bench) {
     const rowPlayback = {
       loops: 1,
       start_index: 0,
-      program_speed: value.program_speed ?? 5,
+      program_speed: value.program_speed ?? 0,
       ...storedPlayback,
     }
     return {
@@ -69,7 +69,7 @@ export function usePrograms(bench) {
     if (row.id != null && !row.dirty) {
       const saved = await request(`/programs/${row.id}`)
       Object.assign(row, saved, { dirty: false })
-      row.playback.program_speed = saved.program_speed ?? row.playback.program_speed ?? 5
+      row.playback.program_speed = saved.program_speed ?? row.playback.program_speed ?? 0
       row.playback.start_index = Math.min(row.playback.start_index, Math.max(0, row.points.length - 1))
     }
     focus(index)

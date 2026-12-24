@@ -270,11 +270,6 @@ impl Runtime {
         } else {
             let mut p: Point = serde_json::from_value(body).map_err(|_| "点位格式错误")?;
             p.validate()?;
-            p.speed = p.speed.min(
-                self.db.settings(None)?["edit_speed_limit"]
-                    .as_f64()
-                    .ok_or("编辑限速错误")?,
-            );
             (
                 json!({"name":"单点运动","points":[p]}),
                 json!({"loops":1,"speed_scale":1,"start_index":0}),
@@ -294,13 +289,17 @@ impl Runtime {
             || !(0.1..=3.).contains(&opts.speed_scale)
             || opts
                 .program_speed
-                .is_some_and(|v| !(0.1..=100.).contains(&v))
+                .is_some_and(|v| !(0.0..=100.).contains(&v))
         {
             return Err("点位列表为空，或回放选项超出限制".into());
         }
         for point in &mut points {
             point.validate()?;
-            point.speed = opts.program_speed.unwrap_or(point.speed) * opts.speed_scale;
+            if let Some(program_speed) = opts.program_speed.filter(|speed| *speed > 0.0) {
+                point.speed = program_speed * opts.speed_scale;
+            } else {
+                point.speed *= opts.speed_scale;
+            }
             point.validate()?;
         }
         let session = self.connected()?;

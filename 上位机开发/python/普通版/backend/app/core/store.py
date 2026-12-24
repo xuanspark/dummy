@@ -14,7 +14,7 @@ TERMINAL_STATES = ("succeeded", "failed", "stopped", "canceled", "interrupted")
 DEFAULT_SETTINGS = {
     "record_interval_ms": 200,
     "still_threshold_deg": 0.5,
-    "edit_speed_limit": 5.0,
+    "edit_speed_limit": 100.0,
 }
 
 
@@ -37,7 +37,7 @@ class Store:
                     id INTEGER PRIMARY KEY,
                     name TEXT NOT NULL UNIQUE,
                     note TEXT NOT NULL,
-                    program_speed REAL NOT NULL DEFAULT 5.0,
+                    program_speed REAL NOT NULL DEFAULT 0.0,
                     revision INTEGER NOT NULL DEFAULT 1,
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
@@ -70,7 +70,7 @@ class Store:
             """)
             columns = {row[1] for row in db.execute("PRAGMA table_info(programs)")}
             if "program_speed" not in columns:
-                db.execute("ALTER TABLE programs ADD COLUMN program_speed REAL NOT NULL DEFAULT 5.0")
+                db.execute("ALTER TABLE programs ADD COLUMN program_speed REAL NOT NULL DEFAULT 0.0")
 
     @contextmanager
     def connection(self):
@@ -99,13 +99,13 @@ class Store:
                         (task["id"], now(), encode(event)),
                     )
 
-    def save_program(self, name, note, points, program_id=None, expected_revision=None, program_speed=5.0):
+    def save_program(self, name, note, points, program_id=None, expected_revision=None, program_speed=0.0):
         name = name.strip()
         if not name or len(name) > 100:
             raise ValueError("程序名称必须为 1～100 字")
         if len(note) > 2000 or len(points) > 1000:
             raise ValueError("程序备注或点位数量超出限制")
-        program_speed = finite_number(program_speed, "程序速度", 0.1, 100.0)
+        program_speed = finite_number(program_speed, "程序速度", 0.0, 100.0)
         validated = [Point(**point).to_dict() for point in points]
         timestamp = now()
         try:
