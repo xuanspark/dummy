@@ -96,7 +96,7 @@ mod tests {
     #[test]
     fn default_directory_contains_product_and_version() {
         let path = default_data_directory().expect("本机应有可用数据目录");
-        assert!(path.ends_with(std::path::Path::new("T3/rust-local/v1.1.8")));
+        assert!(path.ends_with(std::path::Path::new("T3/rust-local/v1.2.0")));
     }
 }
 
